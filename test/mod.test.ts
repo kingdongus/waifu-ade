@@ -734,10 +734,10 @@ test("saved pasted prompts render explicit and blank lines, with clean copy/hist
 test("companion senders have their own portrait/name, clean copy, and no personal history entry", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-relay-"));
   setup(home);
-  writeLog(home, [{kind:"you",id:"relay",text:'<hc from="t10">Hello\nMina</hc>'}]);
+  writeLog(home, [{kind:"you",id:"relay",text:'<hc from="t1h">Hello\nMina</hc>'}]);
   const path = join(home, '.local/state/herdr-companion/messages/t7.jsonl');
   const item = JSON.parse(readFileSync(path, 'utf8'));
-  item.sender = {terminal:"t10",character:"mina",spawn:"jade"};
+  item.sender = {terminal:"t1h",character:"mina",spawn:"jade"};
   writeFileSync(path, JSON.stringify(item)+'\n');
   const Mod = await loadMod(); const m = new Mod(); const {cx,settle} = fakeCx();
   let copied = ''; cx.write_to_clipboard = (s: string) => {copied=s;};

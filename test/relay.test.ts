@@ -10,6 +10,32 @@ import { Herdr } from "../src/herdr.ts";
 const source = 'uds:/tmp/cc-socks/90556.sock';
 const raw = `<cross-session-message from="${source}" from-name="herdr-companions-69" from-mode="prompting">\nHello everyone.\nSecond line.\n</cross-session-message>`;
 
+test('hc envelopes accept base-36 and remote terminal IDs, preserving content and sender', () => {
+  const body = "Message from Biscuit.\n\nTequila J, you're cool. No reply needed!";
+  for (const terminal of ['t10', 't1h', 'tzz', 'studio-mac/t1h']) {
+    const wrapped = `<hc from="${terminal}">${body}</hc>`;
+    assert.deepEqual(relayMessage(wrapped), {text:body,terminal});
+    assert.deepEqual(relayMessage(`<hc from="${terminal}">${wrapped}</hc>`), {text:body,terminal});
+    assert.equal(relayMessage(`Example: ${wrapped}`).text, `Example: ${wrapped}`);
+    assert.equal(relayMessage(wrapped + wrapped).text, wrapped + wrapped);
+  }
+  for (const terminal of ['../t1h','t1h/../../secret','not a terminal']) {
+    const wrapped=`<hc from="${terminal}">${body}</hc>`;
+    assert.equal(relayMessage(wrapped).text, wrapped);
+  }
+});
+
+test('Claude and Codex snapshot the companion behind an alphanumeric sender ID', () => {
+  process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), 'companion-hc-relay-'));
+  writeSpawn({terminal:'t1h',character:'biscuit',agent:'claude',spawn:'biscuit-session',cwd:'/',ts:100});
+  for(const agent of ['claude','codex']){
+    const content=promptContent('<hc from="t1h">Hello, Tequila J.\n\nNo reply needed!</hc>',agent);
+    assert.equal(content.raw,'Hello, Tequila J.\n\nNo reply needed!');
+    assert.deepEqual(content.sender,{terminal:'t1h',character:'biscuit',spawn:'biscuit-session'});
+    assert.deepEqual(promptContent(content.raw,agent,content.sender),content,'normalization is idempotent');
+  }
+});
+
 test("cross-session envelopes strip transport metadata, preserve lines, and leave examples untouched", () => {
   assert.deepEqual(relayMessage(raw), {text:'Hello everyone.\nSecond line.',source,sourceName:'herdr-companions-69'});
   assert.equal(relayMessage(`Example: ${raw}`).text, `Example: ${raw}`);

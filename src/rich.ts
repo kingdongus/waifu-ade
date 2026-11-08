@@ -198,8 +198,20 @@ export function cleanUserText(text: string): string {
 
 /** Whole-message transport envelopes only; ordinary inline markup stays literal. */
 export function relayMessage(text: string): { text: string; terminal?: string; source?: string; sourceName?: string } {
-  const hc = text.match(/^\s*<hc from="(t[0-9]+)">([\s\S]*)<\/hc>\s*$/);
-  if (hc) return { text: hc[2], terminal: hc[1] };
+  // Herdr IDs are base-36 (t1h, tzz), optionally qualified by a machine.
+  const envelope = /^\s*<hc from="((?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)?t[0-9a-z]+)">([\s\S]*)<\/hc>\s*$/;
+  const hc = text.match(envelope);
+  if (hc && hc[1].length <= 64 && !hc[1].includes('..')) {
+    let body = hc[2];
+    // Some agents add a wrapper themselves before hc adds the transport wrapper.
+    // Collapse identical nesting; leave quoted examples and adjacent messages literal.
+    for (;;) {
+      const inner = body.match(envelope);
+      if (!inner || inner[1] !== hc[1]) break;
+      body = inner[2];
+    }
+    if (!body.includes('</hc>')) return { text: body, terminal: hc[1] };
+  }
   const cross = text.match(/^\s*<cross-session-message\s+([^<>]+)>([\s\S]*)<\/cross-session-message>\s*$/);
   if (!cross || cross[2].includes("</cross-session-message>")) return { text };
   const attrs: Record<string, string> = {};
