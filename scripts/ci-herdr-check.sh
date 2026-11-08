@@ -41,4 +41,5 @@ sed -i '' -e 's/import { props, terminals,/import { props as realProps, terminal
 grep -q 'realProps' "$demo/main.js" || { echo "ci-herdr-check: demo props patch no longer applies" >&2; exit 1; }
 "$app" check "$demo"
 node "$root/scripts/check-hub.ts" "$app"
+node "$root/scripts/check-hub.ts" "$app" --terrain-only
 rm -rf "$demo"

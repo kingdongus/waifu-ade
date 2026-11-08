@@ -255,7 +255,7 @@ export function listRows(h = new Herdr()): string[][] {
 
 // ---- install / doctor
 
-const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js"];
+const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js"];
 
 /** Every file the installed mod needs, relative to mod/companion: its code, portraits and fonts. */
 export function modFiles(): string[] {

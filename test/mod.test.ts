@@ -14,7 +14,7 @@ const root = join(import.meta.dirname, "..");
 async function loadMod(file = "main.js") {
   const dir = mkdtempSync(join(tmpdir(), "companion-mod-"));
   for (const f of readdirSync(join(root, "test/fake"))) cpSync(join(root, "test/fake", f), join(dir, f));
-  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js"]) {
+  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js"]) {
     const src = readFileSync(join(root, "mod/companion", f), "utf8")
       .replaceAll('from "gpui-kit"', 'from "./gpui-kit.js"')
       .replaceAll('from "gpui-base"', 'from "./gpui-base.js"')
@@ -1881,7 +1881,7 @@ test('island biome selection is stored by project and scenery adds no click targ
   assert.equal((globalThis as any).__herdr.shared['companion.biomes']['/project'],'volcano');
   assert.ok(text(byId('biome-/project-volcano')).includes('✓ Volcano'));
   const {advanceIslandPlans}=await loadMod('battlefield.js');
-  for(let i=0;i<60;i++)advanceIslandPlans(m);
+  for(let i=0;i<160;i++)advanceIslandPlans(m);
   const scenery=find(renderSettled(m,cx),e=>String(call(e,'id')).startsWith('island-scenery-'));
   assert.ok(scenery.length>0);for(const asset of scenery){assert.equal(call(asset,'on_click'),undefined);assert.equal(call(asset,'on_mouse_down'),undefined);}
   const reopened=new Mod();reopened.init({},cx);await settle();
@@ -2010,4 +2010,51 @@ test('foliage uses ground anchors for island containment and allows canopy overh
     assert.ok(plan.decorations.every((d:any)=>d.attachment!=='ceiling'));
     assert.ok(plan.decorations.every((d:any)=>Math.hypot(d.footX-300,d.footY-300)<=276));
   }
+});
+
+test('ground has biome-specific materials without foliage and stays outside label envelopes',async()=>{
+  const {groundPlan,groundBounds,GROUND_PROFILES}=await loadMod('ground.js');
+  const {BIOMES}=await loadMod('islands.js');
+  const terrain={project:'/terrain-preview',r:300,camps:[{path:'/terrain-preview/main',x:300,y:300,r:140}]};
+  const rgb=(color:string)=>[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+  const luminance=(color:string)=>rgb(color).map(v=>{const c=v/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;}).reduce((n,c,i)=>n+c*[.2126,.7152,.0722][i],0);
+  for(const biome of BIOMES){
+    assert.ok(GROUND_PROFILES[biome.id]);
+    const plan=groundPlan(terrain,biome),polygons=plan.layers.flatMap((l:any)=>l.polygons);
+    assert.deepEqual(plan,groundPlan({...terrain,decorations:[]},biome),'foliage visibility does not change terrain');
+    assert.ok(plan.features.length>0,biome.id);assert.ok(polygons.length>=20,biome.id);
+    for(const layer of plan.layers){
+      const a=luminance(layer.color),b=luminance(biome.ground);
+      assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<1.4,`${biome.id}: ground detail contrast`);
+      for(const poly of layer.polygons){
+        for(const [x,y] of poly)assert.ok(Math.hypot(x-300,y-300)<=274.5);
+        const box=groundBounds(poly),c=terrain.camps[0];
+        // Conservative reach of labels for any character position in this camp.
+        const nearX=Math.max(box.x-56,Math.min(c.x,box.x+box.w+56));
+        const nearY=Math.max(box.y-84,Math.min(c.y,box.y+box.h));
+        assert.ok(Math.hypot(nearX-c.x,nearY-c.y)>=c.r+8);
+      }
+    }
+  }
+  const patterns=['forest','desert','crystal_cavern'].map(id=>{const b=BIOMES.find((b:any)=>b.id===id);return groundPlan(terrain,b);});
+  assert.deepEqual(patterns.map(p=>p.marks),['grass','ripples','veins']);
+  assert.equal(new Set(patterns.map(p=>p.pattern)).size,3);
+  for(const id of ['forest','desert','crystal_cavern']){
+    const biome=BIOMES.find((b:any)=>b.id===id),r=Math.sqrt(90**2+70**2)+128;
+    const compact={project:`/demo/${biome.name}`,r,camps:[{x:r,y:r,r:r-128}]};
+    const plan=groundPlan(compact,biome);
+    assert.ok(plan.features.some((f:any)=>f.x<r*.5&&f.y>r*.6),`${id}: material beside the camp`);
+    assert.ok(plan.features.some((f:any)=>f.x>r*1.5&&f.y>r*.6),`${id}: material on both sides`);
+  }
+});
+
+test('ground paths are cached and have no input handlers',async()=>{
+  const {groundPlan,groundArt,prepareGround}=await loadMod('ground.js');
+  const {BIOMES}=await loadMod('islands.js');
+  const terrain={project:'/ground',r:300,camps:[]},plan=groundPlan(terrain,BIOMES[0]);
+  prepareGround(plan);
+  const first=groundArt(terrain,plan),second=groundArt(terrain,plan);
+  const paths=find(first,e=>e.kind==='path'),again=find(second,e=>e.kind==='path');
+  assert.equal(paths.length,4);assert.ok(paths[0].arg.path===again[0].arg.path,'native geometry is reused across frames');
+  assert.equal(find(first,e=>e.calls?.some(([k]:any)=>k.startsWith('on_')||k==='tab_stop')).length,0);
 });

@@ -505,7 +505,14 @@ ruins, groves, thickets, and reefs. Placement targets 65% clustered objects,
 Landmarks, medium accents, and small ground cover have distinct sizes. Related
 ground cover may overlap its landmark; lower ground cover occupies a foreground
 layer. Planning runs in bounded timer slices and caches the finished landscape.
-Worktree clearings use lighter ground with subtle biome-specific material marks.
+The ground has its own seeded, low-contrast material layer: forest loam and
+grass, desert sand and ripples, crystal facets and mineral veins, plus matching
+patterns for the other biomes. Smaller patches fit into narrow strips of usable
+terrain. Ground details remain visible without foliage and leave room for every
+position a companion's labels can reach. Worktree clearings stay plain and lighter.
+The four ground paths are prepared incrementally and reused during animation.
+`node scripts/check-hub.ts /path/to/herdr-app --terrain-only --keep` builds a
+foliage-free forest, desert, and crystal preview for native rendering checks.
 Scenery shadows use the remastered assets’ ground anchors and suggested sizes,
 with shallow ellipses and biome-matched terrain marks. Ground anchors stay on
 the island; canopies and branches may overhang its edge without being clipped.

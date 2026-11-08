@@ -1,5 +1,6 @@
 import {div,image,PathBuilder} from "gpui-kit";
 import {BIOMES} from './biome-assets.js';
+import {groundPlanSteps,prepareGroundSteps,groundArt} from './ground.js';
 export {BIOMES};
 export function hashSeed(text){let seed=2166136261;for(const c of text)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;return seed;}
 function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
@@ -67,8 +68,7 @@ export function islandBase(terrain){
   const bottom=[[r*.2,r*1.19+depth*.25],[r*.48,r*1.71+depth*.6],[r*.72,r*1.92+depth],
     [r*.98,r*1.88+depth*.84],[r*1.18,r*1.96+depth],[r*1.53,r*1.62+depth*.7],[r*1.82,r*1.2+depth*.3]];
   const rock=[...front,...bottom];
-  const flecks=Array.from({length:Math.min(90,Math.round(r/3))},()=>{const a=rng()*Math.PI*2,d=Math.sqrt(rng())*r*.88;return {x:r+Math.cos(a)*d,y:r+Math.sin(a)*d,w:2+rng()*5};});
-  return {outline,rock,bottom,depth,decorations:[],flecks};
+  return {outline,rock,bottom,depth,decorations:[],ground:null};
 }
 export function* islandPlanSteps(terrain,biome){
   const base=islandBase(terrain),r=terrain.r,rng=random(hashSeed(terrain.project));rng();
@@ -129,7 +129,9 @@ export function* islandPlanSteps(terrain,biome){
     place(asset,point,role==='feature'?82:role==='accent'?48:28,role,zone,cluster);
   }
   decorations.sort((a,b)=>a.footY-b.footY);
-  return {...base,decorations,clusters,habitat:habitat.pattern,targets};
+  const ground=yield* groundPlanSteps(terrain,biome);
+  yield* prepareGroundSteps(ground);
+  return {...base,decorations,clusters,habitat:habitat.pattern,targets,ground};
 }
 export function islandPlan(terrain,biome){
   const steps=islandPlanSteps(terrain,biome);for(;;){const step=steps.next();if(step.done)return step.value;}
@@ -171,7 +173,7 @@ export function islandArt(terrain,biome,plan){
   }
   art.child(polygon(plan.outline.map(([x,y])=>[x,y+9]),biome.rim,size,size+plan.depth));
   art.child(polygon(plan.outline,biome.ground,size,size+plan.depth));
-  for(const f of plan.flecks)art.child(div().absolute().left(f.x).top(f.y).w(f.w).h(2).bg(biome.rim).opacity(.28));
+  art.child(groundArt(terrain,plan.ground));
   // All contact marks belong to the terrain, including those under foreground
   // plants. Paint them before any sprites so they cannot darken nearby foliage.
   for(const d of plan.decorations)art.child(sceneryGround(d,biome));
@@ -188,14 +190,9 @@ function blend(a,b,t){
   return '#'+aa.map((v,i)=>Math.round(v+(bb[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
 export function clearingArt(clearing,biome){
-  const r=clearing.r,rng=random(hashSeed(clearing.path)),pattern=BIOME_HABITATS[biome.id]?.pattern;
+  const r=clearing.r;
   const ground=div().id(`clearing-ground-${clearing.path}`).absolute().left(0).top(0).w(r*2).h(r*2).rounded_full()
     .bg(blend(biome.ground,biome.rim,.2)).border(2).border_color(blend(biome.ground,biome.rim,.45));
-  for(let i=0;i<12;i++){
-    const a=rng()*Math.PI*2,d=Math.sqrt(rng())*r*.8,x=r+Math.cos(a)*d,y=r+Math.sin(a)*d;
-    if(pattern==='vein')ground.child(polygon([[0,3],[6,0],[12,3],[6,5]],biome.accent,12,5).left(x).top(y).opacity(.12));
-    else ground.child(div().absolute().left(x).top(y).w(pattern==='sparse'?14:3).h(2).bg(biome.rim).opacity(.24));
-  }
   return ground;
 }
 // World-space cells keep distant scenery stable when the map grows or resizes.

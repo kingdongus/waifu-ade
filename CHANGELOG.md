@@ -4,6 +4,7 @@
 
 - A shared Hub of floating biome islands, with projects and worktrees represented
   by moving character sprites.
+- Seeded biome ground textures and remastered foliage with authored ground anchors.
 - Twenty companions with portraits, voices, walking animations, and chat fonts.
 - Floating chats and utility panels; dedicated chat tabs; icon-based navigation.
 - Claude Code and Codex integration, permissions, image paste, and terminal access.

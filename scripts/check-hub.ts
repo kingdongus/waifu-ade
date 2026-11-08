@@ -16,16 +16,20 @@ try{
   }
   const {battlefieldLayout,groupBattlefields}=await import(pathToFileURL(join(planning,'battlefield.js')).href);
   const {islandPlan,biomeFor}=await import(pathToFileURL(join(planning,'islands.js')).href);
-  const members=['soleil','mina','joseph','miso','maurice','gilgamesh'].map((character,i)=>({character,terminal:`t${i+1}`,spawn:'demo',
+  const terrainOnly=process.argv.includes('--terrain-only');
+  const selectedBiomes=terrainOnly?{'/demo/Forest':'forest','/demo/Desert':'desert','/demo/Crystal cavern':'crystal_cavern'}:{};
+  const members=terrainOnly?Object.keys(selectedBiomes).map((project,i)=>({character:['soleil','miso','maurice'][i],terminal:`t${i+1}`,spawn:'demo',project,worktree:project+'/main',name:'Main',state:'idle'})):['soleil','mina','joseph','miso','maurice','gilgamesh'].map((character,i)=>({character,terminal:`t${i+1}`,spawn:'demo',
     project:i<3?'/demo/Atlas':'/demo/Garden',worktree:i<3?`/demo/Atlas/${i===2?'docs':'main'}`:'/demo/Garden/main',
     name:i===2?'Documentation':'Main',state:i%3===0?'working':i%3===1?'blocked':'idle',reason:i%3===1?'Review requested':'',current:i===0}));
   const layout=battlefieldLayout(groupBattlefields(members),1500);
-  const plans=Object.fromEntries(layout.projects.map((p:any)=>[p.project,islandPlan(p,biomeFor(p.project))]));
-  writeFileSync(join(fixture,'demo-plans.js'),`export const plans=${JSON.stringify(plans)};\n`);
+  const plans=Object.fromEntries(layout.projects.map((p:any)=>[p.project,islandPlan(p,biomeFor(p.project,selectedBiomes[p.project as keyof typeof selectedBiomes]))]));
+  if(terrainOnly)for(const plan of Object.values(plans) as any[])plan.decorations=[];
+  writeFileSync(join(fixture,'demo-plans.js'),`export const plans=${JSON.stringify(plans)};\nexport const selectedBiomes=${JSON.stringify(selectedBiomes)};\n`);
   patch(join(fixture,'main.js'),'import { props, terminals,','import { props as realProps, terminals,');
   patch(join(fixture,'main.js'),'const fileKey =',"const props=()=>({hub:true,mode:'battlefield'});\nconst fileKey =");
   patch(join(fixture,'party.js'),'partyMembers(terminalRows = terminals(), live = agents()) {',`partyMembers(terminalRows = terminals(), live = agents()) { return ${JSON.stringify(members)};`);
-  patch(join(fixture,'battlefield.js'),'const C =',"import {plans as demoPlans} from './demo-plans.js';\nconst C =");
+  patch(join(fixture,'battlefield.js'),'const C =',"import {plans as demoPlans,selectedBiomes} from './demo-plans.js';\nimport {prepareGround} from './ground.js';\nfor(const plan of Object.values(demoPlans))prepareGround(plan.ground);\nconst C =");
+  patch(join(fixture,'battlefield.js'),"biomeFor(group.project,shared('companion.biomes')?.[group.project])","biomeFor(group.project,selectedBiomes[group.project]||shared('companion.biomes')?.[group.project])");
   patch(join(fixture,'battlefield.js'),'root.child(owner.battleScene);','root.child(battlefieldFields(owner,cx,Companion));');
   patch(join(fixture,'battlefield.js'),'plan:islandBase(terrain),job:islandPlanSteps(terrain,biome)','plan:demoPlans[group.project],job:null');
   const result=spawnSync(process.argv[2]||process.env.HERDR_APP||'herdr-app',['check',fixture],{encoding:'utf8',timeout:30000});
