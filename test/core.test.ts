@@ -1,0 +1,544 @@
+import { PEER_INSTRUCTIONS } from "../src/peers.ts";
+import { QUEST_INSTRUCTIONS } from "../src/quest-instructions.ts";
+// Store, adapters, tap and spawn, against a temp state dir and a fake Herdr.
+
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { claude, hookSettings, lastAssistantText } from "../src/adapters/claude.ts";
+import { codex, findRollout, turnContent } from "../src/adapters/codex.ts";
+import { dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
+import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
+import { MD_HOOK, paths } from "../src/paths.ts";
+import { ROSTER } from "../src/roster/characters.ts";
+import { VOICE_ONLY_CLAUSE, personaPrompt } from "../src/roster/persona.ts";
+import { KEEP_ITEMS, MAX_LOG_BYTES, appendItems, appendMessage, gc, parseItems, readItems, readSpawn, readStatus, writeSpawn } from "../src/store.ts";
+import { applyTap, runTap } from "../src/tap.ts";
+
+beforeEach(() => {
+  process.env.HOME = mkdtempSync(join(tmpdir(), "companion-user-"));
+  process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-state-"));
+  process.env.HERDR_APP_HOME = mkdtempSync(join(tmpdir(), "companion-app-"));
+  // Spawn is routed through fake Herdr, but its executable preflight still runs.
+  // A clean CI machine must not need real agent installations or credentials.
+  const bin = join(process.env.HOME, ".local/bin");
+  mkdirSync(bin, { recursive: true });
+  for (const agent of ["claude", "codex"]) writeFileSync(join(bin, agent), "#!/bin/sh\nexit 99\n", { mode: 0o755 });
+});
+
+const rec = (ts: number, spawn = "s1") => ({ v: 1 as const, ts, terminal: "t3", character: "soleil", agent: "claude", spawn, parts: [{ t: "say" as const, s: `m${ts}` }], text: `m${ts}` });
+
+test("roster: ids are unique and every persona ends with the voice-only clause", () => {
+  assert.equal(new Set(ROSTER.map((c) => c.id)).size, ROSTER.length);
+  for (const c of ROSTER) {
+    assert.match(c.id, /^[a-z0-9-]+$/);
+    assert.ok(personaPrompt(c).endsWith(VOICE_ONLY_CLAUSE));
+    assert.ok(c.stageDirections.length > 0);
+  }
+});
+
+test("pickCharacter: next free in roster order, wraps to the least used", () => {
+  assert.equal(pickCharacter([]).id, "soleil");
+  assert.equal(pickCharacter(["soleil"]).id, "mina");
+  assert.equal(pickCharacter(["soleil", "mina"]).id, "the-archivist");
+  assert.equal(pickCharacter(ROSTER.map((c) => c.id)).id, "soleil");
+  assert.equal(pickCharacter(["soleil", ...ROSTER.map((c) => c.id)]).id, "mina");
+  assert.equal(pickCharacter([], "mimi").id, "mimi");
+  assert.throws(() => pickCharacter([], "nobody"), /no character/);
+});
+
+test("store: v2 items, dedupe by id, current spawn only, user-only permissions, v1 lines still read", () => {
+  for (let i = 1; i <= 90; i++) appendMessage(rec(i));
+  const kept = readItems("t3");
+  assert.equal(kept.length, KEEP_ITEMS);
+  assert.equal(kept.at(-1)!.ts, 90);
+  assert.equal(statSync(paths.messages("t3")).mode & 0o777, 0o600);
+  appendItems("t3", "s1", [{ ...rec(91), v: 2, kind: "say", id: kept.at(-1)!.id, face: "done" } as any]);
+  assert.equal(readItems("t3").length, KEEP_ITEMS, "same id is not added twice");
+  appendMessage(rec(92, "s2"));
+  assert.deepEqual(readItems("t3").map((m) => m.ts), [92], "a new spawn starts fresh");
+  const v1 = parseItems('{"v":1,"text":"a","ts":1,"parts":[]}\n{"v":1,"te');
+  assert.equal(v1.length, 1);
+  assert.equal(v1[0].kind, "say");
+});
+
+test("store: long messages stay whole; the log drops its oldest items to stay under Herdr's 1 MiB read", () => {
+  const big = "x".repeat(60_000);
+  for (let i = 1; i <= 30; i++) appendMessage({ ...rec(i), text: big, parts: [{ t: "say" as const, s: big }] });
+  const kept = readItems("t3");
+  assert.ok(statSync(paths.messages("t3")).size <= MAX_LOG_BYTES);
+  assert.equal(kept.at(-1)!.ts, 30, "the newest stays");
+  assert.equal(kept.at(-1)!.text.length, 60_000, "and stays whole");
+  assert.ok(kept.length < 30);
+});
+
+test("gc drops state for dead terminals after the grace period", () => {
+  writeSpawn({ terminal: "t3", character: "soleil", agent: "claude", spawn: "s1", cwd: "/", ts: 0 });
+  appendMessage(rec(1));
+  gc(new Set(["t3"]), 0);
+  assert.ok(readSpawn("t3"));
+  gc(new Set(), 0, Date.now() + 1);
+  assert.equal(readSpawn("t3"), null);
+  assert.ok(!existsSync(paths.messages("t3")));
+});
+
+test("claude adapter: launch argv carries persona + hooks for prompts, each message and the turn end", () => {
+  const c = ROSTER[0];
+  const l = claude.launch({ character: c, spawn: "abcd", extra: ["--model", "opus"], tap: ["/usr/bin/node", "/x/cli.ts", "tap"] });
+  assert.equal(l.argv[0], "claude");
+  assert.equal(l.argv[1], "--append-system-prompt");
+  assert.ok(l.argv[2].includes(VOICE_ONLY_CLAUSE));
+  assert.deepEqual(l.argv.slice(-2), ["--model", "opus"]);
+  const s = JSON.parse(readFileSync(l.settingsFile!, "utf8"));
+  assert.match(s.hooks.Stop[0].hooks[0].command, /^\/usr\/bin\/node \/x\/cli\.ts tap claude stop --character soleil --spawn abcd$/);
+  assert.match(s.hooks.UserPromptSubmit[0].hooks[0].command, / tap claude prompt /);
+  assert.match(s.hooks.MessageDisplay[0].hooks[0].command, /^\/bin\/sh \S+companion-md \S+\/spool \/usr\/bin\/node \/x\/cli\.ts tap claude say /);
+  const q = hookSettings({ character: c, spawn: "x", extra: [], tap: ["/path with space/node", "it's"] }) as any;
+  assert.match(q.hooks.Stop[0].hooks[0].command, /^'\/path with space\/node' 'it'\\''s' /);
+});
+
+test("claude adapter: prompt → you line; MessageDisplay flushes join into one message; stop ends the turn", () => {
+  const prompt = claude.tap({ event: "prompt", stdin: JSON.stringify({ prompt: "fix it", prompt_id: "p1" }), args: [], terminal: "t4" });
+  assert.deepEqual(prompt, { status: "working", you: { id: "p1", text: "fix it" } });
+  // two non-final flushes spooled by bin/companion-md, then the final one
+  mkdirSync(join(process.env.COMPANION_STATE_DIR!, "spool"), { recursive: true });
+  writeFileSync(paths.spool("t4"), [
+    JSON.stringify({ message_id: "mA", index: 1, final: false, delta: "world" }),
+    JSON.stringify({ message_id: "other", index: 0, final: false, delta: "keep me" }),
+    JSON.stringify({ message_id: "mA", index: 0, final: false, delta: "Hello " }),
+  ].join("\n") + "\n");
+  const say = claude.tap({ event: "say", stdin: JSON.stringify({ message_id: "mA", turn_id: "T", index: 2, final: true, delta: "!" }), args: [], terminal: "t4" });
+  assert.deepEqual(say.says, [{ id: "mA", turn: "T", text: "Hello world!", face: "working" }]);
+  assert.match(readFileSync(paths.spool("t4"), "utf8"), /keep me/);
+  assert.doesNotMatch(readFileSync(paths.spool("t4"), "utf8"), /"mA"/);
+  assert.deepEqual(claude.tap({ event: "stop", stdin: JSON.stringify({ last_assistant_message: "Bye" }), args: [], terminal: "t4" }), { status: "done", end: { text: "Bye" } });
+  const tr = join(process.env.COMPANION_STATE_DIR!, "t.jsonl");
+  writeFileSync(tr, [
+    JSON.stringify({ type: "user", message: { content: "do it" } }),
+    JSON.stringify({ type: "assistant", message: { content: [{ type: "text", text: "Done." }] } }),
+  ].join("\n"));
+  assert.deepEqual(claude.tap({ event: "stop", stdin: JSON.stringify({ transcript_path: tr }), args: [], terminal: "t4" }).end, { text: "Done." });
+  assert.equal(lastAssistantText(JSON.stringify({ type: "user", message: { content: "new prompt" } })), null);
+});
+
+test("bin/companion-md spools partial flushes and hands the final one to the tap", () => {
+  const dir = mkdtempSync(join(tmpdir(), "md-"));
+  const sink = join(dir, "sink.txt");
+  const run = (input: object) => spawnSync("/bin/sh", [MD_HOOK, join(dir, "spool"), "/bin/sh", "-c", `cat > ${sink}`], { input: JSON.stringify(input), env: { ...process.env, HC_TERMINAL_ID: "vps/t9" } });
+  run({ message_id: "m", index: 0, final: false, delta: "a" });
+  assert.match(readFileSync(join(dir, "spool", "vps__t9.jsonl"), "utf8"), /"delta":"a"/);
+  run({ message_id: "m", index: 1, final: true, delta: "b" });
+  assert.match(readFileSync(sink, "utf8"), /"final":true/);
+});
+
+test("codex adapter: -c values are valid TOML; notify reads the turn's messages from the session file", () => {
+  const l = codex.launch({ character: ROSTER[1], spawn: "ef01", extra: [], tap: ["/n", "/c.ts", "tap"] });
+  assert.deepEqual(l.argv.slice(0, 2), ["codex", "--no-daemon"]);
+  const dev = l.argv[l.argv.indexOf("-c") + 1];
+  assert.ok(JSON.parse(dev.slice("developer_instructions=".length)).includes("Mina"));
+  assert.deepEqual(JSON.parse(l.argv.at(-1)!.slice("notify=".length)), ["/n", "/c.ts", "tap", "codex", "notify", "--character", "mina", "--spawn", "ef01"]);
+
+  const codexHome = mkdtempSync(join(tmpdir(), "codex-"));
+  process.env.CODEX_HOME = codexHome;
+  const dir = join(codexHome, "sessions/2026/11/06");
+  mkdirSync(dir, { recursive: true });
+  const msg = (id: string, turn: string, text: string, phase: string) => JSON.stringify({ type: "response_item", payload: { type: "message", role: "assistant", id, phase, content: [{ type: "output_text", text }], internal_chat_message_metadata_passthrough: { turn_id: turn } } });
+  writeFileSync(join(dir, "rollout-2026-11-06T10-00-00-th1.jsonl"), [
+    msg("a", "T0", "older turn", "final"),
+    msg("b", "T1", "Looking at it.", "commentary"),
+    JSON.stringify({ type: "response_item", payload: { type: "custom_tool_call" } }),
+    msg("c", "T1", "Found the bug.", "commentary"),
+    msg("d", "T1", "Fixed.", "final"),
+  ].join("\n"));
+  assert.equal(findRollout("th1"), join(dir, "rollout-2026-11-06T10-00-00-th1.jsonl"));
+  const payload = JSON.stringify({ type: "agent-turn-complete", "thread-id": "th1", "turn-id": "T1", "input-messages": ["fix the bug"], "last-assistant-message": "Fixed." });
+  const r = codex.tap({ event: "notify", stdin: "", args: [payload], terminal: "t2" });
+  assert.deepEqual(r.says!.map((x) => [x.id, x.text, x.face]), [["b", "Looking at it.", "working"], ["c", "Found the bug.", "working"], ["d", "Fixed.", "done"]]);
+  assert.deepEqual(r.you, { id: "you-T1", text: "fix the bug" });
+  // no session file: the last message alone
+  const lone = codex.tap({ event: "notify", stdin: "", args: [JSON.stringify({ type: "agent-turn-complete", "thread-id": "nope", "turn-id": "T9", "last-assistant-message": "...As expected." })], terminal: "t2" });
+  assert.deepEqual(lone.says!.map((x) => x.text), ["...As expected."]);
+  const title = JSON.stringify({ type: "agent-turn-complete", "last-assistant-message": '{"title":"Introduce yourself"}' });
+  assert.deepEqual(codex.tap({ event: "notify", stdin: "", args: [title], terminal: "t2" }), {}, "thread-title turn is not a line");
+  delete process.env.CODEX_HOME;
+});
+
+test("codex: cumulative notify inputs and user-requested JSON survive", () => {
+  const result = codex.tap({ event: "notify", stdin: "", terminal: "t2", args: [JSON.stringify({
+    type: "agent-turn-complete", "turn-id": "missing-turn", "thread-id": "missing-thread",
+    "input-messages": ["old prompt", "new\n  prompt"], "last-assistant-message": '{"summary":"OK"}',
+  })] });
+  assert.equal(result.you?.text, "new\n  prompt");
+  assert.equal(result.says?.[0].text, '{"summary":"OK"}');
+});
+
+test("codex rollout: only this turn's public content and original user text", () => {
+  const message = (role: string, text: string, extra = {}) => ({ type: "response_item", payload: {
+    type: "message", role, content: [{ type: role === "user" ? "input_text" : "output_text", text }], ...extra,
+  } });
+  const rollout = [
+    { type: "event_msg", payload: { type: "task_started", turn_id: "old" } },
+    message("assistant", "old reply"),
+    { type: "event_msg", payload: { type: "task_started", turn_id: "new" } },
+    message("user", "injected environment", { internal_chat_message_metadata_passthrough: { content_item_kinds: ["context"] } }),
+    message("user", "hello\n  world", { internal_chat_message_metadata_passthrough: { content_item_kinds: ["user.text"] } }),
+    message("assistant", "private reasoning", { phase: "analysis" }),
+    message("assistant", "progress", { id: "a", phase: "commentary" }),
+    message("assistant", "progress", { id: "a", phase: "commentary" }),
+    message("assistant", "done", { id: "b", phase: "final_answer" }),
+    { type: "turn_context", payload: { turn_id: "later" } },
+    message("assistant", "later reply"),
+  ].map(x => JSON.stringify(x)).join("\n");
+  assert.deepEqual(turnContent(rollout, "new"), { prompt: "hello\n  world", messages: [{ id: "a", text: "progress" }, { id: "b", text: "done" }] });
+});
+
+test("tap: a turn becomes you + A + B + C with frozen faces; the last gets done at turn end", () => {
+  const ctx = { terminal: "t5", character: "soleil", agent: "claude", spawn: "s9", now: 1 };
+  applyTap({ status: "working", you: { id: "p1", text: "do   the\nthing" } }, ctx);
+  applyTap({ says: [{ id: "A", turn: "T", text: "Hmph.", face: "working" }] }, ctx);
+  applyTap({ says: [{ id: "B", turn: "T", text: "Look:\n\n```\ncode\n```", face: "working" }] }, ctx);
+  applyTap({ says: [{ id: "B", turn: "T", text: "dup", face: "working" }] }, ctx);
+  applyTap({ says: [{ id: "C", turn: "T", text: "Done.", face: "working" }] }, ctx);
+  applyTap({ status: "done", end: { text: "Done." } }, ctx);
+  const items = readItems("t5");
+  assert.deepEqual(items.map((m) => [m.kind, m.id, m.face ?? null]), [["you", "p1", null], ["say", "A", "working"], ["say", "B", "working"], ["say", "C", "done"]]);
+  assert.equal(items[0].ended, true);
+  assert.equal(items[0].text, "do   the\nthing", "your prompt in full, spaces and lines kept");
+  assert.deepEqual(items[2].parts.map((p) => p.t), ["say", "say"]);
+  assert.equal(readStatus("t5")!.status, "done");
+  // an agent without per-message hooks: the end text becomes the message
+  applyTap({ you: { id: "p2", text: "again" } }, ctx);
+  applyTap({ end: { text: "Only at the end." } }, ctx);
+  assert.deepEqual(readItems("t5").slice(-2).map((m) => [m.kind, m.text, m.face ?? null]), [["you", "again", null], ["say", "Only at the end.", "done"]]);
+});
+
+test("tap: Stop before the last message's final flush still leaves the newest message done", () => {
+  const ctx = { terminal: "t6", character: "soleil", agent: "claude", spawn: "s9", now: 1 };
+  applyTap({ you: { id: "p1", text: "go" } }, ctx);
+  applyTap({ says: [{ id: "A", text: "one", face: "working" }] }, ctx);
+  applyTap({ says: [{ id: "B", text: "two", face: "working" }] }, ctx);
+  applyTap({ status: "done", end: { text: "three" } }, ctx); // Stop arrives first…
+  applyTap({ says: [{ id: "C", text: "three", face: "working" }] }, ctx); // …then C's final flush
+  assert.deepEqual(readItems("t6").map((m) => [m.id, m.face ?? null]), [["p1", null], ["A", "working"], ["B", "working"], ["C", "done"]]);
+});
+
+test("tap: Stop before the turn's only message: its stand-in is replaced, not duplicated", () => {
+  const ctx = { terminal: "t7", character: "soleil", agent: "claude", spawn: "s9", now: 1 };
+  applyTap({ you: { id: "p1", text: "how are you?" } }, ctx);
+  applyTap({ status: "done", end: { text: "Hmph. Fine." } }, ctx); // Stop first: a stand-in
+  applyTap({ says: [{ id: "M", turn: "T", text: "Hmph. Fine.", face: "working" }] }, ctx); // the real message
+  assert.deepEqual(readItems("t7").map((m) => [m.kind, m.id, m.face ?? null]), [["you", "p1", null], ["say", "M", "done"]]);
+});
+
+test("tap: silent outside core", () => {
+  runTap(["claude", "prompt", "--character", "soleil", "--spawn", "s9"], {}, () => JSON.stringify({ prompt: "x" }));
+  assert.ok(!existsSync(join(process.env.COMPANION_STATE_DIR!, "messages")) || readItems("").length === 0);
+});
+
+function fakeHerdr(live: any[] = [{ address: "t1", state: "live", labels: { "companion.character": "soleil" } }]): { h: Herdr; calls: [string, string[]][] } {
+  const calls: [string, string[]][] = [];
+  const ok = (v: unknown): RunResult => ({ code: 0, stdout: JSON.stringify(v), stderr: "" });
+  const h = new Herdr((cmd, args) => {
+    calls.push([cmd, args]);
+    if (cmd === "hc" && args[0] === "ls") return ok({ terminals: live });
+    if (cmd === "hc" && args[0] === "label") return ok({});
+    if (cmd === "hc" && args[0] === "run") return ok({address:"t2"});
+    if (cmd === "herdr-app" && args[0] === "ls") return ok({ spaces: [{ id: "sp1", folder: process.cwd(), machine: null, tabs: [{ id: "tb9", terminals: [{ terminal: "t2", pane: "p5" }] }] }] });
+    const [_, command, json] = args;
+    if (command === "tab.new" || command === "space.new") return ok({ space: "sp1", tab: "tb9", terminal: "t2" });
+    if (command === "pane.split") return ok({ pane: "p6" });
+    return ok({ ok: true });
+  });
+  return { h, calls };
+}
+
+test("spawn: tab in the matching space, labels, box split under the terminal, resized, focus back", () => {
+  const { h, calls } = fakeHerdr();
+  const r = spawn({ agent: "claude", cwd: process.cwd(), worktree: false, terminal: "open" }, h);
+  assert.equal(r.character.id, "mina", "soleil is taken");
+  assert.equal(r.terminal, "t2");
+  const doCalls = calls.filter(([c, a]) => c === "herdr-app" && a[0] === "do").map(([, a]) => [a[1], JSON.parse(a[2])]);
+  assert.equal(doCalls[0][0], "tab.new");
+  assert.equal(doCalls[0][1].space, "sp1");
+  assert.equal(doCalls[0][1].name, "Mina");
+  assert.equal(doCalls[0][1].argv[0], "claude");
+  assert.deepEqual(doCalls[1], ["pane.split", { direction: "down", pane: "p5", mod: "companion", props: { terminal: "t2", character: "mina", spawn: r.terminal && readSpawn("t2")!.spawn, tab: "tb9", terminalLayout: "open" } }]);
+  assert.deepEqual(doCalls[2], ["layout.resize", { id: "p6", px: 480 }]);
+  assert.deepEqual(doCalls[3], ["pane.focus", { terminal: "t2" }]);
+  const label = calls.find(([c, a]) => c === "hc" && a[0] === "label")![1];
+  assert.ok(label.includes("companion.character=mina"));
+  assert.equal(readSpawn("t2")!.modPane, "p6");
+  assert.equal(r.warnings.length, 0);
+
+  const notes = release("t2", h);
+  assert.ok(calls.some(([c, a]) => c === "herdr-app" && a[1] === "pane.close" && a[2].includes("p6")));
+  assert.equal(readSpawn("t2"), null);
+  assert.ok(notes.length >= 1);
+});
+
+test("default spawn runs in background without owning a terminal tab or the hub pane", () => {
+  const {h,calls}=fakeHerdr();spawn({agent:"claude",cwd:process.cwd(),worktree:false},h);
+  assert.ok(calls.some(([cmd,args])=>cmd==="hc"&&args[0]==="run"&&args.includes("--no-parent")));
+  const mutations=calls.filter(([cmd,args])=>cmd==="herdr-app"&&args[0]==="do");
+  assert.ok(!mutations.some(([,args])=>args[1]==="pane.split"||args[1]==="space.new"));
+  assert.equal(readSpawn("t2")?.modPane,undefined);
+  release("t2",h);
+  assert.ok(!calls.some(([cmd,args])=>cmd==="herdr-app"&&args[1]==="pane.close"));
+});
+
+test("terminals: compact hc ls records are completed from hc get", () => {
+  const h = new Herdr((_cmd, args) => {
+    if (args[0] === "ls") return { code: 0, stderr: "", stdout: JSON.stringify({ terminals: [{ address: "t1", state: "live", status: "idle" }] }) };
+    return { code: 0, stderr: "", stdout: JSON.stringify({ address: "t1", state: "live", labels: { "companion.character": "soleil" }, status: { app: "claude-code", state: "working" } }) };
+  });
+  const [t] = h.terminals();
+  assert.equal(t.labels["companion.character"], "soleil");
+  assert.equal(t.status?.state, "working");
+});
+
+test("install ships the fonts; old settings stop overriding per-character fonts", () => {
+  const files = modFiles();
+  for (const f of ["fonts/Jersey15-Regular.ttf", "fonts/DotGothic16-Regular.ttf", "fonts/PixelifySans-Variable.ttf", "fonts/OFL-Jersey15.txt", "portraits/soleil/idle.png", "main.js"]) assert.ok(files.includes(f), f);
+  const old = JSON.stringify({ chars_per_second: 30, font: "PxPlus IBM VGA 8x16", text_size: 16, portrait_scale: 4 });
+  assert.deepEqual(JSON.parse(migrateSettings(old)!), { chars_per_second: 30, font_override: null, text_size_override: null });
+  const custom = JSON.stringify({ font: "Comic Pixel", text_size: 18 });
+  assert.deepEqual(JSON.parse(migrateSettings(custom)!), { font_override: "Comic Pixel", text_size_override: 18 });
+  assert.equal(migrateSettings(JSON.stringify({ font_override: null })), null, "already migrated");
+});
+
+test("labels normalise from object or k=v list", () => {
+  assert.deepEqual(normalizeLabels({ a: "1" }), { a: "1" });
+  assert.deepEqual(normalizeLabels(["a=1", "b=x=y"]), { a: "1", b: "x=y" });
+  assert.deepEqual(normalizeLabels(null), {});
+});
+
+test("permission asks: no open box → no wait; the chat's answer becomes Claude's decision", async () => {
+  const { askInChat, decisionJson, describe } = await import("../src/ask.ts");
+  const ctx = { terminal: "t8", spawn: "s1" };
+  assert.equal(askInChat({ tool_name: "Bash", tool_input: { command: "npm test" } }, ctx, { timeoutMs: 5000 }), "", "no heartbeat: straight to the terminal prompt");
+  assert.deepEqual(describe("Bash", { command: "npm test", description: "Run tests" }), { summary: "npm test", detail: "Run tests" });
+  assert.equal(JSON.parse(decisionJson("allow", [])).hookSpecificOutput.decision.behavior, "allow");
+  assert.deepEqual(JSON.parse(decisionJson("always", [{ type: "addRules" }])).hookSpecificOutput.decision.updatedPermissions, [{ type: "addRules" }]);
+  assert.equal(JSON.parse(decisionJson("deny", [])).hookSpecificOutput.decision.behavior, "deny");
+  assert.equal(decisionJson("terminal", []), "");
+
+  // a box is open (fresh heartbeat); a stand-in for it answers "allow" from another process
+  mkdirSync(join(process.env.COMPANION_STATE_DIR!, "alive"), { recursive: true });
+  writeFileSync(paths.alive("t8"), String(Date.now()));
+  const helper = `
+    const fs = require("fs"), dir = process.argv[1];
+    const t0 = Date.now();
+    const tick = () => {
+      try { fs.writeFileSync(dir + "/alive/t8", String(Date.now())); } catch {}
+      try {
+        const ask = JSON.parse(fs.readFileSync(dir + "/asks/t8.json", "utf8"));
+        fs.mkdirSync(dir + "/answers", { recursive: true });
+        fs.writeFileSync(dir + "/answers/" + ask.id + ".json", JSON.stringify({ answer: "allow" }));
+        process.stdout.write(ask.summary);
+        return;
+      } catch {}
+      if (Date.now() - t0 < 8000) setTimeout(tick, 50);
+    };
+    tick();`;
+  const { spawn } = await import("node:child_process");
+  const child = spawn(process.execPath, ["-e", helper, process.env.COMPANION_STATE_DIR!]);
+  let seen = "";
+  child.stdout.on("data", (d) => { seen += d; });
+  const out = askInChat({ tool_name: "Bash", tool_input: { command: "npm test" }, permission_suggestions: [] }, ctx, { timeoutMs: 6000, pollMs: 50 });
+  await new Promise((r) => child.on("exit", r));
+  assert.equal(seen, "npm test", "the box saw what is asked");
+  assert.equal(JSON.parse(out).hookSpecificOutput.decision.behavior, "allow");
+  assert.ok(!existsSync(paths.ask("t8")), "the question is cleared");
+  const settings = JSON.parse(readFileSync(claude.launch({ character: ROSTER[0], spawn: "x", extra: [], tap: ["/n", "/c", "tap"] }).settingsFile!, "utf8"));
+  assert.match(settings.hooks.PermissionRequest[0].hooks[0].command, / tap claude ask /);
+  assert.ok(settings.hooks.PermissionRequest[0].hooks[0].timeout >= 300);
+});
+
+test("persona: her effects, and the rule to keep them out of the work", () => {
+  const p = personaPrompt(ROSTER.find((c) => c.id === "mimi")!);
+  assert.match(p, /<rainbow>…<\/rainbow>: celebrating/);
+  assert.match(p, /Never put them in code, commands, file contents, commit messages, tool inputs/);
+  assert.ok(p.endsWith(VOICE_ONLY_CLAUSE), "the voice-only clause stays last");
+});
+
+test("relayed prompts snapshot their sender and migrate old envelopes", async () => {
+  const { promptContent } = await import("../src/store.ts");
+  const { rerenderLogs } = await import("../src/commands.ts");
+  writeSpawn({terminal:"t10", character:"soleil", agent:"claude", spawn:"sun", cwd:"/", ts:0});
+  const raw = '<hc from="t10">Hello Mina!\n\nYour thoughts?</hc>';
+  const ctx = {terminal:"t11", character:"mina", agent:"claude", spawn:"jade", now:1};
+  applyTap({you:{id:"relay",text:raw}}, ctx);
+  const item = readItems("t11")[0];
+  assert.equal(item.raw, 'Hello Mina!\n\nYour thoughts?');
+  assert.deepEqual(item.sender, {terminal:"t10", character:"soleil", spawn:"sun"});
+  writeSpawn({terminal:"t10", character:"vera", agent:"claude", spawn:"new", cwd:"/", ts:2});
+  assert.deepEqual(promptContent(item.raw!, "claude", item.sender).sender, item.sender);
+  assert.deepEqual(promptContent('<hc from="t999">Hi</hc>',"claude").sender, {terminal:"t999"});
+  assert.equal(promptContent('Example: <hc from="t10">Hi</hc>',"claude").sender, undefined);
+  appendItems("t11", "jade", [{...item,id:"old",raw,text:raw, sender:undefined}]);
+  assert.equal(rerenderLogs(), 1);
+  assert.equal(readItems("t11")[1].sender?.character, "vera");
+  assert.equal(rerenderLogs(), 0);
+});
+
+test("question answers preserve tool input and require every answer", async () => {
+  const { decisionJson, questionsFrom } = await import("../src/ask.ts");
+  const input = { questions: [
+    { question: "Color?", options: [{ label: "Blue" }, { label: "Green" }] },
+    { question: "Features?", multiSelect: true, options: [{ label: "A" }, { label: "B" }] },
+  ], metadata: "keep" };
+  assert.ok(questionsFrom(input));
+  assert.equal(questionsFrom({ questions: [{ question: "Invalid", options: [] }] }), undefined);
+  assert.equal(decisionJson({ answers: { "Color?": "Blue" } }, [], input), "");
+  const result = JSON.parse(decisionJson({ answers: { "Color?": "A custom color", "Features?": "A, B", "injected": "discard" } }, [], input));
+  assert.deepEqual(result.hookSpecificOutput.decision, { behavior: "allow", updatedInput: { ...input, answers: { "Color?": "A custom color", "Features?": "A, B" } } });
+});
+
+test("codex filters title side tasks with turn IDs without hiding real title JSON", () => {
+  const prompt = "Generate a concise, single-line task title of at most 36 characters and under five words where possible. Start with an imperative verb. Capitalize only the first word unless the user's language, proper nouns, acronyms, or code terms require otherwise. Preserve ticket references exactly. Write in the user's language. Do not use quotes, markdown, or trailing punctuation. Do not answer the request.\n\nUser prompt:\nhi";
+  const payload = {type:"agent-turn-complete", "thread-id":"no-title-rollout", "turn-id":"title-turn", "input-messages":[prompt], "last-assistant-message":'{"title":"Respond to greeting"}'};
+  const tap = (p: object) => codex.tap({event:"notify",stdin:"",args:[JSON.stringify(p)],terminal:"t1b"});
+  assert.deepEqual(tap(payload), {}, "title event must not add messages or change status");
+  const real = tap({...payload,"input-messages":['Return JSON with a title for my story']});
+  assert.equal(real.says?.[0].text, payload["last-assistant-message"]);
+  assert.equal(tap({...payload,"last-assistant-message":"Hello!"}).says?.[0].text, "Hello!");
+  const dir = mkdtempSync(join(tmpdir(),"codex-public-title-"));
+  process.env.CODEX_HOME = dir;
+  const sessions = join(dir,"sessions","2026","11","07"); mkdirSync(sessions,{recursive:true});
+  writeFileSync(join(sessions,'rollout-no-title-rollout.jsonl'), JSON.stringify({type:'response_item',payload:{type:'message',id:'public-title',role:'assistant',phase:'final',turn_id:'title-turn',content:[{type:'output_text',text:payload['last-assistant-message']}]}})+'\n');
+  try { assert.equal(tap(payload).says?.[0].id,'public-title', 'a recorded public reply always survives'); }
+  finally { delete process.env.CODEX_HOME; }
+});
+
+test("default spawn launches Herdr in the isolated checkout and records worktree identity", () => {
+  const parent = mkdtempSync(join(tmpdir(), "companion-spawn-repo-"));
+  const root = join(parent, "repo"); mkdirSync(root);
+  const git = (...args: string[]) => { const r = spawnSync("git", ["-C", root, ...args], { encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); };
+  git("init"); git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--allow-empty", "-m", "Initial");
+  const { h, calls } = fakeHerdr();
+  const result = spawn({ agent: "claude", cwd: root }, h);
+  assert.notEqual(result.cwd, root);
+  assert.match(result.branch!, /^companion\/mina-/);
+  const launch = calls.find(([cmd, args]) => cmd === "hc" && args[0] === "run")!;
+  assert.equal(launch[1][launch[1].indexOf("--cwd")+1], result.cwd);
+  assert.equal(readSpawn("t2")!.worktree, result.worktree);
+  const labels = calls.find(([cmd, args]) => cmd === "hc" && args[0] === "label")![1];
+  assert.ok(labels.includes(`companion.worktree=${result.worktree}`));
+  release("t2", h); assert.ok(existsSync(result.worktree!));
+});
+
+test("worktree random selection prefers absent characters and permits repeats only for a full roster", () => {
+  const others = ROSTER.filter(c => c.id !== "mina").map(c => c.id);
+  assert.equal(pickWorktreeCharacter(others).id, "mina");
+  assert.ok(ROSTER.includes(pickWorktreeCharacter(ROSTER.map(c => c.id))));
+});
+
+test("add to worktree scopes assignment to that checkout and preserves backend and folder", () => {
+  const members = ROSTER.filter(c => c.id !== "mina").map((c, i) => ({ address: `t${i + 1}`, state: "live", cwd: process.cwd(), labels: { "companion.character": c.id, "companion.agent": "codex", "companion.worktree": process.cwd() } }));
+  members.push({ address: "t99", state: "live", cwd: "/private/tmp", labels: { "companion.character": "mina", "companion.agent": "claude", "companion.worktree": "/private/tmp" } });
+  const { h, calls } = fakeHerdr(members);
+  const added = addToWorktree("t1", h);
+  assert.equal(added.character.id, "mina");
+  assert.equal(added.cwd, process.cwd());
+  assert.equal(readSpawn("t2")!.agent, "codex");
+  const launch = calls.find(([cmd, args]) => cmd === "hc" && args[0] === "run")!;
+  assert.equal(launch[1][launch[1].indexOf("--cwd")+1], process.cwd());
+  assert.throws(() => addToWorktree("missing", h), /live local/);
+});
+
+
+test("shared instructions persist and each backend snapshots them at launch", () => {
+  const file = paths.instructions();
+  mkdirSync(join(process.env.HERDR_APP_HOME!, "companion"), { recursive: true });
+  const ctx = { character: ROSTER[0], spawn: "shared", extra: [], tap: ["/n", "/c", "tap"] };
+  const promptOf = (agent: any) => {
+    const argv = agent.launch(ctx).argv;
+    return agent.id === "claude" ? argv[argv.indexOf("--append-system-prompt") + 1] : JSON.parse(argv.find((x: string) => x.startsWith("developer_instructions=")).split("=").slice(1).join("="));
+  };
+  for (const agent of [claude, codex]) assert.equal(promptOf(agent), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS);
+  const rules = 'Commit after every significant work item.\nLiteral text: `code`, $HOME, "quotes".';
+  writeFileSync(file, rules);
+  const snapshots = [claude, codex].map(promptOf);
+  for (const prompt of snapshots) { assert.ok(prompt.includes(rules)); assert.ok(prompt.includes(VOICE_ONLY_CLAUSE)); }
+  writeFileSync(file, "Updated shared rules.");
+  for (const agent of [claude, codex]) assert.ok(promptOf(agent).endsWith("Updated shared rules."));
+  assert.ok(snapshots.every(prompt => prompt.includes(rules)), "running sessions keep their launch snapshot");
+  gc(new Set(), 0, Date.now() + 1000);
+  assert.equal(readFileSync(file, "utf8"), "Updated shared rules.", "session cleanup preserves shared instructions");
+  writeFileSync(file, " ");
+  assert.equal(promptOf(codex), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS, "empty instructions disable the shared rules");
+  writeFileSync(file, "x".repeat(32001));
+  assert.throws(() => promptOf(codex), /32,000/);
+});
+
+
+test("project plus creates a randomly named sibling from main HEAD and preserves the backend", async () => {
+  const {prepareWorkspace} = await import('../src/worktrees.ts');
+  const parent = mkdtempSync(join(tmpdir(),"companion-project-add-")), root = join(parent,"repo"); mkdirSync(root);
+  const git = (cwd:string,...args:string[]) => { const r = spawnSync("git",["-C",cwd,...args],{encoding:"utf8"}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
+  git(root,"init"); git(root,"config","user.name","Test"); git(root,"config","user.email","test@example.com");
+  writeFileSync(join(root,'base.txt'),'main'); git(root,'add','.'); git(root,'commit','-m','Initial');
+  const sibling = prepareWorkspace(root,'soleil','existing');
+  writeFileSync(join(sibling.cwd,'base.txt'),'sibling'); git(sibling.cwd,'commit','-am','Sibling only');
+  const members = [{address:'t1',state:'live',cwd:sibling.cwd,labels:{'companion.character':'soleil','companion.agent':'codex','companion.spawn':'original'}}];
+  const {h,calls} = fakeHerdr(members);
+  assert.throws(()=>addProjectWorktree('t1','stale',h),/changed/);
+  const added = addProjectWorktree('t1','original',h);
+  assert.ok(ROSTER.some(c=>c.id===added.character.id));
+  assert.match(added.branch!,new RegExp('^companion/'+added.character.id+'-[a-f0-9]{8}$'));
+  assert.notEqual(added.worktree,sibling.worktree);
+  assert.equal(readFileSync(join(added.cwd,'base.txt'),'utf8'),'main');
+  assert.equal(readFileSync(join(sibling.cwd,'base.txt'),'utf8'),'sibling');
+  assert.equal(readSpawn('t2')!.agent,'codex');
+  const launch = calls.find(([cmd,args])=>cmd==='hc'&&args[0]==='run')!;
+  assert.equal(launch[1][launch[1].indexOf('--cwd')+1],added.worktree);
+  members[0].cwd = parent;
+  assert.throws(()=>addProjectWorktree('t1','original',h),/Git project/);
+});
+
+
+test("dismiss stops only the selected session, archives chat and preserves its worktree", () => {
+  const cwd = mkdtempSync(join(tmpdir(),'dismiss-checkout-')); writeFileSync(join(cwd,'uncommitted.txt'),'keep');
+  writeSpawn({terminal:'t7',spawn:'s1',character:'mina',agent:'codex',cwd,ts:1,modPane:'chat7'});
+  appendMessage({...rec(1,'s1'),terminal:'t7'});
+  const original = readFileSync(paths.messages('t7'),'utf8');
+  let target = {address:'t7',state:'live',labels:{'companion.character':'mina','companion.spawn':'s1'}};
+  const stops:string[] = [], closed:string[] = [];
+  const h:any = {terminal:()=>target,paneOf:()=>({pane:'terminal7'}),stop:(t:string)=>{stops.push(t);target.state='finished';},label:()=>{},do:(_cmd:string,args:any)=>closed.push(args.pane)};
+  assert.throws(()=>dismiss('t7','stale',h),/changed/); assert.deepEqual(stops,[]);
+  const result = dismiss('t7','s1',h);
+  assert.deepEqual(stops,['t7']); assert.deepEqual(closed,['terminal7','chat7']);
+  assert.equal(readFileSync(join(cwd,'uncommitted.txt'),'utf8'),'keep');
+  assert.equal(readFileSync(result.history!,'utf8'),original); assert.equal(readSpawn('t7'),null);
+  gc(new Set(),0,Date.now()+100000); assert.equal(readFileSync(result.history!,'utf8'),original);
+});
+
+test("dismiss failure and terminal reuse preserve session state", () => {
+  writeSpawn({terminal:'t7',spawn:'s1',character:'mina',agent:'codex',cwd:'/tmp',ts:1});
+  const target = {address:'t7',state:'live',labels:{'companion.character':'mina','companion.spawn':'s1'}};
+  const h:any = {terminal:()=>target,paneOf:()=>null,stop:()=>{throw new Error('Stop failed');}};
+  assert.throws(()=>dismiss('remote/t7','s1',h),/local/);
+  assert.throws(()=>dismiss('t7','s1',h),/Stop failed/); assert.ok(readSpawn('t7'));
+  h.stop = ()=>{target.state='finished';target.labels['companion.spawn']='replacement';};
+  assert.throws(()=>dismiss('t7','s1',h),/session changed/); assert.ok(readSpawn('t7'));
+});
+
+
+test("pane cleanup tolerates only the exact already-closed response", () => {
+  const missing = new Herdr(()=>({code:1,stdout:JSON.stringify({error:'no pane "gone"'}),stderr:''}));
+  assert.doesNotThrow(()=>closePane(missing,'gone'));
+  assert.throws(()=>closePane(missing,'different'),/no pane/);
+  const broken = new Herdr(()=>({code:1,stdout:'',stderr:'connection refused'}));
+  assert.throws(()=>closePane(broken,'gone'),/connection refused/);
+});
+
+test("dismiss succeeds when Herdr auto-closes both panes while stopping the agent", () => {
+  writeSpawn({terminal:'t7',spawn:'s1',character:'mina',agent:'codex',cwd:'/tmp',ts:1,modPane:'chat7'});
+  let state='live';
+  const h:any = {terminal:()=>({state,labels:{'companion.character':'mina','companion.spawn':'s1'}}),paneOf:()=>({pane:'terminal7'}),stop:()=>{state='finished';},label:()=>{},do:(_cmd:string,args:any)=>{throw new HerdrError('herdr-app do pane.close: no pane '+JSON.stringify(args.pane));}};
+  assert.deepEqual(dismiss('t7','s1',h).warnings,[]);
+  assert.equal(readSpawn('t7'),null);
+});

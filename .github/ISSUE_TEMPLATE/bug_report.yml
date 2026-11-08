@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem in the preview
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Please redact private paths, project names, messages, and credentials. Do not upload raw session logs."
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS/architecture, Node, Herdr, herdr-core, Claude or Codex versions, and release/commit.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics or screenshot
+      description: Relevant waifu doctor output or Herdr render error; review before sharing.

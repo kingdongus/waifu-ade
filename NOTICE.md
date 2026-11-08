@@ -1,0 +1,25 @@
+# Creation and third-party notices
+
+The project's custom code, character descriptions, portraits, walking sprites,
+biome scenery, and UI artwork were generated with AI tools and iterated under
+human direction. The project owner has identified these as AI-generated work.
+This statement describes the creation process; it is not an independent audit
+of training data or a claim of affiliation with depicted characters.
+
+The project is offered under the [MIT license](LICENSE), including its generated
+artwork to the extent the contributors can license it. Existing third-party
+notices remain applicable:
+
+- The bundled Jersey 15, DotGothic16, Pixelify Sans, and Rubik Microbe fonts are
+  third-party Google Fonts releases under SIL Open Font License 1.1. Their
+  original notices are preserved in [the fonts directory](mod/companion/fonts/README.md).
+- PxPlus IBM VGA 8x16 is referenced from Herdr; its font file is not bundled here.
+- `reference/` contains Herdr API declarations/schema for interoperability;
+  these are upstream reference material, not AI-generated artwork or an
+  assertion of ownership of Herdr. See [the reference notes](reference/README.md).
+- Node.js development dependencies retain their own licenses. `node_modules`
+  is not included in the repository or source release.
+
+Herdr, Claude Code, Codex, and character/franchise names remain associated with
+their respective owners. This is an independent community project. The project
+license does not grant third-party trademark or character rights.

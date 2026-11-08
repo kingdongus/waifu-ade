@@ -1,0 +1,347 @@
+{
+  "id": "Maurice",
+  "group": "Expanded cast",
+  "description": "Tiny ordinary red ladybug",
+  "atlas": "maurice_walk_4x4_16.png",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "imageWidth": 64,
+  "imageHeight": 64,
+  "columns": 4,
+  "rows": 4,
+  "alpha": "RGBA transparent (0 or 255)",
+  "layout": "strict grid; zero spacing, zero margin, zero gutters",
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 155,
+  "filtering": "nearest-neighbor / pixelated",
+  "anchor": {
+    "x": 8,
+    "y": 15
+  },
+  "frames": [
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 0,
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 1,
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 2,
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 3,
+      "x": 48,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 0,
+      "x": 0,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 1,
+      "x": 16,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 2,
+      "x": 32,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 3,
+      "x": 48,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 0,
+      "x": 0,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 1,
+      "x": 16,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 2,
+      "x": 32,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 3,
+      "x": 48,
+      "y": 32,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 0,
+      "x": 0,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 1,
+      "x": 16,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 2,
+      "x": 32,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 3,
+      "x": 48,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    }
+  ],
+  "pixelBounds": [
+    {
+      "direction": "down",
+      "frame": 0,
+      "bounds": [
+        3,
+        2,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 1,
+      "bounds": [
+        3,
+        2,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 2,
+      "bounds": [
+        3,
+        2,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 3,
+      "bounds": [
+        3,
+        2,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 0,
+      "bounds": [
+        2,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 1,
+      "bounds": [
+        2,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 2,
+      "bounds": [
+        2,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 3,
+      "bounds": [
+        2,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 0,
+      "bounds": [
+        3,
+        5,
+        14,
+        15
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 1,
+      "bounds": [
+        3,
+        5,
+        14,
+        15
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 2,
+      "bounds": [
+        3,
+        5,
+        14,
+        15
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 3,
+      "bounds": [
+        3,
+        5,
+        14,
+        15
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 0,
+      "bounds": [
+        3,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 1,
+      "bounds": [
+        3,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 2,
+      "bounds": [
+        3,
+        5,
+        13,
+        15
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 3,
+      "bounds": [
+        3,
+        5,
+        13,
+        15
+      ]
+    }
+  ],
+  "uniqueFramesByDirection": {
+    "down": 3,
+    "left": 3,
+    "right": 3,
+    "up": 3
+  }
+}

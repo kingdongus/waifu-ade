@@ -1,0 +1,200 @@
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { spawn as child, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { attempt, parseEstimate, dismissQuest, editBoard, failQuest, failSessionQuests, failWorktreeQuests, postQuest, preference, questById, readBoard, reserveQuest, updateAttempt } from "../src/quest-board.ts";
+import { boardSnapshot, questCLI, performQuest, postFromSession, questGate, reportQuest } from "../src/quest-runner.ts";
+import { Herdr, type HcTerminal } from "../src/herdr.ts";
+import { LABEL, CLI_ENTRY } from "../src/paths.ts";
+import { readSpawn, writeSpawn, gc } from "../src/store.ts";
+import { claude } from "../src/adapters/claude.ts";
+import { codex } from "../src/adapters/codex.ts";
+import { ROSTER } from "../src/roster/characters.ts";
+import { prepareWorkspace } from "../src/worktrees.ts";
+
+beforeEach(() => {
+  process.env.HOME = mkdtempSync(join(tmpdir(), "quest-home-"));
+  process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "quest-state-"));
+  process.env.HERDR_APP_HOME = mkdtempSync(join(tmpdir(), "quest-app-"));
+  process.env.HC_TERMINAL_ID = "t1";
+});
+function post(project = process.env.HOME!) { return postQuest({ effort:2, impact:4, title: "Fix the thing", summary: "Reproduce and fix the unrelated bug", details: "Steps\n1. Open", project, agent: "claude", author: "soleil" }); }
+function active() {
+  const q = post(), reserved = reserveQuest(q.id, q.revision, "mina"), a = attempt(reserved)!;
+  mkdirSync(a.worktree, { recursive: true });
+  updateAttempt(q.id, a.id, (q, a) => { q.state = "active"; a.terminal = "t1"; a.ready = true; a.claimed = true; });
+  writeSpawn({ terminal: "t1", spawn: a.spawn, character: "mina", agent: "claude", cwd: a.worktree, worktree: a.worktree, ts: Date.now() });
+  const terminal: HcTerminal = { address: "t1", state: "live", labels: { [LABEL.spawn]: a.spawn, [LABEL.character]: "mina" } };
+  return { q: questById(q.id), a, terminal, h: new Herdr((_cmd, args) => ({ code: 0, stderr: "", stdout: JSON.stringify(args[0] === "ls" ? [terminal] : terminal) })) };
+}
+function node(code: string) {
+  return new Promise<{code:number|null;stdout:string;stderr:string}>(resolve => {
+    const p = child(process.execPath, ["--disable-warning=ExperimentalWarning", "--input-type=module", "-e", code], { env: process.env });
+    let stdout = "", stderr = ""; p.stdout.on("data", b => stdout += b); p.stderr.on("data", b => stderr += b);
+    p.on("exit", code => resolve({ code, stdout, stderr }));
+  });
+}
+const modulePath = resolve("src/quest-board.ts");
+test("concurrent posting and accepting preserve all entries and reserve exactly one attempt", async () => {
+  const results = await Promise.all(Array.from({ length: 8 }, (_, i) => node(`import {postQuest} from ${JSON.stringify(modulePath)};postQuest({effort:'unknown',impact:3,title:'${i}',summary:'task',details:'',project:'/repo',agent:'codex',author:'mina'});`)));
+  for (const r of results) assert.equal(r.code, 0, r.stderr);
+  assert.equal(readBoard().quests.length, 8);
+  const q = readBoard().quests[0];
+  const accepts = await Promise.all([1, 2].map(() => node(`import {reserveQuest} from ${JSON.stringify(modulePath)};reserveQuest('${q.id}',1,'mina');`)));
+  assert.deepEqual(accepts.map(r => r.code).sort(), [0, 1]);
+  assert.equal(questById(q.id).attempts.length, 1);
+});
+test("preference persistence is independent of action revisions; dismissal fences late callbacks", () => {
+  const q = post(); preference(q.id, false); preference("board", true);
+  assert.equal(questById(q.id).revision, q.revision);
+  assert.equal(readBoard().preferences.board, true);
+  for(const state of ["open","starting","active","failed","completed"]){preference(`state-${state}`,true);assert.equal(readBoard().preferences[`state-${state}`],true);}
+  assert.throws(()=>preference("state-invalid",true),/Invalid quest preference/);
+  const reserved = reserveQuest(q.id, q.revision, "mina"), a = attempt(reserved)!;
+  dismissQuest(q.id, reserved.revision);
+  assert.equal(updateAttempt(q.id, a.id, q => { q.state = "completed"; }), false);
+  assert.equal(boardSnapshot().quests.length, 0);
+  assert.ok(readBoard().quests[0].dismissed);
+});
+test("only assigned session can complete; completed survives teardown and duplicate report", () => {
+  const { q, a, h } = active();
+  process.env.HC_TERMINAL_ID = "t2";
+  assert.throws(() => reportQuest(q.id, a.id, "done", true, h), /assigned/);
+  process.env.HC_TERMINAL_ID = "t1";
+  assert.throws(() => reportQuest(q.id, "old-token", "done", true, h), /assigned/);
+  assert.equal(reportQuest(q.id, a.id, "Fixed and tested", true, h).state, "completed");
+  failSessionQuests("t1", a.spawn, "stopped"); failWorktreeQuests(a.worktree);
+  assert.equal(reportQuest(q.id, a.id, "retry", true, h).reason, "Fixed and tested");
+  assert.equal(questById(q.id).state, "completed");
+});
+test("restart rejects stale completion and stale failure; GC leaves the board intact", () => {
+  const { q, a, h } = active();
+  failSessionQuests("t1", a.spawn, "stopped");
+  const next = reserveQuest(q.id, questById(q.id).revision, "pepe");
+  assert.notEqual(attempt(next)?.worktree, a.worktree);
+  assert.equal(failQuest(q.id, a.id, "late error"), false);
+  assert.throws(() => reportQuest(q.id, a.id, "late result", true, h), /assigned/);
+  gc(new Set(), 0, Date.now() + 10);
+  assert.equal(questById(q.id).state, "starting");
+});
+test("reconciliation distinguishes unavailable Herdr from stopped sessions and deleted worktrees", () => {
+  const { q, a, terminal, h } = active();
+  const outage = new Herdr(() => ({code:1,stdout:"",stderr:"offline"}));
+  assert.match(boardSnapshot(outage).warning, /unavailable/);
+  assert.equal(questById(q.id).state, "active");
+  terminal.state = "finished";
+  assert.equal(boardSnapshot(h).quests[0].state, "failed");
+  const second = active(); rmSync(second.a.worktree, { recursive: true });
+  boardSnapshot(outage);
+  assert.equal(questById(second.q.id).state, "failed");
+  assert.ok(existsSync(a.worktree), "failure does not delete retained work");
+});
+test("callbacks observed before completion cannot overwrite it", () => {
+  const {q,a,h} = active();
+  reportQuest(q.id,a.id,"done",true,h);
+  assert.equal(failQuest(q.id,a.id,"late reconciliation"),false);
+});
+test("both adapters preserve a literal multiline initial task as one argument", () => {
+  const initialTask = 'Task: --help\n$HOME $(touch nope) `echo hi` "quotes" ♡';
+  for (const adapter of [claude, codex]) {
+    const launch = adapter.launch({character:ROSTER[0],spawn:"task",extra:[],tap:["node","tap"],initialTask});
+    assert.equal(launch.argv.at(-1),initialTask);
+    assert.ok(launch.argv.some(s => s.includes("Quest board:")), "quest guidance accompanies the persona");
+  }
+});
+function git(cwd: string, ...args: string[]) {
+  const r = spawnSync("git",["-C",cwd,...args],{encoding:"utf8"}); assert.equal(r.status,0,r.stderr); return r.stdout.trim();
+}
+function repo() {
+  const dir = join(process.env.HOME!,"project"); mkdirSync(dir);
+  git(dir,"init"); git(dir,"config","user.email","test@example.com");git(dir,"config","user.name","Test");
+  writeFileSync(join(dir,"file"),"main");git(dir,"add",".");git(dir,"commit","-m","init"); return realpathSync(dir);
+}
+function launchFixture(lostResponse = false) {
+  const project = repo(); const bin = join(process.env.HOME!,".local/bin");mkdirSync(bin,{recursive:true});writeFileSync(join(bin,"claude"),"");
+  const q = post(project), reserved = reserveQuest(q.id,q.revision,"mina"), a = attempt(reserved)!;
+  let launches = 0; let argv: string[] = [];
+  const labels: Record<string,string> = {};
+  const h = new Herdr((cmd,args) => {
+    let result: any = {};
+    if (cmd === "hc" && args[0] === "ls") result = [];
+    if (cmd === "hc" && args[0] === "label") for (const pair of args.slice(2,-1)) { const i = pair.indexOf("="); labels[pair.slice(0,i)] = pair.slice(i+1); }
+    if (cmd === "herdr-app" && args[0] === "ls") result = {spaces:[]};
+    if (cmd === "hc" && args[0] === "run") {
+      launches++; argv = args.slice(args.indexOf("--")+1);
+      assert.equal(args[args.indexOf("--cwd")+1],a.worktree);
+      assert.equal(readSpawn("t1"),null,"no agent can run before initialization");
+      updateAttempt(q.id,a.id,(_q,a)=>{a.terminal="t1";});
+      if (lostResponse) return {code:1,stdout:"",stderr:"lost reply"};
+      result={address:"t1"};
+    }
+    if (cmd === "herdr-app" && args[1] === "pane.split") result={pane:"mod1"};
+    return {code:0,stdout:JSON.stringify(result),stderr:""};
+  });
+  return {project,q,a,h,get launches(){return launches;},get argv(){return argv;}};
+}
+test("gated launch initializes identity and logs before ready, including lost launch response", () => {
+  for (const lost of [false,true]) {
+    if (lost) { process.env.HOME = mkdtempSync(join(tmpdir(),"quest-lost-")); process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(),"quest-state-")); }
+    const f=launchFixture(lost); writeFileSync(join(f.project,"file"),"dirty");
+    performQuest(f.q.id,f.a.id,f.h);
+    const q=questById(f.q.id),a=attempt(q)!;
+    assert.match(a.name,/^quest-fix-the-thing-[a-f0-9]{8}$/);
+    assert.equal(git(a.worktree,"branch","--show-current"),`companion/${a.name}`);
+    assert.equal(q.state,"starting",q.reason); assert.equal(a.ready,true);assert.equal(readSpawn("t1")?.spawn,a.spawn);assert.equal(readSpawn("t1")?.character,"mina");
+    assert.equal(f.launches,1);assert.deepEqual(f.argv.slice(3,7),["quest","gate",q.id,a.id]);
+    assert.equal(readFileSync(join(a.worktree,"file"),"utf8"),"main");assert.equal(readFileSync(join(f.project,"file"),"utf8"),"dirty");
+  }
+});
+test("post from sibling worktree resolves canonical main project", () => {
+  const root=repo(),sibling=prepareWorkspace(root,"soleil","sibling");
+  writeSpawn({terminal:"t1",character:"soleil",agent:"claude",spawn:"source",cwd:sibling.cwd,worktree:sibling.worktree,ts:Date.now()});
+  const h=new Herdr(()=>({code:0,stderr:"",stdout:JSON.stringify({state:"live",labels:{[LABEL.spawn]:"source"}})}));
+  assert.equal(postFromSession("title","summary","",2,4,h).project,root);
+});
+test("gate never starts a dismissed attempt and reports child exit despite live terminal", () => {
+  const f=launchFixture();performQuest(f.q.id,f.a.id,f.h);
+  const output=join(process.env.HOME!,"ran");
+  const command=[process.execPath,"-e",`require('fs').writeFileSync(${JSON.stringify(output)},'ran')`];
+  assert.equal(questGate(f.q.id,f.a.id,command),0);
+  assert.ok(existsSync(output));assert.equal(questById(f.q.id).state,"failed");
+  const q=reserveQuest(f.q.id,questById(f.q.id).revision,"pepe"),a=attempt(q)!;
+  dismissQuest(q.id,q.revision); rmSync(output);
+  assert.equal(questGate(q.id,a.id,command),1);assert.ok(!existsSync(output));
+});
+test("a killed launcher releases its transaction without a stale lock", async () => {
+  post();
+  const r=await node(`import {editBoard} from ${JSON.stringify(modulePath)};editBoard(b=>{b.quests=[];process.kill(process.pid,'SIGKILL')});`);
+  assert.notEqual(r.code,0); assert.equal(readBoard().quests.length,1);
+  assert.equal(post().state,"open");
+});
+
+
+test("quest assignment honors explicit characters and validates selection before reserving", () => {
+  const q=post();
+  assert.throws(()=>reserveQuest(q.id,q.revision,"unknown-character"),/Unknown quest character/);
+  assert.equal(questById(q.id).state,"open");
+  assert.equal(questById(q.id).attempts.length,0);
+  const chosen=reserveQuest(q.id,q.revision,"gilgamesh");assert.equal(attempt(chosen)?.character,"gilgamesh");
+  const other=post(),random=reserveQuest(other.id,other.revision);
+  assert.ok(ROSTER.some(c=>c.id===attempt(random)?.character));
+});
+
+
+test("quest posts require explicit bounded estimates and preserve unknown", () => {
+ for(const value of [undefined,null,0,6,-1,1.5,"", "3.5", "6", "maybe"]){
+   assert.throws(()=>parseEstimate(value,"Effort"),/required/);
+ }
+ for(const value of [1,2,3,4,5]) assert.equal(parseEstimate(String(value),"Impact"),value);
+ assert.equal(parseEstimate("unknown","Impact"),"unknown");
+ assert.throws(()=>questCLI(["post","--title","Task","--summary","Something"]),/Effort is required/);
+ const input={title:"Task",summary:"Something",details:"",project:process.env.HOME!,agent:"claude",author:"mina"};
+ assert.throws(()=>postQuest(input as any),/Effort is required/);
+ assert.throws(()=>postQuest({...input,effort:2} as any),/Impact is required/);
+ const q=postQuest({...input,effort:"unknown",impact:5});
+ assert.equal(questById(q.id).effort,"unknown");assert.equal(questById(q.id).impact,5);
+ editBoard(b=>{delete (b.quests[0] as any).effort;delete (b.quests[0] as any).impact;});
+ const old=boardSnapshot().quests[0];assert.equal(old.effort,"unknown");assert.equal(old.impact,"unknown");
+});

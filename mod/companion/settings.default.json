@@ -1,0 +1,18 @@
+{
+  "chars_per_second": 45,
+  "font_override": null,
+  "text_size_override": null,
+  "portrait_px": 192,
+  "stage_directions": true,
+  "auto_close": true,
+  "linger_done_ms": 8000,
+  "max_type_ms": 4000,
+  "state_dir": null,
+  "text_scale": 1,
+  "line_height": 1.45,
+  "max_columns": 90,
+  "small_portrait_px": 96,
+  "terminal": "auto",
+  "effects": true,
+  "effect_seconds": 8
+}

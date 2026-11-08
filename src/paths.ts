@@ -1,0 +1,69 @@
+import { homedir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** The repo (or installed copy) this CLI runs from. */
+export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+export const CLI_ENTRY = join(REPO, "src/cli.ts");
+export const MOD_SOURCE = join(REPO, "mod/companion");
+
+export const MOD_NAME = "companion";
+export const LABEL = {
+  character: "companion.character",
+  spawn: "companion.spawn",
+  agent: "companion.agent",
+  worktree: "companion.worktree",
+  project: "companion.project",
+  branch: "companion.branch",
+} as const;
+
+export function home(): string {
+  return process.env.HOME || homedir();
+}
+
+/** Herdr's app folder (layouts, mods). */
+export function appHome(): string {
+  return process.env.HERDR_APP_HOME || join(home(), ".config/herdr-app");
+}
+
+/** Where companion state lives. Outside the mod folder: Herdr reloads a mod whenever a file in it changes. */
+export function stateDir(): string {
+  if (process.env.COMPANION_STATE_DIR) return process.env.COMPANION_STATE_DIR;
+  const xdg = process.env.XDG_STATE_HOME || join(home(), ".local/state");
+  return join(xdg, "herdr-companion");
+}
+
+/** A terminal address as a file name ("vps/t7" → "vps__t7"). */
+export function fileKey(terminal: string): string {
+  if (!/^[A-Za-z0-9_./-]{1,64}$/.test(terminal) || terminal.includes("..")) throw new Error(`bad terminal address ${JSON.stringify(terminal)}`);
+  return terminal.replaceAll("/", "__");
+}
+
+export const paths = {
+  instructions: () => join(appHome(), "companion", "instructions.md"),
+  messages: (t: string) => join(stateDir(), "messages", `${fileKey(t)}.jsonl`),
+  quests: (t: string) => join(stateDir(), "quests", `${fileKey(t)}.json`),
+  vitals: (t: string) => join(stateDir(), "vitals", `${fileKey(t)}.json`),
+  statusForward: (spawn: string) => join(stateDir(), "settings", `${fileKey(spawn)}.statusline.json`),
+  subagents: (t: string) => join(stateDir(), "subagents", `${fileKey(t)}.json`),
+  status: (t: string) => join(stateDir(), "status", `${fileKey(t)}.json`),
+  spawn: (t: string) => join(stateDir(), "spawns", `${fileKey(t)}.json`),
+  /** A permission request waiting for an answer in the chat (one per terminal). */
+  ask: (t: string) => join(stateDir(), "asks", `${fileKey(t)}.json`),
+  /** The chat's answer to a permission request, by request id. */
+  answer: (id: string) => join(stateDir(), "answers", `${id.replace(/[^A-Za-z0-9_-]/g, "_")}.json`),
+  /** Written by an open companion box every 2 s: someone can answer in the chat. */
+  alive: (t: string) => join(stateDir(), "alive", `${fileKey(t)}`),
+  /** Claude MessageDisplay flushes that aren't final yet. */
+  spool: (t: string) => join(stateDir(), "spool", `${fileKey(t)}.jsonl`),
+  settings: (spawnId: string) => join(stateDir(), "settings", `${spawnId}.json`),
+  log: () => join(stateDir(), "tap.log"),
+};
+
+/** The shell fast path for Claude's MessageDisplay hook. */
+export const MD_HOOK = join(REPO, "bin/companion-md");
+
+/** The node + entry point that hooks call back into, independent of PATH. */
+export function tapCommand(): string[] {
+  return [process.execPath, "--disable-warning=ExperimentalWarning", CLI_ENTRY, "tap"];
+}

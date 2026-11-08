@@ -1,0 +1,26 @@
+{
+  "name": "herdr-companions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An RPG companion Hub for Claude Code and Codex in Herdr, with floating biome islands, worktrees, and quests.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "waifu": "bin/waifu"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=20000 --disable-warning=ExperimentalWarning test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "sprites": "node --disable-warning=ExperimentalWarning scripts/build-sprites.ts",
+    "check": "npm run typecheck && npm test",
+    "walks": "node --disable-warning=ExperimentalWarning scripts/build-walks.ts",
+    "check:assets": "npm run -s sprites -- --check && npm run -s walks -- --check && node scripts/build-biome-variants.ts --check"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,185 @@
+import { openChatTab } from "./views.ts";
+import { spawn as spawnProcess, spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { attempt, parseEstimate, dismissQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
+import { spawn } from "./commands.ts";
+import { Herdr, findBin } from "./herdr.ts";
+import { CLI_ENTRY, LABEL } from "./paths.ts";
+import { readSpawn } from "./store.ts";
+import { prepareWorkspace } from "./worktrees.ts";
+
+export const QUEST_HELP = `Quest board — shared tasks for later, separate from your current task.
+  waifu quest post --title "Short title" --summary "Actionable summary" --effort <1-5|unknown> --impact <1-5|unknown> [--details-file FILE]
+  waifu quest list
+  waifu quest complete QUEST ATTEMPT "What changed and how you verified it"
+  waifu quest fail QUEST ATTEMPT "Why the task cannot continue"
+Both estimates are required. Effort: 1 trivial, 5 major. Impact: 1 small benefit, 5 major benefit.
+Use unknown explicitly when you cannot estimate.
+Post from a local companion terminal. Findings should be actionable, relevant to the project,
+and outside the current task. Check the board for duplicates. Subagents report to their parent.
+Accept/Restart in the board launches the selected companion (Random by default) in a new worktree at the main project HEAD.
+Completion is explicit: finishing a reply does not complete a quest. Dismiss removes only the
+board entry; an already running companion keeps working. Failed worktrees are retained.
+`;
+
+const prefix = () => [process.execPath, "--disable-warning=ExperimentalWarning", CLI_ENTRY, "quest"];
+function sameAttempt(id: string, token: string) {
+  const q = questById(id);
+  if (!unfinished(q) || attempt(q)?.id !== token) throw new Error("Quest attempt is no longer active.");
+  return q;
+}
+export function postFromSession(title: string, summary: string, details: string, effort: unknown, impact: unknown, h = new Herdr()) {
+  const estimates = {effort:parseEstimate(effort,"Effort"),impact:parseEstimate(impact,"Impact")};
+  const terminal = process.env.HC_TERMINAL_ID || "";
+  if (!terminal || terminal.includes("/")) throw new Error("Post quests from a local companion terminal.");
+  const t = h.terminal(terminal), rec = readSpawn(terminal);
+  if (!rec || t.state !== "live" || t.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
+  const workspace = prepareWorkspace(rec.worktree || rec.cwd || "", "", "", false);
+  if (!workspace.project || !workspace.worktree) throw new Error("Quest worktrees require a Git project.");
+  return postQuest({ title, summary, details, ...estimates, project: workspace.project, agent: rec.agent, author: rec.character });
+}
+export function acceptQuest(id: string, revision: number, character = "random") {
+  const q = reserveQuest(id, revision, character), a = attempt(q)!;
+  try {
+    const child = spawnProcess(prefix()[0], [...prefix().slice(1), "perform", id, a.id], { detached: true, stdio: "ignore" });
+    child.on("error", e => failQuest(id, a.id, `Could not start quest launcher: ${e.message}`)); child.unref();
+  } catch (e) { failQuest(id, a.id, String(e)); throw e; }
+  return q;
+}
+export function questTask(q: Quest): string {
+  const a = attempt(q)!;
+  return `Quest assignment: ${q.title}\n\n${q.summary}\n\n${q.details}\n\nWork in this isolated worktree. Complete the task, verify it, and commit significant work. Do not merge or push unless instructed. If you need clarification, ask the user and wait; do not mark the quest complete.\nAfter the work is actually complete, run:\nwaifu quest complete ${q.id} ${a.id} "Brief outcome and verification"\nIf you cannot continue, run:\nwaifu quest fail ${q.id} ${a.id} "Reason"\nThese commands must run from your assigned companion session.`;
+}
+export function performQuest(id: string, token: string, h = new Herdr()) {
+  let ownsLaunch = false;
+  try {
+    const q = sameAttempt(id, token), a = attempt(q)!;
+    if (!updateAttempt(id, token, (_q, a) => {
+      if (a.pid) throw new Error("This attempt already has a launcher; it will not be launched twice.");
+      a.pid = process.pid;
+    })) return;
+    ownsLaunch = true;
+    spawn({ agent: q.agent, cwd: q.project, character: a.character, plannedSpawn: a.spawn, worktreeName: a.name,
+      initialTask: questTask(q), gate: {
+        argv: [...prefix(), "gate", id, token, "--"],
+        beforeLaunch: () => { sameAttempt(id, token); },
+        receipt: () => {
+          // A lost IPC response can still leave a gate waiting. Never create a second terminal.
+          const deadline = Date.now() + 2000;
+          do {
+            const receipt = attempt(sameAttempt(id, token))?.terminal;
+            if (receipt) return receipt;
+            Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+          } while (Date.now() < deadline);
+          return undefined;
+        },
+        ready: terminal => {
+          const ok = updateAttempt(id, token, (_q, current) => {
+            if (current.terminal && current.terminal !== terminal) throw new Error("Quest gate terminal does not match launch result.");
+            current.terminal = terminal; current.ready = true;
+          });
+          if (!ok) throw new Error("Quest was dismissed or restarted during launch.");
+        },
+      } }, h);
+  } catch (e) { if (ownsLaunch) failQuest(id, token, `${(e as Error).message}. Any created worktree was retained.`); }
+}
+/** Runs inside Herdr, before the agent. Keeps stdin/stdout attached to its terminal. */
+export function questGate(id: string, token: string, argv: string[]): number {
+  const terminal = process.env.HC_TERMINAL_ID || "";
+  if (!terminal || !argv.length) throw new Error("Quest gate requires a terminal and agent argv.");
+  if (!updateAttempt(id, token, (_q, a) => {
+    if (a.terminal && a.terminal !== terminal) throw new Error("Another terminal already owns this attempt.");
+    a.terminal = terminal; a.gatePid = process.pid;
+  })) return 1;
+  const deadline = Date.now() + 120000;
+  while (Date.now() < deadline) {
+    let q: Quest;
+    try { q = sameAttempt(id, token); } catch { return 1; }
+    const a = attempt(q)!;
+    if (a.ready) {
+      if (readSpawn(terminal)?.spawn !== a.spawn) { failQuest(id, token, "Quest session binding was lost before startup."); return 1; }
+      const claimed = updateAttempt(id, token, (q, a) => {
+        if (a.claimed || a.terminal !== terminal) throw new Error("Quest task was already delivered.");
+        a.claimed = true; q.state = "active";
+      });
+      if (!claimed) return 1;
+      // Terminal signals also reach the child. Keep its supervisor alive to record exit.
+      const ignore = () => {};
+      process.on("SIGINT", ignore); process.on("SIGTERM", ignore);
+      const result = spawnSync(findBin(argv[0]) || argv[0], argv.slice(1), { stdio: "inherit" });
+      process.off("SIGINT", ignore); process.off("SIGTERM", ignore);
+      failQuest(id, token, result.error ? `Agent launch failed: ${result.error.message}` : `Agent exited (${result.status ?? result.signal}) before reporting quest completion.`);
+      return result.status ?? 1;
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+  }
+  failQuest(id, token, "Quest startup timed out before session initialization. Worktree retained; Restart creates a fresh attempt.");
+  return 1;
+}
+export function reportQuest(id: string, token: string, result: string, completed: boolean, h = new Herdr()) {
+  const q = questById(id), a = attempt(q), terminal = process.env.HC_TERMINAL_ID;
+  if (!a || a.id !== token || !terminal || a.terminal !== terminal || readSpawn(terminal)?.spawn !== a.spawn) throw new Error("Only the assigned quest session can report this attempt.");
+  if (completed && q.state === "completed") return q; // Lost response retry.
+  if (q.state !== "active" || !a.claimed) throw new Error("Quest is not active.");
+  if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
+  const live = h.terminal(terminal);
+  if (live.state !== "live" || live.labels[LABEL.spawn] !== a.spawn || !existsSync(a.worktree)) throw new Error("Quest session or worktree is no longer live.");
+  if (!updateAttempt(id, token, q => { q.state = completed ? "completed" : "failed"; q.reason = result.trim(); })) throw new Error("Quest changed while reporting.");
+  return questById(id);
+}
+export function boardSnapshot(h = new Herdr()) {
+  let live: ReturnType<Herdr["terminals"]> | undefined, warning = "";
+  const before = readBoard();
+  if (before.quests.some(q => !q.dismissed && attempt(q))) {
+    try { live = h.terminals(); } catch { warning = "Herdr unavailable; keeping last quest states."; }
+  }
+  for (const q of before.quests) {
+    const a = attempt(q);
+    if (!unfinished(q) || !a) continue;
+    if (q.state === "active") {
+      let gateGone = false;
+      if (a.gatePid) { try { process.kill(a.gatePid, 0); } catch (e: any) { gateGone = e.code === "ESRCH"; } }
+      if (gateGone) failQuest(q.id, a.id, "Quest worker supervisor exited before completion.");
+      else if (!existsSync(a.worktree)) failQuest(q.id, a.id, "Worktree was deleted before completion.");
+      else if (live && (!live.some(t => t.address === a.terminal && t.state === "live") || live.some(t => t.address === a.terminal && LABEL.spawn in t.labels && t.labels[LABEL.spawn] !== a.spawn))) failQuest(q.id, a.id, "Assigned companion stopped or was replaced before completion.");
+    } else if (Date.now() - a.ts > 180000) {
+      // Invalidating the attempt also prevents a delayed gate from ever starting its agent.
+      failQuest(q.id, a.id, "Quest startup did not finish. Any created worktree was retained; Restart uses a new attempt.");
+    }
+  }
+  const b = readBoard();
+  return { preferences: b.preferences, warning, quests: b.quests.filter(q => !q.dismissed).map(q => {
+    const a = attempt(q), session = a && live?.find(t => t.address === a.terminal && t.state === "live" && t.labels[LABEL.spawn] === a.spawn);
+    return { ...q, effort:q.effort ?? "unknown", impact:q.impact ?? "unknown", attempts: undefined, attempt: a, canJump: Boolean(session), needsYou: session?.status?.state === "blocked" };
+  }) };
+}
+export function jumpQuest(id: string, h = new Herdr()) {
+  const a = attempt(questById(id));
+  if (!a?.terminal) throw new Error("Quest has no assigned session yet.");
+  const t = h.terminal(a.terminal);
+  if (t.state !== "live" || t.labels[LABEL.spawn] !== a.spawn) throw new Error("The quest session is no longer available.");
+  openChatTab(a.terminal,a.spawn,h);
+  return { focused: a.terminal };
+}
+export function questCLI(args: string[]): unknown {
+  const [cmd, id, arg, ...rest] = args;
+  if (!cmd || cmd === "help" || cmd === "--help") return { help: QUEST_HELP };
+  if (cmd === "list") return boardSnapshot();
+  if (cmd === "accept") return acceptQuest(id, Number(arg), rest[0] || "random");
+  if (cmd === "dismiss") return dismissQuest(id, Number(arg));
+  if (cmd === "preference") return preference(id, arg === "true");
+  if (cmd === "jump") return jumpQuest(id);
+  if (cmd === "perform") { performQuest(id, arg); return { done: true }; }
+  if (cmd === "gate") { process.exitCode = questGate(id, arg, rest[0] === "--" ? rest.slice(1) : rest); return undefined; }
+  if (cmd === "complete" || cmd === "fail") return reportQuest(id, arg, rest.join(" "), cmd === "complete");
+  if (cmd === "post") {
+    const fields: Record<string, string> = {};
+    for (let i = 1; i < args.length; i += 2) {
+      if (!["--title", "--summary", "--details-file", "--effort", "--impact"].includes(args[i]) || args[i + 1] === undefined) throw new Error(QUEST_HELP);
+      fields[args[i]] = args[i + 1];
+    }
+    const details = fields["--details-file"] ? readFileSync(fields["--details-file"], "utf8") : "";
+    return postFromSession(fields["--title"] || "", fields["--summary"] || "", details, fields["--effort"], fields["--impact"]);
+  }
+  throw new Error(QUEST_HELP);
+}

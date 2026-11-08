@@ -1,0 +1,5 @@
+#!/bin/sh
+# waifu CLI shim: runs src/cli.ts with Node 24+ (native TypeScript).
+self=$(readlink -f "$0" 2>/dev/null || echo "$0")
+root=$(cd "$(dirname "$self")/.." && pwd)
+exec node --disable-warning=ExperimentalWarning "$root/src/cli.ts" "$@"

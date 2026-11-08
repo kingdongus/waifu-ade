@@ -1,0 +1,28 @@
+#!/bin/sh
+# Claude Code MessageDisplay hook, fast path. Claude runs it on every flush of
+# assistant text and waits for it, so it must be quick: a non-final flush is
+# appended to the terminal's spool with no Node start; the final flush hands
+# the message to `companion tap claude say`, which joins the spooled pieces.
+#
+#   companion-md <spool-dir> <tap argv...>     (stdin: the hook's JSON)
+#
+# Debugging: `touch <spool-dir>/TRACE` logs one line per call to trace.log.
+spool_dir=$1
+shift
+input=$(cat)
+if [ -f "$spool_dir/TRACE" ]; then
+  printf '%s %s %s\n' "$(date +%T)" "${HC_TERMINAL_ID:-}" "$(printf '%s' "$input" | grep -o '"message_id":"[^"]*","index":[0-9]*,"final":[a-z]*')" >> "$spool_dir/trace.log"
+fi
+case "$input" in
+  *'"final":true'*)
+    # Not `printf | exec`: a pipeline runs exec in a subshell and the script would go on.
+    printf '%s' "$input" > "$spool_dir/.final.$$" 2>/dev/null || exit 0
+    "$@" < "$spool_dir/.final.$$"
+    rm -f "$spool_dir/.final.$$"
+    exit 0
+    ;;
+esac
+[ -n "${HC_TERMINAL_ID:-}" ] || exit 0
+key=$(printf '%s' "$HC_TERMINAL_ID" | sed 's#/#__#g')
+mkdir -p "$spool_dir" && printf '%s\n' "$input" >> "$spool_dir/$key.jsonl"
+exit 0

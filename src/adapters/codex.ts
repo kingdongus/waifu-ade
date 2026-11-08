@@ -1,0 +1,160 @@
+// Codex CLI: persona via -c developer_instructions, turns via the per-process
+// legacy `notify` program (-c notify=[...]), which receives
+// {"type":"agent-turn-complete","thread-id","turn-id","input-messages",
+//  "last-assistant-message"} as its last argument at the end of each turn.
+// The turn's separate messages (A, B, C) come from Codex's session file,
+// ~/.codex/sessions/YYYY/MM/DD/rollout-*-<thread-id>.jsonl, where each
+// assistant message carries its turn id. Codex has no per-message hook short
+// of a trusted ~/.codex/hooks.json, so Codex boxes appear at turn end.
+// --no-daemon keeps Codex's commands inside the hc terminal.
+//
+// `notify` is marked for removal upstream (codex-rs/hooks/src/legacy_notify.rs).
+// When it goes, switch to a Stop hook in ~/.codex/hooks.json (same payload
+// field, last_assistant_message), which the user trusts once via /hooks.
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { codexActivity, type ToolActivity } from "../activity.ts";
+import { home } from "../paths.ts";
+import { companionPrompt } from "../instructions.ts";
+import type { Adapter, Launch, LaunchContext, Said, TapInput, TapResult } from "./types.ts";
+
+/** A TOML value for `-c key=value`: JSON strings and arrays of strings are valid TOML. */
+export const toml = (v: string | string[]) => JSON.stringify(v);
+
+/**
+ * Codex runs internal turns (naming the thread) that also fire `notify`, with
+ * a JSON object as the "message": {"title":"Introduce yourself"}. Seen live
+ * with 0.165. Those are metadata, not something the companion says.
+ */
+export function isInternalTurn(text: string): boolean {
+  const s = text.trim();
+  if (!s.startsWith("{") || !s.endsWith("}")) return false;
+  try {
+    const o = JSON.parse(s);
+    return o !== null && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length > 0 && Object.keys(o).every((k) => ["title", "summary", "name"].includes(k));
+  } catch {
+    return false;
+  }
+}
+
+/** Recognize the observed background title request, not arbitrary JSON replies. */
+export function isTitleGeneration(prompt: string, reply: string): boolean {
+  if (!prompt.startsWith("Generate a concise, single-line task title of at most 36 characters and under five words where possible.") ||
+      !prompt.includes("Do not answer the request.\n\nUser prompt:\n")) return false;
+  try {
+    const value = JSON.parse(reply);
+    return value !== null && typeof value === "object" && Object.keys(value).length === 1 && typeof value.title === "string";
+  } catch { return false; }
+}
+
+/** The session file for a thread: newest date folders first. */
+export function findRollout(threadId: string, codexHome = process.env.CODEX_HOME || join(home(), ".codex")): string | null {
+  const root = join(codexHome, "sessions");
+  if (!threadId || !existsSync(root)) return null;
+  const desc = (dir: string) => { try { return readdirSync(dir).sort().reverse(); } catch { return []; } };
+  for (const y of desc(root))
+    for (const m of desc(join(root, y)))
+      for (const d of desc(join(root, y, m))) {
+        const dir = join(root, y, m, d);
+        const f = desc(dir).find((n) => n.endsWith(`${threadId}.jsonl`));
+        if (f) return join(dir, f);
+      }
+  return null;
+}
+
+/** Public messages for one turn. Internal reasoning and injected user context stay out. */
+export function turnContent(rollout: string, turnId: string): { messages: { id: string; text: string }[]; prompt?: string } {
+  const messages: { id: string; text: string }[] = [];
+  const prompts: string[] = [];
+  const seen = new Set<string>();
+  let activeTurn = "";
+  for (const line of rollout.split("\n")) {
+    let e: any;
+    try { e = JSON.parse(line); } catch { continue; }
+    const p = e?.payload;
+    if (e?.type === "event_msg" && p?.type === "task_started") activeTurn = p.turn_id ?? "";
+    if (e?.type === "turn_context") activeTurn = p?.turn_id ?? "";
+    if (e?.type !== "response_item" || p?.type !== "message") continue;
+    const meta = p.internal_chat_message_metadata_passthrough;
+    if ((meta?.turn_id ?? p.turn_id ?? activeTurn) !== turnId) continue;
+    if (p.role === "assistant") {
+      if (p.phase && !["commentary", "final", "final_answer"].includes(p.phase)) continue;
+      const text = (Array.isArray(p.content) ? p.content : [])
+        .filter((c: any) => ["output_text", "text"].includes(c?.type) && typeof c.text === "string")
+        .map((c: any) => c.text).join("\n");
+      const id = String(p.id ?? `${turnId}-${messages.length}`);
+      if (text.trim() && !seen.has(id)) { seen.add(id); messages.push({ id, text }); }
+    } else if (p.role === "user" && Array.isArray(meta?.content_item_kinds) && meta.content_item_kinds.includes("user.text")) {
+      const text = (p.content ?? []).filter((c: any, i: number) => meta.content_item_kinds[i] === "user.text" && typeof c.text === "string").map((c: any) => c.text).join("\n");
+      if (text.trim()) prompts.push(text);
+    }
+  }
+  return { messages, ...(prompts.length ? { prompt: prompts.join("\n") } : {}) };
+}
+export function turnMessages(rollout: string, turnId: string): { id: string; text: string }[] {
+  return turnContent(rollout, turnId).messages;
+}
+
+export const codex: Adapter = {
+  id: "codex",
+  program: "codex",
+
+  launch(ctx: LaunchContext): Launch {
+    const notify = [...ctx.tap, "codex", "notify", "--character", ctx.character.id, "--spawn", ctx.spawn];
+    return {
+      argv: [
+        "codex",
+        "--no-daemon",
+        "-c", `developer_instructions=${toml(companionPrompt(ctx.character))}`,
+        "-c", `notify=${toml(notify)}`,
+        ...ctx.extra,
+        ...(ctx.initialTask ? [ctx.initialTask] : []),
+      ],
+    };
+  },
+
+  tap({ event, stdin, args }: TapInput): TapResult {
+    // notify: the payload is the last argument. A hooks.json Stop hook (the
+    // fallback) sends {"last_assistant_message": ...} on stdin instead.
+    if (!["prompt", "notify", "stop"].includes(event)) return {};
+    const raw = event === "notify" ? args.at(-1) ?? "" : stdin;
+    let p: any;
+    try { p = JSON.parse(raw || "{}"); } catch { return {}; }
+    if (event === "notify" && p?.type && p.type !== "agent-turn-complete") return {};
+    if (event === "prompt") return {
+      status: "working",
+      ...(typeof p.prompt === "string" && p.prompt.trim() ? { you: { id: `you-${p.turn_id || Date.now()}`, text: p.prompt } } : {}),
+    };
+    const last = p?.["last-assistant-message"] ?? p?.last_assistant_message;
+
+    const turn = String(p?.["turn-id"] ?? p?.turn_id ?? "");
+    const thread = String(p?.["thread-id"] ?? p?.session_id ?? "");
+    // Legacy notify contains the session's accumulated inputs, not just this turn.
+    let prompt = Array.isArray(p?.["input-messages"]) ? p["input-messages"].filter((m: unknown) => typeof m === "string").at(-1) ?? "" : "";
+    if (!prompt && !turn && typeof last === "string" && isInternalTurn(last)) return {};
+
+    let activity: ToolActivity[] = [];
+    let messages: { id: string; text: string }[] = [];
+    const file = turn ? findRollout(thread) : null;
+    if (file) {
+      try { const rollout = readFileSync(file, "utf8");
+        const meta = JSON.parse(rollout.split("\n", 1)[0])?.payload;
+        if (meta?.thread_source === "subagent" || meta?.source?.subagent) return {};
+        activity = codexActivity(rollout, turn); const content = turnContent(rollout, turn); messages = content.messages; prompt = content.prompt ?? prompt; } catch { /* unreadable: fall back to the last message */ }
+    }
+    // Title generation also sends a turn id and synthetic input-messages, but
+    // has no public conversation turn in the rollout. Do not render or update
+    // status for this side task while the real reply is still running.
+    if (!messages.length && typeof last === "string" && isTitleGeneration(prompt, last)) return {};
+    if (!messages.length && typeof last === "string" && last.trim()) messages = [{ id: `${turn || Date.now()}-last`, text: last }];
+    const says: Said[] = messages.map((m, i) => ({ id: m.id, turn, text: m.text, face: i === messages.length - 1 ? "done" : "working" }));
+    return {
+      status: "done",
+      you: prompt.trim() ? { id: `you-${turn || Date.now()}`, text: prompt } : undefined,
+      says,
+      ...(activity.length ? { activity } : {}),
+      end: {},
+    };
+  },
+};

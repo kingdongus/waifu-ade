@@ -1,0 +1,347 @@
+{
+  "id": "Boggi",
+  "group": "Expanded cast",
+  "description": "Techno-aristocrat with towering pompadour",
+  "atlas": "boggi_walk_4x4_32.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "imageWidth": 128,
+  "imageHeight": 128,
+  "columns": 4,
+  "rows": 4,
+  "alpha": "RGBA transparent (0 or 255)",
+  "layout": "strict grid; zero spacing, zero margin, zero gutters",
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 155,
+  "filtering": "nearest-neighbor / pixelated",
+  "anchor": {
+    "x": 16,
+    "y": 31
+  },
+  "frames": [
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 0,
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 1,
+      "x": 32,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 2,
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "down",
+      "directionRow": 0,
+      "frame": 3,
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 0,
+      "x": 0,
+      "y": 32,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 1,
+      "x": 32,
+      "y": 32,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 2,
+      "x": 64,
+      "y": 32,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "left",
+      "directionRow": 1,
+      "frame": 3,
+      "x": 96,
+      "y": 32,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 0,
+      "x": 0,
+      "y": 64,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 1,
+      "x": 32,
+      "y": 64,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 2,
+      "x": 64,
+      "y": 64,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "right",
+      "directionRow": 2,
+      "frame": 3,
+      "x": 96,
+      "y": 64,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 0,
+      "x": 0,
+      "y": 96,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 1,
+      "x": 32,
+      "y": 96,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 2,
+      "x": 64,
+      "y": 96,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "direction": "up",
+      "directionRow": 3,
+      "frame": 3,
+      "x": 96,
+      "y": 96,
+      "w": 32,
+      "h": 32
+    }
+  ],
+  "pixelBounds": [
+    {
+      "direction": "down",
+      "frame": 0,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 1,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 2,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 3,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 0,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 1,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 2,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 3,
+      "bounds": [
+        8,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 0,
+      "bounds": [
+        9,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 1,
+      "bounds": [
+        9,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 2,
+      "bounds": [
+        9,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 3,
+      "bounds": [
+        9,
+        1,
+        25,
+        31
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 0,
+      "bounds": [
+        7,
+        3,
+        26,
+        31
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 1,
+      "bounds": [
+        7,
+        3,
+        26,
+        31
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 2,
+      "bounds": [
+        7,
+        3,
+        26,
+        31
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 3,
+      "bounds": [
+        7,
+        3,
+        26,
+        31
+      ]
+    }
+  ],
+  "uniqueFramesByDirection": {
+    "down": 3,
+    "left": 3,
+    "right": 3,
+    "up": 3
+  }
+}
