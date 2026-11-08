@@ -3,7 +3,7 @@ import { h_flex, v_flex, Popover, Textarea } from "gpui-base";
 import { shared, setShared, run, panes, terminals } from "herdr";
 import { WALK_BOUNDS } from "./walk-bounds.js";
 import { CHARACTERS } from "./sprites.js";
-import { labelOf, portraitElement } from "./box.js";
+import { labelOf, portraitElement, releaseChatResources } from "./box.js";
 import { boardView } from "./quest-board.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt,abyss} from "./islands.js";
 const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999"};
@@ -59,15 +59,36 @@ export function clampWindow(w,width,height) {
   const size={w:Math.min(maxW,Math.max(360,w.w)),h:Math.min(maxH,Math.max(300,w.h))};
   return {...w,...size,x:Math.max(0,Math.min(w.x,width-size.w)),y:Math.max(0,Math.min(w.y,height-60-size.h))};
 }
-const SCENES=new Map();let nextScene=0;
+const SCENES=new Map();let nextScene=0,nextChatResource=0;
+function prepareBattlefield(owner,groups){
+  const signature=JSON.stringify([owner.battleW,groups.map(g=>[g.project,g.camps.map(c=>[c.path,c.members.length])])]);
+  if(owner.battleLayoutKey!==signature){owner.battleLayout=battlefieldLayout(groups,owner.battleW);owner.battleLayoutKey=signature;}
+  const layout=owner.battleLayout;
+  owner.battleIslandPlans ||= new Map();
+  for(const project of owner.battleIslandPlans.keys())if(!groups.some(g=>g.project===project))owner.battleIslandPlans.delete(project);
+  for(const terrain of layout.projects){
+    const biome=biomeFor(terrain.project,shared('companion.biomes')?.[terrain.project]);
+    const planKey=JSON.stringify([terrain.r,terrain.camps.map(c=>[c.path,c.x,c.y,c.r]),biome.id]);
+    if(owner.battleIslandPlans.get(terrain.project)?.key!==planKey)owner.battleIslandPlans.set(terrain.project,{key:planKey,plan:islandBase(terrain),job:islandPlanSteps(terrain,biome)});
+  }
+  return layout;
+}
 export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner.battleW=900;owner.battleH=650;owner.battlePanels=[];owner.battleZ=0;owner.battleWalkers=new Map();owner.battleContext=cx;
   if(owner.battlefieldMode){
     owner.battleSceneKey=++nextScene;SCENES.set(owner.battleSceneKey,{owner,Companion});
+    prepareBattlefield(owner,groupBattlefields(owner.partyMembers()));
+    owner.battleIslandViews=new Map();
+    owner.battleBackdrop=cx.new(BattlefieldBackdrop,{key:owner.battleSceneKey});
     owner.battleScene=cx.new(BattlefieldScene,{key:owner.battleSceneKey});
+    syncIslandViews(owner,cx);
     owner.battleSceneTimer=cx.timer.every(100,cx=>{if(owner.battleDirty){owner.battleDirty=false;cx.notify();}});
   }
 }
-export function closeBattlefield(owner){owner.battleSceneTimer?.cancel();owner.battleScene?.release();SCENES.delete(owner.battleSceneKey);}
+export function closeBattlefield(owner){
+  owner.battleSceneTimer?.cancel();
+  for(const views of owner.battleIslandViews?.values()||[]){views.back.release();views.front.release();}
+  owner.battleIslandViews?.clear();owner.battleScene?.release();owner.battleBackdrop?.release();SCENES.delete(owner.battleSceneKey);
+}
 // rounded_full() paints a capsule, not a mathematical ellipse. Match that outline.
 export function insideArena(x,y,width,height){
   const radius=Math.min(width,height)/2;
@@ -123,10 +144,48 @@ export function advanceIslandPlans(owner){
   }
   owner.battlePlanCursor++;
 }
+// Static scenery is a retained child, never rebuilt by the walking timer.
+// Native elements belong to one render; retain views rather than element builders.
+function syncIslandViews(owner,cx){
+  const layout=owner.battleLayout;if(!layout)return;
+  const height=Math.max(layout.height,owner.battleH-80),backdropKey=`${layout.width}:${height}`;
+  if(owner.battleBackdropKey!==backdropKey){owner.battleBackdropKey=backdropKey;cx.notify(owner.battleBackdrop);}
+  const live=new Set(layout.projects.map(p=>p.project));
+  for(const [project,views] of owner.battleIslandViews)if(!live.has(project)){views.back.release();views.front.release();owner.battleIslandViews.delete(project);}
+  for(const terrain of layout.projects){
+    const plan=owner.battleIslandPlans.get(terrain.project)?.plan;
+    let views=owner.battleIslandViews.get(terrain.project);
+    if(!views){
+      const props={key:owner.battleSceneKey,project:terrain.project};
+      views={back:cx.new(BattlefieldIsland,props),front:cx.new(BattlefieldIsland,{...props,foreground:true}),terrain,plan};
+      owner.battleIslandViews.set(terrain.project,views);
+    }else if(views.terrain!==terrain||views.plan!==plan){
+      views.terrain=terrain;views.plan=plan;cx.notify(views.back);cx.notify(views.front);
+    }
+  }
+}
+function staticIsland(owner,project,foreground=false){
+  const terrain=owner.battleLayout?.projects.find(p=>p.project===project),entry=owner.battleIslandPlans?.get(project);
+  if(!terrain||!entry)return div();
+  if(foreground)return islandForeground(terrain,entry.plan);
+  const biome=biomeFor(project,shared('companion.biomes')?.[project]);
+  const art=div().absolute().left(0).top(0).w(terrain.r*2).h(terrain.r*2+entry.plan.depth).child(islandArt(terrain,biome,entry.plan));
+  for(const c of terrain.camps)art.child(div().absolute().left(c.x-c.r).top(c.y-c.r).w(c.r*2).h(c.r*2).child(clearingArt(c,biome)));
+  return art;
+}
+class BattlefieldBackdrop extends View {
+  init(props){this.key=props.key;}
+  render(){const owner=SCENES.get(this.key)?.owner,layout=owner?.battleLayout;return layout?abyss(layout.width,Math.max(layout.height,owner.battleH-80)):div();}
+}
+class BattlefieldIsland extends View {
+  init(props){this.key=props.key;this.project=props.project;this.foreground=props.foreground;}
+  render(){const owner=SCENES.get(this.key)?.owner;return owner?staticIsland(owner,this.project,this.foreground):div();}
+}
 class BattlefieldScene extends View {
   init(props,cx){this.key=props.key;this.last=Date.now();this.timer=cx.timer.every(80,cx=>{const input=SCENES.get(this.key);if(!input)return;const now=Date.now(),dt=Math.min(.2,(now-this.last)/1000);this.last=now;
     for(const [key,w] of input.owner.battleWalkers)walkStep(w,w.width,w.height,dt,input.owner.battleMenuKey===key || input.owner.battleSpriteDrag?.key===key);
     advanceIslandPlans(input.owner);
+    syncIslandViews(input.owner,cx);
     cx.notify();
   });}
   render(cx){const input=SCENES.get(this.key);return input?battlefieldFields(input.owner,cx,input.Companion):div();}
@@ -136,8 +195,9 @@ export function openBattleChat(owner,member,cx,Companion) {
   const key=sessionKey(member),existing=owner.battleChats.find(w=>w.key===key);
   if(existing) { existing.z=++owner.battleZ;owner.battleChats=owner.battleChats.filter(w=>w!==existing).concat(existing);cx.notify();return; }
   const n=owner.battleChats.length;
-  const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,floating:true,mode:'chat',terminalLayout:'collapsed'});
-  owner.battleChats.push({key,member,view,z:++owner.battleZ,x:24+n%5*32,y:24+n%5*24,w:620,h:520});cx.notify();
+  const resourceKey=`floating-chat-${++nextChatResource}`;
+  const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,resourceKey,floating:true,mode:'chat',terminalLayout:'collapsed'});
+  owner.battleChats.push({key,member,view,resourceKey,z:++owner.battleZ,x:24+n%5*32,y:24+n%5*24,w:620,h:520});cx.notify();
 }
 function button(id,label,fn) {
   return div().id(id).flex_none().px(12).py(9).border(1).border_color(C.edge).bg(C.panel).text_color(C.gold).cursor_pointer().role("button").accessibility_label(label)
@@ -234,7 +294,7 @@ export function battlefieldView(owner,cx,Companion) {
           .child(portraitElement(`battle-portrait-${w.key}`,w.member.character,'idle',true,true))))
         .child(div().flex_1().min_w(0).whitespace_nowrap().overflow_hidden().tooltip(w.member?`${ch.name} · ${w.member.project} · ${w.member.worktree}`:title).text_size(13).text_color(ch.plate).child(title))
         .when(Boolean(w.member),el=>el.child(button(`battle-tab-${w.key}`,'Open in tab',cx=>cx.spawn(cx=>owner.openView(['chat',w.member.terminal,w.member.spawn],cx))).on_mouse_down('left',(_e,cx)=>cx.stop_propagation())))
-        .child(button(`battle-close-${w.key}`,'×',cx=>{if(w.kind==='worktree'){if(owner.worktreeEditor?.busy)return;owner.worktreeEditor=null;}if(w.kind)owner.battlePanels=owner.battlePanels.filter(x=>x!==original);else {owner.battleChats=owner.battleChats.filter(x=>x!==original);w.view.release();}cx.notify();})
+        .child(button(`battle-close-${w.key}`,'×',cx=>{if(w.kind==='worktree'){if(owner.worktreeEditor?.busy)return;owner.worktreeEditor=null;}if(w.kind)owner.battlePanels=owner.battlePanels.filter(x=>x!==original);else {owner.battleChats=owner.battleChats.filter(x=>x!==original);releaseChatResources(w.resourceKey);w.view.release();}cx.notify();})
           .on_mouse_down('left',(_e,cx)=>cx.stop_propagation())))
       .child(div().flex_1().min_h(0).min_w(0).overflow_hidden().child(body))
       .child(div().id(`battle-resize-${w.key}`).h(18).flex_none().text_size(12).text_color(C.gold).text_right().child('↘ Resize')
@@ -249,10 +309,9 @@ export function battlefieldView(owner,cx,Companion) {
 }
 
 function battlefieldFields(owner,cx,Companion){
-  const members=owner.partyMembers(),groups=groupBattlefields(members),liveKeys=new Set();
-  const signature=JSON.stringify([owner.battleW,groups.map(g=>[g.project,g.camps.map(c=>[c.path,c.members.length])])]);
-  if(owner.battleLayoutKey!==signature){owner.battleLayout=battlefieldLayout(groups,owner.battleW);owner.battleLayoutKey=signature;}
-  const layout=owner.battleLayout;
+  const terminalRows=terminals(),terminalById=new Map(terminalRows.map(t=>[t.address,t]));
+  const members=owner.partyMembers(terminalRows),groups=groupBattlefields(members),liveKeys=new Set();
+  const layout=prepareBattlefield(owner,groups);
   const fields=v_flex().id('battlefield-scroll').flex_1().min_h(0).w_full().overflow_scrollbar().p(16);
   fields.on_mouse_move((e,cx)=>{if(owner.battleSpriteDrag){dragWalker(owner,e.position);cx.stop_propagation();cx.notify();}})
     .on_mouse_up('left',(_e,cx)=>{if(owner.battleSpriteDrag){dropWalker(owner);cx.stop_propagation();cx.notify();}})
@@ -262,18 +321,14 @@ function battlefieldFields(owner,cx,Companion){
   if(!members.length) fields.child(div().p(20).child('The camp is quiet. Launch a companion to begin.'));
   const labels=[];
   const map=div().id('battlefield-map').relative().w(layout.width).h(layout.height).flex_none();
-  map.child(abyss(layout.width,Math.max(layout.height,owner.battleH-80)));
-  owner.battleIslandPlans ||= new Map();
-  for(const project of owner.battleIslandPlans.keys())if(!groups.some(g=>g.project===project))owner.battleIslandPlans.delete(project);
+  map.child(owner.battleBackdrop||abyss(layout.width,Math.max(layout.height,owner.battleH-80)));
   for(const terrain of layout.projects) {
     const group=groups.find(g=>g.project===terrain.project);
     const biome=biomeFor(group.project,shared('companion.biomes')?.[group.project]);
-    const planKey=JSON.stringify([terrain.r,terrain.camps.map(c=>[c.path,c.x,c.y,c.r]),biome.id]);
-    if(owner.battleIslandPlans.get(group.project)?.key!==planKey)owner.battleIslandPlans.set(group.project,{key:planKey,plan:islandBase(terrain),job:islandPlanSteps(terrain,biome)});
     const field=div().id(`field-${group.project}`).absolute().left(terrain.x-terrain.r).top(terrain.y-terrain.r)
       .w(terrain.r*2).h(terrain.r*2)
-      .child(islandArt(terrain,biome,owner.battleIslandPlans.get(group.project).plan));
-    const eligible=group.camps.flatMap(c=>c.members).filter(m=>!m.terminal.includes('/')&&['claude','codex'].includes(labelOf(terminals().find(t=>t.address===m.terminal),'companion.agent')));
+      .child(owner.battleIslandViews?.get(group.project)?.back||div());
+    const eligible=group.camps.flatMap(c=>c.members).filter(m=>!m.terminal.includes('/')&&['claude','codex'].includes(labelOf(terminalById.get(m.terminal),'companion.agent')));
     const projectSource=eligible.find(m=>m.current)||eligible[0],projectAdd=shared(`companion.project-add:${group.project}`)||{};
     const projectFocus=owner.projectAddFocus.get(group.project);
     const addWorkspace=(_e,cx)=>{cx.stop_propagation();if(projectSource&&!shared(`companion.project-add:${group.project}`)?.busy)owner.battleContext.spawn(cx=>owner.addProjectWorktree(group.project,projectSource,cx));};
@@ -288,7 +343,7 @@ function battlefieldFields(owner,cx,Companion){
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')addWorkspace(e,cx);}).child(projectAdd.busy?'…':'+'))));
     for(const clearing of terrain.camps) {
       const camp=group.camps.find(c=>c.path===clearing.path);
-      const source=camp.members.find(m=>!m.terminal.includes('/') && ['claude','codex'].includes(labelOf(terminals().find(t=>t.address===m.terminal),'companion.agent')));
+      const source=camp.members.find(m=>!m.terminal.includes('/') && ['claude','codex'].includes(labelOf(terminalById.get(m.terminal),'companion.agent')));
       const nuke=(_e,cx)=>{cx.stop_propagation();if(source && camp.path!==group.project){owner.editWorktree(source,'delete',cx);owner.battleDirty=true;}};
       const nukeFocus=owner.worktreeActionFocus.get(`battle-nuke:${camp.path}`);
       const addState=shared(`companion.add:${camp.path}`)||{},addFocus=owner.worktreeActionFocus.get(`battle-add:${camp.path}`);
@@ -329,7 +384,7 @@ function battlefieldFields(owner,cx,Companion){
           .when(Boolean(nukeFocus),el=>el.track_focus(nukeFocus).tab_stop(true)).on_click(nuke)
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')nuke(e,cx);}).child('☢')));
       const arenaWidth=clearing.r*2,arenaHeight=arenaWidth;
-      const actors=div().id(`walking-camp-${camp.path}`).relative().w(arenaWidth).h(arenaHeight).flex_none().rounded_full().child(clearingArt(clearing,biome));
+      const actors=div().id(`walking-camp-${camp.path}`).relative().w(arenaWidth).h(arenaHeight).flex_none().rounded_full();
       for(const m of [...camp.members].sort((a,b)=>Number(sessionKey(a)===owner.battleSpriteDrag?.key)-Number(sessionKey(b)===owner.battleSpriteDrag?.key))) {
         const ch=CHARACTERS[m.character],status=({working:'Working',blocked:'! Needs you',idle:'Resting',done:'Finished',error:'Error'})[m.state]||'Unknown';
         const focus=owner.partyFocus.get(m.terminal),key=sessionKey(m);liveKeys.add(key);
@@ -357,13 +412,13 @@ function battlefieldFields(owner,cx,Companion){
           .on_key_down((e,cx)=>{if(e.key==='escape'&&owner.battleSpriteDrag){dropWalker(owner);cx.stop_propagation();cx.notify();return;}if(e.key==='enter'||e.key==='space'){cx.stop_propagation();openBattleChat(owner,m,cx,Companion);owner.battleDirty=true;}})
           .child(image(`mods/companion/walks/${m.character}/${w.direction}-${frame}.png`).absolute().left(-bx).top(-by).w(72).h(72));
         const closeMenu=()=>{if(owner.battleMenuKey===key)owner.battleMenuKey=null;};
-        const menu=v_flex().id(`actor-menu-${key}`).w(180).p(6).gap(4).bg(C.panel).border(1).border_color(C.edge).rounded(8)
+        const menu=owner.battleMenuKey===key?v_flex().id(`actor-menu-${key}`).w(180).p(6).gap(4).bg(C.panel).border(1).border_color(C.edge).rounded(8)
           .child(button(`actor-menu-chat-${key}`,'Open chat',cx=>{closeMenu();openBattleChat(owner,m,owner.battleContext,Companion);owner.battleDirty=true;cx.notify();}))
           .child(button(`actor-menu-nuke-${key}`,'☢',cx=>{
             if(m.terminal.includes('/')||shared(`companion.dismiss:${m.terminal}:${m.spawn}`)?.busy)return;
             closeMenu();owner.battleContext.spawn(cx=>owner.dismissCompanion(m,cx));cx.notify();
           }).text_color(m.terminal.includes('/')?C.dim:'#ff8b83').accessibility_label(`Remove ${ch.name} from this worktree`)
-            .tooltip(m.terminal.includes('/')?'Remote companions cannot be removed here':'Remove only this companion; keep the worktree'));
+            .tooltip(m.terminal.includes('/')?'Remote companions cannot be removed here':'Remove only this companion; keep the worktree')):div();
 
         actor.child(div().id(`actor-target-${key}`).absolute().left(20+bx).top(by-lift).w(bw).h(bh)
           .child(Popover.new(`actor-popover-${key}`).mouse_button('right').open(owner.battleMenuKey===key)
@@ -382,7 +437,7 @@ function battlefieldFields(owner,cx,Companion){
         .child(actors).child(heading)
         .when(Boolean(addState.message),el=>el.child(div().absolute().left(20).top(arenaHeight-30).w(arenaWidth-40).text_size(12).text_color(C.gold).bg(C.bg).child(addState.message))));
     }
-    field.child(islandForeground(terrain,owner.battleIslandPlans.get(group.project).plan));
+    field.child(owner.battleIslandViews?.get(group.project)?.front||div());
     map.child(field);
   }
   map.children(labels);

@@ -30,9 +30,22 @@ try{
   patch(join(fixture,'party.js'),'partyMembers(terminalRows = terminals(), live = agents()) {',`partyMembers(terminalRows = terminals(), live = agents()) { return ${JSON.stringify(members)};`);
   patch(join(fixture,'battlefield.js'),'const C =',"import {plans as demoPlans,selectedBiomes} from './demo-plans.js';\nimport {prepareGround} from './ground.js';\nfor(const plan of Object.values(demoPlans))prepareGround(plan.ground);\nconst C =");
   patch(join(fixture,'battlefield.js'),"biomeFor(group.project,shared('companion.biomes')?.[group.project])","biomeFor(group.project,selectedBiomes[group.project]||shared('companion.biomes')?.[group.project])");
+  patch(join(fixture,'battlefield.js'),"biomeFor(terrain.project,shared('companion.biomes')?.[terrain.project])","biomeFor(terrain.project,selectedBiomes[terrain.project]||shared('companion.biomes')?.[terrain.project])");
+  patch(join(fixture,'battlefield.js'),"biomeFor(project,shared('companion.biomes')?.[project])","biomeFor(project,selectedBiomes[project]||shared('companion.biomes')?.[project])");
   patch(join(fixture,'battlefield.js'),'root.child(owner.battleScene);','root.child(battlefieldFields(owner,cx,Companion));');
-  patch(join(fixture,'battlefield.js'),'plan:islandBase(terrain),job:islandPlanSteps(terrain,biome)','plan:demoPlans[group.project],job:null');
-  const result=spawnSync(process.argv[2]||process.env.HERDR_APP||'herdr-app',['check',fixture],{encoding:'utf8',timeout:30000});
-  process.stdout.write(result.stdout||'');process.stderr.write(result.stderr||'');
-  if(result.status!==0)throw Error(`Populated Hub check failed: ${result.error||result.status}`);
+  const check=(phase:string)=>{
+    const result=spawnSync(process.argv[2]||process.env.HERDR_APP||'herdr-app',['check',fixture],{encoding:'utf8',timeout:30000});
+    process.stdout.write(`${phase}: ${result.stdout||''}`);process.stderr.write(result.stderr||'');
+    if(result.status!==0)throw Error(`Populated Hub ${phase} check failed: ${result.error||result.status}`);
+  };
+  check('initial terrain');
+  // Create the same retained scenery children as the live planner before the
+  // second check's first frame, validating their actual native lifecycle.
+  patch(join(fixture,'battlefield.js'),'owner.battleScene=cx.new(BattlefieldScene,{key:owner.battleSceneKey});',
+    `owner.battleScene=cx.new(BattlefieldScene,{key:owner.battleSceneKey});
+    owner.battleLayout=battlefieldLayout(groupBattlefields(owner.partyMembers()),owner.battleW);
+    owner.battleIslandPlans=new Map(owner.battleLayout.projects.map(p=>[p.project,{plan:demoPlans[p.project],job:null}]));
+    syncIslandViews(owner,cx);`);
+  patch(join(fixture,'battlefield.js'),'plan:islandBase(terrain),job:islandPlanSteps(terrain,biome)','plan:demoPlans[terrain.project],job:null');
+  check('retained scenery');
 }finally{if(process.argv.includes('--keep'))console.log(`Preview fixture: ${fixture}`);else rmSync(scratch,{recursive:true,force:true});}

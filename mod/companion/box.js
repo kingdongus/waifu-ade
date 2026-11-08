@@ -36,6 +36,11 @@ export const COLORS = {
  */
 export const PORTRAIT_INPUT = new Map();
 
+/** Child Entity.release() does not invoke View.close(); release its JS roots too. */
+export function releaseChatResources(resourceKey) {
+  if(resourceKey)PORTRAIT_INPUT.get(resourceKey)?.dispose?.();
+}
+
 export function currentPortrait(input) {
   const waiting = input.waitingState?.();
   if (waiting) return waiting;
@@ -217,20 +222,7 @@ export function wrapParts(parts, limit, measure = (str) => str.length) {
     if (n > 0) lines.push({ t: p.t, s: "" }); // a blank line between paragraphs, lists and tables
     const text = p.t === "stage" ? `*${p.s}*` : p.s;
     for (const para of text.split("\n")) {
-      let line = "";
-      for (let word of para.split(/\s+/).filter(Boolean)) {
-        while (measure(word) > width) {
-          if (line) { lines.push({ t: p.t, s: line }); line = ""; }
-          let cut = 1;
-          while (cut < word.length && measure(word.slice(0, cut + 1)) <= width) cut++;
-          lines.push({ t: p.t, s: word.slice(0, cut) });
-          word = word.slice(cut);
-        }
-        if (!line) line = word;
-        else if (measure(line + " " + word) <= width) line += " " + word;
-        else { lines.push({ t: p.t, s: line }); line = word; }
-      }
-      lines.push({ t: p.t, s: line });
+      for(const row of wrapSpans([{s:para}],width,measure))lines.push({t:p.t,s:row.segs.map(s=>s.s).join('')});
     }
   }
   return lines;
@@ -286,7 +278,8 @@ export function wrapSpans(spans, width, measure, { first = 0, rest = 0, prefix =
   const lines = [];
   let segs = [], used = 0, indent = first, pendingSpace = false;
   if (prefix) { segs.push(prefix); used = measure(prefix.s); }
-  const room = () => Math.max(measure("MMMMMM"), width - indent);
+  const minimum=measure("MMMMMM"),spaceWidth=measure(" ");
+  const room = () => Math.max(minimum, width - indent);
   const push = (s, k, fx) => {
     const last = segs.at(-1);
     if (last && last.k === k && last.fx === fx) last.s += s;
@@ -296,21 +289,24 @@ export function wrapSpans(spans, width, measure, { first = 0, rest = 0, prefix =
   for (const sp of spans) {
     for (const tok of tokens(sp.s)) {
       if (/^\s+$/.test(tok)) { if (used > 0) pendingSpace = true; continue; }
-      let word = tok;
-      const space = pendingSpace ? measure(" ") : 0;
-      if (used > 0 && used + space + measure(word) > room()) newLine();
+      const wordWidth=measure(tok),space = pendingSpace ? spaceWidth : 0;
+      if (used > 0 && used + space + wordWidth > room()) newLine();
       // a space inside an effect stays in it (the rainbow flows across words); others are plain
       else if (pendingSpace && used > 0) { const inFx = sp.k === "fx" && segs.at(-1)?.fx === sp.fx; push(" ", inFx ? "fx" : undefined, inFx ? sp.fx : undefined); used += space; }
       pendingSpace = false;
-      // a word longer than the line is broken
-      while (measure(word) > room() - used && word.length > 1) {
-        let cut = 1;
-        while (cut < word.length && used + measure(word.slice(0, cut + 1)) <= room()) cut++;
-        if (used === 0 || cut > 1) { push(word.slice(0, cut), sp.k, sp.fx); word = word.slice(cut); }
-        newLine();
+      if(wordWidth<=room()-used){push(tok,sp.k,sp.fx);used+=wordWidth;continue;}
+      // Measure long tokens once, then advance by Unicode code point. Repeated
+      // measurements of every remaining suffix made a 128KB token take seconds.
+      let chunk='',chunkWidth=0;
+      for(const char of tok){
+        const charWidth=measure(char);
+        if(used+chunkWidth+charWidth>room() && (used>0||chunk)){
+          if(chunk)push(chunk,sp.k,sp.fx);
+          newLine();chunk='';chunkWidth=0;
+        }
+        chunk+=char;chunkWidth+=charWidth;
       }
-      push(word, sp.k, sp.fx);
-      used += measure(word);
+      if(chunk){push(chunk,sp.k,sp.fx);used+=chunkWidth;}
     }
   }
   if (segs.length || !lines.length) lines.push({ segs, indent, h });

@@ -17,8 +17,9 @@ import { slashMatches } from "./slash-commands.js";
 import { resourceMeters } from "./vitals.js";
 import { PORTRAIT_PX, SMALL_PX, CHARACTERS } from "./sprites.js";
 import { initParty, partyMethods } from "./party.js";
+import { dataFresh, transcriptChanged } from "./live-data.js";
 import {
-  COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, visibleRich,
+  COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich,
 } from "./box.js";
 
 const DEFAULTS = {
@@ -192,7 +193,7 @@ export default class Companion extends View {
       if (!e?.shift) cx.spawn(async (cx) => { await this.send(cx); });
     });
 
-    this.key = `${this.contextProps()?.terminal}/${this.contextProps()?.spawn ?? ""}/${this.contextProps()?.floating ? "floating" : "pane"}`;
+    this.key = this.contextProps()?.resourceKey || `${this.contextProps()?.terminal}/${this.contextProps()?.spawn ?? ""}/${this.contextProps()?.floating ? "floating" : "pane"}`;
     this.pin = {
       terminal: this.contextProps()?.terminal,
       character: this.contextProps()?.character ?? null,
@@ -204,6 +205,7 @@ export default class Companion extends View {
       asking: () => Boolean(this.ask && !this.answered[this.ask.id]),
       waitingState: () => this.replyIndicator()?.state,
       linger: () => Date.now() < this.doneUntil,
+      dispose: () => this.dispose(),
     };
     PORTRAIT_INPUT.set(this.key, this.pin);
     this.portrait = cx.new(Portrait, { key: this.key });
@@ -218,11 +220,12 @@ export default class Companion extends View {
 
     cx.spawn(async (cx) => {
       await this.loadSettings();
+      if(this.closing)return;
       this.pin.effects = this.cfg.effects;
       this.pin.side = this.portraitSide();
-      await this.reload(cx, true);
+      if(!this.battlefieldMode)await this.reload(cx, true);
       await this.refreshParty(cx);
-      this.watch(cx);
+      if(!this.closing&&!this.battlefieldMode)this.watch(cx);
     });
     if (!this.contextProps()?.floating) cx.spawn(async (cx) => {
       for (;;) {
@@ -235,7 +238,7 @@ export default class Companion extends View {
         cx.notify();
       }
     });
-    cx.timer.every(2000, (cx) => {
+    this.dataTimer = cx.timer.every(2000, (cx) => {
       if (this.renderFailure) {
         const failure = this.renderFailure; this.renderFailure = null;
         cx.spawn(async () => {
@@ -246,7 +249,7 @@ export default class Companion extends View {
       if (!this.closing) this.tick(cx);
     });
     // The live face follows the agent within half a second: a lookup and a compare.
-    cx.timer.every(PORTRAIT_POLL_MS, (cx) => { this.refreshPortrait(cx); this.maybeBlink(cx); this.followTerminal(cx); });
+    if(!this.battlefieldMode)this.portraitTimer = cx.timer.every(PORTRAIT_POLL_MS, (cx) => { this.refreshPortrait(cx); this.maybeBlink(cx); this.followTerminal(cx); });
     this.nextBlink = Date.now() + 3000;
   }
 
@@ -279,6 +282,20 @@ export default class Companion extends View {
   }
 
   async reload(cx, initial) {
+    if(this.closing||this.battlefieldMode)return;
+    this.reloadInitial ||= Boolean(initial);
+    if(this.reloadJob){this.reloadQueued=true;return this.reloadJob;}
+    this.reloadJob=(async()=>{
+      do {
+        const first=this.reloadInitial;
+        this.reloadInitial=false;this.reloadQueued=false;
+        await this.loadTranscript(cx,first);
+      } while(this.reloadQueued&&!this.closing);
+    })();
+    try { await this.reloadJob; } finally { this.reloadJob=null; }
+  }
+
+  async loadTranscript(cx, initial) {
     const addr = this.contextProps()?.terminal;
     if (!addr) return;
     const dir = this.stateDir();
@@ -287,15 +304,18 @@ export default class Companion extends View {
       readTextFile(`${dir}/status/${fileKey(addr)}.json`).catch(() => null),
       readTextFile(`${dir}/asks/${fileKey(addr)}.json`).catch(() => null),
     ]);
+    if(this.closing)return;
+    this.lastReload=Date.now();
+    const spawn = this.contextProps()?.spawn;
+    const messagesChanged = initial || logText !== this.loadedLog || spawn !== this.loadedSpawn;
+    if(!messagesChanged && statusText===this.loadedStatus && askText===this.loadedAsk)return;
+    this.loadedStatus=statusText;this.loadedAsk=askText;
     try {
       const ask = askText ? JSON.parse(askText) : null;
       this.ask = ask && (!this.contextProps()?.spawn || !ask.spawn || ask.spawn === this.contextProps()?.spawn) ? ask : null;
     } catch (_e) {
       this.ask = null;
     }
-    this.lastReload = Date.now();
-    const spawn = this.contextProps()?.spawn;
-    const messagesChanged = initial || logText !== this.loadedLog || spawn !== this.loadedSpawn;
     const all = messagesChanged ? parseItems(logText) : this.items;
     const items = messagesChanged && spawn ? all.filter((m) => !m.spawn || m.spawn === spawn) : all;
     try {
@@ -373,8 +393,7 @@ export default class Companion extends View {
         try {
           const changed = await watchFolder(this.stateDir());
           if (this.closing) return;
-          const key = fileKey(this.contextProps()?.terminal ?? "");
-          if (changed.some((p) => p.includes(key) || p === this.stateDir())) await this.reload(cx, false);
+          if (transcriptChanged(changed,this.stateDir(),this.contextProps()?.terminal)) await this.reload(cx, false);
         } catch (_e) {
           this.watching = false; // no folder yet: the 2 s tick polls instead
           return;
@@ -395,8 +414,9 @@ export default class Companion extends View {
       const member=this.partyMembers().find(m=>m.terminal===jump.terminal && m.spawn===jump.spawn);
       if(member)openBattleChat(this,member,cx,Companion);
     }
-    this.heartbeat(cx);
     if (!this.partyLoading) cx.spawn(async (cx) => this.refreshParty(cx));
+    if(this.battlefieldMode)return;
+    this.heartbeat(cx);
     if (!this.watching || Date.now() - this.lastReload > BACKSTOP_MS) {
       cx.spawn(async (cx) => {
         await this.reload(cx, false);
@@ -996,7 +1016,7 @@ export default class Companion extends View {
     const ask = this.askPanel(ch, controlGrid, frame);
     const party = this.detachedChat() ? null : this.partyHud(cx);
     const resources = shared("companion.children");
-    const resourceRow = resources && Date.now() - resources.ts < 15000 ? resources.rows.find(r => r.terminal === this.contextProps()?.terminal && r.spawn === this.contextProps()?.spawn) : null;
+    const resourceRow = dataFresh(`${appHome()}:children`,resources) ? resources.rows.find(r => r.terminal === this.contextProps()?.terminal && r.spawn === this.contextProps()?.spawn) : null;
     const instructions = this.instructionsPanel();
     return root.when(Boolean(party), el => el.child(party)).when(Boolean(instructions), el => el.child(instructions)).child(this.worktreePanel()).child(resourceMeters(resourceRow?.vitals, false, "companion-vitals")).child(list).child(this.questLog(resourceRow?.quests, ch)).when(Boolean(ask), (el) => el.child(ask)).when(Boolean(actions), (el) => el.child(actions)).child(this.inputRow(t, ch, term, ended));
   }
@@ -1325,18 +1345,24 @@ export default class Companion extends View {
       );
   }
 
-  async close(_cx) {
+  dispose() {
+    if(this.disposed)return;
+    this.disposed=true;
     this.closing = true;
+    this.dataTimer?.cancel();this.portraitTimer?.cancel();this.fxTimer?.cancel();
     closeBattlefield(this);
-    for(const w of this.battleChats || []) w.view.release();
+    for(const w of this.battleChats || []) {releaseChatResources(w.resourceKey);w.view.release();}
+    this.battleChats=[];
     if (this.questDialog) { this.questTimer?.cancel(); return; }
     this.revealTimer?.cancel();
     for (const { view } of this.codeViews.values()) view.release();
     this.codeViews.clear();
     for (const {view} of this.fileViews.values()) view.release();
     this.fileViews.clear();
-    PORTRAIT_INPUT.delete(this.key);
+    if(PORTRAIT_INPUT.get(this.key)===this.pin)PORTRAIT_INPUT.delete(this.key);
   }
+
+  async close(_cx) {this.dispose();}
 }
 // The party HUD, worktree editor and shared instructions editor (party.js).
 Object.assign(Companion.prototype, partyMethods);

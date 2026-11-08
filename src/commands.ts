@@ -2,6 +2,8 @@ import { ensureHub } from "./views.ts";
 import { failSessionQuests } from "./quest-board.ts";
 import { worktreeName, workspaceFor } from "./workspace-admin.ts";
 import { prepareWorkspace } from "./worktrees.ts";
+import { ObserverCache } from "./observer-cache.ts";
+import { workspaceDisplay } from "./workspace-observer.ts";
 import { spawnSync } from "node:child_process";
 import { randomBytes, randomInt } from "node:crypto";
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
@@ -76,16 +78,18 @@ export function addProjectWorktree(terminal: string, expectedSpawn: string, h = 
 
 /** Resolve legacy sessions too; Git's common directory joins linked worktrees. */
 export function workspaceRows(h = new Herdr()) {
-  const cache = new Map<string, ReturnType<typeof prepareWorkspace>>();
-  return companions(h.terminals()).filter(t => !t.address.includes("/")).flatMap(t => {
+  const cache = new ObserverCache("workspaces"), names = new Map<string,string>();
+  const rows = companions(h.terminals()).filter(t => !t.address.includes("/")).flatMap(t => {
     const cwd = t.labels[LABEL.worktree] || t.cwd;
     if (!cwd) return [];
     try {
-      if (!cache.has(cwd)) cache.set(cwd, prepareWorkspace(cwd, "", "", false));
-      const w = cache.get(cwd)!;
-      return [{ terminal: t.address, spawn: t.labels[LABEL.spawn], project: w.project ?? w.cwd, worktree: w.worktree ?? w.cwd, branch: w.branch ?? "", name: worktreeName(w.worktree ?? w.cwd) }];
+      const w = workspaceDisplay(cwd,cache), path = w.worktree ?? w.cwd;
+      if (!names.has(path)) names.set(path,worktreeName(path));
+      return [{ terminal: t.address, spawn: t.labels[LABEL.spawn], project: w.project ?? w.cwd, worktree: path, branch: w.branch ?? "", name: names.get(path)! }];
     } catch { return []; }
   });
+  cache.flush();
+  return rows;
 }
 
 export function companions(terminals: HcTerminal[]): HcTerminal[] {
@@ -255,7 +259,7 @@ export function listRows(h = new Herdr()): string[][] {
 
 // ---- install / doctor
 
-const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js"];
+const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js"];
 
 /** Every file the installed mod needs, relative to mod/companion: its code, portraits and fonts. */
 export function modFiles(): string[] {

@@ -511,6 +511,9 @@ patterns for the other biomes. Smaller patches fit into narrow strips of usable
 terrain. Ground details remain visible without foliage and leave room for every
 position a companion's labels can reach. Worktree clearings stay plain and lighter.
 The four ground paths are prepared incrementally and reused during animation.
+Static scenery and atmosphere use retained views, so walking does not rebuild
+them. Background polls share results across chat copies and publish only changed
+data. See [the performance review](PERFORMANCE.md) for measurements and limits.
 `node scripts/check-hub.ts /path/to/herdr-app --terrain-only --keep` builds a
 foliage-free forest, desert, and crystal preview for native rendering checks.
 Scenery shadows use the remastered assets’ ground anchors and suggested sizes,

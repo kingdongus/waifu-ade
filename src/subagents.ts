@@ -1,10 +1,11 @@
 // Read-only snapshots for the HUD. Only lifecycle metadata leaves the transcript.
 import { readQuests, type Quest } from "./quests.ts";
-import { codexVitals, type Vitals } from "./vitals.ts";
+import { codexVitalReport, codexVitalsFromReport, type Vitals } from "./vitals.ts";
 import { openSync, readSync, closeSync, statSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { home, paths } from "./paths.ts";
 import { listSpawns, readItems } from "./store.ts";
+import { fileStamp, ObserverCache } from "./observer-cache.ts";
 export interface ChildState { id: string; name: string; state: "running" | "done" | "interrupted" | "unknown" }
 export function codexSession(text: string) {
   try { const e = JSON.parse(text.split("\n", 1)[0]); return e.type === "session_meta" ? e.payload : null; } catch { return null; }
@@ -19,6 +20,24 @@ export function codexChildState(text: string, since: number): ChildState["state"
     if (e.payload?.type === "turn_aborted") state = "interrupted";
   }
   return state;
+}
+function turnIds(text: string): string[] {
+  const ids = new Set<string>();
+  for (const line of text.split("\n")) {
+    let e: any; try { e = JSON.parse(line); } catch { continue; }
+    const p = e.payload;
+    const id = p?.internal_chat_message_metadata_passthrough?.turn_id ?? p?.turn_id;
+    if (typeof id === "string") ids.add(id);
+  }
+  return [...ids];
+}
+function sessionHeader(text: string) {
+  const meta = codexSession(text);
+  if (!meta) return null;
+  return { id: meta.id, cwd: meta.cwd, since: Date.parse(meta.timestamp),
+    child: Boolean(meta.thread_source === "subagent" || meta.source?.subagent),
+    parent: meta.parent_thread_id ?? meta.source?.subagent?.thread_spawn?.parent_thread_id,
+    name: String(meta.agent_path?.split("/").at(-1) || meta.agent_nickname || "Subagent").slice(0,60), turns: turnIds(text) };
 }
 function section(file: string, tail = false) {
   const fd = openSync(file, "r");
@@ -43,33 +62,49 @@ function filesSince(root: string, since: number): string[] {
   return out;
 }
 export function subagentSnapshot() {
+  const cache = new ObserverCache("subagents", 1);
   const spawns = listSpawns();
   const codex = spawns.filter(s => s.agent === "codex");
-  const sessions: {meta:any;head:string;tail:string;file:string}[] = [];
+  const sessions: {meta:NonNullable<ReturnType<typeof sessionHeader>>;file:string;stamp:string}[] = [];
   if (codex.length) for (const file of filesSince(join(process.env.CODEX_HOME || join(home(),".codex"),"sessions"), Math.min(...codex.map(s => s.ts)))) {
-    try { const head = section(file), meta = codexSession(head); if (meta) sessions.push({meta,head,file,tail:section(file,true)}); } catch {}
+    try {
+      const stamp = fileStamp(file), meta = cache.get(`head:${file}`, stamp, () => sessionHeader(section(file)));
+      if (meta) sessions.push({meta,file,stamp});
+    } catch {}
   }
-  return spawns.map(spawn => {
+  const byId = new Map(sessions.map(s => [s.meta.id,s]));
+  const tail = (s:typeof sessions[number]) => {
+    try { return cache.get(`tail:${s.file}`, s.stamp, () => {
+      const text = section(s.file,true);
+      return { turns: turnIds(text), state: codexChildState(text,s.meta.since), vitals: codexVitalReport(text) };
+    }); } catch { return { turns: [] as string[], state: "unknown" as const, vitals: null }; }
+  };
+  const questsFor = (file:string, agent:"codex"|"claude") => {
+    try { return cache.get(`quests:${agent}:${file}`, fileStamp(file), () => readQuests(file,agent)); } catch { return null; }
+  };
+  const rows = spawns.map(spawn => {
     let children: ChildState[] = [], available = false;
     let quests: Quest[] | null = null;
     let vitals: Vitals | null = null;
     if (spawn.agent === "codex") {
-      const turns = readItems(spawn.terminal).filter(i => i.spawn === spawn.spawn && i.kind === "say" && i.turn).map(i => i.turn!);
-      const roots = sessions.filter(s => s.meta.thread_source !== "subagent" && !s.meta.source?.subagent && s.meta.cwd === spawn.cwd && Date.parse(s.meta.timestamp) >= spawn.ts - 2000 && turns.some(t => s.head.includes(t) || s.tail.includes(t)));
+      let turns: string[] = [];
+      try { turns = cache.get(`turns:${spawn.terminal}:${spawn.spawn}`,fileStamp(paths.messages(spawn.terminal)),() => readItems(spawn.terminal).filter(i => i.spawn === spawn.spawn && i.kind === "say" && i.turn).map(i => i.turn!)); } catch {}
+      const roots = sessions.filter(s => !s.meta.child && s.meta.cwd === spawn.cwd && s.meta.since >= spawn.ts - 2000 && turns.some(t => s.meta.turns.includes(t) || tail(s).turns.includes(t)));
       if (roots.length === 1) {
         available = true;
-        quests = readQuests(roots[0].file, "codex");
-        vitals = codexVitals(roots[0].tail);
+        quests = questsFor(roots[0].file, "codex");
+        vitals = codexVitalsFromReport(tail(roots[0]).vitals);
         const root = roots[0].meta.id;
-        const parentOf = (m: any) => m.parent_thread_id ?? m.source?.subagent?.thread_spawn?.parent_thread_id;
-        const belongs = (meta: any) => { const seen = new Set(); let parent = parentOf(meta); while (parent && !seen.has(parent)) { if (parent === root) return true; seen.add(parent); parent = parentOf(sessions.find(s => s.meta.id === parent)?.meta ?? {}); } return false; };
-        children = sessions.filter(s => (s.meta.thread_source === "subagent" || s.meta.source?.subagent) && belongs(s.meta)).map(s => ({id:s.meta.id,name:String(s.meta.agent_path?.split("/").at(-1) || s.meta.agent_nickname || "Subagent").slice(0,60),state:codexChildState(s.tail,Date.parse(s.meta.timestamp))})).slice(-20);
+        const belongs = (meta: typeof roots[number]["meta"]) => { const seen = new Set(); let parent = meta.parent; while (parent && !seen.has(parent)) { if (parent === root) return true; seen.add(parent); parent = byId.get(parent)?.meta.parent; } return false; };
+        children = sessions.filter(s => s.meta.child && belongs(s.meta)).slice(-20).map(s => ({id:s.meta.id,name:s.meta.name,state:tail(s).state}));
       }
     } else if (spawn.agent === "claude") {
-      try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = readQuests(data.file, "claude"); } catch {}
+      try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = questsFor(data.file, "claude"); } catch {}
       try { const data = JSON.parse(readFileSync(paths.vitals(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) vitals = data; } catch {}
       try { const data = JSON.parse(readFileSync(paths.subagents(spawn.terminal),"utf8")); if(data.spawn === spawn.spawn) { available = true; children = data.children; } } catch {}
     }
     return { terminal:spawn.terminal, spawn:spawn.spawn, available, children, vitals, quests };
   });
+  cache.flush();
+  return rows;
 }

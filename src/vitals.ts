@@ -21,8 +21,14 @@ export function claudeVitals(value: any, now = Date.now()): Vitals {
     mana: remaining === null ? null : { remaining, ...(finite(context?.context_window_size) && context.context_window_size > 0 ? { capacity: context.context_window_size } : {}) },
   };
 }
-export function codexVitals(text: string, now = Date.now()): Vitals | null {
-  let context: Vitals["mana"] = null, health: Vitals["health"] = null, contextSeen = false, healthSeen = false, ts = 0;
+export interface CodexVitalReport {
+  ts: number;
+  mana: Vitals["mana"];
+  limits: { used_percent?: number; window_minutes?: number; resets_at?: number }[];
+}
+/** Keep only provider measurements in observer caches, never transcript text. */
+export function codexVitalReport(text: string): CodexVitalReport | null {
+  let context: Vitals["mana"] = null, limits: CodexVitalReport["limits"] = [], contextSeen = false, healthSeen = false, ts = 0;
   for (const line of text.split("\n").reverse()) {
     let e: any; try { e = JSON.parse(line); } catch { continue; }
     if (e.type !== "event_msg" || e.payload?.type !== "token_count") continue;
@@ -38,10 +44,19 @@ export function codexVitals(text: string, now = Date.now()): Vitals | null {
     if (!healthSeen && p.rate_limits) {
       healthSeen = true;
       // The shortest advertised window is the session allowance; some plans expose only a week.
-      health = [p.rate_limits.primary, p.rate_limits.secondary].filter(Boolean).sort((a,b) => a.window_minutes - b.window_minutes)
-        .map(w => allowance(w, w.window_minutes, now, "used_percent")).find(Boolean) ?? null;
+      limits = [p.rate_limits.primary, p.rate_limits.secondary].filter(Boolean)
+        .map(w => ({ used_percent: w.used_percent, window_minutes: w.window_minutes, resets_at: w.resets_at }));
     }
     if (contextSeen && healthSeen) break;
   }
-  return ts ? { ts, health, mana: context } : null;
+  return ts ? { ts, limits, mana: context } : null;
+}
+export function codexVitalsFromReport(report: CodexVitalReport | null, now = Date.now()): Vitals | null {
+  if (!report) return null;
+  const health = [...report.limits].sort((a,b) => (a.window_minutes ?? Infinity) - (b.window_minutes ?? Infinity))
+    .map(w => allowance(w, w.window_minutes ?? 0, now, "used_percent")).find(Boolean) ?? null;
+  return { ts: report.ts, health, mana: report.mana };
+}
+export function codexVitals(text: string, now = Date.now()): Vitals | null {
+  return codexVitalsFromReport(codexVitalReport(text), now);
 }

@@ -14,7 +14,7 @@ const root = join(import.meta.dirname, "..");
 async function loadMod(file = "main.js") {
   const dir = mkdtempSync(join(tmpdir(), "companion-mod-"));
   for (const f of readdirSync(join(root, "test/fake"))) cpSync(join(root, "test/fake", f), join(dir, f));
-  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js"]) {
+  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js"]) {
     const src = readFileSync(join(root, "mod/companion", f), "utf8")
       .replaceAll('from "gpui-kit"', 'from "./gpui-kit.js"')
       .replaceAll('from "gpui-base"', 'from "./gpui-base.js"')
@@ -81,6 +81,7 @@ function setup(home: string, over: Record<string, unknown> = {}) {
     panes: [{ pane: "p2", mod: "companion", tab: "tb1" }, { pane: "p1", terminal: "t7", tab: "tb1" }],
     ran: [],
     hc: [],
+    shared: {},
     ...over,
   };
 }

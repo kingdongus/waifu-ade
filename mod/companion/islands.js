@@ -136,7 +136,16 @@ export function* islandPlanSteps(terrain,biome){
 export function islandPlan(terrain,biome){
   const steps=islandPlanSteps(terrain,biome);for(;;){const step=steps.next();if(step.done)return step.value;}
 }
-function polygon(points,color,width,height){return window.paint_path(PathBuilder.fill().add_polygon(points).build(),color).absolute().left(0).top(0).w(width).h(height);}
+function pathElement(path,color,width,height){return window.paint_path(path,color).absolute().left(0).top(0).w(width).h(height);}
+function polygon(points,color,width,height){return pathElement(PathBuilder.fill().add_polygon(points).build(),color,width,height);}
+const terrainPaths=new WeakMap();
+function islandPaths(terrain,plan){
+  let paths=terrainPaths.get(plan);if(paths)return paths;
+  const build=points=>PathBuilder.fill().add_polygon(points).build(),r=terrain.r;
+  const facets=plan.bottom.slice(0,-1).map((point,i)=>build([plan.outline[Math.round((1-i/(plan.bottom.length-1))*32)],point,plan.bottom[i+1],[r,r*1.38]]));
+  paths={rock:build(plan.rock),facets,rim:build(plan.outline.map(([x,y])=>[x,y+9])),face:build(plan.outline)};
+  terrainPaths.set(plan,paths);return paths;
+}
 export function sceneryContact(d){
   if(d.attachment==='ceiling'||d.shadow?.enabled===false)return null;
   const feature=d.role==='feature',tree=/tree|willow|palm|mangrove/.test(d.asset);
@@ -163,16 +172,15 @@ function sceneryGround(d,biome){
   return ground;
 }
 export function islandArt(terrain,biome,plan){
-  const r=terrain.r,size=r*2,art=div().id(`island-art-${terrain.project}`).absolute().left(0).top(0).w(size).h(size+plan.depth);
+  const r=terrain.r,size=r*2,paths=islandPaths(terrain,plan),art=div().id(`island-art-${terrain.project}`).absolute().left(0).top(0).w(size).h(size+plan.depth);
   for(let i=3;i>=1;i--)art.child(div().absolute().left(-i*12).top(-i*8).w(size+i*24).h(size+i*16).rounded_full().bg(biome.accent).opacity(.012));
-  art.child(polygon(plan.rock,biome.deep,size,size+plan.depth));
+  art.child(pathElement(paths.rock,biome.deep,size,size+plan.depth));
   // Broad rock facets give the island a visible underside instead of a drop shadow.
   for(let i=0;i<plan.bottom.length-1;i++){
-    const edge=plan.outline[Math.round((1-i/(plan.bottom.length-1))*32)];
-    art.child(polygon([edge,plan.bottom[i],plan.bottom[i+1],[r,r*1.38]],i%2?biome.rock:biome.deep,size,size+plan.depth));
+    art.child(pathElement(paths.facets[i],i%2?biome.rock:biome.deep,size,size+plan.depth));
   }
-  art.child(polygon(plan.outline.map(([x,y])=>[x,y+9]),biome.rim,size,size+plan.depth));
-  art.child(polygon(plan.outline,biome.ground,size,size+plan.depth));
+  art.child(pathElement(paths.rim,biome.rim,size,size+plan.depth));
+  art.child(pathElement(paths.face,biome.ground,size,size+plan.depth));
   art.child(groundArt(terrain,plan.ground));
   // All contact marks belong to the terrain, including those under foreground
   // plants. Paint them before any sprites so they cannot darken nearby foliage.

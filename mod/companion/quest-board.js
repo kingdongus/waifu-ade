@@ -3,6 +3,7 @@ import { h_flex, v_flex } from "gpui-base";
 import { appHome, exec, shared, setShared, openOverlay, closeOverlay, props, notify as toast } from "herdr";
 import { CHARACTERS } from "./sprites.js";
 import { portraitElement } from "./box.js";
+import { pollData, publishChanged } from "./live-data.js";
 
 const key = "companion.quest-board";
 const snapshot = () => shared(key) || { quests: [], preferences: {} };
@@ -13,27 +14,30 @@ export function initBoard(owner, cx) {
   owner.questFocus = new Map(["board", "completed", "help", "previous", "next", "done-previous", "done-next", "close", "character", ...questStates.map(([state])=>`state-${state}`)].map(k => [k, cx.focus_handle()]));
 }
 function prepareFocus(owner, cx) {
+  let changed=false;
   if (props()?.questId) for (const id of ["random",...Object.keys(CHARACTERS)]) {
     const key = `character:${id}`;
-    if (!owner.questFocus.has(key)) owner.questFocus.set(key,cx.focus_handle());
+    if (!owner.questFocus.has(key)) { owner.questFocus.set(key,cx.focus_handle()); changed=true; }
   }
   for (const q of snapshot().quests) for (const action of ["open", "jump", "accept", "dismiss"]) {
     const id = `${q.id}:${action}`;
-    if (!owner.questFocus.has(id)) owner.questFocus.set(id, cx.focus_handle());
+    if (!owner.questFocus.has(id)) { owner.questFocus.set(id, cx.focus_handle()); changed=true; }
   }
+  return changed;
 }
 export async function refreshBoard(owner, cx, force = false) {
-  if (force || Date.now() - (shared(`${key}.poll`) || 0) > 5000) {
-    setShared(`${key}.poll`, Date.now());
-    try {
+  if(owner.closing)return;
+  const result=await pollData(`${appHome()}:quests`,5000,async()=>{
       const r = await exec(helper(), ["list"]);
       if (r.code !== 0) throw new Error(r.stderr || "Could not load quest board.");
       const data = JSON.parse(r.stdout);
-      if (Array.isArray(data.quests)) { setShared(key, data); setShared(`${key}.error`, ""); }
-    } catch (e) { setShared(`${key}.error`, String(e.message || e)); }
-  }
-  prepareFocus(owner, cx);
-  cx.notify();
+      return Array.isArray(data.quests)?data:null;
+  },{force});
+  if(result.value)publishChanged(key,result.value);
+  if(result.error)publishChanged(`${key}.error`,String(result.error.message||result.error));
+  else if(shared(`${key}.error`))publishChanged(`${key}.error`,"");
+  if(owner.closing)return;
+  if(prepareFocus(owner,cx))cx.notify();
 }
 async function action(owner, id, args, cx) {
   if (shared(`${key}.busy:${id}`)) return false;

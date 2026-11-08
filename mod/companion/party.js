@@ -11,8 +11,10 @@ import { openBattleChat } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
 import { CHARACTERS } from "./sprites.js";
 import { COLORS, labelOf, portraitElement } from "./box.js";
+import { pollData, publishChanged, dataFresh } from "./live-data.js";
 
 const fileKey = (t) => String(t).replaceAll("/", "__");
+const invalidateWorkspaces=()=>setShared("companion.workspaces.poll",(Number(shared("companion.workspaces.poll"))||0)+1);
 
 /** Focus handles, editors and caches the party HUD needs; call from the owner's init. */
 export function initParty(owner, cx) {
@@ -62,54 +64,56 @@ export const partyMethods = {
   },
 
   async refreshParty(cx) {
-    if (this.partyLoading) return;
+    if (this.partyLoading || this.closing) return;
     this.partyLoading = true;
-    await refreshBoard(this, cx);
-    for (const member of this.partyMembers()) {
-      if (!this.projectAddFocus.has(member.project)) this.projectAddFocus.set(member.project,cx.focus_handle());
-      for (const action of ["rename","nuke","battle-nuke","battle-add"]) if (!this.worktreeActionFocus.has(`${action}:${member.worktree}`)) this.worktreeActionFocus.set(`${action}:${member.worktree}`,cx.focus_handle());
-      for (const key of [`project:${member.project}`, `worktree:${member.worktree}`]) {
-        if (!this.partyGroupFocus.has(key)) this.partyGroupFocus.set(key, cx.focus_handle());
-      }
-      if (!this.partyAddFocus.has(member.worktree)) this.partyAddFocus.set(member.worktree, cx.focus_handle());
-      if (!this.dismissFocus.has(member.terminal)) this.dismissFocus.set(member.terminal,cx.focus_handle());
-      if (!this.partyFocus.has(member.terminal)) this.partyFocus.set(member.terminal, cx.focus_handle());
-    }
     try {
-      if (Date.now() - (shared("companion.workspaces.poll") || 0) > 10000) {
-        setShared("companion.workspaces.poll", Date.now());
-        try {
-          const result = await exec(`${appHome()}/helpers/companion-workspaces`, []);
-          const rows = JSON.parse(result.stdout);
-          if (result.code === 0 && Array.isArray(rows)) {
-            if (JSON.stringify(shared("companion.workspaces")) !== JSON.stringify(rows)) setShared("companion.workspaces", rows);
-            for (const member of this.partyMembers()) {
-              for (const key of [`project:${member.project}`, `worktree:${member.worktree}`]) {
-                if (!this.partyGroupFocus.has(key)) this.partyGroupFocus.set(key, cx.focus_handle());
-              }
-              if (!this.partyAddFocus.has(member.worktree)) this.partyAddFocus.set(member.worktree, cx.focus_handle());
-            }
-          }
-        } catch { /* Keep known identities; spawn matching prevents terminal reuse. */ }
+      await refreshBoard(this, cx);
+      if(this.closing)return;
+      for (const member of this.partyMembers()) {
+        if (!this.projectAddFocus.has(member.project)) this.projectAddFocus.set(member.project,cx.focus_handle());
+        for (const action of ["rename","nuke","battle-nuke","battle-add"]) if (!this.worktreeActionFocus.has(`${action}:${member.worktree}`)) this.worktreeActionFocus.set(`${action}:${member.worktree}`,cx.focus_handle());
+        for (const key of [`project:${member.project}`, `worktree:${member.worktree}`]) {
+          if (!this.partyGroupFocus.has(key)) this.partyGroupFocus.set(key, cx.focus_handle());
+        }
+        if (!this.partyAddFocus.has(member.worktree)) this.partyAddFocus.set(member.worktree, cx.focus_handle());
+        if (!this.dismissFocus.has(member.terminal)) this.dismissFocus.set(member.terminal,cx.focus_handle());
+        if (!this.partyFocus.has(member.terminal)) this.partyFocus.set(member.terminal, cx.focus_handle());
       }
-      const polled = shared("companion.children.poll") || 0;
-      if (Date.now() - polled > 5000) {
-        setShared("companion.children.poll", Date.now());
-        try {
-          const result = await exec(`${appHome()}/helpers/companion-subagents`, []);
-          if (result.code === 0) {
-            const rows = JSON.parse(result.stdout);
-            if (Array.isArray(rows)) setShared("companion.children", { ts: Date.now(), rows });
+      const workspaces=await pollData(`${appHome()}:workspaces`,10000,async()=>{
+        const result = await exec(`${appHome()}/helpers/companion-workspaces`, []);
+        const rows = JSON.parse(result.stdout);
+        if(result.code!==0||!Array.isArray(rows))throw new Error('Could not load workspaces');
+        return rows;
+      },{revision:shared("companion.workspaces.poll")});
+      if(workspaces.value)publishChanged("companion.workspaces",workspaces.value);
+      if(this.closing)return;
+      if(workspaces.value){
+        for (const member of this.partyMembers()) {
+          for (const key of [`project:${member.project}`, `worktree:${member.worktree}`]) {
+            if (!this.partyGroupFocus.has(key)) this.partyGroupFocus.set(key, cx.focus_handle());
           }
-        } catch { /* Keep previous snapshot briefly; never invent a running count. */ }
+          if (!this.partyAddFocus.has(member.worktree)) this.partyAddFocus.set(member.worktree, cx.focus_handle());
+        }
       }
-      const entries = await Promise.all(this.partyMembers().map(async member => {
+      const children=await pollData(`${appHome()}:children`,5000,async()=>{
+        const result = await exec(`${appHome()}/helpers/companion-subagents`, []);
+        const rows=JSON.parse(result.stdout);
+        if(result.code!==0||!Array.isArray(rows))throw new Error('Could not load companion status');
+        return rows;
+      });
+      if(children.value && JSON.stringify(shared("companion.children")?.rows)!==JSON.stringify(children.value))
+        publishChanged("companion.children",{ts:children.success,rows:children.value});
+      if(this.closing)return;
+      const fresh=dataFresh(`${appHome()}:children`,shared("companion.children"));
+      if(this.childrenFresh!==fresh){this.childrenFresh=fresh;cx.notify();}
+      const members=this.partyMembers();
+      const asks=await pollData(`${this.stateDir()}:asks`,1500,async()=>Object.fromEntries(await Promise.all(members.map(async member => {
         if (member.terminal.includes("/")) return [member.terminal, null];
         try { return [member.terminal, JSON.parse(await readTextFile(`${this.stateDir()}/asks/${fileKey(member.terminal)}.json`) || "null")]; }
         catch { return [member.terminal, null]; }
-      }));
-      const next = Object.fromEntries(entries);
-      if (JSON.stringify(next) !== JSON.stringify(this.partyAsks)) { this.partyAsks = next; cx.notify(); }
+      }))),{revision:members.map(m=>`${m.terminal}:${m.spawn}`).sort().join('|')});
+      if(this.closing)return;
+      if(asks.value && JSON.stringify(asks.value)!==JSON.stringify(this.partyAsks)){this.partyAsks=asks.value;cx.notify();}
     } finally { this.partyLoading = false; }
   },
 
@@ -123,7 +127,7 @@ export const partyMethods = {
       const data = JSON.parse(result.stdout);
       setShared(key,{busy:false});
       setShared("companion.dismiss.notice",(data.warnings || []).join(" "));
-      setShared("companion.workspaces.poll",0);
+      invalidateWorkspaces();
       await this.refreshParty(cx);
     } catch (e) {
       setShared(key,{busy:false});
@@ -144,7 +148,7 @@ export const partyMethods = {
       const added = JSON.parse(result.stdout);
       if (!added.terminal || !added.worktree) throw new Error("The launcher did not return a worktree.");
       setShared(`companion.collapsed:project:${project}`,false);
-      setShared("companion.workspaces.poll",0);
+      invalidateWorkspaces();
       setShared(key,{busy:false,message:(added.warnings || []).join(" ")});
       await this.refreshParty(cx);
     } catch (e) { const message=String(e?.message || e); setShared(key,{busy:false,message}); toast({title:"Could not create workspace",body:message,level:"error"}); }
@@ -246,7 +250,7 @@ export const partyMethods = {
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not rename worktree");
       const saved = JSON.parse(result.stdout);
       setShared("companion.workspaces", (shared("companion.workspaces") || []).map(w => w.worktree === saved.path ? {...w,name:saved.name} : w));
-      setShared("companion.workspaces.poll", 0);
+      invalidateWorkspaces();
       if(this.worktreeEditor===edit)this.worktreeEditor = null;
     } catch (e) { edit.error = String(e?.message ?? e); }
     edit.busy = false; cx.notify();
@@ -279,7 +283,7 @@ export const partyMethods = {
         if (job.state === "failed") throw new Error(job.message);
         if (job.state === "done") {
           setShared("companion.workspaces",(shared("companion.workspaces") || []).filter(w => w.worktree !== plan.path));
-          setShared("companion.workspaces.poll",0); edit.done = true;
+          invalidateWorkspaces(); edit.done = true;
           this.worktreeEditor = null;
           toast({title:`Deleted ${edit.name}`,body:job.message || "Worktree removed.",level:job.result?.warnings?.length ? "warning" : "success",timeout:4000});
           break;
@@ -375,7 +379,7 @@ export const partyMethods = {
       .on_click((_e,cx) => { setShared("companion.dismiss.notice",""); cx.notify(); }) : null;
     if (hidden) return v_flex().id("party-hud").w_full().flex_none().child(header).when(Boolean(notice),el => el.child(notice));
     const snapshot = shared("companion.children");
-    const fresh = snapshot && Date.now() - snapshot.ts < 15000;
+    const fresh = dataFresh(`${appHome()}:children`,snapshot);
     const childRows = fresh ? snapshot.rows : [];
     const showChildren = childRows.some(r => r.children?.length);
     const groups = new Map();

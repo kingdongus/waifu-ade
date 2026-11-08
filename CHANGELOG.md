@@ -11,5 +11,7 @@
 - Quest journal with effort/impact, character assignment, worktree launch, and lifecycle tracking.
 - Worktree creation, display-name editing, companion management, and deletion confirmation.
 - Shared instructions, agent status, and session/context indicators.
+- Base-36 sender IDs retain companion attribution; transport wrappers stay out of chat.
+- Cached scenery, coordinated polling, linear text wrapping, and floating-chat cleanup.
 
 See docs/RELEASE.md for validation and limitations before the public preview.
