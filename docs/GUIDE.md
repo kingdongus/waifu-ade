@@ -506,16 +506,18 @@ Landmarks, medium accents, and small ground cover have distinct sizes. Related
 ground cover may overlap its landmark; lower ground cover occupies a foreground
 layer. Planning runs in bounded timer slices and caches the finished landscape.
 Worktree clearings use lighter ground with subtle biome-specific material marks.
-Scenery has small 2–4 pixel contact shadows. Landmarks also receive local ground
-patches and subtle grass or rubble marks matched to their biome. These sit below
-all scenery and follow ground anchors, corrected for transparent sprite padding.
+Scenery shadows use the remastered assets’ ground anchors and suggested sizes,
+with shallow ellipses and biome-matched terrain marks. Ground anchors stay on
+the island; canopies and branches may overhang its edge without being clipped.
+Companion clearings and controls retain visual clearance. Ceiling fixtures are
+imported but excluded from ground planting and receive no ground shadows.
 Companion labels paint above every island and sprite. Labels
 remain free to follow their sprites beyond clearing edges.
 Scenery is non-interactive, stays outside companion clearings, and has no combat
 or task semantics. Creature sprites are decorative wildlife for this iteration.
 The forest currently shares cave wildlife because its pack has no creature set.
 
-To reimport the supplied art, run `node scripts/import-biomes.ts /path/to/static/biomes`.
+To reimport the supplied art, run `node scripts/import-biomes.ts /path/to/biomes /path/to/enemies`.
 The matching `static/enemies` folder supplies the first two creature sprites per
 biome. The importer copies PNGs unchanged and writes `biome-assets.js`; the
 installed app never reads Downloads.

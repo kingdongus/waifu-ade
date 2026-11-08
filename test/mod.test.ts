@@ -1929,7 +1929,7 @@ test('scenery placement respects authored anchors and mirrored opaque bounds',as
   assert.equal(normal.footX,200);assert.equal(normal.footY,300);
   assert.equal(mirror.footX,200);assert.equal(mirror.footY,300);
   assert.deepEqual(normal.bounds,{x:160,y:190,w:120,h:100});
-  assert.deepEqual(mirror.bounds,{x:120,y:190,w:120,h:100});
+  assert.deepEqual(mirror.bounds,{x:122,y:190,w:120,h:100});
   for(const biome of BIOMES)for(const a of [...biome.flora,...biome.fauna]){
     const [x,y,w,h]=a.bounds;assert.ok(w>0&&h>0&&x>=0&&y>=0&&x+w<=a.width&&y+h<=a.height);
     assert.ok(a.anchor[0]>=0&&a.anchor[0]<=a.width&&a.anchor[1]>=0&&a.anchor[1]<=a.height);
@@ -1985,7 +1985,29 @@ test('scenery contact shadows follow ground anchors rather than canvas bounds',a
   assert.equal(contact.h,4);assert.ok(contact.patch.w>contact.w);
   assert.deepEqual(sceneryContact({...d,bounds:{...d.bounds,y:70,h:180}}),contact);
   const padded=sceneryContact({...d,bounds:{...d.bounds,h:150}});
-  assert.equal(padded.y+padded.h/2,229);
+  assert.equal(padded.y+padded.h/2,d.footY);
+  assert.equal(sceneryContact({...d,attachment:'ceiling'}),null);
+  const specified=sceneryContact({...d,shadow:{enabled:true,ellipse_width:46,ellipse_height:6}});
+  assert.equal(specified.w,46);assert.equal(specified.h,6);
+  assert.equal(specified.x+specified.w/2,d.footX);
   const grass=sceneryContact({...d,role:'ground',asset:'grass.png'});
   assert.equal(grass.h,2);assert.equal(grass.patch,null);
+});
+
+
+test('foliage uses ground anchors for island containment and allows canopy overhang',async()=>{
+  const {sceneryFitsTerrain,placeScenery,BIOMES,islandPlan}=await loadMod('islands.js');
+  const terrain={project:'/overhang',r:300,camps:[]};
+  const asset={width:160,height:160,anchor:[80,159],bounds:[0,0,160,160]};
+  const overhang=placeScenery(asset,560,300,1,false);
+  assert.ok(overhang.bounds.x+overhang.bounds.w>600);
+  assert.equal(sceneryFitsTerrain(overhang,terrain),true);
+  assert.equal(sceneryFitsTerrain(placeScenery(asset,590,300,1,false),terrain),false);
+  assert.equal(sceneryFitsTerrain(overhang,{...terrain,camps:[{x:530,y:270,r:40}]}),false);
+  for(const biome of BIOMES){
+    assert.ok(biome.flora.every((a:any)=>a.attachment&&a.shadow));
+    const plan=islandPlan(terrain,biome);
+    assert.ok(plan.decorations.every((d:any)=>d.attachment!=='ceiling'));
+    assert.ok(plan.decorations.every((d:any)=>Math.hypot(d.footX-300,d.footY-300)<=276));
+  }
 });

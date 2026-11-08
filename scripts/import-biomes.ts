@@ -1,10 +1,12 @@
 // Copies supplied transparent art without resampling. Runtime needs no Downloads access.
+import {createHash} from 'node:crypto';
 import {decodePng} from '../src/png.ts';
 import {buildBiomeVariants} from './build-biome-variants.ts';
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync} from 'node:fs';
 import {join,basename,resolve} from 'node:path';
-if(!process.argv[2])throw Error('Usage: node scripts/import-biomes.ts /path/to/static/biomes');
+if(!process.argv[2])throw Error('Usage: node scripts/import-biomes.ts /path/to/biomes [/path/to/enemies]');
 const source=resolve(process.argv[2]);
+const enemies=resolve(process.argv[3] || join(source,'..','enemies'));
 const destination=resolve('mod/companion/biomes');
 const palettes:Record<string,string[]>={
  forest:['Forest','#304932','#496344','#1c3025','#122018','#182a20','#8cb46c'],
@@ -36,16 +38,17 @@ function role(name:string){
 }
 const catalog=[];
 for(const [id,colors] of Object.entries(palettes)){
- const folder=readdirSync(source).find(n=>id==='forest'?n.startsWith('Forest_'):n.toLowerCase()===id);
+ const folder=readdirSync(source).find(n=>n.toLowerCase()===id||(id==='forest'&&n.startsWith('Forest_')));
  if(!folder)throw new Error(`Missing biome ${id}`);
  const dir=join(source,folder),manifest=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
  const assets=manifest.assets||manifest.sprites||manifest.tiles;
  const flora=assets.map((a:any)=>{
    const file=a.file||a.path,name=basename(file),bytes=readFileSync(join(dir,file));
+   if(a.sha256&&createHash('sha256').update(bytes).digest('hex')!==a.sha256)throw Error(`Asset checksum mismatch: ${file}`);
    mkdirSync(join(destination,id),{recursive:true});copyFileSync(join(dir,file),join(destination,id,name));
-   return {file:`biomes/${id}/${name}`,...geometry(bytes,a.anchor),role:role(name)};
+   return {file:`biomes/${id}/${name}`,...geometry(bytes,a.anchor),attachment:a.attachment||'ground',...(a.shadow?{shadow:a.shadow}:{}),role:role(name)};
  });
- const wildlifeDir=join(source,'..','enemies',id==='forest'?'cave':id);
+ const wildlifeDir=join(enemies,id==='forest'?'cave':id);
  const wildlifeManifest=JSON.parse(readFileSync(join(wildlifeDir,'manifest.json'),'utf8'));
  const wildlifeAssets=wildlifeManifest.assets||wildlifeManifest.sprites||[];
  const wildlifeFiles=readdirSync(wildlifeDir).filter(n=>/^0[12]_.*\.png$/.test(n)).sort();

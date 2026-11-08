@@ -15,15 +15,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
+          35,
           95
         ],
         "bounds": [
           2,
-          30,
+          31,
           76,
           65
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 95,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -31,15 +41,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
+          38,
           95
         ],
         "bounds": [
           2,
-          24,
+          25,
           76,
           71
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 95,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -47,15 +67,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
+          38,
           95
         ],
         "bounds": [
           2,
-          25,
+          26,
           76,
           70
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -68,10 +98,20 @@ export const BIOMES = [
         ],
         "bounds": [
           2,
-          22,
+          23,
           76,
           73
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 40,
+          "y": 95,
+          "ellipse_width": 42,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -84,10 +124,20 @@ export const BIOMES = [
         ],
         "bounds": [
           2,
-          24,
+          25,
           60,
           71
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 95,
+          "ellipse_width": 46,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -95,15 +145,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
+          36,
           79
         ],
         "bounds": [
           2,
-          22,
+          23,
           60,
           57
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -111,15 +171,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
+          36,
           79
         ],
         "bounds": [
           2,
-          17,
+          18,
           76,
           62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 79,
+          "ellipse_width": 66,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -132,10 +202,20 @@ export const BIOMES = [
         ],
         "bounds": [
           2,
-          17,
+          18,
           44,
           30
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 24,
+          "y": 47,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -143,15 +223,25 @@ export const BIOMES = [
         "width": 48,
         "height": 48,
         "anchor": [
-          24,
+          28,
           47
         ],
         "bounds": [
           2,
-          7,
+          8,
           44,
           40
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 28,
+          "y": 47,
+          "ellipse_width": 16,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -159,15 +249,25 @@ export const BIOMES = [
         "width": 48,
         "height": 48,
         "anchor": [
-          24,
+          23,
           47
         ],
         "bounds": [
           2,
-          19,
+          20,
           44,
           28
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 47,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -175,15 +275,25 @@ export const BIOMES = [
         "width": 48,
         "height": 32,
         "anchor": [
-          24,
+          26,
           31
         ],
         "bounds": [
           2,
-          7,
+          8,
           44,
           24
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 26,
+          "y": 31,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -191,15 +301,25 @@ export const BIOMES = [
         "width": 48,
         "height": 32,
         "anchor": [
-          24,
+          23,
           31
         ],
         "bounds": [
           2,
-          6,
+          7,
           44,
           25
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 31,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -207,15 +327,25 @@ export const BIOMES = [
         "width": 48,
         "height": 32,
         "anchor": [
-          24,
+          25,
           31
         ],
         "bounds": [
           7,
-          2,
+          3,
           34,
           29
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 25,
+          "y": 31,
+          "ellipse_width": 18,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -223,15 +353,25 @@ export const BIOMES = [
         "width": 48,
         "height": 48,
         "anchor": [
-          24,
+          16,
           47
         ],
         "bounds": [
           2,
-          10,
+          11,
           44,
           37
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 16,
+          "y": 47,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -244,10 +384,20 @@ export const BIOMES = [
         ],
         "bounds": [
           2,
-          3,
+          4,
           44,
           28
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 24,
+          "y": 31,
+          "ellipse_width": 20,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -255,15 +405,25 @@ export const BIOMES = [
         "width": 48,
         "height": 48,
         "anchor": [
-          24,
+          23,
           47
         ],
         "bounds": [
           2,
-          13,
+          14,
           44,
           34
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 47,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -271,15 +431,25 @@ export const BIOMES = [
         "width": 48,
         "height": 48,
         "anchor": [
-          24,
+          23,
           47
         ],
         "bounds": [
           2,
-          13,
+          14,
           44,
           34
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 47,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -287,15 +457,25 @@ export const BIOMES = [
         "width": 64,
         "height": 48,
         "anchor": [
-          32,
+          29,
           47
         ],
         "bounds": [
           2,
-          9,
+          10,
           60,
           38
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 29,
+          "y": 47,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -303,15 +483,25 @@ export const BIOMES = [
         "width": 64,
         "height": 48,
         "anchor": [
-          32,
+          28,
           47
         ],
         "bounds": [
           2,
-          12,
+          13,
           60,
           35
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 28,
+          "y": 47,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -324,10 +514,20 @@ export const BIOMES = [
         ],
         "bounds": [
           2,
-          21,
+          22,
           44,
           26
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 24,
+          "y": 47,
+          "ellipse_width": 46,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       }
     ],
@@ -381,15 +581,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          35,
+          95
         ],
         "bounds": [
           5,
-          14,
+          18,
           54,
-          79
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 95,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -397,15 +607,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          44,
+          95
         ],
         "bounds": [
           10,
-          30,
+          34,
           64,
-          63
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 44,
+          "y": 95,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -413,15 +633,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          28,
+          95
         ],
         "bounds": [
           10,
-          14,
+          18,
           46,
           78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 28,
+          "y": 95,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -429,15 +659,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          30,
+          95
         ],
         "bounds": [
           4,
-          13,
+          17,
           55,
           79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 30,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -445,15 +685,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          35,
+          79
         ],
         "bounds": [
           8,
-          30,
+          34,
           47,
-          47
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -462,14 +712,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           32,
-          77
+          79
         ],
         "bounds": [
           6,
-          27,
+          31,
           51,
-          50
+          49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -477,15 +737,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          43,
+          79
         ],
         "bounds": [
           17,
-          34,
+          38,
           51,
           42
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 43,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -494,14 +764,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           32,
-          77
+          79
         ],
         "bounds": [
           7,
-          32,
+          36,
           50,
-          45
+          44
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -509,15 +789,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          34,
+          63
         ],
         "bounds": [
           10,
-          26,
+          30,
           43,
           34
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 34,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -526,14 +816,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           24,
-          61
+          63
         ],
         "bounds": [
           4,
-          27,
+          31,
           39,
-          34
+          33
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 24,
+          "y": 63,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -542,14 +842,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           24,
-          61
+          63
         ],
         "bounds": [
           4,
-          26,
+          30,
           39,
-          35
+          34
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 24,
+          "y": 63,
+          "ellipse_width": 32,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -557,15 +867,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          22,
+          63
         ],
         "bounds": [
           5,
-          33,
+          37,
           39,
-          28
+          27
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 22,
+          "y": 63,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -573,15 +893,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          34,
+          79
         ],
         "bounds": [
           11,
-          13,
+          26,
           45,
           54
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 34,
+          "y": 79,
+          "ellipse_width": 46,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -589,15 +919,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          41,
+          79
         ],
         "bounds": [
           9,
-          13,
+          18,
           62,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -605,15 +945,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          46,
+          79
         ],
         "bounds": [
           10,
-          13,
+          18,
           76,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 46,
+          "y": 79,
+          "ellipse_width": 72,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -621,15 +971,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          41,
+          79
         ],
         "bounds": [
           11,
-          14,
+          36,
           55,
           44
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 79,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -638,14 +998,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           40,
-          77
+          79
         ],
         "bounds": [
           7,
-          25,
+          29,
           66,
-          52
+          51
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 40,
+          "y": 79,
+          "ellipse_width": 70,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -653,15 +1023,25 @@ export const BIOMES = [
         "width": 112,
         "height": 80,
         "anchor": [
-          56,
-          77
+          50,
+          79
         ],
         "bounds": [
           8,
-          13,
+          17,
           96,
-          64
+          63
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 79,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -669,15 +1049,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          30,
+          79
         ],
         "bounds": [
           3,
-          30,
+          34,
           56,
-          47
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 30,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -685,15 +1075,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          39,
+          95
         ],
         "bounds": [
           5,
-          30,
+          34,
           70,
           62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 95,
+          "ellipse_width": 64,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -747,15 +1147,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          36,
+          95
         ],
         "bounds": [
           3,
-          13,
+          17,
           57,
-          80
+          79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 95,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -763,15 +1173,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          45,
+          95
         ],
         "bounds": [
           17,
-          27,
+          32,
           56,
           64
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 95,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -779,15 +1199,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          44,
+          95
         ],
         "bounds": [
           6,
-          13,
+          18,
           67,
-          80
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 44,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -795,15 +1225,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          31,
+          95
         ],
         "bounds": [
           5,
-          13,
+          17,
           54,
-          80
+          79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 95,
+          "ellipse_width": 32,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -811,15 +1251,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          43,
+          79
         ],
         "bounds": [
           7,
-          13,
+          18,
           64,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 43,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -828,14 +1278,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           32,
-          77
+          79
         ],
         "bounds": [
           5,
-          14,
+          27,
           54,
           53
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -843,15 +1303,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          49,
+          79
         ],
         "bounds": [
           7,
-          13,
+          18,
           65,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 49,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -859,15 +1329,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          31,
+          79
         ],
         "bounds": [
           8,
-          13,
+          18,
           48,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 79,
+          "ellipse_width": 38,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -875,15 +1355,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          25,
+          63
         ],
         "bounds": [
           3,
-          14,
+          29,
           42,
           35
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 25,
+          "y": 63,
+          "ellipse_width": 34,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -891,15 +1381,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          33,
+          63
         ],
         "bounds": [
           5,
-          13,
+          17,
           53,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 33,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -907,15 +1407,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          31,
+          63
         ],
         "bounds": [
           9,
-          14,
+          31,
           46,
-          34
+          33
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -923,15 +1433,25 @@ export const BIOMES = [
         "width": 80,
         "height": 64,
         "anchor": [
-          40,
-          61
+          36,
+          63
         ],
         "bounds": [
           6,
-          13,
+          18,
           68,
-          48
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 63,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -939,15 +1459,25 @@ export const BIOMES = [
         "width": 128,
         "height": 80,
         "anchor": [
-          64,
-          77
+          60,
+          79
         ],
         "bounds": [
           13,
-          13,
+          24,
           97,
-          58
+          56
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 60,
+          "y": 79,
+          "ellipse_width": 82,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -955,15 +1485,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          62,
+          79
         ],
         "bounds": [
           37,
-          14,
+          21,
           50,
-          60
+          59
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -971,15 +1511,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          50,
+          79
         ],
         "bounds": [
           9,
-          14,
+          19,
           78,
-          63
+          61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 79,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -987,15 +1537,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          38,
+          79
         ],
         "bounds": [
           7,
-          14,
+          27,
           63,
-          54
+          53
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1003,15 +1563,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          51,
+          95
         ],
         "bounds": [
           4,
-          13,
+          17,
           71,
-          80
+          79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 51,
+          "y": 95,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1019,15 +1589,25 @@ export const BIOMES = [
         "width": 80,
         "height": 64,
         "anchor": [
-          40,
-          61
+          38,
+          63
         ],
         "bounds": [
           10,
-          15,
+          19,
           60,
           45
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1035,15 +1615,25 @@ export const BIOMES = [
         "width": 128,
         "height": 80,
         "anchor": [
-          64,
-          77
+          70,
+          79
         ],
         "bounds": [
           35,
-          15,
+          20,
           80,
           60
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 70,
+          "y": 79,
+          "ellipse_width": 60,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -1052,14 +1642,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           48,
-          77
+          79
         ],
         "bounds": [
           7,
-          15,
+          20,
           82,
           60
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 48,
+          "y": 79,
+          "ellipse_width": 68,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -1113,15 +1713,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          44,
+          95
         ],
         "bounds": [
           8,
-          13,
+          18,
           64,
-          80
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 44,
+          "y": 95,
+          "ellipse_width": 60,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1130,14 +1740,24 @@ export const BIOMES = [
         "height": 96,
         "anchor": [
           40,
-          93
+          0
         ],
         "bounds": [
           10,
-          13,
+          0,
           59,
-          63
+          62
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 40,
+          "y": 95,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1145,15 +1765,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          41,
+          95
         ],
         "bounds": [
           6,
-          14,
+          19,
           68,
           77
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 95,
+          "ellipse_width": 64,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1161,15 +1791,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          28,
+          0
         ],
         "bounds": [
           3,
-          13,
+          0,
           56,
-          67
+          66
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 28,
+          "y": 95,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1177,15 +1817,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          42,
+          79
         ],
         "bounds": [
           4,
-          13,
+          18,
           72,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 42,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1193,15 +1843,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          56,
+          79
         ],
         "bounds": [
           8,
-          14,
+          19,
           80,
-          63
+          61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 56,
+          "y": 79,
+          "ellipse_width": 86,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1209,15 +1869,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          33,
+          79
         ],
         "bounds": [
           4,
-          14,
+          32,
           55,
-          49
+          48
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 33,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1225,15 +1895,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          35,
+          79
         ],
         "bounds": [
           4,
-          14,
+          34,
           56,
           46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 79,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1241,15 +1921,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          34,
+          63
         ],
         "bounds": [
           7,
-          13,
+          17,
           50,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 34,
+          "y": 63,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1258,14 +1948,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           32,
-          61
+          63
         ],
         "bounds": [
           5,
-          14,
+          18,
           54,
-          47
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 38,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1274,14 +1974,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           32,
-          61
+          63
         ],
         "bounds": [
           5,
-          13,
+          17,
           54,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1289,15 +1999,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          31,
+          63
         ],
         "bounds": [
           5,
-          13,
+          18,
           54,
-          48
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 63,
+          "ellipse_width": 42,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1305,15 +2025,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          43,
+          79
         ],
         "bounds": [
           9,
-          13,
+          28,
           64,
           52
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 43,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1321,15 +2051,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          50,
+          79
         ],
         "bounds": [
           10,
-          14,
+          19,
           77,
           61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 79,
+          "ellipse_width": 60,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1338,14 +2078,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           48,
-          77
+          79
         ],
         "bounds": [
           8,
-          14,
+          19,
           80,
-          63
+          61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 48,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1353,15 +2103,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          32,
+          79
         ],
         "bounds": [
           6,
-          13,
+          27,
           62,
           53
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1369,15 +2129,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          42,
+          0
         ],
         "bounds": [
           5,
-          14,
+          0,
           70,
           71
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 42,
+          "y": 95,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1385,15 +2155,25 @@ export const BIOMES = [
         "width": 112,
         "height": 80,
         "anchor": [
-          56,
-          77
+          65,
+          79
         ],
         "bounds": [
           11,
-          14,
+          19,
           91,
           61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 65,
+          "y": 79,
+          "ellipse_width": 96,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1401,15 +2181,25 @@ export const BIOMES = [
         "width": 112,
         "height": 80,
         "anchor": [
-          56,
-          77
+          58,
+          79
         ],
         "bounds": [
           9,
-          15,
+          20,
           93,
           60
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 58,
+          "y": 79,
+          "ellipse_width": 90,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1417,15 +2207,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          46,
+          79
         ],
         "bounds": [
           3,
-          13,
+          18,
           89,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 46,
+          "y": 79,
+          "ellipse_width": 72,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       }
     ],
@@ -1479,15 +2279,25 @@ export const BIOMES = [
         "width": 128,
         "height": 96,
         "anchor": [
-          64,
-          93
+          53,
+          95
         ],
         "bounds": [
           4,
-          5,
+          9,
           111,
           87
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 53,
+          "y": 95,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1496,14 +2306,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           32,
-          77
+          79
         ],
         "bounds": [
           3,
-          27,
+          31,
           57,
-          50
+          49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1511,15 +2331,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          35,
+          95
         ],
         "bounds": [
           10,
-          13,
+          17,
           60,
           79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 95,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1527,15 +2357,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          38,
+          95
         ],
         "bounds": [
           10,
-          14,
+          18,
           60,
-          79
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1543,15 +2383,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          33,
+          79
         ],
         "bounds": [
           10,
-          27,
+          31,
           47,
           49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 33,
+          "y": 79,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1559,15 +2409,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          41,
+          79
         ],
         "bounds": [
           14,
-          24,
+          28,
           55,
           52
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 79,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1575,15 +2435,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          42,
+          79
         ],
         "bounds": [
           14,
-          34,
+          38,
           54,
-          43
+          42
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 42,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1591,15 +2461,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          31,
+          79
         ],
         "bounds": [
           10,
-          32,
+          36,
           47,
           44
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1607,15 +2487,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          26,
+          63
         ],
         "bounds": [
           8,
-          25,
+          28,
           32,
           36
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 26,
+          "y": 63,
+          "ellipse_width": 34,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1623,15 +2513,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          32,
+          63
         ],
         "bounds": [
           10,
-          25,
+          28,
           35,
           36
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 28,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1639,15 +2539,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          28,
+          63
         ],
         "bounds": [
           13,
-          31,
+          34,
           32,
           30
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 28,
+          "y": 63,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1656,14 +2566,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           24,
-          61
+          63
         ],
         "bounds": [
           7,
-          17,
+          20,
           34,
           44
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 24,
+          "y": 63,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1671,15 +2591,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          36,
+          79
         ],
         "bounds": [
           10,
-          14,
+          31,
           48,
-          50
+          49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 79,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1687,15 +2617,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          45,
+          79
         ],
         "bounds": [
           16,
-          27,
+          31,
           55,
           49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1703,15 +2643,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          42,
+          79
         ],
         "bounds": [
           19,
-          25,
+          29,
           51,
           51
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 42,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1719,15 +2669,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          29,
+          79
         ],
         "bounds": [
           7,
-          27,
+          45,
           47,
-          36
+          35
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 29,
+          "y": 79,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1735,15 +2695,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          45,
+          95
         ],
         "bounds": [
           15,
-          27,
+          31,
           59,
-          66
+          65
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 95,
+          "ellipse_width": 42,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -1751,15 +2721,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          38,
+          79
         ],
         "bounds": [
           5,
-          26,
+          30,
           69,
           50
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 79,
+          "ellipse_width": 72,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1768,14 +2748,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           32,
-          61
+          63
         ],
         "bounds": [
           13,
-          14,
+          18,
           39,
-          47
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 16,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1783,15 +2773,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          38,
+          79
         ],
         "bounds": [
           9,
-          25,
+          29,
           62,
-          52
+          51
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 79,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -1845,15 +2845,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          38,
+          95
         ],
         "bounds": [
           3,
-          14,
+          18,
           57,
-          79
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 95,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1861,15 +2871,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          45,
+          95
         ],
         "bounds": [
           12,
-          15,
+          20,
           62,
-          77
+          76
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1877,15 +2897,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          39,
+          95
         ],
         "bounds": [
           9,
-          13,
+          17,
           58,
           79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 95,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1893,15 +2923,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          27,
+          0
         ],
         "bounds": [
           3,
-          13,
+          0,
           56,
-          73
+          72
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 27,
+          "y": 95,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1909,15 +2949,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          33,
+          79
         ],
         "bounds": [
           7,
-          14,
+          29,
           50,
           51
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 33,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1925,15 +2975,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          38,
+          79
         ],
         "bounds": [
           7,
-          13,
+          18,
           66,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1942,14 +3002,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           48,
-          77
+          79
         ],
         "bounds": [
           9,
-          13,
+          18,
           77,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 48,
+          "y": 79,
+          "ellipse_width": 46,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -1957,15 +3027,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          39,
+          79
         ],
         "bounds": [
           6,
-          13,
+          18,
           68,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 79,
+          "ellipse_width": 56,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -1974,14 +3054,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           32,
-          61
+          63
         ],
         "bounds": [
           10,
-          13,
+          28,
           44,
           36
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 42,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -1990,14 +3080,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           32,
-          61
+          63
         ],
         "bounds": [
           3,
-          13,
+          18,
           58,
-          48
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 46,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2006,14 +3106,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           32,
-          61
+          63
         ],
         "bounds": [
           10,
-          14,
+          28,
           43,
-          37
+          36
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 63,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2021,15 +3131,25 @@ export const BIOMES = [
         "width": 80,
         "height": 64,
         "anchor": [
-          40,
-          61
+          35,
+          63
         ],
         "bounds": [
           5,
-          13,
+          18,
           69,
-          48
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 63,
+          "ellipse_width": 56,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2037,15 +3157,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          45,
+          79
         ],
         "bounds": [
           10,
-          13,
+          25,
           63,
-          56
+          55
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2053,15 +3183,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          41,
+          79
         ],
         "bounds": [
           3,
-          14,
+          19,
           73,
-          63
+          61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2069,15 +3209,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          54,
+          79
         ],
         "bounds": [
           9,
-          13,
+          18,
           77,
-          63
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 54,
+          "y": 79,
+          "ellipse_width": 56,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2085,15 +3235,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          36,
+          79
         ],
         "bounds": [
           7,
-          14,
+          26,
           60,
-          55
+          54
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2101,15 +3261,25 @@ export const BIOMES = [
         "width": 96,
         "height": 96,
         "anchor": [
-          48,
-          93
+          52,
+          95
         ],
         "bounds": [
           7,
-          13,
+          18,
           81,
-          80
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 52,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2117,15 +3287,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          47,
+          79
         ],
         "bounds": [
           12,
-          14,
+          19,
           71,
           61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 47,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2134,14 +3314,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           40,
-          61
+          63
         ],
         "bounds": [
           9,
-          13,
+          17,
           60,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 40,
+          "y": 63,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2149,15 +3339,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          51,
+          79
         ],
         "bounds": [
           8,
-          13,
+          18,
           80,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 51,
+          "y": 79,
+          "ellipse_width": 80,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -2211,15 +3411,25 @@ export const BIOMES = [
         "width": 128,
         "height": 96,
         "anchor": [
-          64,
-          93
+          70,
+          95
         ],
         "bounds": [
           5,
-          6,
+          10,
           119,
-          87
+          86
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 70,
+          "y": 95,
+          "ellipse_width": 96,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2227,15 +3437,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          57,
+          79
         ],
         "bounds": [
           31,
-          29,
+          33,
           44,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 79,
+          "ellipse_width": 32,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2243,15 +3463,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          38,
+          95
         ],
         "bounds": [
           7,
-          13,
+          17,
           65,
-          80
+          79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 95,
+          "ellipse_width": 68,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2259,15 +3489,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          39,
+          95
         ],
         "bounds": [
           9,
-          13,
+          17,
           62,
           79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 95,
+          "ellipse_width": 56,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2276,14 +3516,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           32,
-          77
+          79
         ],
         "bounds": [
           6,
-          28,
+          32,
           51,
           48
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2291,15 +3541,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          46,
+          79
         ],
         "bounds": [
           19,
-          34,
+          38,
           51,
-          43
+          42
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 46,
+          "y": 79,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2307,15 +3567,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          31,
+          79
         ],
         "bounds": [
           7,
-          24,
+          28,
           52,
-          53
+          52
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2323,15 +3593,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          29,
+          79
         ],
         "bounds": [
           5,
-          28,
+          32,
           53,
-          49
+          48
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 29,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2339,15 +3619,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          28,
+          63
         ],
         "bounds": [
           6,
-          25,
+          28,
           36,
           36
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 28,
+          "y": 63,
+          "ellipse_width": 30,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2355,15 +3645,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          25,
+          63
         ],
         "bounds": [
           5,
-          25,
+          28,
           37,
           36
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 25,
+          "y": 63,
+          "ellipse_width": 38,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2371,15 +3671,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          27,
+          63
         ],
         "bounds": [
           11,
-          29,
+          32,
           34,
           32
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 27,
+          "y": 63,
+          "ellipse_width": 34,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2387,15 +3697,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          23,
+          63
         ],
         "bounds": [
           4,
-          22,
+          25,
           40,
           39
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 63,
+          "ellipse_width": 32,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2403,15 +3723,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          35,
+          79
         ],
         "bounds": [
           6,
-          14,
+          31,
           53,
-          50
+          49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 79,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2419,15 +3749,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          47,
+          79
         ],
         "bounds": [
           18,
-          23,
+          27,
           51,
           53
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 47,
+          "y": 79,
+          "ellipse_width": 32,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2435,15 +3775,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          45,
+          79
         ],
         "bounds": [
           15,
-          14,
+          19,
           58,
           61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 79,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2451,15 +3801,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          39,
+          79
         ],
         "bounds": [
           10,
-          15,
+          34,
           59,
-          47
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 79,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2467,15 +3827,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          50,
+          95
         ],
         "bounds": [
           21,
-          29,
+          33,
           54,
-          64
+          63
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 95,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2484,14 +3854,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           48,
-          77
+          79
         ],
         "bounds": [
           12,
-          27,
+          31,
           74,
-          50
+          49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 48,
+          "y": 79,
+          "ellipse_width": 82,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2499,15 +3879,25 @@ export const BIOMES = [
         "width": 80,
         "height": 64,
         "anchor": [
-          40,
-          61
+          50,
+          63
         ],
         "bounds": [
           28,
-          20,
+          24,
           43,
-          41
+          40
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2515,15 +3905,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          47,
+          79
         ],
         "bounds": [
           23,
-          36,
+          40,
           48,
-          41
+          40
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 47,
+          "y": 79,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -2577,15 +3977,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          33,
+          95
         ],
         "bounds": [
           4,
-          13,
+          18,
           56,
-          80
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 33,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2593,15 +4003,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          41,
+          95
         ],
         "bounds": [
           9,
-          14,
+          25,
           61,
           71
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 95,
+          "ellipse_width": 66,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2609,15 +4029,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          37,
+          95
         ],
         "bounds": [
           9,
-          13,
+          18,
           62,
-          80
+          78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 37,
+          "y": 95,
+          "ellipse_width": 70,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2625,15 +4055,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          42,
+          95
         ],
         "bounds": [
           16,
-          13,
+          17,
           52,
           79
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 42,
+          "y": 95,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2641,15 +4081,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          38,
+          79
         ],
         "bounds": [
           5,
-          13,
+          18,
           70,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 38,
+          "y": 79,
+          "ellipse_width": 60,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2657,15 +4107,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          46,
+          79
         ],
         "bounds": [
           6,
-          13,
+          18,
           68,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 46,
+          "y": 79,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2673,15 +4133,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          46,
+          79
         ],
         "bounds": [
           11,
-          14,
+          19,
           63,
-          62
+          61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 46,
+          "y": 79,
+          "ellipse_width": 66,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2689,15 +4159,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          31,
+          79
         ],
         "bounds": [
           5,
-          14,
+          36,
           53,
           44
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2705,15 +4185,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          36,
+          63
         ],
         "bounds": [
           6,
-          13,
+          17,
           52,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2721,15 +4211,25 @@ export const BIOMES = [
         "width": 64,
         "height": 64,
         "anchor": [
-          32,
-          61
+          31,
+          63
         ],
         "bounds": [
           5,
-          13,
+          18,
           53,
-          48
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 63,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2737,15 +4237,25 @@ export const BIOMES = [
         "width": 80,
         "height": 64,
         "anchor": [
-          40,
-          61
+          35,
+          63
         ],
         "bounds": [
           10,
-          13,
+          17,
           60,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 35,
+          "y": 63,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2753,15 +4263,25 @@ export const BIOMES = [
         "width": 80,
         "height": 64,
         "anchor": [
-          40,
-          61
+          41,
+          63
         ],
         "bounds": [
           10,
-          14,
+          18,
           60,
-          47
+          46
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 41,
+          "y": 63,
+          "ellipse_width": 60,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2769,15 +4289,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          44,
+          79
         ],
         "bounds": [
           10,
-          13,
+          25,
           62,
-          56
+          55
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 44,
+          "y": 79,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2785,15 +4315,25 @@ export const BIOMES = [
         "width": 96,
         "height": 80,
         "anchor": [
-          48,
-          77
+          56,
+          79
         ],
         "bounds": [
           20,
-          14,
+          19,
           66,
           61
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 56,
+          "y": 79,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2801,15 +4341,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          37,
+          79
         ],
         "bounds": [
           4,
-          13,
+          18,
           71,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 37,
+          "y": 79,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2817,15 +4367,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          33,
+          79
         ],
         "bounds": [
           5,
-          14,
+          27,
           69,
           53
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 33,
+          "y": 79,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -2833,15 +4393,25 @@ export const BIOMES = [
         "width": 96,
         "height": 96,
         "anchor": [
-          48,
-          93
+          63,
+          95
         ],
         "bounds": [
           33,
-          14,
+          19,
           59,
           77
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 63,
+          "y": 95,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2850,14 +4420,24 @@ export const BIOMES = [
         "height": 64,
         "anchor": [
           40,
-          61
+          63
         ],
         "bounds": [
           9,
-          13,
+          17,
           61,
-          48
+          47
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 40,
+          "y": 63,
+          "ellipse_width": 64,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -2865,15 +4445,25 @@ export const BIOMES = [
         "width": 128,
         "height": 80,
         "anchor": [
-          64,
-          77
+          84,
+          79
         ],
         "bounds": [
           36,
-          15,
+          20,
           85,
-          61
+          60
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 84,
+          "y": 79,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2881,15 +4471,25 @@ export const BIOMES = [
         "width": 128,
         "height": 80,
         "anchor": [
-          64,
-          77
+          60,
+          79
         ],
         "bounds": [
           10,
-          13,
+          18,
           107,
-          64
+          62
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 60,
+          "y": 79,
+          "ellipse_width": 100,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -2943,15 +4543,25 @@ export const BIOMES = [
         "width": 128,
         "height": 96,
         "anchor": [
-          64,
-          93
+          59,
+          95
         ],
         "bounds": [
           4,
-          15,
+          19,
           104,
-          78
+          77
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 59,
+          "y": 95,
+          "ellipse_width": 58,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2960,14 +4570,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           32,
-          77
+          79
         ],
         "bounds": [
           9,
-          42,
+          46,
           47,
-          35
+          34
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 32,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2975,15 +4595,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          30,
+          95
         ],
         "bounds": [
           8,
-          14,
+          18,
           52,
           78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 30,
+          "y": 95,
+          "ellipse_width": 30,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -2991,15 +4621,25 @@ export const BIOMES = [
         "width": 64,
         "height": 96,
         "anchor": [
-          32,
-          93
+          27,
+          95
         ],
         "bounds": [
           4,
-          14,
+          18,
           56,
           78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 27,
+          "y": 95,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -3007,15 +4647,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          37,
+          79
         ],
         "bounds": [
           7,
-          20,
+          24,
           50,
           56
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 37,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3023,15 +4673,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          55,
+          79
         ],
         "bounds": [
           33,
-          20,
+          24,
           36,
           56
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 55,
+          "y": 79,
+          "ellipse_width": 30,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3039,15 +4699,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          45,
+          79
         ],
         "bounds": [
           23,
-          38,
+          42,
           45,
-          39
+          38
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 79,
+          "ellipse_width": 38,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3055,15 +4725,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          31,
+          79
         ],
         "bounds": [
           6,
-          39,
+          43,
           51,
-          38
+          37
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 79,
+          "ellipse_width": 42,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3071,15 +4751,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          25,
+          63
         ],
         "bounds": [
           6,
-          28,
+          31,
           36,
           33
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 25,
+          "y": 63,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3087,15 +4777,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          28,
+          63
         ],
         "bounds": [
           8,
-          28,
+          31,
           37,
           33
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 28,
+          "y": 63,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3103,15 +4803,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          23,
+          63
         ],
         "bounds": [
           6,
-          29,
+          32,
           36,
           32
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 63,
+          "ellipse_width": 36,
+          "ellipse_height": 7,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3119,15 +4829,25 @@ export const BIOMES = [
         "width": 48,
         "height": 64,
         "anchor": [
-          24,
-          61
+          23,
+          63
         ],
         "bounds": [
           7,
-          31,
+          34,
           34,
           30
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 23,
+          "y": 63,
+          "ellipse_width": 32,
+          "ellipse_height": 6,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3135,15 +4855,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          45,
+          79
         ],
         "bounds": [
           13,
-          14,
+          27,
           45,
-          54
+          53
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 45,
+          "y": 79,
+          "ellipse_width": 24,
+          "ellipse_height": 5,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3151,15 +4881,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          60,
+          0
         ],
         "bounds": [
           22,
-          14,
+          0,
           52,
-          61
+          60
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 60,
+          "y": 79,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3167,15 +4907,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          46,
+          79
         ],
         "bounds": [
           36,
-          14,
           21,
-          60
+          21,
+          59
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 46,
+          "y": 79,
+          "ellipse_width": 22,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -3183,15 +4933,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          36,
+          79
         ],
         "bounds": [
           11,
-          14,
+          32,
           56,
-          49
+          48
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 36,
+          "y": 79,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3199,15 +4959,25 @@ export const BIOMES = [
         "width": 80,
         "height": 96,
         "anchor": [
-          40,
-          93
+          50,
+          95
         ],
         "bounds": [
           22,
-          43,
+          47,
           54,
-          50
+          49
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 95,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3216,14 +4986,24 @@ export const BIOMES = [
         "height": 80,
         "anchor": [
           40,
-          77
+          79
         ],
         "bounds": [
           4,
-          33,
+          37,
           71,
-          44
+          43
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 40,
+          "y": 79,
+          "ellipse_width": 72,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3231,15 +5011,25 @@ export const BIOMES = [
         "width": 80,
         "height": 80,
         "anchor": [
-          40,
-          77
+          39,
+          79
         ],
         "bounds": [
           8,
-          33,
+          37,
           64,
-          44
+          43
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 79,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3247,15 +5037,25 @@ export const BIOMES = [
         "width": 64,
         "height": 80,
         "anchor": [
-          32,
-          77
+          31,
+          79
         ],
         "bounds": [
           8,
-          39,
+          43,
           46,
-          38
+          37
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 31,
+          "y": 79,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -3309,15 +5109,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          77,
+          159
         ],
         "bounds": [
           11,
-          12,
+          22,
           137,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 77,
+          "y": 159,
+          "ellipse_width": 128,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -3325,15 +5135,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          78,
+          159
         ],
         "bounds": [
           15,
-          12,
+          22,
           129,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 78,
+          "y": 159,
+          "ellipse_width": 92,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3341,15 +5161,25 @@ export const BIOMES = [
         "width": 160,
         "height": 128,
         "anchor": [
-          80,
-          120
+          76,
+          127
         ],
         "bounds": [
           10,
-          13,
+          23,
           139,
           105
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 76,
+          "y": 127,
+          "ellipse_width": 128,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3357,15 +5187,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          79,
+          159
         ],
         "bounds": [
           11,
-          13,
+          23,
           138,
           137
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 79,
+          "y": 159,
+          "ellipse_width": 106,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3373,15 +5213,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          78,
+          0
         ],
         "bounds": [
           12,
-          12,
+          0,
           135,
           138
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 78,
+          "y": 159,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3389,15 +5239,25 @@ export const BIOMES = [
         "width": 128,
         "height": 144,
         "anchor": [
-          64,
-          136
+          63,
+          143
         ],
         "bounds": [
           10,
-          17,
+          27,
           108,
           117
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 63,
+          "y": 143,
+          "ellipse_width": 116,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3405,15 +5265,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          69,
+          143
         ],
         "bounds": [
           13,
-          23,
+          31,
           119,
           113
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 10,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3421,15 +5291,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          58,
+          143
         ],
         "bounds": [
           12,
-          18,
+          26,
           118,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 58,
+          "y": 143,
+          "ellipse_width": 10,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3437,15 +5317,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          75,
+          143
         ],
         "bounds": [
           13,
-          20,
+          29,
           118,
           115
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 75,
+          "y": 143,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3453,15 +5343,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          69,
+          143
         ],
         "bounds": [
           13,
-          20,
+          29,
           118,
           115
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 86,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3469,15 +5369,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          55,
+          127
         ],
         "bounds": [
           16,
-          18,
+          26,
           95,
           102
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 55,
+          "y": 127,
+          "ellipse_width": 12,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3485,15 +5395,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          57,
+          127
         ],
         "bounds": [
           13,
-          16,
+          24,
           103,
           104
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 127,
+          "ellipse_width": 20,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3501,15 +5421,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          66,
+          127
         ],
         "bounds": [
           14,
-          16,
+          24,
           98,
           104
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 66,
+          "y": 127,
+          "ellipse_width": 20,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3517,15 +5447,25 @@ export const BIOMES = [
         "width": 112,
         "height": 128,
         "anchor": [
-          56,
-          120
+          50,
+          127
         ],
         "bounds": [
           10,
-          16,
+          24,
           92,
           104
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 50,
+          "y": 127,
+          "ellipse_width": 16,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3533,15 +5473,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          57,
+          127
         ],
         "bounds": [
           13,
-          19,
+          27,
           101,
           101
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 127,
+          "ellipse_width": 14,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3549,15 +5499,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          57,
+          111
         ],
         "bounds": [
           13,
-          8,
+          18,
           103,
           94
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 111,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3565,15 +5525,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          57,
+          111
         ],
         "bounds": [
           12,
-          10,
+          19,
           104,
           93
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 111,
+          "ellipse_width": 82,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3581,15 +5551,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          55,
+          111
         ],
         "bounds": [
           12,
-          11,
+          20,
           104,
           92
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 55,
+          "y": 111,
+          "ellipse_width": 98,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3597,15 +5577,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          57,
+          111
         ],
         "bounds": [
           12,
-          11,
+          20,
           104,
           92
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 111,
+          "ellipse_width": 96,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3613,15 +5603,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          62,
+          111
         ],
         "bounds": [
           12,
-          8,
+          18,
           103,
           94
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 111,
+          "ellipse_width": 106,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -3675,15 +5675,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          79,
+          159
         ],
         "bounds": [
           11,
-          15,
+          25,
           140,
           135
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 79,
+          "y": 159,
+          "ellipse_width": 128,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -3692,14 +5702,24 @@ export const BIOMES = [
         "height": 160,
         "anchor": [
           80,
-          152
+          159
         ],
         "bounds": [
           9,
-          22,
+          32,
           141,
           128
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 80,
+          "y": 159,
+          "ellipse_width": 114,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3707,15 +5727,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          71,
+          159
         ],
         "bounds": [
           11,
-          14,
+          24,
           138,
           136
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 71,
+          "y": 159,
+          "ellipse_width": 102,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3723,15 +5753,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          72,
+          159
         ],
         "bounds": [
           11,
-          23,
+          33,
           140,
           127
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 72,
+          "y": 159,
+          "ellipse_width": 114,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3739,15 +5779,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          76,
+          159
         ],
         "bounds": [
           9,
-          17,
+          27,
           140,
           133
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 76,
+          "y": 159,
+          "ellipse_width": 98,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3755,15 +5805,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          76,
+          143
         ],
         "bounds": [
           14,
-          21,
+          30,
           117,
           114
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 76,
+          "y": 143,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3771,15 +5831,25 @@ export const BIOMES = [
         "width": 144,
         "height": 128,
         "anchor": [
-          72,
-          120
+          73,
+          127
         ],
         "bounds": [
           13,
-          11,
+          21,
           118,
           107
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 73,
+          "y": 127,
+          "ellipse_width": 84,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3787,15 +5857,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          69,
+          143
         ],
         "bounds": [
           13,
-          17,
+          27,
           118,
           117
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 118,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3803,15 +5883,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          69,
+          143
         ],
         "bounds": [
           15,
-          17,
+          26,
           114,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 108,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3819,15 +5909,25 @@ export const BIOMES = [
         "width": 144,
         "height": 128,
         "anchor": [
-          72,
-          120
+          73,
+          127
         ],
         "bounds": [
           12,
-          12,
+          22,
           119,
           106
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 73,
+          "y": 127,
+          "ellipse_width": 90,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3835,15 +5935,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          63,
+          127
         ],
         "bounds": [
           14,
-          17,
+          25,
           101,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 63,
+          "y": 127,
+          "ellipse_width": 24,
+          "ellipse_height": 5,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3851,15 +5961,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          66,
+          127
         ],
         "bounds": [
           14,
-          22,
+          31,
           100,
           97
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 66,
+          "y": 127,
+          "ellipse_width": 82,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3867,15 +5987,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          75,
+          127
         ],
         "bounds": [
           14,
-          17,
+          25,
           99,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 75,
+          "y": 127,
+          "ellipse_width": 10,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -3883,15 +6013,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          59,
+          127
         ],
         "bounds": [
           16,
-          17,
+          25,
           95,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 59,
+          "y": 127,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3899,15 +6039,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          65,
+          127
         ],
         "bounds": [
           12,
-          18,
+          26,
           103,
           102
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 65,
+          "y": 127,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3915,15 +6065,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          63,
+          127
         ],
         "bounds": [
           14,
-          20,
+          29,
           101,
           99
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 63,
+          "y": 127,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3931,15 +6091,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          57,
+          111
         ],
         "bounds": [
           13,
-          17,
+          26,
           102,
           86
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 111,
+          "ellipse_width": 78,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3947,15 +6117,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          58,
+          111
         ],
         "bounds": [
           13,
-          13,
+          22,
           103,
           90
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 58,
+          "y": 111,
+          "ellipse_width": 84,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3963,15 +6143,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          61,
+          111
         ],
         "bounds": [
           12,
-          14,
+          23,
           104,
           89
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 61,
+          "y": 111,
+          "ellipse_width": 70,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -3979,15 +6169,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          62,
+          111
         ],
         "bounds": [
           12,
-          12,
+          21,
           102,
           91
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 111,
+          "ellipse_width": 96,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -4041,15 +6241,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          79,
+          159
         ],
         "bounds": [
           11,
-          12,
+          22,
           137,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 79,
+          "y": 159,
+          "ellipse_width": 130,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4057,15 +6267,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          70,
+          159
         ],
         "bounds": [
           15,
-          12,
+          22,
           130,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 70,
+          "y": 159,
+          "ellipse_width": 106,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4073,15 +6293,25 @@ export const BIOMES = [
         "width": 160,
         "height": 128,
         "anchor": [
-          80,
-          120
+          71,
+          127
         ],
         "bounds": [
           9,
-          14,
+          24,
           140,
           104
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 71,
+          "y": 127,
+          "ellipse_width": 128,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4089,15 +6319,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          76,
+          159
         ],
         "bounds": [
           11,
-          16,
+          26,
           138,
           134
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 76,
+          "y": 159,
+          "ellipse_width": 132,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4105,15 +6345,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          73,
+          159
         ],
         "bounds": [
           11,
-          16,
+          26,
           138,
           134
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 73,
+          "y": 159,
+          "ellipse_width": 118,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4121,15 +6371,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          70,
+          143
         ],
         "bounds": [
           14,
-          24,
+          34,
           116,
           110
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 70,
+          "y": 143,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4137,15 +6397,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          68,
+          143
         ],
         "bounds": [
           15,
-          17,
+          26,
           115,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 68,
+          "y": 143,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4153,15 +6423,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          74,
+          143
         ],
         "bounds": [
           12,
-          24,
+          34,
           119,
           110
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 74,
+          "y": 143,
+          "ellipse_width": 124,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4169,15 +6449,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          69,
+          143
         ],
         "bounds": [
           14,
-          18,
+          28,
           117,
           116
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4185,15 +6475,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          75,
+          143
         ],
         "bounds": [
           14,
-          18,
+          28,
           116,
           116
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 75,
+          "y": 143,
+          "ellipse_width": 118,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4202,14 +6502,24 @@ export const BIOMES = [
         "height": 128,
         "anchor": [
           64,
-          120
+          127
         ],
         "bounds": [
           13,
-          20,
+          28,
           101,
           100
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 64,
+          "y": 127,
+          "ellipse_width": 20,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4217,15 +6527,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          62,
+          127
         ],
         "bounds": [
           16,
-          17,
+          38,
           95,
           90
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 127,
+          "ellipse_width": 92,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4233,15 +6553,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          52,
+          127
         ],
         "bounds": [
           13,
-          18,
+          26,
           103,
           102
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 52,
+          "y": 127,
+          "ellipse_width": 18,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4249,15 +6579,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          59,
+          127
         ],
         "bounds": [
           13,
-          17,
+          25,
           101,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 59,
+          "y": 127,
+          "ellipse_width": 12,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4265,15 +6605,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          61,
+          127
         ],
         "bounds": [
           13,
-          18,
+          26,
           102,
           102
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 61,
+          "y": 127,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4281,15 +6631,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          63,
+          127
         ],
         "bounds": [
           14,
-          20,
+          29,
           100,
           99
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 63,
+          "y": 127,
+          "ellipse_width": 92,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4297,15 +6657,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          58,
+          111
         ],
         "bounds": [
           12,
-          11,
+          20,
           104,
           92
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 58,
+          "y": 111,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4313,15 +6683,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          61,
+          111
         ],
         "bounds": [
           12,
-          10,
+          19,
           103,
           93
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 61,
+          "y": 111,
+          "ellipse_width": 98,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4329,15 +6709,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          62,
+          111
         ],
         "bounds": [
           12,
-          11,
+          20,
           104,
           92
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 111,
+          "ellipse_width": 80,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4345,15 +6735,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          65,
+          111
         ],
         "bounds": [
           12,
-          9,
+          19,
           103,
           93
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 65,
+          "y": 111,
+          "ellipse_width": 100,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       }
     ],
@@ -4407,15 +6807,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          72,
+          159
         ],
         "bounds": [
           11,
-          17,
+          27,
           140,
           133
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 72,
+          "y": 159,
+          "ellipse_width": 46,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4423,15 +6833,25 @@ export const BIOMES = [
         "width": 160,
         "height": 144,
         "anchor": [
-          80,
-          136
+          69,
+          143
         ],
         "bounds": [
           9,
-          15,
+          25,
           140,
           119
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 18,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4439,15 +6859,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          72,
+          159
         ],
         "bounds": [
           11,
-          12,
+          22,
           138,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 72,
+          "y": 159,
+          "ellipse_width": 118,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4455,15 +6885,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          85,
+          159
         ],
         "bounds": [
           11,
-          16,
+          26,
           138,
           134
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 85,
+          "y": 159,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4471,15 +6911,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          99,
+          159
         ],
         "bounds": [
           11,
-          22,
+          32,
           138,
           128
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 99,
+          "y": 159,
+          "ellipse_width": 22,
+          "ellipse_height": 4,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4487,15 +6937,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          76,
+          0
         ],
         "bounds": [
           16,
-          18,
+          0,
           113,
           117
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 76,
+          "y": 143,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4503,15 +6963,25 @@ export const BIOMES = [
         "width": 128,
         "height": 144,
         "anchor": [
-          64,
-          136
+          63,
+          143
         ],
         "bounds": [
           9,
-          16,
+          25,
           108,
           119
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 63,
+          "y": 143,
+          "ellipse_width": 14,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4519,15 +6989,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          56,
+          143
         ],
         "bounds": [
           15,
-          16,
+          25,
           114,
           119
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 56,
+          "y": 143,
+          "ellipse_width": 78,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4535,15 +7015,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          68,
+          143
         ],
         "bounds": [
           15,
-          16,
+          26,
           114,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 68,
+          "y": 143,
+          "ellipse_width": 116,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4551,15 +7041,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          49,
+          143
         ],
         "bounds": [
           15,
-          17,
+          27,
           114,
           117
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 49,
+          "y": 143,
+          "ellipse_width": 44,
+          "ellipse_height": 9,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4567,15 +7067,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          74,
+          127
         ],
         "bounds": [
           15,
-          17,
+          25,
           97,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 74,
+          "y": 127,
+          "ellipse_width": 50,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4583,15 +7093,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          57,
+          127
         ],
         "bounds": [
           14,
-          23,
+          33,
           101,
           95
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 57,
+          "y": 127,
+          "ellipse_width": 82,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4599,15 +7119,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          60,
+          127
         ],
         "bounds": [
           15,
-          17,
+          25,
           98,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 60,
+          "y": 127,
+          "ellipse_width": 10,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4615,15 +7145,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          62,
+          127
         ],
         "bounds": [
           12,
-          18,
+          26,
           97,
           102
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 127,
+          "ellipse_width": 12,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4631,15 +7171,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          68,
+          127
         ],
         "bounds": [
           12,
-          17,
+          25,
           102,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 68,
+          "y": 127,
+          "ellipse_width": 40,
+          "ellipse_height": 8,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4647,15 +7197,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          61,
+          127
         ],
         "bounds": [
           13,
-          21,
+          31,
           101,
           97
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 61,
+          "y": 127,
+          "ellipse_width": 62,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4663,15 +7223,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          59,
+          127
         ],
         "bounds": [
           13,
-          25,
+          35,
           101,
           93
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 59,
+          "y": 127,
+          "ellipse_width": 54,
+          "ellipse_height": 11,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4679,15 +7249,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          67,
+          127
         ],
         "bounds": [
           14,
-          20,
+          30,
           101,
           98
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 67,
+          "y": 127,
+          "ellipse_width": 82,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4696,14 +7276,24 @@ export const BIOMES = [
         "height": 128,
         "anchor": [
           64,
-          120
+          127
         ],
         "bounds": [
           14,
-          18,
+          27,
           100,
           101
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 64,
+          "y": 127,
+          "ellipse_width": 74,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4711,15 +7301,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          70,
+          0
         ],
         "bounds": [
           12,
-          8,
+          0,
           102,
           94
         ],
+        "attachment": "ceiling",
+        "shadow": {
+          "enabled": false,
+          "x": 70,
+          "y": 111,
+          "ellipse_width": 0,
+          "ellipse_height": 0,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       }
     ],
@@ -4773,15 +7373,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          78,
+          159
         ],
         "bounds": [
           13,
-          12,
+          22,
           134,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 78,
+          "y": 159,
+          "ellipse_width": 106,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "feature"
       },
       {
@@ -4789,15 +7399,25 @@ export const BIOMES = [
         "width": 144,
         "height": 160,
         "anchor": [
-          72,
-          152
+          61,
+          159
         ],
         "bounds": [
           12,
-          12,
+          22,
           119,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 61,
+          "y": 159,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4805,15 +7425,25 @@ export const BIOMES = [
         "width": 160,
         "height": 128,
         "anchor": [
-          80,
-          120
+          74,
+          127
         ],
         "bounds": [
           11,
-          17,
+          27,
           138,
           101
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 74,
+          "y": 127,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4821,15 +7451,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          73,
+          159
         ],
         "bounds": [
           11,
-          21,
+          31,
           138,
           129
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 73,
+          "y": 159,
+          "ellipse_width": 100,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4837,15 +7477,25 @@ export const BIOMES = [
         "width": 160,
         "height": 160,
         "anchor": [
-          80,
-          152
+          66,
+          159
         ],
         "bounds": [
           15,
-          12,
+          22,
           130,
           138
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 66,
+          "y": 159,
+          "ellipse_width": 88,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4853,15 +7503,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          70,
+          143
         ],
         "bounds": [
           15,
-          17,
+          26,
           114,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 70,
+          "y": 143,
+          "ellipse_width": 84,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4869,15 +7529,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          71,
+          143
         ],
         "bounds": [
           15,
-          17,
+          26,
           113,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 71,
+          "y": 143,
+          "ellipse_width": 94,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4885,15 +7555,25 @@ export const BIOMES = [
         "width": 144,
         "height": 128,
         "anchor": [
-          72,
-          120
+          39,
+          127
         ],
         "bounds": [
           12,
-          15,
+          24,
           118,
           104
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 39,
+          "y": 127,
+          "ellipse_width": 52,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4901,15 +7581,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          69,
+          143
         ],
         "bounds": [
           14,
-          17,
+          26,
           116,
           118
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 69,
+          "y": 143,
+          "ellipse_width": 78,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4917,15 +7607,25 @@ export const BIOMES = [
         "width": 144,
         "height": 144,
         "anchor": [
-          72,
-          136
+          67,
+          143
         ],
         "bounds": [
           13,
-          20,
+          30,
           117,
           114
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 67,
+          "y": 143,
+          "ellipse_width": 68,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4933,15 +7633,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          62,
+          111
         ],
         "bounds": [
           13,
-          10,
+          19,
           101,
           93
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 111,
+          "ellipse_width": 80,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4949,15 +7659,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          61,
+          127
         ],
         "bounds": [
           15,
-          18,
+          27,
           97,
           101
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 61,
+          "y": 127,
+          "ellipse_width": 72,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4965,15 +7685,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          62,
+          127
         ],
         "bounds": [
           13,
-          23,
+          33,
           101,
           95
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 62,
+          "y": 127,
+          "ellipse_width": 88,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -4981,15 +7711,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          59,
+          111
         ],
         "bounds": [
           12,
-          18,
+          27,
           104,
           85
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 59,
+          "y": 111,
+          "ellipse_width": 104,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -4998,14 +7738,24 @@ export const BIOMES = [
         "height": 112,
         "anchor": [
           64,
-          104
+          111
         ],
         "bounds": [
           12,
-          9,
+          17,
           103,
           95
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 64,
+          "y": 111,
+          "ellipse_width": 48,
+          "ellipse_height": 10,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       },
       {
@@ -5013,15 +7763,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          55,
+          127
         ],
         "bounds": [
           13,
-          22,
+          31,
           103,
           97
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 55,
+          "y": 127,
+          "ellipse_width": 76,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -5029,15 +7789,25 @@ export const BIOMES = [
         "width": 128,
         "height": 112,
         "anchor": [
-          64,
-          104
+          60,
+          111
         ],
         "bounds": [
           12,
-          25,
+          34,
           102,
           78
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 60,
+          "y": 111,
+          "ellipse_width": 74,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -5045,15 +7815,25 @@ export const BIOMES = [
         "width": 128,
         "height": 96,
         "anchor": [
-          64,
-          88
+          56,
+          95
         ],
         "bounds": [
           12,
-          14,
+          23,
           104,
           73
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 56,
+          "y": 95,
+          "ellipse_width": 96,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -5061,15 +7841,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          112,
+          127
         ],
         "bounds": [
           12,
-          22,
+          31,
           104,
           97
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 112,
+          "y": 127,
+          "ellipse_width": 10,
+          "ellipse_height": 3,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "accent"
       },
       {
@@ -5077,15 +7867,25 @@ export const BIOMES = [
         "width": 128,
         "height": 128,
         "anchor": [
-          64,
-          120
+          55,
+          127
         ],
         "bounds": [
           12,
-          16,
+          25,
           103,
           103
         ],
+        "attachment": "ground",
+        "shadow": {
+          "enabled": true,
+          "x": 55,
+          "y": 127,
+          "ellipse_width": 118,
+          "ellipse_height": 12,
+          "opacity": 0.26,
+          "style": "runtime_ellipse_recommended"
+        },
         "role": "ground"
       }
     ],
