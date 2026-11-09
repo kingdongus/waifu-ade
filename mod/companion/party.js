@@ -314,17 +314,20 @@ export const partyMethods = {
         .when(Boolean(this.worktreeActionFocus.get(`rename:${path}`)),el=>el.track_focus(this.worktreeActionFocus.get(`rename:${path}`)).tab_stop(true))
         .on_click((_e,cx)=>{cx.stop_propagation();open(cx);})
         .on_key_down((e,cx)=>{if(e.key==="enter"||e.key==="space"){cx.stop_propagation();open(cx);}}).child("✎"))
-      .content(isOpen()?v_flex().id(`${prefix}-rename-editor-${path}`).w(280).p(8).gap(6).bg("#191f20").border(1).border_color("#63583d")
+      .content(isOpen()?v_flex().id(`${prefix}-rename-editor-${path}`).w(280).p(6).gap(6).bg("#191f20").border(1).border_color("#63583d")
         .on_mouse_down("left",(_e,cx)=>cx.stop_propagation())
         .on_scroll_wheel((_e,cx)=>cx.stop_propagation())
         .on_key_down((e,cx)=>{if(e.key==="escape"){cx.stop_propagation();close(cx);}})
-        .child(Textarea.new(this.worktreeText).w_full().h(36))
-        .child(div().id(`${prefix}-rename-save-${path}`).px(12).py(9).border(1).border_color("#63583d").text_color("#d9bd7a")
-          .cursor_pointer().role("button").accessibility_label("Save workspace name")
-          .track_focus(this.worktreePanelFocus.get("worktree-save")).tab_stop(true)
-          .on_click((_e,cx)=>{cx.stop_propagation();save(cx);})
-          .on_key_down((e,cx)=>{if(e.key==="enter"||e.key==="space"){cx.stop_propagation();save(cx);}})
-          .child(this.worktreeEditor.busy?"Saving…":"Save"))
+        // One row: the name field and a save button beside it (Enter in the field saves too).
+        .child(h_flex().w_full().items_center().gap(6)
+          .child(Textarea.new(this.worktreeText).w(228).h(32))
+          .child(div().id(`${prefix}-rename-save-${path}`).flex_none().w(32).h(32).flex().items_center().justify_center()
+            .border(1).border_color("#63583d").text_color("#d9bd7a").text_size(18)
+            .cursor_pointer().role("button").accessibility_label("Save workspace name").tooltip(this.worktreeEditor.busy?"Saving…":"Save name")
+            .track_focus(this.worktreePanelFocus.get("worktree-save")).tab_stop(true)
+            .on_click((_e,cx)=>{cx.stop_propagation();save(cx);})
+            .on_key_down((e,cx)=>{if(e.key==="enter"||e.key==="space"){cx.stop_propagation();save(cx);}})
+            .child(this.worktreeEditor.busy?"…":"✓")))
         .when(Boolean(this.worktreeEditor?.error),el=>el.child(div().text_size(12).text_color("#ff8b83").child(this.worktreeEditor.error))):div());
   },
 

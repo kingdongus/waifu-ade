@@ -314,6 +314,11 @@ supports this, so running Claude companions do not need restarting.
   permission hooks, but those are not yet wired to the companion’s buttons.
   The tap also accepts `Stop` payloads; switching hook transports still
   requires setup and trust approval in Codex.
+- A message you send while Claude Code is working is queued and handed to the
+  agent inside its running turn. The chat shows it dimmed at once; it settles
+  into place, dated when you sent it, with the agent's next message or the
+  turn's end. A finished background task that wakes the agent, or a subagent's
+  report handed back to it, appears under its own plate rather than as your words.
 - Claude Code occasionally shows a message without a MessageDisplay call
   (seen once, on a message it tagged "· summary"); that message is missing
   from the chat but still in the terminal.
@@ -323,7 +328,7 @@ supports this, so running Claude companions do not need restarting.
 
 ### Companion worktrees
 
-In a Git repository, `waifu spawn` creates a fresh branch `companion/<character>-<session>` and worktree beside the main checkout, under `.<repo>-companions/`. Each launch gets its own worktree, including repeated launches of the same character. It starts from the selected checkout’s HEAD and preserves the selected subfolder when that folder exists in the commit. Uncommitted and ignored files (including dependencies and local configuration) are not copied. An empty repository needs an initial commit, or `--no-worktree`.
+In a Git repository, `waifu spawn` creates a fresh branch `companion/<character>-<session>` and worktree beside the main checkout, under `.<repo>-companions/`. Each launch gets its own worktree, including repeated launches of the same character. It starts from the selected checkout’s HEAD and preserves the selected subfolder when that folder exists in the commit. Uncommitted and ignored files (including dependencies and local configuration) are not copied. An empty repository needs an initial commit, or `--no-worktree`. A checkout whose repository is flagged bare (`core.bare`) counts as its project too; a bare repository without a checkout is treated as a plain folder.
 
 Use `--no-worktree` to intentionally work in the supplied folder. Non-Git folders continue to run in place. Existing sessions stay where they are. Release and failed launches retain worktrees and branches so work is not lost; review/merge and remove them with Git when ready. There is no automatic merge or dependency installation.
 

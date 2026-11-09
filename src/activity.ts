@@ -1,4 +1,6 @@
 // Recorded tool calls only: no reasoning, image data, or inferred success.
+import { transcriptEntries } from "./jsonl.ts";
+
 export interface ToolActivity {
   id: string;
   tool: string;
@@ -30,13 +32,35 @@ function finish(item: ToolActivity, output: any, failed = false) {
   item.result = clip(result, 1200);
 }
 
+/**
+ * A prompt in Claude's transcript: the start of a turn. Tool results are not,
+ * nor is context added to a running turn (`turnCompanion`: a skill's body, an
+ * image attachment). Harness prompts (a background task, a Stop hook's
+ * feedback) do start turns, as do prompts Claude Code marks meta.
+ */
+export function startsTurn(e: any): boolean {
+  const content = e?.message?.content;
+  return e?.type === "user" && !e.toolUseResult && !e.turnCompanion && (typeof content === "string" || (Array.isArray(content) && content.some((c: any) => c?.type === "text") && !content.some((c: any) => c?.type === "tool_result")));
+}
+
+/** The newest turn's entries, from the prompt that started it to the end. Parsing stops there: a long session costs only its last turn. */
+export function lastTurnEntries(transcript: string): any[] {
+  const lines = transcript.split("\n");
+  const out: any[] = [];
+  for (let i = lines.length - 1; i >= 0; i--) {
+    let e: any; try { e = JSON.parse(lines[i]); } catch { continue; }
+    out.push(e);
+    if (startsTurn(e)) break;
+  }
+  return out.reverse();
+}
+
 /** Latest user turn in Claude's transcript, pairing results by tool_use_id. */
-export function claudeActivity(transcript: string): ToolActivity[] {
+export function claudeActivity(transcript: string | any[]): ToolActivity[] {
   const calls = new Map<string, ToolActivity>();
-  for (const line of transcript.split("\n")) {
-    let e: any; try { e = JSON.parse(line); } catch { continue; }
+  for (const e of transcriptEntries(transcript)) {
     const content = e?.message?.content;
-    if (e?.type === "user" && !e.toolUseResult && (typeof content === "string" || (Array.isArray(content) && content.some(c => c?.type === "text") && !content.some(c => c?.type === "tool_result")))) calls.clear();
+    if (startsTurn(e)) calls.clear();
     if (!Array.isArray(content)) continue;
     for (const c of content) {
       if (e.type === "assistant" && c?.type === "tool_use" && typeof c.id === "string" && typeof c.name === "string") {

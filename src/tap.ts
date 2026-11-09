@@ -40,8 +40,11 @@ function readStdin(): string {
  * keep their face (a "done" moves on). Claude can run Stop before the last
  * message's final flush arrives, so this holds whichever hook comes first.
  */
+/** The prompt that started the current turn; a message queued into a running turn does not start one. */
+const turnStart = (items: Item[]) => items.findLastIndex((m) => m.kind === "you" && !m.queued);
+
 export function settleFaces(items: Item[]): Item[] {
-  const lastYou = items.findLastIndex((m) => m.kind === "you");
+  const lastYou = turnStart(items);
   if (lastYou < 0 || !items[lastYou].ended) return items;
   const says = items.map((m, i) => (i > lastYou && m.kind === "say" ? i : -1)).filter((i) => i >= 0);
   const out = [...items];
@@ -65,24 +68,34 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
   });
   let you: Item | null = null;
   if (r.you) {
-    you = { ...base, kind: "you", id: r.you.id, ...promptContent(r.you.text, ctx.agent, undefined, { at: ctx.now }) };
+    you = { ...base, kind: "you", id: r.you.id, ...promptContent(r.you.text, ctx.agent, r.you.sender, { at: ctx.now }) };
   }
+  // Queued during a turn: dated when the user sent it, never from before this spawn.
+  const steered: Item[] = (r.steered ?? [])
+    .filter((s) => s.ts >= (currentSpawn?.ts ?? 0))
+    .map((s) => ({ ...base, ts: s.ts, kind: "you" as const, queued: true as const, id: s.id, ...promptContent(s.text, ctx.agent, s.sender, { at: s.ts }) }));
 
-  if (you || says.length || r.end) {
+  if (you || steered.length || says.length || r.end) {
     updateItems(ctx.terminal, ctx.spawn, (items) => {
       const ids = new Set(items.map((m) => m.id));
       const out = [...items];
       if (you && !ids.has(you.id)) out.push(you);
+      for (const s of steered) {
+        if (ids.has(s.id)) continue;
+        const at = out.findIndex((m) => m.ts > s.ts); // by send time: hooks and Claude share the clock
+        if (at < 0) out.push(s); else out.splice(at, 0, s);
+        ids.add(s.id);
+      }
       for (const s of says) {
         if (ids.has(s.id)) continue;
         // Stop can run before the message's own hook: its stand-in (an "end-" item
         // with the same text in this turn) becomes the real message, in place.
-        const turnStart = out.findLastIndex((m) => m.kind === "you");
-        const standIn = out.findIndex((m, i) => i > turnStart && m.kind === "say" && m.id.startsWith("end-") && m.text === s.text);
+        const since = turnStart(out);
+        const standIn = out.findIndex((m, i) => i > since && m.kind === "say" && m.id.startsWith("end-") && m.text === s.text);
         if (standIn >= 0) out[standIn] = { ...s, face: out[standIn].face, ...(out[standIn].activity ? { activity: out[standIn].activity } : {}) };
         else out.push(s);
       }
-      const lastYou = out.findLastIndex((m) => m.kind === "you");
+      const lastYou = turnStart(out);
       if (r.end) {
         const end = r.end.text ? render(r.end.text) : { blocks: [], parts: [] };
         const endParts = end.parts;
@@ -153,7 +166,7 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
   }
   if (a.agent === "claude") { try { writeQuestSource(terminal, a.spawn, JSON.parse(input)); } catch {} }
   const result = adapter(a.agent).tap({ event: a.event, stdin: input, args: a.rest, terminal });
-  if (!result.status && !result.you && !result.says?.length && !result.end) return;
+  if (!result.status && !result.you && !result.steered?.length && !result.says?.length && !result.end) return;
   ensureStateDirs();
   applyTap(result, { terminal, character: a.character, agent: a.agent, spawn: a.spawn, now: now() });
   if(a.agent === "claude" && a.event === "prompt" && currentSpawn?.spawn === a.spawn){

@@ -170,7 +170,7 @@ test("the field sends to the terminal with hc send and shows the line until the 
   assert.ok(text(renderSettled(m, cx)).includes("add tests please"), "pending line shown");
   writeLog(home, [{ kind: "you", id: "p9", text: "add tests please", ts: Date.now() }]);
   await m.reload(cx, false);
-  assert.equal(m.pendingYou, null, "pending line replaced by the logged one");
+  assert.deepEqual(m.pendingYous, [], "pending line replaced by the logged one");
   // blocked: hc send refuses with exit 9; the text goes back into the field
   (globalThis as any).__herdr.hcResult = { code: 9, stdout: "", stderr: "blocked" };
   m.input.set_value("hello?");
@@ -616,7 +616,7 @@ test("slash commands hand off to the terminal without waiting for chat hooks, un
     await m.send(cx);
     sentCount++;
     assert.deepEqual(state.hc.at(-1), ["send", "t7", command]);
-    assert.equal(m.pendingYou, null, "local commands must not leave a pending chat message");
+    assert.deepEqual(m.pendingYous, [], "local commands must not leave a pending chat message");
     assert.equal(m.termOpen, true);
     assert.deepEqual(state.ran.at(-1), ["pane.focus", { terminal: "t7" }]);
     assert.ok(text(renderSettled(m, cx)).includes(`${command.split(" ")[0]} sent to the agent's terminal above.`));
@@ -774,7 +774,7 @@ test("image paste previews, submits real file references, and restores attachmen
   const payload = state.hc.at(-1)[2];
   assert.ok(payload.includes(attachment.path));
   assert.equal(m.attachments.length,0);
-  assert.equal(m.pendingYou.attachments.length,1);
+  assert.equal(m.pendingYous[0].attachments.length,1);
   assert.ok(text(renderSettled(m, cx)).includes('Describe the shapes'));
   const {parseItems, layoutRows} = await loadMod('box.js');
   const [saved] = parseItems(JSON.stringify({v:2,kind:'you',id:'image',agent:'claude',raw:`<pasted_content id="c9a0">\n${payload}\n</pasted_content id="c9a0">`,text:payload,parts:[{t:'say',s:payload}]}));
@@ -965,13 +965,49 @@ test("a recent older prompt cannot erase the pending message before its hook arr
   m.init({},cx); await settle();
   m.input.set_value("again"); await m.send(cx);
   await m.reload(cx,false);
-  assert.equal(m.pendingYou?.text,"again", "even an identical old prompt must not acknowledge the new send");
+  assert.equal(m.pendingYous.at(-1)?.text,"again", "even an identical old prompt must not acknowledge the new send");
   writeLog(home, [{kind:"you",id:"old",text:"again",ts}, {kind:"you",id:"other",text:"different",ts:Date.now()}]);
   await m.reload(cx,false);
-  assert.equal(m.pendingYou?.text,"again", "unrelated terminal input must not acknowledge the new send");
+  assert.equal(m.pendingYous.at(-1)?.text,"again", "unrelated terminal input must not acknowledge the new send");
   writeLog(home, [{kind:"you",id:"new",text:"again",ts:Date.now()}]);
   await m.reload(cx,false);
-  assert.equal(m.pendingYou,null);
+  assert.deepEqual(m.pendingYous,[]);
+});
+
+test("two messages sent during one turn both stay visible until each is logged", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-pending2-"));
+  setup(home);
+  const Mod = await loadMod(); const m = new Mod(); const {cx,settle} = fakeCx();
+  m.init({},cx); await settle();
+  m.input.set_value("ask Boggi"); await m.send(cx);
+  m.input.set_value("and report back"); await m.send(cx);
+  const shown = text(renderSettled(m, cx)).join("");
+  assert.ok(shown.includes("ask Boggi") && shown.includes("and report back"), "both pending lines shown");
+  assert.equal(m.pendingYous.length, 2);
+  writeLog(home, [{kind:"you",id:"q1",text:"ask Boggi",ts:Date.now()}]);
+  await m.reload(cx,false);
+  assert.deepEqual(m.pendingYous.map((p:any)=>p.text), ["and report back"], "the logged one is acknowledged, the other waits");
+  writeLog(home, [{kind:"you",id:"q1",text:"ask Boggi",ts:Date.now()},{kind:"you",id:"q2",text:"and report back",ts:Date.now()}]);
+  await m.reload(cx,false);
+  assert.deepEqual(m.pendingYous, []);
+});
+
+test("the same text sent twice stays pending once per logged line, across reloads", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-pending3-"));
+  setup(home);
+  const Mod = await loadMod(); const m = new Mod(); const {cx,settle} = fakeCx();
+  m.init({},cx); await settle();
+  m.input.set_value("ok"); await m.send(cx);
+  m.input.set_value("ok"); await m.send(cx);
+  const ts = Date.now();
+  writeLog(home, [{kind:"you",id:"q1",text:"ok",ts}]);
+  await m.reload(cx,false);
+  assert.equal(m.pendingYous.length, 1, "one logged line answers one send");
+  await m.reload(cx,false);
+  assert.equal(m.pendingYous.length, 1, "and does not answer the other on a later reload");
+  writeLog(home, [{kind:"you",id:"q1",text:"ok",ts},{kind:"you",id:"q2",text:"ok",ts:ts+1}]);
+  await m.reload(cx,false);
+  assert.deepEqual(m.pendingYous, []);
 });
 
 test("terminal handoff follows agent blocked status even when terminal status lags", async () => {
@@ -1075,7 +1111,7 @@ test("first send shows a temporary reply with working hearts, reflects blocking,
   m.portrait.view.render(); assert.equal(m.portrait.view.shown, "blocked");
   m.ask = null; state.agents[0].status = "working";
   writeLog(home, [{ kind: "you", id: "prompt", text: "Hello", ts: Date.now() }]); await m.reload(cx, false);
-  assert.equal(m.pendingYou, null); assert.equal(m.replyIndicator().state, "working");
+  assert.deepEqual(m.pendingYous, []); assert.equal(m.replyIndicator().state, "working");
   writeLog(home, [{ kind: "you", id: "prompt", text: "Hello", ts: Date.now() }, { kind: "say", id: "reply", text: "Hi there!", ts: Date.now() }]); await m.reload(cx, false);
   assert.equal(m.replyIndicator(), null);
   assert.ok(!m.rows().some((r: any) => r.item.id === "reply-indicator"));

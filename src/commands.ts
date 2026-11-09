@@ -69,7 +69,7 @@ export function addToWorktree(terminal: string, h = new Herdr()): SpawnResult {
 /** Project-level + starts at the main checkout HEAD, never a sibling's unfinished branch. */
 export function addProjectWorktree(terminal: string, expectedSpawn: string, h = new Herdr()): SpawnResult {
   const workspace = workspaceFor(terminal, expectedSpawn, h);
-  if (!workspace.project || !workspace.worktree) throw new Error("Creating a worktree requires a Git project.");
+  if (!workspace.project || !workspace.worktree) throw new Error("This companion's folder is not a Git repository, so no worktree can branch from it.");
   const source = h.terminals().find(t => t.address === terminal && t.state === "live" && t.labels[LABEL.spawn] === expectedSpawn);
   const agent = source?.labels[LABEL.agent];
   if (agent !== "claude" && agent !== "codex") throw new Error("Choose a local Claude or Codex companion in this project.");

@@ -45,6 +45,8 @@ export interface Item {
   face?: Face;
   /** On a `you` item: the turn it starts has ended (its newest message shows "done"). */
   ended?: boolean;
+  /** On a `you` item: sent while a turn ran and taken up inside it; it does not start a turn. */
+  queued?: true;
 }
 
 /** @deprecated v1 name kept for callers that only read text. */

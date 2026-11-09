@@ -97,5 +97,8 @@ test("workspace display cache preserves Git identities and expires without affec
       assert.throws(()=>workspaceDisplay(root,unavailable,10000),/inspection failed/);
     } finally { if(originalPath===undefined)delete process.env.PATH;else process.env.PATH=originalPath; }
     assert.equal(workspaceDisplay(root,unavailable,10000).branch,"next","a failed Git launch must not cache the repository as a plain folder");
+    git(root,"config","core.bare","true");
+    assert.deepEqual(observe(root,100000),{cwd:root,project:root,worktree:root,branch:"next"},"a checkout flagged bare keeps its project and branch");
+    assert.equal(observe(join(root,"sub"),100000).worktree,root);
   } finally { if(saved===undefined)delete process.env.COMPANION_STATE_DIR;else process.env.COMPANION_STATE_DIR=saved;rmSync(scratch,{recursive:true,force:true}); }
 });

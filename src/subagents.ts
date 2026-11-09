@@ -1,7 +1,8 @@
 // Read-only snapshots for the HUD. Only lifecycle metadata leaves the transcript.
 import { readQuests, type Quest } from "./quests.ts";
 import { codexVitalReport, codexVitalsFromReport, type Vitals } from "./vitals.ts";
-import { openSync, readSync, closeSync, statSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { section } from "./jsonl.ts";
 import { join } from "node:path";
 import { home, paths } from "./paths.ts";
 import { listSpawns, readItems } from "./store.ts";
@@ -38,16 +39,6 @@ function sessionHeader(text: string) {
     child: Boolean(meta.thread_source === "subagent" || meta.source?.subagent),
     parent: meta.parent_thread_id ?? meta.source?.subagent?.thread_spawn?.parent_thread_id,
     name: String(meta.agent_path?.split("/").at(-1) || meta.agent_nickname || "Subagent").slice(0,60), turns: turnIds(text) };
-}
-function section(file: string, tail = false) {
-  const fd = openSync(file, "r");
-  try {
-    const size = statSync(file).size, max = tail ? 512 * 1024 : 128 * 1024;
-    const start = tail ? Math.max(0, size - max) : 0;
-    const b = Buffer.alloc(Math.min(size, max)); const n = readSync(fd,b,0,b.length,start);
-    const text = b.subarray(0,n).toString("utf8");
-    return start ? text.slice(text.indexOf("\n") + 1) : text;
-  } finally { closeSync(fd); }
 }
 function filesSince(root: string, since: number): string[] {
   const out: string[] = [];

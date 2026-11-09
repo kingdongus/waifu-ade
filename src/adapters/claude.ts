@@ -9,12 +9,19 @@
 //                      Deny / Answer in terminal; no box open or no answer in
 //                      time → Claude's own prompt in the terminal
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { MD_HOOK, paths, stateDir, home, tapCommand } from "../paths.ts";
 import { companionPrompt } from "../instructions.ts";
 import type { Adapter, Launch, LaunchContext, TapInput, TapResult } from "./types.ts";
-import { claudeActivity } from "../activity.ts";
+import type { Item } from "../store.ts";
+import { claudeActivity, lastTurnEntries, startsTurn } from "../activity.ts";
+import { section, transcriptEntries } from "../jsonl.ts";
+import { relayMessage } from "../rich.ts";
+import { createHash } from "node:crypto";
+
+/** A prompt's words: Claude Code stores one with pasted images as content blocks. */
+const promptText = (p: unknown): string => typeof p === "string" ? p : Array.isArray(p) ? p.filter((c: any) => c?.type === "text" && typeof c.text === "string").map((c: any) => c.text).join("\n") : "";
 import { ASK_TIMEOUT_S } from "../ask.ts";
 
 /** POSIX single-quote a word for a shell command line. */
@@ -75,12 +82,11 @@ export function preserveStatusLine(saved: any, generated: any, spawn: string, cw
 }
 
 /** The final assistant text from a transcript JSONL, for Claude Code versions without last_assistant_message. */
-export function lastAssistantText(transcript: string): string | null {
-  const lines = transcript.split("\n").filter((l) => l.trim());
-  for (let i = lines.length - 1; i >= 0; i--) {
-    let e: any;
-    try { e = JSON.parse(lines[i]); } catch { continue; }
-    if (e?.type === "user" && !e?.toolUseResult && typeof e?.message?.content === "string") return null; // a newer prompt, no reply yet
+export function lastAssistantText(transcript: string | any[]): string | null {
+  const entries = transcriptEntries(transcript);
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i];
+    if (startsTurn(e)) return null; // a newer prompt, no reply yet
     if (e?.type !== "assistant") continue;
     const content = e?.message?.content;
     const text = Array.isArray(content)
@@ -125,6 +131,78 @@ function takeFromSpool(terminal: string, final: any): string {
   return text;
 }
 
+/**
+ * Whole-message wrappers Claude Code puts around input that is not the user's
+ * words: a finished background task waking the agent, or a subagent's final
+ * report handed back to it. Each shows under its own plate, without the tags.
+ * `hint` carries what the transcript knows about a queued one (its name, the
+ * clean report text). Quoted or partial tags stay literal.
+ */
+export function harnessPrompt(text: string, terminal: string, hint: { name?: string; report?: string } = {}): { text: string; sender: NonNullable<Item["sender"]> } | null {
+  const task = text.match(/^\s*<task-notification>([\s\S]*?)<\/task-notification>\s*$/);
+  if (task && !task[1].includes("</task-notification>")) {
+    const field = (name: string) => task[1].match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1].trim();
+    const summary = field("summary");
+    return { text: summary || ["Task", field("task-id"), field("status")].filter(Boolean).join(" "), sender: { terminal, name: "Background task" } };
+  }
+  // <agent-message from="id">\n[Subagent hand-back] <harness note>:\n  <report, every line indented>\n</agent-message>
+  const agent = text.match(/^\s*<agent-message from="([^"<>\n]+)">\n?([\s\S]*?)\n?<\/agent-message>\s*$/);
+  if (agent && !agent[2].includes("</agent-message>")) {
+    let body = hint.report ?? agent[2];
+    const note = /^\[Subagent hand-back\][^\n]*:\n/;
+    if (hint.report === undefined && note.test(body)) {
+      // The harness indents every line of the report by two spaces; undo that only when it holds throughout.
+      const lines = body.replace(note, "").split("\n");
+      body = (lines.every((l) => !l.trim() || l.startsWith("  ")) ? lines.map((l) => l.slice(2)) : lines).join("\n");
+    }
+    return { text: body.trim(), sender: { terminal, name: hint.name ? `${hint.name} (subagent)` : "Subagent" } };
+  }
+  return null;
+}
+
+/**
+ * Messages queued while a turn was running: Claude Code hands them to the model
+ * inside the turn (a `queued_command` attachment dated when they were sent) and
+ * runs no prompt hook. Only the current turn's are returned: a typed prompt
+ * starts a new turn, and the previous turn's end settled the earlier ones. Task
+ * notifications queue the same way but belong to the agent's own work.
+ */
+export function queuedPrompts(transcript: string | any[], terminal: string, now = Date.now()): NonNullable<TapResult["steered"]> {
+  let out: NonNullable<TapResult["steered"]> = [];
+  for (const e of transcriptEntries(transcript)) {
+    if (startsTurn(e)) { out = []; continue; }
+    const a = e?.attachment;
+    if (e?.type !== "attachment" || a?.type !== "queued_command" || a.commandMode !== "prompt") continue;
+    const prompt = promptText(a.prompt);
+    if (!prompt.trim()) continue;
+    const sent = Date.parse(a.timestamp ?? e.timestamp ?? "");
+    const delivery = [a.delivery_id, a.source_uuid].find((v) => typeof v === "string" && v) as string | undefined;
+    if (!sent && !delivery) continue; // nothing stable to tell it apart by
+    const ts = sent || now;
+    const id = `queued-${delivery || `${ts}-${createHash("sha256").update(prompt).digest("hex").slice(0, 8)}`}`;
+    // The user's own words carry origin "human" (or none); a subagent or another session is a "peer".
+    const origin = a.origin && typeof a.origin === "object" ? a.origin : {};
+    const name = typeof origin.name === "string" && origin.name ? origin.name : undefined;
+    const harness = harnessPrompt(prompt, terminal, { name, ...(typeof origin.handbackReportText === "string" ? { report: origin.handbackReportText } : {}) });
+    // A peer's message with no wrapper of its own gets a plate here; an envelope (hc relay, cross-session) names its sender itself.
+    const envelope = relayMessage(prompt);
+    const plate = origin.kind !== undefined && origin.kind !== "human" && !envelope.terminal && !envelope.source;
+    out.push({ id, ts, ...(harness ?? (plate ? { text: prompt, sender: { terminal, name: name ?? "Another session" } } : { text: prompt })) });
+  }
+  return out;
+}
+
+/** The newest turn of a transcript file, read from the end and widened until its prompt is in view. */
+export function lastTurnFromFile(path: string): any[] {
+  const size = statSync(path).size;
+  let entries: any[] = [];
+  for (const max of [2 * 1024 * 1024, 32 * 1024 * 1024, Infinity]) {
+    entries = lastTurnEntries(section(path, true, max));
+    if (entries.some(startsTurn) || size <= max) break;
+  }
+  return entries;
+}
+
 export const claude: Adapter = {
   id: "claude",
   program: "claude",
@@ -148,23 +226,38 @@ export const claude: Adapter = {
     try { input = JSON.parse(stdin || "{}"); } catch { return {}; }
     if (event === "prompt") {
       const text = typeof input.prompt === "string" ? input.prompt : "";
-      return { status: "working", you: text.trim() ? { id: String(input.prompt_id ?? `p-${Date.now()}`), text } : undefined };
+      if (!text.trim()) return { status: "working" };
+      const id = String(input.prompt_id ?? `p-${Date.now()}`);
+      const harness = harnessPrompt(text, terminal);
+      return { status: "working", you: harness ? { id, ...harness } : { id, text } };
     }
     if (event === "say") {
       if (!input.message_id) return {};
       const text = input.final ? takeFromSpool(terminal, input) : "";
-      return text.trim() ? { says: [{ id: String(input.message_id), turn: input.turn_id, text, face: "working" }] } : {};
+      let steered: TapResult["steered"] = [];
+      if (input.final && typeof input.transcript_path === "string") {
+        // The tail holds the running turn; a single entry can be large, and the turn's end reads it whole anyway.
+        try {
+          const tail = section(input.transcript_path, true, 2 * 1024 * 1024);
+          const turn = tail.includes('"queued_command"') ? lastTurnEntries(tail) : [];
+          if (turn.some(startsTurn)) steered = queuedPrompts(turn, terminal); // a turn longer than the window waits for its end
+        } catch { /* unreadable */ }
+      }
+      return {
+        ...(text.trim() ? { says: [{ id: String(input.message_id), turn: input.turn_id, text, face: "working" as const }] } : {}),
+        ...(steered.length ? { steered } : {}),
+      };
     }
     if (event === "stop") {
-      let activity: ReturnType<typeof claudeActivity> = [];
+      let entries: any[] = [];
       if (typeof input.transcript_path === "string") {
-        try { activity = claudeActivity(readFileSync(input.transcript_path, "utf8")); } catch {}
+        try { entries = lastTurnFromFile(input.transcript_path); } catch { /* unreadable: nothing to recover */ }
       }
+      const activity = claudeActivity(entries);
+      const steered = queuedPrompts(entries, terminal);
       let text: string | null = typeof input.last_assistant_message === "string" ? input.last_assistant_message : null;
-      if (!text && typeof input.transcript_path === "string") {
-        try { text = lastAssistantText(readFileSync(input.transcript_path, "utf8")); } catch { /* unreadable: nothing to say */ }
-      }
-      return { status: "done", end: { text: text ?? undefined }, ...(activity?.length ? { activity } : {}) };
+      if (!text && entries.length) text = lastAssistantText(entries);
+      return { status: "done", end: { text: text ?? undefined }, ...(activity.length ? { activity } : {}), ...(steered.length ? { steered } : {}) };
     }
     return {};
   },

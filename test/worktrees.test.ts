@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, realpathSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { workspaceRows } from "../src/commands.ts";
 import { prepareWorkspace } from "../src/worktrees.ts";
@@ -33,6 +33,21 @@ test("workspaces isolate companions, preserve subfolders and source changes, and
   assert.equal(git(root, "worktree", "list", "--porcelain").match(/^worktree /gm)?.length, 3);
   const shared = prepareWorkspace(root, "vera", "c", false);
   assert.equal(shared.cwd, root); assert.equal(shared.worktree, root);
+});
+
+test("a checkout flagged bare (core.bare) still counts as its project: shared launches stay in place, isolated ones branch beside it", () => {
+  const root = repo(), branch = git(root, "branch", "--show-current");
+  git(root, "config", "core.bare", "true");
+  const shared = prepareWorkspace(join(root, "src"), "vera", "d", false);
+  assert.deepEqual([shared.cwd, shared.project, shared.worktree, shared.branch], [join(root, "src"), root, root, branch]);
+  const a = prepareWorkspace(join(root, "src"), "soleil", "e");
+  assert.deepEqual([a.project, a.branch, a.warnings], [root, "companion/soleil-e", []]);
+  assert.equal(a.cwd, join(a.worktree!, "src"), "the subfolder is kept");
+  assert.equal(readFileSync(join(a.cwd, "file"), "utf8"), "committed");
+  assert.equal(dirname(a.worktree!), join(dirname(root), `.${basename(root)}-companions`));
+  const mirror = join(dirname(root), "mirror.git");
+  git(dirname(root), "clone", "--bare", "-q", root, mirror);
+  assert.deepEqual(prepareWorkspace(mirror, "mina", "f"), { cwd: mirror, warnings: [] }, "a bare repository without a checkout stays a plain folder");
 });
 
 test("non-Git folders remain usable; empty Git repos fail clearly without creating a branch", () => {

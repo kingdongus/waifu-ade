@@ -135,7 +135,7 @@ export default class Companion extends View {
     this.pastingImage = false;
     this.sending = false;
     this.waitingReply = null;
-    this.pendingYou = null; // sent from the field, not in the log yet
+    this.pendingYous = []; // sent from the field, not in the log yet; oldest first
     this.sentHistory = [];
     this.historyBrowse = null;
     this.inputFocused = false;
@@ -364,11 +364,19 @@ export default class Companion extends View {
       this.loadedSpawn = spawn;
       this.rowCache = null;
     }
-    const pending = this.pendingYou;
-    if (pending && items.some((m) => m.kind === "you" && !m.sender
-      && !pending.knownIds.has(m.id) && m.ts >= pending.ts - 2000
-      && m.text === pending.text
-      && JSON.stringify((m.attachments ?? []).map(a => a.path)) === JSON.stringify(pending.attachments.map(a => a.path)))) this.pendingYou = null;
+    if (this.pendingYous.length) {
+      // Each logged prompt acknowledges one send: the same text sent twice stays pending once.
+      const pool = items.filter((m) => m.kind === "you" && !m.sender);
+      this.pendingYous = this.pendingYous.filter((pending) => {
+        const i = pool.findIndex((m) => !pending.knownIds.has(m.id) && m.ts >= pending.ts - 2000
+          && m.text === pending.text
+          && JSON.stringify((m.attachments ?? []).map(a => a.path)) === JSON.stringify(pending.attachments.map(a => a.path)));
+        if (i < 0) return true;
+        const [taken] = pool.splice(i, 1);
+        for (const other of this.pendingYous) other.knownIds.add(taken.id); // one log line answers one send, on later reloads too
+        return false;
+      });
+    }
 
     const newest = items.filter((m) => m.kind === "say").at(-1);
     if ((newest?.id ?? null) !== this.latestId) {
@@ -740,7 +748,9 @@ export default class Companion extends View {
     this.sendError = null;
     this.waitingReply = slash ? null : { ts: sentAt, knownIds: new Set(this.items.map(m => m.id)), active: false };
     this.refreshPortrait(cx);
-    this.pendingYou = slash ? null : { text: displayText, attachments: attached, ts: sentAt, knownIds: new Set(this.items.map(m => m.id)) };
+    const pending = slash ? null : { text: displayText, attachments: attached, ts: sentAt, knownIds: new Set(this.items.map(m => m.id)) };
+    if (pending) this.pendingYous.push(pending);
+    const forget = () => { this.pendingYous = this.pendingYous.filter((p) => p !== pending); };
     cx.notify();
     this.stickToBottom(cx);
     try {
@@ -754,7 +764,7 @@ export default class Companion extends View {
       }
       const r = await hc(["send", addr, payload]);
       if (r.code !== 0) {
-        this.pendingYou = null;
+        forget();
         this.waitingReply = null;
         this.attachments = attached;
         this.sendError = r.code === 9 ? "She's waiting on you in the terminal above." : (r.stderr || r.stdout || `hc send failed (${r.code})`).trim().split("\n")[0];
@@ -771,7 +781,7 @@ export default class Companion extends View {
         }
       }
     } catch (e) {
-      this.pendingYou = null;
+      forget();
       this.waitingReply = null;
       this.attachments = attached;
       this.sendError = String(e?.message ?? e);
@@ -879,7 +889,7 @@ export default class Companion extends View {
     const g = this.grid();
     const indicator = this.replyIndicator();
     if (indicator) g.newestId = "reply-indicator";
-    const key = [indicator?.text, this.items.length, this.items.at(-1)?.id, this.items.at(-1)?.face, Math.round(g.textWidth), g.ready, this.glyphs.key, g.portraitBox, g.smallBox, this.pendingYou?.ts, this.latestId, g.lineH].join("|");
+    const key = [indicator?.text, this.items.length, this.items.at(-1)?.id, this.items.at(-1)?.face, Math.round(g.textWidth), g.ready, this.glyphs.key, g.portraitBox, g.smallBox, this.pendingYous.map((p) => p.ts).join(","), this.latestId, g.lineH].join("|");
     if (this.rowCache?.key !== key) {
       // Transcript wrapping must not run inside Herdr's 50ms render budget.
       // Use the current geometry with an empty list until the event completes;
@@ -897,8 +907,8 @@ export default class Companion extends View {
         this.rowCache = { key: null, rows: [], g };
         return this.rowCache.rows;
       }
-      let items = this.pendingYou
-        ? [...this.items, { kind: "you", id: "pending", parts: [{ t: "say", s: this.pendingYou.text }], attachments: this.pendingYou.attachments, pending: true }]
+      let items = this.pendingYous.length
+        ? [...this.items, ...this.pendingYous.map((p, i) => ({ kind: "you", id: `pending-${i}`, parts: [{ t: "say", s: p.text }], attachments: p.attachments, pending: true }))]
         : this.items;
       if (indicator) items = [...items, { kind: "say", id: "reply-indicator", temporary: true, parts: [{ t: "stage", s: indicator.text }] }];
       this.rowCache = { key, rows: layoutRows(items, g), g };

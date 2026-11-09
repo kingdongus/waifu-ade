@@ -8,7 +8,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSy
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { claude, hookSettings, lastAssistantText } from "../src/adapters/claude.ts";
+import { claude, hookSettings, lastAssistantText, harnessPrompt, queuedPrompts, lastTurnFromFile } from "../src/adapters/claude.ts";
+import { section } from "../src/jsonl.ts";
+import { lastTurnEntries, startsTurn } from "../src/activity.ts";
+import { createHash } from "node:crypto";
 import { codex, findRollout, turnContent } from "../src/adapters/codex.ts";
 import { dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
 import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
@@ -122,6 +125,82 @@ test("claude adapter: prompt → you line; MessageDisplay flushes join into one 
   ].join("\n"));
   assert.deepEqual(claude.tap({ event: "stop", stdin: JSON.stringify({ transcript_path: tr }), args: [], terminal: "t4" }).end, { text: "Done." });
   assert.equal(lastAssistantText(JSON.stringify({ type: "user", message: { content: "new prompt" } })), null);
+  const said = JSON.stringify({ type: "assistant", message: { content: [{ type: "text", text: "Said." }] } });
+  assert.equal(lastAssistantText(said + "\n" + JSON.stringify({ type: "user", isMeta: true, turnCompanion: true, message: { content: [{ type: "text", text: "Base directory for this skill" }] } })), "Said.", "context added to the running turn is not a new prompt");
+  assert.equal(lastAssistantText(said + "\n" + JSON.stringify({ type: "user", isMeta: true, message: { content: "Stop hook feedback: keep going" } })), null, "a meta prompt still starts a turn");
+  assert.equal(lastAssistantText(said + "\n" + JSON.stringify({ type: "user", message: { content: [{ type: "image", source: {} }, { type: "text", text: "and this?" }] } })), null, "a prompt with an image is");
+});
+
+test("claude adapter: a background task's wake-up is not the user's words; messages queued mid-turn come back from the transcript", () => {
+  const notice = '<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n<summary>Background command "npm test" completed (exit code 0)</summary>\n</task-notification>';
+  const you = claude.tap({ event: "prompt", stdin: JSON.stringify({ prompt: notice, prompt_id: "n1" }), args: [], terminal: "t4" }).you;
+  assert.deepEqual(you, { id: "n1", text: 'Background command "npm test" completed (exit code 0)', sender: { terminal: "t4", name: "Background task" } });
+  assert.equal(harnessPrompt("<task-notification>\n<task-id>b2</task-id>\n<status>failed</status>\n</task-notification>", "t4")?.text, "Task b2 failed");
+  assert.equal(claude.tap({ event: "prompt", stdin: JSON.stringify({ prompt: `Quoting: ${notice}`, prompt_id: "n2" }), args: [], terminal: "t4" }).you?.sender, undefined, "only a whole-message notification");
+  const handback = '<agent-message from="a31e4886390c23194">\n[Subagent hand-back] The text below is the final report of a subagent. The report follows:\n  Docs answers.\n  \n  - one\n    nested\n</agent-message>';
+  assert.deepEqual(harnessPrompt(handback, "t4"), { text: "Docs answers.\n\n- one\n  nested", sender: { terminal: "t4", name: "Subagent" } });
+  assert.deepEqual(harnessPrompt(handback, "t4", { name: "web-fetch", report: "Clean report." }), { text: "Clean report.", sender: { terminal: "t4", name: "web-fetch (subagent)" } });
+  assert.deepEqual(harnessPrompt('<agent-message from="x">Plain</agent-message>', "t4")?.text, "Plain");
+  assert.equal(harnessPrompt('<agent-message from="a">\n[Subagent hand-back] note:\n  one\nraw\n</agent-message>', "t4")?.text, "one\nraw", "uneven indentation is left alone (only the ends are trimmed)");
+  assert.equal(harnessPrompt(`${handback}${handback}`, "t4"), null, "two messages are not one wrapper");
+  assert.equal(harnessPrompt(`${notice}\n${notice}`, "t4"), null, "nor are two notifications");
+  const queued = (prompt: unknown, extra: object, timestamp: string) => JSON.stringify({ type: "attachment", timestamp, attachment: { type: "queued_command", prompt, timestamp, ...extra } });
+  const tr = join(process.env.COMPANION_STATE_DIR!, "steer.jsonl");
+  writeFileSync(tr, [
+    JSON.stringify({ type: "user", message: { content: "start" } }),
+    JSON.stringify({ type: "queue-operation", operation: "enqueue", content: "also check the docs" }),
+    queued("also check the docs", { commandMode: "prompt", origin: { kind: "human" }, delivery_id: "d1" }, "2026-11-09T08:29:09.800Z"),
+    queued("<task-notification>…</task-notification>", { commandMode: "task-notification", delivery_id: "d2" }, "2026-11-09T08:29:16.000Z"),
+    queued("and lint", { commandMode: "prompt", origin: { kind: "human" } }, "2026-11-09T08:30:00.000Z"),
+    queued("<agent-message from=\"a1\">\n[Subagent hand-back] note:\n  Report.\n</agent-message>", { commandMode: "prompt", delivery_id: "d3", origin: { kind: "peer", from: "a1", name: "Explore", handback: true, handbackReportText: "Report." } }, "2026-11-09T08:31:00.000Z"),
+    queued("<cross-session-message from='uds:/tmp/cc-socks/1.sock'>Hi</cross-session-message>", { commandMode: "prompt", delivery_id: "d4", origin: { kind: "peer" } }, "2026-11-09T08:32:00.000Z"),
+    queued("Bare peer note", { commandMode: "prompt", delivery_id: "d5", origin: { kind: "peer" } }, "2026-11-09T08:33:00.000Z"),
+    JSON.stringify({ type: "assistant", message: { content: [{ type: "text", text: "Done." }] } }),
+  ].join("\n") + "\n");
+  const at = (iso: string) => Date.parse(iso);
+  const expected = [
+    { id: "queued-d1", text: "also check the docs", ts: at("2026-11-09T08:29:09.800Z") },
+    { id: `queued-${at("2026-11-09T08:30:00.000Z")}-${createHash("sha256").update("and lint").digest("hex").slice(0, 8)}`, text: "and lint", ts: at("2026-11-09T08:30:00.000Z") },
+    { id: "queued-d3", text: "Report.", ts: at("2026-11-09T08:31:00.000Z"), sender: { terminal: "t4", name: "Explore (subagent)" } },
+    // An envelope names its own sender; a bare peer message gets a plate.
+    { id: "queued-d4", text: "<cross-session-message from='uds:/tmp/cc-socks/1.sock'>Hi</cross-session-message>", ts: at("2026-11-09T08:32:00.000Z") },
+    { id: "queued-d5", text: "Bare peer note", ts: at("2026-11-09T08:33:00.000Z"), sender: { terminal: "t4", name: "Another session" } },
+  ];
+  const stop = claude.tap({ event: "stop", stdin: JSON.stringify({ transcript_path: tr }), args: [], terminal: "t4" });
+  assert.deepEqual(stop.steered, expected);
+  assert.deepEqual(stop.end, { text: "Done." });
+  const say = claude.tap({ event: "say", stdin: JSON.stringify({ message_id: "m1", final: true, delta: "Sure.", transcript_path: tr }), args: [], terminal: "t4" });
+  assert.deepEqual(say.steered, expected, "a final message flush recovers them too");
+  assert.equal(say.says?.[0].text, "Sure.");
+  assert.deepEqual(claude.tap({ event: "say", stdin: JSON.stringify({ message_id: "m2", final: false, delta: "x", transcript_path: tr }), args: [], terminal: "t4" }), {});
+  assert.deepEqual(claude.tap({ event: "say", stdin: JSON.stringify({ message_id: "m3", final: true, delta: "Only text.", transcript_path: join(tr, "missing") }), args: [], terminal: "t4" }).says?.map((s) => s.text), ["Only text."], "an unreadable transcript costs nothing");
+  // The tail read starts at the first whole line after the cut.
+  const tail = section(tr, true, 120);
+  assert.ok(tail.length < 120 && !tail.startsWith("\n") && tail.endsWith("\n") && JSON.parse(tail.trim()), tail);
+  assert.equal(section(tr, true, 10), "", "a window inside one line holds nothing whole");
+  assert.equal(section(tr, true), readFileSync(tr, "utf8"), "a short transcript is read whole");
+  // Only the running turn's queued messages come back; entries without a date or delivery id are not stable enough to log.
+  const later = [
+    JSON.stringify({ type: "user", message: { content: "next prompt" }, promptId: "p2" }),
+    queued("undated, no id", { commandMode: "prompt" }, ""),
+    queued("undated", { commandMode: "prompt", delivery_id: "d7" }, ""),
+    JSON.stringify({ type: "user", isMeta: true, turnCompanion: true, sourceToolUseID: "toolu_1", message: { content: [{ type: "text", text: "Base directory for this skill" }] } }),
+    JSON.stringify({ type: "user", message: { content: [{ type: "tool_result", tool_use_id: "x", content: "ok" }] } }),
+    queued("dated", { commandMode: "prompt", delivery_id: "d8" }, "2026-11-09T09:00:00.000Z"),
+    queued([{ type: "text", text: "[Image #1] what is this?" }, { type: "image", source: {} }], { commandMode: "prompt", delivery_id: "d9", origin: { kind: "human" } }, "2026-11-09T09:01:00.000Z"),
+  ].join("\n") + "\n";
+  assert.deepEqual(queuedPrompts(readFileSync(tr, "utf8") + later, "t4", 777), [{ id: "queued-d7", text: "undated", ts: 777 }, { id: "queued-d8", text: "dated", ts: at("2026-11-09T09:00:00.000Z") }, { id: "queued-d9", text: "[Image #1] what is this?", ts: at("2026-11-09T09:01:00.000Z") }]);
+  const imagePrompt = JSON.stringify({ type: "user", message: { content: [{ type: "image", source: {} }, { type: "text", text: "what is this?" }] } });
+  assert.deepEqual(queuedPrompts(readFileSync(tr, "utf8") + imagePrompt + "\n", "t4"), [], "a prompt with an image starts a turn too");
+  const turn = lastTurnEntries(readFileSync(tr, "utf8") + later);
+  assert.equal(turn[0]?.promptId, "p2", "parsing stops at the newest turn's prompt");
+  assert.equal(turn.filter(startsTurn).length, 1);
+  assert.deepEqual(queuedPrompts(turn, "t4", 777).map((s) => s.id), ["queued-d7", "queued-d8", "queued-d9"]);
+  assert.equal(lastTurnFromFile(tr)[0]?.message?.content, "start", "the file is read from its end back to the turn's prompt");
+  const headless = join(process.env.COMPANION_STATE_DIR!, "headless.jsonl");
+  writeFileSync(headless, queued("orphan", { commandMode: "prompt", delivery_id: "d10", origin: { kind: "human" } }, "2026-11-09T09:02:00.000Z") + "\n");
+  assert.equal(claude.tap({ event: "say", stdin: JSON.stringify({ message_id: "m4", final: true, delta: "Hm.", transcript_path: headless }), args: [], terminal: "t4" }).steered, undefined, "a tail without the turn's prompt waits for the turn's end");
+  assert.deepEqual(claude.tap({ event: "stop", stdin: JSON.stringify({ transcript_path: headless }), args: [], terminal: "t4" }).steered?.map((s) => s.id), ["queued-d10"], "which reads the whole file if it must");
 });
 
 test("bin/companion-md spools partial flushes and hands the final one to the tap", () => {
@@ -503,7 +582,7 @@ test("project plus creates a randomly named sibling from main HEAD and preserves
   const launch = calls.find(([cmd,args])=>cmd==='hc'&&args[0]==='run')!;
   assert.equal(launch[1][launch[1].indexOf('--cwd')+1],added.worktree);
   members[0].cwd = parent;
-  assert.throws(()=>addProjectWorktree('t1','original',h),/Git project/);
+  assert.throws(()=>addProjectWorktree('t1','original',h),/not a Git repository/);
 });
 
 
