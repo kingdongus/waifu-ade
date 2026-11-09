@@ -1988,12 +1988,12 @@ test("a log reload or heartbeat that never returns is not queued behind, and is 
     for (let i = 0; i < 5; i++) { now += 2000; m.tick(cx); }
     assert.equal(cx.spawned - before, 3, "one reload, one heartbeat and one party refresh in flight, however many ticks pass");
     assert.ok(m.reloadJob, "the reload is still waiting");
+    m.loadTranscript = async () => { m.items = [{ kind: "say", id: "late", parts: [], text: "late" }]; }; // the host answers again
     now += 21000; m.tick(cx);
     assert.match(m.reloadFailure?.message ?? "", /did not return/, "the stuck reload is recorded");
-    assert.equal(m.heartbeatSince, null, "and the stuck heartbeat released");
-    m.loadTranscript = async () => { m.items = [{ kind: "say", id: "late", parts: [], text: "late" }]; };
-    now += 2000; m.tick(cx); await settle();
-    assert.equal(m.items[0]?.id, "late", "a fresh reload runs afterwards");
+    assert.ok(m.heartbeatSince && m.heartbeatSince >= now, "the stuck heartbeat is released and a fresh one starts");
+    await settle();
+    assert.equal(m.items[0]?.id, "late", "a fresh reload runs at once");
   } finally { Date.now = realNow; m.close(); }
 });
 
