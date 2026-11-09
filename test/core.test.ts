@@ -4,7 +4,7 @@ import { QUEST_INSTRUCTIONS } from "../src/quest-instructions.ts";
 
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,6 +20,7 @@ import { ROSTER } from "../src/roster/characters.ts";
 import { VOICE_ONLY_CLAUSE, personaPrompt } from "../src/roster/persona.ts";
 import { KEEP_ITEMS, MAX_LOG_BYTES, appendItems, appendMessage, gc, parseItems, readItems, readSpawn, readStatus, writeSpawn } from "../src/store.ts";
 import { applyTap, runTap } from "../src/tap.ts";
+import { DELIVERY_GRACE_MS, askRecordFor, pendingQuestions, questionState, syncCodexAsk } from "../src/codex-questions.ts";
 
 beforeEach(() => {
   process.env.HOME = mkdtempSync(join(tmpdir(), "companion-user-"));
@@ -651,8 +652,9 @@ test("observe gathers the quest board, workspaces and children from one listing 
   let listings = 0;
   const h = new Herdr((cmd, args) => { if (args[0] === "events") listings++; return { code: 0, stdout: JSON.stringify(args[0] === "events" ? { terminals: [] } : []), stderr: "" }; });
   const all = observe(h);
-  assert.deepEqual(Object.keys(all), ["quests", "workspaces", "children", "errors"]);
+  assert.deepEqual(Object.keys(all), ["quests", "workspaces", "children", "errors", "questions"]);
   assert.ok(Array.isArray(all.quests?.quests) && Array.isArray(all.workspaces) && Array.isArray(all.children));
+  assert.deepEqual(all.questions, {}, "no Codex companion: nothing to sync");
   assert.deepEqual(all.errors, {});
   assert.equal(listings, 1, "the terminals are listed once for all three");
   let attempts = 0;
@@ -689,4 +691,82 @@ test("codex: the companion's folder is trusted in config.toml before launch, onc
     assert.deepEqual(codex.prepare!({ character: ROSTER[1], spawn: "ef02", extra: [], tap: [] }), [], "no folder: nothing is trusted");
     assert.deepEqual(trustedEntries(readFileSync(join(sandbox, "config.toml"), "utf8")), ["/u/root"]);
   } finally { delete process.env.CODEX_HOME; }
+});
+
+const codexLine = (payload: object, ts = "2026-11-09T15:09:04.000Z") => JSON.stringify({ timestamp: ts, type: "response_item", payload });
+const codexQuestionCall = (callId: string, questions: object[], name = "request_user_input_async") => codexLine({ type: "function_call", name, call_id: callId, arguments: JSON.stringify({ questions }) });
+const codexReply = (callId: string, index: number, answer: string) => codexLine({ type: "message", role: "user", content: [{ type: "input_text", text: `<send_user_message_question_reply>\n${JSON.stringify([{ answer, question: "q", questionItemId: JSON.stringify(["request_user_input_async", callId, index]) }])}\n</send_user_message_question_reply>` }] });
+
+test("codex questions: an unanswered request_user_input call is pending until every question has a reply", () => {
+  const call = codexQuestionCall("call_1", [{ title: "Color — Pick a color", options: ["Red", "Blue"] }, { title: "Name — What should I call you?", options: null }]);
+  const accepted = codexLine({ type: "function_call_output", call_id: "call_1", output: '{"accepted":true,"message":"queued"}' });
+  const both = pendingQuestions([call, accepted].join("\n"))!;
+  assert.deepEqual(both.questions.map((q) => [q.index, q.title, q.options]), [[0, "Color — Pick a color", ["Red", "Blue"]], [1, "Name — What should I call you?", []]], "the async acknowledgement is not an answer");
+  const second = pendingQuestions([call, accepted, codexReply("call_1", 0, "Blue")].join("\n"))!;
+  assert.deepEqual(second.questions.map((q) => q.index), [1], "the first question answered in the terminal leaves the second");
+  assert.equal(pendingQuestions([call, accepted, codexReply("call_1", 0, "Blue"), codexReply("call_1", 1, "Sascha")].join("\n")), null);
+  const blocking = codexQuestionCall("call_2", [{ title: "Tea or coffee?", options: [{ label: "Tea" }, { label: "Coffee" }] }], "request_user_input");
+  assert.deepEqual(pendingQuestions(blocking)!.questions[0].options, ["Tea", "Coffee"], "object options count too");
+  assert.equal(pendingQuestions([blocking, codexLine({ type: "function_call_output", call_id: "call_2", output: '{"answers":{"q":"Tea"}}' })].join("\n")), null, "the blocking variant is answered by its output");
+  assert.equal(pendingQuestions([codexQuestionCall("call_3", []), codexLine({ type: "message", role: "assistant", content: [{ type: "output_text", text: "hi" }] })].join("\n")), null);
+  const rec = askRecordFor(second, "s1");
+  assert.equal(rec.id, "codex-call_1-1");
+  assert.deepEqual(rec.questions, [{ question: "Name — What should I call you?", options: [] }]);
+  assert.equal(askRecordFor(both, "s1").id, "codex-call_1-0", "the id follows the first open question");
+});
+
+test("codex questions: the observer pass asks in the chat, holds Needs you, and types the chat's answer into the form", () => {
+  const calls: string[][] = [];
+  const h = new Herdr((cmd, args) => { calls.push([cmd, ...args]); return { code: 0, stdout: "{}", stderr: "" }; });
+  const spawn = { terminal: "t9", spawn: "s9" };
+  const many = Array.from({ length: 10 }, (_, i) => `Option ${i + 1}`);
+  const state = questionState(codexQuestionCall("call_9", [{ title: "Pick a color", options: ["Red", "Blue"] }, { title: "Your name?", options: null }, { title: "Mood?", options: ["Good"] }, { title: "Which?", options: many }, { title: "Which?", options: many }]));
+  assert.equal(syncCodexAsk(spawn, state, h, 5), "asked");
+  const ask = JSON.parse(readFileSync(paths.ask("t9"), "utf8"));
+  assert.equal(ask.id, "codex-call_9-0"); assert.equal(ask.spawn, "s9"); assert.equal(ask.tool, "request_user_input"); assert.deepEqual(ask.codex, { callId: "call_9" });
+  assert.deepEqual(ask.questions.map((q: any) => q.question), ["Pick a color", "Your name?", "Mood?", "Which?", "Which? (2)"], "answers are keyed by question: a repeated title gets a suffix");
+  assert.deepEqual(readStatus("t9"), { status: "blocked", ts: 5, spawn: "s9" });
+  assert.equal(syncCodexAsk(spawn, state, h, 6), "waiting");
+  assert.deepEqual(readStatus("t9")?.ts, 5, "a held status is not rewritten every pass");
+  mkdirSync(join(process.env.COMPANION_STATE_DIR!, "answers"), { recursive: true });
+  writeFileSync(paths.answer(ask.id), JSON.stringify({ answer: { answers: { "Pick a color": "blue", "Your name?": "Sascha Dash", "Mood?": "so-so", "Which?": "Option 10", "Which? (2)": "none of them" } } }));
+  assert.equal(syncCodexAsk(spawn, state, h, 7), "answered");
+  const down = (n: number) => Array(n).fill("down");
+  assert.deepEqual(calls, [
+    ["hc", "keys", "--json", "t9", "shift+left"],
+    ["hc", "keys", "--json", "t9", "2", "enter"],
+    ["hc", "send", "--json", "--force", "t9", "Sascha Dash"],
+    ["hc", "keys", "--json", "t9", "2"], ["hc", "send", "--json", "--force", "t9", "so-so"],
+    ["hc", "keys", "--json", "t9", ...down(9), "enter"],
+    ["hc", "keys", "--json", "t9", ...down(10)], ["hc", "send", "--json", "--force", "t9", "none of them"],
+  ], "an option by number, free text pasted, Other for text that matches no option, and arrows past the ninth option");
+  assert.ok(!existsSync(paths.ask("t9")) && !existsSync(paths.answer(ask.id)));
+  assert.deepEqual(readStatus("t9"), { status: "working", ts: 7, spawn: "s9" });
+  assert.equal(syncCodexAsk(spawn, state, h, 8), "delivered", "the reply is not in the session file yet: no second ask");
+  assert.ok(!existsSync(paths.ask("t9")));
+  assert.equal(syncCodexAsk(spawn, state, h, 8 + DELIVERY_GRACE_MS + 1), "asked", "unless Codex never records it");
+  // Answered in the terminal instead: the ask goes and the hold lifts. A tail that no longer mentions the call says nothing.
+  assert.equal(syncCodexAsk(spawn, { pending: null, calls: [] }, h, 9), "unseen");
+  assert.equal(syncCodexAsk(spawn, null, h, 9), "unseen");
+  assert.ok(existsSync(paths.ask("t9")));
+  assert.equal(syncCodexAsk(spawn, { pending: null, calls: ["call_9"] }, h, 9), "cleared");
+  assert.ok(!existsSync(paths.ask("t9"))); assert.equal(readStatus("t9")?.status, "working");
+  // "Answer in terminal" opens the form and keeps the ask.
+  calls.length = 0;
+  rmSync(`${paths.answer("codex-call_9-0")}.sent`, { force: true });
+  syncCodexAsk(spawn, state, h, 10);
+  writeFileSync(paths.answer("codex-call_9-0"), JSON.stringify({ answer: "terminal" }));
+  assert.equal(syncCodexAsk(spawn, state, h, 11), "terminal");
+  assert.deepEqual(calls, [["hc", "keys", "--json", "t9", "shift+left"]]);
+  assert.ok(existsSync(paths.ask("t9")) && readStatus("t9")?.status === "blocked");
+  // A delivery that fails keeps the answer for the next pass.
+  const broken = new Herdr(() => ({ code: 1, stdout: "", stderr: "core down" }));
+  writeFileSync(paths.answer("codex-call_9-0"), JSON.stringify({ answer: { answers: { "Pick a color": "Red" } } }));
+  assert.throws(() => syncCodexAsk(spawn, state, broken, 12), /core down/);
+  assert.ok(existsSync(paths.answer("codex-call_9-0")) && existsSync(paths.ask("t9")));
+  rmSync(paths.answer("codex-call_9-0"));
+  // Another spawn's ask or a Claude ask in the file is not ours to touch.
+  writeFileSync(paths.ask("t9"), JSON.stringify({ id: "q1", ts: 1, spawn: "s9", tool: "Bash", summary: "npm test", canAlways: false }));
+  assert.equal(syncCodexAsk(spawn, state, h, 13), "busy");
+  assert.equal(JSON.parse(readFileSync(paths.ask("t9"), "utf8")).id, "q1");
 });

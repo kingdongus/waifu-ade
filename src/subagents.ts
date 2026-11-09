@@ -1,4 +1,5 @@
-// Read-only snapshots for the HUD. Only lifecycle metadata leaves the transcript.
+// Read-only snapshots for the HUD. Only lifecycle metadata leaves the transcript,
+// plus Codex's open questions to the user, which observe.ts acts on.
 import { readQuests, type Quest } from "./quests.ts";
 import { claudeVitals, codexVitalReport, codexVitalsFromReport, type Vitals } from "./vitals.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -7,6 +8,7 @@ import { join } from "node:path";
 import { home, paths } from "./paths.ts";
 import { listSpawns, readItems } from "./store.ts";
 import { fileStamp, ObserverCache } from "./observer-cache.ts";
+import { questionState, type QuestionState } from "./codex-questions.ts";
 export interface ChildState { id: string; name: string; state: "running" | "done" | "interrupted" | "unknown" }
 export function codexSession(text: string) {
   try { const e = JSON.parse(text.split("\n", 1)[0]); return e.type === "session_meta" ? e.payload : null; } catch { return null; }
@@ -53,7 +55,7 @@ function filesSince(root: string, since: number): string[] {
   return out;
 }
 export function subagentSnapshot() {
-  const cache = new ObserverCache("subagents", 1);
+  const cache = new ObserverCache("subagents", 2);
   const spawns = listSpawns();
   const codex = spawns.filter(s => s.agent === "codex");
   const sessions: {meta:NonNullable<ReturnType<typeof sessionHeader>>;file:string;stamp:string}[] = [];
@@ -67,8 +69,8 @@ export function subagentSnapshot() {
   const tail = (s:typeof sessions[number]) => {
     try { return cache.get(`tail:${s.file}`, s.stamp, () => {
       const text = section(s.file,true);
-      return { turns: turnIds(text), state: codexChildState(text,s.meta.since), vitals: codexVitalReport(text) };
-    }); } catch { return { turns: [] as string[], state: "unknown" as const, vitals: null }; }
+      return { turns: turnIds(text), state: codexChildState(text,s.meta.since), vitals: codexVitalReport(text), questions: questionState(text) };
+    }); } catch { return { turns: [] as string[], state: "unknown" as const, vitals: null, questions: null as QuestionState | null }; }
   };
   const questsFor = (file:string, agent:"codex"|"claude") => {
     try { return cache.get(`quests:${agent}:${file}`, fileStamp(file), () => readQuests(file,agent)); } catch { return null; }
@@ -77,10 +79,15 @@ export function subagentSnapshot() {
     let children: ChildState[] = [], available = false;
     let quests: Quest[] | null = null;
     let vitals: Vitals | null = null;
+    let questions: QuestionState | null | undefined; // Codex only: what its session file says about questions to the user
     if (spawn.agent === "codex") {
       let turns: string[] = [];
       try { turns = cache.get(`turns:${spawn.terminal}:${spawn.spawn}`,fileStamp(paths.messages(spawn.terminal)),() => readItems(spawn.terminal).filter(i => i.spawn === spawn.spawn && i.kind === "say" && i.turn).map(i => i.turn!)); } catch {}
-      const roots = sessions.filter(s => !s.meta.child && s.meta.cwd === spawn.cwd && s.meta.since >= spawn.ts - 2000 && turns.some(t => s.meta.turns.includes(t) || tail(s).turns.includes(t)));
+      const candidates = sessions.filter(s => !s.meta.child && s.meta.cwd === spawn.cwd && s.meta.since >= spawn.ts - 2000);
+      let roots = candidates.filter(s => turns.some(t => s.meta.turns.includes(t) || tail(s).turns.includes(t)));
+      // Before the first turn ends no turn id links a session to the companion: the only session started in its folder since the spawn is it.
+      if (!roots.length && !turns.length && candidates.length === 1) roots = candidates;
+      questions = roots.length === 1 ? tail(roots[0]).questions : null;
       if (roots.length === 1) {
         available = true;
         quests = questsFor(roots[0].file, "codex");
@@ -102,7 +109,7 @@ export function subagentSnapshot() {
       if (!quests) try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = questsFor(data.file, "claude"); } catch {}
       try { const data = JSON.parse(readFileSync(paths.subagents(spawn.terminal),"utf8")); if(data.spawn === spawn.spawn) { available = true; children = data.children; } } catch {}
     }
-    return { terminal:spawn.terminal, spawn:spawn.spawn, available, children, vitals, quests };
+    return { terminal:spawn.terminal, spawn:spawn.spawn, agent:spawn.agent, available, children, vitals, quests, ...(questions !== undefined ? { questions } : {}) };
   });
   cache.flush();
   return rows;

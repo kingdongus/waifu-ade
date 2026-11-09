@@ -111,6 +111,16 @@ export class Herdr {
     return {...t,labels:normalizeLabels(t?.labels)};
   }
 
+  /** `hc keys <t> <keys…>`: named keys (enter, esc, shift+left, 2, …). */
+  keys(terminal: string, keys: string[]): void {
+    this.json("hc", ["keys", "--json", terminal, ...keys]);
+  }
+
+  /** `hc send --force`: paste text and press Enter, even into a dialog or form. */
+  type(terminal: string, text: string): void {
+    this.json("hc", ["send", "--json", "--force", terminal, text]);
+  }
+
   label(terminal: string, labels: Record<string, string>): void {
     const kv = Object.entries(labels).map(([k, v]) => `${k}=${v}`);
     this.json("hc", ["label", terminal, ...kv, "--json"]);

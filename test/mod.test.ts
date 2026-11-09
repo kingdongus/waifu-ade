@@ -2486,3 +2486,25 @@ test('Hub camera input preserves zoomed sprite dragging and leaves floating chat
   assert.ok(text(byId('battle-reduced-motion')).includes('Background motion: reduced'));
   m.dispose();
 });
+
+test("a free-text question (Codex's request_user_input without options) takes a typed answer", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-home-"));
+  setup(home, { agents: [{ address: "t7", status: "working" }] });
+  const state = join(home, ".local/state/herdr-companion");
+  mkdirSync(join(state, "asks"), { recursive: true });
+  writeFileSync(join(state, "asks/t7.json"), JSON.stringify({ id: "codex-call_1-1", ts: 1, spawn: "s1", tool: "request_user_input", summary: "What should I call you?", canAlways: false, questions: [{ question: "What should I call you?", options: [] }] }));
+  const Mod = await loadMod();
+  const m = new Mod();
+  const { cx, settle } = fakeCx();
+  m.init({}, cx);
+  await settle();
+  const tree = renderSettled(m, cx);
+  const all = text(tree).join("");
+  assert.ok(all.includes("What should I call you?") && all.includes("Type your answer"), all.slice(0, 300));
+  assert.ok(!all.includes("Choose an option"), "no option menu for a free-text question");
+  m.choiceText.set_value("Sascha");
+  const btn = find(tree, (e) => e.calls?.some(([k, a]: any) => k === "id" && a[0] === "choice-confirm"))[0];
+  btn.calls.find(([k]: any) => k === "on_click")[1][0]({}, { ...cx, stop_propagation() {} });
+  await settle();
+  assert.deepEqual(JSON.parse(readFileSync(join(state, "answers/codex-call_1-1.json"), "utf8")), { answer: { answers: { "What should I call you?": "Sascha" } } });
+});

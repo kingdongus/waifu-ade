@@ -38,6 +38,8 @@ export interface AskRecord {
   /** Claude offered rules to stop asking (e.g. "Bash(npm test:*)"): "Always allow" applies them. */
   canAlways: boolean;
   questions?: Question[];
+  /** A Codex question read from its session file (see codex-questions.ts). */
+  codex?: { callId: string };
 }
 
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -54,7 +56,7 @@ export function describe(tool: string, input: any): { summary: string; detail?: 
   return { summary: clip(JSON.stringify(i), 600) };
 }
 
-function writeJson(path: string, value: unknown) {
+export function writeJson(path: string, value: unknown) {
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   const tmp = `${path}.${process.pid}.tmp`;
   writeFileSync(tmp, JSON.stringify(value), { mode: 0o600 });
@@ -65,7 +67,7 @@ export function boxIsOpen(terminal: string, now = Date.now()): boolean {
   try { return now - Number(readFileSync(paths.alive(terminal), "utf8").trim()) < ALIVE_MS; } catch { return false; }
 }
 
-const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+export const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
 /** Claude's hook output for an answer, or "" to fall back to the terminal prompt. */
 export function decisionJson(answer: Answer, suggestions: unknown, input?: any): string {

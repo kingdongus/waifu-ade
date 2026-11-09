@@ -17,7 +17,7 @@ import { slashMatches } from "./slash-commands.js";
 import { resourceMeters } from "./vitals.js";
 import { PORTRAIT_PX, SMALL_PX, CHARACTERS } from "./sprites.js";
 import { initParty, partyMethods } from "./party.js";
-import { childrenFresh, transcriptChanged } from "./live-data.js";
+import { childrenFresh, observe, transcriptChanged } from "./live-data.js";
 import { chatShown, flushSeen, loadSeen, markSeen, viewWatched } from "./news.js";
 import {
   COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich,
@@ -576,6 +576,8 @@ export default class Companion extends View {
     cx.spawn(async (cx) => {
       try {
         await writeTextFile(`${this.stateDir()}/answers/${ask.id}.json`, JSON.stringify({ answer: kind }), null);
+        // Codex has no hook waiting for the file: the observer types the answer into its form on its next pass.
+        if (labelOf(this.term(), "companion.agent") === "codex") observe(this, { force: true }).catch(() => {});
       } catch (e) {
         this.answered[ask.id] = undefined;
         this.sendError = `Couldn't answer here (${String(e?.message ?? e)}); answer in the terminal.`;
@@ -1273,8 +1275,8 @@ export default class Companion extends View {
       .bg(COLORS.fill).border(2).border_color(ch.plate).text_size(g.small).text_color(COLORS.light)
       .child(div().child(`${ch.name} asks · ${state.page + 1}/${this.ask.questions.length}`))
       .child(div().text_size(g.size).child(q.question))
-      .child(div().text_color(COLORS.dim).child(q.multiSelect ? "Choose one or more. Click an option to use ↑↓ / 1–9 / Space; Enter confirms." : "Choose an option, then confirm. Click an option to use ↑↓ / 1–9 / Enter."))
-      .child(menu)
+      .child(div().text_color(COLORS.dim).child(!q.options.length ? "Type your answer, then confirm." : q.multiSelect ? "Choose one or more. Click an option to use ↑↓ / 1–9 / Space; Enter confirms." : "Choose an option, then confirm. Click an option to use ↑↓ / 1–9 / Enter."))
+      .when(q.options.length > 0, el => el.child(menu))
       .child(Textarea.new(this.choiceText).w_full().min_h(32).bg(COLORS.you).px(6))
       .child(h_flex().flex_wrap().gap(8)
         .child(button("choice-confirm", state.page + 1 === this.ask.questions.length ? "Send answer" : "Next question", cx => this.confirmChoice(cx)))

@@ -323,6 +323,12 @@ supports this, so running Claude companions do not need restarting.
   permission hooks, but those are not yet wired to the companion’s buttons.
   The tap also accepts `Stop` payloads; switching hook transports still
   requires setup and trust approval in Codex.
+- A question Codex asks you (its `request_user_input` tool, shown in its
+  terminal as a queued follow-up input) has no hook either. The observer
+  reads it from the session file within a few seconds: the companion turns
+  "Needs you", and the question appears in the chat with its options. An
+  answer from the chat is typed into Codex's form (⇧← opens it in the
+  terminal); "Answer in terminal" opens that form for you.
 - A message you send while Claude Code is working is queued and handed to the
   agent inside its running turn. The chat shows it dimmed at once; it settles
   into place, dated when you sent it, with the agent's next message or the

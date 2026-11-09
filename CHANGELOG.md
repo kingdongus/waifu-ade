@@ -27,6 +27,7 @@
 - Claude's status line runs a shell script instead of booting the Node CLI on every report, for companion and ordinary sessions alike; vitals are computed by the observer.
 - A Leaderboard in the Hub's bottom bar: completed quests per companion with average effort and payoff, and per-project drill-down.
 - A chat whose log reload fails or hangs keeps retrying and records it in `reload-error.json`; ticks never queue behind a stuck reload or heartbeat, which exhausted the runtime's task budget. The installer ships every mod script.
+- Codex's questions to you (`request_user_input`, queued follow-up inputs in its terminal) reach the chat: the observer reads them from the session file, the companion says Needs you, and an answer from the chat is typed into Codex's form.
 - Spawning a Codex companion marks its project trusted in Codex's config first: Codex 0.167 asks "Trust this folder?" before the composer, and the first prompt's Enter answered the dialog instead of sending, leaving the companion idle.
 - Renaming a worktree is one row: the name field with a save button beside it. Spaces type as dashes instead of folding the group.
 - Cached scenery, coordinated polling, linear text wrapping, and floating-chat cleanup.
