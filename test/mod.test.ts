@@ -2056,6 +2056,37 @@ test("leaderboard: completions per companion and project, averages over known es
   assert.deepEqual(completions({ quests: cards }), [{ character: "roxie", project: "/p", count: 1, effort: [3, 1], impact: [0, 0] }], "an older helper: finished cards count for their finisher, never their author");
 });
 
+test("a floating window folds to its title and unfolds to the size it had; the resize grip is a corner mark", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-fold-"));
+  setup(home, { props: { hub: true, mode: 'battlefield', tab: 'tbhub' }, terminals: [] });
+  const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  const call = (el: any, name: string) => el.calls?.find(([k]: any) => k === name)?.[1]?.[0];
+  const byId = (tree: any, id: string) => find(tree, e => call(e, "id") === id)[0];
+  let tree = renderSettled(m, cx);
+  call(byId(tree, "battle-quests"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  const panel = m.battlePanels[0], height = panel.h;
+  assert.equal(call(byId(tree, "battle-chat-panel-quests"), "h"), height);
+  const grip = byId(tree, "battle-resize-panel-quests");
+  assert.ok(grip && text(grip).join("") === "◢" && !text(tree).join(" ").includes("Resize"), "a corner mark, no words");
+  call(byId(tree, "battle-collapse-panel-quests"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  assert.equal(panel.collapsed, true);
+  assert.equal(call(byId(tree, "battle-chat-panel-quests"), "h"), call(byId(tree, "battle-title-panel-quests"), "h") + 4, "the title bar and its border alone");
+  assert.equal(byId(tree, "battle-body-quests"), undefined); assert.equal(byId(tree, "battle-resize-panel-quests"), undefined);
+  assert.equal(panel.h, height, "the size waits");
+  call(byId(tree, "battle-collapse-panel-quests"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  assert.equal(call(byId(tree, "battle-chat-panel-quests"), "h"), height, "back to the size it had");
+  assert.ok(byId(tree, "battle-body-quests") && byId(tree, "battle-resize-panel-quests"));
+  // A folded chat is out of view for its own Companion view: it neither marks replies seen nor polls its face.
+  const { chatShown, setFolded } = await loadMod("news.js");
+  assert.equal(chatShown({ tab: "tbhub", resourceKey: "floating-chat-9" }), true);
+  setFolded("floating-chat-9", true); assert.equal(chatShown({ tab: "tbhub", resourceKey: "floating-chat-9" }), false);
+  setFolded("floating-chat-9", false); assert.equal(chatShown({ tab: "tbhub", resourceKey: "floating-chat-9" }), true);
+  m.close();
+});
+
 test("the Hub's leaderboard panel lists companions and drills down into their projects", async () => {
   const home = mkdtempSync(join(tmpdir(), "leaderboard-"));
   setup(home, { props: { hub: true, mode: "battlefield", tab: "tbhub" }, terminals: [] });

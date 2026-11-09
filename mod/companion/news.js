@@ -80,8 +80,16 @@ export function hasNews(status, terminal, spawn) {
   return Boolean(status && status.status === "done" && (!status.spawn || status.spawn === spawn) && status.ts > seenAt(terminal, spawn));
 }
 
-/** Whether a chat with these props is on the shown tab. Unknown counts as shown. */
+const folded = globalThis[Symbol.for("herdr-companions.folded.v1")] ??= new Set(); // floating chats folded to their title, by resource key
+/** The Hub tells which floating chat is folded: a folded chat shows nothing, so it neither sees nor polls. */
+export function setFolded(resourceKey, isFolded) {
+  if (!resourceKey) return;
+  if (isFolded) folded.add(resourceKey); else folded.delete(resourceKey);
+}
+
+/** Whether a chat with these props is in view: on the shown tab, and not folded to its title. Unknown counts as shown. */
 export function chatShown(props) {
+  if (props?.resourceKey && folded.has(props.resourceKey)) return false;
   const f = focused();
   return !f || !props?.tab || f.tab === props.tab;
 }

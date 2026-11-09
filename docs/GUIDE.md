@@ -485,6 +485,9 @@ This board is separate from the per-session **Quest log**, which reflects the
 agent's tool-reported checklist. The board holds at most 200 visible entries;
 dismiss old entries to make room. Long lists are paginated to bound render work.
 
+Drag a floating window by its title, resize it by the corner mark, and fold
+it to its title with − (+ unfolds it to the size it had).
+
 While the Hub's tab is not shown, or Herdr is not the active window, the
 companions stop walking and the chats stop polling their portraits; the
 islands still finish building, and the heartbeats, logs and quest polls keep
@@ -503,7 +506,7 @@ Hovering does not highlight or pause companions.
 The pencil beside a workspace name opens a compact display-name editor. Enter
 or Save applies the name; Escape or clicking outside dismisses the editor.
 Click a character to open a floating chat. Multiple chats can stay open: drag a
-header to move it, drag its bottom-right Resize grip to resize it, and click × to
+header to move it, drag the corner mark at its bottom right to resize it, and click × to
 close only that chat. Clicking the same character raises the existing chat and
 preserves its draft. Chat windows are contained within their battlefield pane.
 Chat headers show the companion portrait beside their name.

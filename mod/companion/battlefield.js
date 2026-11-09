@@ -9,7 +9,7 @@ import { completions, leaderboardView } from "./leaderboard.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
-import { viewWatched } from './news.js';
+import { setFolded, viewWatched } from './news.js';
 const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1", news:"#8fe3b8"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
@@ -58,11 +58,13 @@ export function battlefieldLayout(groups, viewportWidth) {
   const offset=(width-Math.max(0,...packed.map(p=>p.x+p.r)))/2;
   return {width,height:Math.max(240,...packed.map(p=>p.y+p.r))+24,projects:projects.map((p,i)=>({...p,x:packed[i].x+offset,y:packed[i].y-islandDepth(p.r)/2}))};
 }
-export function clampWindow(w,width,height) {
+/** `shownH`: the height the window takes on screen when that differs from its stored size (folded to its title). */
+export function clampWindow(w,width,height,shownH) {
   const maxW=Math.max(240,width-12),maxH=Math.max(240,height-68);
   const size={w:Math.min(maxW,Math.max(360,w.w)),h:Math.min(maxH,Math.max(300,w.h))};
-  return {...w,...size,x:Math.max(0,Math.min(w.x,width-size.w)),y:Math.max(0,Math.min(w.y,height-60-size.h))};
+  return {...w,...size,x:Math.max(0,Math.min(w.x,width-size.w)),y:Math.max(0,Math.min(w.y,height-60-(shownH??size.h)))};
 }
+const TITLE_H=42; // a floating window's title bar; folded, the window is this and its border
 const SCENES=new Map();let nextScene=0,nextChatResource=0;
 function prepareBattlefield(owner,groups){
   const signature=JSON.stringify([owner.battleW,groups.map(g=>[g.project,g.camps.map(c=>[c.path,c.members.length])])]);
@@ -286,10 +288,12 @@ export function battlefieldView(owner,cx,Companion) {
   if(!owner.worktreeEditor||owner.worktreeEditor.inline)owner.battlePanels=owner.battlePanels.filter(w=>w.kind!=='worktree');
   else if(!owner.battlePanels.some(w=>w.kind==='worktree'))owner.battlePanels.push({key:'panel-worktree',kind:'worktree',x:48,y:48,w:640,h:420,z:++owner.battleZ});
   for(const original of [...owner.battleChats,...owner.battlePanels].sort((a,b)=>(a.z||0)-(b.z||0))) {
-    const w=clampWindow(original,owner.battleW,owner.battleH),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
+    const collapsed=Boolean(original.collapsed),foldedH=TITLE_H+4;
+    const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
     const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||basename(w.member.worktree)} · ${w.member.terminal}`:ch.name;
-    let body;
-    if(w.kind) {
+    let body=null;
+    if(collapsed) { /* folded: nothing to build */ }
+    else if(w.kind) {
       owner.listW=Math.max(1,w.w-32);
       body=v_flex().id(`battle-body-${w.kind}`).size_full().min_w(0).min_h(0).overflow_y_scrollbar().p(12).gap(12);
       if(w.kind==='quests')body.child(boardView(owner,cx,{expanded:true}));
@@ -314,7 +318,7 @@ export function battlefieldView(owner,cx,Companion) {
       }
       if(w.kind==='worktree')body.child(owner.worktreePanel());
       if(w.kind==='rules')body.child(owner.instructionsPanel({height:w.h-88,overlay:true})||div().child("Loading…"));
-      if(w.kind==='settings')body.child(div().child("Drag any window by its title to move it. Use the bottom-right grip to resize. Windows can stay open together."))
+      if(w.kind==='settings')body.child(div().child("Drag any window by its title to move it, the corner mark to resize it; − folds it to its title and + unfolds it. Windows can stay open together."))
         .child(div().child("Chat tabs are available through Open in tab in each chat window."))
         .child(h_flex().flex_wrap().gap(8).child(button('battle-zoom-out','Smaller UI',()=>run('app.zoom_out',{}))).child(button('battle-zoom-reset','Reset UI size',()=>run('app.zoom_reset',{}))).child(button('battle-zoom-in','Larger UI',()=>run('app.zoom_in',{}))))
         .child(button('battle-app-settings','Herdr settings',()=>run('app.settings',{})));
@@ -336,23 +340,31 @@ export function battlefieldView(owner,cx,Companion) {
     } else body=div().size_full().min_h(0).min_w(0).child(w.view);
     const raise=()=>{original.z=++owner.battleZ;if(!w.kind)owner.battleChats=owner.battleChats.filter(x=>x!==original).concat(original);};
     const start=(kind,e,cx)=>{cx.stop_propagation();raise();owner.battleDrag={kind,original,x:e.position.x,y:e.position.y,start:w};cx.notify();};
-    root.child(v_flex().id(`battle-chat-${w.key}`).absolute().left(w.x).top(w.y).w(w.w).h(w.h).min_w(0).overflow_hidden().bg(C.bg).border(2).border_color(ch.plate)
+    // Folded: the title bar alone; the stored size waits for the unfold.
+    root.child(v_flex().id(`battle-chat-${w.key}`).absolute().left(w.x).top(w.y).w(w.w).h(collapsed?foldedH:w.h).min_w(0).overflow_hidden().bg(C.bg).border(2).border_color(ch.plate)
       .on_mouse_down('left',(_e,cx)=>{cx.stop_propagation();raise();cx.notify();})
       .on_scroll_wheel((_e,cx)=>cx.stop_propagation())
-      .child(h_flex().id(`battle-title-${w.key}`).h(42).flex_none().items_center().justify_between().gap(6).px(10).bg('#292820')
+      .child(h_flex().id(`battle-title-${w.key}`).h(TITLE_H).flex_none().items_center().justify_between().gap(6).px(10).bg('#292820')
         .on_mouse_down('left',(e,cx)=>start('move',e,cx))
         .when(Boolean(w.member),el=>el.child(div().id(`battle-face-${w.key}`).relative().flex_none().w(32).h(32)
           .child(portraitElement(`battle-portrait-${w.key}`,w.member.character,'idle',true,true))))
         .child(div().flex_1().min_w(0).whitespace_nowrap().overflow_hidden().tooltip(w.member?`${ch.name} · ${w.member.project} · ${w.member.worktree}`:title).text_size(13).text_color(ch.plate).child(title))
         .when(Boolean(w.member),el=>el.child(button(`battle-tab-${w.key}`,'Open in tab',cx=>cx.spawn(cx=>owner.openView(['chat',w.member.terminal,w.member.spawn],cx))).on_mouse_down('left',(_e,cx)=>cx.stop_propagation())))
-        .child(button(`battle-close-${w.key}`,'×',cx=>{if(w.kind==='worktree'){if(owner.worktreeEditor?.busy)return;owner.worktreeEditor=null;}if(w.kind)owner.battlePanels=owner.battlePanels.filter(x=>x!==original);else {owner.battleChats=owner.battleChats.filter(x=>x!==original);releaseChatResources(w.resourceKey);w.view.release();}cx.notify();})
+        .child(button(`battle-collapse-${w.key}`,collapsed?'+':'−',cx=>{original.collapsed=!original.collapsed;setFolded(w.resourceKey,original.collapsed);cx.notify();})
+          .accessibility_label(collapsed?'Expand window':'Collapse window to its title').tooltip(collapsed?'Expand':'Collapse')
+          .on_mouse_down('left',(_e,cx)=>cx.stop_propagation()))
+        .child(button(`battle-close-${w.key}`,'×',cx=>{if(w.kind==='worktree'){if(owner.worktreeEditor?.busy)return;owner.worktreeEditor=null;}if(w.kind)owner.battlePanels=owner.battlePanels.filter(x=>x!==original);else {owner.battleChats=owner.battleChats.filter(x=>x!==original);setFolded(w.resourceKey,false);releaseChatResources(w.resourceKey);w.view.release();}cx.notify();})
           .on_mouse_down('left',(_e,cx)=>cx.stop_propagation())))
-      .child(div().flex_1().min_h(0).min_w(0).overflow_hidden().child(body))
-      .child(div().id(`battle-resize-${w.key}`).h(18).flex_none().text_size(12).text_color(C.gold).text_right().child('↘ Resize')
-        .on_mouse_down('left',(e,cx)=>start('resize',e,cx))));
+      .when(!collapsed,el=>el
+        .child(div().flex_1().min_h(0).min_w(0).overflow_hidden().child(body))
+        // The resize grip: a corner mark, no words.
+        .child(h_flex().h(16).flex_none().justify_end().px(2).cursor_nwse_resize().on_mouse_down('left',(e,cx)=>start('resize',e,cx)) // the whole bottom strip drags
+          .child(div().id(`battle-resize-${w.key}`).w(16).h(16).flex().items_center().justify_center().text_size(12).text_color(C.gold)
+            .role('button').accessibility_label('Resize window').tooltip('Drag to resize')
+            .on_mouse_down('left',(e,cx)=>start('resize',e,cx)).child('◢')))));
   }
   root
-    .on_mouse_move((e,cx)=>{const d=owner.battleDrag;if(!d)return;const dx=(e.position.x-d.x)/owner.zoom(),dy=(e.position.y-d.y)/owner.zoom();Object.assign(d.original,clampWindow({...d.start,...(d.kind==='move'?{x:d.start.x+dx,y:d.start.y+dy}:{w:d.start.w+dx,h:d.start.h+dy})},owner.battleW,owner.battleH));cx.notify();})
+    .on_mouse_move((e,cx)=>{const d=owner.battleDrag;if(!d)return;const dx=(e.position.x-d.x)/owner.zoom(),dy=(e.position.y-d.y)/owner.zoom();Object.assign(d.original,clampWindow({...d.start,...(d.kind==='move'?{x:d.start.x+dx,y:d.start.y+dy}:{w:d.start.w+dx,h:d.start.h+dy})},owner.battleW,owner.battleH,d.original.collapsed?TITLE_H+4:undefined));cx.notify();})
     .on_mouse_up('left',(_e,cx)=>{owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);cx.stop_propagation();}if(owner.battleDrag){owner.battleDrag=null;cx.stop_propagation();cx.notify();}})
     .on_hover((hovered,cx)=>{if(!hovered){owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);}}})
     .on_mouse_down_out((_e,cx)=>{owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);}owner.battleDrag=null;cx.notify();});
