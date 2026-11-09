@@ -1,0 +1,47 @@
+#!/bin/sh
+# Claude Code status line, fast path: no Node, and as few forks as possible.
+# For a companion terminal it keeps Claude's latest report (context, rate
+# limits, transcript path) for the observers; for every session it then runs
+# the status line that was configured before ours. Claude calls this after each
+# assistant message and on its refresh interval, for every session on the
+# machine, so it has to be cheap.
+#
+#   companion-statusline <state-dir> [--spawn ID]     (stdin: Claude's JSON)
+#
+# Install points Claude's global status line here (forwarding, and collecting
+# for companion terminals), and each companion's settings here with --spawn.
+state=$1
+shift
+spawn=""
+[ "${1:-}" = "--spawn" ] && spawn=${2:-}
+umask 077
+input=$(cat)
+key=${HC_TERMINAL_ID:-}
+while case $key in */*) true ;; *) false ;; esac; do key=${key%%/*}__${key#*/}; done
+record="$state/spawns/$key.json"
+if [ -n "$key" ] && [ -f "$record" ]; then
+  content=$(cat "$record")
+  rest=${content#*\"spawn\":}
+  rest=${rest#*\"}
+  current=${rest%%\"*}
+  [ -n "$spawn" ] || spawn=$current
+  # A hook of a replaced session must not overwrite the current one's report.
+  if [ -n "$spawn" ] && [ "$spawn" = "$current" ]; then
+    dir="$state/vitals-raw"
+    [ -d "$dir" ] || mkdir -p "$dir"
+    tmp="$dir/$key.json.$$"
+    # The file's modification time dates the report.
+    if printf '{"spawn":"%s","report":%s}\n' "$spawn" "${input:-null}" > "$tmp" 2>/dev/null; then mv -f "$tmp" "$dir/$key.json"; else rm -f "$tmp"; fi
+  fi
+fi
+# The status line that was there before: the companion session's own record of
+# it when there is one, else the global one. Never one of ours: no recursion.
+forward=""
+if [ -n "$spawn" ] && [ -f "$state/settings/$spawn.statusline.cmd" ]; then
+  forward=$(cat "$state/settings/$spawn.statusline.cmd")
+elif [ -f "$state/settings/global.statusline.cmd" ]; then
+  forward=$(cat "$state/settings/global.statusline.cmd")
+fi
+case "$forward" in *companion-statusline*|*" claude statusline"*|*" claude vitals "*) forward="" ;; esac
+[ -n "$forward" ] && printf '%s' "$input" | /bin/sh -c "$forward"
+exit 0

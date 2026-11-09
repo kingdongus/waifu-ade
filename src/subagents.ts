@@ -1,7 +1,7 @@
 // Read-only snapshots for the HUD. Only lifecycle metadata leaves the transcript.
 import { readQuests, type Quest } from "./quests.ts";
-import { codexVitalReport, codexVitalsFromReport, type Vitals } from "./vitals.ts";
-import { readdirSync, readFileSync } from "node:fs";
+import { claudeVitals, codexVitalReport, codexVitalsFromReport, type Vitals } from "./vitals.ts";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { section } from "./jsonl.ts";
 import { join } from "node:path";
 import { home, paths } from "./paths.ts";
@@ -90,8 +90,16 @@ export function subagentSnapshot() {
         children = sessions.filter(s => s.meta.child && belongs(s.meta)).slice(-20).map(s => ({id:s.meta.id,name:s.meta.name,state:tail(s).state}));
       }
     } else if (spawn.agent === "claude") {
-      try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = questsFor(data.file, "claude"); } catch {}
-      try { const data = JSON.parse(readFileSync(paths.vitals(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) vitals = data; } catch {}
+      // Claude's latest status-line report, kept by the shell hook: vitals are computed here, not per report.
+      let raw: any = null, reportedAt = 0;
+      try { const file = paths.vitalsRaw(spawn.terminal); raw = JSON.parse(readFileSync(file, "utf8")); reportedAt = statSync(file).mtimeMs; if (raw?.spawn !== spawn.spawn || !raw.report) raw = null; } catch {}
+      if (raw) {
+        vitals = claudeVitals(raw.report, Math.round(reportedAt) || Date.now());
+        if (typeof raw.report.transcript_path === "string") quests = questsFor(raw.report.transcript_path, "claude");
+      } else {
+        try { const data = JSON.parse(readFileSync(paths.vitals(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) vitals = data; } catch {}
+      }
+      if (!quests) try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = questsFor(data.file, "claude"); } catch {}
       try { const data = JSON.parse(readFileSync(paths.subagents(spawn.terminal),"utf8")); if(data.spawn === spawn.spawn) { available = true; children = data.children; } } catch {}
     }
     return { terminal:spawn.terminal, spawn:spawn.spawn, available, children, vitals, quests };

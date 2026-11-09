@@ -45,6 +45,10 @@ export const paths = {
   quests: (t: string) => join(stateDir(), "quests", `${fileKey(t)}.json`),
   vitals: (t: string) => join(stateDir(), "vitals", `${fileKey(t)}.json`),
   statusForward: (spawn: string) => join(stateDir(), "settings", `${fileKey(spawn)}.statusline.json`),
+  /** The previous status line's command as plain text, for the shell fast path (empty: none). */
+  statusCommand: (spawn: string) => join(stateDir(), "settings", `${fileKey(spawn)}.statusline.cmd`),
+  /** Claude's latest status-line report for a companion terminal, kept by bin/companion-statusline. */
+  vitalsRaw: (t: string) => join(stateDir(), "vitals-raw", `${fileKey(t)}.json`),
   subagents: (t: string) => join(stateDir(), "subagents", `${fileKey(t)}.json`),
   status: (t: string) => join(stateDir(), "status", `${fileKey(t)}.json`),
   spawn: (t: string) => join(stateDir(), "spawns", `${fileKey(t)}.json`),
@@ -62,6 +66,8 @@ export const paths = {
 
 /** The shell fast path for Claude's MessageDisplay hook. */
 export const MD_HOOK = join(REPO, "bin/companion-md");
+/** The shell status line: keeps Claude's report for companions and runs the previous status line. */
+export const STATUS_HOOK = join(REPO, "bin/companion-statusline");
 
 /** The node + entry point that hooks call back into, independent of PATH. */
 export function tapCommand(): string[] {

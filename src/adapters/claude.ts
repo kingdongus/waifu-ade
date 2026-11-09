@@ -11,7 +11,7 @@
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { MD_HOOK, paths, stateDir, home, tapCommand } from "../paths.ts";
+import { MD_HOOK, STATUS_HOOK, paths, stateDir, home } from "../paths.ts";
 import { companionPrompt } from "../instructions.ts";
 import type { Adapter, Launch, LaunchContext, TapInput, TapResult } from "./types.ts";
 import type { Item } from "../store.ts";
@@ -34,7 +34,7 @@ export function hookSettings(ctx: LaunchContext): object {
   const cmd = (argv: string[]) => argv.map(shellQuote).join(" ");
   const hook = (argv: string[], timeout = 10) => [{ hooks: [{ type: "command", command: cmd(argv), timeout }] }];
   return {
-    statusLine: { type: "command", command: cmd(tap("vitals")) },
+    statusLine: { type: "command", command: cmd(["/bin/sh", STATUS_HOOK, stateDir(), "--spawn", ctx.spawn]) },
     hooks: {
       UserPromptSubmit: hook(tap("prompt")),
       MessageDisplay: hook(["/bin/sh", MD_HOOK, join(stateDir(), "spool"), ...tap("say")], 5),
@@ -46,18 +46,26 @@ export function hookSettings(ctx: LaunchContext): object {
   };
 }
 
+/** One of our status-line commands: the shell fast path, or the older Node collectors. */
+const ourStatusLine = (command: unknown) => typeof command === "string" && (command.includes(STATUS_HOOK) || command.includes(" claude statusline") || / claude vitals /.test(command));
+
+/** The previous status line, for Node (JSON) and for the shell fast path (its command, or nothing). */
+function writeForward(key: string, forward: any) {
+  mkdirSync(dirname(paths.statusForward(key)), { recursive: true, mode: 0o700 });
+  writeFileSync(paths.statusForward(key), JSON.stringify(forward ?? null), { mode: 0o600 });
+  writeFileSync(paths.statusCommand(key), typeof forward?.command === "string" && !ourStatusLine(forward.command) ? forward.command : "", { mode: 0o600 });
+}
+
 /** A watched user-setting dispatcher also reaches companions launched before vitals existed. */
 export function installStatusDispatcher() {
   const file = join(home(), ".claude/settings.json");
   const saved = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-  const command = [...tapCommand(), "claude", "statusline"].map(shellQuote).join(" ");
-  if (saved.statusLine?.command === command) return;
-  if (saved.statusLine?.command?.includes(" claude statusline")) {
+  const command = ["/bin/sh", STATUS_HOOK, stateDir()].map(shellQuote).join(" ");
+  if (ourStatusLine(saved.statusLine?.command)) {
     if (!existsSync(paths.statusForward("global"))) throw new Error("Missing original Claude status line; refusing to overwrite it");
-  } else {
-    mkdirSync(dirname(paths.statusForward("global")), { recursive: true, mode: 0o700 });
-    writeFileSync(paths.statusForward("global"), JSON.stringify(saved.statusLine ?? null), { mode: 0o600 });
-  }
+    if (!existsSync(paths.statusCommand("global"))) writeForward("global", JSON.parse(readFileSync(paths.statusForward("global"), "utf8")));
+    if (saved.statusLine.command === command) return;
+  } else writeForward("global", saved.statusLine ?? null);
   saved.statusLine = { ...saved.statusLine, type: "command", command, refreshInterval: saved.statusLine?.refreshInterval ?? 30 };
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(saved, null, 2) + "\n", { mode: 0o600 });
@@ -72,12 +80,12 @@ export function preserveStatusLine(saved: any, generated: any, spawn: string, cw
       try { previous = JSON.parse(readFileSync(file, "utf8")).statusLine ?? previous; } catch {}
     }
   }
-  if (previous?.command?.includes(" claude statusline")) {
+  // The global dispatcher as "previous" means the status line it forwards to.
+  if (typeof previous?.command === "string" && previous.command.includes(STATUS_HOOK) && !previous.command.includes(" --spawn ") || previous?.command?.includes(" claude statusline")) {
     previous = JSON.parse(readFileSync(paths.statusForward("global"), "utf8"));
   }
-  const forward = typeof previous?.command === "string" && !previous.command.includes(" claude vitals ") ? previous : null;
-  mkdirSync(dirname(paths.statusForward(spawn)), { recursive: true, mode: 0o700 });
-  writeFileSync(paths.statusForward(spawn), JSON.stringify(forward), { mode: 0o600 });
+  const forward = typeof previous?.command === "string" && !ourStatusLine(previous.command) ? previous : null;
+  writeForward(spawn, forward);
   saved.statusLine = { ...previous, ...generated.statusLine, refreshInterval: previous?.refreshInterval ?? 30 };
 }
 

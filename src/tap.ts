@@ -121,7 +121,7 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
 function forwardStatusLine(key: string, input: string) {
   try {
     const forward = JSON.parse(readFileSync(paths.statusForward(key), "utf8"));
-    if (typeof forward?.command === "string" && !/ claude (vitals|statusline)(?: |$)/.test(forward.command)) {
+    if (typeof forward?.command === "string" && !/ claude (vitals|statusline)(?: |$)/.test(forward.command) && !forward.command.includes("companion-statusline")) {
       const r = spawnSync("/bin/sh", ["-c", forward.command], { input, encoding: "utf8", timeout: 3000, maxBuffer: 1024 * 1024 });
       if (r.stdout) process.stdout.write(r.stdout);
     }

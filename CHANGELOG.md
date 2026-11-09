@@ -17,6 +17,7 @@
 - Checkouts flagged bare (`core.bare`) keep their project for the Hub and worktree creation.
 - The main checkout's island heading is a green pill.
 - Companions with a reply you have not seen say "New reply" in the Hub and the Party HUD.
+- Claude's status line runs a shell script instead of booting the Node CLI on every report, for companion and ordinary sessions alike; vitals are computed by the observer.
 - A Leaderboard in the Hub's bottom bar: completed quests per companion with average effort and payoff, and per-project drill-down.
 - A chat whose log reload fails or hangs keeps retrying and records it in `reload-error.json`; ticks never queue behind a stuck reload or heartbeat, which exhausted the runtime's task budget. The installer ships every mod script.
 - Renaming a worktree is one row: the name field with a save button beside it. Spaces type as dashes instead of folding the group.

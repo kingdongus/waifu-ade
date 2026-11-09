@@ -71,7 +71,7 @@ export interface SpawnRecord {
 }
 
 export function ensureStateDirs(): void {
-  for (const sub of ["", "messages", "status", "spawns", "settings", "spool", "asks", "answers", "alive", "subagents", "vitals", "quests"]) {
+  for (const sub of ["", "messages", "status", "spawns", "settings", "spool", "asks", "answers", "alive", "subagents", "vitals", "vitals-raw", "quests"]) {
     const d = join(stateDir(), sub);
     mkdirSync(d, { recursive: true, mode: 0o700 });
     chmodSync(d, 0o700);
@@ -205,8 +205,8 @@ export function listSpawns(): SpawnRecord[] {
 export function forgetTerminal(terminal: string): void {
   const s = readSpawn(terminal);
   if (s?.settingsFile) rmSync(s.settingsFile, { force: true });
-  if (s?.spawn) rmSync(paths.statusForward(s.spawn), { force: true });
-  for (const p of [paths.quests(terminal), paths.vitals(terminal), paths.subagents(terminal), paths.messages(terminal), paths.status(terminal), paths.spawn(terminal), paths.spool(terminal)]) rmSync(p, { force: true });
+  if (s?.spawn) for (const p of [paths.statusForward(s.spawn), paths.statusCommand(s.spawn)]) rmSync(p, { force: true });
+  for (const p of [paths.quests(terminal), paths.vitals(terminal), paths.vitalsRaw(terminal), paths.subagents(terminal), paths.messages(terminal), paths.status(terminal), paths.spawn(terminal), paths.spool(terminal)]) rmSync(p, { force: true });
 }
 
 /**
@@ -236,7 +236,7 @@ export function gc(live: Set<string>, graceMs = 60_000, now = Date.now()): strin
   if (existsSync(answers)) for (const f of readdirSync(answers)) { const p = join(answers, f); if (now - statSync(p).mtimeMs > 10 * 60_000) rmSync(p, { force: true }); }
   const settingsDir = join(stateDir(), "settings");
   if (existsSync(settingsDir)) {
-    const used = new Set([paths.statusForward("global"), ...listSpawns().flatMap((s) => [s.settingsFile, paths.statusForward(s.spawn)])]);
+    const used = new Set([paths.statusForward("global"), paths.statusCommand("global"), ...listSpawns().flatMap((s) => [s.settingsFile, paths.statusForward(s.spawn), paths.statusCommand(s.spawn)])]);
     for (const f of readdirSync(settingsDir)) {
       const p = join(settingsDir, f);
       if (!used.has(p) && now - statSync(p).mtimeMs >= graceMs) rmSync(p, { force: true });
