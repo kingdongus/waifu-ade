@@ -85,7 +85,7 @@ export function leaderboardView(owner) {
       .child(metric(`leaderboard-effort-${r.character}`, "effort", r.effort, 24))
       .child(metric(`leaderboard-impact-${r.character}`, "impact", r.impact, 24)));
     if (open) r.projects.forEach((p, j) => root.child(h_flex().id(`leaderboard-project-${r.character}-${j}`).w_full().min_w(0).flex_none().h(40).gap(12).pl(60).pr(10).items_center().rounded(6).bg("#1a1a28")
-      .role("listitem").accessibility_label(`${name} in ${basename(p.project)}: ${p.completed} completed, average effort ${fmt(p.effort)}, average payoff ${fmt(p.impact)}`)
+      .role("list_item").accessibility_label(`${name} in ${basename(p.project)}: ${p.completed} completed, average effort ${fmt(p.effort)}, average payoff ${fmt(p.impact)}`)
       .child(div().flex_1().min_w(0).truncate().tooltip(p.project).child(basename(p.project)))
       .child(div().w(64).flex_none().text_color("#f2f2ff").child(`${p.completed} quest${p.completed === 1 ? "" : "s"}`))
       .child(metric(`leaderboard-effort-${r.character}-${j}`, "effort", p.effort, 18))
