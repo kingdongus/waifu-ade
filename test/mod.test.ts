@@ -1736,14 +1736,20 @@ test('walking movement is bounded, slow, direction-aware and pauses under the po
   walkStep(w,140,120,.1);assert.deepEqual(fitWalker(w,140,120),{x:w.x,y:w.y});
 });
 
-test('companions have no hover effects and chat headers identify them with portraits',async()=>{
+test('companions glow when hovered and have no tooltip; chat headers identify them with portraits',async()=>{
   const home=mkdtempSync(join(tmpdir(),'walking-hover-'));setup(home,{props:{hub:true,mode:'battlefield'}});
+  const {CHARACTERS}=await loadMod('sprites.js');
   const Mod=await loadMod(),m=new Mod(),{cx,settle}=fakeCx();m.init({},cx);await settle();
   const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
   let tree=renderSettled(m,cx),actor=find(tree,e=>call(e,'id')==='actor-t7:s1')[0];
   assert.ok(actor);assert.ok(m.battleScene);assert.ok(m.battleWalkers.has('t7:s1'));
-  assert.equal(call(actor,'on_hover'),undefined);assert.equal(call(actor,'tooltip'),undefined);
-  assert.equal(find(tree,e=>String(call(e,'id')).startsWith('actor-highlight-')).length,0);
+  assert.ok(call(actor,'on_hover'));assert.equal(call(actor,'tooltip'),undefined);
+  assert.equal(find(tree,e=>String(call(e,'id')).startsWith('actor-highlight-')).length,0,'no glow until hovered');
+  call(actor,'on_hover')(true,cx);tree=renderSettled(m,cx);
+  const glow=find(tree,e=>call(e,'id')==='actor-outline-t7:s1')[0];assert.ok(glow,'hover glows');assert.equal(call(glow,'border_color'),CHARACTERS.soleil.plate);
+  call(find(tree,e=>call(e,'id')==='actor-t7:s1')[0],'on_hover')(false,cx);tree=renderSettled(m,cx);
+  assert.equal(find(tree,e=>String(call(e,'id')).startsWith('actor-outline-')).length,0,'the glow leaves with the pointer');
+  actor=find(tree,e=>call(e,'id')==='actor-t7:s1')[0];
   assert.ok(call(actor,'on_mouse_down'));assert.ok(call(actor,'on_mouse_up'));
   call(actor,'on_click')({},cx);assert.equal(m.battleChats[0].key,'t7:s1');assert.equal(m.battleDirty,true);
   tree=renderSettled(m,cx);
@@ -1754,7 +1760,7 @@ test('companions have no hover effects and chat headers identify them with portr
     assert.ok(find(button,e=>e.kind==='image'&&e.arg.includes('icons/menu/')).length);
     assert.ok(call(button,'accessibility_label'));assert.ok(call(button,'tooltip'));
     const badges=find(button,e=>call(e,'id')===`battle-count-${kind}`);
-    assert.equal(badges.length,['quests','leaderboard','party','broadcast','needs-you'].includes(kind)?1:0);
+    assert.equal(badges.length,['quests','party','broadcast','needs-you'].includes(kind)?1:0);
   }
 });
 
@@ -2134,7 +2140,7 @@ test("the Hub's leaderboard panel lists companions and drills down into their pr
   const call = (el: any, name: string) => el.calls?.find(([k]: any) => k === name)?.[1]?.[0];
   const byId = (tree: any, id: string) => find(tree, e => call(e, "id") === id)[0];
   let tree = renderSettled(m, cx);
-  assert.equal(text(byId(tree, "battle-count-leaderboard")).join(""), "3", "the bar counts completed quests");
+  assert.equal(byId(tree, "battle-count-leaderboard"), undefined, "no count on the Leaderboard button");
   call(byId(tree, "battle-leaderboard"), "on_click")({}, cx);
   tree = renderSettled(m, cx);
   const body = byId(tree, "battle-body-leaderboard"); assert.ok(body, "the panel opens");
@@ -2655,4 +2661,35 @@ test("the Hub's Broadcast panel sends one message to every companion and lists e
   assert.equal(m.broadcastText.value(), "second");
   assert.ok(text(byId(tree, "broadcast-result-t7")).join(" ").includes("waiting on you"));
   m.close();
+});
+
+test('a blocked companion stops wandering, hops in place and wears a red outline; a held one glows',async()=>{
+  const home=mkdtempSync(join(tmpdir(),'blocked-hop-'));
+  setup(home,{props:{hub:true,mode:'battlefield'},terminals:[
+    {address:'t7',state:'live',status:'working',cwd:'/project/a',labels:{'companion.character':'soleil','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project/a'}},
+    {address:'t8',state:'live',status:'blocked',cwd:'/project/a',labels:{'companion.character':'mina','companion.spawn':'s2','companion.project':'/project','companion.worktree':'/project/a'}},
+  ],agents:[{address:'t7',status:'working'},{address:'t8',status:'blocked'}]});
+  const {CHARACTERS}=await loadMod('sprites.js');
+  const Mod=await loadMod(),m=new Mod(),{cx,timers,settle}=fakeCx();m.init({},cx);await settle();
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  let tree=renderSettled(m,cx);
+  const red=find(tree,e=>call(e,'id')==='actor-outline-t8:s2')[0];assert.ok(red,'blocked: outlined without hovering');assert.equal(call(red,'border_color'),'#ff5c5c');
+  assert.equal(find(tree,e=>call(e,'id')==='actor-outline-t7:s1').length,0);
+  const blocked=m.battleWalkers.get('t8:s2'),free=m.battleWalkers.get('t7:s1');assert.equal(blocked.blocked,true);assert.equal(free.blocked,false);
+  const before={x:blocked.x,y:blocked.y},freeBefore={x:free.x,y:free.y};
+  m.battleScene.view.render(cx);const tick=timers.find(t=>t.ms===80)!;
+  for(let i=0;i<30;i++){m.battleScene.view.last=Date.now()-100;tick.fn(cx);} // a fixed 100 ms per tick, whatever the clock does
+  assert.deepEqual({x:blocked.x,y:blocked.y},before,'blocked: stays put');assert.ok(blocked.bounce>0,'but hops');
+  assert.ok(free.x!==freeBefore.x||free.y!==freeBefore.y,'the others keep wandering');
+  tree=renderSettled(m,cx);
+  const root=find(tree,e=>call(e,'id')==='actor-root-t8:s2')[0];
+  assert.ok(find(root,e=>call(e,'id')==='actor-shadow-t8:s2').length,'a hop lifts the sprite off its shadow');
+  const {WALK_BOUNDS}=await loadMod('walk-bounds.js'),[,by]=WALK_BOUNDS.mina[`${blocked.direction}-0`];
+  assert.equal(call(find(root,e=>call(e,'id')==='actor-target-t8:s2')[0],'top'),by,'the hit target stays on the ground');
+  assert.ok(call(find(root,e=>e.kind==='image'&&String(e.arg).includes('/mina/'))[0],'top')<-by,'the drawn sprite is the part that hops');
+  // held: the glow follows the drag
+  const actor=find(tree,e=>call(e,'id')==='actor-t7:s1')[0];
+  actor.calls.find(([k]:any)=>k==='on_mouse_down')[1][1]({position:{x:10,y:10}},{...cx,stop_propagation(){}});
+  tree=renderSettled(m,cx);
+  assert.equal(call(find(tree,e=>call(e,'id')==='actor-outline-t7:s1')[0],'border_color'),CHARACTERS.soleil.plate,'held: glows in the character colour');
 });

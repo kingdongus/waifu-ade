@@ -531,8 +531,10 @@ as separate floating biome islands, with smaller worktree clearings inside.
 Worktree area grows with companion count; projects enclose their worktrees with
 padding. Deterministic packing keeps terrain still during status updates, and
 large maps scroll in both directions rather than shrinking sprites or controls.
-Walking character sprites represent live sessions; blocked companions have an
-attention label. Drag a sprite to reposition it within its worktree.
+Walking character sprites represent live sessions. A sprite glows in its
+character's colour under the pointer and while you hold it; a blocked
+companion stops wandering, hops in place and wears a red outline until you
+answer it. Drag a sprite to reposition it within its worktree.
 A companion spawned by another companion (`waifu spawn` from its terminal, or
 a quest it posted) is joined to it by a dotted line in the parent's colour,
 with a bead running from parent to child, across islands if need be.

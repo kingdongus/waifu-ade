@@ -5,7 +5,7 @@ import { WALK_BOUNDS } from "./walk-bounds.js";
 import { CHARACTERS } from "./sprites.js";
 import { labelOf, portraitElement, releaseChatResources, focusChatResources, describeSendFailure } from "./box.js";
 import { boardView } from "./quest-board.js";
-import { completions, leaderboardView } from "./leaderboard.js";
+import { leaderboardView } from "./leaderboard.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
@@ -92,7 +92,7 @@ function prepareBattlefield(owner,groups){
   }
   return layout;
 }
-export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner.battleW=900;owner.battleH=650;owner.battlePanels=[];owner.battleZ=0;owner.battleWalkers=new Map();owner.battleContext=cx;
+export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner.battleW=900;owner.battleH=650;owner.battlePanels=[];owner.battleZ=0;owner.battleWalkers=new Map();owner.battleHoverKey=null;owner.battleContext=cx;
   // Field state is made here, never in render (the kit refuses). Textarea inserts Shift+Enter itself before emitting submit: a new line, not a send.
   owner.broadcastText=TextareaState.new({placeholder:'A message for every companion · ⏎ sends, ⇧⏎ for a new line',rows:3});
   owner.broadcastText.on('submit',(e,cx)=>{if(e?.shift)return;cx.spawn(cx=>sendBroadcast(owner,owner.broadcastText.value(),cx));});
@@ -231,7 +231,7 @@ class BattlefieldScene extends View {
   init(props,cx){this.key=props.key;this.last=Date.now();this.timer=cx.timer.every(80,cx=>{const input=SCENES.get(this.key);if(!input)return;const now=Date.now(),dt=Math.min(.2,(now-this.last)/1000);this.last=now;
     // Nobody watching (another tab, or Herdr in the background): the islands still finish building; nothing walks or redraws.
     if(!viewWatched(input.owner.contextProps?.())){advanceIslandPlans(input.owner);syncIslandViews(input.owner,cx);return;}
-    for(const [key,w] of input.owner.battleWalkers)walkStep(w,w.width,w.height,dt,input.owner.battleMenuKey===key || input.owner.battleSpriteDrag?.key===key);
+    for(const [key,w] of input.owner.battleWalkers){walkStep(w,w.width,w.height,dt,w.blocked || input.owner.battleMenuKey===key || input.owner.battleSpriteDrag?.key===key);if(w.blocked)w.bounce=((w.bounce||0)+dt*1000)%900;else w.bounce=0;}
     advanceIslandPlans(input.owner);
     syncIslandViews(input.owner,cx);
     cx.notify();
@@ -275,7 +275,7 @@ export function battlefieldView(owner,cx,Companion) {
   const root=v_flex().id('battlefield').relative().size_full().min_w(0).min_h(0).overflow_hidden().bg('#090f19').font_family('Helvetica Neue').text_color(C.text)
     .on_size_change((s,cx)=>{owner.battleW=s.width/owner.zoom();owner.battleH=s.height/owner.zoom();cx.notify();});
   root.child(owner.battleScene);
-  const board=shared('companion.quest-board'),quests=board?.quests||[],openQuests=quests.filter(q=>q.state!=='completed').length,completed=completions(board).reduce((n,g)=>n+g.count,0);
+  const board=shared('companion.quest-board'),quests=board?.quests||[],openQuests=quests.filter(q=>q.state!=='completed').length;
   const togglePanel=(kind,cx)=>{
     const existing=owner.battlePanels.find(w=>w.kind===kind);
     if(existing) { owner.battlePanels=owner.battlePanels.filter(w=>w!==existing);cx.notify();return; }
@@ -298,7 +298,7 @@ export function battlefieldView(owner,cx,Companion) {
   };
   root.child(h_flex().id('battlefield-bar').flex_none().flex_wrap().p(8).gap(8).border_t(2).border_color(C.edge).bg('#141716')
     .child(menuButton('quests','Quest journal','02_quest_journal_32.png',openQuests))
-    .child(menuButton('leaderboard','Leaderboard','06_leaderboard_32.png',completed))
+    .child(menuButton('leaderboard','Leaderboard','06_leaderboard_32.png',null))
     .child(menuButton('party','Party','03_party_32.png',members.length))
     .child(menuButton('broadcast','Broadcast','07_broadcast_32.png',members.length))
     .child(menuButton('needs-you','Needs you','01_quest_badge_16.png',blocked))
@@ -556,10 +556,16 @@ function battlefieldFields(owner,cx,Companion){
           const angle=camp.members.indexOf(m)/camp.members.length*Math.PI*2,radius=camp.members.length>1?.7:0;
           owner.battleWalkers.set(key,{seed,x:(arenaWidth-112)/2*(1+Math.cos(angle)*radius),y:(arenaHeight-112)/2*(1+Math.sin(angle)*radius),direction:'down',elapsed:seed%620});
         }
-        const w=owner.battleWalkers.get(key);w.character=m.character;w.width=arenaWidth;w.height=arenaHeight;walkStep(w,arenaWidth,arenaHeight,0,true);
-        const dragging=owner.battleSpriteDrag?.key===key,frame=Math.floor(w.elapsed/155)%4;
-        const [bx,by,bw,bh]=WALK_BOUNDS[m.character][`${w.direction}-${frame}`],lift=dragging&&owner.battleSpriteDrag.moved?8:0;
+        const w=owner.battleWalkers.get(key);w.character=m.character;w.width=arenaWidth;w.height=arenaHeight;w.blocked=m.state==='blocked';walkStep(w,arenaWidth,arenaHeight,0,true);
+        // Blocked: no wandering; a hop in place every 0.9 s says "over here". Hovered or held: a glow in the character's colour; blocked: red.
+        if(w.blocked)w.elapsed-=w.elapsed%620; // standing frame, so the fitted and the drawn silhouette agree
+        const dragging=owner.battleSpriteDrag?.key===key,frame=Math.floor(w.elapsed/155)%4,hop=w.blocked?Math.abs(Math.sin((w.bounce||0)*Math.PI/900))*10:0;
+        // The hop moves only what is drawn: the hit target, hover region and menu anchor stay on the ground.
+        const [bx,by,bw,bh]=WALK_BOUNDS[m.character][`${w.direction}-${frame}`],held=dragging&&owner.battleSpriteDrag.moved?8:0,lift=held+hop;
+        const outline=w.blocked?'#ff5c5c':owner.battleHoverKey===key||dragging?ch.plate:null;
         const actor=div().id(`actor-root-${key}`).absolute().left(u(w.x)).top(u(w.y)).w(u(112)).h(u(112));
+        if(outline)actor.child(div().id(`actor-highlight-${key}`).absolute().left(u(20+bx-5)).top(u(by-lift-5)).w(u(bw+10)).h(u(bh+10)).rounded(u(8)).border(u(3)).border_color(outline).opacity(.35))
+          .child(div().id(`actor-outline-${key}`).absolute().left(u(20+bx-2)).top(u(by-lift-2)).w(u(bw+4)).h(u(bh+4)).rounded(u(5)).border(u(2)).border_color(outline).opacity(w.blocked?.6+.4*(hop/10):.9));
         if(lift)actor.child(div().id(`actor-shadow-${key}`).absolute().left(u(20+bx+bw*.15)).top(u(by+bh-3)).w(u(bw*.7)).h(u(Math.max(5,bw*.18))).rounded_full().bg('#080c09').opacity(.65));
         const sprite=div().id(`actor-${key}`).relative().w(u(bw)).h(u(bh)).cursor_pointer()
           .when(Boolean(focus),el=>el.track_focus(focus).tab_stop(true)).accessibility_label(`${ch.name}, ${status}, ${camp.name}, open chat or drag`).role('button')
@@ -569,11 +575,12 @@ function battlefieldFields(owner,cx,Companion){
               local:{x:w.x+20+bx+(e.local_position?.x??bw*owner.zoom()*s/2)/(owner.zoom()*s),y:w.y+by+(e.local_position?.y??bh*owner.zoom()*s/2)/(owner.zoom()*s)}};
             cx.notify();
           })
+          .on_hover((hovered,cx)=>{if(hovered)owner.battleHoverKey=key;else if(owner.battleHoverKey===key)owner.battleHoverKey=null;cx.notify();})
           .on_mouse_down('right',(_e,cx)=>{cx.stop_propagation();dropWalker(owner);owner.battleMenuKey=key;cx.notify();})
           .on_mouse_up('left',(_e,cx)=>{if(owner.battleSpriteDrag?.key===key){dropWalker(owner);cx.stop_propagation();cx.notify();}})
           .on_click((_e,cx)=>{cx.stop_propagation();if(owner.battleSpriteDrag?.key===key)dropWalker(owner);if(owner.battleSuppressClick===key)return;openBattleChat(owner,m,cx,Companion);owner.battleDirty=true;})
           .on_key_down((e,cx)=>{if(e.key==='escape'&&owner.battleSpriteDrag){dropWalker(owner);cx.stop_propagation();cx.notify();return;}if(e.key==='enter'||e.key==='space'){cx.stop_propagation();openBattleChat(owner,m,cx,Companion);owner.battleDirty=true;}})
-          .child(image(`mods/companion/walks/${m.character}/${w.direction}-${frame}.png`).absolute().left(u(-bx)).top(u(-by)).w(u(72)).h(u(72)));
+          .child(image(`mods/companion/walks/${m.character}/${w.direction}-${frame}.png`).absolute().left(u(-bx)).top(u(-by-hop)).w(u(72)).h(u(72)));
         const closeMenu=()=>{if(owner.battleMenuKey===key)owner.battleMenuKey=null;};
         const menu=owner.battleMenuKey===key?v_flex().id(`actor-menu-${key}`).w(180).p(6).gap(4).bg(C.panel).border(1).border_color(C.edge).rounded(8)
           .child(button(`actor-menu-chat-${key}`,'Open chat',cx=>{closeMenu();openBattleChat(owner,m,owner.battleContext,Companion);owner.battleDirty=true;cx.notify();}))
@@ -583,7 +590,7 @@ function battlefieldFields(owner,cx,Companion){
           }).text_color(m.terminal.includes('/')?C.dim:'#ff8b83').accessibility_label(`Remove ${ch.name} from this worktree`)
             .tooltip(m.terminal.includes('/')?'Remote companions cannot be removed here':'Remove only this companion; keep the worktree')):div();
 
-        actor.child(div().id(`actor-target-${key}`).absolute().left(u(20+bx)).top(u(by-lift)).w(u(bw)).h(u(bh))
+        actor.child(div().id(`actor-target-${key}`).absolute().left(u(20+bx)).top(u(by-held)).w(u(bw)).h(u(bh))
           .child(Popover.new(`actor-popover-${key}`).mouse_button('right').open(owner.battleMenuKey===key)
           .on_open_change((open,cx)=>{if(open){dropWalker(owner);owner.battleMenuKey=key;}else closeMenu();cx.notify();})
           .trigger(sprite).content(menu)));
@@ -617,6 +624,6 @@ function battlefieldFields(owner,cx,Companion){
     .child(control('battle-camera-in','+','Zoom in',cx=>moveBattleCamera(owner,zoomAtCentre(owner.battleCamera.zoom*1.2),cx)))
     .child(control('battle-camera-fit','Fit','Show all islands',cx=>moveBattleCamera(owner,fitCamera(owner.battleLayout,owner.battleViewport),cx))));
 
-  for(const key of owner.battleWalkers.keys())if(!liveKeys.has(key))owner.battleWalkers.delete(key);
+  for(const key of owner.battleWalkers.keys())if(!liveKeys.has(key)){owner.battleWalkers.delete(key);if(owner.battleHoverKey===key)owner.battleHoverKey=null;}
   return fields;
 }
