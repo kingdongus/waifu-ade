@@ -93,6 +93,9 @@ function prepareBattlefield(owner,groups){
   return layout;
 }
 export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner.battleW=900;owner.battleH=650;owner.battlePanels=[];owner.battleZ=0;owner.battleWalkers=new Map();owner.battleContext=cx;
+  // Field state is made here, never in render (the kit refuses). Textarea inserts Shift+Enter itself before emitting submit: a new line, not a send.
+  owner.broadcastText=TextareaState.new({placeholder:'A message for every companion · ⏎ sends, ⇧⏎ for a new line',rows:3});
+  owner.broadcastText.on('submit',(e,cx)=>{if(e?.shift)return;cx.spawn(cx=>sendBroadcast(owner,owner.broadcastText.value(),cx));});
   if(owner.battlefieldMode){
     owner.battleCamera={x:-16,y:-16,zoom:1};owner.battleViewport={width:900,height:570};owner.battleAmbient=0;
     owner.battleSceneKey=++nextScene;SCENES.set(owner.battleSceneKey,{owner,Companion});
@@ -438,11 +441,6 @@ export async function sendBroadcast(owner,text,cx){
   cx.notify();
 }
 function broadcastPanel(owner,members,cx){
-  if(!owner.broadcastText){
-    owner.broadcastText=TextareaState.new({placeholder:'A message for every companion · ⏎ sends, ⇧⏎ for a new line',rows:3});
-    // Textarea inserts Shift+Enter itself before emitting submit: that is a new line, not a send.
-    owner.broadcastText.on('submit',(e,cx)=>{if(e?.shift)return;cx.spawn(cx=>sendBroadcast(owner,owner.broadcastText.value(),cx));});
-  }
   const names=members.map(m=>CHARACTERS[m.character]?.name||m.character);
   const panel=v_flex().id('broadcast-panel').w_full().min_w(0).gap(10)
     .child(div().text_color(C.dim).text_size(13).child(members.length?`Goes to ${members.length} companion${members.length===1?'':'s'}: ${names.join(', ')}. Each gets it as a message from you; one that is working takes it up in its turn.`:'No companions to reach.'))

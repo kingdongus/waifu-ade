@@ -26,6 +26,8 @@ export const InputState = {
 };
 export const TextareaState = {
   new: (opts = {}) => {
+    // The real kit refuses state made while a view renders; the harness marks renders with this flag.
+    if (globalThis.__gpuiRendering) throw new Error("TextareaState.new(…) cannot run during render; create state in init() or in an event handler and keep it on the view");
     const h = {};
     let value = opts.value ?? "";
     return {

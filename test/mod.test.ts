@@ -65,9 +65,10 @@ function fakeCx() {
 
 // The native event loop completes deferred transcript layout between frames.
 function renderSettled(m: any, cx: any) {
-  m.render(cx);
+  const render = () => { (globalThis as any).__gpuiRendering = true; try { return m.render(cx); } finally { (globalThis as any).__gpuiRendering = false; } };
+  render();
   cx.flushLayout();
-  return m.render(cx);
+  return render();
 }
 
 const rootOf = (el: any) => el;
