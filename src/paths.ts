@@ -42,6 +42,7 @@ export function fileKey(terminal: string): string {
 export const paths = {
   instructions: () => join(appHome(), "companion", "instructions.md"),
   messages: (t: string) => join(stateDir(), "messages", `${fileKey(t)}.jsonl`),
+  relayEvents: () => join(stateDir(), "relays", "events.json"),
   quests: (t: string) => join(stateDir(), "quests", `${fileKey(t)}.json`),
   vitals: (t: string) => join(stateDir(), "vitals", `${fileKey(t)}.json`),
   statusForward: (spawn: string) => join(stateDir(), "settings", `${fileKey(spawn)}.statusline.json`),

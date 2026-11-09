@@ -33,8 +33,15 @@ still moves that companion within its worktree.
 
 The Interstice has a fixed abyss, faint enormous monuments, and sparse distant
 ruins at separate depths. Biome glows stay attached to their islands. **Settings →
-Background motion: reduced** freezes distant scenery and ambient drift; the choice
+Scene motion: reduced** freezes distant scenery and ambient drift; the choice
 survives restarts. Background decoration never receives clicks.
+
+**Companion mail.** Confirmed companion messages throw a small parchment envelope
+between their Hub sprites, with a brief glow in each character's nameplate colour
+at departure and arrival. Flights take about a second and work across islands,
+even with chats closed. Reduced motion shows the letter at its endpoints. Old
+messages do not replay on restart. The cue starts when the receiver's message hook
+records delivery; unknown senders and ended sessions have no flight.
 
 **In the chat**
 

@@ -40,6 +40,11 @@ confirmed the scene remained intact and reported no render errors.
 - Transcript watches match exact data paths, excluding heartbeat files and
   similarly named terminals. Unchanged reads do not reparse or redraw chats.
 - The Hub does not load an invisible transcript or poll an invisible portrait.
+- Companion mail watches a bounded metadata feed, with one small backup read per
+  second per visible Hub. Reads and animation pause on an unshown tab or inactive
+  window, without replaying missed deliveries. A separate retained layer redraws at 30 FPS only during flights;
+  broadcasts are capped at six concurrent letters and 24 queued deliveries.
+  It does not notify scenery, scan transcripts, or start helper processes.
 - Closing a floating chat explicitly releases its JavaScript references and
   timers. Disposal targets that instance, preserving other views of the session.
 - Long unbroken words wrap in linear measured work and preserve Unicode.

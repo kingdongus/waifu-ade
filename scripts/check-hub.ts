@@ -62,6 +62,14 @@ try{
   }
   patch(join(fixture,'battlefield.js'),`owner.battleCamera=${camera}`,'owner.battleCamera={x:-16,y:-16,zoom:1}');
   if(!terrainOnly){
+    const event={id:'native-mail',ts:1000,from:members[0],to:members[3]};
+    patch(join(fixture,'battlefield.js'),"import {initMail,closeMail} from './mail.js';",`import {initMail,closeMail,mailArt,mailAnchor} from './mail.js';\nconst mailSample=${JSON.stringify(event)};let mailAge=40;`);
+    patch(join(fixture,'battlefield.js'),'map.child(owner.battleMailView).children(labels);',
+      `const mailSource=mailAnchor(owner,mailSample.from);
+      map.child(mailArt({active:[{event:mailSample,from:mailSource,at:1000,duration:1000,arc:100}]},owner,1000+mailAge)).children(labels);`);
+    check('mail departure glow');
+    patch(join(fixture,'battlefield.js'),'mailAge=40','mailAge=640');check('mail midflight');
+    patch(join(fixture,'battlefield.js'),'mailAge=640','mailAge=1200');check('mail arrival glow');
     // The Party and Hub share the same anchored editor. Exercise its native
     // content with local synthetic sessions, without launching any agents.
     const terminalRows=members.map(m=>({address:m.terminal,state:'live',labels:{'companion.character':m.character,'companion.agent':'codex','companion.spawn':m.spawn}}));

@@ -13,7 +13,7 @@ import { blocksToParts, plainText } from "./normalize.ts";
 import { toBlocks } from "./rich.ts";
 import { paths } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
-import { ensureStateDirs, writeQuestSource, writeVitals, recordSubagent, promptContent, readSpawn, updateItems, writeStatus, type Item } from "./store.ts";
+import { ensureStateDirs, writeQuestSource, writeVitals, recordSubagent, recordRelayEvent, promptContent, readSpawn, updateItems, writeStatus, type Item } from "./store.ts";
 import { askInChat } from "./ask.ts";
 
 export interface TapArgs { agent: string; event: string; character: string; spawn: string; rest: string[] }
@@ -76,15 +76,17 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
     .map((s) => ({ ...base, ts: s.ts, kind: "you" as const, queued: true as const, id: s.id, ...promptContent(s.text, ctx.agent, s.sender, { at: s.ts }) }));
 
   if (you || steered.length || says.length || r.end) {
+    const received: Item[] = [];
     updateItems(ctx.terminal, ctx.spawn, (items) => {
       const ids = new Set(items.map((m) => m.id));
       const out = [...items];
-      if (you && !ids.has(you.id)) out.push(you);
+      if (you && !ids.has(you.id)) { out.push(you); ids.add(you.id); received.push(you); }
       for (const s of steered) {
         if (ids.has(s.id)) continue;
         const at = out.findIndex((m) => m.ts > s.ts); // by send time: hooks and Claude share the clock
         if (at < 0) out.push(s); else out.splice(at, 0, s);
         ids.add(s.id);
+        received.push(s);
       }
       for (const s of says) {
         if (ids.has(s.id)) continue;
@@ -114,6 +116,8 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
       }
       return settleFaces(out);
     });
+    // Cosmetic delivery events must never break a chat hook or delay its status.
+    for(const item of received)try{recordRelayEvent(item);}catch{/* the message itself is already saved */}
   }
   if (r.status) writeStatus(ctx.terminal, { status: r.status, ts: ctx.now, spawn: ctx.spawn });
 }

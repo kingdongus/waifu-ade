@@ -10,6 +10,7 @@ import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandF
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
 import { setFolded, viewWatched } from './news.js';
+import {initMail,closeMail} from './mail.js';
 const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1", news:"#8fe3b8"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
 /** A worktree's display name. A quest's folder, "quest-<title words>-<hash>", reads as its title words. */
@@ -100,6 +101,7 @@ export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner
     owner.battleAbyss=cx.new(BattlefieldAbyss,{key:owner.battleSceneKey});
     owner.battleBackdrop=cx.new(BattlefieldBackdrop,{key:owner.battleSceneKey});
     owner.battleScene=cx.new(BattlefieldScene,{key:owner.battleSceneKey});
+    initMail(owner,cx);
     syncIslandViews(owner,cx);
     owner.battleSceneTimer=cx.timer.every(100,cx=>{if(owner.battleDirty){owner.battleDirty=false;cx.notify();}});
     // Ambient drift is independent of character animation. Integer-pixel motion
@@ -114,6 +116,7 @@ export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner
   }
 }
 export function closeBattlefield(owner){
+  closeMail(owner);
   owner.battleSceneTimer?.cancel();
   owner.battleAmbientTimer?.cancel();
   for(const views of owner.battleIslandViews?.values()||[]){views.back.release();views.front.release();}
@@ -337,9 +340,9 @@ export function battlefieldView(owner,cx,Companion) {
         .child(button('battle-app-settings','Herdr settings',()=>run('app.settings',{})));
       if(w.kind==='settings'){
         const reduced=shared('companion.interstice.reduced-motion')===true;
-        body.child(button('battle-reduced-motion',`Background motion: ${reduced?'reduced':'full'}`,cx=>{
-          setShared('companion.interstice.reduced-motion',!reduced);cx.notify(owner.battleBackdrop);cx.notify();
-        }).tooltip('Reduced motion keeps distant scenery still and pauses ambient drift. Saved across restarts.'));
+        body.child(button('battle-reduced-motion',`Scene motion: ${reduced?'reduced':'full'}`,cx=>{
+          setShared('companion.interstice.reduced-motion',!reduced);cx.notify(owner.battleBackdrop);cx.notify(owner.battleMailView);cx.notify();
+        }).tooltip('Reduced motion keeps distant scenery still and shows message letters at their endpoints. Saved across restarts.'));
         body.child(div().text_size(16).text_color(C.gold).child('Island biomes'));
         for(const project of [...new Set(members.map(m=>m.project))]){
           const current=biomeFor(project,shared('companion.biomes')?.[project]);
@@ -388,6 +391,7 @@ export function battlefieldView(owner,cx,Companion) {
 function battlefieldFields(owner,cx,Companion){
   const terminalRows=terminals(),terminalById=new Map(terminalRows.map(t=>[t.address,t]));
   const members=owner.partyMembers(terminalRows),groups=groupBattlefields(members),liveKeys=new Set(members.map(sessionKey));
+  owner.battleMailMembers=new Map(members.map(m=>[sessionKey(m),m]));
   const layout=prepareBattlefield(owner,groups);
   const camera=owner.battleCamera,s=camera.zoom,u=n=>n*s,viewport=owner.battleViewport;
   const fields=div().id('battlefield-scroll').relative().flex_1().min_h(0).w_full().overflow_hidden().cursor_grab()
@@ -519,7 +523,8 @@ function battlefieldFields(owner,cx,Companion){
     field.child(owner.battleIslandViews?.get(group.project)?.front||div());
     map.child(field);
   }
-  map.children(labels);
+  // Letters pass through the world above scenery, below labels and UI, with no hit handlers.
+  map.child(owner.battleMailView).children(labels);
   fields.child(map);
   const zoomAtCentre=value=>zoomCamera(owner.battleCamera,value,{x:viewport.width/2,y:viewport.height/2});
   const control=(id,label,title,fn)=>button(id,label,fn).px(9).py(5).text_size(12).tooltip(title)

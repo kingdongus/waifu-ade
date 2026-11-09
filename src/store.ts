@@ -71,7 +71,7 @@ export interface SpawnRecord {
 }
 
 export function ensureStateDirs(): void {
-  for (const sub of ["", "messages", "status", "spawns", "settings", "spool", "asks", "answers", "alive", "subagents", "vitals", "vitals-raw", "quests"]) {
+  for (const sub of ["", "messages", "status", "spawns", "settings", "spool", "asks", "answers", "alive", "subagents", "vitals", "vitals-raw", "quests", "relays"]) {
     const d = join(stateDir(), sub);
     mkdirSync(d, { recursive: true, mode: 0o700 });
     chmodSync(d, 0o700);
@@ -274,6 +274,32 @@ export function promptContent(raw: string, agent: string, sender?: Item["sender"
   const text = agent === "claude" ? cleanUserText(relay.text) : relay.text;
   const display = splitImagePrompt(text);
   return { raw: text, ...display, parts: [{ t: "say" as const, s: display.text }], ...(identity ? { sender: identity } : {}) };
+}
+
+export interface RelayEvent {
+  id: string;
+  ts: number;
+  from: {terminal: string; spawn: string; character: string};
+  to: {terminal: string; spawn: string; character: string};
+}
+
+/** A small, content-free delivery feed for the Hub. Never re-scan chat logs to animate mail. */
+export function recordRelayEvent(item: Item): void {
+  const sender=item.sender;
+  if(item.kind!=="you"||!sender?.spawn||!sender.character||sender.terminal===item.terminal)return;
+  const source=readSpawn(sender.terminal),target=readSpawn(item.terminal);
+  if(source?.spawn!==sender.spawn||source.character!==sender.character||source.ts>item.ts
+    ||target?.spawn!==item.spawn||target.character!==item.character||target.ts>item.ts)return;
+  const event: RelayEvent={id:JSON.stringify([item.terminal,item.spawn,item.id]),ts:item.ts,
+    from:{terminal:sender.terminal,spawn:sender.spawn,character:sender.character},
+    to:{terminal:item.terminal,spawn:item.spawn,character:item.character}};
+  const path=paths.relayEvents();
+  withLock(path,()=>{
+    const saved=readJson<RelayEvent[]>(path);
+    const recent=Array.isArray(saved)?saved.filter(e=>e&&Number.isFinite(e.ts)&&e.ts>=item.ts-60000):[];
+    if(recent.some(e=>e.id===event.id))return;
+    writeAtomic(path,JSON.stringify([...recent,event].slice(-128)));
+  });
 }
 
 

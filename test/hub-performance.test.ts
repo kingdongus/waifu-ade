@@ -62,8 +62,22 @@ async function fixture(projectCount=2,perProject=5,worktrees=2){
   }
   ready();reset();
   const visible=()=>state.members.filter((m:any)=>owner.battleLayout.projects.some((p:any)=>p.project===m.project&&islandVisible(p,owner.battleCamera,owner.battleViewport))).length;
-  return {owner,state,herdr,counters,reset,frame,ready,visible,timers,move:(camera:any)=>moveBattleCamera(owner,camera,context()),close:()=>closeBattlefield(owner)};
+  const mailFrame=()=>{owner.battleMailView.view.pulse(owner.battleMailView.cx);draw(owner.battleMailView);};
+  return {owner,state,herdr,counters,reset,frame,mailFrame,ready,visible,timers,move:(camera:any)=>moveBattleCamera(owner,camera,context()),close:()=>closeBattlefield(owner)};
 }
+
+test('letter frames redraw only the retained mail layer',async()=>{
+  const f=await fixture(),{owner}=f;
+  const stable=[owner.battleScene,owner.battleBackdrop,...[...owner.battleIslandViews.values()].flatMap((v:any)=>[v.back,v.front])];
+  const renders=stable.map(v=>v.renders);
+  owner.battleMailView.view.state.pending.push({id:'perf-mail',ts:Date.now(),from:f.state.members[0],to:f.state.members[1]});
+  f.reset();for(let i=0;i<20;i++)f.mailFrame();
+  assert.deepEqual(stable.map(v=>v.renders),renders,'mail never invalidates actors or scenery');
+  assert.equal(f.counters.paths,0);assert.equal(f.counters.image,20);
+  assert.ok(f.counters.elements/20<15);assert.ok(f.counters.calls/20<160);
+  console.log(`Mail animation: ${f.counters.elements/20} elements, ${f.counters.calls/20} builder calls/frame; scenery untouched.`);
+  f.close();assert.equal(owner.battleMailView.released,true);
+});
 
 test('walking frames reuse scenery views and submit only actor images',async()=>{
   const f=await fixture(),{owner}=f;

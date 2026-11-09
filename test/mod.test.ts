@@ -2483,7 +2483,7 @@ test('Hub camera input preserves zoomed sprite dragging and leaves floating chat
   assert.equal(m.battleChats.length,1);assert.equal(m.battleChats[0].w,620);
   call(byId('battle-settings'),'on_click')({},cx);call(byId('battle-reduced-motion'),'on_click')({},cx);
   assert.equal((globalThis as any).__herdr.shared['companion.interstice.reduced-motion'],true);
-  assert.ok(text(byId('battle-reduced-motion')).includes('Background motion: reduced'));
+  assert.ok(text(byId('battle-reduced-motion')).includes('Scene motion: reduced'));
   m.dispose();
 });
 
@@ -2507,4 +2507,84 @@ test("a free-text question (Codex's request_user_input without options) takes a 
   btn.calls.find(([k]: any) => k === "on_click")[1][0]({}, { ...cx, stop_propagation() {} });
   await settle();
   assert.deepEqual(JSON.parse(readFileSync(join(state, "answers/codex-call_1-1.json"), "utf8")), { answer: { answers: { "What should I call you?": "Sascha" } } });
+});
+
+test('mail ignores old, duplicate, unknown and recycled sessions, and bounds broadcast bursts',async()=>{
+  const {mailState,receiveMail,advanceMail,MAIL}=await loadMod('mail.js');
+  const from={terminal:'t1',spawn:'sun',character:'soleil'},to={terminal:'t2',spawn:'jade',character:'mina'};
+  const members=[from,to],event={id:'one',ts:1100,from,to},state=mailState(1000);
+  receiveMail(state,[{...event,id:'old',ts:999},{...event,id:'human',from:null},{...event,id:'self',to:from},
+    {...event,id:'reused',from:{...from,spawn:'other'}},{...event,id:'wrong-face',to:{...to,character:'miso'}},event,event],members,1200);
+  assert.deepEqual(state.pending.map((e:any)=>e.id),['one']);
+  receiveMail(state,[event],members,1200);assert.equal(state.pending.length,1);
+  const restarted=mailState(1201);receiveMail(restarted,[event],members,1300);assert.equal(restarted.pending.length,0);
+  receiveMail(state,Array.from({length:100},(_,i)=>({...event,id:`burst-${i}`})),members,1300);
+  assert.equal(state.pending.length,MAIL.queued);
+  const anchor=(e:any)=>({x:e.terminal==='t1'?10:300,y:100,w:32,h:40,color:'#ffffff'});
+  advanceMail(state,anchor,1300);assert.equal(state.active.length,MAIL.active);
+  assert.ok(state.active[1].at>state.active[0].at,'broadcast envelopes leave in a short stagger');
+  advanceMail(state,anchor,20000);assert.equal(state.active.length,0);assert.equal(state.pending.length,0);
+});
+
+test('mail follows an arc to a moving recipient, glows at both ends, then expires',async()=>{
+  const {mailState,receiveMail,advanceMail,mailFrame,MAIL}=await loadMod('mail.js');
+  const from={terminal:'t1',spawn:'sun',character:'soleil'},to={terminal:'t2',spawn:'jade',character:'mina'};
+  const state=mailState(1000);let targetX=400;
+  const anchor=(e:any)=>({x:e.terminal==='t1'?0:targetX,y:100,w:32,h:40,color:'#abcdef'});
+  receiveMail(state,[{id:'one',ts:1100,from,to}],[from,to],1200);advanceMail(state,anchor,1200);
+  const flight=state.active[0],arrival=flight.at+MAIL.launch+flight.duration;
+  let frame=mailFrame(state,anchor,1200);
+  assert.equal(frame.letters[0].x,0);assert.equal(frame.glows[0].key,'t1:sun');
+  const mid=flight.at+MAIL.launch+flight.duration/2;
+  frame=mailFrame(state,anchor,mid);assert.equal(frame.letters[0].x,200);assert.ok(frame.letters[0].y<100);
+  targetX=450;assert.equal(mailFrame(state,anchor,mid).letters[0].x,225,'arrival follows the walking receiver');
+  frame=mailFrame(state,anchor,arrival);assert.equal(frame.letters.length,0);assert.equal(frame.glows[0].key,'t2:jade');
+  assert.equal(frame.glows[0].strength,1);
+  assert.equal(mailFrame(state,anchor,mid,true).letters[0].x,450,'reduced motion stays at an endpoint');
+  advanceMail(state,anchor,arrival+MAIL.glow);assert.deepEqual(mailFrame(state,anchor,arrival+MAIL.glow),{letters:[],glows:[]});
+});
+
+test('Hub mail watches one feed with chats closed, pauses when hidden, and stops its FX timer',async()=>{
+  const home=mkdtempSync(join(tmpdir(),'hub-mail-'));
+  const from={terminal:'t1',spawn:'sun',character:'soleil'},to={terminal:'t2',spawn:'jade',character:'mina'};
+  setup(home,{props:{hub:true,mode:'battlefield'},terminals:[from,to].map(m=>({address:m.terminal,state:'live',cwd:'/project',labels:{'companion.character':m.character,'companion.spawn':m.spawn,'companion.agent':'codex'}}))});
+  const Mod=await loadMod(),m=new Mod(),{cx,timers,settle}=fakeCx();m.init({},cx);await settle();m.battleScene.view.render(cx);
+  const layer=m.battleMailView.view;
+  assert.equal(m.battleChats.length,0);assert.equal(timers.some(t=>t.ms===33),false,'no idle animation timer');
+  const dir=join(home,'.local/state/herdr-companion/relays');mkdirSync(dir,{recursive:true});
+  const events=[{id:'live',ts:Date.now(),from,to}];writeFileSync(join(dir,'events.json'),JSON.stringify(events));
+  await layer.refresh(cx);assert.equal(layer.state.active.length,1);
+  let timer=timers.find(t=>t.ms===33&&!t.cancelled)!;assert.ok(timer);
+  assert.ok(find(layer.render(),e=>e.calls?.some(([k,a]:any)=>k==='id'&&a[0]==='mail-letter-live')).length);
+  assert.equal(find(layer.render(),e=>e.calls?.some(([k]:any)=>k.startsWith('on_'))).length,0,'letter and glow cannot intercept input');
+  await layer.refresh(cx);assert.equal(layer.state.active.length,1,'same feed is not replayed');
+  const live=(globalThis as any).__herdr;live.window={active:false};timer.fn(cx);
+  assert.equal(layer.state.active.length,0);assert.equal(timer.cancelled,true,'hidden Hub cancels letter animation');
+  writeFileSync(join(dir,'events.json'),JSON.stringify([{...events[0],id:'hidden'}]));
+  await layer.refresh(cx);assert.equal(layer.lastText,null,'hidden Hub does not read the feed');
+  live.window={active:true};await layer.refresh(cx);assert.equal(layer.state.active.length,0,'hidden deliveries do not replay');
+  writeFileSync(join(dir,'events.json'),JSON.stringify([{...events[0],id:'new-visible',ts:Date.now()+1}]));
+  await layer.refresh(cx);assert.equal(layer.state.active.length,1);
+  timer=timers.find(t=>t.ms===33&&!t.cancelled)!;
+  (globalThis as any).__herdr.terminals.pop();m.battleScene.view.render(cx);timer.fn(cx);
+  assert.equal(layer.state.active.length,0);assert.equal(timer.cancelled,true);
+  assert.equal((globalThis as any).__herdr.hc.length,0,'visual effects do not send messages');
+  m.close();assert.equal(layer.closed,true);assert.ok(timers.filter(t=>t.ms===1000).every(t=>t.cancelled));
+});
+
+test('letter anchors respect sprite bounds and dragging; art scales with the world and stays legible at overview zoom',async()=>{
+  const {mailAnchor,mailArt}=await loadMod('mail.js');
+  const endpoint={terminal:'t1',spawn:'sun',character:'soleil',project:'/project',worktree:'/project/main'};
+  const owner={battleMailMembers:new Map([['t1:sun',endpoint]]),battleWalkers:new Map([['t1:sun',{x:30,y:40,direction:'down',elapsed:0}]]),
+    battleLayout:{projects:[{project:'/project',x:500,y:600,r:200,camps:[{path:endpoint.worktree,x:200,y:200,r:100}]}]},battleCamera:{x:100,y:200,zoom:1},battleSpriteDrag:null as any};
+  const point=mailAnchor(owner,endpoint);assert.ok(point.x>430&&point.x<502);assert.ok(point.y>540&&point.y<612);
+  owner.battleSpriteDrag={key:'t1:sun',moved:true};assert.equal(mailAnchor(owner,endpoint).y,point.y-8);
+  assert.equal(mailAnchor(owner,{...endpoint,spawn:'recycled'}),null);
+  const state={active:[{event:{id:'test',from:endpoint,to:endpoint},from:point,at:1000,duration:1000,arc:80}]};
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  const letter=()=>find(mailArt(state,owner,1500),e=>call(e,'id')==='mail-letter-test')[0];
+  const initial=letter();assert.equal(call(initial,'w'),32);
+  owner.battleCamera.zoom=.2;const small=letter();assert.equal(call(small,'w'),16,'envelope remains recognizable when zoomed out');
+  assert.ok(Math.abs((call(small,'left')+8)-(call(initial,'left')+16)*.2)<1);
+  owner.battleCamera.x=999;assert.equal(call(letter(),'left'),call(small,'left'),'camera pan is applied once by the world parent');
 });
