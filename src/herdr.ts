@@ -116,6 +116,12 @@ export class Herdr {
     this.json("hc", ["keys", "--json", terminal, ...keys]);
   }
 
+  /** `hc send`: paste text and press Enter once the program is at its prompt; never into a dialog. */
+  send(terminal: string, text: string): { started: boolean | null; status: string | null } {
+    const r = this.json("hc", ["send", "--json", terminal, text]);
+    return { started: r?.started ?? null, status: r?.status ?? null };
+  }
+
   /** `hc send --force`: paste text and press Enter, even into a dialog or form. */
   type(terminal: string, text: string): void {
     this.json("hc", ["send", "--json", "--force", terminal, text]);

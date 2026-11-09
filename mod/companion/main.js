@@ -20,8 +20,7 @@ import { initParty, partyMethods } from "./party.js";
 import { childrenFresh, observe, transcriptChanged } from "./live-data.js";
 import { chatShown, flushSeen, loadSeen, markSeen, viewWatched } from "./news.js";
 import {
-  COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich,
-} from "./box.js";
+  COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich, describeSendFailure } from "./box.js";
 
 const DEFAULTS = {
   chars_per_second: 45,
@@ -832,7 +831,7 @@ export default class Companion extends View {
         forget();
         this.waitingReply = null;
         this.attachments = attached;
-        this.sendError = r.code === 9 ? "She's waiting on you in the terminal above." : (r.stderr || r.stdout || `hc send failed (${r.code})`).trim().split("\n")[0];
+        this.sendError = describeSendFailure(r);
       } else {
         // Keep the draft until delivery succeeds. If the user edited it while
         // hc was in flight, their newer work must survive either outcome.

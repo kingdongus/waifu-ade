@@ -13,7 +13,7 @@ import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
 import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
-import { MOD_CODE, dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
+import { MOD_CODE, broadcast, dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
 import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
 import { ROSTER } from "../src/roster/characters.ts";
@@ -795,4 +795,24 @@ test("spawn from a companion's terminal records who spawned it, in the record an
     spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
     assert.ok(calls.filter(([c, a]) => c === "hc" && a[0] === "label").at(-1)![1].includes("companion.parent="), "a record the live label no longer matches is not a parent");
   } finally { if (was === undefined) delete process.env.HC_TERMINAL_ID; else process.env.HC_TERMINAL_ID = was; }
+});
+
+test("broadcast sends one message to every live companion and reports each outcome", () => {
+  const sent: string[][] = [];
+  const h = new Herdr((cmd, args) => {
+    if (cmd === "hc" && args[0] === "ls") return { code: 0, stdout: JSON.stringify({ terminals: [
+      { address: "t1", state: "live", labels: { "companion.character": "soleil", "companion.spawn": "a" } },
+      { address: "t2", state: "live", labels: { "companion.character": "mina", "companion.spawn": "b" } },
+      { address: "t3", state: "finished", labels: { "companion.character": "pepe", "companion.spawn": "c" } },
+      { address: "t4", state: "live", labels: {} },
+      { address: "vps/t5", state: "live", labels: { "companion.character": "rosalie", "companion.spawn": "d" } },
+    ] }), stderr: "" };
+    if (cmd === "hc" && args[0] === "send") { sent.push(args); return args.includes("t2") ? { code: 9, stdout: JSON.stringify({ error: { kind: "blocked", message: "a dialog is open" } }), stderr: "" } : { code: 0, stdout: JSON.stringify({ started: args.includes("vps/t5") ? false : true, status: "idle", turn: 1 }), stderr: "" }; }
+    return { code: 0, stdout: "{}", stderr: "" };
+  });
+  const results = broadcast("  stand by for a merge  ", h);
+  assert.deepEqual(sent.map((a) => a.slice(2)), [["t1", "stand by for a merge"], ["t2", "stand by for a merge"], ["vps/t5", "stand by for a merge"]], "live companions only, local and remote, trimmed; never --force");
+  assert.deepEqual(results.map((r) => [r.terminal, r.character, r.ok, r.started]), [["t1", "soleil", true, true], ["t2", "mina", false, null], ["vps/t5", "rosalie", true, false]]);
+  assert.match(results[1].error ?? "", /dialog is open/);
+  assert.throws(() => broadcast("   ", h), /Nothing to send/);
 });

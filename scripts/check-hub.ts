@@ -75,7 +75,7 @@ try{
     const terminalRows=members.map(m=>({address:m.terminal,state:'live',labels:{'companion.character':m.character,'companion.agent':'codex','companion.spawn':m.spawn}}));
     patch(join(fixture,'party.js'),'import { terminals, agents,','import { terminals as realTerminals, agents,');
     patch(join(fixture,'party.js'),'const fileKey =',`const terminals=()=>${JSON.stringify(terminalRows)};\nconst fileKey =`);
-    patch(join(fixture,'battlefield.js'),'run, panes, terminals }','run, panes, terminals as realTerminals }');
+    patch(join(fixture,'battlefield.js'),'run, panes, terminals, hc,','run, panes, terminals as realTerminals, hc,');
     patch(join(fixture,'battlefield.js'),'const C =',`const terminals=()=>${JSON.stringify(terminalRows)};\nconst C =`);
     patch(join(fixture,'battlefield.js'),'owner.battlePanels=[];',"owner.battlePanels=[{key:'panel-party',kind:'party',x:36,y:36,w:760,h:560,z:1}];");
     check('Party portraits and pencil controls');

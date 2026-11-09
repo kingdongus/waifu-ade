@@ -96,6 +96,8 @@ export function workspaceRows(h = new Herdr(), listed?: HcTerminal[]) {
 export function companions(terminals: HcTerminal[]): HcTerminal[] {
   return terminals.filter((t) => t.state !== "finished" && t.labels[LABEL.character]);
 }
+/** The companions the Hub shows: live terminals only, as partyMembers() filters. */
+export const liveCompanions = (terminals: HcTerminal[]) => companions(terminals).filter((t) => t.state === "live");
 
 export interface SpawnOptions {
   agent: string;
@@ -249,6 +251,18 @@ export function release(terminal: string, h = new Herdr()): string[] {
   forgetTerminal(terminal);
   notes.push("The agent keeps its persona voice until it restarts; its character is free for the next spawn.");
   return notes;
+}
+
+export interface BroadcastResult { terminal: string; character: string; ok: boolean; started: boolean | null; error?: string }
+/** The same message to every live companion, one `hc send` each; a failure on one terminal does not stop the others. */
+export function broadcast(text: string, h = new Herdr()): BroadcastResult[] {
+  const message = text.trim();
+  if (!message) throw new Error("Nothing to send.");
+  return liveCompanions(h.terminals()).map((t) => {
+    const base = { terminal: t.address, character: t.labels[LABEL.character] };
+    try { const r = h.send(t.address, message); return { ...base, ok: true, started: r.started }; }
+    catch (e) { return { ...base, ok: false, started: null, error: (e as Error).message }; }
+  });
 }
 
 export function say(terminal: string, text: string, characterId?: string): void {

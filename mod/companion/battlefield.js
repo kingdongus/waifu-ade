@@ -1,9 +1,9 @@
 import { View, div, image } from "gpui-kit";
-import { h_flex, v_flex, Popover } from "gpui-base";
-import { shared, setShared, run, panes, terminals } from "herdr";
+import { h_flex, v_flex, Popover, Textarea, TextareaState } from "gpui-base";
+import { shared, setShared, run, panes, terminals, hc, notify as toast } from "herdr";
 import { WALK_BOUNDS } from "./walk-bounds.js";
 import { CHARACTERS } from "./sprites.js";
-import { labelOf, portraitElement, releaseChatResources, focusChatResources } from "./box.js";
+import { labelOf, portraitElement, releaseChatResources, focusChatResources, describeSendFailure } from "./box.js";
 import { boardView } from "./quest-board.js";
 import { completions, leaderboardView } from "./leaderboard.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
@@ -117,6 +117,7 @@ export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner
 }
 export function closeBattlefield(owner){
   closeMail(owner);
+  owner.broadcastText=null;owner.broadcastResults=null; // the field's listener closes over the owner
   owner.battleSceneTimer?.cancel();
   owner.battleAmbientTimer?.cancel();
   for(const views of owner.battleIslandViews?.values()||[]){views.back.release();views.front.release();}
@@ -296,6 +297,7 @@ export function battlefieldView(owner,cx,Companion) {
     .child(menuButton('quests','Quest journal','02_quest_journal_32.png',openQuests))
     .child(menuButton('leaderboard','Leaderboard','06_leaderboard_32.png',completed))
     .child(menuButton('party','Party','03_party_32.png',members.length))
+    .child(menuButton('broadcast','Broadcast','07_broadcast_32.png',members.length))
     .child(menuButton('needs-you','Needs you','01_quest_badge_16.png',blocked))
     .child(menuButton('rules','Shared instructions','04_instruction_manual_32.png',null))
     .child(menuButton('settings','Settings','05_settings_32.png',null))
@@ -304,7 +306,7 @@ export function battlefieldView(owner,cx,Companion) {
   else if(!owner.battlePanels.some(w=>w.kind==='worktree'))owner.battlePanels.push({key:'panel-worktree',kind:'worktree',x:48,y:48,w:640,h:420,z:++owner.battleZ});
   for(const original of [...owner.battleChats,...owner.battlePanels].sort((a,b)=>(a.z||0)-(b.z||0))) {
     const collapsed=Boolean(original.collapsed),foldedH=TITLE_H+4;
-    const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
+    const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party",broadcast:"Broadcast","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
     const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||worktreeLabel(basename(w.member.worktree))} · ${w.member.terminal}`:ch.name;
     const live=w.member?members.find(m=>sessionKey(m)===sessionKey(w.member)):null; // the companion's state now, for the title bar
     let body=null;
@@ -314,6 +316,7 @@ export function battlefieldView(owner,cx,Companion) {
       body=v_flex().id(`battle-body-${w.kind}`).size_full().min_w(0).min_h(0).overflow_y_scrollbar().p(12).gap(12);
       if(w.kind==='quests')body.child(boardView(owner,cx,{expanded:true}));
       if(w.kind==='leaderboard')body.child(leaderboardView(owner));
+      if(w.kind==='broadcast')body.child(broadcastPanel(owner,members,cx));
       if(w.kind==='party') {
         body.child(owner.partyHud(cx,{expanded:true})||div().child("No companions"));
 
@@ -412,6 +415,52 @@ export function lineageLinks(members,anchors,u,now=Date.now(),scale=1){
     links.push(line);
   }
   return links;
+}
+/**
+ * One message to every companion on the field: one `hc send` per terminal, all
+ * at once. A companion that is working queues it (Claude and Codex both take
+ * input mid-turn); one that refuses does not stop the others, and each
+ * recipient's outcome is listed under the field until the next broadcast.
+ */
+export async function sendBroadcast(owner,text,cx){
+  const message=text.trim(),members=owner.partyMembers(); // the field as it is now, whichever control sent
+  if(!message||owner.broadcastBusy||!members.length)return;
+  owner.broadcastBusy=true;owner.broadcastResults=null;cx.notify();
+  const results=await Promise.all(members.map(async m=>{
+    try{const r=await hc(['send',m.terminal,message]);
+      return {terminal:m.terminal,character:m.character,ok:r.code===0,note:r.code===0?'sent':describeSendFailure(r,'in its terminal')};
+    }catch(e){return {terminal:m.terminal,character:m.character,ok:false,note:String(e?.message??e)};}
+  }));
+  owner.broadcastBusy=false;owner.broadcastResults={ts:Date.now(),text:message,results};
+  const failed=results.filter(r=>!r.ok).length;
+  if(!failed&&owner.broadcastText?.value().trim()===message)owner.broadcastText.set_value('');
+  toast({title:failed?`Broadcast reached ${results.length-failed} of ${results.length}`:`Broadcast sent to ${results.length}`,body:message.length>80?`${message.slice(0,79)}…`:message,level:failed?'warning':'success',timeout:4000});
+  cx.notify();
+}
+function broadcastPanel(owner,members,cx){
+  if(!owner.broadcastText){
+    owner.broadcastText=TextareaState.new({placeholder:'A message for every companion · ⏎ sends, ⇧⏎ for a new line',rows:3});
+    // Textarea inserts Shift+Enter itself before emitting submit: that is a new line, not a send.
+    owner.broadcastText.on('submit',(e,cx)=>{if(e?.shift)return;cx.spawn(cx=>sendBroadcast(owner,owner.broadcastText.value(),cx));});
+  }
+  const names=members.map(m=>CHARACTERS[m.character]?.name||m.character);
+  const panel=v_flex().id('broadcast-panel').w_full().min_w(0).gap(10)
+    .child(div().text_color(C.dim).text_size(13).child(members.length?`Goes to ${members.length} companion${members.length===1?'':'s'}: ${names.join(', ')}. Each gets it as a message from you; one that is working takes it up in its turn.`:'No companions to reach.'))
+    .child(Textarea.new(owner.broadcastText).w_full().min_h(72).bg(C.bg).px(8).py(6))
+    .child(h_flex().gap(8).items_center()
+      .child(button('broadcast-send',owner.broadcastBusy?'Sending…':`Send to ${members.length}`,cx=>cx.spawn(cx=>sendBroadcast(owner,owner.broadcastText.value(),cx)))
+        .when(!members.length||owner.broadcastBusy,el=>el.text_color(C.dim))));
+  const last=owner.broadcastResults;
+  if(last){
+    const list=v_flex().id('broadcast-results').w_full().min_w(0).gap(4)
+      .child(div().text_size(12).text_color(C.dim).child(`Last broadcast · ${new Date(last.ts).toLocaleTimeString()} · “${last.text.length>60?last.text.slice(0,59)+'…':last.text}”`));
+    for(const r of last.results)list.child(h_flex().id(`broadcast-result-${r.terminal}`).gap(8).items_center().text_size(12)
+      .child(div().text_color(r.ok?C.main:'#ff8b83').child(r.ok?'✓':'✗'))
+      .child(div().text_color(CHARACTERS[r.character]?.plate||C.text).child(CHARACTERS[r.character]?.name||r.character))
+      .child(div().text_color(C.dim).child(`${r.terminal} · ${r.note}`)));
+    panel.child(list);
+  }
+  return panel;
 }
 function battlefieldFields(owner,cx,Companion){
   const terminalRows=terminals(),terminalById=new Map(terminalRows.map(t=>[t.address,t]));

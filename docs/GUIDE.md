@@ -445,6 +445,15 @@ project. A quest counts for the companion who completed it, and stays counted
 after its card is dismissed from the board. A quest's worktree is named
 `quest-<title words>-<id>`; the Hub and the Party HUD show the title words.
 
+### Broadcast
+
+**Broadcast** in the Hub's bottom bar sends one message to every companion on
+the field at once, as a message from you (Enter sends, Shift+Enter breaks a
+line). A companion that is working takes it up in its turn, as a queued
+message. The panel lists each recipient's outcome until the next broadcast.
+From a shell, `waifu broadcast "text"` does the same and prints a line per
+companion (`--json` for scripts; exit 1 if any send failed).
+
 ### Shared quest board
 
 Every post must specify **effort** and **impact** as 1–5 or `unknown`. Effort is

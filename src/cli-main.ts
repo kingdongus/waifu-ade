@@ -6,7 +6,7 @@ import { questCLI } from "./quest-runner.ts";
 
 import { renameWorktree, nukePreview, startNuke, readNukeJob, performNuke } from "./workspace-admin.ts";
 import { examine } from "./examine.ts";
-import { workspaceRows, addProjectWorktree, addToWorktree, dismiss, doctor, install, listRows, release, say, spawn, uninstall, DEFAULT_BOX_PX } from "./commands.ts";
+import { workspaceRows, addProjectWorktree, addToWorktree, dismiss, doctor, install, listRows, release, say, spawn, uninstall, DEFAULT_BOX_PX, broadcast } from "./commands.ts";
 import { ROSTER } from "./roster/characters.ts";
 import { personaPrompt } from "./roster/persona.ts";
 import { tapMain } from "./tap.ts";
@@ -28,6 +28,7 @@ const HELP = `waifu — anime companions for coding agents in Herdr
   waifu release <terminal>         free a character and close their dialogue box
   waifu peers [--project] [--terminal ADDRESS]  live companions sharing your worktree (JSON)
   waifu ls                         live companions
+  waifu broadcast <text> [--json]  one message to every live companion, as from you
   waifu roster                     the characters
   waifu persona <id>               print a character's persona prompt
   waifu say <terminal> <text>      put a line in a dialogue box (testing)
@@ -166,6 +167,14 @@ export function main(argv: string[]): number {
       if (!c) { console.error(`usage: waifu persona <${ROSTER.map((r) => r.id).join("|")}>`); return 2; }
       console.log(personaPrompt(c));
       return 0;
+    }
+    case "broadcast": {
+      if (!pos.length) { console.error("usage: waifu broadcast <text> [--json]"); return 2; }
+      const results = broadcast(pos.join(" "));
+      if (opt.json) console.log(JSON.stringify(results));
+      else if (!results.length) console.log("No companions running.");
+      else console.log(table(results.map((r) => [r.terminal, r.character, r.ok ? (r.started === false ? "queued" : "sent") : `failed: ${r.error}`]), ["TERMINAL", "CHARACTER", "RESULT"]));
+      return results.every((r) => r.ok) ? 0 : 1;
     }
     case "say": {
       if (pos.length < 2) { console.error("usage: waifu say <terminal> <text> [--character ID]"); return 2; }

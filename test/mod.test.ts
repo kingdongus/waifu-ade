@@ -1748,12 +1748,12 @@ test('companions have no hover effects and chat headers identify them with portr
   tree=renderSettled(m,cx);
   const face=find(tree,e=>call(e,'id')==='battle-face-t7:s1')[0];assert.ok(face);
   assert.ok(find(face,e=>e.kind==='image'&&e.arg.endsWith('/soleil/idle.sm.png')).length);
-  for(const kind of ['quests','party','needs-you','rules','settings']){
+  for(const kind of ['quests','leaderboard','party','broadcast','needs-you','rules','settings']){
     const button=find(tree,e=>call(e,'id')===`battle-${kind}`)[0];
     assert.ok(find(button,e=>e.kind==='image'&&e.arg.includes('icons/menu/')).length);
     assert.ok(call(button,'accessibility_label'));assert.ok(call(button,'tooltip'));
     const badges=find(button,e=>call(e,'id')===`battle-count-${kind}`);
-    assert.equal(badges.length,['quests','party','needs-you'].includes(kind)?1:0);
+    assert.equal(badges.length,['quests','leaderboard','party','broadcast','needs-you'].includes(kind)?1:0);
   }
 });
 
@@ -2616,4 +2616,42 @@ test("the Hub joins a companion to the one that spawned it with a dotted, beaded
   assert.ok(link && link.kids.length > 3, "the field draws the link between the two sprites");
   assert.equal(m.partyMembers().find((x: any) => x.terminal === "t8").parent, "t7:s1");
   assert.equal(m.partyMembers().find((x: any) => x.terminal === "vps/t3").parent, "vps/t1:p1", "a remote parent is keyed like its remote members");
+});
+
+test("the Hub's Broadcast panel sends one message to every companion and lists each outcome", async () => {
+  const home = mkdtempSync(join(tmpdir(), "broadcast-"));
+  setup(home, { props: { hub: true, mode: "battlefield", tab: "tbhub" }, terminals: [
+    { address: "t7", state: "live", status: "working", cwd: "/project/a", labels: { "companion.character": "soleil", "companion.spawn": "s1", "companion.project": "/project", "companion.worktree": "/project/a" } },
+    { address: "t8", state: "live", status: "idle", cwd: "/project/b", labels: { "companion.character": "mina", "companion.spawn": "s2", "companion.project": "/project", "companion.worktree": "/project/b" } },
+  ] });
+  const state = (globalThis as any).__herdr;
+  const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  const call = (el: any, name: string) => el.calls?.find(([k]: any) => k === name)?.[1]?.[0];
+  const byId = (tree: any, id: string) => find(tree, e => call(e, "id") === id)[0];
+  let tree = renderSettled(m, cx);
+  assert.equal(text(byId(tree, "battle-count-broadcast")).join(""), "2", "the bar counts the recipients");
+  call(byId(tree, "battle-broadcast"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  assert.ok(byId(tree, "broadcast-panel"), "the panel opens");
+  assert.ok(text(byId(tree, "broadcast-panel")).join(" ").includes("Soleil, Mina"));
+  m.broadcastText.set_value("  wrap up and report  ");
+  state.hcResult = { code: 0, stdout: JSON.stringify({ started: true }), stderr: "" };
+  m.broadcastText.fire("submit", cx, { shift: true }); await settle();
+  assert.equal(state.hc.filter((a: string[]) => a[0] === "send").length, 0, "Shift+Enter is a new line, not a send");
+  call(byId(tree, "broadcast-send"), "on_click")({}, cx);
+  await settle();
+  assert.deepEqual(state.hc.filter((a: string[]) => a[0] === "send"), [["send", "t7", "wrap up and report"], ["send", "t8", "wrap up and report"]], "one send per companion, trimmed");
+  assert.equal(m.broadcastText.value(), "", "the field clears when every send succeeded");
+  tree = renderSettled(m, cx);
+  assert.ok(byId(tree, "broadcast-result-t7") && byId(tree, "broadcast-result-t8"), "each recipient's outcome is listed");
+  assert.ok(text(byId(tree, "broadcast-result-t8")).join(" ").includes("sent"));
+  // a refusal on one terminal is reported and the draft is kept
+  m.broadcastText.set_value("second");
+  state.hcResult = { code: 9, stdout: "", stderr: "blocked: a dialog is open" };
+  call(byId(tree, "broadcast-send"), "on_click")({}, cx);
+  await settle();
+  tree = renderSettled(m, cx);
+  assert.equal(m.broadcastText.value(), "second");
+  assert.ok(text(byId(tree, "broadcast-result-t7")).join(" ").includes("waiting on you"));
+  m.close();
 });

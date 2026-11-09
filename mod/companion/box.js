@@ -34,6 +34,11 @@ export const COLORS = {
  * The portrait is a retained child view, so the typewriter's redraws don't
  * rebuild its paths; the box notifies it only when its portrait changes.
  */
+/** One line for a failed `hc send`: code 9 is the program waiting at a dialog, which only its terminal can answer. */
+export function describeSendFailure(r, where = "in the terminal above") {
+  return r.code === 9 ? `She's waiting on you ${where}.` : (r.stderr || r.stdout || `hc send failed (${r.code})`).trim().split("\n")[0];
+}
+
 export const PORTRAIT_INPUT = new Map();
 
 /** Child Entity.release() does not invoke View.close(); release its JS roots too. */
