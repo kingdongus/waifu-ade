@@ -905,7 +905,7 @@ test("party HUD: real status, fresh spawn-matched asks, navigation and shared vi
   assert.deepEqual(m.partyMembers().map((p: any) => [p.terminal, p.state, p.reason]), [["t7", "idle", null], ["t8", "blocked", "Bash: npm test"], ["t9", null, null], ["t10", "done", null]]);
   const renderCx = { ...cx, focus_handle() { throw new Error("Focus handles cannot be created during render"); } };
   let hud = m.partyHud(renderCx);
-  assert.ok(text(hud).includes("Status unknown"));
+  assert.ok(text(hud).includes("Unknown"));
   const byId = (id: string) => find(hud, e => e.calls?.some(([k,a]: any) => k === "id" && a[0] === id))[0];
   byId("party-t8").calls.find(([k]: any) => k === "on_click")[1][0]({}, cx);
   assert.deepEqual((globalThis as any).__herdr.ran.at(-1), ["agent.focus", { terminal: "t8" }]);
@@ -2095,6 +2095,31 @@ test("a floating window folds to its title and unfolds to the size it had; the r
   assert.equal(chatShown({ tab: "tbhub", resourceKey: "floating-chat-9" }), true);
   setFolded("floating-chat-9", true); assert.equal(chatShown({ tab: "tbhub", resourceKey: "floating-chat-9" }), false);
   setFolded("floating-chat-9", false); assert.equal(chatShown({ tab: "tbhub", resourceKey: "floating-chat-9" }), true);
+  m.close();
+});
+
+test("a chat window's title bar shows the companion's state, and news when it is folded", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-chip-"));
+  const labels = { 'companion.character': 'soleil', 'companion.agent': 'claude', 'companion.spawn': 's1', 'companion.project': '/project', 'companion.worktree': '/project' };
+  setup(home, { props: { hub: true, mode: 'battlefield', tab: 'tbhub' }, terminals: [{ address: 't7', state: 'live', cwd: '/project', labels }], agents: [{ address: 't7', status: 'working' }], focused: { tab: 'tbhub' } });
+  const state = (globalThis as any).__herdr;
+  const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  const call = (el: any, name: string) => el.calls?.find(([k]: any) => k === name)?.[1]?.[0];
+  const byId = (tree: any, id: string) => find(tree, e => call(e, "id") === id)[0];
+  let tree = renderSettled(m, cx);
+  call(byId(tree, "battle-party"), "on_click")({}, cx); tree = renderSettled(m, cx);
+  call(byId(tree, "party-t7"), "on_click")({}, cx); await settle(); tree = renderSettled(m, cx);
+  const key = m.battleChats[0].key;
+  assert.equal(text(byId(tree, `battle-status-${key}`)).join(""), "Working");
+  // folded, the chat sees nothing: a finish stays news, and the title bar says so
+  call(byId(tree, `battle-collapse-${key}`), "on_click")({}, cx);
+  state.agents[0].status = "done";
+  const statusDir = join(home, ".local/state/herdr-companion/status"); mkdirSync(statusDir, { recursive: true });
+  writeFileSync(join(statusDir, "t7.json"), JSON.stringify({ status: "done", ts: 100, spawn: "s1" }));
+  const realNow = Date.now; let now = realNow(); Date.now = () => now;
+  try { now += 2000; await m.refreshParty(cx); } finally { Date.now = realNow; } // past the status poll's cache
+  tree = renderSettled(m, cx);
+  assert.equal(text(byId(tree, `battle-status-${key}`)).join(""), "✦ New reply");
   m.close();
 });
 

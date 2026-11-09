@@ -7,7 +7,7 @@ import { div } from "gpui-kit";
 import { h_flex, v_flex, TextareaState, Textarea, Popover } from "gpui-base";
 import { terminals, agents, shared, setShared, appHome, exec, readTextFile, writeTextFile, run, notify as toast } from "herdr";
 import { refreshBoard, boardBudget } from "./quest-board.js";
-import { openBattleChat, worktreeLabel } from "./battlefield.js";
+import { openBattleChat, stateLabel, worktreeLabel } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
 import { canHaveNews, hasNews, loadSeen } from "./news.js";
 import { completions, leaderboard } from "./leaderboard.js";
@@ -439,7 +439,7 @@ export const partyMethods = {
     const card = member => {
       const ch = CHARACTERS[member.character];
       const state = member.state;
-      const label = member.news ? "New reply" : ({ working: "Working", blocked: "Needs you", done: "Done", idle: "Ready" })[state] ?? "Status unknown";
+      const label = stateLabel(member)[0].replace(/^[✦!] /, "");
       const face = ["working", "blocked", "done", "idle"].includes(state) ? state : "idle";
       const detail = (member.reason || label).replace(/\s+/g, " ");
       const childRow = childRows.find(r => r.terminal === member.terminal && r.spawn === labelOf(terminalRows.find(t => t.address === member.terminal), "companion.spawn"));

@@ -18,6 +18,13 @@ export function worktreeLabel(name) {
   return quest ? quest[1].replace(/-/g, ' ') : String(name);
 }
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
+/** A companion's state as a word and a colour: news first, then what the agent reports. */
+/** A companion's state as a word and colour: a pending prompt outranks an unseen reply. Shared by the field, the title bars and the Party HUD. */
+export function stateLabel(m) {
+  if (m.state === 'blocked') return ['! Needs you', C.gold];
+  if (m.news) return ['✦ New reply', C.news];
+  return ({ working: ['Working', C.text], done: ['Finished', C.dim], idle: ['Resting', C.dim], error: ['Error', '#ff8b83'] })[m.state] || ['Unknown', C.dim];
+}
 export function groupBattlefields(members) {
   const projects = new Map();
   for (const m of [...members].sort((a,b)=>a.project.localeCompare(b.project)||a.worktree.localeCompare(b.worktree)||a.terminal.localeCompare(b.terminal))) {
@@ -296,6 +303,7 @@ export function battlefieldView(owner,cx,Companion) {
     const collapsed=Boolean(original.collapsed),foldedH=TITLE_H+4;
     const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
     const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||worktreeLabel(basename(w.member.worktree))} · ${w.member.terminal}`:ch.name;
+    const live=w.member?members.find(m=>sessionKey(m)===sessionKey(w.member)):null; // the companion's state now, for the title bar
     let body=null;
     if(collapsed) { /* folded: nothing to build */ }
     else if(w.kind) {
@@ -354,6 +362,7 @@ export function battlefieldView(owner,cx,Companion) {
         .when(Boolean(w.member),el=>el.child(div().id(`battle-face-${w.key}`).relative().flex_none().w(32).h(32)
           .child(portraitElement(`battle-portrait-${w.key}`,w.member.character,'idle',true,true))))
         .child(div().flex_1().min_w(0).whitespace_nowrap().overflow_hidden().tooltip(w.member?`${ch.name} · ${w.member.project} · ${w.member.worktree}`:title).text_size(13).text_color(ch.plate).child(title))
+        .when(Boolean(live),el=>{const [word,color]=stateLabel(live);return el.child(div().id(`battle-status-${w.key}`).flex_none().px(6).py(1).rounded(4).border(1).border_color(color).text_size(11).text_color(color).child(word));})
         .when(Boolean(w.member),el=>el.child(button(`battle-tab-${w.key}`,'Open in tab',cx=>cx.spawn(cx=>owner.openView(['chat',w.member.terminal,w.member.spawn],cx))).on_mouse_down('left',(_e,cx)=>cx.stop_propagation())))
         .child(button(`battle-collapse-${w.key}`,collapsed?'+':'−',cx=>{original.collapsed=!original.collapsed;setFolded(w.resourceKey,original.collapsed);cx.notify();})
           .accessibility_label(collapsed?'Expand window':'Collapse window to its title').tooltip(collapsed?'Expand':'Collapse')
@@ -456,7 +465,7 @@ function battlefieldFields(owner,cx,Companion){
       const arenaWidth=clearing.r*2,arenaHeight=arenaWidth;
       const actors=div().id(`walking-camp-${camp.path}`).relative().w(u(arenaWidth)).h(u(arenaHeight)).flex_none().rounded_full();
       for(const m of [...camp.members].sort((a,b)=>Number(sessionKey(a)===owner.battleSpriteDrag?.key)-Number(sessionKey(b)===owner.battleSpriteDrag?.key))) {
-        const ch=CHARACTERS[m.character],status=m.news?'✦ New reply':({working:'Working',blocked:'! Needs you',idle:'Resting',done:'Finished',error:'Error'})[m.state]||'Unknown';
+        const ch=CHARACTERS[m.character],[status,statusColor]=stateLabel(m);
         const focus=owner.partyFocus.get(m.terminal),key=sessionKey(m);liveKeys.add(key);
         if(!owner.battleWalkers.has(key)){
           let seed=1;for(const c of key)seed=(Math.imul(seed,31)+c.charCodeAt(0))>>>0;
@@ -500,7 +509,7 @@ function battlefieldFields(owner,cx,Companion){
         labels.push(div().id(`actor-label-anchor-${key}`).absolute().left(u(worldX)).top(u(worldY)).w(u(112)).h(u(112))
           .child(v_flex().id(`actor-label-${key}`).absolute().left(u(0)).top(u(74)).w(u(112)).items_center().gap(u(2))
             .child(div().max_w(u(112)).text_size(u(11)).text_color(ch.plate).truncate().bg(C.bg).child(ch.name))
-            .child(div().text_size(u(10)).bg(C.bg).text_color(m.state==='blocked'?C.gold:m.news?C.news:C.dim).child(`${status} · ${m.terminal}`))));
+            .child(div().text_size(u(10)).bg(C.bg).text_color(statusColor).child(`${status} · ${m.terminal}`))));
         actors.child(actor);
       }
       field.child(div().id(`clearing-${camp.path}`).absolute().left(u(clearing.x-clearing.r)).top(u(clearing.y-clearing.r)).w(u(arenaWidth)).h(u(arenaHeight))
