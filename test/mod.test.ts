@@ -1760,7 +1760,7 @@ test('companions glow when hovered and have no tooltip; chat headers identify th
     assert.ok(find(button,e=>e.kind==='image'&&e.arg.includes('icons/menu/')).length);
     assert.ok(call(button,'accessibility_label'));assert.ok(call(button,'tooltip'));
     const badges=find(button,e=>call(e,'id')===`battle-count-${kind}`);
-    assert.equal(badges.length,['quests','party','broadcast','needs-you'].includes(kind)?1:0);
+    assert.equal(badges.length,['quests','party','needs-you'].includes(kind)?1:0);
   }
 });
 
@@ -2625,43 +2625,61 @@ test("the Hub joins a companion to the one that spawned it with a dotted, beaded
   assert.equal(m.partyMembers().find((x: any) => x.terminal === "vps/t3").parent, "vps/t1:p1", "a remote parent is keyed like its remote members");
 });
 
-test("the Hub's Broadcast panel sends one message to every companion and lists each outcome", async () => {
+test("the Hub's Broadcast pop-up reaches top-level companions, lists them on request, and can include everyone", async () => {
   const home = mkdtempSync(join(tmpdir(), "broadcast-"));
   setup(home, { props: { hub: true, mode: "battlefield", tab: "tbhub" }, terminals: [
     { address: "t7", state: "live", status: "working", cwd: "/project/a", labels: { "companion.character": "soleil", "companion.spawn": "s1", "companion.project": "/project", "companion.worktree": "/project/a" } },
     { address: "t8", state: "live", status: "idle", cwd: "/project/b", labels: { "companion.character": "mina", "companion.spawn": "s2", "companion.project": "/project", "companion.worktree": "/project/b" } },
+    { address: "t9", state: "live", status: "idle", cwd: "/project/b", labels: { "companion.character": "pepe", "companion.spawn": "s3", "companion.project": "/project", "companion.worktree": "/project/b", "companion.parent": "t7:s1" } },
   ] });
   const state = (globalThis as any).__herdr;
   const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
   const call = (el: any, name: string) => el.calls?.find(([k]: any) => k === name)?.[1]?.[0];
   const byId = (tree: any, id: string) => find(tree, e => call(e, "id") === id)[0];
   let tree = renderSettled(m, cx);
-  assert.equal(text(byId(tree, "battle-count-broadcast")).join(""), "2", "the bar counts the recipients");
+  assert.equal(byId(tree, "battle-count-broadcast"), undefined, "no count on the button");
   call(byId(tree, "battle-broadcast"), "on_click")({}, cx);
   tree = renderSettled(m, cx);
-  assert.ok(byId(tree, "broadcast-panel"), "the panel opens");
-  assert.ok(text(byId(tree, "broadcast-panel")).join(" ").includes("Soleil, Mina"));
+  const panel = m.battlePanels.find((w: any) => w.kind === "broadcast");
+  assert.ok(panel.w < 500 && panel.h < 400, "a small pop-up");
+  assert.ok(byId(tree, "broadcast-panel"));
+  assert.equal(text(byId(tree, "broadcast-count")).join(""), "Reaches 2 companions", "Pepe was spawned by Soleil, who relays");
+  assert.equal(byId(tree, "broadcast-receivers"), undefined, "the list is folded by default");
+  call(byId(tree, "broadcast-show"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  const who = text(byId(tree, "broadcast-receivers")).join(" ");
+  assert.ok(who.includes("Soleil") && who.includes("Mina") && !who.includes("Pepe") && who.includes("project") && who.includes("t8"), who);
   m.broadcastText.set_value("  wrap up and report  ");
   state.hcResult = { code: 0, stdout: JSON.stringify({ started: true }), stderr: "" };
   m.broadcastText.fire("submit", cx, { shift: true }); await settle();
   assert.equal(state.hc.filter((a: string[]) => a[0] === "send").length, 0, "Shift+Enter is a new line, not a send");
   call(byId(tree, "broadcast-send"), "on_click")({}, cx);
   await settle();
-  assert.deepEqual(state.hc.filter((a: string[]) => a[0] === "send"), [["send", "t7", "wrap up and report"], ["send", "t8", "wrap up and report"]], "one send per companion, trimmed");
+  assert.deepEqual(state.hc.filter((a: string[]) => a[0] === "send"), [["send", "t7", "wrap up and report"], ["send", "t8", "wrap up and report"]], "top-level companions only, trimmed");
   assert.equal(m.broadcastText.value(), "", "the field clears when every send succeeded");
   tree = renderSettled(m, cx);
-  assert.ok(byId(tree, "broadcast-result-t7") && byId(tree, "broadcast-result-t8"), "each recipient's outcome is listed");
-  assert.ok(text(byId(tree, "broadcast-result-t8")).join(" ").includes("sent"));
-  // a refusal on one terminal is reported and the draft is kept
+  assert.ok(byId(tree, "broadcast-result-t7") && byId(tree, "broadcast-result-t8") && !byId(tree, "broadcast-result-t9"));
+  assert.equal(byId(tree, "broadcast-receivers"), undefined, "the outcome list takes the receiver list's room");
+  assert.ok(byId(tree, "broadcast-everyone").calls.some(([k]: any) => k === "on_key_down"), "the check box answers the keyboard too");
+  // everyone: the checkbox brings Pepe in
+  const box = byId(tree, "broadcast-everyone");
+  assert.equal(call(box, "role"), "check_box"); assert.equal(call(box, "checked"), false);
+  call(box, "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  assert.equal(call(byId(tree, "broadcast-everyone"), "checked"), true);
+  assert.equal(text(byId(tree, "broadcast-count")).join(""), "Reaches 3 companions");
+  state.hc.length = 0;
   m.broadcastText.set_value("second");
   state.hcResult = { code: 9, stdout: "", stderr: "blocked: a dialog is open" };
   call(byId(tree, "broadcast-send"), "on_click")({}, cx);
   await settle();
+  assert.deepEqual(state.hc.filter((a: string[]) => a[0] === "send").map((a: string[]) => a[1]), ["t7", "t8", "t9"]);
   tree = renderSettled(m, cx);
-  assert.equal(m.broadcastText.value(), "second");
-  assert.ok(text(byId(tree, "broadcast-result-t7")).join(" ").includes("waiting on you"));
+  assert.equal(m.broadcastText.value(), "second", "a refusal keeps the draft");
+  assert.ok(text(byId(tree, "broadcast-result-t9")).join(" ").includes("waiting on you"));
   m.close();
 });
+
 
 test('a blocked companion stops wandering, hops in place and wears a red outline; a held one glows',async()=>{
   const home=mkdtempSync(join(tmpdir(),'blocked-hop-'));

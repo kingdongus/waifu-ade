@@ -231,11 +231,19 @@ export function release(terminal: string, h = new Herdr()): string[] {
 }
 
 export interface BroadcastResult { terminal: string; character: string; ok: boolean; started: boolean | null; error?: string }
-/** The same message to every live companion, one `hc send` each; a failure on one terminal does not stop the others. */
-export function broadcast(text: string, h = new Herdr()): BroadcastResult[] {
+/** Companions nobody on the field spawned: a parent is expected to relay to its own. */
+export function topLevel(terminals: HcTerminal[]): HcTerminal[] {
+  const live = liveCompanions(terminals), key = (t: HcTerminal) => `${t.address}:${t.labels[LABEL.spawn] ?? ""}`, keys = new Set(live.map(key));
+  // The label names the parent as its own machine does; a remote companion's parent lives on the same host (as party.js keys it).
+  const parentOf = (t: HcTerminal) => { const p = t.labels[LABEL.parent]; return p ? (t.address.includes("/") ? `${t.address.split("/")[0]}/` : "") + p : ""; };
+  return live.filter((t) => { const p = parentOf(t); return !p || p === key(t) || !keys.has(p); });
+}
+/** The same message to the live companions (top-level ones unless `everyone`), one `hc send` each; a failure on one terminal does not stop the others. */
+export function broadcast(text: string, h = new Herdr(), { everyone = false } = {}): BroadcastResult[] {
   const message = text.trim();
   if (!message) throw new Error("Nothing to send.");
-  return liveCompanions(h.terminals()).map((t) => {
+  const terminals = h.terminals();
+  return (everyone ? liveCompanions(terminals) : topLevel(terminals)).map((t) => {
     const base = { terminal: t.address, character: t.labels[LABEL.character] };
     try { const r = h.send(t.address, message); return { ...base, ok: true, started: r.started }; }
     catch (e) { return { ...base, ok: false, started: null, error: (e as Error).message }; }

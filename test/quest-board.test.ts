@@ -219,5 +219,6 @@ test("a quest accepted as Random picks a character absent from its project; a na
   assert.equal(questCharacter(q.id, "mina", live(cast)), "mina", "a named character is not second-guessed");
   const free = chooseCharacter([], {}).id;
   assert.ok(ROSTER.some(c => c.id === free));
-  assert.ok(ROSTER.some(c => c.id === questCharacter(q.id, "random", new Herdr(() => ({ code: 1, stdout: "", stderr: "core down" })))), "no listing: still a fair pick");
+  const blind = questCharacter(q.id, "random", new Herdr(() => ({ code: 1, stdout: "", stderr: "core down" })));
+  assert.ok(ROSTER.some(c => c.id === blind), `no listing: still a fair pick, got ${JSON.stringify(blind)}`);
 });

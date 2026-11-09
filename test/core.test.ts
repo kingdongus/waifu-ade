@@ -823,13 +823,18 @@ test("broadcast sends one message to every live companion and reports each outco
       { address: "t3", state: "finished", labels: { "companion.character": "pepe", "companion.spawn": "c" } },
       { address: "t4", state: "live", labels: {} },
       { address: "vps/t5", state: "live", labels: { "companion.character": "rosalie", "companion.spawn": "d" } },
+      { address: "t6", state: "live", labels: { "companion.character": "miso", "companion.spawn": "e", "companion.parent": "t1:a" } },
+      { address: "t7", state: "live", labels: { "companion.character": "mimi", "companion.spawn": "f", "companion.parent": "t8:gone" } },
+      { address: "vps/t8", state: "live", labels: { "companion.character": "pepe", "companion.spawn": "g", "companion.parent": "t5:d" } },
     ] }), stderr: "" };
     if (cmd === "hc" && args[0] === "send") { sent.push(args); return args.includes("t2") ? { code: 9, stdout: JSON.stringify({ error: { kind: "blocked", message: "a dialog is open" } }), stderr: "" } : { code: 0, stdout: JSON.stringify({ started: args.includes("vps/t5") ? false : true, status: "idle", turn: 1 }), stderr: "" }; }
     return { code: 0, stdout: "{}", stderr: "" };
   });
   const results = broadcast("  stand by for a merge  ", h);
-  assert.deepEqual(sent.map((a) => a.slice(2)), [["t1", "stand by for a merge"], ["t2", "stand by for a merge"], ["vps/t5", "stand by for a merge"]], "live companions only, local and remote, trimmed; never --force");
-  assert.deepEqual(results.map((r) => [r.terminal, r.character, r.ok, r.started]), [["t1", "soleil", true, true], ["t2", "mina", false, null], ["vps/t5", "rosalie", true, false]]);
+  assert.deepEqual(sent.map((a) => a.slice(2)), [["t1", "stand by for a merge"], ["t2", "stand by for a merge"], ["vps/t5", "stand by for a merge"], ["t7", "stand by for a merge"]], "live top-level companions, local and remote, trimmed; never --force. t6 was spawned by t1, which relays; t7's parent is gone; vps/t8 was spawned by vps/t5 (its label names t5 as that host does)");
+  assert.deepEqual(results.map((r) => [r.terminal, r.character, r.ok, r.started]), [["t1", "soleil", true, true], ["t2", "mina", false, null], ["vps/t5", "rosalie", true, false], ["t7", "mimi", true, true]]);
+  sent.length = 0;
+  assert.deepEqual(broadcast("all hands", h, { everyone: true }).map((r) => r.terminal), ["t1", "t2", "vps/t5", "t6", "t7", "vps/t8"], "--all: the spawned ones too");
   assert.match(results[1].error ?? "", /dialog is open/);
   assert.throws(() => broadcast("   ", h), /Nothing to send/);
 });

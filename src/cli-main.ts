@@ -28,7 +28,7 @@ const HELP = `waifu — anime companions for coding agents in Herdr
   waifu release <terminal>         free a character and close their dialogue box
   waifu peers [--project] [--terminal ADDRESS]  live companions sharing your worktree (JSON)
   waifu ls                         live companions
-  waifu broadcast <text> [--json]  one message to every live companion, as from you
+  waifu broadcast <text> [--all] [--json]  one message to every top-level companion (--all: everyone), as from you
   waifu roster                     the characters
   waifu persona <id>               print a character's persona prompt
   waifu say <terminal> <text>      put a line in a dialogue box (testing)
@@ -52,7 +52,7 @@ function flags(args: string[]): { pos: string[]; opt: Record<string, string | tr
     if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=", 2);
       if (v !== undefined) opt[k] = v;
-      else if (["new-space", "no-worktree", "no-bin", "json", "help", "dry-run", "project"].includes(k)) opt[k] = true;
+      else if (["new-space", "no-worktree", "no-bin", "json", "help", "dry-run", "project", "all"].includes(k)) opt[k] = true;
       else opt[k] = main[++i] ?? "";
     } else pos.push(a);
   }
@@ -169,8 +169,8 @@ export function main(argv: string[]): number {
       return 0;
     }
     case "broadcast": {
-      if (!pos.length) { console.error("usage: waifu broadcast <text> [--json]"); return 2; }
-      const results = broadcast(pos.join(" "));
+      if (!pos.length) { console.error("usage: waifu broadcast <text> [--all] [--json]"); return 2; }
+      const results = broadcast(pos.join(" "), undefined, { everyone: Boolean(opt.all) });
       if (opt.json) console.log(JSON.stringify(results));
       else if (!results.length) console.log("No companions running.");
       else console.log(table(results.map((r) => [r.terminal, r.character, r.ok ? (r.started === false ? "queued" : "sent") : `failed: ${r.error}`]), ["TERMINAL", "CHARACTER", "RESULT"]));

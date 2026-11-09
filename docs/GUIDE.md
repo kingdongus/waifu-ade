@@ -447,12 +447,17 @@ after its card is dismissed from the board. A quest's worktree is named
 
 ### Broadcast
 
-**Broadcast** in the Hub's bottom bar sends one message to every companion on
-the field at once, as a message from you (Enter sends, Shift+Enter breaks a
-line). A companion that is working takes it up in its turn, as a queued
-message. The panel lists each recipient's outcome until the next broadcast.
-From a shell, `waifu broadcast "text"` does the same and prints a line per
-companion (`--json` for scripts; exit 1 if any send failed).
+**Broadcast** in the Hub's bottom bar is a small pop-up: a message field, a
+line saying how many companions it reaches, and "show who" to list them with
+their project and worktree. Enter sends (Shift+Enter breaks a line), as a
+message from you. By default it reaches the top-level companions only, those
+nobody on the field spawned; a companion that spawned others is expected to
+relay to them. Tick "Everyone" to include the companions spawned by other
+companions too. A companion that is working takes the message up in its
+turn, as a queued message, and the pop-up lists each recipient's outcome
+until the next broadcast. From a shell, `waifu broadcast "text"` does the
+same (`--all` for everyone, `--json` for scripts; exit 1 if any send
+failed).
 
 ### Shared quest board
 
