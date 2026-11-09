@@ -1959,6 +1959,23 @@ test('hub pencil opens a compact rename editor that dismisses outside',async()=>
   call(popover,'on_open_change')(false,cx);assert.equal(m.worktreeEditor,null);
 });
 
+test('the main checkout wears a green pill on its island; worktrees keep the ground colour',async()=>{
+  const home=mkdtempSync(join(tmpdir(),'main-pill-'));
+  const labels=(worktree:string,character:string)=>({'companion.character':character,'companion.agent':'claude','companion.spawn':'s-'+character,'companion.project':'/project','companion.worktree':worktree});
+  setup(home,{props:{hub:true,mode:'battlefield'},terminals:[{address:'t7',state:'live',cwd:'/project/wt',labels:labels('/project/wt','mina')},{address:'t8',state:'live',cwd:'/project',labels:labels('/project','soleil')}]});
+  const Mod=await loadMod(),m=new Mod(),{cx,settle}=fakeCx();m.init({},cx);await settle();
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  const tree=renderSettled(m,cx),byId=(id:string)=>find(tree,e=>call(e,'id')===id)[0];
+  const {biomeFor}=await loadMod('islands.js');
+  assert.equal(call(byId('battle-heading-/project'),'bg'),'#17352a');
+  assert.equal(call(byId('battle-heading-/project'),'border_color'),'#5fcf85');
+  assert.equal(call(byId('battle-worktree-name-/project'),'text_color'),'#a9f0c1');
+  assert.equal(call(byId('battle-heading-/project/wt'),'bg'),biomeFor('/project').ground,'a worktree keeps the ground colour');
+  assert.equal(call(byId('battle-heading-/project/wt'),'border_color'),undefined);
+  assert.equal(call(byId('battle-worktree-name-/project/wt'),'text_color'),'#d9bd7a');
+  m.close();
+});
+
 test('Party uses one anchored rename popover, dismisses outside or Escape, and saves with Enter',async()=>{
   const home=mkdtempSync(join(tmpdir(),'party-rename-'));
   setup(home,{props:{hub:true,mode:'battlefield'},terminals:[{address:'t7',state:'live',cwd:'/project/wt',labels:{'companion.character':'mina','companion.agent':'codex','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project/wt'}}]});

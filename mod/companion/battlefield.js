@@ -8,7 +8,7 @@ import { boardView } from "./quest-board.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
-const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999"};
+const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
 export function groupBattlefields(members) {
@@ -405,13 +405,15 @@ function battlefieldFields(owner,cx,Companion){
     for(const clearing of terrain.camps) {
       const camp=group.camps.find(c=>c.path===clearing.path);
       const source=camp.members.find(m=>!m.terminal.includes('/') && ['claude','codex'].includes(labelOf(terminalById.get(m.terminal),'companion.agent')));
-      const nuke=(_e,cx)=>{cx.stop_propagation();if(source && camp.path!==group.project){owner.editWorktree(source,'delete',cx);owner.battleDirty=true;}};
+      const main=camp.path===group.project; // the main checkout wears a green pill and cannot be nuked; worktrees take the ground colour
+      const nuke=(_e,cx)=>{cx.stop_propagation();if(source && !main){owner.editWorktree(source,'delete',cx);owner.battleDirty=true;}};
       const nukeFocus=owner.worktreeActionFocus.get(`battle-nuke:${camp.path}`);
       const addState=shared(`companion.add:${camp.path}`)||{},addFocus=owner.worktreeActionFocus.get(`battle-add:${camp.path}`);
       const add=(_e,cx)=>{cx.stop_propagation();if(source&&!shared(`companion.add:${camp.path}`)?.busy)cx.spawn(cx=>owner.addCompanion(camp.path,source.terminal,cx));};
-      const heading=h_flex().on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).absolute().left(u(clearing.r*.175)).top(u(-14)).w(u(clearing.r*1.65)).min_w(u(0)).gap(u(6)).items_center().px(u(6)).rounded_full().bg(biome.ground)
-        .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*1.65-(source?127:59)))).text_size(u(12)).text_color(C.gold).truncate()
-          .tooltip(camp.path)
+      const heading=h_flex().id(`battle-heading-${camp.path}`).on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).absolute().left(u(clearing.r*.175)).top(u(-14)).w(u(clearing.r*1.65)).min_w(u(0)).gap(u(6)).items_center().px(u(6)).rounded_full()
+        .bg(main?C.mainBg:biome.ground).when(main,el=>el.border(u(1)).border_color(C.main))
+        .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*1.65-(source?127:59)-(main?2:0)))).text_size(u(12)).text_color(main?C.mainText:C.gold).truncate()
+          .tooltip(main?`${camp.path} · main checkout`:camp.path)
           .child(`⌂ ${camp.name}`))
         .child(div().flex_none().w(u(1)).h(u(14)).bg(C.edge))
         .when(Boolean(source),el=>el.child(owner.worktreeRename(source,{prefix:'battle',scale:s})))
@@ -421,8 +423,8 @@ function battlefieldFields(owner,cx,Companion){
           .when(Boolean(addFocus),el=>el.track_focus(addFocus).tab_stop(true)).on_click(add)
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')add(e,cx);}).child(addState.busy?'…':'+'))
         .when(Boolean(source),el=>el.child(div().id(`battle-nuke-${camp.path}`).flex_none().w(u(28)).h(u(26)).flex().items_center().justify_center().text_size(u(20))
-          .text_color(camp.path===group.project?C.dim:'#ff8b83').cursor_pointer().role('button').accessibility_label(`Delete worktree ${camp.name}`)
-          .tooltip(camp.path===group.project?'The main checkout is protected':'Delete this worktree, branch and companions…')
+          .text_color(main?C.dim:'#ff8b83').cursor_pointer().role('button').accessibility_label(`Delete worktree ${camp.name}`)
+          .tooltip(main?'The main checkout is protected':'Delete this worktree, branch and companions…')
           .when(Boolean(nukeFocus),el=>el.track_focus(nukeFocus).tab_stop(true)).on_click(nuke)
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')nuke(e,cx);}).child('☢')));
       const arenaWidth=clearing.r*2,arenaHeight=arenaWidth;
