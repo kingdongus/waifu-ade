@@ -2,4 +2,13 @@
 # waifu CLI shim: runs src/cli.ts with Node 24+ (native TypeScript).
 self=$(readlink -f "$0" 2>/dev/null || echo "$0")
 root=$(cd "$(dirname "$self")/.." && pwd)
+runtime_file="${HERDR_APP_HOME:-$HOME/.config/herdr-app}/helpers/companion-runtime"
+if [ -r "$runtime_file" ]; then
+  IFS= read -r companion_node < "$runtime_file"
+  if [ -f "$companion_node" ] && [ -x "$companion_node" ]; then
+    PATH="$(dirname "$companion_node"):$PATH"
+    export PATH
+    exec "$companion_node" --disable-warning=ExperimentalWarning "$root/src/cli.ts" "$@"
+  fi
+fi
 exec node --disable-warning=ExperimentalWarning "$root/src/cli.ts" "$@"

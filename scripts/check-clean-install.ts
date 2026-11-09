@@ -21,6 +21,7 @@ const app=process.env.HERDR_APP_HOME, home=process.env.HOME;
 install();assert.ok(modIsCurrent());
 assert.equal(realpathSync(join(home,'.local/bin/waifu')),realpathSync(${JSON.stringify(join(checkout,'bin/waifu'))}));
 assert.ok(existsSync(join(app,'helpers/companion-worktree-admin')));
+assert.equal(readFileSync(join(app,'helpers/companion-runtime'),'utf8').trim(),process.execPath);
 if(process.platform==='darwin')assert.ok(existsSync(join(app,'helpers/companion-clipboard')));
 const instructions=join(app,'companion/instructions.md');writeFileSync(instructions,'Keep this instruction.');
 install();assert.ok(modIsCurrent());assert.equal(readFileSync(instructions,'utf8'),'Keep this instruction.');

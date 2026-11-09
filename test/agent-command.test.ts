@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -22,4 +22,13 @@ test('agent launch pins the calling shell executable and Node despite a stale co
     assert.deepEqual(agentCommand(name),[program],'native Claude binaries launch directly');
     assert.throws(()=>agentCommand('companion-does-not-exist'),/not on PATH/);
   } finally {process.env.PATH=previous;}
+});
+
+test('installed waifu works inside an existing agent with a broken Node on PATH',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'companion-cli-runtime-')),app=join(dir,'app'),bin=join(dir,'bin');
+  mkdirSync(join(app,'helpers'),{recursive:true});mkdirSync(bin);
+  writeFileSync(join(bin,'node'),'#!/bin/sh\necho broken-node >&2\nexit 91\n',{mode:0o755});
+  writeFileSync(join(app,'helpers/companion-runtime'),process.execPath+'\n');
+  const r=spawnSync(join(import.meta.dirname,'../bin/waifu'),['roster'],{encoding:'utf8',env:{...process.env,HERDR_APP_HOME:app,PATH:`${bin}:/usr/bin:/bin`}});
+  assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/Boggi/);assert.doesNotMatch(r.stderr,/broken-node/);
 });

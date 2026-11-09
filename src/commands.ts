@@ -339,6 +339,9 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   }
   const observerDir = join(appHome(), "helpers");
   mkdirSync(observerDir, { recursive: true });
+  // Child agent shells may inherit the core's stale PATH. The waifu shim can
+  // use this same known-working runtime without restarting any live session.
+  writeFileSync(join(observerDir,"companion-runtime"),process.execPath+"\n",{mode:0o600});
   const observer = join(observerDir, "companion-subagents");
   // Replace the tap subcommand with the read-only observer.
   writeFileSync(observer, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "subagents"].map(shellQuote).join(" ") + "\n", { mode: 0o700 });
