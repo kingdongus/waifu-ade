@@ -264,7 +264,8 @@ export function listRows(h = new Herdr()): string[][] {
 
 // ---- install / doctor
 
-const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js"];
+/** Every script the mod loads. A test checks the folder against it: a missing one breaks the mod's reload in Herdr. */
+export const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js", "news.js"];
 
 /** Every file the installed mod needs, relative to mod/companion: its code, portraits and fonts. */
 export function modFiles(): string[] {

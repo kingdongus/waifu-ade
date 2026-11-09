@@ -242,10 +242,11 @@ export default class Companion extends View {
       }
     });
     this.dataTimer = cx.timer.every(2000, (cx) => {
-      if (this.renderFailure) {
-        const failure = this.renderFailure; this.renderFailure = null;
+      for (const [field, file] of [["renderFailure", "render-error.json"], ["reloadFailure", "reload-error.json"]]) {
+        if (!this[field]) continue;
+        const failure = this[field]; this[field] = null;
         cx.spawn(async () => {
-          const path = `${this.stateDir()}/render-error.json`;
+          const path = `${this.stateDir()}/${file}`;
           try { const previous = await readTextFile(path).catch(() => null); await writeTextFile(path, JSON.stringify(failure), previous); } catch {}
         });
       }
@@ -295,7 +296,10 @@ export default class Companion extends View {
         await this.loadTranscript(cx,first);
       } while(this.reloadQueued&&!this.closing);
     })();
-    try { await this.reloadJob; } finally { this.reloadJob=null; }
+    // A failing load must not end the watch loop or the backstop: record it (the 2 s tick writes it out) and try again on the next change.
+    try { await this.reloadJob; }
+    catch (e) { this.reloadFailure = { ts: Date.now(), terminal: this.contextProps()?.terminal, spawn: this.contextProps()?.spawn, message: String(e?.message ?? e), stack: String(e?.stack ?? "").slice(0, 2000) }; }
+    finally { this.reloadJob=null; }
   }
 
   async loadTranscript(cx, initial) {

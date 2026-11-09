@@ -17,6 +17,7 @@
 - Checkouts flagged bare (`core.bare`) keep their project for the Hub and worktree creation.
 - The main checkout's island heading is a green pill.
 - Companions with a reply you have not seen say "New reply" in the Hub and the Party HUD.
+- A chat whose log reload fails keeps retrying and records the failure in `reload-error.json`; the installer ships every mod script.
 - Renaming a worktree is one row: the name field with a save button beside it. Spaces type as dashes instead of folding the group.
 - Cached scenery, coordinated polling, linear text wrapping, and floating-chat cleanup.
 - A two-axis Hub camera, world zoom and Fit, with quiet layered parallax and saved reduced motion.

@@ -4,7 +4,7 @@ import { QUEST_INSTRUCTIONS } from "../src/quest-instructions.ts";
 
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,7 +13,7 @@ import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
 import { codex, findRollout, turnContent } from "../src/adapters/codex.ts";
-import { dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
+import { MOD_CODE, dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
 import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
 import { ROSTER } from "../src/roster/characters.ts";
@@ -627,4 +627,9 @@ test("dismiss succeeds when Herdr auto-closes both panes while stopping the agen
   const h:any = {terminal:()=>({state,labels:{'companion.character':'mina','companion.spawn':'s1'}}),paneOf:()=>({pane:'terminal7'}),stop:()=>{state='finished';},label:()=>{},do:(_cmd:string,args:any)=>{throw new HerdrError('herdr-app do pane.close: no pane '+JSON.stringify(args.pane));}};
   assert.deepEqual(dismiss('t7','s1',h).warnings,[]);
   assert.equal(readSpawn('t7'),null);
+});
+
+test("the installer ships every script in the mod folder", () => {
+  const folder = join(import.meta.dirname, "../mod/companion");
+  for (const f of readdirSync(folder).filter((n) => n.endsWith(".js") || n === "mod.json")) assert.ok(MOD_CODE.includes(f), `${f} is not in MOD_CODE: Herdr could not reload the mod`);
 });
