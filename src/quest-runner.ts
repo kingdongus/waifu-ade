@@ -1,3 +1,4 @@
+import { castOf, chooseCharacter, type CastMember } from "./cast.ts";
 import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -38,8 +39,15 @@ export function postFromSession(title: string, summary: string, details: string,
   if (!workspace.project || !workspace.worktree) throw new Error("Quest worktrees require a Git project.");
   return postQuest({ title, summary, details, ...estimates, project: workspace.project, agent: rec.agent, author: rec.character, parent: { terminal, spawn: rec.spawn } });
 }
-export function acceptQuest(id: string, revision: number, character = "random") {
-  const q = reserveQuest(id, revision, character), a = attempt(q)!;
+/** "random" means semi-random: a character free everywhere, else free in the quest's project (see cast.ts). */
+export function questCharacter(id: string, requested = "random", h = new Herdr()): string {
+  if (requested !== "random") return requested;
+  let cast: CastMember[] = [];
+  try { cast = castOf(h.terminals()); } catch { /* no listing: anyone free everywhere is still a fair pick */ }
+  return chooseCharacter(cast, { project: questById(id).project }).id;
+}
+export function acceptQuest(id: string, revision: number, character = "random", h = new Herdr()) {
+  const q = reserveQuest(id, revision, questCharacter(id, character, h)), a = attempt(q)!;
   try {
     const child = spawnProcess(prefix()[0], [...prefix().slice(1), "perform", id, a.id], { detached: true, stdio: "ignore" });
     child.on("error", e => failQuest(id, a.id, `Could not start quest launcher: ${e.message}`)); child.unref();

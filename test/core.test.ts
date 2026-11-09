@@ -13,7 +13,8 @@ import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
 import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
-import { MOD_CODE, broadcast, dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
+import { MOD_CODE, broadcast, dismiss, addProjectWorktree, addToWorktree, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
+import { castOf, chooseCharacter } from "../src/cast.ts";
 import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
 import { ROSTER } from "../src/roster/characters.ts";
@@ -44,13 +45,29 @@ test("roster: ids are unique and every persona ends with the voice-only clause",
   }
 });
 
-test("pickCharacter: next free in roster order, wraps to the least used", () => {
-  assert.equal(pickCharacter([]).id, "soleil");
-  assert.equal(pickCharacter(["soleil"]).id, "mina");
-  assert.equal(pickCharacter(["soleil", "mina"]).id, "the-archivist");
-  assert.equal(pickCharacter(ROSTER.map((c) => c.id)).id, "soleil");
-  assert.equal(pickCharacter(["soleil", ...ROSTER.map((c) => c.id)]).id, "mina");
-  assert.equal(pickCharacter([], "mimi").id, "mimi");
+test("character choice: free everywhere, else free in the project, else free in the worktree, else anyone; a draw, not the next in line", () => {
+  const first = () => 0, last = (n: number) => n - 1, ids = ROSTER.map((c) => c.id);
+  assert.equal(chooseCharacter([], {}, first).id, ids[0]); assert.equal(chooseCharacter([], {}, last).id, ids.at(-1));
+  const everywhere = ids.slice(1).map((character, i) => ({ character, project: i % 2 ? "/a" : "/b", worktree: `/w${i}` }));
+  assert.equal(chooseCharacter(everywhere, { project: "/a", worktree: "/a/main" }, last).id, ids[0], "the one character nobody plays, wherever they are");
+  const allBusy = ids.map((character, i) => ({ character, project: i === 0 ? "/a" : "/b", worktree: i === 0 ? "/a/main" : "/b/main" }));
+  assert.equal(chooseCharacter(allBusy, { project: "/a", worktree: "/a/main" }, first).id, ids[1], "everyone is on stage: one absent from this project");
+  const inProject = ids.map((character, i) => ({ character, project: "/a", worktree: i === 0 ? "/a/main" : "/a/other" }));
+  assert.equal(chooseCharacter(inProject, { project: "/a", worktree: "/a/main" }, first).id, ids[1], "everyone is in the project: one absent from this worktree");
+  const sub = ids.map((character, i) => ({ character, worktree: i === 0 ? "/a/main" : "/a/other/packages/api" }));
+  assert.equal(chooseCharacter(sub, { project: "/a", worktree: "/a/other" }, first).id, ids[0], "a subfolder of the worktree counts as the worktree, labels or not");
+  const remote = [...ids.slice(1).map((character) => ({ character, project: "/a", worktree: "/a/main" })), { character: ids[0], project: "/a", worktree: "/a/main", remote: true }];
+  assert.equal(chooseCharacter(remote, { project: "/a", worktree: "/a/main" }, first).id, ids[0], "a remote companion's paths are another machine's: busy everywhere, but not in this project");
+  const inWorktree = ids.map((character) => ({ character, project: "/a", worktree: "/a/main" }));
+  assert.equal(chooseCharacter(inWorktree, { project: "/a", worktree: "/a/main" }, last).id, ids.at(-1), "everyone is here: anyone");
+  const seen = new Set(Array.from({ length: 300 }, () => chooseCharacter(everywhere.slice(4), {}).id));
+  assert.ok(seen.size > 1, "a random draw over the free pool, never the first free");
+  assert.deepEqual(castOf([
+    { address: "t1", state: "live", labels: { "companion.character": "mina", "companion.project": "/p", "companion.worktree": "/p/w" } },
+    { address: "t2", state: "finished", labels: { "companion.character": "pepe" } },
+    { address: "vps/t3", state: "live", cwd: "/r", labels: { "companion.character": "miso" } },
+  ] as any), [{ character: "mina", project: "/p", worktree: "/p/w", remote: undefined }, { character: "miso", project: undefined, worktree: "/r", remote: true }], "the cast: unfinished companions, local and remote");
+  assert.equal(pickCharacter([], "mimi").id, "mimi", "--character names one outright");
   assert.throws(() => pickCharacter([], "nobody"), /no character/);
 });
 
@@ -338,19 +355,19 @@ function fakeHerdr(live: any[] = [{ address: "t1", state: "live", labels: { "com
 test("spawn: tab in the matching space, labels, box split under the terminal, resized, focus back", () => {
   const { h, calls } = fakeHerdr();
   const r = spawn({ agent: "claude", cwd: process.cwd(), worktree: false, terminal: "open" }, h);
-  assert.equal(r.character.id, "mina", "soleil is taken");
+  assert.notEqual(r.character.id, "soleil", "soleil is taken");
   assert.equal(r.terminal, "t2");
   const doCalls = calls.filter(([c, a]) => c === "herdr-app" && a[0] === "do").map(([, a]) => [a[1], JSON.parse(a[2])]);
   assert.equal(doCalls[0][0], "tab.new");
   assert.equal(doCalls[0][1].space, "sp1");
-  assert.equal(doCalls[0][1].name, "Mina");
+  assert.equal(doCalls[0][1].name, r.character.name);
   assert.match(doCalls[0][1].argv[0], /^\//, "launch executable is pinned outside the core's PATH");
   assert.match(doCalls[0][1].argv[doCalls[0][1].argv.indexOf('--append-system-prompt')-1], /\/claude$/);
-  assert.deepEqual(doCalls[1], ["pane.split", { direction: "down", pane: "p5", mod: "companion", props: { terminal: "t2", character: "mina", spawn: r.terminal && readSpawn("t2")!.spawn, tab: "tb9", terminalLayout: "open" } }]);
+  assert.deepEqual(doCalls[1], ["pane.split", { direction: "down", pane: "p5", mod: "companion", props: { terminal: "t2", character: r.character.id, spawn: r.terminal && readSpawn("t2")!.spawn, tab: "tb9", terminalLayout: "open" } }]);
   assert.deepEqual(doCalls[2], ["layout.resize", { id: "p6", px: 480 }]);
   assert.deepEqual(doCalls[3], ["pane.focus", { terminal: "t2" }]);
   const label = calls.find(([c, a]) => c === "hc" && a[0] === "label")![1];
-  assert.ok(label.includes("companion.character=mina"));
+  assert.ok(label.includes(`companion.character=${r.character.id}`));
   assert.equal(readSpawn("t2")!.modPane, "p6");
   assert.equal(r.warnings.length, 0);
 
@@ -508,7 +525,7 @@ test("default spawn launches Herdr in the isolated checkout and records worktree
   const { h, calls } = fakeHerdr();
   const result = spawn({ agent: "claude", cwd: root }, h);
   assert.notEqual(result.cwd, root);
-  assert.match(result.branch!, /^companion\/mina-/);
+  assert.match(result.branch!, new RegExp(`^companion\\/${result.character.id}-`));
   const launch = calls.find(([cmd, args]) => cmd === "hc" && args[0] === "run")!;
   assert.equal(launch[1][launch[1].indexOf("--cwd")+1], result.cwd);
   assert.equal(readSpawn("t2")!.worktree, result.worktree);
@@ -518,9 +535,9 @@ test("default spawn launches Herdr in the isolated checkout and records worktree
 });
 
 test("worktree random selection prefers absent characters and permits repeats only for a full roster", () => {
-  const others = ROSTER.filter(c => c.id !== "mina").map(c => c.id);
-  assert.equal(pickWorktreeCharacter(others).id, "mina");
-  assert.ok(ROSTER.includes(pickWorktreeCharacter(ROSTER.map(c => c.id))));
+  const others = ROSTER.filter(c => c.id !== "mina").map(c => ({ character: c.id }));
+  assert.equal(chooseCharacter(others).id, "mina");
+  assert.ok(ROSTER.includes(chooseCharacter(ROSTER.map(c => ({ character: c.id })))));
 });
 
 test("add to worktree scopes assignment to that checkout and preserves backend and folder", () => {

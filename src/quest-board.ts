@@ -1,5 +1,5 @@
 /** Durable cross-session quests. No Git/IPC work while holding the state lock. */
-import { randomBytes, randomUUID, randomInt } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { basename, dirname, join } from "node:path";
@@ -78,13 +78,12 @@ export function postQuest(input: Pick<Quest, "title" | "summary" | "details" | "
     b.quests.push(q); return q;
   });
 }
-export function reserveQuest(id: string, revision: number, requested = "random"): Quest {
+/** `character` is a roster id; "random" is resolved by the caller (quest-runner's questCharacter), so the policy lives in cast.ts alone. */
+export function reserveQuest(id: string, revision: number, character: string): Quest {
   return editBoard(b => {
     const q = b.quests.find(q => q.id === id && !q.dismissed);
     if (!q || q.revision !== revision || !["open", "failed"].includes(q.state)) throw new Error("Quest changed or already accepted. Refresh the board.");
-    const selected = requested === "random" ? ROSTER[randomInt(ROSTER.length)] : ROSTER.find(c => c.id === requested);
-    if (!selected) throw new Error(`Unknown quest character: ${requested}`);
-    const character = selected.id;
+    if (!ROSTER.some(c => c.id === character)) throw new Error(`Unknown quest character: ${character}`);
     const spawn = randomBytes(4).toString("hex");
     const slug = q.title.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").slice(0, 48).replace(/^-+|-+$/g, "") || "task";

@@ -1,17 +1,18 @@
 import { ensureHub } from "./views.ts";
 import { failSessionQuests } from "./quest-board.ts";
 import { worktreeName, workspaceFor } from "./workspace-admin.ts";
-import { prepareWorkspace } from "./worktrees.ts";
+import { prepareWorkspace, samePath } from "./worktrees.ts";
 import { ObserverCache } from "./observer-cache.ts";
 import { workspaceDisplay } from "./workspace-observer.ts";
 import { agentCommand } from "./agent-command.ts";
 import { spawnSync } from "node:child_process";
-import { randomBytes, randomInt } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { hookSettings, installStatusDispatcher, preserveStatusLine, shellQuote } from "./adapters/claude.ts";
 import { adapter } from "./adapters/index.ts";
 import { Herdr, HerdrError, closePane, findBin, type HcTerminal } from "./herdr.ts";
+import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
 import { LABEL, MOD_NAME, MOD_SOURCE, REPO, appHome, home, paths, fileKey, stateDir, tapCommand } from "./paths.ts";
 import { ROSTER, findCharacter, type Character } from "./roster/characters.ts";
@@ -23,25 +24,14 @@ export const DEFAULT_BOX_PX = 480; // with --terminal open: room for two or thre
 /** A collapsed terminal pane: just its header bar (the agent keeps running on one row). */
 export const TERMINAL_HEADER_PX = 34;
 
-/** Next free character in roster order; when all are taken, the least used (ties: roster order). */
-export function pickCharacter(assigned: string[], requested?: string): Character {
+/** The character asked for by id, or a semi-random one that avoids doubles (see cast.ts). `--character` is the only deterministic path. */
+export function pickCharacter(cast: CastMember[], requested?: string, stage: Stage = {}): Character {
   if (requested) {
     const c = findCharacter(requested);
     if (!c) throw new Error(`no character ${JSON.stringify(requested)}; the roster has ${ROSTER.map((r) => r.id).join(", ")}`);
     return c;
   }
-  const uses = new Map(ROSTER.map((c) => [c.id, 0]));
-  for (const id of assigned) if (uses.has(id)) uses.set(id, uses.get(id)! + 1);
-  let best = ROSTER[0];
-  for (const c of ROSTER) if (uses.get(c.id)! < uses.get(best.id)!) best = c;
-  return best;
-}
-
-/** Random among absent characters; only repeat once the whole cast is present. */
-export function pickWorktreeCharacter(assigned: string[]): Character {
-  const absent = ROSTER.filter(c => !assigned.includes(c.id));
-  const pool = absent.length ? absent : ROSTER;
-  return pool[randomInt(pool.length)];
+  return chooseCharacter(cast, stage);
 }
 
 /** Resolve the worktree from a live local companion, not a path supplied by the UI. */
@@ -55,15 +45,7 @@ export function addToWorktree(terminal: string, h = new Herdr()): SpawnResult {
   if (!folder) throw new Error("Cannot determine this companion’s worktree.");
   const workspace = prepareWorkspace(folder, "", "", false);
   const cwd = workspace.worktree ?? workspace.cwd;
-  const assigned = live.filter(t => {
-    if (t.address.includes("/")) return false;
-    const path = t.labels[LABEL.worktree] || t.cwd;
-    if (!path) return false;
-    if (samePath(path, cwd)) return true;
-    try { const w = prepareWorkspace(path, "", "", false); return samePath(w.worktree ?? w.cwd, cwd); }
-    catch { return false; }
-  }).map(t => t.labels[LABEL.character]);
-  return spawn({ agent, cwd, character: pickWorktreeCharacter(assigned).id, worktree: false }, h);
+  return spawn({ agent, cwd, worktree: false, stage: { project: workspace.project ?? cwd, worktree: cwd } }, h);
 }
 
 /** Project-level + starts at the main checkout HEAD, never a sibling's unfinished branch. */
@@ -73,8 +55,7 @@ export function addProjectWorktree(terminal: string, expectedSpawn: string, h = 
   const source = h.terminals().find(t => t.address === terminal && t.state === "live" && t.labels[LABEL.spawn] === expectedSpawn);
   const agent = source?.labels[LABEL.agent];
   if (agent !== "claude" && agent !== "codex") throw new Error("Choose a local Claude or Codex companion in this project.");
-  const character = ROSTER[randomInt(ROSTER.length)];
-  return spawn({agent, cwd:workspace.project, character:character.id, worktree:true},h);
+  return spawn({agent, cwd:workspace.project, worktree:true, stage:{project:workspace.project}},h); // a new worktree: a character free in this project
 }
 
 /** Resolve legacy sessions too; Git's common directory joins linked worktrees. */
@@ -93,9 +74,7 @@ export function workspaceRows(h = new Herdr(), listed?: HcTerminal[]) {
   return rows;
 }
 
-export function companions(terminals: HcTerminal[]): HcTerminal[] {
-  return terminals.filter((t) => t.state !== "finished" && t.labels[LABEL.character]);
-}
+export { companions };
 /** The companions the Hub shows: live terminals only, as partyMembers() filters. */
 export const liveCompanions = (terminals: HcTerminal[]) => companions(terminals).filter((t) => t.state === "live");
 
@@ -114,6 +93,8 @@ export interface SpawnOptions {
   initialTask?: string;
   /** Who spawned it; by default the companion whose terminal runs this command. `null`: nobody, whatever the terminal. */
   parent?: { terminal: string; spawn: string } | null;
+  /** Where the companion will stand, when the caller already knows: spares a second look at the folder. */
+  stage?: Stage;
   gate?: { argv: string[]; beforeLaunch: () => void; ready: (terminal: string) => void; receipt: () => string | undefined };
 }
 
@@ -135,7 +116,9 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
 
   const terminals = h.terminals();
   gc(new Set(terminals.filter((t) => t.state !== "finished").map((t) => t.address)));
-  const character = pickCharacter(companions(terminals).map((t) => t.labels[LABEL.character]), opts.character);
+  // Where the companion will stand decides who is free to play it: its folder's project, and its worktree when it joins one that exists.
+  const stage = opts.stage ?? (() => { try { const w = prepareWorkspace(cwd, "", "", false); return { project: w.project ?? cwd, worktree: opts.worktree === false ? (w.worktree ?? w.cwd) : undefined }; } catch { return { project: cwd, worktree: cwd }; } })();
+  const character = pickCharacter(castOf(terminals), opts.character, stage);
   const spawnId = opts.plannedSpawn ?? randomBytes(4).toString("hex");
   const parent = opts.parent === undefined ? spawnedBy(process.env.HC_TERMINAL_ID, terminals) : opts.parent ?? undefined;
 
@@ -201,12 +184,6 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
     throw new HerdrError(`${character.name}'s ${agent.id} process exited during startup. Run \`hc read ${terminal}\` for the error. Workspace retained at ${cwd}.`);
   }
   return { terminal, character, tab: made.tab, space: made.space, modPane, warnings, cwd, worktree: workspace.worktree, branch: workspace.branch };
-}
-
-function samePath(a: string | undefined, b: string): boolean {
-  if (!a) return false;
-  const norm = (p: string) => { const x = p.startsWith("~") ? join(home(), p.slice(1)) : p; try { return realpathSync(x); } catch { return resolve(x); } };
-  return norm(a) === norm(b);
 }
 
 /** Dismiss one exact session; leave its checkout and every other terminal alone. */

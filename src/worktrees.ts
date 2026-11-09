@@ -1,6 +1,14 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, realpathSync } from "node:fs";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
+import { home } from "./paths.ts";
+
+/** The same folder, through symlinks and `~`. */
+export function samePath(a: string | undefined, b: string): boolean {
+  if (!a) return false;
+  const norm = (p: string) => { const x = p.startsWith("~") ? join(home(), p.slice(1)) : p; try { return realpathSync(x); } catch { return resolve(x); } };
+  return norm(a) === norm(b);
+}
 
 function git(cwd: string, args: string[]): string {
   const r = spawnSync("git", ["-C", cwd, ...args], { encoding: "utf8" });

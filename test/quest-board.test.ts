@@ -5,7 +5,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { attempt, parseEstimate, dismissQuest, editBoard, failQuest, failSessionQuests, failWorktreeQuests, postQuest, preference, questById, readBoard, reserveQuest, updateAttempt } from "../src/quest-board.ts";
-import { boardSnapshot, questCLI, performQuest, postFromSession, questGate, reportQuest } from "../src/quest-runner.ts";
+import { boardSnapshot, questCLI, performQuest, postFromSession, questCharacter, questGate, reportQuest } from "../src/quest-runner.ts";
+import { chooseCharacter } from "../src/cast.ts";
 import { Herdr, type HcTerminal } from "../src/herdr.ts";
 import { LABEL, CLI_ENTRY } from "../src/paths.ts";
 import { readSpawn, writeSpawn, gc } from "../src/store.ts";
@@ -186,8 +187,8 @@ test("quest assignment honors explicit characters and validates selection before
   assert.equal(questById(q.id).state,"open");
   assert.equal(questById(q.id).attempts.length,0);
   const chosen=reserveQuest(q.id,q.revision,"gilgamesh");assert.equal(attempt(chosen)?.character,"gilgamesh");
-  const other=post(),random=reserveQuest(other.id,other.revision);
-  assert.ok(ROSTER.some(c=>c.id===attempt(random)?.character));
+  const other=post();
+  assert.throws(()=>reserveQuest(other.id,other.revision,"random"),/Unknown quest character/,"\"random\" is resolved before the board is touched; the board takes ids only");
 });
 
 
@@ -205,4 +206,18 @@ test("quest posts require explicit bounded estimates and preserve unknown", () =
  assert.equal(questById(q.id).effort,"unknown");assert.equal(questById(q.id).impact,5);
  editBoard(b=>{delete (b.quests[0] as any).effort;delete (b.quests[0] as any).impact;});
  const old=boardSnapshot().quests[0];assert.equal(old.effort,"unknown");assert.equal(old.impact,"unknown");
+});
+
+test("a quest accepted as Random picks a character absent from its project; a named one is kept", () => {
+  const q = post("/repo/alpha");
+  const live = (rows: object[]) => new Herdr(() => ({ code: 0, stderr: "", stdout: JSON.stringify({ terminals: rows }) }));
+  const others = ROSTER.filter(c => c.id !== "pepe");
+  // everyone but pepe works in this project; pepe is busy elsewhere, so pepe is the only one free here
+  const cast = [...others.map((c, i) => ({ address: `t${i}`, state: "live", labels: { "companion.character": c.id, "companion.project": "/repo/alpha" } })),
+    { address: "t99", state: "live", labels: { "companion.character": "pepe", "companion.project": "/repo/beta" } }];
+  assert.equal(questCharacter(q.id, "random", live(cast)), "pepe");
+  assert.equal(questCharacter(q.id, "mina", live(cast)), "mina", "a named character is not second-guessed");
+  const free = chooseCharacter([], {}).id;
+  assert.ok(ROSTER.some(c => c.id === free));
+  assert.ok(ROSTER.some(c => c.id === questCharacter(q.id, "random", new Herdr(() => ({ code: 1, stdout: "", stderr: "core down" })))), "no listing: still a fair pick");
 });
