@@ -46,6 +46,7 @@ const TICK_MS = 40;
 const PORTRAIT_POLL_MS = 500;
 const NEVER_SEEN_MS = 15_000;
 const BACKSTOP_MS = 10_000; // reload even while watching: the folder watch is shared by every copy
+const STUCK_MS = 20_000; // a host call that has not returned in this long is abandoned and recorded: the runtime caps outstanding tasks
 /** Her plate colour mixed toward white, for bold and headings on the dark box. */
 function lighten(hex, amount = 0.45) {
   const n = parseInt(hex.slice(1), 16);
@@ -289,17 +290,29 @@ export default class Companion extends View {
     if(this.closing||this.battlefieldMode)return;
     this.reloadInitial ||= Boolean(initial);
     if(this.reloadJob){this.reloadQueued=true;return this.reloadJob;}
-    this.reloadJob=(async()=>{
+    const job=this.reloadJob=(async()=>{
       do {
         const first=this.reloadInitial;
         this.reloadInitial=false;this.reloadQueued=false;
         await this.loadTranscript(cx,first);
       } while(this.reloadQueued&&!this.closing);
     })();
+    this.reloadStarted=Date.now();
     // A failing load must not end the watch loop or the backstop: record it (the 2 s tick writes it out) and try again on the next change.
-    try { await this.reloadJob; }
+    try { await job; }
     catch (e) { this.reloadFailure = { ts: Date.now(), terminal: this.contextProps()?.terminal, spawn: this.contextProps()?.spawn, message: String(e?.message ?? e), stack: String(e?.stack ?? "").slice(0, 2000) }; }
-    finally { this.reloadJob=null; }
+    finally { if (this.reloadJob===job) this.reloadJob=null; }
+  }
+
+  /** A host call that never returns would otherwise freeze this chat and, through the ticks that wait on it, exhaust the runtime's task budget. */
+  dropStuck() {
+    const now = Date.now();
+    if (this.reloadJob && now - this.reloadStarted > STUCK_MS) {
+      this.reloadFailure = { ts: now, terminal: this.contextProps()?.terminal, spawn: this.contextProps()?.spawn, message: `log reload did not return in ${STUCK_MS} ms: abandoned, reloading afresh` };
+      this.reloadJob = null; this.watching = false;
+    }
+    if (this.heartbeatSince && now - this.heartbeatSince > STUCK_MS) { this.reloadFailure ??= { ts: now, terminal: this.contextProps()?.terminal, message: "heartbeat write did not return: abandoned" }; this.heartbeatSince = null; this.aliveText = undefined; }
+    if (this.partyLoading && this.partySince && now - this.partySince > 3 * STUCK_MS) { this.reloadFailure ??= { ts: now, terminal: this.contextProps()?.terminal, message: "party refresh did not return: abandoned" }; this.partyLoading = false; }
   }
 
   async loadTranscript(cx, initial) {
@@ -444,11 +457,13 @@ export default class Companion extends View {
       const member=this.partyMembers().find(m=>m.terminal===jump.terminal && m.spawn===jump.spawn);
       if(member)openBattleChat(this,member,cx,Companion);
     }
-    if (!this.partyLoading) cx.spawn(async (cx) => this.refreshParty(cx));
+    this.dropStuck();
+    if (!this.partyLoading) { this.partySince = Date.now(); cx.spawn(async (cx) => this.refreshParty(cx)); }
     if(this.battlefieldMode){ if (dirty) cx.notify(); return; }
     this.noteSeen(cx);
     this.heartbeat(cx);
-    if (!this.watching || Date.now() - this.lastReload > BACKSTOP_MS) {
+    // One reload at a time: a tick never queues behind one still running.
+    if (!this.reloadJob && (!this.watching || Date.now() - this.lastReload > BACKSTOP_MS)) {
       cx.spawn(async (cx) => {
         await this.reload(cx, false);
         if (!this.watching) this.watch(cx);
@@ -518,8 +533,10 @@ export default class Companion extends View {
   heartbeat(cx) {
     const addr = this.contextProps()?.terminal;
     if (!addr || this.closing || this.battlefieldMode) return;
+    if (this.heartbeatSince) return; // the previous beat has not returned yet: never pile a second behind it
     const path = `${this.stateDir()}/alive/${fileKey(addr)}`;
     const text = String(Date.now());
+    const started = this.heartbeatSince = Date.now();
     cx.spawn(async () => {
       try {
         if (this.aliveText === undefined) this.aliveText = await readTextFile(path).catch(() => null);
@@ -527,7 +544,7 @@ export default class Companion extends View {
         this.aliveText = text;
       } catch (_e) {
         this.aliveText = undefined; // someone else wrote it (an older copy): read it again next time
-      }
+      } finally { if (this.heartbeatSince === started) this.heartbeatSince = null; }
     });
   }
 

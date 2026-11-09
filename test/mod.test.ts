@@ -277,7 +277,7 @@ test("typing ticks don't rebuild the live portrait; watch loops don't pile up", 
   const spawnedBefore = cx.spawned;
   const tick = timers.find((t) => t.ms === 2000)!;
   for (let i = 0; i < 5; i++) tick.fn(cx);
-  assert.equal(cx.spawned, spawnedBefore + 6, "one heartbeat per tick and one pending party refresh; no extra watch loops");
+  assert.equal(cx.spawned, spawnedBefore + 2, "one heartbeat in flight and one pending party refresh; ticks never queue more, and no extra watch loops");
 });
 
 const G = (over: Record<string, unknown> = {}) => ({
@@ -1974,6 +1974,27 @@ test('the main checkout wears a green pill on its island; worktrees keep the gro
   assert.equal(call(byId('battle-heading-/project/wt'),'border_color'),undefined);
   assert.equal(call(byId('battle-worktree-name-/project/wt'),'text_color'),'#d9bd7a');
   m.close();
+});
+
+test("a log reload or heartbeat that never returns is not queued behind, and is abandoned after a while", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-stuck-"));
+  setup(home);
+  const Mod = await loadMod(); const m = new Mod(); const { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  const realNow = Date.now; let now = realNow(); Date.now = () => now;
+  try {
+    m.loadTranscript = () => new Promise(() => {}); // the host never answers
+    m.watching = false;
+    const before = cx.spawned;
+    for (let i = 0; i < 5; i++) { now += 2000; m.tick(cx); }
+    assert.equal(cx.spawned - before, 3, "one reload, one heartbeat and one party refresh in flight, however many ticks pass");
+    assert.ok(m.reloadJob, "the reload is still waiting");
+    now += 21000; m.tick(cx);
+    assert.match(m.reloadFailure?.message ?? "", /did not return/, "the stuck reload is recorded");
+    assert.equal(m.heartbeatSince, null, "and the stuck heartbeat released");
+    m.loadTranscript = async () => { m.items = [{ kind: "say", id: "late", parts: [], text: "late" }]; };
+    now += 2000; m.tick(cx); await settle();
+    assert.equal(m.items[0]?.id, "late", "a fresh reload runs afterwards");
+  } finally { Date.now = realNow; m.close(); }
 });
 
 test("news: a finished companion shows a new reply until a chat for it is open on the shown tab", async () => {
