@@ -1410,7 +1410,6 @@ export default class Companion extends View {
   }
 
   inputRow(t, ch, term, ended) {
-    const compact = this.listW < 760;
     const blocked = term && this.terminalBlocked(term);
     const note = ended ? "The session has ended." : blocked && !this.pin.asking() ? `${ch.name} needs you in the terminal above.` : this.sendError;
     return v_flex().w_full().min_w(0).flex_none().gap(4)
@@ -1429,8 +1428,9 @@ export default class Companion extends View {
       .when(this.interrupting, el => el.child(div().text_size(12).text_color(COLORS.dim).child("Interrupting…")))
       .when(Boolean(note), (el) => el.child(div().text_size(12).text_color(blocked ? (t.blocked ?? COLORS.dim) : COLORS.dim).child(note)))
       .child(
-        (compact ? v_flex() : h_flex()).w_full().min_w(0).key_context(this.slashOptions().length ? "CompanionSlash" : this.canRecallWithArrows() ? "CompanionRecall" : "CompanionDraft").gap(8).items_center().child(
-          Textarea.new(this.input).when(compact, (el) => el.w_full()).when(!compact, (el) => el.flex_1()).min_w(0).min_h(INPUT_H - 4).px(10).border(2).border_color(blocked ? (t.blocked ?? ch.plate) : COLORS.dark)
+        // The field takes the whole width; the hints and the terminal toggle sit on their own row beneath it.
+        v_flex().w_full().min_w(0).key_context(this.slashOptions().length ? "CompanionSlash" : this.canRecallWithArrows() ? "CompanionRecall" : "CompanionDraft").gap(4).items_end().child(
+          Textarea.new(this.input).w_full().min_w(0).min_h(INPUT_H - 4).px(10).border(2).border_color(blocked ? (t.blocked ?? ch.plate) : COLORS.dark)
             .bg(COLORS.fill).text_color(COLORS.text).text_size(16),
         ).child(h_flex().flex_none().flex_wrap().gap(8).items_center()
           // Cmd+V / Ctrl+V paste images and ⇧⏎ adds a line (see the guide); the row keeps the hints that are not obvious.
