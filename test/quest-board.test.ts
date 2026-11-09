@@ -68,6 +68,12 @@ test("only assigned session can complete; completed survives teardown and duplic
   failSessionQuests("t1", a.spawn, "stopped"); failWorktreeQuests(a.worktree);
   assert.equal(reportQuest(q.id, a.id, "retry", true, h).reason, "Fixed and tested");
   assert.equal(questById(q.id).state, "completed");
+  // The leaderboard's record: who finished what, kept even once the card is dismissed from the board.
+  assert.deepEqual(boardSnapshot(h).completed, [{ character: "mina", project: process.env.HOME, count: 1, effort: [2, 1], impact: [4, 1] }]);
+  dismissQuest(q.id, questById(q.id).revision);
+  const after = boardSnapshot(h);
+  assert.equal(after.quests.length, 0, "dismissed from the board");
+  assert.deepEqual(after.completed.map(c => c.count), [1], "still counted");
 });
 test("restart rejects stale completion and stale failure; GC leaves the board intact", () => {
   const { q, a, h } = active();

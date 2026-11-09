@@ -5,6 +5,7 @@ import { WALK_BOUNDS } from "./walk-bounds.js";
 import { CHARACTERS } from "./sprites.js";
 import { labelOf, portraitElement, releaseChatResources, focusChatResources } from "./box.js";
 import { boardView } from "./quest-board.js";
+import { completions, leaderboardView } from "./leaderboard.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
@@ -250,7 +251,7 @@ export function battlefieldView(owner,cx,Companion) {
   const root=v_flex().id('battlefield').relative().size_full().min_w(0).min_h(0).overflow_hidden().bg('#090f19').font_family('Helvetica Neue').text_color(C.text)
     .on_size_change((s,cx)=>{owner.battleW=s.width/owner.zoom();owner.battleH=s.height/owner.zoom();cx.notify();});
   root.child(owner.battleScene);
-  const quests=shared('companion.quest-board')?.quests||[],openQuests=quests.filter(q=>q.state!=='completed').length;
+  const board=shared('companion.quest-board'),quests=board?.quests||[],openQuests=quests.filter(q=>q.state!=='completed').length,completed=completions(board).reduce((n,g)=>n+g.count,0);
   const togglePanel=(kind,cx)=>{
     const existing=owner.battlePanels.find(w=>w.kind===kind);
     if(existing) { owner.battlePanels=owner.battlePanels.filter(w=>w!==existing);cx.notify();return; }
@@ -273,6 +274,7 @@ export function battlefieldView(owner,cx,Companion) {
   };
   root.child(h_flex().id('battlefield-bar').flex_none().flex_wrap().p(8).gap(8).border_t(2).border_color(C.edge).bg('#141716')
     .child(menuButton('quests','Quest journal','02_quest_journal_32.png',openQuests))
+    .child(menuButton('leaderboard','Leaderboard','06_leaderboard_32.png',completed))
     .child(menuButton('party','Party','03_party_32.png',members.length))
     .child(menuButton('needs-you','Needs you','01_quest_badge_16.png',blocked))
     .child(menuButton('rules','Shared instructions','04_instruction_manual_32.png',null))
@@ -281,13 +283,14 @@ export function battlefieldView(owner,cx,Companion) {
   if(!owner.worktreeEditor||owner.worktreeEditor.inline)owner.battlePanels=owner.battlePanels.filter(w=>w.kind!=='worktree');
   else if(!owner.battlePanels.some(w=>w.kind==='worktree'))owner.battlePanels.push({key:'panel-worktree',kind:'worktree',x:48,y:48,w:640,h:420,z:++owner.battleZ});
   for(const original of [...owner.battleChats,...owner.battlePanels].sort((a,b)=>(a.z||0)-(b.z||0))) {
-    const w=clampWindow(original,owner.battleW,owner.battleH),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
+    const w=clampWindow(original,owner.battleW,owner.battleH),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
     const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||basename(w.member.worktree)} · ${w.member.terminal}`:ch.name;
     let body;
     if(w.kind) {
       owner.listW=Math.max(1,w.w-32);
       body=v_flex().id(`battle-body-${w.kind}`).size_full().min_w(0).min_h(0).overflow_y_scrollbar().p(12).gap(12);
       if(w.kind==='quests')body.child(boardView(owner,cx,{expanded:true}));
+      if(w.kind==='leaderboard')body.child(leaderboardView(owner));
       if(w.kind==='party') {
         body.child(owner.partyHud(cx,{expanded:true})||div().child("No companions"));
 

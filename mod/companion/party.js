@@ -10,6 +10,7 @@ import { refreshBoard, boardBudget } from "./quest-board.js";
 import { openBattleChat } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
 import { canHaveNews, hasNews, loadSeen } from "./news.js";
+import { completions, leaderboard } from "./leaderboard.js";
 import { CHARACTERS } from "./sprites.js";
 import { COLORS, labelOf, portraitElement } from "./box.js";
 import { pollData, publishChanged, dataFresh } from "./live-data.js";
@@ -21,6 +22,7 @@ const invalidateWorkspaces=()=>setShared("companion.workspaces.poll",(Number(sha
 export function initParty(owner, cx) {
   owner.partyAsks = {};
   owner.partyStatus = {}; // the companions' status records: when each last finished
+  owner.leaderboardFocus = new Map(); // one focus handle per leaderboard row
   owner.partyLoading = false;
   owner.dismissFocus = new Map(owner.partyMembers().map(member => [member.terminal,cx.focus_handle()]));
   owner.partyFocus = new Map(owner.partyMembers().map(member => [member.terminal, cx.focus_handle()]));
@@ -97,6 +99,7 @@ export const partyMethods = {
         if (!this.dismissFocus.has(member.terminal)) this.dismissFocus.set(member.terminal,cx.focus_handle());
         if (!this.partyFocus.has(member.terminal)) this.partyFocus.set(member.terminal, cx.focus_handle());
       }
+      for (const row of leaderboard(completions(shared("companion.quest-board")))) if (!this.leaderboardFocus.has(row.character)) this.leaderboardFocus.set(row.character, cx.focus_handle());
       const workspaces=await pollData(`${appHome()}:workspaces`,10000,async()=>{
         const result = await exec(`${appHome()}/helpers/companion-workspaces`, []);
         const rows = JSON.parse(result.stdout);

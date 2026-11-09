@@ -148,11 +148,23 @@ export function boardSnapshot(h = new Herdr()) {
     }
   }
   const b = readBoard();
-  return { preferences: b.preferences, warning, quests: b.quests.filter(q => !q.dismissed).map(q => {
+  // Every completion, dismissed from the board or not, summed per finisher and project for the leaderboard:
+  // a count, and the sum and number of the effort and impact estimates that were given.
+  const completed: Record<string, Completion> = {};
+  for (const q of b.quests) {
+    const character = q.state === "completed" ? attempt(q)?.character : undefined;
+    if (!character) continue;
+    const g = completed[`${character}\n${q.project}`] ??= { character, project: q.project, count: 0, effort: [0, 0], impact: [0, 0] };
+    g.count++;
+    for (const k of ["effort", "impact"] as const) { const v = q[k]; if (typeof v === "number") { g[k][0] += v; g[k][1]++; } }
+  }
+  return { preferences: b.preferences, warning, completed: Object.values(completed), quests: b.quests.filter(q => !q.dismissed).map(q => {
     const a = attempt(q), session = a && live?.find(t => t.address === a.terminal && t.state === "live" && t.labels[LABEL.spawn] === a.spawn);
     return { ...q, effort:q.effort ?? "unknown", impact:q.impact ?? "unknown", attempts: undefined, attempt: a, canJump: Boolean(session), needsYou: session?.status?.state === "blocked" };
   }) };
 }
+/** Completed quests of one companion in one project: how many, and the sum and number of their estimates. */
+export interface Completion { character: string; project: string; count: number; effort: [number, number]; impact: [number, number] }
 export function jumpQuest(id: string, h = new Herdr()) {
   const a = attempt(questById(id));
   if (!a?.terminal) throw new Error("Quest has no assigned session yet.");

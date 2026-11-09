@@ -418,6 +418,15 @@ before active session state is cleared. Dismiss differs from `waifu release`,
 which leaves the agent running. A stale card cannot dismiss a replacement
 session, and failures are shown in the party header.
 
+### Leaderboard
+
+**Leaderboard** in the Hub's bottom bar ranks companions by completed quests,
+most first, with the average effort and payoff of the quests they finished
+(over those that carried an estimate; a dash means none did). Ties go to the
+higher payoff, then the lower effort. Click a row for the same numbers per
+project. A quest counts for the companion who completed it, and stays counted
+after its card is dismissed from the board.
+
 ### Shared quest board
 
 Every post must specify **effort** and **impact** as 1–5 or `unknown`. Effort is

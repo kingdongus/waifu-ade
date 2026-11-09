@@ -1997,6 +1997,54 @@ test("a log reload or heartbeat that never returns is not queued behind, and is 
   } finally { Date.now = realNow; m.close(); }
 });
 
+test("leaderboard: completions per companion and project, averages over known estimates, most first", async () => {
+  const { leaderboard, completions } = await loadMod("leaderboard.js");
+  const groups = [
+    { character: "mina", project: "/a", count: 2, effort: [6, 2], impact: [4, 1] },
+    { character: "mina", project: "/b", count: 1, effort: [0, 0], impact: [2, 1] },
+    { character: "pepe", project: "/a", count: 1, effort: [1, 1], impact: [5, 1] },
+    { character: "vera", project: "/b", count: 1, effort: [5, 1], impact: [5, 1] },
+    { character: "", project: "/b", count: 1, effort: [5, 1], impact: [5, 1] },
+  ];
+  const rows = leaderboard(groups);
+  assert.deepEqual(rows.map((r: any) => [r.character, r.completed, r.effort, r.impact]), [["mina", 3, 3, 3], ["pepe", 1, 1, 5], ["vera", 1, 5, 5]], "most completions first; ties go to the higher payoff");
+  assert.deepEqual(rows[0].projects.map((p: any) => [p.project, p.completed, p.effort, p.impact]), [["/a", 2, 3, 4], ["/b", 1, null, 2]], "unknown estimates leave the average out");
+  assert.deepEqual(completions({ completed: groups.slice(0, 1) }), groups.slice(0, 1), "the helper's summary wins");
+  const cards = [
+    { id: "x", state: "completed", project: "/p", effort: 3, impact: "unknown", author: "soleil", attempt: { character: "roxie" } },
+    { id: "y", state: "completed", project: "/p", effort: 1, impact: 5, author: "soleil", attempt: {} },
+    { id: "z", state: "open", project: "/p", author: "soleil" },
+  ];
+  assert.deepEqual(completions({ quests: cards }), [{ character: "roxie", project: "/p", count: 1, effort: [3, 1], impact: [0, 0] }], "an older helper: finished cards count for their finisher, never their author");
+});
+
+test("the Hub's leaderboard panel lists companions and drills down into their projects", async () => {
+  const home = mkdtempSync(join(tmpdir(), "leaderboard-"));
+  setup(home, { props: { hub: true, mode: "battlefield", tab: "tbhub" }, terminals: [] });
+  const state = (globalThis as any).__herdr;
+  state.shared["companion.quest-board"] = { quests: [], preferences: {}, completed: [
+    { character: "mina", project: "/repo/alpha", count: 1, effort: [2, 1], impact: [4, 1] }, { character: "mina", project: "/repo/beta", count: 1, effort: [4, 1], impact: [2, 1] }, { character: "pepe", project: "/repo/alpha", count: 1, effort: [1, 1], impact: [5, 1] }] };
+  const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  const call = (el: any, name: string) => el.calls?.find(([k]: any) => k === name)?.[1]?.[0];
+  const byId = (tree: any, id: string) => find(tree, e => call(e, "id") === id)[0];
+  let tree = renderSettled(m, cx);
+  assert.equal(text(byId(tree, "battle-count-leaderboard")).join(""), "3", "the bar counts completed quests");
+  call(byId(tree, "battle-leaderboard"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  const body = byId(tree, "battle-body-leaderboard"); assert.ok(body, "the panel opens");
+  assert.deepEqual(find(body, e => /^leaderboard-row-/.test(call(e, "id") ?? "")).map(e => call(e, "id")), ["leaderboard-row-mina", "leaderboard-row-pepe"], "most completions first");
+  assert.equal(text(byId(body, "leaderboard-count-mina")).join(""), "2");
+  assert.ok(text(byId(body, "leaderboard-effort-mina")).join(" ").includes("3.0") && text(byId(body, "leaderboard-impact-mina")).join(" ").includes("3.0"));
+  assert.equal(find(body, e => /^leaderboard-project-/.test(call(e, "id") ?? "")).length, 0, "projects folded by default");
+  call(byId(body, "leaderboard-row-mina"), "on_click")({}, cx);
+  tree = renderSettled(m, cx);
+  const projects = find(byId(tree, "battle-body-leaderboard"), e => /^leaderboard-project-mina-/.test(call(e, "id") ?? ""));
+  assert.deepEqual(projects.map(e => call(e, "id")), ["leaderboard-project-mina-0", "leaderboard-project-mina-1"]);
+  assert.ok(call(byId(tree, "leaderboard-row-mina"), "track_focus"), "rows take keyboard focus");
+  assert.ok(text(projects[0]).join(" ").includes("alpha") && text(projects[0]).join(" ").includes("1 quest"));
+  m.close();
+});
+
 test("news: a finished companion shows a new reply until a chat for it is open on the shown tab", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-news-"));
   const labels = {'companion.character':'soleil','companion.agent':'claude','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project'};
