@@ -282,7 +282,7 @@ export function battlefieldView(owner,cx,Companion) {
   else if(!owner.battlePanels.some(w=>w.kind==='worktree'))owner.battlePanels.push({key:'panel-worktree',kind:'worktree',x:48,y:48,w:640,h:420,z:++owner.battleZ});
   for(const original of [...owner.battleChats,...owner.battlePanels].sort((a,b)=>(a.z||0)-(b.z||0))) {
     const w=clampWindow(original,owner.battleW,owner.battleH),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
-    const title=w.member?`${ch.name} · ${w.member.name||basename(w.member.worktree)} · ${w.member.terminal}`:ch.name;
+    const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||basename(w.member.worktree)} · ${w.member.terminal}`:ch.name;
     let body;
     if(w.kind) {
       owner.listW=Math.max(1,w.w-32);
