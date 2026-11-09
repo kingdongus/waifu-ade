@@ -14,7 +14,7 @@ const root = join(import.meta.dirname, "..");
 async function loadMod(file = "main.js") {
   const dir = mkdtempSync(join(tmpdir(), "companion-mod-"));
   for (const f of readdirSync(join(root, "test/fake"))) cpSync(join(root, "test/fake", f), join(dir, f));
-  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js"]) {
+  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js", "news.js"]) {
     const src = readFileSync(join(root, "mod/companion", f), "utf8")
       .replaceAll('from "gpui-kit"', 'from "./gpui-kit.js"')
       .replaceAll('from "gpui-base"', 'from "./gpui-base.js"')
@@ -1974,6 +1974,40 @@ test('the main checkout wears a green pill on its island; worktrees keep the gro
   assert.equal(call(byId('battle-heading-/project/wt'),'border_color'),undefined);
   assert.equal(call(byId('battle-worktree-name-/project/wt'),'text_color'),'#d9bd7a');
   m.close();
+});
+
+test("news: a finished companion shows a new reply until a chat for it is open on the shown tab", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-news-"));
+  const labels = {'companion.character':'soleil','companion.agent':'claude','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project'};
+  setup(home,{props:{hub:true,mode:'battlefield',tab:'tbhub'},terminals:[{address:'t7',state:'live',status:'done',cwd:'/project',labels}],agents:[{address:'t7',status:'done'}],focused:{tab:'tbhub'}});
+  const statusDir = join(home, ".local/state/herdr-companion/status"); mkdirSync(statusDir, { recursive: true });
+  const finished = (ts: number) => writeFileSync(join(statusDir, "t7.json"), JSON.stringify({ status: "done", ts, spawn: "s1" }));
+  finished(100);
+  const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  await m.refreshParty(cx);
+  const labelText = () => text(renderSettled(m, cx)).join(" ");
+  assert.ok(labelText().includes("✦ New reply"), "an unseen finish is news");
+  assert.equal(m.partyMembers()[0].news, true);
+  const hidden = new Mod(); hidden.init({ floating: true, terminal: 't7', spawn: 's1', character: 'soleil', mode: 'chat', tab: 'elsewhere' }, cx); await settle();
+  assert.ok(labelText().includes("✦ New reply"), "a chat on a tab that is not shown is not looking");
+  const shown = new Mod(); shown.init({ floating: true, terminal: 't7', spawn: 's1', character: 'soleil', mode: 'chat', tab: 'tbhub' }, cx); await settle();
+  assert.ok(!labelText().includes("New reply") && labelText().includes("Finished"), "a chat on the shown tab marks it seen");
+  assert.deepEqual(JSON.parse(readFileSync(join(home, ".config/herdr-app/companion/seen.json"), "utf8")), { t7: { spawn: 's1', ts: 100 } }, "and remembers it across restarts");
+  shown.close();
+  finished(200);
+  const realNow = Date.now; let now = realNow(); Date.now = () => now;
+  try {
+    now += 2000; await m.refreshParty(cx);
+    assert.ok(labelText().includes("✦ New reply"), "a later finish is news again");
+    // The hidden chat reloads the newer status while its tab is not shown: no mark yet.
+    await hidden.loadTranscript(cx, false);
+    assert.ok(labelText().includes("✦ New reply"), "a chat on a hidden tab does not see it");
+    // Its tab is shown later: the next tick marks the reply seen without any file changing.
+    (globalThis as any).__herdr.focused = { tab: 'elsewhere' };
+    hidden.tick(cx);
+    assert.ok(!labelText().includes("New reply"), "switching to the open chat's tab counts as looking");
+  } finally { Date.now = realNow; }
+  hidden.close(); m.close();
 });
 
 test('Party uses one anchored rename popover, dismisses outside or Escape, and saves with Enter',async()=>{

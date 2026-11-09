@@ -8,7 +8,7 @@ import { boardView } from "./quest-board.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
-const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1"};
+const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1", news:"#8fe3b8"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
 export function groupBattlefields(members) {
@@ -220,7 +220,7 @@ export function openBattleChat(owner,member,cx,Companion) {
   if(chat) { chat.z=++owner.battleZ;owner.battleChats=owner.battleChats.filter(w=>w!==chat).concat(chat); }
   else {
     const n=owner.battleChats.length,resourceKey=`floating-chat-${++nextChatResource}`;
-    const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,resourceKey,floating:true,mode:'chat',terminalLayout:'collapsed'});
+    const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,resourceKey,floating:true,mode:'chat',terminalLayout:'collapsed',tab:owner.contextProps()?.tab});
     chat={key,member,view,resourceKey,z:++owner.battleZ,x:24+n%5*32,y:24+n%5*24,w:620,h:520};owner.battleChats.push(chat);
   }
   owner.battleDirty=true;cx.notify();owner.battleContext.notify();
@@ -432,7 +432,7 @@ function battlefieldFields(owner,cx,Companion){
       const arenaWidth=clearing.r*2,arenaHeight=arenaWidth;
       const actors=div().id(`walking-camp-${camp.path}`).relative().w(u(arenaWidth)).h(u(arenaHeight)).flex_none().rounded_full();
       for(const m of [...camp.members].sort((a,b)=>Number(sessionKey(a)===owner.battleSpriteDrag?.key)-Number(sessionKey(b)===owner.battleSpriteDrag?.key))) {
-        const ch=CHARACTERS[m.character],status=({working:'Working',blocked:'! Needs you',idle:'Resting',done:'Finished',error:'Error'})[m.state]||'Unknown';
+        const ch=CHARACTERS[m.character],status=m.news?'✦ New reply':({working:'Working',blocked:'! Needs you',idle:'Resting',done:'Finished',error:'Error'})[m.state]||'Unknown';
         const focus=owner.partyFocus.get(m.terminal),key=sessionKey(m);liveKeys.add(key);
         if(!owner.battleWalkers.has(key)){
           let seed=1;for(const c of key)seed=(Math.imul(seed,31)+c.charCodeAt(0))>>>0;
@@ -476,7 +476,7 @@ function battlefieldFields(owner,cx,Companion){
         labels.push(div().id(`actor-label-anchor-${key}`).absolute().left(u(worldX)).top(u(worldY)).w(u(112)).h(u(112))
           .child(v_flex().id(`actor-label-${key}`).absolute().left(u(0)).top(u(74)).w(u(112)).items_center().gap(u(2))
             .child(div().max_w(u(112)).text_size(u(11)).text_color(ch.plate).truncate().bg(C.bg).child(ch.name))
-            .child(div().text_size(u(10)).bg(C.bg).text_color(m.state==='blocked'?C.gold:C.dim).child(`${status} · ${m.terminal}`))));
+            .child(div().text_size(u(10)).bg(C.bg).text_color(m.state==='blocked'?C.gold:m.news?C.news:C.dim).child(`${status} · ${m.terminal}`))));
         actors.child(actor);
       }
       field.child(div().id(`clearing-${camp.path}`).absolute().left(u(clearing.x-clearing.r)).top(u(clearing.y-clearing.r)).w(u(arenaWidth)).h(u(arenaHeight))

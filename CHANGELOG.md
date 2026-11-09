@@ -16,6 +16,7 @@
 - Messages queued while Claude Code works take their place in the chat at send time; background-task wake-ups and subagent reports show under their own plates.
 - Checkouts flagged bare (`core.bare`) keep their project for the Hub and worktree creation.
 - The main checkout's island heading is a green pill.
+- Companions with a reply you have not seen say "New reply" in the Hub and the Party HUD.
 - Renaming a worktree is one row: the name field with a save button beside it. Spaces type as dashes instead of folding the group.
 - Cached scenery, coordinated polling, linear text wrapping, and floating-chat cleanup.
 - A two-axis Hub camera, world zoom and Fit, with quiet layered parallax and saved reduced motion.

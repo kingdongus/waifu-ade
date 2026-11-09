@@ -18,6 +18,7 @@ import { resourceMeters } from "./vitals.js";
 import { PORTRAIT_PX, SMALL_PX, CHARACTERS } from "./sprites.js";
 import { initParty, partyMethods } from "./party.js";
 import { dataFresh, transcriptChanged } from "./live-data.js";
+import { chatShown, flushSeen, loadSeen, markSeen } from "./news.js";
 import {
   COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich,
 } from "./box.js";
@@ -156,6 +157,7 @@ export default class Companion extends View {
     this.goneSince = null;
     this.closing = false;
     this.startedAt = Date.now();
+    void loadSeen();
     this.listW = 0; // the chat list's width
     this.glyphs = { key: "", w: {}, n: 0 }; // measured widths of GLYPHS in the box font, at its size
     this.probe = {}; // probe widths as they report: x + glyph×10 + x
@@ -322,6 +324,8 @@ export default class Companion extends View {
     try {
       const statusRecord = statusText ? JSON.parse(statusText) : null;
       this.fileStatus = statusRecord?.status ?? null;
+      this.statusTs = statusRecord?.ts && (!statusRecord.spawn || statusRecord.spawn === spawn) ? statusRecord.ts : null;
+      this.noteSeen(cx);
       if (this.waitingReply && statusRecord?.ts >= this.waitingReply.ts && (!statusRecord.spawn || statusRecord.spawn === this.contextProps()?.spawn)) this.waitingReply.active = true;
     } catch (_e) {
       this.fileStatus = null;
@@ -411,8 +415,21 @@ export default class Companion extends View {
     });
   }
 
+  /**
+   * A chat on the shown tab has seen whatever its companion had done by then.
+   * Checked when the log loads and on every tick: the tab may be shown later.
+   */
+  noteSeen(cx) {
+    if (this.battlefieldMode || !this.statusTs || !chatShown(this.contextProps())) return;
+    if (markSeen(this.contextProps()?.terminal, this.contextProps()?.spawn, this.statusTs)) cx.notify();
+  }
+
   tick(cx) {
     let dirty = false;
+    flushSeen();
+    // Marks change in other views; the Party cards and Hub labels follow within a tick.
+    const newsKey = this.partyMembers().filter(m => m.news).map(m => m.terminal).join();
+    if (newsKey !== this.lastNewsKey) { this.lastNewsKey = newsKey; dirty = true; }
     if(this.contextProps()?.hub) {
       const blocked=this.partyMembers().filter(m=>m.state==='blocked').length;
       if(this.lastHubBadge!==blocked){this.lastHubBadge=blocked;cx.spawn(async()=>{try{await exec(`${appHome()}/helpers/companion-views`,['badge',String(blocked)]);}catch{this.lastHubBadge=undefined;}});}
@@ -424,7 +441,8 @@ export default class Companion extends View {
       if(member)openBattleChat(this,member,cx,Companion);
     }
     if (!this.partyLoading) cx.spawn(async (cx) => this.refreshParty(cx));
-    if(this.battlefieldMode)return;
+    if(this.battlefieldMode){ if (dirty) cx.notify(); return; }
+    this.noteSeen(cx);
     this.heartbeat(cx);
     if (!this.watching || Date.now() - this.lastReload > BACKSTOP_MS) {
       cx.spawn(async (cx) => {

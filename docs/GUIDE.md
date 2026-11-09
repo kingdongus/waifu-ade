@@ -256,6 +256,11 @@ that companion. Hover for the terminal, project path, and full request details.
 Pending questions and permissions show their request when available; otherwise
 a blocked companion says **Needs you in terminal**. Unknown status is explicit.
 
+A companion that finished a turn since you last had its chat open on the shown
+tab says **New reply**, in the Hub under its sprite and on its Party card, until
+you open that chat. Which replies you have seen is kept in
+`~/.config/herdr-app/companion/seen.json`.
+
 The strip scrolls horizontally in narrow panes. Click **Party** to collapse it
 to a count, including how many companions need you; click again to expand.
 Visibility is shared across companion tabs.

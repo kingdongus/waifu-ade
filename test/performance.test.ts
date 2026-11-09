@@ -68,7 +68,7 @@ test('ten chat views share permission polls and unchanged state does not wake ev
     await Promise.all(owners.map(o=>o.refreshParty(cx)));
     state.reads=[];state.sharedWrites=[];cx.notified=0;
     for(let i=0;i<5;i++){now+=2000;await Promise.all(owners.map(o=>o.refreshParty(cx)));}
-    assert.equal(state.reads.length,50,'one permission read per companion per poll, not per view');
+    assert.equal(state.reads.length,100,'one permission read and one status read per companion per poll, not per view');
     assert.equal(cx.notified,0);assert.deepEqual(state.sharedWrites,[]);
   } finally {Date.now=original;}
 });
@@ -127,7 +127,8 @@ test('Hub skips invisible transcript work and closes its polling timer',async()=
   const {load,state,cx,timers,settle}=await fixture();state.props={hub:true,mode:'battlefield',terminal:'t1',spawn:'s1',character:'soleil'};
   state.terminals=[{address:'t1',state:'live',labels:{'companion.character':'soleil','companion.spawn':'s1'}}];
   const Mod=(await load('main.js')).default,mod=new Mod();mod.init({},cx);await settle();
-  assert.equal(state.reads.some((p:string)=>/\/(messages|status)\//.test(p)),false);
+  // The Party poll reads status records for the "New reply" marks; the invisible chat itself reads nothing.
+  assert.equal(state.reads.some((p:string)=>/\/messages\//.test(p)),false);
   assert.equal(timers.some(t=>t.ms===500),false);
   await mod.close(cx);assert.equal(mod.dataTimer===undefined,false);
   assert.equal(timers.filter(t=>t.ms===2000).every(t=>t.cancelled),true);

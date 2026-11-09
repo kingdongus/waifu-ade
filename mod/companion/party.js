@@ -9,6 +9,7 @@ import { terminals, agents, shared, setShared, appHome, exec, readTextFile, writ
 import { refreshBoard, boardBudget } from "./quest-board.js";
 import { openBattleChat } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
+import { canHaveNews, hasNews, loadSeen } from "./news.js";
 import { CHARACTERS } from "./sprites.js";
 import { COLORS, labelOf, portraitElement } from "./box.js";
 import { pollData, publishChanged, dataFresh } from "./live-data.js";
@@ -19,6 +20,7 @@ const invalidateWorkspaces=()=>setShared("companion.workspaces.poll",(Number(sha
 /** Focus handles, editors and caches the party HUD needs; call from the owner's init. */
 export function initParty(owner, cx) {
   owner.partyAsks = {};
+  owner.partyStatus = {}; // the companions' status records: when each last finished
   owner.partyLoading = false;
   owner.dismissFocus = new Map(owner.partyMembers().map(member => [member.terminal,cx.focus_handle()]));
   owner.partyFocus = new Map(owner.partyMembers().map(member => [member.terminal, cx.focus_handle()]));
@@ -67,13 +69,15 @@ export const partyMethods = {
       const cached = this.partyAsks[t.address];
       const ask = cached && cached.spawn === labelOf(t, "companion.spawn") && Date.now() - cached.ts < 300000 ? cached : null;
       const state = ask ? "blocked" : status;
+      // A stale "done" record must not flag a companion that is working again.
+      const news = canHaveNews(state) && hasNews(this.partyStatus?.[t.address], t.address, labelOf(t, "companion.spawn"));
       const reason = ask?.questions?.length ? ask.questions[0].question
         : ask ? `${ask.tool}: ${ask.summary}` : state === "blocked" ? "Needs you in terminal" : null;
       const workspace = workspaces.find(w => w.terminal === t.address && w.spawn === labelOf(t, "companion.spawn"));
       const worktree = workspace?.worktree || labelOf(t, "companion.worktree") || t.cwd || t.address;
       const project = workspace?.project || labelOf(t, "companion.project") || worktree;
       const remote = t.address.includes("/") ? `${t.address.split("/")[0]}:` : "";
-      return { terminal: t.address, spawn:labelOf(t,"companion.spawn"), character, state, reason, cwd: t.cwd, worktree: remote + worktree, project: remote + project, name: workspace?.name ?? "", branch: workspace?.branch ?? labelOf(t, "companion.branch") ?? "", current: t.address === this.contextProps()?.terminal };
+      return { terminal: t.address, spawn:labelOf(t,"companion.spawn"), character, state, news, reason, cwd: t.cwd, worktree: remote + worktree, project: remote + project, name: workspace?.name ?? "", branch: workspace?.branch ?? labelOf(t, "companion.branch") ?? "", current: t.address === this.contextProps()?.terminal };
     });
   },
 
@@ -121,13 +125,20 @@ export const partyMethods = {
       const fresh=dataFresh(`${appHome()}:children`,shared("companion.children"));
       if(this.childrenFresh!==fresh){this.childrenFresh=fresh;cx.notify();}
       const members=this.partyMembers();
-      const asks=await pollData(`${this.stateDir()}:asks`,1500,async()=>Object.fromEntries(await Promise.all(members.map(async member => {
-        if (member.terminal.includes("/")) return [member.terminal, null];
-        try { return [member.terminal, JSON.parse(await readTextFile(`${this.stateDir()}/asks/${fileKey(member.terminal)}.json`) || "null")]; }
-        catch { return [member.terminal, null]; }
-      }))),{revision:members.map(m=>`${m.terminal}:${m.spawn}`).sort().join('|')});
+      await loadSeen(); // which replies were seen, before the first marks are drawn
+      // One pass per companion: its pending permission question, and, when it rests, when it last finished.
+      const records=await pollData(`${this.stateDir()}:asks+status`,1500,async()=>{
+        const rows=await Promise.all(members.map(async member => {
+          if (member.terminal.includes("/")) return [member.terminal, null, null];
+          const read=async name=>{ try { return JSON.parse(await readTextFile(`${this.stateDir()}/${name}/${fileKey(member.terminal)}.json`) || "null"); } catch { return null; } };
+          const [ask,status]=await Promise.all([read("asks"), canHaveNews(member.state) ? read("status") : null]);
+          return [member.terminal, ask, status];
+        }));
+        return { asks:Object.fromEntries(rows.map(([t,a])=>[t,a])), statuses:Object.fromEntries(rows.map(([t,,s])=>[t,s])) };
+      },{revision:members.map(m=>`${m.terminal}:${m.spawn}`).sort().join('|')});
       if(this.closing)return;
-      if(asks.value && JSON.stringify(asks.value)!==JSON.stringify(this.partyAsks)){this.partyAsks=asks.value;cx.notify();}
+      if(records.value && JSON.stringify(records.value.asks)!==JSON.stringify(this.partyAsks)){this.partyAsks=records.value.asks;cx.notify();}
+      if(records.value && JSON.stringify(records.value.statuses)!==JSON.stringify(this.partyStatus)){this.partyStatus=records.value.statuses;cx.notify();}
     } finally { this.partyLoading = false; }
   },
 
@@ -450,7 +461,7 @@ export const partyMethods = {
     const card = member => {
       const ch = CHARACTERS[member.character];
       const state = member.state;
-      const label = ({ working: "Working", blocked: "Needs you", done: "Done", idle: "Ready" })[state] ?? "Status unknown";
+      const label = member.news ? "New reply" : ({ working: "Working", blocked: "Needs you", done: "Done", idle: "Ready" })[state] ?? "Status unknown";
       const face = ["working", "blocked", "done", "idle"].includes(state) ? state : "idle";
       const detail = (member.reason || label).replace(/\s+/g, " ");
       const childRow = childRows.find(r => r.terminal === member.terminal && r.spawn === labelOf(terminalRows.find(t => t.address === member.terminal), "companion.spawn"));
@@ -467,7 +478,7 @@ export const partyMethods = {
       const dismissFocus = this.dismissFocus.get(member.terminal);
       const dismiss = (_e,cx) => { cx.stop_propagation(); cx.spawn(cx => this.dismissCompanion(member,cx)); };
       return v_flex().id(`party-${member.terminal}`).flex_none().w(cardWidth).h(cardHeight).px(5)
-        .border(1).border_color(state === "blocked" || member.current ? ch.plate : COLORS.dark).bg(member.current ? COLORS.you : COLORS.fill)
+        .border(1).border_color(state === "blocked" || member.news || member.current ? ch.plate : COLORS.dark).bg(member.current ? COLORS.you : COLORS.fill)
         .role("button").accessibility_label(full).tooltip(full).when(Boolean(focus), el => el.track_focus(focus).tab_stop(true))
         .on_key_down((e, cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); jump(cx); } })
         .on_click((_e, cx) => { cx.stop_propagation(); jump(cx); })
