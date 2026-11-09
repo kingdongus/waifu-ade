@@ -13,7 +13,7 @@ import { canHaveNews, hasNews, loadSeen } from "./news.js";
 import { completions, leaderboard } from "./leaderboard.js";
 import { CHARACTERS } from "./sprites.js";
 import { COLORS, labelOf, portraitElement } from "./box.js";
-import { pollData, publishChanged, dataFresh } from "./live-data.js";
+import { pollData, childrenFresh } from "./live-data.js";
 
 const fileKey = (t) => String(t).replaceAll("/", "__");
 const invalidateWorkspaces=()=>setShared("companion.workspaces.poll",(Number(shared("companion.workspaces.poll"))||0)+1);
@@ -100,32 +100,7 @@ export const partyMethods = {
         if (!this.partyFocus.has(member.terminal)) this.partyFocus.set(member.terminal, cx.focus_handle());
       }
       for (const row of leaderboard(completions(shared("companion.quest-board")))) if (!this.leaderboardFocus.has(row.character)) this.leaderboardFocus.set(row.character, cx.focus_handle());
-      const workspaces=await pollData(`${appHome()}:workspaces`,10000,async()=>{
-        const result = await exec(`${appHome()}/helpers/companion-workspaces`, []);
-        const rows = JSON.parse(result.stdout);
-        if(result.code!==0||!Array.isArray(rows))throw new Error('Could not load workspaces');
-        return rows;
-      },{revision:shared("companion.workspaces.poll")});
-      if(workspaces.value)publishChanged("companion.workspaces",workspaces.value);
-      if(this.closing)return;
-      if(workspaces.value){
-        for (const member of this.partyMembers()) {
-          for (const key of [`project:${member.project}`, `worktree:${member.worktree}`]) {
-            if (!this.partyGroupFocus.has(key)) this.partyGroupFocus.set(key, cx.focus_handle());
-          }
-          if (!this.partyAddFocus.has(member.worktree)) this.partyAddFocus.set(member.worktree, cx.focus_handle());
-        }
-      }
-      const children=await pollData(`${appHome()}:children`,5000,async()=>{
-        const result = await exec(`${appHome()}/helpers/companion-subagents`, []);
-        const rows=JSON.parse(result.stdout);
-        if(result.code!==0||!Array.isArray(rows))throw new Error('Could not load companion status');
-        return rows;
-      });
-      if(children.value && JSON.stringify(shared("companion.children")?.rows)!==JSON.stringify(children.value))
-        publishChanged("companion.children",{ts:children.success,rows:children.value});
-      if(this.closing)return;
-      const fresh=dataFresh(`${appHome()}:children`,shared("companion.children"));
+      const fresh=childrenFresh(shared("companion.children"));
       if(this.childrenFresh!==fresh){this.childrenFresh=fresh;cx.notify();}
       const members=this.partyMembers();
       await loadSeen(); // which replies were seen, before the first marks are drawn
@@ -448,7 +423,7 @@ export const partyMethods = {
       .on_click((_e,cx) => { setShared("companion.dismiss.notice",""); cx.notify(); }) : null;
     if (hidden) return v_flex().id("party-hud").w_full().flex_none().child(header).when(Boolean(notice),el => el.child(notice));
     const snapshot = shared("companion.children");
-    const fresh = dataFresh(`${appHome()}:children`,snapshot);
+    const fresh = childrenFresh(snapshot);
     const childRows = fresh ? snapshot.rows : [];
     const showChildren = childRows.some(r => r.children?.length);
     const groups = new Map();

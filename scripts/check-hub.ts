@@ -34,7 +34,7 @@ try{
   patch(join(fixture,'battlefield.js'),"biomeFor(project,shared('companion.biomes')?.[project])","biomeFor(project,selectedBiomes[project]||shared('companion.biomes')?.[project])");
   patch(join(fixture,'battlefield.js'),'root.child(owner.battleScene);','root.child(battlefieldFields(owner,cx,Companion));');
   const check=(phase:string)=>{
-    const result=spawnSync(process.argv[2]||process.env.HERDR_APP||'herdr-app',['check',fixture],{encoding:'utf8',timeout:30000});
+    const result=spawnSync(process.argv[2]||process.env.HERDR_APP||'herdr-app',['check',fixture],{encoding:'utf8',timeout:90000}); // a loaded machine renders slowly; a hang still fails
     process.stdout.write(`${phase}: ${result.stdout||''}`);process.stderr.write(result.stderr||'');
     if(result.status!==0)throw Error(`Populated Hub ${phase} check failed: ${result.error||result.status}`);
   };

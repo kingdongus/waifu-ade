@@ -78,9 +78,9 @@ export function addProjectWorktree(terminal: string, expectedSpawn: string, h = 
 }
 
 /** Resolve legacy sessions too; Git's common directory joins linked worktrees. */
-export function workspaceRows(h = new Herdr()) {
+export function workspaceRows(h = new Herdr(), listed?: HcTerminal[]) {
   const cache = new ObserverCache("workspaces"), names = new Map<string,string>();
-  const rows = companions(h.terminals()).filter(t => !t.address.includes("/")).flatMap(t => {
+  const rows = companions(listed ?? h.terminals()).filter(t => !t.address.includes("/")).flatMap(t => {
     const cwd = t.labels[LABEL.worktree] || t.cwd;
     if (!cwd) return [];
     try {
@@ -343,10 +343,6 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   // Child agent shells may inherit the core's stale PATH. The waifu shim can
   // use this same known-working runtime without restarting any live session.
   writeFileSync(join(observerDir,"companion-runtime"),process.execPath+"\n",{mode:0o600});
-  const observer = join(observerDir, "companion-subagents");
-  // Replace the tap subcommand with the read-only observer.
-  writeFileSync(observer, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "subagents"].map(shellQuote).join(" ") + "\n", { mode: 0o700 });
-  chmodSync(observer, 0o700);
   const examineHelper = join(observerDir, "companion-examine");
   writeFileSync(examineHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "examine"].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
   chmodSync(examineHelper, 0o700);
@@ -368,9 +364,10 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   const addHelper = join(observerDir, "companion-add");
   writeFileSync(addHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "add"].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
   chmodSync(addHelper, 0o700);
-  const workspaceHelper = join(observerDir, "companion-workspaces");
-  writeFileSync(workspaceHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "workspaces"].map(shellQuote).join(" ") + "\n", { mode: 0o700 });
-  chmodSync(workspaceHelper, 0o700);
+  for (const retired of ["companion-workspaces", "companion-subagents"]) rmSync(join(observerDir, retired), { force: true }); // the mod polls companion-observe
+  const observeHelper = join(observerDir, "companion-observe");
+  writeFileSync(observeHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "observe"].map(shellQuote).join(" ") + "\n", { mode: 0o700 });
+  chmodSync(observeHelper, 0o700);
   // Update only our own generated lifecycle hooks; keep all other settings.
   for (const spawn of listSpawns()) {
     if (spawn.agent !== "claude" || !spawn.settingsFile || !spawn.settingsFile.startsWith(join(stateDir(), "settings") + "/")) continue;

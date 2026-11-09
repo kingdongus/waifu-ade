@@ -1,0 +1,211 @@
+#!/usr/bin/env node
+import { peerDirectory } from "./peers.ts";
+import { ensureHub, openChatTab, migrateViews, hubBadge } from "./views.ts";
+import { questCLI } from "./quest-runner.ts";
+// waifu: give coding agents in Herdr a companion character.
+
+import { renameWorktree, nukePreview, startNuke, readNukeJob, performNuke } from "./workspace-admin.ts";
+import { examine } from "./examine.ts";
+import { workspaceRows, addProjectWorktree, addToWorktree, dismiss, doctor, install, listRows, release, say, spawn, uninstall, DEFAULT_BOX_PX } from "./commands.ts";
+import { ROSTER } from "./roster/characters.ts";
+import { personaPrompt } from "./roster/persona.ts";
+import { tapMain } from "./tap.ts";
+import { subagentSnapshot } from "./subagents.ts";
+import { observe } from "./observe.ts";
+import { artStatus, importArt } from "./art.ts";
+
+const HELP = `waifu — anime companions for coding agents in Herdr
+
+  waifu spawn <claude|codex> [--cwd DIR] [--character ID] [--terminal open|collapsed] [--height PX] [--new-space] [--no-worktree | --worktree-name NAME] [-- AGENT ARGS...]
+      launch a background companion in the Battlefield hub; no extra tab is selected
+      (--terminal open or --new-space: legacy terminal tab with a companion pane)
+  waifu views hub                  open the persistent Battlefield hub
+  waifu views chat <terminal> <spawn>  open or focus a dedicated chat tab
+  waifu quest help                 shared quest board: post, list, complete, fail
+  waifu project-add <terminal> <spawn>  new worktree with a random companion in this project
+  waifu add <terminal>             add a random companion to this companion’s worktree
+  waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
+  waifu release <terminal>         free a character and close their dialogue box
+  waifu peers [--project] [--terminal ADDRESS]  live companions sharing your worktree (JSON)
+  waifu ls                         live companions
+  waifu roster                     the characters
+  waifu persona <id>               print a character's persona prompt
+  waifu say <terminal> <text>      put a line in a dialogue box (testing)
+  waifu art import <dir> [--dry-run]
+                                   bring in portrait art: <dir>/<character>/<state>.png
+                                   (idle working blocked done error; optional talk blink)
+  waifu art status                 where each character's portraits come from
+  waifu install                    install the Herdr mod and link waifu into ~/.local/bin
+  waifu uninstall                  remove the mod and the link (state is kept)
+  waifu doctor                     check the setup
+  waifu tap ...                    hook entry point (used by agents, not people)
+`;
+
+function flags(args: string[]): { pos: string[]; opt: Record<string, string | true>; extra: string[] } {
+  const pos: string[] = [], opt: Record<string, string | true> = {};
+  const dd = args.indexOf("--");
+  const extra = dd >= 0 ? args.slice(dd + 1) : [];
+  const main = dd >= 0 ? args.slice(0, dd) : args;
+  for (let i = 0; i < main.length; i++) {
+    const a = main[i];
+    if (a.startsWith("--")) {
+      const [k, v] = a.slice(2).split("=", 2);
+      if (v !== undefined) opt[k] = v;
+      else if (["new-space", "no-worktree", "no-bin", "json", "help", "dry-run", "project"].includes(k)) opt[k] = true;
+      else opt[k] = main[++i] ?? "";
+    } else pos.push(a);
+  }
+  return { pos, opt, extra };
+}
+
+function table(rows: string[][], head: string[]): string {
+  const all = [head, ...rows];
+  const w = head.map((_, i) => Math.max(...all.map((r) => (r[i] ?? "").length)));
+  return all.map((r) => r.map((c, i) => (c ?? "").padEnd(w[i])).join("  ").trimEnd()).join("\n");
+}
+
+export function main(argv: string[]): number {
+  const [cmd, ...rest] = argv;
+  if(cmd === "views") {
+    if(rest[0]==="hub")console.log(JSON.stringify(ensureHub(undefined,true)));
+    else if(rest[0]==="badge")console.log(JSON.stringify(hubBadge(Number(rest[1]))));
+    else if(rest[0]==="chat"&&rest.length===3)console.log(JSON.stringify(openChatTab(rest[1],rest[2])));
+    else if(rest[0]==="migrate"&&rest.length===2)console.log(JSON.stringify(migrateViews(JSON.parse(rest[1]))));
+    else throw new Error("Usage: waifu views hub | chat TERMINAL SPAWN | migrate PANES_JSON");
+    return 0;
+  }
+  if (cmd === "quest") { const result = questCLI(rest); if (result !== undefined) console.log(JSON.stringify(result)); return process.exitCode ? Number(process.exitCode) : 0; }
+  if (cmd === "worktree-admin") {
+    const [action, ...args] = rest;
+    let result: unknown;
+    if (action === "rename" && args.length === 3) result = renameWorktree(args[0],args[1],args[2]);
+    else if (action === "inspect" && args.length === 2) result = nukePreview(args[0],args[1]);
+    else if (action === "delete" && args.length === 4) result = startNuke(args[0],args[1],args[2],args[3]);
+    else if (action === "status" && args.length === 1) result = readNukeJob(args[0]);
+    else if (action === "perform" && args.length === 1) { performNuke(args[0]); return 0; }
+    else throw new Error("Invalid worktree-admin action or arguments.");
+    console.log(JSON.stringify(result));
+    return 0;
+  }
+  if (cmd === "examine") {
+    if (rest.length !== 4) throw new Error("usage: waifu examine <terminal> <spawn> <reference> <open|reveal>");
+    console.log(JSON.stringify(examine(rest[0], rest[1], rest[2], rest[3])));
+    return 0;
+  }
+  if (cmd === "tap") return tapMain(rest);
+  const { pos, opt, extra } = flags(rest);
+  switch (cmd) {
+    case "spawn": {
+      const agent = pos[0];
+      if (!agent) { console.error("usage: waifu spawn <claude|codex> [--cwd DIR] [--character ID]"); return 2; }
+      const r = spawn({
+        agent,
+        cwd: typeof opt.cwd === "string" ? opt.cwd : undefined,
+        character: typeof opt.character === "string" ? opt.character : undefined,
+        height: typeof opt.height === "string" ? Number(opt.height) || DEFAULT_BOX_PX : undefined,
+        worktree: opt["no-worktree"] !== true,
+        worktreeName: typeof opt["worktree-name"] === "string" ? opt["worktree-name"] : undefined,
+        newSpace: opt["new-space"] === true,
+        terminal: opt.terminal === "open" ? "open" : "collapsed",
+        extra,
+      });
+      if (opt.json) console.log(JSON.stringify({ terminal: r.terminal, character: r.character.id, tab: r.tab, space: r.space, pane: r.modPane, warnings: r.warnings, cwd: r.cwd, worktree: r.worktree, branch: r.branch }));
+      else {
+        console.log(`${r.character.name} is on ${agent} in ${r.terminal}.`);
+        console.log(`${r.cwd}${r.branch ? ` (${r.branch})` : ""}`);
+        for (const w of r.warnings) console.error(`warning: ${w}`);
+      }
+      return 0;
+    }
+    case "project-add": {
+      if (pos.length !== 2) throw new Error("usage: waifu project-add <terminal> <spawn>");
+      const result = addProjectWorktree(pos[0],pos[1]);
+      console.log(JSON.stringify({terminal:result.terminal,character:result.character.id,worktree:result.worktree,branch:result.branch,warnings:result.warnings}));
+      return 0;
+    }
+    case "add": {
+      if (pos.length !== 1) throw new Error("usage: waifu add <terminal>");
+      const result = addToWorktree(pos[0]);
+      console.log(JSON.stringify({ terminal: result.terminal, character: result.character.id, warnings: result.warnings }));
+      return 0;
+    }
+    case "dismiss": {
+      if (pos.length !== 2) throw new Error("usage: waifu dismiss <terminal> <spawn>");
+      console.log(JSON.stringify(dismiss(pos[0],pos[1])));
+      return 0;
+    }
+    case "release": {
+      if (!pos[0]) { console.error("usage: waifu release <terminal>"); return 2; }
+      for (const n of release(pos[0])) console.log(n);
+      return 0;
+    }
+    case "peers": {
+      if(pos.length)throw new Error("Usage: waifu peers [--project] [--terminal ADDRESS]");
+      console.log(JSON.stringify(peerDirectory(typeof opt.terminal === "string" ? opt.terminal : undefined,Boolean(opt.project))));return 0;
+    }
+    case "ls": {
+      const rows = listRows();
+      if (opt.json) console.log(JSON.stringify(rows));
+      else console.log(rows.length ? table(rows, ["TERMINAL", "CHARACTER", "AGENT", "STATUS", "FOLDER"]) : "No companions running. Start one: waifu spawn claude");
+      return 0;
+    }
+    case "observe":
+      console.log(JSON.stringify(observe()));
+      return 0;
+    case "workspaces":
+      console.log(JSON.stringify(workspaceRows()));
+      return 0;
+    case "subagents":
+      console.log(JSON.stringify(subagentSnapshot()));
+      return 0;
+    case "roster":
+      console.log(table(ROSTER.map((c) => [c.id, c.name, c.tagline]), ["ID", "NAME", ""]));
+      return 0;
+    case "persona": {
+      const c = ROSTER.find((r) => r.id === pos[0]);
+      if (!c) { console.error(`usage: waifu persona <${ROSTER.map((r) => r.id).join("|")}>`); return 2; }
+      console.log(personaPrompt(c));
+      return 0;
+    }
+    case "say": {
+      if (pos.length < 2) { console.error("usage: waifu say <terminal> <text> [--character ID]"); return 2; }
+      say(pos[0], pos.slice(1).join(" "), typeof opt.character === "string" ? opt.character : undefined);
+      return 0;
+    }
+    case "art": {
+      if (pos[0] === "status") { for (const l of artStatus()) console.log(l); return 0; }
+      if (pos[0] !== "import" || !pos[1]) { console.error("usage: waifu art import <dir> [--dry-run] | waifu art status"); return 2; }
+      const { checks, written } = importArt(pos[1], { dryRun: opt["dry-run"] === true });
+      for (const c of checks) {
+        console.log(`${c.id}: ${c.files.length} file(s), ${c.size} ${c.kind ? `(${c.kind})` : ""}`);
+        for (const p of c.problems) console.log(`  problem: ${p}`);
+        for (const w of c.warnings) console.log(`  note: ${w}`);
+      }
+      if (checks.some((c) => c.problems.length)) { console.error("Nothing imported: fix the problems above."); return 1; }
+      if (opt["dry-run"] === true) { console.log("Dry run: nothing written."); return 0; }
+      console.log(`Imported. ${written.length} portrait file(s) rebuilt. Run \`waifu install\` to update the Herdr mod.`);
+      return 0;
+    }
+    case "install":
+      for (const n of install({ bin: opt["no-bin"] !== true })) console.log(n);
+      return 0;
+    case "uninstall":
+      for (const n of uninstall()) console.log(n);
+      return 0;
+    case "doctor": {
+      const checks = doctor();
+      for (const c of checks) console.log(`${c.ok === true ? "ok  " : c.ok === "warn" ? "warn" : "FAIL"}  ${c.what.padEnd(16)} ${c.detail}`);
+      return checks.some((c) => c.ok === false) ? 1 : 0;
+    }
+    case undefined:
+    case "help":
+    case "--help":
+    case "-h":
+      console.log(HELP);
+      return 0;
+    default:
+      console.error(`unknown command ${JSON.stringify(cmd)}\n\n${HELP}`);
+      return 2;
+  }
+}
+

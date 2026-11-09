@@ -49,8 +49,17 @@ function fakeCx() {
       for (const t of timers.filter(t => t.ms === 1 && !t.cancelled)) { t.cancelled = true; t.fn(cx); }
     },
   };
-  // The mod's loops (watchFolder, nextCommand) never end: give them a few turns, don't await them.
-  return { cx, timers, settle: () => new Promise((r) => setTimeout(r, 100)) };
+  // Settle waits for the finite tasks a view spawned (init, reloads, polls), however slow the
+  // machine; the endless loops (watchFolder, nextCommand) only get a short turn each.
+  const settle = async () => {
+    let seen = 0;
+    for (let round = 0; round < 20 && seen < tasks.length; round++) {
+      const batch = tasks.slice(seen); seen = tasks.length;
+      await Promise.all(batch.map((t) => Promise.race([Promise.resolve(t).catch(() => {}), new Promise((r) => setTimeout(r, 100))])));
+    }
+    await new Promise((r) => setTimeout(r, 20));
+  };
+  return { cx, timers, settle };
 }
 
 // The native event loop completes deferred transcript layout between frames.
@@ -952,7 +961,7 @@ test("party subagent counts are spawn-matched, expire, and expose names on hover
   assert.ok(find(hud,e=>e.calls?.some(([k,a]:any)=>k==='tooltip' && a[0].includes('Vera: running; Vesper: done'))).length);
   state.shared['companion.children'].rows[0].spawn='old';
   assert.ok(!text(m.partyHud(cx)).includes('1 running · 1 done'));
-  state.shared['companion.children'].rows[0].spawn='s1'; state.shared['companion.children'].ts-=16000;
+  state.shared['companion.children'].rows[0].spawn='s1'; state.shared['companion.children'].ts-=46000;
   assert.ok(!text(m.partyHud(cx)).includes('1 running · 1 done'));
 });
 
@@ -1352,6 +1361,19 @@ test("dismiss card button stops bubbling, blocks duplicate requests and exposes 
  await m.dismissCompanion(m.partyMembers()[0],cx);
  assert.ok(text(m.partyHud(cx)).join(' ').includes('Stop failed'));
  assert.equal(state.shared['companion.dismiss:t7:s1'].busy,false);
+});
+
+test("the Hub polls one observer process for the quest board, workspaces and children", async () => {
+  const home=mkdtempSync(join(tmpdir(),"observe-"));setup(home,{props:{hub:true,mode:'battlefield',tab:'tbhub'}});
+  const state=(globalThis as any).__herdr;
+  const q={id:"q1",title:"Repair search",summary:"s",details:"d",project:"/p",author:"mina",state:"open",revision:1};
+  state.execResult={code:0,stdout:JSON.stringify({quests:{quests:[q],preferences:{}},workspaces:[{terminal:"t7",spawn:"s1",project:"/p",worktree:"/p/w",branch:"main",name:""}],children:[],errors:{}}),stderr:""};
+  const Mod=await loadMod();const m=new Mod();const {cx,settle}=fakeCx();m.init({},cx);await settle();
+  const helpers=state.execCalls.map(([cmd]:any)=>cmd.split("/").pop());
+  assert.deepEqual(helpers.filter((h:string)=>/^companion-(observe|quest|workspaces|subagents)$/.test(h)),["companion-observe"],"one process, once");
+  assert.equal(state.shared["companion.quest-board"].quests[0].id,"q1");
+  assert.equal(state.shared["companion.workspaces"][0].worktree,"/p/w");
+  m.close();
 });
 
 test("quest board is above Party, shows empty state, and opens cards in an independent dialog", async () => {

@@ -17,8 +17,24 @@ export function findBin(name: string): string | null {
   return null;
 }
 
+/**
+ * The first line of `hc events --json`: the snapshot it opens with. A FIFO
+ * gives the subscription a pid to end once that line is in.
+ */
+const SNAPSHOT_SH = `f=$(mktemp -u "\${TMPDIR:-/tmp}/hc-snapshot.XXXXXX") && mkfifo "$f" || exit 1
+pid=""
+trap '[ -n "$pid" ] && kill "$pid" 2>/dev/null; rm -f "$f"' EXIT TERM INT
+"$1" events --json > "$f" 2>/dev/null & pid=$!
+IFS= read -r line < "$f"
+printf '%s' "$line"`;
+
 export const defaultRunner: Runner = (cmd, args) => {
   const bin = findBin(cmd) ?? cmd;
+  if (cmd === "hc" && args[0] === "events") {
+    const r = spawnSync("/bin/sh", ["-c", SNAPSHOT_SH, "sh", bin], { encoding: "utf8", timeout: 10_000, maxBuffer: 64 * 1024 * 1024 });
+    if (r.error) return { code: 127, stdout: "", stderr: String(r.error.message) };
+    return { code: r.status ?? 1, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
+  }
   const r = spawnSync(bin, args, { encoding: "utf8", timeout: 40_000 });
   if (r.error) return { code: 127, stdout: "", stderr: String(r.error.message) };
   return { code: r.status ?? 1, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
@@ -66,14 +82,16 @@ export class Herdr {
   }
 
   /**
-   * Live terminals with labels and status. `hc ls --json` (0.1.18) prints a
-   * compact view without labels and with status as a word; `hc get` has the
-   * full record, so terminals missing labels are looked up one by one.
+   * Live terminals with labels and status. `hc events --json` opens with a
+   * full snapshot, read as one line: one process for the whole listing. Without
+   * it, `hc ls --json` (0.1.18) prints a compact view without labels and with
+   * status as a word, and `hc get` fills in each terminal, one process each.
    */
   terminals(): HcTerminal[] {
-    const out = this.json("hc", ["ls", "--json"]);
-    const list: any[] = Array.isArray(out) ? out : out?.terminals ?? [];
-    return list.map((t) => {
+    let list: any[] | null = null;
+    try { const snap = this.json("hc", ["events", "--json"]); if (Array.isArray(snap?.terminals)) list = snap.terminals.filter((t: any) => t?.state !== "finished"); } catch { /* unavailable or older: the slow way */ }
+    const rows: any[] = list ?? (() => { const out = this.json("hc", ["ls", "--json"]); return Array.isArray(out) ? out : out?.terminals ?? []; })();
+    return rows.map((t) => {
       let full = t;
       if (!("labels" in t)) {
         try {

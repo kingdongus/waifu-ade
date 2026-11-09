@@ -3,7 +3,7 @@ import { h_flex, v_flex } from "gpui-base";
 import { appHome, exec, shared, setShared, openOverlay, closeOverlay, props, notify as toast } from "herdr";
 import { CHARACTERS } from "./sprites.js";
 import { portraitElement } from "./box.js";
-import { pollData, publishChanged } from "./live-data.js";
+import { observe } from "./live-data.js";
 
 const key = "companion.quest-board";
 const snapshot = () => shared(key) || { quests: [], preferences: {} };
@@ -27,15 +27,7 @@ function prepareFocus(owner, cx) {
 }
 export async function refreshBoard(owner, cx, force = false) {
   if(owner.closing)return;
-  const result=await pollData(`${appHome()}:quests`,5000,async()=>{
-      const r = await exec(helper(), ["list"]);
-      if (r.code !== 0) throw new Error(r.stderr || "Could not load quest board.");
-      const data = JSON.parse(r.stdout);
-      return Array.isArray(data.quests)?data:null;
-  },{force});
-  if(result.value)publishChanged(key,result.value);
-  if(result.error)publishChanged(`${key}.error`,String(result.error.message||result.error));
-  else if(shared(`${key}.error`))publishChanged(`${key}.error`,"");
+  await observe(owner,{force}); // the quest board arrives with the workspaces and children, in one process
   if(owner.closing)return;
   if(prepareFocus(owner,cx))cx.notify();
 }

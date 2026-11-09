@@ -103,11 +103,11 @@ test('revision changes and forced refreshes cannot republish the previous result
 test('unchanged quest data is not republished, but changed quests are',async()=>{
   const {load,state,cx}=await fixture(),{initBoard,refreshBoard}=await load('quest-board.js');
   const owner:any={};initBoard(owner,cx);
-  state.execResult.stdout=JSON.stringify({quests:[],preferences:{}});
+  state.execResult.stdout=JSON.stringify({quests:{quests:[],preferences:{}},workspaces:[],children:[],errors:{}});
   await refreshBoard(owner,cx,true);state.sharedWrites=[];cx.notified=0;
   await refreshBoard(owner,cx,true);
   assert.deepEqual(state.sharedWrites,[]);assert.equal(cx.notified,0);
-  state.execResult.stdout=JSON.stringify({quests:[{id:'q1',state:'open'}],preferences:{}});
+  state.execResult.stdout=JSON.stringify({quests:{quests:[{id:'q1',state:'open'}],preferences:{}},workspaces:[],children:[],errors:{}});
   await refreshBoard(owner,cx,true);
   assert.deepEqual(state.sharedWrites,['companion.quest-board']);assert.equal(owner.questFocus.has('q1:open'),true);
 });
@@ -156,7 +156,7 @@ test('poll completion can publish useful data after close without touching relea
   const owner:any={};initBoard(owner,cx);let finish:any;
   state.execHandler=()=>new Promise(r=>{finish=r;});
   const request=refreshBoard(owner,cx,true);owner.closing=true;
-  finish({code:0,stdout:JSON.stringify({quests:[{id:'late',state:'open'}],preferences:{}}),stderr:''});
+  finish({code:0,stdout:JSON.stringify({quests:{quests:[{id:'late',state:'open'}],preferences:{}},workspaces:[],children:[],errors:{}}),stderr:''});
   await request;
   assert.equal(state.shared['companion.quest-board'].quests[0].id,'late');
   assert.equal(owner.questFocus.has('late:open'),false);assert.equal(cx.notified,0);

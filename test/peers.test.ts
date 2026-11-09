@@ -12,7 +12,7 @@ const terminal=(address:string,character:string,worktree:string,project=worktree
 test('peer discovery is live, worktree-scoped, identifies duplicate names and includes other backends',()=>{
  const rows=[terminal('t1','mina','/project'),terminal('t2','miso','/project'),terminal('t3','miso','/project'),terminal('t4','biscuit','/other','/project'),terminal('t5','vera','/unrelated'),{...terminal('t6','soleil','/project'),state:'finished'},terminal('remote/t7','mina','/project')];
  rows[2].labels['companion.agent']='codex';
- const h=new Herdr((cmd,args)=>{assert.equal(cmd,'hc');assert.deepEqual(args,['ls','--json']);return{code:0,stdout:JSON.stringify(rows),stderr:''};});
+ const h=new Herdr((cmd,args)=>{assert.equal(cmd,'hc');assert.ok(['events','ls'].includes(args[0]),'a listing: the events snapshot, else ls');return{code:0,stdout:JSON.stringify(args[0]==='events'?{terminals:rows}:rows),stderr:''};});
  let d=peerDirectory('t1',false,h);assert.deepEqual(d.peers.map(p=>p.terminal),['t2','t3']);assert.equal(d.peers[1].agent,'codex');
  assert.deepEqual(peerDirectory('t1',true,h).peers.map(p=>p.terminal),['t4','t2','t3']);
  rows.splice(1,1);d=peerDirectory('t1',false,h);assert.deepEqual(d.peers.map(p=>p.terminal),['t3']);

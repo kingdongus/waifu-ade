@@ -3,7 +3,7 @@ import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { attempt, parseEstimate, dismissQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
-import { Herdr, findBin } from "./herdr.ts";
+import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
 import { readSpawn } from "./store.ts";
 import { prepareWorkspace } from "./worktrees.ts";
@@ -127,11 +127,13 @@ export function reportQuest(id: string, token: string, result: string, completed
   if (!updateAttempt(id, token, q => { q.state = completed ? "completed" : "failed"; q.reason = result.trim(); })) throw new Error("Quest changed while reporting.");
   return questById(id);
 }
-export function boardSnapshot(h = new Herdr()) {
+/** `listed`: a terminal listing to reuse; null when listing failed (quests keep their states), undefined to list here. */
+export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
   let live: ReturnType<Herdr["terminals"]> | undefined, warning = "";
   const before = readBoard();
   if (before.quests.some(q => !q.dismissed && attempt(q))) {
-    try { live = h.terminals(); } catch { warning = "Herdr unavailable; keeping last quest states."; }
+    if (listed === null) warning = "Herdr unavailable; keeping last quest states.";
+    else try { live = listed ?? h.terminals(); } catch { warning = "Herdr unavailable; keeping last quest states."; }
   }
   for (const q of before.quests) {
     const a = attempt(q);

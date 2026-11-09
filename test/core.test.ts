@@ -633,3 +633,32 @@ test("the installer ships every script in the mod folder", () => {
   const folder = join(import.meta.dirname, "../mod/companion");
   for (const f of readdirSync(folder).filter((n) => n.endsWith(".js") || n === "mod.json")) assert.ok(MOD_CODE.includes(f), `${f} is not in MOD_CODE: Herdr could not reload the mod`);
 });
+
+test("one terminal listing: the events snapshot carries labels, else ls and one get per terminal", () => {
+  const full = [{ address: "t1", state: "live", labels: { "companion.character": "mina" }, status: { state: "done" } }, { address: "t9", state: "finished", labels: {} }];
+  const calls: string[] = [];
+  const fast = new Herdr((cmd, args) => { calls.push(args[0]); return { code: 0, stdout: JSON.stringify(args[0] === "events" ? { channel: null, seq: 1, terminals: full } : []), stderr: "" }; });
+  assert.deepEqual(fast.terminals().map((t) => [t.address, t.labels["companion.character"], t.status?.state]), [["t1", "mina", "done"]], "finished terminals are left out, as hc ls leaves them out");
+  assert.deepEqual(calls, ["events"], "one process");
+  calls.length = 0;
+  const slow = new Herdr((cmd, args) => { calls.push(args[0]); return { code: 0, stdout: JSON.stringify(args[0] === "events" ? [] : args[0] === "ls" ? [{ address: "t1", state: "live", status: "done" }] : { terminal: { address: "t1", labels: ["companion.character=mina"] } }), stderr: "" }; });
+  assert.deepEqual(slow.terminals().map((t) => [t.address, t.labels["companion.character"], t.status?.state]), [["t1", "mina", "done"]]);
+  assert.deepEqual(calls, ["events", "ls", "get"], "an older core: the listing and one lookup per terminal");
+});
+
+test("observe gathers the quest board, workspaces and children from one listing and keeps going when a part fails", async () => {
+  const { observe } = await import("../src/observe.ts");
+  let listings = 0;
+  const h = new Herdr((cmd, args) => { if (args[0] === "events") listings++; return { code: 0, stdout: JSON.stringify(args[0] === "events" ? { terminals: [] } : []), stderr: "" }; });
+  const all = observe(h);
+  assert.deepEqual(Object.keys(all), ["quests", "workspaces", "children", "errors"]);
+  assert.ok(Array.isArray(all.quests?.quests) && Array.isArray(all.workspaces) && Array.isArray(all.children));
+  assert.deepEqual(all.errors, {});
+  assert.equal(listings, 1, "the terminals are listed once for all three");
+  let attempts = 0;
+  const down = observe(new Herdr(() => { attempts++; return { code: 1, stdout: "", stderr: "connection refused" }; }));
+  assert.match(down.errors.terminals ?? "", /connection refused/);
+  assert.ok(Array.isArray(down.quests?.quests) && Array.isArray(down.children), "the parts that need no listing still come");
+  assert.equal(down.workspaces, null); assert.match(down.errors.workspaces ?? "", /connection refused/);
+  assert.equal(attempts, 2, "one failed listing (snapshot, then ls); nobody lists again");
+});

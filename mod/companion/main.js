@@ -17,7 +17,7 @@ import { slashMatches } from "./slash-commands.js";
 import { resourceMeters } from "./vitals.js";
 import { PORTRAIT_PX, SMALL_PX, CHARACTERS } from "./sprites.js";
 import { initParty, partyMethods } from "./party.js";
-import { dataFresh, transcriptChanged } from "./live-data.js";
+import { childrenFresh, transcriptChanged } from "./live-data.js";
 import { chatShown, flushSeen, loadSeen, markSeen } from "./news.js";
 import {
   COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich,
@@ -1066,7 +1066,7 @@ export default class Companion extends View {
     const ask = this.askPanel(ch, controlGrid, frame);
     const party = this.detachedChat() ? null : this.partyHud(cx);
     const resources = shared("companion.children");
-    const resourceRow = dataFresh(`${appHome()}:children`,resources) ? resources.rows.find(r => r.terminal === this.contextProps()?.terminal && r.spawn === this.contextProps()?.spawn) : null;
+    const resourceRow = childrenFresh(resources) ? resources.rows.find(r => r.terminal === this.contextProps()?.terminal && r.spawn === this.contextProps()?.spawn) : null;
     const instructions = this.instructionsPanel();
     return root.when(Boolean(party), el => el.child(party)).when(Boolean(instructions), el => el.child(instructions)).child(this.worktreePanel()).child(resourceMeters(resourceRow?.vitals, false, "companion-vitals")).child(list).child(this.questLog(resourceRow?.quests, ch)).when(Boolean(ask), (el) => el.child(ask)).when(Boolean(actions), (el) => el.child(actions)).child(this.inputRow(t, ch, term, ended));
   }

@@ -1,4 +1,4 @@
-import { shared, setShared } from "herdr";
+import { appHome, exec, shared, setShared } from "herdr";
 
 // Herdr has one JS context per window, but a separate module generation for
 // every mod copy. A namespaced global shares plain caches across those copies.
@@ -26,6 +26,43 @@ export async function pollData(key, interval, load, {force=false, revision} = {}
   } catch(error) { if(entry.generation===generation)entry.error=error; }
   finally { if(entry.generation===generation)entry.pending=false; }
   return entry;
+}
+
+export const observeKey=()=>`${appHome()}:observe`;
+const childrenAt=globalThis[Symbol.for('herdr-companions.children-at.v1')]??=new Map(); // when children rows last arrived, per app home
+const publishedAt=globalThis[Symbol.for('herdr-companions.published-at.v1')]??=new Map(); // which observe load was last published
+/** Children rows count as fresh for 45 s after they last arrived or were published: two slow polls. */
+export function childrenFresh(snapshot,maxAge=45000) {
+  return Boolean(snapshot && Date.now()-Math.max(snapshot.ts||0,childrenAt.get(appHome())||0)<maxAge);
+}
+/**
+ * One helper process for the quest board, the workspace rows and the
+ * companions' children and vitals: every 5 s while a companion works or a
+ * quest runs, every 20 s otherwise. Actions and workspace changes force it.
+ */
+export async function observe(owner,{force=false}={}) {
+  const board=shared("companion.quest-board");
+  let busy=(board?.quests||[]).some(q=>q.state==="starting"||q.state==="active");
+  try { busy||=Boolean(owner?.partyMembers?.().some(m=>m.state==="working"||m.state==="blocked")); } catch { /* a view still setting up: poll at the slow pace */ }
+  const r=await pollData(observeKey(),busy?5000:20000,async()=>{
+    const result=await exec(`${appHome()}/helpers/companion-observe`,[]);
+    if(result.code!==0)throw new Error(result.stderr||"Could not observe companions.");
+    return JSON.parse(result.stdout);
+  },{force,revision:shared("companion.workspaces.poll")});
+  const v=r.value;
+  // Publish once per completed load, not on every tick that returns the cached entry.
+  if(v&&publishedAt.get(observeKey())!==r.generation){
+    publishedAt.set(observeKey(),r.generation);
+    if(v.quests&&Array.isArray(v.quests.quests))publishChanged("companion.quest-board",v.quests);
+    const trouble=[v.errors?.quests,v.errors?.terminals&&`Herdr listing: ${v.errors.terminals}`,v.errors?.workspaces&&`Workspaces: ${v.errors.workspaces}`].filter(Boolean).join(" · ");
+    publishChanged("companion.quest-board.error",trouble);
+    if(Array.isArray(v.workspaces))publishChanged("companion.workspaces",v.workspaces);
+    if(Array.isArray(v.children)){
+      childrenAt.set(appHome(),r.success);
+      if(JSON.stringify(shared("companion.children")?.rows)!==JSON.stringify(v.children))publishChanged("companion.children",{ts:r.success,rows:v.children});
+    }
+  } else if(r.error)publishChanged("companion.quest-board.error",String(r.error.message||r.error));
+  return r;
 }
 
 export function publishChanged(key,value) {
