@@ -1,9 +1,9 @@
 import { View, div, image } from "gpui-kit";
-import { h_flex, v_flex, Popover, Textarea } from "gpui-base";
+import { h_flex, v_flex, Popover } from "gpui-base";
 import { shared, setShared, run, panes, terminals } from "herdr";
 import { WALK_BOUNDS } from "./walk-bounds.js";
 import { CHARACTERS } from "./sprites.js";
-import { labelOf, portraitElement, releaseChatResources } from "./box.js";
+import { labelOf, portraitElement, releaseChatResources, focusChatResources } from "./box.js";
 import { boardView } from "./quest-board.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
@@ -216,11 +216,17 @@ class BattlefieldScene extends View {
 }
 export function openBattleChat(owner,member,cx,Companion) {
   const key=sessionKey(member),existing=owner.battleChats.find(w=>w.key===key);
-  if(existing) { existing.z=++owner.battleZ;owner.battleChats=owner.battleChats.filter(w=>w!==existing).concat(existing);cx.notify();return; }
-  const n=owner.battleChats.length;
-  const resourceKey=`floating-chat-${++nextChatResource}`;
-  const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,resourceKey,floating:true,mode:'chat',terminalLayout:'collapsed'});
-  owner.battleChats.push({key,member,view,resourceKey,z:++owner.battleZ,x:24+n%5*32,y:24+n%5*24,w:620,h:520});cx.notify();
+  let chat=existing;
+  if(chat) { chat.z=++owner.battleZ;owner.battleChats=owner.battleChats.filter(w=>w!==chat).concat(chat); }
+  else {
+    const n=owner.battleChats.length,resourceKey=`floating-chat-${++nextChatResource}`;
+    const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,resourceKey,floating:true,mode:'chat',terminalLayout:'collapsed'});
+    chat={key,member,view,resourceKey,z:++owner.battleZ,x:24+n%5*32,y:24+n%5*24,w:620,h:520};owner.battleChats.push(chat);
+  }
+  owner.battleDirty=true;cx.notify();owner.battleContext.notify();
+  // Wait until the new/raised panel is mounted; never steal focus from a later click.
+  const z=chat.z;
+  cx.timer.after(16,()=>{if(!owner.closing&&owner.battleZ===z&&owner.battleChats.includes(chat))focusChatResources(chat.resourceKey);});
 }
 export function moveBattleCamera(owner,camera,cx){
   owner.battleCamera=constrainCamera(camera,owner.battleLayout,owner.battleViewport);
@@ -403,31 +409,12 @@ function battlefieldFields(owner,cx,Companion){
       const nukeFocus=owner.worktreeActionFocus.get(`battle-nuke:${camp.path}`);
       const addState=shared(`companion.add:${camp.path}`)||{},addFocus=owner.worktreeActionFocus.get(`battle-add:${camp.path}`);
       const add=(_e,cx)=>{cx.stop_propagation();if(source&&!shared(`companion.add:${camp.path}`)?.busy)cx.spawn(cx=>owner.addCompanion(camp.path,source.terminal,cx));};
-      const isRenaming=()=>owner.worktreeEditor?.inline&&owner.worktreeEditor.path===camp.path;
-      const closeRename=()=>{if(isRenaming()){owner.worktreeEditor=null;owner.battleDirty=true;}};
-      const openRename=cx=>{if(!source||isRenaming())return;owner.editWorktree(source,'rename',owner.battleContext);
-        if(owner.worktreeEditor?.path===camp.path&&owner.worktreeEditor.mode==='rename')owner.worktreeEditor.inline=true;
-        owner.battleDirty=true;cx.notify();};
-      const rename=Popover.new(`battle-rename-popover-${camp.path}`).open(Boolean(isRenaming()))
-        .on_open_change((open,cx)=>{if(open)openRename(cx);else closeRename();cx.notify();})
-        .trigger(div().id(`battle-rename-${camp.path}`).flex_none().w(u(28)).h(u(26)).flex().items_center().justify_center().text_size(u(18)).text_color(C.gold)
-          .cursor_pointer().role('button').accessibility_label(`Rename ${camp.name}`).tooltip('Rename workspace')
-          .when(Boolean(owner.worktreeActionFocus.get(`rename:${camp.path}`)),el=>el.track_focus(owner.worktreeActionFocus.get(`rename:${camp.path}`)).tab_stop(true))
-          .on_click((_e,cx)=>{cx.stop_propagation();openRename(cx);})
-          .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space'){cx.stop_propagation();openRename(cx);}}).child('✎'))
-        .content(isRenaming()?v_flex().id(`battle-rename-editor-${camp.path}`).w(280).p(8).gap(6).bg(C.panel).border(1).border_color(C.edge)
-          .on_key_down((e,cx)=>{if(e.key==='escape'){cx.stop_propagation();closeRename();cx.notify();}})
-          .child(Textarea.new(owner.worktreeText).w_full().h(36))
-          .child(button(`battle-rename-save-${camp.path}`,owner.worktreeEditor?.busy?'Saving…':'Save',cx=>{
-            if(isRenaming())owner.battleContext.spawn(cx=>owner.saveWorktreeName(cx));
-          }))
-          .when(Boolean(isRenaming()&&owner.worktreeEditor?.error),el=>el.child(div().text_size(12).text_color('#ff8b83').child(owner.worktreeEditor.error))):div());
       const heading=h_flex().on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).absolute().left(u(clearing.r*.175)).top(u(-14)).w(u(clearing.r*1.65)).min_w(u(0)).gap(u(6)).items_center().px(u(6)).rounded_full().bg(biome.ground)
         .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*1.65-(source?127:59)))).text_size(u(12)).text_color(C.gold).truncate()
           .tooltip(camp.path)
           .child(`⌂ ${camp.name}`))
         .child(div().flex_none().w(u(1)).h(u(14)).bg(C.edge))
-        .when(Boolean(source),el=>el.child(rename))
+        .when(Boolean(source),el=>el.child(owner.worktreeRename(source,{prefix:'battle',scale:s})))
         .child(div().id(`battle-add-${camp.path}`).flex_none().w(u(28)).h(u(26)).flex().items_center().justify_center().text_size(u(20))
           .text_color(source&&!addState.busy?C.gold:C.dim).cursor_pointer().role('button').accessibility_label(`Add random companion to ${camp.name}`)
           .tooltip(source?'Add a random companion to this worktree':'Requires a local Claude or Codex companion')

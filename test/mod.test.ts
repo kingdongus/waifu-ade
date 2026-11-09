@@ -1629,7 +1629,7 @@ test('quest journal has all status counts and independently persisted collapse c
 test("the party HUD, worktree and instructions panels live in party.js, not main.js", async () => {
   const Mod = await loadMod(), { partyMethods, initParty } = await loadMod("party.js");
   assert.equal(typeof initParty, "function");
-  const names = ["partyMembers", "refreshParty", "dismissCompanion", "addProjectWorktree", "addCompanion", "instructionsPath", "openInstructions", "saveInstructions", "instructionsPanel", "editWorktree", "saveWorktreeName", "inspectWorktree", "deleteWorktree", "worktreePanel", "partyHud"];
+  const names = ["partyMembers", "refreshParty", "dismissCompanion", "addProjectWorktree", "addCompanion", "instructionsPath", "openInstructions", "saveInstructions", "instructionsPanel", "editWorktree", "saveWorktreeName", "inspectWorktree", "deleteWorktree", "worktreePanel", "worktreeRename", "partyHud"];
   assert.deepEqual(Object.keys(partyMethods).sort(), [...names].sort());
   for (const name of names) assert.equal(Mod.prototype[name].toString(), partyMethods[name].toString(), name);
   const main = readFileSync(join(root, "mod/companion/main.js"), "utf8");
@@ -1921,6 +1921,65 @@ test('hub pencil opens a compact rename editor that dismisses outside',async()=>
   assert.ok(find(renderSettled(m,cx),e=>call(e,'id')==='battle-rename-editor-/project/wt').length);
   const popover=find(renderSettled(m,cx),e=>call(e,'id')==='battle-rename-popover-/project/wt')[0];
   call(popover,'on_open_change')(false,cx);assert.equal(m.worktreeEditor,null);
+});
+
+test('Party uses one anchored rename popover, dismisses outside or Escape, and saves with Enter',async()=>{
+  const home=mkdtempSync(join(tmpdir(),'party-rename-'));
+  setup(home,{props:{hub:true,mode:'battlefield'},terminals:[{address:'t7',state:'live',cwd:'/project/wt',labels:{'companion.character':'mina','companion.agent':'codex','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project/wt'}}]});
+  const Mod=await loadMod(),m=new Mod(),{cx,settle}=fakeCx();m.init({},cx);await settle();
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  const byId=(id:string)=>find(renderSettled(m,cx),e=>call(e,'id')===id)[0];
+  call(byId('battle-party'),'on_click')({},cx);
+  const open=()=>call(byId('worktree-rename-/project/wt'),'on_click')({},cx);
+  open();assert.equal(m.worktreeEditor.inline,true);
+  assert.ok(byId('party-rename-editor-/project/wt'));
+  assert.equal(call(byId('battle-rename-popover-/project/wt'),'open'),false,'Hub does not open a second copy');
+  assert.equal(byId('worktree-editor'),undefined,'no large rename panel');
+  assert.equal(m.battlePanels.some((p:any)=>p.kind==='worktree'),false);
+  m.worktreeText.set_value('Discard me');
+  call(byId('party-rename-popover-/project/wt'),'on_open_change')(false,cx);
+  assert.equal(m.worktreeEditor,null);
+  open();assert.equal(m.worktreeText.value(),'wt');
+  call(byId('party-rename-editor-/project/wt'),'on_key_down')({key:'escape'},cx);
+  assert.equal(m.worktreeEditor,null);
+  open();m.worktreeText.set_value('Useful name');
+  const state=(globalThis as any).__herdr;
+  state.shared['companion.workspaces']=[{terminal:'t7',spawn:'s1',project:'/project',worktree:'/project/wt',name:'wt'}];
+  state.execResult={code:0,stdout:JSON.stringify({path:'/project/wt',name:'Useful name'}),stderr:''};
+  m.worktreeText.fire('submit',cx);await settle();
+  assert.equal(m.worktreeEditor,null);
+  assert.equal(state.shared['companion.workspaces'][0].name,'Useful name');
+  assert.deepEqual(state.execCalls.at(-1)[1],['rename','t7','s1','Useful name']);
+  m.close();
+});
+
+test('Party portrait uses the event context and opens or focuses the same chat above other panels',async()=>{
+  const home=mkdtempSync(join(tmpdir(),'party-chat-'));
+  setup(home,{props:{hub:true,mode:'battlefield'},terminals:[{address:'t7',state:'live',cwd:'/project',labels:{'companion.character':'mina','companion.agent':'codex','companion.spawn':'s1'}}]});
+  const Mod=await loadMod(),m=new Mod(),{cx,timers,settle}=fakeCx();m.init({},cx);await settle();
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  const byId=(id:string)=>find(renderSettled(m,cx),e=>call(e,'id')===id)[0];
+  call(byId('battle-party'),'on_click')({},cx);
+  // Native render contexts cannot create retained entities after render returns.
+  const renderCx={...cx,new(){throw Error('Expired render context');}};
+  const portrait=()=>find(m.partyHud(renderCx,{expanded:true}),e=>call(e,'id')==='party-portrait-t7')[0];
+  call(portrait(),'on_click')({},cx);
+  assert.equal(m.battleChats.length,1);
+  const chat=m.battleChats[0],party=m.battlePanels.find((p:any)=>p.kind==='party');
+  let focused=0;chat.view.view.input.focus=()=>focused++;
+  const focusLater=()=>timers.filter(t=>t.ms===16&&!t.cancelled).at(-1)!.fn(cx);
+  focusLater();assert.equal(focused,1);assert.ok(chat.z>party.z);
+  chat.view.view.input.set_value('Keep this draft');party.z=++m.battleZ;
+  call(portrait(),'on_click')({},cx);focusLater();
+  assert.equal(m.battleChats.length,1);assert.equal(m.battleChats[0],chat);
+  assert.equal(chat.view.view.input.value(),'Keep this draft');
+  assert.ok(chat.z>party.z);assert.equal(focused,2);
+  call(portrait(),'on_click')({},cx);party.z=++m.battleZ;focusLater();
+  assert.equal(focused,2,'a later panel click keeps keyboard focus');
+  call(portrait(),'on_click')({},cx);
+  call(byId(`battle-close-${chat.key}`),'on_click')({},cx);focusLater();
+  assert.equal(focused,2,'closing a chat cancels its deferred focus');
+  m.close();
 });
 
 test('scenery placement respects authored anchors and mirrored opaque bounds',async()=>{

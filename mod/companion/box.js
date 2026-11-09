@@ -41,6 +41,10 @@ export function releaseChatResources(resourceKey) {
   if(resourceKey)PORTRAIT_INPUT.get(resourceKey)?.dispose?.();
 }
 
+export function focusChatResources(resourceKey) {
+  PORTRAIT_INPUT.get(resourceKey)?.focus?.();
+}
+
 export function currentPortrait(input) {
   const waiting = input.waitingState?.();
   if (waiting) return waiting;

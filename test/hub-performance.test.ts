@@ -32,6 +32,7 @@ async function fixture(projectCount=2,perProject=5,worktrees=2){
   const herdr:any={props:{hub:true},shared:state.shared,agents:[],panes:[],terminals:state.members.map((m:any)=>({address:m.terminal,state:'live',labels:{'companion.agent':'codex'}}))};
   (globalThis as any).__herdr=herdr;
   const {initBattlefield,closeBattlefield,moveBattleCamera}=await import(pathToFileURL(join(dir,'battlefield.js')).href);
+  const {partyMethods}=await import(pathToFileURL(join(dir,'party.js')).href);
   const {islandVisible}=await import(pathToFileURL(join(dir,'camera.js')).href);
   const timers:any[]=[];
   function context(entity?:any):any{return {
@@ -40,7 +41,7 @@ async function fixture(projectCount=2,perProject=5,worktrees=2){
       e.release=()=>{e.released=true;e.view.close?.();return true;};e.view.init?.(props,e.cx);return e;},
     timer:{every(ms:number,fn:any){const t:any={ms,fn,cx:context(entity),cancelled:false};timers.push(t);return {cancel(){t.cancelled=true;}};}},
   };}
-  const owner:any={battlefieldMode:true,partyMembers:()=>state.members,projectAddFocus:new Map(),worktreeActionFocus:new Map(),partyFocus:new Map(),zoom:()=>1};
+  const owner:any={battlefieldMode:true,partyMembers:()=>state.members,worktreeRename:partyMethods.worktreeRename,projectAddFocus:new Map(),worktreeActionFocus:new Map(),partyFocus:new Map(),zoom:()=>1};
   initBattlefield(owner,context(),class{});owner.battleW=1500;owner.battleH=900;owner.battleViewport={width:1500,height:900};
   function draw(node:any):void{
     if(!node||typeof node!=='object')return;

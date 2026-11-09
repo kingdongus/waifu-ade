@@ -4,7 +4,7 @@
 // state folder and props through `this`); initParty sets up their state.
 
 import { div } from "gpui-kit";
-import { h_flex, v_flex, TextareaState, Textarea } from "gpui-base";
+import { h_flex, v_flex, TextareaState, Textarea, Popover } from "gpui-base";
 import { terminals, agents, shared, setShared, appHome, exec, readTextFile, writeTextFile, run, notify as toast } from "herdr";
 import { refreshBoard, boardBudget } from "./quest-board.js";
 import { openBattleChat } from "./battlefield.js";
@@ -295,9 +295,42 @@ export const partyMethods = {
     edit.busy = false; cx.notify();
   },
 
+  worktreeRename(member, {prefix="party",scale=1} = {}) {
+    const path=member.worktree,id=`${prefix}-rename-${path}`;
+    const isOpen=()=>this.worktreeEditor?.inlineId===id;
+    const changed=cx=>{this.battleDirty=true;cx.notify();if(this.battleScene)cx.notify(this.battleScene);};
+    const close=cx=>{if(isOpen()){this.worktreeEditor=null;changed(cx);}};
+    const open=cx=>{
+      if(isOpen()||this.worktreeEditor?.busy)return;
+      this.editWorktree(member,"rename",cx);
+      this.worktreeEditor.inline=true;this.worktreeEditor.inlineId=id;changed(cx);
+    };
+    const save=cx=>{if(isOpen())cx.spawn(cx=>this.saveWorktreeName(cx));};
+    return Popover.new(`${prefix}-rename-popover-${path}`).open(Boolean(isOpen()))
+      .on_open_change((shown,cx)=>shown?open(cx):close(cx))
+      .trigger(div().id(prefix==="party"?`worktree-rename-${path}`:id).flex_none().w(28*scale).h((prefix==="party"?22:26)*scale)
+        .flex().items_center().justify_center().text_size(18*scale).text_color("#d9bd7a").cursor_pointer()
+        .role("button").accessibility_label(`Rename ${member.name||path.split("/").pop()}`).tooltip("Rename workspace")
+        .when(Boolean(this.worktreeActionFocus.get(`rename:${path}`)),el=>el.track_focus(this.worktreeActionFocus.get(`rename:${path}`)).tab_stop(true))
+        .on_click((_e,cx)=>{cx.stop_propagation();open(cx);})
+        .on_key_down((e,cx)=>{if(e.key==="enter"||e.key==="space"){cx.stop_propagation();open(cx);}}).child("✎"))
+      .content(isOpen()?v_flex().id(`${prefix}-rename-editor-${path}`).w(280).p(8).gap(6).bg("#191f20").border(1).border_color("#63583d")
+        .on_mouse_down("left",(_e,cx)=>cx.stop_propagation())
+        .on_scroll_wheel((_e,cx)=>cx.stop_propagation())
+        .on_key_down((e,cx)=>{if(e.key==="escape"){cx.stop_propagation();close(cx);}})
+        .child(Textarea.new(this.worktreeText).w_full().h(36))
+        .child(div().id(`${prefix}-rename-save-${path}`).px(12).py(9).border(1).border_color("#63583d").text_color("#d9bd7a")
+          .cursor_pointer().role("button").accessibility_label("Save workspace name")
+          .track_focus(this.worktreePanelFocus.get("worktree-save")).tab_stop(true)
+          .on_click((_e,cx)=>{cx.stop_propagation();save(cx);})
+          .on_key_down((e,cx)=>{if(e.key==="enter"||e.key==="space"){cx.stop_propagation();save(cx);}})
+          .child(this.worktreeEditor.busy?"Saving…":"Save"))
+        .when(Boolean(this.worktreeEditor?.error),el=>el.child(div().text_size(12).text_color("#ff8b83").child(this.worktreeEditor.error))):div());
+  },
+
   worktreePanel() {
     const edit = this.worktreeEditor;
-    if (!edit) return div();
+    if (!edit || edit.inline) return div();
     const button = (id,label,fn) => div().id(id).px(8).py(4).border(1).border_color(COLORS.dark).role("button").accessibility_label(label)
       .track_focus(this.worktreePanelFocus.get(id)).tab_stop(true)
       .on_key_down((e,cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); if (!edit.busy) fn(cx); } })
@@ -407,16 +440,18 @@ export const partyMethods = {
       const childDetails = children.length ? children.map(c => `${c.name}: ${c.state}`).join("; ") : childSummary;
       const full = `${ch.name} · ${label}${member.reason ? ` · ${member.reason}` : ""} · ${member.terminal}${member.cwd ? ` · ${member.cwd}` : ""} · ${childDetails}`;
       const focus = this.partyFocus.get(member.terminal);
-      const jump = () => this.battlefieldMode ? openBattleChat(this,member,cx,this.constructor) : run("agent.focus", { terminal: member.terminal });
+      const jump = cx => this.battlefieldMode ? openBattleChat(this,member,cx,this.constructor) : run("agent.focus", { terminal: member.terminal });
       const dismissState = shared(`companion.dismiss:${member.terminal}:${member.spawn}`) || {};
       const dismissFocus = this.dismissFocus.get(member.terminal);
       const dismiss = (_e,cx) => { cx.stop_propagation(); cx.spawn(cx => this.dismissCompanion(member,cx)); };
       return v_flex().id(`party-${member.terminal}`).flex_none().w(cardWidth).h(cardHeight).px(5)
         .border(1).border_color(state === "blocked" || member.current ? ch.plate : COLORS.dark).bg(member.current ? COLORS.you : COLORS.fill)
         .role("button").accessibility_label(full).tooltip(full).when(Boolean(focus), el => el.track_focus(focus).tab_stop(true))
-        .on_key_down((e, cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); jump(); } })
-        .on_click((_e, cx) => { cx.stop_propagation(); jump(); })
-        .child(h_flex().w_full().h(46).flex_none().gap(6).items_center().child(div().relative().flex_none().w(36).h(36).child(portraitElement(`party-face-${member.terminal}`, member.character, face, true, true)))
+        .on_key_down((e, cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); jump(cx); } })
+        .on_click((_e, cx) => { cx.stop_propagation(); jump(cx); })
+        .child(h_flex().w_full().h(46).flex_none().gap(6).items_center().child(div().id(`party-portrait-${member.terminal}`).relative().flex_none().w(36).h(36).cursor_pointer()
+          .on_click((_e,cx)=>{cx.stop_propagation();jump(cx);})
+          .child(portraitElement(`party-face-${member.terminal}`, member.character, face, true, true)))
         .child(v_flex().min_w(0).flex_1().gap(2)
           .child(div().text_size(12).text_color(ch.plate).child(`${state === "blocked" ? "! " : ""}${ch.name}${member.current ? " · here" : ""}`))
           .child(div().text_size(11).text_color(COLORS.light).whitespace_nowrap().overflow_hidden().child(detail.length > 25 ? `${detail.slice(0, 24)}…` : detail))))
@@ -449,11 +484,7 @@ export const partyMethods = {
         .border(1).border_color(COLORS.dark)
         .child(groupHeader(`worktree:${path}`, heading, group, h_flex()
           .child(addButton)
-          .when(canAdd, el => el.child(div().id(`worktree-rename-${path}`).flex_none().w(64).whitespace_nowrap().px(6).text_size(11).text_color(COLORS.light)
-            .when(Boolean(this.worktreeActionFocus.get(`rename:${path}`)),el => el.track_focus(this.worktreeActionFocus.get(`rename:${path}`)).tab_stop(true))
-            .on_key_down((e,cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); this.editWorktree(source,"rename",cx); } })
-            .role("button").accessibility_label(`Rename ${name}`).tooltip("Change display name; keep folder and branch")
-            .on_click((_e,cx) => { cx.stop_propagation(); this.editWorktree(source,"rename",cx); }).child("Rename")))
+          .when(canAdd, el => el.child(this.worktreeRename(source)))
           .when(canAdd, el => el.child(div().id(`worktree-nuke-${path}`).flex_none().w(28).h(22).items_center().justify_center().flex().text_size(18).text_color(path === source.project ? COLORS.dim : "#ff8b83")
             .when(Boolean(this.worktreeActionFocus.get(`nuke:${path}`)),el => el.track_focus(this.worktreeActionFocus.get(`nuke:${path}`)).tab_stop(true))
             .on_key_down((e,cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); this.editWorktree(source,"delete",cx); } })

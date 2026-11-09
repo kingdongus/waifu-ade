@@ -205,6 +205,7 @@ export default class Companion extends View {
       asking: () => Boolean(this.ask && !this.answered[this.ask.id]),
       waitingState: () => this.replyIndicator()?.state,
       linger: () => Date.now() < this.doneUntil,
+      focus: () => { if(!this.closing)this.input.focus(); },
       dispose: () => this.dispose(),
     };
     PORTRAIT_INPUT.set(this.key, this.pin);
