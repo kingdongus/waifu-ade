@@ -12,8 +12,8 @@
 // When it goes, switch to a Stop hook in ~/.codex/hooks.json (same payload
 // field, last_assistant_message), which the user trusts once via /hooks.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, statSync, unlinkSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { codexActivity, type ToolActivity } from "../activity.ts";
 import { home } from "../paths.ts";
 import { companionPrompt } from "../instructions.ts";
@@ -48,9 +48,67 @@ export function isTitleGeneration(prompt: string, reply: string): boolean {
   } catch { return false; }
 }
 
+export const codexHome = () => process.env.CODEX_HOME || join(home(), ".codex");
+
+/** The TOML quoted-key spelling Codex uses for a project path. */
+const trustKey = (folder: string) => folder.replaceAll("\\", "\\\\").replaceAll('"', '\\"');
+const unquote = (k: string) => k.startsWith("'") ? k.slice(1, -1) : JSON.parse(k.replaceAll("\\'", "'"));
+
+/** Project paths that have a trust entry: `[projects."/p"]` headers, `projects."/p".trust_level` lines and `"/p" = {…}` rows under `[projects]`. */
+export function trustedEntries(toml: string): string[] {
+  const keys: string[] = [], quoted = String.raw`("(?:[^"\\]|\\.)*"|'[^']*')`;
+  let table = "";
+  for (const raw of toml.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const header = line.match(/^\[\[?\s*([^\]]*?)\s*\]\]?/);
+    if (header) {
+      table = header[1];
+      const key = table.match(new RegExp(`^projects\\s*\\.\\s*${quoted}$`));
+      if (key) try { keys.push(unquote(key[1])); } catch {}
+      continue;
+    }
+    const dotted = line.match(new RegExp(`^projects\\s*\\.\\s*${quoted}\\s*\\.`));
+    const row = table === "projects" ? line.match(new RegExp(`^${quoted}\\s*=`)) : null;
+    const m = dotted ?? row;
+    if (m) try { keys.push(unquote(m[1])); } catch {}
+  }
+  return keys;
+}
+
+/**
+ * Codex 0.167 asks "Trust this folder?" before the composer appears, and the
+ * Enter that submits the first prompt answers that dialog instead; the text is
+ * lost and the companion sits idle. Trust is saved per project in config.toml
+ * (what the dialog's "Trust and continue" writes), so the companion saves it
+ * first. An existing entry, trusted or not, is the user's decision and stays.
+ * A lock serialises concurrent spawns: a table defined twice breaks the file.
+ */
+export function trustFolder(folder: string, root = codexHome()): "trusted" | "present" {
+  let key: string; try { key = realpathSync(folder); } catch { key = folder; }
+  const file = join(root, "config.toml"), lock = `${file}.companion-lock`;
+  mkdirSync(root, { recursive: true });
+  let fd = -1;
+  for (let tries = 0; fd < 0; tries++) {
+    try { fd = openSync(lock, "wx"); }
+    catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+      try { if (Date.now() - statSync(lock).mtimeMs > 10000) unlinkSync(lock); } catch {}
+      if (tries > 200) throw new Error(`${lock} is held`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+    }
+  }
+  try {
+    let text = ""; try { text = readFileSync(file, "utf8"); } catch {}
+    if (trustedEntries(text).some((k) => k === key || k === folder)) return "present";
+    appendFileSync(file, `${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}[projects."${trustKey(key)}"]\ntrust_level = "trusted"\n`);
+    return "trusted";
+  } finally { closeSync(fd); try { unlinkSync(lock); } catch {} }
+}
+
 /** The session file for a thread: newest date folders first. */
-export function findRollout(threadId: string, codexHome = process.env.CODEX_HOME || join(home(), ".codex")): string | null {
-  const root = join(codexHome, "sessions");
+export function findRollout(threadId: string, home = codexHome()): string | null {
+  const root = join(home, "sessions");
   if (!threadId || !existsSync(root)) return null;
   const desc = (dir: string) => { try { return readdirSync(dir).sort().reverse(); } catch { return []; } };
   for (const y of desc(root))
@@ -99,6 +157,13 @@ export function turnMessages(rollout: string, turnId: string): { id: string; tex
 export const codex: Adapter = {
   id: "codex",
   program: "codex",
+
+  prepare(ctx: LaunchContext): string[] {
+    const folder = ctx.project ?? ctx.cwd;
+    if (!folder) return [];
+    try { trustFolder(folder); return []; }
+    catch (e) { return [`Codex may ask to trust the folder in its terminal; its config could not be updated: ${(e as Error).message}`]; }
+  },
 
   launch(ctx: LaunchContext): Launch {
     const notify = [...ctx.tap, "codex", "notify", "--character", ctx.character.id, "--spawn", ctx.spawn];

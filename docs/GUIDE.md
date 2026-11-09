@@ -185,8 +185,12 @@ leaves that dispatcher in place; see the usage-meter notes below.
 - **Permission prompt stuck?** It can't stay stuck: with no answer in 5
   minutes (or if the chat closes) Claude asks in its terminal. "Answer in
   terminal" does the same at once.
-- **Codex says the folder isn't trusted.** Answer in its terminal once per
-  folder.
+- **Codex asks whether to trust the folder.** Spawning a Codex companion
+  saves the project as trusted in Codex's `config.toml` (under `~/.codex`, or
+  `$CODEX_HOME`) first, because the Enter that sends the first prompt would
+  answer that dialog instead and the message would be lost. A folder you
+  already marked untrusted stays so; then answer in its terminal. To undo,
+  remove the project's `[projects."…"]` entry from that file.
 - **A character stays taken after its agent exited.** Herdr keeps the shell
   open; `waifu release <t>` or close the tab.
 
@@ -485,6 +489,10 @@ every five seconds; a Herdr IPC outage does not by itself fail active quests.
 This board is separate from the per-session **Quest log**, which reflects the
 agent's tool-reported checklist. The board holds at most 200 visible entries;
 dismiss old entries to make room. Long lists are paginated to bound render work.
+
+A chat window's title bar carries the companion's state (Working, Needs
+you, New reply, Finished, Resting), so a folded chat still tells you when
+there is something to read.
 
 Drag a floating window by its title, resize it by the corner mark, and fold
 it to its title with − (+ unfolds it to the size it had).

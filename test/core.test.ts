@@ -4,7 +4,7 @@ import { QUEST_INSTRUCTIONS } from "../src/quest-instructions.ts";
 
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,7 +12,7 @@ import { claude, hookSettings, lastAssistantText, harnessPrompt, queuedPrompts, 
 import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
-import { codex, findRollout, turnContent } from "../src/adapters/codex.ts";
+import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
 import { MOD_CODE, dismiss, addProjectWorktree, addToWorktree, pickWorktreeCharacter, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
 import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
@@ -661,4 +661,32 @@ test("observe gathers the quest board, workspaces and children from one listing 
   assert.ok(Array.isArray(down.quests?.quests) && Array.isArray(down.children), "the parts that need no listing still come");
   assert.equal(down.workspaces, null); assert.match(down.errors.workspaces ?? "", /connection refused/);
   assert.equal(attempts, 2, "one failed listing (snapshot, then ls); nobody lists again");
+});
+
+test("codex: the companion's folder is trusted in config.toml before launch, once, without overriding a decision", () => {
+  const root = mkdtempSync(join(tmpdir(), "codex-trust-"));
+  const folder = mkdtempSync(join(tmpdir(), 'pro"ject-'));
+  assert.equal(trustFolder(folder, root), "trusted", "no config yet: created");
+  const file = join(root, "config.toml");
+  const key = realpathSync(folder).replaceAll('"', '\\"');
+  assert.equal(readFileSync(file, "utf8"), `[projects."${key}"]\ntrust_level = "trusted"\n`);
+  assert.equal(trustFolder(folder, root), "present", "the second companion in the folder adds nothing");
+  assert.equal(readFileSync(file, "utf8").split("[projects.").length, 2);
+  writeFileSync(file, `model = "x"\n[projects."/u/other"]\ntrust_level = "untrusted"`);
+  assert.equal(trustFolder("/u/other", root), "present", "an untrusted folder stays untrusted");
+  assert.equal(trustFolder("/u/new", root), "trusted");
+  assert.equal(readFileSync(file, "utf8"), `model = "x"\n[projects."/u/other"]\ntrust_level = "untrusted"\n\n[projects."/u/new"]\ntrust_level = "trusted"\n`);
+  assert.deepEqual(trustedEntries([
+    "# projects.\"/commented\" removed", "projects.'/dotted'.trust_level = \"trusted\"", "[projects]", "\"/inline\" = { trust_level = \"untrusted\" }",
+    "[projects.\"/quo\\\"ted\"]", "trust_level = \"trusted\"", "[hooks.state]", "\"/not-a-project\" = 1",
+  ].join("\n")), ["/dotted", "/inline", '/quo"ted'], "every spelling counts, comments and other tables do not");
+  const sandbox = mkdtempSync(join(tmpdir(), "codex-home-"));
+  process.env.CODEX_HOME = sandbox;
+  try {
+    const prepared = codex.prepare!({ cwd: join(folder, "wt"), project: "/u/root", character: ROSTER[1], spawn: "ef01", extra: [], tap: [] });
+    assert.deepEqual(prepared, []);
+    assert.deepEqual(trustedEntries(readFileSync(join(sandbox, "config.toml"), "utf8")), ["/u/root"], "prepare trusts the project root, which Codex resolves worktrees to, not the worktree");
+    assert.deepEqual(codex.prepare!({ character: ROSTER[1], spawn: "ef02", extra: [], tap: [] }), [], "no folder: nothing is trusted");
+    assert.deepEqual(trustedEntries(readFileSync(join(sandbox, "config.toml"), "utf8")), ["/u/root"]);
+  } finally { delete process.env.CODEX_HOME; }
 });

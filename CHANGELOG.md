@@ -17,6 +17,7 @@
 - Checkouts flagged bare (`core.bare`) keep their project for the Hub and worktree creation.
 - The main checkout's island heading is a green pill.
 - Companions with a reply you have not seen say "New reply" in the Hub and the Party HUD.
+- Chat window title bars show the companion's state, including an unread reply. The field, the title bars and the Party HUD share one vocabulary (Working, Needs you, New reply, Finished, Resting), and a pending prompt outranks an unseen reply.
 - The chat's input row drops the "Paste image" button and the ⇧⏎ hint; Cmd+V, Ctrl+V and ⇧⏎ work as before. The field takes the whole width, with the hints on their own row beneath.
 - Quest worktrees show their title words on the island and in the Party HUD, in a pill that may run wider than the clearing.
 - Floating windows fold to their title and unfold to their previous size; the resize grip is a corner mark.
@@ -26,6 +27,7 @@
 - Claude's status line runs a shell script instead of booting the Node CLI on every report, for companion and ordinary sessions alike; vitals are computed by the observer.
 - A Leaderboard in the Hub's bottom bar: completed quests per companion with average effort and payoff, and per-project drill-down.
 - A chat whose log reload fails or hangs keeps retrying and records it in `reload-error.json`; ticks never queue behind a stuck reload or heartbeat, which exhausted the runtime's task budget. The installer ships every mod script.
+- Spawning a Codex companion marks its project trusted in Codex's config first: Codex 0.167 asks "Trust this folder?" before the composer, and the first prompt's Enter answered the dialog instead of sending, leaving the companion idle.
 - Renaming a worktree is one row: the name field with a save button beside it. Spaces type as dashes instead of folding the group.
 - Cached scenery, coordinated polling, linear text wrapping, and floating-chat cleanup.
 - A two-axis Hub camera, world zoom and Fit, with quiet layered parallax and saved reduced motion.

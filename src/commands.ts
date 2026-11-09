@@ -131,7 +131,9 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const world = h.world();
   const workspace = prepareWorkspace(cwd, character.id, spawnId, opts.worktree !== false, opts.worktreeName);
   cwd = workspace.cwd;
-  const launch = agent.launch({ cwd, character, spawn: spawnId, extra: opts.extra ?? [], tap: tapCommand(), initialTask: opts.initialTask });
+  const context = { cwd, project: workspace.project ?? cwd, character, spawn: spawnId, extra: opts.extra ?? [], tap: tapCommand(), initialTask: opts.initialTask };
+  workspace.warnings.push(...(agent.prepare?.(context) ?? []));
+  const launch = agent.launch(context);
   const agentArgv = [...command, ...launch.argv.slice(1)];
   const argv = opts.gate ? [...opts.gate.argv, ...agentArgv] : agentArgv;
   opts.gate?.beforeLaunch();

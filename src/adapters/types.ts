@@ -5,6 +5,8 @@ export interface LaunchContext {
   initialTask?: string;
   character: Character;
   cwd?: string;
+  /** The project root the folder belongs to (the main checkout for a worktree), when known. */
+  project?: string;
   spawn: string;
   /** Extra arguments the user passed after `--`. */
   extra: string[];
@@ -52,6 +54,8 @@ export interface Adapter {
   id: "claude" | "codex";
   /** The executable started in the terminal. */
   program: string;
+  /** Runs before the terminal starts; returns warnings for the user. Failures must not block the launch. */
+  prepare?(ctx: LaunchContext): string[];
   launch(ctx: LaunchContext): Launch;
   tap(input: TapInput): TapResult;
 }
