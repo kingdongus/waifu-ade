@@ -61,6 +61,20 @@ const fileKey = (t) => String(t).replaceAll("/", "__");
 /** Every printable ASCII character: each is measured once per font and size, so wrapping is exact even for proportional fonts. */
 const GLYPHS = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i));
 
+/**
+ * One chat row, retained: the list hands the host the same view every frame,
+ * and only a notified row is drawn again (its typing, its effects, its
+ * selection). A new layout replaces its props.
+ */
+class ChatRow extends View {
+  init(props) { this.props = props; }
+  update(props) { this.props = props; }
+  render() {
+    const { owner, r, g } = this.props, context = owner.rowContext; // g: the geometry this row was laid out with
+    return context ? owner.safeRow(r, context.ch, g, context.frame) : div();
+  }
+}
+
 /** Retained view: native selection and click handlers live outside list callbacks. */
 class CodeBlock extends View {
   init(props) { this.block = props; this.copied = false; }
@@ -132,6 +146,8 @@ export default class Companion extends View {
     this.cfg = { ...DEFAULTS };
     this.items = [];
     this.codeViews = new Map();
+    this.rowViews = new Map(); // one retained ChatRow per row, by item id
+    this.rowContext = null; // what the rows draw with: the character and the frame of the last render
     this.fileViews = new Map();
     this.attachments = [];
     this.pastingImage = false;
@@ -402,7 +418,7 @@ export default class Companion extends View {
     const newest = items.filter((m) => m.kind === "say").at(-1);
     if ((newest?.id ?? null) !== this.latestId) {
       this.latestId = newest?.id ?? null;
-      if (initial || !newest) this.stopTyping();
+      if (initial || !newest || !chatShown(this.contextProps())) this.stopTyping(cx); // nobody is looking: no animation
       else {
         this.doneUntil = Date.now() + this.cfg.linger_done_ms;
         this.typeOut(cx, newest);
@@ -410,6 +426,7 @@ export default class Companion extends View {
       }
     }
     this.rows();
+    this.syncRowViews(cx);
     if (items.length !== before) this.stickToBottom(cx);
     this.pin.fileStatus = this.fileStatus;
     this.refreshPortrait(cx);
@@ -622,7 +639,7 @@ export default class Companion extends View {
     this.revealTimer?.cancel();
     const row = this.rows().find((r) => r.item.id === item.id);
     const total = row ? linesLength(row.lines) : 0;
-    if (!total || !(this.cfg.chars_per_second > 0)) return this.stopTyping(); // chars_per_second 0: text appears at once
+    if (!total || !(this.cfg.chars_per_second > 0)) return this.stopTyping(cx); // chars_per_second 0: text appears at once
     this.typingId = item.id;
     this.revealed = 0;
     const perTick = (this.cfg.chars_per_second * TICK_MS) / 1000;
@@ -630,24 +647,30 @@ export default class Companion extends View {
     this.refreshPortrait(cx);
     let ticks = 0;
     this.revealTimer = cx.timer.every(TICK_MS, (cx) => {
+      const id = this.typingId;
       this.revealed += step;
       if (this.revealed >= total) {
-        this.stopTyping();
+        this.stopTyping(cx); // draws the row whole
         this.pin.mouthOpen = false;
         this.refreshPortrait(cx, true);
-      } else if (++ticks % 4 === 0 && CHARACTERS[this.pin.character]?.frames?.includes("talk")) {
+        return;
+      }
+      if (++ticks % 4 === 0 && CHARACTERS[this.pin.character]?.frames?.includes("talk")) {
         this.pin.mouthOpen = !this.pin.mouthOpen; // a 160 ms lip flap: one image swap in the portrait view
         cx.notify(this.portrait);
       }
-      cx.notify();
+      this.notifyRow(id, cx); // the typing row alone
     });
   }
 
-  stopTyping() {
+  /** Ends the typing animation; with `cx`, the row shows its whole text at once. */
+  stopTyping(cx) {
+    const id = this.typingId;
     this.revealTimer?.cancel();
     this.revealTimer = null;
     this.typingId = null;
     this.revealed = Infinity;
+    if (cx && id) this.notifyRow(id, cx);
   }
 
   // ---- sending
@@ -752,7 +775,7 @@ export default class Companion extends View {
 
   escape(cx) {
     if (this.slashOptions().length) { this.slashDismissed = this.input.value(); cx.notify(); return; }
-    this.stopTyping(); this.focusId = null; this.refreshPortrait(cx); cx.notify();
+    const focused = this.focusId; this.stopTyping(cx); this.focusId = null; if (focused) this.notifyRow(focused, cx); this.refreshPortrait(cx); cx.notify();
     if (!this.term() || this.interrupting) return;
     const status = agents().find(a => a.address === this.contextProps()?.terminal)?.status;
     const termStatus = this.term()?.status;
@@ -928,7 +951,8 @@ export default class Companion extends View {
     const g = this.grid();
     const indicator = this.replyIndicator();
     if (indicator) g.newestId = "reply-indicator";
-    const key = [indicator?.text, this.items.length, this.items.at(-1)?.id, this.items.at(-1)?.face, Math.round(g.textWidth), g.ready, this.glyphs.key, g.portraitBox, g.smallBox, this.pendingYous.map((p) => p.ts).join(","), this.latestId, g.lineH].join("|");
+    const t = theme();
+    const key = [indicator?.text, this.items.length, this.items.at(-1)?.id, this.items.at(-1)?.face, Math.round(g.textWidth), g.ready, this.glyphs.key, g.portraitBox, g.smallBox, this.pendingYous.map((p) => p.ts).join(","), this.latestId, g.lineH, t.canvas ?? t.background, this.cfg.effects].join("|");
     if (this.rowCache?.key !== key) {
       // Transcript wrapping must not run inside Herdr's 50ms render budget.
       // Use the current geometry with an empty list until the event completes;
@@ -939,6 +963,7 @@ export default class Companion extends View {
           cx.timer.after(1, cx => {
             this.layoutPending = false;
             this.rows();
+            this.syncRowViews(cx);
             cx.notify();
             this.stickToBottom(cx);
           });
@@ -953,6 +978,31 @@ export default class Companion extends View {
       this.rowCache = { key, rows: layoutRows(items, g), g };
     }
     return this.rowCache.rows;
+  }
+
+  /**
+   * One retained view per row, by item id. A new layout re-props only the rows
+   * whose drawing changed (text, face, size, theme); vanished rows are released.
+   */
+  syncRowViews(cx) {
+    const rows = this.rowCache?.rows ?? [], g = this.rowCache?.g, keep = new Set();
+    if (!g) return;
+    const t = theme(), look = [t.canvas ?? t.background, this.cfg.effects, g.listWidth, g.columnW, g.size, g.lineH, g.small, g.ready];
+    for (const r of rows) {
+      if (r.spacer || r.item?.temporary) continue;
+      keep.add(r.item.id);
+      const signature = JSON.stringify([r.height, r.big, r.nameplate, r.sep ? r.label : null, r.item.face, r.item.pending, r.item.activity?.length, r.item.attachments?.map((a) => a.preview), r.item.sender, r.lines, look]);
+      const old = this.rowViews.get(r.item.id);
+      if (!old) this.rowViews.set(r.item.id, { signature, view: cx.new(ChatRow, { owner: this, r, g }) });
+      else if (old.signature !== signature) { old.signature = signature; old.view.set_props({ owner: this, r, g }); }
+    }
+    for (const [id, v] of this.rowViews) if (!keep.has(id)) { v.view.release(); this.rowViews.delete(id); }
+  }
+
+  /** Redraws one retained row. Without one, the whole window when `orWindow`, else nothing. */
+  notifyRow(id, cx, orWindow = true) {
+    const v = id ? this.rowViews.get(id) : null;
+    if (v) cx.notify(v.view); else if (orWindow) cx.notify();
   }
 
   myPane() {
@@ -1023,7 +1073,7 @@ export default class Companion extends View {
       .on_action("companion.image.paste", (_e, cx) => { cx.stop_propagation(); cx.spawn(async (cx) => this.pasteImage(cx)); })
       .on_action("companion.history.previous", (_e, cx) => { cx.stop_propagation(); this.browseHistory(-1, cx); })
       .on_action("companion.history.next", (_e, cx) => { cx.stop_propagation(); this.browseHistory(1, cx); })
-      .on_click((_e, cx) => { if (this.typingId) { this.stopTyping(); cx.notify(); this.refreshPortrait(cx); } })
+      .on_click((_e, cx) => { if (this.typingId) { this.stopTyping(cx); cx.notify(); this.refreshPortrait(cx); } })
       ;
 
     if (!this.contextProps()?.floating) root.child(div().id("open-battlefield").text_size(13).text_color(COLORS.light).py(4).child("← Hub").on_click((_e,cx)=>{cx.spawn(cx=>this.openView(["hub"],cx));}));
@@ -1034,6 +1084,7 @@ export default class Companion extends View {
     const rows = this.rows(cx);
     const g = this.rowCache.g;
     const frame = { fill: COLORS.fill, light: COLORS.light, dark: COLORS.dark, outside, u: 2 };
+    this.rowContext = { ch, frame };
 
     const list = div()
       .id("chat")
@@ -1080,9 +1131,11 @@ export default class Companion extends View {
     const spare = Math.max(0, Math.floor((this.listH ?? 0) - total));
     const all = spare > 0 ? [{ spacer: true, height: spare, item: { id: "spacer" } }, ...rows] : rows;
     const list = v_virtual_list("chat-rows", all.length, all.map((r) => r.height), (i) => all[i].item.id, (range) =>
-      all.slice(range.start, range.end).map((r) => (r.spacer ? div().id("spacer").w(g.listWidth).h(r.height) : this.safeRow(r, ch, g, frame))),
+      all.slice(range.start, range.end).map((r) => r.spacer ? div().id("spacer").w(g.listWidth).h(r.height)
+        : r.item.temporary ? this.safeRow(r, ch, g, frame)
+        : (this.rowViews.get(r.item.id)?.view ?? this.safeRow(r, ch, g, frame))),
     ).track_scroll(this.scroll).w(g.listWidth).h_full().min_w(0)
-      .on_item_click((key, cx) => { this.clickedMessage = key; if (this.typingId) { this.stopTyping(); this.refreshPortrait(cx); cx.notify(); } })
+      .on_item_click((key, cx) => { this.clickedMessage = key; if (this.typingId) { this.stopTyping(cx); this.refreshPortrait(cx); cx.notify(); } })
       .on_item_secondary_click((key, _e, cx) => { const it = this.items.find((m) => m.id === key); if (it) this.copy(it, cx); });
     // VirtualList only dispatches item callbacks. A real Div receives the
     // bubbling native click event, including the system double-click count.
@@ -1109,18 +1162,23 @@ export default class Companion extends View {
     if (this.fxTimer) return;
     this.fxTimer = cx.timer.every(60, (cx) => {
       const until = (Number(this.cfg.effect_seconds) || 8) * 1000;
-      for (const [k, t0] of this.fxStart) if (Date.now() - t0 > until) this.fxStart.delete(k);
+      const ended = [...this.fxStart].filter(([, t0]) => Date.now() - t0 > until).map(([k]) => k);
+      for (const k of ended) this.fxStart.delete(k);
       if (!this.fxStart.size) { this.fxTimer?.cancel(); this.fxTimer = null; }
-      cx.notify();
+      // The playing rows, and a last still frame for the ended ones; a row that is gone plays no more.
+      for (const k of [...this.fxStart.keys(), ...ended]) { if (this.rowViews.has(k)) this.notifyRow(k, cx, false); else this.fxStart.delete(k); }
     });
   }
 
   /** Double-click selects a message; native click counts respect the system double-click setting. */
   clickItem(key, cx) {
-    if (this.typingId) { this.stopTyping(); this.refreshPortrait(cx); cx.notify(); return; }
+    if (this.typingId) { this.stopTyping(cx); this.refreshPortrait(cx); cx.notify(); return; }
     const it = this.items.find((m) => m.id === key);
     if (it && hasEffects(it.blocks)) this.playEffects(it.id, cx);
+    const previous = this.focusId;
     this.focusId = it && this.focusId !== key ? key : null;
+    if (previous) this.notifyRow(previous, cx);
+    if (this.focusId) this.notifyRow(this.focusId, cx);
     cx.notify();
   }
 
@@ -1246,7 +1304,7 @@ export default class Companion extends View {
     const bar = h_flex().flex_wrap().min_w(0).gap(8).items_center().text_size(Math.max(11, g.small - 1)).text_color(COLORS.dim)
       .child(div().child(it.sender ? `${CHARACTERS[it.sender.character]?.name ?? it.sender.name ?? it.sender.terminal}’s message:` : it.kind === "you" ? "Your message:" : `${ch.name}'s message:`))
       .child(btn("act-copy", this.copiedId === it.id ? "copied ✓" : "copy", (cx) => this.copy(it, cx)))
-      .child(btn("act-close", "✕", (cx) => { this.focusId = null; cx.notify(); }))
+      .child(btn("act-close", "✕", (cx) => { const id = this.focusId; this.focusId = null; if (id) this.notifyRow(id, cx); cx.notify(); }))
       .child(div().text_color(COLORS.off).child("right-click a box to copy it"));
     if (!it.activity?.length) return bar;
     const log = v_flex().id("activity-log").min_w(0).w_full().max_h(Math.min(240, (this.paneH || 600) * 0.3)).overflow_y_scroll().gap(6).p(8).bg(COLORS.fill)
@@ -1409,6 +1467,8 @@ export default class Companion extends View {
     this.codeViews.clear();
     for (const {view} of this.fileViews.values()) view.release();
     this.fileViews.clear();
+    for (const { view } of this.rowViews.values()) view.release();
+    this.rowViews.clear();
     if(PORTRAIT_INPUT.get(this.key)===this.pin)PORTRAIT_INPUT.delete(this.key);
   }
 

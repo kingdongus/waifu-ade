@@ -32,7 +32,8 @@ function fakeCx() {
   const cx: any = {
     notified: 0,
     childNotified: 0,
-    notify(target?: unknown) { if (target) cx.childNotified++; else cx.notified++; },
+    targets: [] as unknown[],
+    notify(target?: unknown) { if (target) { cx.childNotified++; cx.targets.push(target); } else cx.notified++; },
     spawn(fn: (cx: any) => Promise<unknown>) { spawned++; tasks.push(fn(cx)); },
     get spawned() { return spawned; },
     timer: {
@@ -279,10 +280,25 @@ test("typing ticks don't rebuild the live portrait; watch loops don't pile up", 
   await settle();
   writeLog(home, [{ kind: "say", id: "A", text: "A".repeat(200), face: "working" }]);
   await m.reload(cx, false);
-  const before = cx.childNotified;
+  const targetsBefore = cx.targets.length, notifiedBefore = cx.notified;
   const reveal = timers.find((t) => t.ms === 40 && !t.cancelled)!;
   for (let i = 0; i < 3; i++) reveal.fn(cx);
-  assert.equal(cx.childNotified, before, "portrait untouched while typing");
+  assert.ok(!cx.targets.slice(targetsBefore).includes(m.portrait), "portrait untouched while typing");
+  assert.equal(cx.notified, notifiedBefore, "a typing tick redraws its own row, never the window");
+  assert.equal(cx.targets.length - targetsBefore, 3, "one row redraw per tick");
+  assert.ok(m.rowViews.size >= 1 && cx.targets.at(-1) === m.rowViews.get("A")?.view, "the typing row is the retained row view of the newest message");
+  for (let i = 0; i < 1000 && !reveal.cancelled; i++) reveal.fn(cx);
+  assert.ok(reveal.cancelled && m.typingId === null, "typed to the end");
+  assert.equal(cx.notified, notifiedBefore, "finishing the message redraws its row, never the window");
+  m.playEffects("A", cx);
+  const fx = timers.find((t) => t.ms === 60 && !t.cancelled)!, fxBefore = cx.targets.length;
+  fx.fn(cx);
+  assert.equal(cx.notified, notifiedBefore, "an effects tick redraws its rows, never the window");
+  assert.equal(cx.targets[fxBefore], m.rowViews.get("A")?.view);
+  m.rowViews.get("A")!.view.release(); m.rowViews.delete("A");
+  fx.fn(cx);
+  assert.equal(cx.notified, notifiedBefore, "a vanished row plays no more");
+  assert.equal(m.fxStart.has("A"), false);
   const spawnedBefore = cx.spawned;
   const tick = timers.find((t) => t.ms === 2000)!;
   for (let i = 0; i < 5; i++) tick.fn(cx);
