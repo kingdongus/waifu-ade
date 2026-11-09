@@ -12,6 +12,11 @@ import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
 import { setFolded, viewWatched } from './news.js';
 const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1", news:"#8fe3b8"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
+/** A worktree's display name. A quest's folder, "quest-<title words>-<hash>", reads as its title words. */
+export function worktreeLabel(name) {
+  const quest = String(name).match(/^quest-(.+?)(?:-[0-9a-f]{8})?$/);
+  return quest ? quest[1].replace(/-/g, ' ') : String(name);
+}
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
 export function groupBattlefields(members) {
   const projects = new Map();
@@ -21,7 +26,7 @@ export function groupBattlefields(members) {
     if (!camps.has(m.worktree)) camps.set(m.worktree,[]);
     camps.get(m.worktree).push(m);
   }
-  return [...projects].map(([project,camps])=>({project,camps:[...camps].map(([path,members])=>({path,members,name:members[0].name || basename(path)}))}));
+  return [...projects].map(([project,camps])=>({project,camps:[...camps].map(([path,members])=>({path,members,name:members[0].name || worktreeLabel(basename(path))}))}));
 }
 // Deterministic circle packing: status updates and sprite animation never move terrain.
 function packCircles(radii, width=Infinity, gap=24) {
@@ -290,7 +295,7 @@ export function battlefieldView(owner,cx,Companion) {
   for(const original of [...owner.battleChats,...owner.battlePanels].sort((a,b)=>(a.z||0)-(b.z||0))) {
     const collapsed=Boolean(original.collapsed),foldedH=TITLE_H+4;
     const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
-    const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||basename(w.member.worktree)} · ${w.member.terminal}`:ch.name;
+    const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||worktreeLabel(basename(w.member.worktree))} · ${w.member.terminal}`:ch.name;
     let body=null;
     if(collapsed) { /* folded: nothing to build */ }
     else if(w.kind) {
@@ -307,12 +312,12 @@ export function battlefieldView(owner,cx,Companion) {
         for(const member of needsYou){
           const open=(_e,cx)=>{cx.stop_propagation();openBattleChat(owner,member,cx,Companion);};
           body.child(h_flex().id(`needs-you-${sessionKey(member)}`).w_full().flex_none().min_w(0).gap(12).p(12).bg(C.panel).cursor_pointer()
-            .role('button').accessibility_label(`Open ${CHARACTERS[member.character].name}, ${basename(member.project)}, ${member.name||basename(member.worktree)}`)
+            .role('button').accessibility_label(`Open ${CHARACTERS[member.character].name}, ${basename(member.project)}, ${member.name||worktreeLabel(basename(member.worktree))}`)
             .on_click(open).on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')open(e,cx);})
             .child(div().relative().flex_none().w(48).h(48).child(portraitElement(`needs-face-${member.terminal}`,member.character,'idle',true,true)))
             .child(v_flex().flex_1().min_w(0).gap(4)
               .child(div().text_color(CHARACTERS[member.character].plate).child(CHARACTERS[member.character].name))
-              .child(div().text_size(12).text_color(C.dim).child(`${basename(member.project)} · ${member.name||basename(member.worktree)} · ${member.terminal}`))
+              .child(div().text_size(12).text_color(C.dim).child(`${basename(member.project)} · ${member.name||worktreeLabel(basename(member.worktree))} · ${member.terminal}`))
               .child(div().text_size(13).child(member.reason||'Waiting for your input'))));
         }
       }
@@ -429,9 +434,10 @@ function battlefieldFields(owner,cx,Companion){
       const addState=shared(`companion.add:${camp.path}`)||{},addFocus=owner.worktreeActionFocus.get(`battle-add:${camp.path}`);
       const add=(_e,cx)=>{cx.stop_propagation();if(source&&!shared(`companion.add:${camp.path}`)?.busy)cx.spawn(cx=>owner.addCompanion(camp.path,source.terminal,cx));};
       // The pill hugs its contents and sits centred over the clearing; a long name truncates within the row's width.
-      const pill=h_flex().id(`battle-heading-${camp.path}`).on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).flex_none().min_w(u(0)).max_w(u(clearing.r*1.65)).gap(u(6)).items_center().px(u(8)).rounded_full()
+      // The pill may run wider than the clearing: a quest's title should be readable.
+      const pill=h_flex().id(`battle-heading-${camp.path}`).on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).flex_none().min_w(u(0)).max_w(u(clearing.r*2.4)).gap(u(6)).items_center().px(u(8)).rounded_full()
         .bg(main?C.mainBg:biome.ground).when(main,el=>el.border(u(1)).border_color(C.main))
-        .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*1.65-(source?127:59)-(main?2:0)))).text_size(u(12)).text_color(main?C.mainText:C.gold).truncate()
+        .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*2.4-(source?127:59)-(main?2:0)))).text_size(u(12)).text_color(main?C.mainText:C.gold).truncate()
           .tooltip(main?`${camp.path} · main checkout`:camp.path)
           .child(`⌂ ${camp.name}`))
         .child(div().flex_none().w(u(1)).h(u(14)).bg(C.edge))

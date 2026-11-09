@@ -7,7 +7,7 @@ import { div } from "gpui-kit";
 import { h_flex, v_flex, TextareaState, Textarea, Popover } from "gpui-base";
 import { terminals, agents, shared, setShared, appHome, exec, readTextFile, writeTextFile, run, notify as toast } from "herdr";
 import { refreshBoard, boardBudget } from "./quest-board.js";
-import { openBattleChat } from "./battlefield.js";
+import { openBattleChat, worktreeLabel } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
 import { canHaveNews, hasNews, loadSeen } from "./news.js";
 import { completions, leaderboard } from "./leaderboard.js";
@@ -476,7 +476,7 @@ export const partyMethods = {
             .child(dismissState.busy ? "Dismissing…" : "Dismiss"))));
     };
     const worktreeView = (path, group) => {
-      const name = group[0].name || path.split("/").filter(Boolean).pop() || path;
+      const name = group[0].name || worktreeLabel(path.split("/").filter(Boolean).pop() || path);
       const branch = group[0].branch;
       const heading = branch ? `${name} · ${branch}` : name;
       const source = group.find(m => m.current) || group[0];

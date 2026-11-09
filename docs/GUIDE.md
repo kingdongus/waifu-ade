@@ -425,7 +425,8 @@ most first, with the average effort and payoff of the quests they finished
 (over those that carried an estimate; a dash means none did). Ties go to the
 higher payoff, then the lower effort. Click a row for the same numbers per
 project. A quest counts for the companion who completed it, and stays counted
-after its card is dismissed from the board.
+after its card is dismissed from the board. A quest's worktree is named
+`quest-<title words>-<id>`; the Hub and the Party HUD show the title words.
 
 ### Shared quest board
 

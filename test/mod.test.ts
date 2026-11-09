@@ -1997,6 +1997,17 @@ test('hub pencil opens a compact rename editor that dismisses outside',async()=>
   call(popover,'on_open_change')(false,cx);assert.equal(m.worktreeEditor,null);
 });
 
+test("a quest's worktree reads as its title words on the island; other names stay as they are", async () => {
+  const { groupBattlefields, worktreeLabel } = await loadMod("battlefield.js");
+  assert.equal(worktreeLabel("quest-share-one-structured-logger-across-wiring-files-bc2bc486"), "share one structured logger across wiring files");
+  assert.equal(worktreeLabel("quest-task"), "task"); assert.equal(worktreeLabel("sentry-squad"), "sentry-squad"); assert.equal(worktreeLabel("mina-a9179a82"), "mina-a9179a82");
+  const camps = groupBattlefields([
+    { terminal: "t1", spawn: "s", character: "mina", project: "/p", worktree: "/x/.p-companions/quest-fix-the-search-3fa9b2c1", name: "" },
+    { terminal: "t2", spawn: "s", character: "pepe", project: "/p", worktree: "/x/.p-companions/quest-fix-the-search-aaaaaaaa", name: "Search fix" },
+  ])[0].camps.map((c: any) => c.name);
+  assert.deepEqual(camps, ["fix the search", "Search fix"], "a display name set by hand still wins");
+});
+
 test('the main checkout wears a green pill on its island; worktrees keep the ground colour',async()=>{
   const home=mkdtempSync(join(tmpdir(),'main-pill-'));
   const labels=(worktree:string,character:string)=>({'companion.character':character,'companion.agent':'claude','companion.spawn':'s-'+character,'companion.project':'/project','companion.worktree':worktree});
