@@ -410,7 +410,8 @@ function battlefieldFields(owner,cx,Companion){
       const nukeFocus=owner.worktreeActionFocus.get(`battle-nuke:${camp.path}`);
       const addState=shared(`companion.add:${camp.path}`)||{},addFocus=owner.worktreeActionFocus.get(`battle-add:${camp.path}`);
       const add=(_e,cx)=>{cx.stop_propagation();if(source&&!shared(`companion.add:${camp.path}`)?.busy)cx.spawn(cx=>owner.addCompanion(camp.path,source.terminal,cx));};
-      const heading=h_flex().id(`battle-heading-${camp.path}`).on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).absolute().left(u(clearing.r*.175)).top(u(-14)).w(u(clearing.r*1.65)).min_w(u(0)).gap(u(6)).items_center().px(u(6)).rounded_full()
+      // The pill hugs its contents and sits centred over the clearing; a long name truncates within the row's width.
+      const pill=h_flex().id(`battle-heading-${camp.path}`).on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).flex_none().min_w(u(0)).max_w(u(clearing.r*1.65)).gap(u(6)).items_center().px(u(8)).rounded_full()
         .bg(main?C.mainBg:biome.ground).when(main,el=>el.border(u(1)).border_color(C.main))
         .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*1.65-(source?127:59)-(main?2:0)))).text_size(u(12)).text_color(main?C.mainText:C.gold).truncate()
           .tooltip(main?`${camp.path} · main checkout`:camp.path)
@@ -427,6 +428,7 @@ function battlefieldFields(owner,cx,Companion){
           .tooltip(main?'The main checkout is protected':'Delete this worktree, branch and companions…')
           .when(Boolean(nukeFocus),el=>el.track_focus(nukeFocus).tab_stop(true)).on_click(nuke)
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')nuke(e,cx);}).child('☢')));
+      const heading=div().id(`battle-heading-row-${camp.path}`).absolute().left(u(0)).top(u(-14)).w(u(clearing.r*2)).flex().justify_center().child(pill);
       const arenaWidth=clearing.r*2,arenaHeight=arenaWidth;
       const actors=div().id(`walking-camp-${camp.path}`).relative().w(u(arenaWidth)).h(u(arenaHeight)).flex_none().rounded_full();
       for(const m of [...camp.members].sort((a,b)=>Number(sessionKey(a)===owner.battleSpriteDrag?.key)-Number(sessionKey(b)===owner.battleSpriteDrag?.key))) {
