@@ -5,6 +5,7 @@ export const terminals = () => s().terminals;
 export const agents = () => s().agents;
 export const panes = () => s().panes;
 export const focused = () => s().focused ?? null;
+export const window = () => s().window ?? { platform: "macos", titlebar: "system", buttons: true, maximized: false, fullscreen: false, active: true };
 export const theme = () => ({ canvas: "#000000", background: "#111111", dim: "#777777", border: "#333333", hover: "#222222", foreground: "#ffffff" });
 export const settings = () => ({ zoom: s().zoom ?? 1 });
 export const home = () => s().home;

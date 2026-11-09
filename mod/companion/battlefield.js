@@ -9,6 +9,7 @@ import { completions, leaderboardView } from "./leaderboard.js";
 import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
+import { viewWatched } from './news.js';
 const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999", main:"#5fcf85", mainBg:"#17352a", mainText:"#a9f0c1", news:"#8fe3b8"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
@@ -90,7 +91,7 @@ export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner
     // Ambient drift is independent of character animation. Integer-pixel motion
     // updates only the background, at most once a second; reduced motion freezes it.
     owner.battleAmbientTimer=cx.timer.every(1000,cx=>{
-      if(shared('companion.interstice.reduced-motion')===true)return;
+      if(shared('companion.interstice.reduced-motion')===true||!viewWatched(owner.contextProps?.()))return;
       owner.battleAmbient++;
       const frame=intersticeFrame(owner.battleCamera,owner.battleViewport,owner.battleAmbient);
       const key=JSON.stringify(frame.map(l=>l.features.map(f=>[f.id,Math.round(f.x),Math.round(f.y)])));
@@ -207,6 +208,8 @@ class BattlefieldIsland extends View {
 }
 class BattlefieldScene extends View {
   init(props,cx){this.key=props.key;this.last=Date.now();this.timer=cx.timer.every(80,cx=>{const input=SCENES.get(this.key);if(!input)return;const now=Date.now(),dt=Math.min(.2,(now-this.last)/1000);this.last=now;
+    // Nobody watching (another tab, or Herdr in the background): the islands still finish building; nothing walks or redraws.
+    if(!viewWatched(input.owner.contextProps?.())){advanceIslandPlans(input.owner);syncIslandViews(input.owner,cx);return;}
     for(const [key,w] of input.owner.battleWalkers)walkStep(w,w.width,w.height,dt,input.owner.battleMenuKey===key || input.owner.battleSpriteDrag?.key===key);
     advanceIslandPlans(input.owner);
     syncIslandViews(input.owner,cx);

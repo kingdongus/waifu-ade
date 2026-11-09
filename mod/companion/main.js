@@ -18,7 +18,7 @@ import { resourceMeters } from "./vitals.js";
 import { PORTRAIT_PX, SMALL_PX, CHARACTERS } from "./sprites.js";
 import { initParty, partyMethods } from "./party.js";
 import { childrenFresh, transcriptChanged } from "./live-data.js";
-import { chatShown, flushSeen, loadSeen, markSeen } from "./news.js";
+import { chatShown, flushSeen, loadSeen, markSeen, viewWatched } from "./news.js";
 import {
   COLORS, PORTRAIT_INPUT, Portrait, breakLigatures, codeHtml, currentPortrait, fxLetter, hasEffects, labelOf, layoutRows, linesLength, measurer, parseItems, pixelFrame, portraitElement, releaseChatResources, visibleRich,
 } from "./box.js";
@@ -270,7 +270,8 @@ export default class Companion extends View {
       if (!this.closing) this.tick(cx);
     });
     // The live face follows the agent within half a second: a lookup and a compare.
-    if(!this.battlefieldMode)this.portraitTimer = cx.timer.every(PORTRAIT_POLL_MS, (cx) => { this.refreshPortrait(cx); this.maybeBlink(cx); this.followTerminal(cx); });
+    // The live face and the terminal fold follow the agent only while someone can see them; the 2 s tick keeps the rest.
+    if(!this.battlefieldMode)this.portraitTimer = cx.timer.every(PORTRAIT_POLL_MS, (cx) => { if (!viewWatched(this.contextProps())) return; this.refreshPortrait(cx); this.maybeBlink(cx); this.followTerminal(cx); });
     this.nextBlink = Date.now() + 3000;
   }
 

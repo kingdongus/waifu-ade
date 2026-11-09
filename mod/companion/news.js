@@ -2,7 +2,7 @@
 // file says "done" at a time; it counts as seen once a chat for it was open on
 // the shown tab at or after that time. The record is shared by every mod copy
 // in the window and kept in the app home, so it survives restarts.
-import { appHome, focused, readTextFile, writeTextFile } from "herdr";
+import { appHome, focused, readTextFile, window, writeTextFile } from "herdr";
 
 const namespace = Symbol.for("herdr-companions.news.v1");
 const states = globalThis[namespace] ??= new Map();
@@ -84,4 +84,11 @@ export function hasNews(status, terminal, spawn) {
 export function chatShown(props) {
   const f = focused();
   return !f || !props?.tab || f.tab === props.tab;
+}
+
+/** Whether anyone can see a view with these props: on the shown tab, in the active window. Animation and polls for the eye pause otherwise. */
+export function viewWatched(props) {
+  let active = true;
+  try { active = window()?.active !== false; } catch { /* no window info: assume watched */ }
+  return active && chatShown(props);
 }

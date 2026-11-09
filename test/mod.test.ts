@@ -2083,6 +2083,34 @@ test("the Hub's leaderboard panel lists companions and drills down into their pr
   m.close();
 });
 
+test("the Hub walks and a chat polls its face only while someone can see them", async () => {
+  const home = mkdtempSync(join(tmpdir(), "companion-watched-"));
+  const labels = { 'companion.character': 'soleil', 'companion.agent': 'claude', 'companion.spawn': 's1', 'companion.project': '/project', 'companion.worktree': '/project' };
+  setup(home, { props: { hub: true, mode: 'battlefield', tab: 'tbhub' }, terminals: [{ address: 't7', state: 'live', cwd: '/project', labels }], agents: [{ address: 't7', status: 'working' }], focused: { tab: 'tbhub' } });
+  const state = (globalThis as any).__herdr;
+  const Mod = await loadMod(), m = new Mod(), { cx, timers, settle } = fakeCx(); m.init({}, cx); await settle();
+  renderSettled(m, cx);
+  const scene = timers.find((t) => t.ms === 80 && !t.cancelled)!;
+  // Every watched scene frame redraws the Hub; an unwatched one draws nothing (and walks nobody: the gate is in front of both).
+  const frames = (n: number) => { const before = cx.notified; for (let i = 0; i < n; i++) scene.fn(cx); return cx.notified - before; };
+  assert.equal(frames(5), 5, "watched: each frame redraws");
+  state.focused = { tab: 'elsewhere' };
+  assert.equal(frames(5), 0, "nobody on the Hub tab: nothing redraws");
+  state.focused = { tab: 'tbhub' }; state.window = { active: false };
+  assert.equal(frames(5), 0, "Herdr in the background: nothing redraws");
+  state.window = { active: true };
+  assert.equal(frames(2), 2, "watched again: the frames resume");
+  m.close();
+  // a chat's half-second face poll
+  setup(home, { props: { mode: 'chat', terminal: 't7', character: 'soleil', spawn: 's1', tab: 'tb1' }, terminals: [{ address: 't7', state: 'live', status: 'working', labels }], agents: [{ address: 't7', status: 'working' }], focused: { tab: 'other' } });
+  const chat = new Mod(), ctx = fakeCx(); chat.init({}, ctx.cx); await ctx.settle();
+  const face = ctx.timers.find((t) => t.ms === 500 && !t.cancelled)!;
+  let polls = 0; chat.refreshPortrait = () => { polls++; };
+  face.fn(ctx.cx); assert.equal(polls, 0, "hidden: the face is not polled");
+  (globalThis as any).__herdr.focused = { tab: 'tb1' }; face.fn(ctx.cx); assert.equal(polls, 1, "shown: it is");
+  chat.close();
+});
+
 test("news: a finished companion shows a new reply until a chat for it is open on the shown tab", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-news-"));
   const labels = {'companion.character':'soleil','companion.agent':'claude','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project'};

@@ -485,6 +485,11 @@ This board is separate from the per-session **Quest log**, which reflects the
 agent's tool-reported checklist. The board holds at most 200 visible entries;
 dismiss old entries to make room. Long lists are paginated to bound render work.
 
+While the Hub's tab is not shown, or Herdr is not the active window, the
+companions stop walking and the chats stop polling their portraits; the
+islands still finish building, and the heartbeats, logs and quest polls keep
+running. Everything resumes when you look again.
+
 ## Battlefield prototype
 
 The companion pane now opens on the battlefield overview: all projects together,

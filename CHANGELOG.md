@@ -17,6 +17,7 @@
 - Checkouts flagged bare (`core.bare`) keep their project for the Hub and worktree creation.
 - The main checkout's island heading is a green pill.
 - Companions with a reply you have not seen say "New reply" in the Hub and the Party HUD.
+- The Hub's walking and ambient drift, and the chats' portrait polls, pause while their tab is hidden or Herdr is in the background.
 - Chat rows are retained views: typing, effects and selection redraw one row instead of the whole chat, and a chat on a tab that is not shown skips the animation.
 - The Hub polls one observer process for the quest board, workspaces and companion children, every 5 s while anyone works and every 20 s otherwise; a terminal listing is one `hc` process (the events snapshot) instead of one per terminal; the CLI starts with Node's compile cache.
 - Claude's status line runs a shell script instead of booting the Node CLI on every report, for companion and ordinary sessions alike; vitals are computed by the observer.
