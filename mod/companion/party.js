@@ -35,7 +35,21 @@ export function initParty(owner, cx) {
   for (const member of owner.partyMembers()) for (const action of ["rename","nuke","battle-nuke","battle-add"]) owner.worktreeActionFocus.set(`${action}:${member.worktree}`,cx.focus_handle());
   owner.worktreePanelFocus = new Map(["worktree-save","worktree-cancel","worktree-delete-confirm","worktree-review-refresh"].map(id => [id,cx.focus_handle()]));
   owner.worktreeText = TextareaState.new({placeholder:"Worktree display name", rows:1});
-  owner.worktreeText.on("change", (_e,cx) => cx.notify());
+  // Names take dashes for spaces, typed or pasted. A name that already has
+  // spaces keeps them until one more arrives. The space key has put a dash at
+  // the caret and noted the result; should the host type the space anyway, it
+  // is dropped here rather than doubled.
+  owner.worktreeText.on("change", (_e,cx) => {
+    let v = owner.worktreeText.value();
+    const dashed = owner.worktreeDashed, was = owner.worktreeTyped ?? v;
+    owner.worktreeDashed = undefined;
+    const spaces = (s) => s.split(" ").length - 1;
+    if (dashed !== undefined && spaces(v) === spaces(dashed) + 1 && [...v].some((c, i) => c === " " && v.slice(0, i) + v.slice(i + 1) === dashed)) v = dashed;
+    const fixed = spaces(v) > spaces(was) ? v.replaceAll(" ", "-") : v;
+    if (fixed !== owner.worktreeText.value()) owner.worktreeText.set_value(fixed);
+    owner.worktreeTyped = fixed;
+    cx.notify();
+  });
   owner.worktreeText.on("submit", (_e,cx) => { if (owner.worktreeEditor?.mode === "rename") cx.spawn(cx => owner.saveWorktreeName(cx)); });
   owner.instructionsText = TextareaState.new({ placeholder: "Rules for every new companion, across projects and agent types…", rows: 6 });
   owner.instructionsText.on("change", (_e, cx) => { owner.instructionsNotice = "Unsaved changes"; cx.notify(); });
@@ -235,6 +249,7 @@ export const partyMethods = {
     const terminal = terminals().find(t => t.address === member.terminal);
     this.worktreeEditor = {mode, terminal:member.terminal, spawn:labelOf(terminal,"companion.spawn"), path:member.worktree, name:member.name || member.worktree.split("/").pop(), busy:false};
     this.worktreeText.set_value(mode === "delete" ? "" : this.worktreeEditor.name || "");
+    this.worktreeTyped = this.worktreeText.value(); this.worktreeDashed = undefined;
     if (mode === "delete") cx.spawn(cx => this.inspectWorktree(cx));
     if (mode === "delete") this.worktreePanelFocus.get("worktree-cancel").focus();
     else this.worktreeText.focus();
@@ -317,7 +332,11 @@ export const partyMethods = {
       .content(isOpen()?v_flex().id(`${prefix}-rename-editor-${path}`).w(280).p(6).gap(6).bg("#191f20").border(1).border_color("#63583d")
         .on_mouse_down("left",(_e,cx)=>cx.stop_propagation())
         .on_scroll_wheel((_e,cx)=>cx.stop_propagation())
-        .on_key_down((e,cx)=>{if(e.key==="escape"){cx.stop_propagation();close(cx);}})
+        .on_key_down((e,cx)=>{
+          if(e.key==="escape"){cx.stop_propagation();close(cx);}
+          // Space would bubble to the header's toggle and fold the group away; it becomes a dash at the caret instead.
+          else if(e.key==="space"){cx.stop_propagation();this.worktreeText.replace("-");this.worktreeDashed=this.worktreeText.value();cx.notify();}
+        })
         // One row: the name field and a save button beside it (Enter in the field saves too).
         .child(h_flex().w_full().items_center().gap(6)
           .child(Textarea.new(this.worktreeText).w(228).h(32))

@@ -15,7 +15,7 @@
 - Base-36 sender IDs retain companion attribution; transport wrappers stay out of chat.
 - Messages queued while Claude Code works take their place in the chat at send time; background-task wake-ups and subagent reports show under their own plates.
 - Checkouts flagged bare (`core.bare`) keep their project for the Hub and worktree creation.
-- Renaming a worktree is one row: the name field with a save button beside it.
+- Renaming a worktree is one row: the name field with a save button beside it. Spaces type as dashes instead of folding the group.
 - Cached scenery, coordinated polling, linear text wrapping, and floating-chat cleanup.
 - A two-axis Hub camera, world zoom and Fit, with quiet layered parallax and saved reduced motion.
 - Agent launches use the calling shell's executable and a known working Node for npm CLIs;
