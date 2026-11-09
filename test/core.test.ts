@@ -264,7 +264,8 @@ test("spawn: tab in the matching space, labels, box split under the terminal, re
   assert.equal(doCalls[0][0], "tab.new");
   assert.equal(doCalls[0][1].space, "sp1");
   assert.equal(doCalls[0][1].name, "Mina");
-  assert.equal(doCalls[0][1].argv[0], "claude");
+  assert.match(doCalls[0][1].argv[0], /^\//, "launch executable is pinned outside the core's PATH");
+  assert.match(doCalls[0][1].argv[doCalls[0][1].argv.indexOf('--append-system-prompt')-1], /\/claude$/);
   assert.deepEqual(doCalls[1], ["pane.split", { direction: "down", pane: "p5", mod: "companion", props: { terminal: "t2", character: "mina", spawn: r.terminal && readSpawn("t2")!.spawn, tab: "tb9", terminalLayout: "open" } }]);
   assert.deepEqual(doCalls[2], ["layout.resize", { id: "p6", px: 480 }]);
   assert.deepEqual(doCalls[3], ["pane.focus", { terminal: "t2" }]);
@@ -287,6 +288,12 @@ test("default spawn runs in background without owning a terminal tab or the hub 
   assert.equal(readSpawn("t2")?.modPane,undefined);
   release("t2",h);
   assert.ok(!calls.some(([cmd,args])=>cmd==="herdr-app"&&args[1]==="pane.close"));
+});
+
+test("spawn reports an immediate process crash and preserves its diagnostic terminal and workspace", () => {
+  const {h}=fakeHerdr();h.terminal=address=>({address,state:'finished',labels:{}});
+  assert.throws(()=>spawn({agent:'claude',character:'boggi',cwd:process.cwd(),worktree:false},h),/Boggi's claude process exited during startup.*hc read t2.*Workspace retained/);
+  assert.equal(readSpawn('t2')?.character,'boggi');
 });
 
 test("terminals: compact hc ls records are completed from hc get", () => {

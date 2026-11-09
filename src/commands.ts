@@ -4,6 +4,7 @@ import { worktreeName, workspaceFor } from "./workspace-admin.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 import { ObserverCache } from "./observer-cache.ts";
 import { workspaceDisplay } from "./workspace-observer.ts";
+import { agentCommand } from "./agent-command.ts";
 import { spawnSync } from "node:child_process";
 import { randomBytes, randomInt } from "node:crypto";
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
@@ -118,7 +119,7 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const agent = adapter(opts.agent);
   let cwd = resolve(opts.cwd ?? process.cwd());
   if (!existsSync(cwd) || !statSync(cwd).isDirectory()) throw new Error(`no folder ${cwd}`);
-  if (!findBin(agent.program)) throw new Error(`${agent.program} is not on PATH`);
+  const command = agentCommand(agent.program);
   ensureStateDirs();
 
   const terminals = h.terminals();
@@ -131,7 +132,8 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const workspace = prepareWorkspace(cwd, character.id, spawnId, opts.worktree !== false, opts.worktreeName);
   cwd = workspace.cwd;
   const launch = agent.launch({ cwd, character, spawn: spawnId, extra: opts.extra ?? [], tap: tapCommand(), initialTask: opts.initialTask });
-  const argv = opts.gate ? [...opts.gate.argv, ...launch.argv] : launch.argv;
+  const agentArgv = [...command, ...launch.argv.slice(1)];
+  const argv = opts.gate ? [...opts.gate.argv, ...agentArgv] : agentArgv;
   opts.gate?.beforeLaunch();
   const space = opts.newSpace ? undefined : world.spaces?.find((s) => !s.machine && samePath(s.folder, cwd));
   const background = opts.terminal !== "open" && !opts.newSpace;
@@ -181,6 +183,9 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   }
 
   if (!opts.gate || readSpawn(terminal)?.spawn === spawnId) writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, modPane, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile });
+  if (!opts.gate && h.terminal(terminal).state === "finished") {
+    throw new HerdrError(`${character.name}'s ${agent.id} process exited during startup. Run \`hc read ${terminal}\` for the error. Workspace retained at ${cwd}.`);
+  }
   return { terminal, character, tab: made.tab, space: made.space, modPane, warnings, cwd, worktree: workspace.worktree, branch: workspace.branch };
 }
 
