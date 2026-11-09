@@ -25,6 +25,17 @@ floating chat header for a dedicated conversation tab. Closing a chat view leave
 the agent running; dismiss the companion explicitly to stop it. `--terminal open`
 or `--new-space` retains the legacy terminal-tab launch when explicitly requested.
 
+**Navigate the Hub.** Drag empty terrain or scroll to pan in either direction.
+Shift+wheel pans horizontally; Ctrl+wheel zooms around the pointer. The bottom-right
+**− / % / + / Fit** controls zoom out, reset to 100%, zoom in, or show every island.
+World zoom leaves chat and utility panels at their usual size. Dragging a companion
+still moves that companion within its worktree.
+
+The Interstice has a fixed abyss, faint enormous monuments, and sparse distant
+ruins at separate depths. Biome glows stay attached to their islands. **Settings →
+Background motion: reduced** freezes distant scenery and ambient drift; the choice
+survives restarts. Background decoration never receives clicks.
+
 **In the chat**
 
 - Type in the field and press Enter: it goes to the agent, the same as

@@ -62,9 +62,13 @@ scenery, with and without foliage. Existing tests cover interaction behavior.
 
 ## Remaining costs
 
-The pinned Herdr API does not expose ordinary scroll-container offsets, so full
-viewport virtualization is not implemented. Offscreen static scenery avoids
-rebuilding its JavaScript tree; actor/control work still grows with party size.
+The Hub now owns its pan/zoom camera and culls whole islands outside its viewport.
+At the performance fixture's default view, both 8-project and 20-project worlds
+submit 145 elements / 1,177 builder calls per walking frame. This depends on how
+many islands are visible; a zoomed-out overview still includes the entire party.
+Camera pan retains scenery; percentage-based geometry also survives zoom without
+new script path construction. Background movement invalidates only its retained
+view. Ambient drift runs at most once per second and skips unchanged pixel positions.
 The remaining live profile includes native layout, scene materialization, and
 painting; retaining script views does not eliminate that host-side work.
 

@@ -31,7 +31,8 @@ async function fixture(projectCount=2,perProject=5,worktrees=2){
   }),shared:{}};
   const herdr:any={props:{hub:true},shared:state.shared,agents:[],panes:[],terminals:state.members.map((m:any)=>({address:m.terminal,state:'live',labels:{'companion.agent':'codex'}}))};
   (globalThis as any).__herdr=herdr;
-  const {initBattlefield,closeBattlefield}=await import(pathToFileURL(join(dir,'battlefield.js')).href);
+  const {initBattlefield,closeBattlefield,moveBattleCamera}=await import(pathToFileURL(join(dir,'battlefield.js')).href);
+  const {islandVisible}=await import(pathToFileURL(join(dir,'camera.js')).href);
   const timers:any[]=[];
   function context(entity?:any):any{return {
     notify(target?:any){if(target||entity)(target||entity).dirty=true;},
@@ -40,7 +41,7 @@ async function fixture(projectCount=2,perProject=5,worktrees=2){
     timer:{every(ms:number,fn:any){const t:any={ms,fn,cx:context(entity),cancelled:false};timers.push(t);return {cancel(){t.cancelled=true;}};}},
   };}
   const owner:any={battlefieldMode:true,partyMembers:()=>state.members,projectAddFocus:new Map(),worktreeActionFocus:new Map(),partyFocus:new Map(),zoom:()=>1};
-  initBattlefield(owner,context(),class{});owner.battleW=1500;owner.battleH=900;
+  initBattlefield(owner,context(),class{});owner.battleW=1500;owner.battleH=900;owner.battleViewport={width:1500,height:900};
   function draw(node:any):void{
     if(!node||typeof node!=='object')return;
     if(node.kind==='entity'){
@@ -59,7 +60,8 @@ async function fixture(projectCount=2,perProject=5,worktrees=2){
     throw Error('Landscape planning did not finish');
   }
   ready();reset();
-  return {owner,state,herdr,counters,reset,frame,ready,close:()=>closeBattlefield(owner)};
+  const visible=()=>state.members.filter((m:any)=>owner.battleLayout.projects.some((p:any)=>p.project===m.project&&islandVisible(p,owner.battleCamera,owner.battleViewport))).length;
+  return {owner,state,herdr,counters,reset,frame,ready,visible,timers,move:(camera:any)=>moveBattleCamera(owner,camera,context()),close:()=>closeBattlefield(owner)};
 }
 
 test('walking frames reuse scenery views and submit only actor images',async()=>{
@@ -70,7 +72,7 @@ test('walking frames reuse scenery views and submit only actor images',async()=>
   for(let i=0;i<25;i++)f.frame();
   assert.deepEqual(staticViews.map(v=>v.renders),renders,'animation does not invalidate terrain or background');
   assert.equal(f.counters.paths,0,'no terrain geometry is rebuilt while companions walk');
-  assert.equal(f.counters.image,25*f.state.members.length,'only walking sprites cross the image bridge');
+  assert.equal(f.counters.image,25*f.visible(),'only visible walking sprites cross the image bridge');
   assert.ok(f.counters.calls/25<2000,`toolkit calls per frame: ${f.counters.calls/25}`);
   assert.ok(f.counters.elements/25<200,`elements per frame: ${f.counters.elements/25}`);
   console.log(`Hub animation: ${f.counters.elements/25} elements, ${f.counters.calls/25} builder calls, ${f.counters.paths} path builds/frame (2 projects, 10 companions).`);
@@ -82,7 +84,8 @@ test('larger worlds keep scenery out of the animation rebuild',async()=>{
     const f=await fixture(projects,3,1);
     for(let i=0;i<10;i++)f.frame();
     assert.equal(f.counters.paths,0);
-    assert.equal(f.counters.image,10*f.state.members.length);
+    assert.equal(f.counters.image,10*f.visible());
+    assert.ok(f.visible()<f.state.members.length,'offscreen islands are culled');
     assert.ok(f.counters.calls/10<f.state.members.length*150);
     console.log(`Hub animation: ${f.counters.elements/10} elements, ${f.counters.calls/10} builder calls, 0 path builds/frame (${projects} projects, ${f.state.members.length} companions).`);
     f.close();
@@ -97,10 +100,25 @@ test('static views refresh for terrain changes and release removed islands',asyn
   assert.equal(owner.battleIslandViews.get('/project-0'),previous,'same retained child receives the changed terrain');
   assert.ok(previous.back.renders>before);
   const backdropRenders=owner.battleBackdrop.renders;
-  owner.battleW=1100;owner.battleScene.dirty=true;f.ready();
+  owner.battleW=1100;owner.battleViewport.width=1100;owner.battleScene.dirty=true;f.ready();
   assert.ok(owner.battleBackdrop.renders>backdropRenders,'resize refreshes atmosphere dimensions');
   f.state.members=f.state.members.filter((m:any)=>m.project!=='/project-0');owner.battleScene.dirty=true;f.ready();
   assert.equal(owner.battleIslandViews.has('/project-0'),false);assert.ok(previous.back.released&&previous.front.released);
   assert.equal(owner.battleIslandPlans.has('/project-0'),false);
   f.close();
+});
+
+test('camera pan retains scenery, zoom reuses paths, and empty space culls the world',async()=>{
+  const f=await fixture(),{owner}=f;
+  f.move({x:-16,y:-16,zoom:.4});f.ready();f.reset();
+  const views=[...owner.battleIslandViews.values()].flatMap((v:any)=>[v.back,v.front]),renders=views.map((v:any)=>v.renders);
+  const position={...owner.battleCamera};
+  f.move({...position,x:position.x+80,y:position.y+65});f.frame();
+  assert.deepEqual(views.map((v:any)=>v.renders),renders,'panning never rebuilds scenery');
+  assert.equal(f.counters.paths,0);
+  f.move({...position,zoom:.6});f.frame();assert.equal(f.counters.paths,0,'zoom resolves cached percentage paths');
+  f.move({...position,x:owner.battleLayout.width+500,y:owner.battleLayout.height+500});f.reset();f.frame();
+  assert.equal(f.counters.image||0,0,'empty viewport submits no world sprites');
+  assert.ok(owner.battleWalkers.size>0,'offscreen companion positions survive');
+  f.close();assert.ok(f.timers.every((t:any)=>t.cancelled));
 });

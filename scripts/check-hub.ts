@@ -48,4 +48,17 @@ try{
     syncIslandViews(owner,cx);`);
   patch(join(fixture,'battlefield.js'),'plan:islandBase(terrain),job:islandPlanSteps(terrain,biome)','plan:demoPlans[terrain.project],job:null');
   check('retained scenery');
+  // Exercise native percentage paths, offscreen culling, and the backdrop's
+  // independent zoom at the same camera positions used during visual QA.
+  let camera='{x:-16,y:-16,zoom:1}';
+  for(const [phase,next] of [
+    ['horizontal pan','{x:580,y:80,zoom:1}'],
+    ['vertical empty space','{x:-240,y:1600,zoom:1}'],
+    ['world overview','{x:-16,y:-16,zoom:.4}'],
+    ['character closeup','{x:500,y:460,zoom:2}'],
+  ]){
+    patch(join(fixture,'battlefield.js'),`owner.battleCamera=${camera}`,`owner.battleCamera=${next}`);camera=next;
+    check(phase);
+  }
+  patch(join(fixture,'battlefield.js'),`owner.battleCamera=${camera}`,'owner.battleCamera={x:-16,y:-16,zoom:1}');
 }finally{if(process.argv.includes('--keep'))console.log(`Preview fixture: ${fixture}`);else rmSync(scratch,{recursive:true,force:true});}

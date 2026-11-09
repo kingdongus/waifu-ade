@@ -137,11 +137,10 @@ export function islandPlan(terrain,biome){
   const steps=islandPlanSteps(terrain,biome);for(;;){const step=steps.next();if(step.done)return step.value;}
 }
 function pathElement(path,color,width,height){return window.paint_path(path,color).absolute().left(0).top(0).w(width).h(height);}
-function polygon(points,color,width,height){return pathElement(PathBuilder.fill().add_polygon(points).build(),color,width,height);}
 const terrainPaths=new WeakMap();
 function islandPaths(terrain,plan){
   let paths=terrainPaths.get(plan);if(paths)return paths;
-  const build=points=>PathBuilder.fill().add_polygon(points).build(),r=terrain.r;
+  const r=terrain.r,build=points=>PathBuilder.fill().add_polygon(points.map(([x,y])=>[`${x/(r*2)*100}%`,`${y/(r*2+plan.depth)*100}%`])).build();
   const facets=plan.bottom.slice(0,-1).map((point,i)=>build([plan.outline[Math.round((1-i/(plan.bottom.length-1))*32)],point,plan.bottom[i+1],[r,r*1.38]]));
   paths={rock:build(plan.rock),facets,rim:build(plan.outline.map(([x,y])=>[x,y+9])),face:build(plan.outline)};
   terrainPaths.set(plan,paths);return paths;
@@ -156,88 +155,50 @@ export function sceneryContact(d){
   return {x:Math.round(x-w/2),y:Math.round(y-h/2),w,h,
     patch:feature?{x:Math.round(x-patchWidth/2),y:Math.round(y-4),w:patchWidth,h:8}:null};
 }
-function sceneryGround(d,biome){
+function sceneryGround(d,biome,s=1){
   const contact=sceneryContact(d),ground=div().absolute().left(0).top(0);
   if(!contact)return ground;
   if(contact.patch){
     const p=contact.patch,pattern=BIOME_HABITATS[biome.id]?.pattern;
-    ground.child(div().absolute().left(p.x).top(p.y).w(p.w).h(p.h).rounded_full().bg(blend(biome.ground,biome.rock,.3)));
+    ground.child(div().absolute().left(p.x*s).top(p.y*s).w(p.w*s).h(p.h*s).rounded_full().bg(blend(biome.ground,biome.rock,.3)));
     // A few low ground marks connect the landmark to the surrounding material.
     const rocky=['vein','ruin','sparse'].includes(pattern),rng=random(hashSeed(`${d.asset}:${d.footX}:${d.footY}`));
-    for(let i=0;i<3;i++)ground.child(div().absolute().left(Math.round(p.x+rng()*p.w)).top(Math.round(p.y+3+rng()*5))
-      .w(rocky?3:2).h(rocky?2:3).bg(blend(biome.ground,biome.rim,.55)));
+    for(let i=0;i<3;i++)ground.child(div().absolute().left(Math.round(p.x+rng()*p.w)*s).top(Math.round(p.y+3+rng()*5)*s)
+      .w((rocky?3:2)*s).h((rocky?2:3)*s).bg(blend(biome.ground,biome.rim,.55)));
   }
   const alpha=Math.round((d.shadow?.opacity??.44)*255).toString(16).padStart(2,'0');
-  ground.child(div().absolute().left(contact.x).top(contact.y).w(contact.w).h(contact.h).rounded_full().bg(`#05090d${alpha}`));
+  ground.child(div().absolute().left(contact.x*s).top(contact.y*s).w(contact.w*s).h(contact.h*s).rounded_full().bg(`#05090d${alpha}`));
   return ground;
 }
-export function islandArt(terrain,biome,plan){
-  const r=terrain.r,size=r*2,paths=islandPaths(terrain,plan),art=div().id(`island-art-${terrain.project}`).absolute().left(0).top(0).w(size).h(size+plan.depth);
-  for(let i=3;i>=1;i--)art.child(div().absolute().left(-i*12).top(-i*8).w(size+i*24).h(size+i*16).rounded_full().bg(biome.accent).opacity(.012));
-  art.child(pathElement(paths.rock,biome.deep,size,size+plan.depth));
+export function islandArt(terrain,biome,plan,s=1){
+  const r=terrain.r,size=r*2,paths=islandPaths(terrain,plan),art=div().id(`island-art-${terrain.project}`).absolute().left(0).top(0).w(size*s).h((size+plan.depth)*s);
+  for(let i=3;i>=1;i--)art.child(div().absolute().left(-i*12*s).top(-i*8*s).w((size+i*24)*s).h((size+i*16)*s).rounded_full().bg(biome.accent).opacity(.012));
+  art.child(pathElement(paths.rock,biome.deep,size*s,(size+plan.depth)*s));
   // Broad rock facets give the island a visible underside instead of a drop shadow.
   for(let i=0;i<plan.bottom.length-1;i++){
-    art.child(pathElement(paths.facets[i],i%2?biome.rock:biome.deep,size,size+plan.depth));
+    art.child(pathElement(paths.facets[i],i%2?biome.rock:biome.deep,size*s,(size+plan.depth)*s));
   }
-  art.child(pathElement(paths.rim,biome.rim,size,size+plan.depth));
-  art.child(pathElement(paths.face,biome.ground,size,size+plan.depth));
-  art.child(groundArt(terrain,plan.ground));
+  art.child(pathElement(paths.rim,biome.rim,size*s,(size+plan.depth)*s));
+  art.child(pathElement(paths.face,biome.ground,size*s,(size+plan.depth)*s));
+  art.child(groundArt(terrain,plan.ground,s));
   // All contact marks belong to the terrain, including those under foreground
   // plants. Paint them before any sprites so they cannot darken nearby foliage.
-  for(const d of plan.decorations)art.child(sceneryGround(d,biome));
-  for(const [i,d] of plan.decorations.entries())if(d.layer==='background')art.child(image(`mods/companion/${d.asset}`).id(`island-scenery-${terrain.project}-${i}`).absolute().left(d.x).top(d.y).w(d.w).h(d.h));
+  for(const d of plan.decorations)art.child(sceneryGround(d,biome,s));
+  for(const [i,d] of plan.decorations.entries())if(d.layer==='background')art.child(image(`mods/companion/${d.asset}`).id(`island-scenery-${terrain.project}-${i}`).absolute().left(d.x*s).top(d.y*s).w(d.w*s).h(d.h*s));
   return art;
 }
-export function islandForeground(terrain,plan){
-  const layer=div().id(`island-foreground-${terrain.project}`).absolute().left(0).top(0).w(terrain.r*2).h(terrain.r*2);
-  for(const [i,d] of plan.decorations.entries())if(d.layer==='foreground')layer.child(image(`mods/companion/${d.asset}`).id(`island-scenery-${terrain.project}-${i}`).absolute().left(d.x).top(d.y).w(d.w).h(d.h));
+export function islandForeground(terrain,plan,s=1){
+  const layer=div().id(`island-foreground-${terrain.project}`).absolute().left(0).top(0).w(terrain.r*2*s).h(terrain.r*2*s);
+  for(const [i,d] of plan.decorations.entries())if(d.layer==='foreground')layer.child(image(`mods/companion/${d.asset}`).id(`island-scenery-${terrain.project}-${i}`).absolute().left(d.x*s).top(d.y*s).w(d.w*s).h(d.h*s));
   return layer;
 }
 function blend(a,b,t){
   const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const aa=rgb(a),bb=rgb(b);
   return '#'+aa.map((v,i)=>Math.round(v+(bb[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
-export function clearingArt(clearing,biome){
-  const r=clearing.r;
+export function clearingArt(clearing,biome,s=1){
+  const r=clearing.r*s;
   const ground=div().id(`clearing-ground-${clearing.path}`).absolute().left(0).top(0).w(r*2).h(r*2).rounded_full()
-    .bg(blend(biome.ground,biome.rim,.2)).border(2).border_color(blend(biome.ground,biome.rim,.45));
+    .bg(blend(biome.ground,biome.rim,.2)).border(2*s).border_color(blend(biome.ground,biome.rim,.45));
   return ground;
-}
-// World-space cells keep distant scenery stable when the map grows or resizes.
-export function intersticePlan(width,height){
-  const fragments=[],motes=[];
-  for(let row=0;row<Math.ceil(height/480);row++)for(let col=0;col<Math.ceil(width/480);col++){
-    const rng=random(hashSeed(`interstice:${col}:${row}`)),x=col*480,y=row*480;
-    if(rng()<.65){
-      const w=100+rng()*170,h=45+rng()*70,px=x+40+rng()*180,py=y+80+rng()*240;
-      const crown=[[0,h*.16],[w*.12,h*.09],[w*.23,0],[w*.38,h*.08],[w*.52,h*.04],[w*.69,h*.12],[w*.85,h*.06],[w,h*.2]];
-      fragments.push({x:px,y:py,w,h,crown,points:[...crown,[w*.82,h*.48],[w*.69,h*.58],[w*.56,h],[w*.43,h*.67],[w*.2,h*.53]],near:rng()>.55});
-    }
-    for(let i=0;i<7;i++)motes.push({x:Math.round(x+rng()*480),y:Math.round(y+rng()*480),size:i===0?2:1,opacity:.12+rng()*.23,warm:i===0});
-  }
-  return {fragments,motes};
-}
-export function abyss(width,height){
-  const bg=div().id('island-abyss').absolute().left(0).top(0).w(width).h(height).overflow_hidden()
-    .bg('#080e19');
-  for(let i=0;i<16;i++)bg.child(div().absolute().left(0).top(height*i/16).w(width).h(Math.ceil(height/16)+1).bg(blend('#080e19','#171525',i/15)));
-  // Wide, layered banks of haze have irregular edges rather than circular glows.
-  for(let band=0;band<3;band++){
-    const rng=random(7031+band),y=100+band*420;
-    for(let layer=0;layer<3;layer++){
-      const top=[],bottom=[],spread=110+layer*40;
-      for(let i=0;i<=8;i++){
-        const x=width*i/8,centre=y+Math.sin(i*.92+band*2)*95+Math.sin(i*1.2)*18;
-        top.push([x,centre-spread+rng()*14]);bottom.unshift([x,centre+spread+rng()*14]);
-      }
-      bg.child(polygon([...top,...bottom],band===1?'#40304c0d':'#203b500d',width,height));
-    }
-  }
-  const plan=intersticePlan(width,height);
-  for(const [i,f] of plan.fragments.entries()){
-    bg.child(polygon(f.points,f.near?'#101a29':'#121d2d',f.w,f.h).id(`interstice-fragment-${i}`).left(f.x).top(f.y));
-    bg.child(polygon([...f.crown,[f.w*.8,f.h*.25],[f.w*.25,f.h*.24]],f.near?'#20304166':'#1c293c66',f.w,f.h).left(f.x).top(f.y));
-  }
-  for(const p of plan.motes)bg.child(div().absolute().left(p.x).top(p.y).w(p.size).h(p.size).bg(p.warm?'#bfa981':'#8aabc2').opacity(p.opacity));
-  return bg;
 }

@@ -99,7 +99,7 @@ export function* groundPlanSteps(terrain,biome){
     }else if(profile.marks==='petals')put(3,[[x,y-3],[x+3,y],[x,y+2],[x-4,y]]);
     else put(i%3?3:2,rect(x,y,3+rng()*5,2+rng()*2));
   }
-  return {pattern:profile.pattern,marks:profile.marks,layers,features};
+  return {size:r*2,pattern:profile.pattern,marks:profile.marks,layers,features};
 }
 export function groundPlan(terrain,biome){const steps=groundPlanSteps(terrain,biome);for(;;){const s=steps.next();if(s.done)return s.value;}}
 // Native immutable paths are cached independently of the serializable plan.
@@ -110,16 +110,16 @@ export function* prepareGroundSteps(plan){
   const built=[];
   for(const layer of plan.layers){
     const builder=PathBuilder.fill();
-    for(let i=0;i<layer.polygons.length;i++){if(i%12===0)yield;builder.add_polygon(layer.polygons[i]);}
+    for(let i=0;i<layer.polygons.length;i++){if(i%12===0)yield;builder.add_polygon(layer.polygons[i].map(([x,y])=>[`${x/plan.size*100}%`,`${y/plan.size*100}%`]));}
     built.push({path:builder.build(),color:layer.color});
   }
   paths.set(plan,built);
 }
 export function prepareGround(plan){const steps=prepareGroundSteps(plan);while(!steps.next().done){}}
-export function groundArt(terrain,plan){
-  const layer=div().id(`island-ground-${terrain.project}`).absolute().left(0).top(0).w(terrain.r*2).h(terrain.r*2);
+export function groundArt(terrain,plan,s=1){
+  const layer=div().id(`island-ground-${terrain.project}`).absolute().left(0).top(0).w(terrain.r*2*s).h(terrain.r*2*s);
   if(!plan)return layer;
   prepareGround(plan);
-  for(const p of paths.get(plan))layer.child(window.paint_path(p.path,p.color).absolute().left(0).top(0).w(terrain.r*2).h(terrain.r*2));
+  for(const p of paths.get(plan))layer.child(window.paint_path(p.path,p.color).absolute().left(0).top(0).w(terrain.r*2*s).h(terrain.r*2*s));
   return layer;
 }

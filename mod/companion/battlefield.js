@@ -5,7 +5,9 @@ import { WALK_BOUNDS } from "./walk-bounds.js";
 import { CHARACTERS } from "./sprites.js";
 import { labelOf, portraitElement, releaseChatResources } from "./box.js";
 import { boardView } from "./quest-board.js";
-import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt,abyss} from "./islands.js";
+import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
+import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
+import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
 const C = {bg:"#101415", panel:"#191f20", edge:"#63583d", gold:"#d9bd7a", text:"#eee5d3", dim:"#aaa999"};
 const basename = path => path.split('/').filter(Boolean).at(-1) || path;
 export const sessionKey = m => `${m.terminal}:${m.spawn || ''}`;
@@ -75,19 +77,31 @@ function prepareBattlefield(owner,groups){
 }
 export function initBattlefield(owner,cx,Companion) { owner.battleChats=[];owner.battleW=900;owner.battleH=650;owner.battlePanels=[];owner.battleZ=0;owner.battleWalkers=new Map();owner.battleContext=cx;
   if(owner.battlefieldMode){
+    owner.battleCamera={x:-16,y:-16,zoom:1};owner.battleViewport={width:900,height:570};owner.battleAmbient=0;
     owner.battleSceneKey=++nextScene;SCENES.set(owner.battleSceneKey,{owner,Companion});
     prepareBattlefield(owner,groupBattlefields(owner.partyMembers()));
     owner.battleIslandViews=new Map();
+    owner.battleAbyss=cx.new(BattlefieldAbyss,{key:owner.battleSceneKey});
     owner.battleBackdrop=cx.new(BattlefieldBackdrop,{key:owner.battleSceneKey});
     owner.battleScene=cx.new(BattlefieldScene,{key:owner.battleSceneKey});
     syncIslandViews(owner,cx);
     owner.battleSceneTimer=cx.timer.every(100,cx=>{if(owner.battleDirty){owner.battleDirty=false;cx.notify();}});
+    // Ambient drift is independent of character animation. Integer-pixel motion
+    // updates only the background, at most once a second; reduced motion freezes it.
+    owner.battleAmbientTimer=cx.timer.every(1000,cx=>{
+      if(shared('companion.interstice.reduced-motion')===true)return;
+      owner.battleAmbient++;
+      const frame=intersticeFrame(owner.battleCamera,owner.battleViewport,owner.battleAmbient);
+      const key=JSON.stringify(frame.map(l=>l.features.map(f=>[f.id,Math.round(f.x),Math.round(f.y)])));
+      if(owner.battleAmbientKey!==key){owner.battleAmbientKey=key;cx.notify(owner.battleBackdrop);}
+    });
   }
 }
 export function closeBattlefield(owner){
   owner.battleSceneTimer?.cancel();
+  owner.battleAmbientTimer?.cancel();
   for(const views of owner.battleIslandViews?.values()||[]){views.back.release();views.front.release();}
-  owner.battleIslandViews?.clear();owner.battleScene?.release();owner.battleBackdrop?.release();SCENES.delete(owner.battleSceneKey);
+  owner.battleIslandViews?.clear();owner.battleScene?.release();owner.battleBackdrop?.release();owner.battleAbyss?.release();SCENES.delete(owner.battleSceneKey);
 }
 // rounded_full() paints a capsule, not a mathematical ellipse. Match that outline.
 export function insideArena(x,y,width,height){
@@ -126,8 +140,8 @@ export function dropWalker(owner){
 export function dragWalker(owner,position){
   const d=owner.battleSpriteDrag;if(!d)return;
   const w=owner.battleWalkers.get(d.key);if(!w){dropWalker(owner);return;}
-  const dx=(position.x-d.pointer.x)/owner.zoom(),dy=(position.y-d.pointer.y)/owner.zoom();
-  if(Math.hypot(dx,dy)>4)d.moved=true;
+  const scale=owner.zoom()*(owner.battleCamera?.zoom||1),dx=(position.x-d.pointer.x)/scale,dy=(position.y-d.pointer.y)/scale;
+  if(Math.hypot(dx,dy)*(owner.battleCamera?.zoom||1)>4)d.moved=true;
   if(!d.moved)return;
   const desired={x:d.x+dx,y:d.y+dy},fitted=fitWalker(w,w.width,w.height,desired.x,desired.y);
   Object.assign(w,fitted);
@@ -148,8 +162,10 @@ export function advanceIslandPlans(owner){
 // Native elements belong to one render; retain views rather than element builders.
 function syncIslandViews(owner,cx){
   const layout=owner.battleLayout;if(!layout)return;
-  const height=Math.max(layout.height,owner.battleH-80),backdropKey=`${layout.width}:${height}`;
+  const viewport=owner.battleViewport,backdropKey=JSON.stringify([viewport,owner.battleCamera,owner.battleLayoutKey,shared('companion.interstice.reduced-motion')]);
   if(owner.battleBackdropKey!==backdropKey){owner.battleBackdropKey=backdropKey;cx.notify(owner.battleBackdrop);}
+  const abyssKey=`${viewport.width}:${viewport.height}`;
+  if(owner.battleAbyssKey!==abyssKey){owner.battleAbyssKey=abyssKey;cx.notify(owner.battleAbyss);}
   const live=new Set(layout.projects.map(p=>p.project));
   for(const [project,views] of owner.battleIslandViews)if(!live.has(project)){views.back.release();views.front.release();owner.battleIslandViews.delete(project);}
   for(const terrain of layout.projects){
@@ -157,25 +173,32 @@ function syncIslandViews(owner,cx){
     let views=owner.battleIslandViews.get(terrain.project);
     if(!views){
       const props={key:owner.battleSceneKey,project:terrain.project};
-      views={back:cx.new(BattlefieldIsland,props),front:cx.new(BattlefieldIsland,{...props,foreground:true}),terrain,plan};
+      views={back:cx.new(BattlefieldIsland,props),front:cx.new(BattlefieldIsland,{...props,foreground:true}),terrain,plan,zoom:owner.battleCamera.zoom};
       owner.battleIslandViews.set(terrain.project,views);
-    }else if(views.terrain!==terrain||views.plan!==plan){
-      views.terrain=terrain;views.plan=plan;cx.notify(views.back);cx.notify(views.front);
+    }else if(views.terrain!==terrain||views.plan!==plan||views.zoom!==owner.battleCamera.zoom){
+      views.terrain=terrain;views.plan=plan;views.zoom=owner.battleCamera.zoom;cx.notify(views.back);cx.notify(views.front);
     }
   }
 }
 function staticIsland(owner,project,foreground=false){
   const terrain=owner.battleLayout?.projects.find(p=>p.project===project),entry=owner.battleIslandPlans?.get(project);
   if(!terrain||!entry)return div();
-  if(foreground)return islandForeground(terrain,entry.plan);
+  const s=owner.battleCamera.zoom;
+  if(foreground)return islandForeground(terrain,entry.plan,s);
   const biome=biomeFor(project,shared('companion.biomes')?.[project]);
-  const art=div().absolute().left(0).top(0).w(terrain.r*2).h(terrain.r*2+entry.plan.depth).child(islandArt(terrain,biome,entry.plan));
-  for(const c of terrain.camps)art.child(div().absolute().left(c.x-c.r).top(c.y-c.r).w(c.r*2).h(c.r*2).child(clearingArt(c,biome)));
+  const art=div().absolute().left(0).top(0).w(terrain.r*2*s).h((terrain.r*2+entry.plan.depth)*s).child(islandArt(terrain,biome,entry.plan,s));
+  for(const c of terrain.camps)art.child(div().absolute().left((c.x-c.r)*s).top((c.y-c.r)*s).w(c.r*2*s).h(c.r*2*s).child(clearingArt(c,biome,s)));
   return art;
+}
+class BattlefieldAbyss extends View {
+  init(props){this.key=props.key;}
+  render(){const viewport=SCENES.get(this.key)?.owner.battleViewport;return viewport?abyss(viewport.width,viewport.height):div();}
 }
 class BattlefieldBackdrop extends View {
   init(props){this.key=props.key;}
-  render(){const owner=SCENES.get(this.key)?.owner,layout=owner?.battleLayout;return layout?abyss(layout.width,Math.max(layout.height,owner.battleH-80)):div();}
+  render(){const owner=SCENES.get(this.key)?.owner;if(!owner)return div();
+    const frame=intersticeFrame(owner.battleCamera,owner.battleViewport,owner.battleAmbient,shared('companion.interstice.reduced-motion')===true);
+    return intersticeArt(frame,owner.battleViewport,owner.battleLayout.projects,owner.battleCamera);}
 }
 class BattlefieldIsland extends View {
   init(props){this.key=props.key;this.project=props.project;this.foreground=props.foreground;}
@@ -198,6 +221,18 @@ export function openBattleChat(owner,member,cx,Companion) {
   const resourceKey=`floating-chat-${++nextChatResource}`;
   const view=cx.new(Companion,{terminal:member.terminal,spawn:member.spawn,character:member.character,resourceKey,floating:true,mode:'chat',terminalLayout:'collapsed'});
   owner.battleChats.push({key,member,view,resourceKey,z:++owner.battleZ,x:24+n%5*32,y:24+n%5*24,w:620,h:520});cx.notify();
+}
+export function moveBattleCamera(owner,camera,cx){
+  owner.battleCamera=constrainCamera(camera,owner.battleLayout,owner.battleViewport);
+  owner.battlePan=null;dropWalker(owner);owner.battleMenuKey=null;
+  syncIslandViews(owner,cx);cx.notify(owner.battleScene);
+}
+function panBattleCamera(owner,position,cx){
+  const pan=owner.battlePan;if(!pan)return;
+  const dx=(position.x-pan.pointer.x)/owner.zoom(),dy=(position.y-pan.pointer.y)/owner.zoom();
+  if(Math.hypot(dx,dy)<3&&!pan.moved)return;pan.moved=true;
+  owner.battleCamera=constrainCamera({...pan.camera,x:pan.camera.x-dx,y:pan.camera.y-dy},owner.battleLayout,owner.battleViewport);
+  syncIslandViews(owner,cx);cx.notify(owner.battleScene);
 }
 function button(id,label,fn) {
   return div().id(id).flex_none().px(12).py(9).border(1).border_color(C.edge).bg(C.panel).text_color(C.gold).cursor_pointer().role("button").accessibility_label(label)
@@ -272,6 +307,10 @@ export function battlefieldView(owner,cx,Companion) {
         .child(h_flex().flex_wrap().gap(8).child(button('battle-zoom-out','Smaller UI',()=>run('app.zoom_out',{}))).child(button('battle-zoom-reset','Reset UI size',()=>run('app.zoom_reset',{}))).child(button('battle-zoom-in','Larger UI',()=>run('app.zoom_in',{}))))
         .child(button('battle-app-settings','Herdr settings',()=>run('app.settings',{})));
       if(w.kind==='settings'){
+        const reduced=shared('companion.interstice.reduced-motion')===true;
+        body.child(button('battle-reduced-motion',`Background motion: ${reduced?'reduced':'full'}`,cx=>{
+          setShared('companion.interstice.reduced-motion',!reduced);cx.notify(owner.battleBackdrop);cx.notify();
+        }).tooltip('Reduced motion keeps distant scenery still and pauses ambient drift. Saved across restarts.'));
         body.child(div().text_size(16).text_color(C.gold).child('Island biomes'));
         for(const project of [...new Set(members.map(m=>m.project))]){
           const current=biomeFor(project,shared('companion.biomes')?.[project]);
@@ -302,41 +341,57 @@ export function battlefieldView(owner,cx,Companion) {
   }
   root
     .on_mouse_move((e,cx)=>{const d=owner.battleDrag;if(!d)return;const dx=(e.position.x-d.x)/owner.zoom(),dy=(e.position.y-d.y)/owner.zoom();Object.assign(d.original,clampWindow({...d.start,...(d.kind==='move'?{x:d.start.x+dx,y:d.start.y+dy}:{w:d.start.w+dx,h:d.start.h+dy})},owner.battleW,owner.battleH));cx.notify();})
-    .on_mouse_up('left',(_e,cx)=>{if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);cx.stop_propagation();}if(owner.battleDrag){owner.battleDrag=null;cx.stop_propagation();cx.notify();}})
-    .on_hover((hovered,cx)=>{if(!hovered&&owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);}})
-    .on_mouse_down_out((_e,cx)=>{if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);}owner.battleDrag=null;cx.notify();});
+    .on_mouse_up('left',(_e,cx)=>{owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);cx.stop_propagation();}if(owner.battleDrag){owner.battleDrag=null;cx.stop_propagation();cx.notify();}})
+    .on_hover((hovered,cx)=>{if(!hovered){owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);}}})
+    .on_mouse_down_out((_e,cx)=>{owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify(owner.battleScene);}owner.battleDrag=null;cx.notify();});
   return root;
 }
 
 function battlefieldFields(owner,cx,Companion){
   const terminalRows=terminals(),terminalById=new Map(terminalRows.map(t=>[t.address,t]));
-  const members=owner.partyMembers(terminalRows),groups=groupBattlefields(members),liveKeys=new Set();
+  const members=owner.partyMembers(terminalRows),groups=groupBattlefields(members),liveKeys=new Set(members.map(sessionKey));
   const layout=prepareBattlefield(owner,groups);
-  const fields=v_flex().id('battlefield-scroll').flex_1().min_h(0).w_full().overflow_scrollbar().p(16);
-  fields.on_mouse_move((e,cx)=>{if(owner.battleSpriteDrag){dragWalker(owner,e.position);cx.stop_propagation();cx.notify();}})
-    .on_mouse_up('left',(_e,cx)=>{if(owner.battleSpriteDrag){dropWalker(owner);cx.stop_propagation();cx.notify();}})
-    .on_hover((hovered,cx)=>{if(!hovered&&owner.battleSpriteDrag){dropWalker(owner);cx.notify();}})
-    .on_mouse_down_out((_e,cx)=>{if(owner.battleSpriteDrag){dropWalker(owner);cx.notify();}});
+  const camera=owner.battleCamera,s=camera.zoom,u=n=>n*s,viewport=owner.battleViewport;
+  const fields=div().id('battlefield-scroll').relative().flex_1().min_h(0).w_full().overflow_hidden().cursor_grab()
+    .on_size_change((size,cx)=>{
+      const next={width:size.width/owner.zoom(),height:size.height/owner.zoom()};
+      if(Math.abs(next.width-viewport.width)<1&&Math.abs(next.height-viewport.height)<1)return;
+      owner.battleViewport=next;syncIslandViews(owner,cx);cx.notify();
+    });
+  fields.on_mouse_down('left',(e,cx)=>{if(owner.battleSpriteDrag)return;owner.battlePan={pointer:e.position,camera:{...owner.battleCamera},moved:false};cx.stop_propagation();})
+    .on_mouse_move((e,cx)=>{if(owner.battleSpriteDrag){dragWalker(owner,e.position);cx.stop_propagation();cx.notify();}else if(owner.battlePan){panBattleCamera(owner,e.position,cx);cx.stop_propagation();}})
+    .on_mouse_up('left',(_e,cx)=>{owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.stop_propagation();cx.notify();}})
+    .on_hover((hovered,cx)=>{if(!hovered){owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify();}}})
+    .on_mouse_down_out((_e,cx)=>{owner.battlePan=null;if(owner.battleSpriteDrag){dropWalker(owner);cx.notify();}})
+    .on_scroll_wheel((e,cx)=>{
+      cx.stop_propagation();if(owner.battleSpriteDrag)return;
+      const dx=(e.delta?.x||0)/owner.zoom(),dy=(e.delta?.y||0)/owner.zoom();
+      if(e.modifiers?.control){
+        const anchor=e.local_position?{x:e.local_position.x/owner.zoom(),y:e.local_position.y/owner.zoom()}:{x:viewport.width/2,y:viewport.height/2};
+        moveBattleCamera(owner,zoomCamera(owner.battleCamera,owner.battleCamera.zoom*Math.exp(dy*.004),anchor),cx);
+      }else moveBattleCamera(owner,{...owner.battleCamera,x:owner.battleCamera.x-(e.modifiers?.shift&&!dx?dy:dx),y:owner.battleCamera.y-(e.modifiers?.shift&&!dx?0:dy)},cx);
+    });
 
-  if(!members.length) fields.child(div().p(20).child('The camp is quiet. Launch a companion to begin.'));
+  fields.child(owner.battleAbyss).child(owner.battleBackdrop);
+  if(!members.length) fields.child(div().absolute().left(20).top(20).child('The camp is quiet. Launch a companion to begin.'));
   const labels=[];
-  const map=div().id('battlefield-map').relative().w(layout.width).h(layout.height).flex_none();
-  map.child(owner.battleBackdrop||abyss(layout.width,Math.max(layout.height,owner.battleH-80)));
+  const map=div().id('battlefield-map').absolute().left(-camera.x).top(-camera.y).w(u(layout.width)).h(u(layout.height));
   for(const terrain of layout.projects) {
+    if(!islandVisible(terrain,camera,viewport))continue;
     const group=groups.find(g=>g.project===terrain.project);
     const biome=biomeFor(group.project,shared('companion.biomes')?.[group.project]);
-    const field=div().id(`field-${group.project}`).absolute().left(terrain.x-terrain.r).top(terrain.y-terrain.r)
-      .w(terrain.r*2).h(terrain.r*2)
+    const field=div().id(`field-${group.project}`).absolute().left(u(terrain.x-terrain.r)).top(u(terrain.y-terrain.r))
+      .w(u(terrain.r*2)).h(u(terrain.r*2))
       .child(owner.battleIslandViews?.get(group.project)?.back||div());
     const eligible=group.camps.flatMap(c=>c.members).filter(m=>!m.terminal.includes('/')&&['claude','codex'].includes(labelOf(terminalById.get(m.terminal),'companion.agent')));
     const projectSource=eligible.find(m=>m.current)||eligible[0],projectAdd=shared(`companion.project-add:${group.project}`)||{};
     const projectFocus=owner.projectAddFocus.get(group.project);
     const addWorkspace=(_e,cx)=>{cx.stop_propagation();if(projectSource&&!shared(`companion.project-add:${group.project}`)?.busy)owner.battleContext.spawn(cx=>owner.addProjectWorktree(group.project,projectSource,cx));};
-    field.child(v_flex().absolute().left(terrain.r*.5).top(20).w(terrain.r).items_center().gap(4)
-      .child(h_flex().w_full().h(24).items_center().gap(6)
-        .child(div().min_w(0).max_w(Math.max(1,terrain.r-48)).h(24).line_height("24px").text_size(18).text_color(C.gold).truncate().tooltip(`${group.project} · ${biome.name}`).child(basename(group.project)))
-        .child(div().flex_none().w(1).h(16).bg(C.edge))
-        .child(div().id(`battle-project-add-${group.project}`).flex_none().w(28).h(24).flex().items_center().justify_center().text_size(20)
+    field.child(v_flex().absolute().left(u(terrain.r*.5)).top(u(20)).w(u(terrain.r)).items_center().gap(u(4))
+      .child(h_flex().w_full().h(u(24)).items_center().gap(u(6)).on_mouse_down('left',(_e,cx)=>cx.stop_propagation())
+        .child(div().min_w(u(0)).max_w(u(Math.max(1,terrain.r-48))).h(u(24)).line_height(`${u(24)}px`).text_size(u(18)).text_color(C.gold).truncate().tooltip(`${group.project} · ${biome.name}`).child(basename(group.project)))
+        .child(div().flex_none().w(u(1)).h(u(16)).bg(C.edge))
+        .child(div().id(`battle-project-add-${group.project}`).flex_none().w(u(28)).h(u(24)).flex().items_center().justify_center().text_size(u(20))
           .text_color(projectSource&&!projectAdd.busy?C.gold:C.dim).cursor_pointer().role('button').accessibility_label(`New workspace in ${basename(group.project)}`)
           .tooltip(projectAdd.message&&projectAdd.message!=='null'?projectAdd.message:projectSource?'New workspace with a random companion':'Requires a local Claude or Codex companion')
           .when(Boolean(projectFocus),el=>el.track_focus(projectFocus).tab_stop(true)).on_click(addWorkspace)
@@ -355,7 +410,7 @@ function battlefieldFields(owner,cx,Companion){
         owner.battleDirty=true;cx.notify();};
       const rename=Popover.new(`battle-rename-popover-${camp.path}`).open(Boolean(isRenaming()))
         .on_open_change((open,cx)=>{if(open)openRename(cx);else closeRename();cx.notify();})
-        .trigger(div().id(`battle-rename-${camp.path}`).flex_none().w(28).h(26).flex().items_center().justify_center().text_size(18).text_color(C.gold)
+        .trigger(div().id(`battle-rename-${camp.path}`).flex_none().w(u(28)).h(u(26)).flex().items_center().justify_center().text_size(u(18)).text_color(C.gold)
           .cursor_pointer().role('button').accessibility_label(`Rename ${camp.name}`).tooltip('Rename workspace')
           .when(Boolean(owner.worktreeActionFocus.get(`rename:${camp.path}`)),el=>el.track_focus(owner.worktreeActionFocus.get(`rename:${camp.path}`)).tab_stop(true))
           .on_click((_e,cx)=>{cx.stop_propagation();openRename(cx);})
@@ -367,24 +422,24 @@ function battlefieldFields(owner,cx,Companion){
             if(isRenaming())owner.battleContext.spawn(cx=>owner.saveWorktreeName(cx));
           }))
           .when(Boolean(isRenaming()&&owner.worktreeEditor?.error),el=>el.child(div().text_size(12).text_color('#ff8b83').child(owner.worktreeEditor.error))):div());
-      const heading=h_flex().absolute().left(clearing.r*.175).top(-14).w(clearing.r*1.65).min_w(0).gap(6).items_center().px(6).rounded_full().bg(biome.ground)
-        .child(div().id(`battle-worktree-name-${camp.path}`).min_w(0).max_w(Math.max(1,clearing.r*1.65-(source?127:59))).text_size(12).text_color(C.gold).truncate()
+      const heading=h_flex().on_mouse_down('left',(_e,cx)=>cx.stop_propagation()).absolute().left(u(clearing.r*.175)).top(u(-14)).w(u(clearing.r*1.65)).min_w(u(0)).gap(u(6)).items_center().px(u(6)).rounded_full().bg(biome.ground)
+        .child(div().id(`battle-worktree-name-${camp.path}`).min_w(u(0)).max_w(u(Math.max(1,clearing.r*1.65-(source?127:59)))).text_size(u(12)).text_color(C.gold).truncate()
           .tooltip(camp.path)
           .child(`⌂ ${camp.name}`))
-        .child(div().flex_none().w(1).h(14).bg(C.edge))
+        .child(div().flex_none().w(u(1)).h(u(14)).bg(C.edge))
         .when(Boolean(source),el=>el.child(rename))
-        .child(div().id(`battle-add-${camp.path}`).flex_none().w(28).h(26).flex().items_center().justify_center().text_size(20)
+        .child(div().id(`battle-add-${camp.path}`).flex_none().w(u(28)).h(u(26)).flex().items_center().justify_center().text_size(u(20))
           .text_color(source&&!addState.busy?C.gold:C.dim).cursor_pointer().role('button').accessibility_label(`Add random companion to ${camp.name}`)
           .tooltip(source?'Add a random companion to this worktree':'Requires a local Claude or Codex companion')
           .when(Boolean(addFocus),el=>el.track_focus(addFocus).tab_stop(true)).on_click(add)
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')add(e,cx);}).child(addState.busy?'…':'+'))
-        .when(Boolean(source),el=>el.child(div().id(`battle-nuke-${camp.path}`).flex_none().w(28).h(26).flex().items_center().justify_center().text_size(20)
+        .when(Boolean(source),el=>el.child(div().id(`battle-nuke-${camp.path}`).flex_none().w(u(28)).h(u(26)).flex().items_center().justify_center().text_size(u(20))
           .text_color(camp.path===group.project?C.dim:'#ff8b83').cursor_pointer().role('button').accessibility_label(`Delete worktree ${camp.name}`)
           .tooltip(camp.path===group.project?'The main checkout is protected':'Delete this worktree, branch and companions…')
           .when(Boolean(nukeFocus),el=>el.track_focus(nukeFocus).tab_stop(true)).on_click(nuke)
           .on_key_down((e,cx)=>{if(e.key==='enter'||e.key==='space')nuke(e,cx);}).child('☢')));
       const arenaWidth=clearing.r*2,arenaHeight=arenaWidth;
-      const actors=div().id(`walking-camp-${camp.path}`).relative().w(arenaWidth).h(arenaHeight).flex_none().rounded_full();
+      const actors=div().id(`walking-camp-${camp.path}`).relative().w(u(arenaWidth)).h(u(arenaHeight)).flex_none().rounded_full();
       for(const m of [...camp.members].sort((a,b)=>Number(sessionKey(a)===owner.battleSpriteDrag?.key)-Number(sessionKey(b)===owner.battleSpriteDrag?.key))) {
         const ch=CHARACTERS[m.character],status=({working:'Working',blocked:'! Needs you',idle:'Resting',done:'Finished',error:'Error'})[m.state]||'Unknown';
         const focus=owner.partyFocus.get(m.terminal),key=sessionKey(m);liveKeys.add(key);
@@ -396,21 +451,21 @@ function battlefieldFields(owner,cx,Companion){
         const w=owner.battleWalkers.get(key);w.character=m.character;w.width=arenaWidth;w.height=arenaHeight;walkStep(w,arenaWidth,arenaHeight,0,true);
         const dragging=owner.battleSpriteDrag?.key===key,frame=Math.floor(w.elapsed/155)%4;
         const [bx,by,bw,bh]=WALK_BOUNDS[m.character][`${w.direction}-${frame}`],lift=dragging&&owner.battleSpriteDrag.moved?8:0;
-        const actor=div().id(`actor-root-${key}`).absolute().left(w.x).top(w.y).w(112).h(112);
-        if(lift)actor.child(div().id(`actor-shadow-${key}`).absolute().left(20+bx+bw*.15).top(by+bh-3).w(bw*.7).h(Math.max(5,bw*.18)).rounded_full().bg('#080c09').opacity(.65));
-        const sprite=div().id(`actor-${key}`).relative().w(bw).h(bh).cursor_pointer()
+        const actor=div().id(`actor-root-${key}`).absolute().left(u(w.x)).top(u(w.y)).w(u(112)).h(u(112));
+        if(lift)actor.child(div().id(`actor-shadow-${key}`).absolute().left(u(20+bx+bw*.15)).top(u(by+bh-3)).w(u(bw*.7)).h(u(Math.max(5,bw*.18))).rounded_full().bg('#080c09').opacity(.65));
+        const sprite=div().id(`actor-${key}`).relative().w(u(bw)).h(u(bh)).cursor_pointer()
           .when(Boolean(focus),el=>el.track_focus(focus).tab_stop(true)).accessibility_label(`${ch.name}, ${status}, ${camp.name}, open chat or drag`).role('button')
           .on_mouse_down('left',(e,cx)=>{
-            cx.stop_propagation();owner.battleSuppressClick=null;
+            cx.stop_propagation();owner.battlePan=null;owner.battleSuppressClick=null;
             owner.battleSpriteDrag={key,pointer:e.position,x:w.x,y:w.y,moved:false,
-              local:{x:w.x+20+bx+(e.local_position?.x??bw*owner.zoom()/2)/owner.zoom(),y:w.y+by+(e.local_position?.y??bh*owner.zoom()/2)/owner.zoom()}};
+              local:{x:w.x+20+bx+(e.local_position?.x??bw*owner.zoom()*s/2)/(owner.zoom()*s),y:w.y+by+(e.local_position?.y??bh*owner.zoom()*s/2)/(owner.zoom()*s)}};
             cx.notify();
           })
           .on_mouse_down('right',(_e,cx)=>{cx.stop_propagation();dropWalker(owner);owner.battleMenuKey=key;cx.notify();})
           .on_mouse_up('left',(_e,cx)=>{if(owner.battleSpriteDrag?.key===key){dropWalker(owner);cx.stop_propagation();cx.notify();}})
           .on_click((_e,cx)=>{cx.stop_propagation();if(owner.battleSpriteDrag?.key===key)dropWalker(owner);if(owner.battleSuppressClick===key)return;openBattleChat(owner,m,cx,Companion);owner.battleDirty=true;})
           .on_key_down((e,cx)=>{if(e.key==='escape'&&owner.battleSpriteDrag){dropWalker(owner);cx.stop_propagation();cx.notify();return;}if(e.key==='enter'||e.key==='space'){cx.stop_propagation();openBattleChat(owner,m,cx,Companion);owner.battleDirty=true;}})
-          .child(image(`mods/companion/walks/${m.character}/${w.direction}-${frame}.png`).absolute().left(-bx).top(-by).w(72).h(72));
+          .child(image(`mods/companion/walks/${m.character}/${w.direction}-${frame}.png`).absolute().left(u(-bx)).top(u(-by)).w(u(72)).h(u(72)));
         const closeMenu=()=>{if(owner.battleMenuKey===key)owner.battleMenuKey=null;};
         const menu=owner.battleMenuKey===key?v_flex().id(`actor-menu-${key}`).w(180).p(6).gap(4).bg(C.panel).border(1).border_color(C.edge).rounded(8)
           .child(button(`actor-menu-chat-${key}`,'Open chat',cx=>{closeMenu();openBattleChat(owner,m,owner.battleContext,Companion);owner.battleDirty=true;cx.notify();}))
@@ -420,28 +475,37 @@ function battlefieldFields(owner,cx,Companion){
           }).text_color(m.terminal.includes('/')?C.dim:'#ff8b83').accessibility_label(`Remove ${ch.name} from this worktree`)
             .tooltip(m.terminal.includes('/')?'Remote companions cannot be removed here':'Remove only this companion; keep the worktree')):div();
 
-        actor.child(div().id(`actor-target-${key}`).absolute().left(20+bx).top(by-lift).w(bw).h(bh)
+        actor.child(div().id(`actor-target-${key}`).absolute().left(u(20+bx)).top(u(by-lift)).w(u(bw)).h(u(bh))
           .child(Popover.new(`actor-popover-${key}`).mouse_button('right').open(owner.battleMenuKey===key)
           .on_open_change((open,cx)=>{if(open){dropWalker(owner);owner.battleMenuKey=key;}else closeMenu();cx.notify();})
           .trigger(sprite).content(menu)));
         // World-space overlays paint after every island and actor, without hit handlers.
         const worldX=terrain.x-terrain.r+clearing.x-clearing.r+w.x;
         const worldY=terrain.y-terrain.r+clearing.y-clearing.r+w.y;
-        labels.push(div().id(`actor-label-anchor-${key}`).absolute().left(worldX).top(worldY).w(112).h(112)
-          .child(v_flex().id(`actor-label-${key}`).absolute().left(0).top(74).w(112).items_center().gap(2)
-            .child(div().max_w(112).text_size(11).text_color(ch.plate).truncate().bg(C.bg).child(ch.name))
-            .child(div().text_size(10).bg(C.bg).text_color(m.state==='blocked'?C.gold:C.dim).child(`${status} · ${m.terminal}`))));
+        labels.push(div().id(`actor-label-anchor-${key}`).absolute().left(u(worldX)).top(u(worldY)).w(u(112)).h(u(112))
+          .child(v_flex().id(`actor-label-${key}`).absolute().left(u(0)).top(u(74)).w(u(112)).items_center().gap(u(2))
+            .child(div().max_w(u(112)).text_size(u(11)).text_color(ch.plate).truncate().bg(C.bg).child(ch.name))
+            .child(div().text_size(u(10)).bg(C.bg).text_color(m.state==='blocked'?C.gold:C.dim).child(`${status} · ${m.terminal}`))));
         actors.child(actor);
       }
-      field.child(div().id(`clearing-${camp.path}`).absolute().left(clearing.x-clearing.r).top(clearing.y-clearing.r).w(arenaWidth).h(arenaHeight)
+      field.child(div().id(`clearing-${camp.path}`).absolute().left(u(clearing.x-clearing.r)).top(u(clearing.y-clearing.r)).w(u(arenaWidth)).h(u(arenaHeight))
         .child(actors).child(heading)
-        .when(Boolean(addState.message),el=>el.child(div().absolute().left(20).top(arenaHeight-30).w(arenaWidth-40).text_size(12).text_color(C.gold).bg(C.bg).child(addState.message))));
+        .when(Boolean(addState.message),el=>el.child(div().absolute().left(u(20)).top(u(arenaHeight-30)).w(u(arenaWidth-40)).text_size(u(12)).text_color(C.gold).bg(C.bg).child(addState.message))));
     }
     field.child(owner.battleIslandViews?.get(group.project)?.front||div());
     map.child(field);
   }
   map.children(labels);
   fields.child(map);
+  const zoomAtCentre=value=>zoomCamera(owner.battleCamera,value,{x:viewport.width/2,y:viewport.height/2});
+  const control=(id,label,title,fn)=>button(id,label,fn).px(9).py(5).text_size(12).tooltip(title)
+    .on_mouse_down('left',(_e,cx)=>cx.stop_propagation());
+  fields.child(h_flex().id('battle-camera-controls').absolute().right(12).bottom(12).items_center().gap(4)
+    .on_scroll_wheel((_e,cx)=>cx.stop_propagation())
+    .child(control('battle-camera-out','−','Zoom out · Scroll to pan; Ctrl+scroll to zoom',cx=>moveBattleCamera(owner,zoomAtCentre(owner.battleCamera.zoom/1.2),cx)))
+    .child(control('battle-camera-reset',`${Math.round(s*100)}%`,'Reset world zoom · Drag empty space to pan',cx=>moveBattleCamera(owner,zoomAtCentre(1),cx)))
+    .child(control('battle-camera-in','+','Zoom in',cx=>moveBattleCamera(owner,zoomAtCentre(owner.battleCamera.zoom*1.2),cx)))
+    .child(control('battle-camera-fit','Fit','Show all islands',cx=>moveBattleCamera(owner,fitCamera(owner.battleLayout,owner.battleViewport),cx))));
 
   for(const key of owner.battleWalkers.keys())if(!liveKeys.has(key))owner.battleWalkers.delete(key);
   return fields;

@@ -14,7 +14,7 @@ const root = join(import.meta.dirname, "..");
 async function loadMod(file = "main.js") {
   const dir = mkdtempSync(join(tmpdir(), "companion-mod-"));
   for (const f of readdirSync(join(root, "test/fake"))) cpSync(join(root, "test/fake", f), join(dir, f));
-  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js"]) {
+  for (const f of ["main.js", "box.js", "sprites.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js"]) {
     const src = readFileSync(join(root, "mod/companion", f), "utf8")
       .replaceAll('from "gpui-kit"', 'from "./gpui-kit.js"')
       .replaceAll('from "gpui-base"', 'from "./gpui-base.js"')
@@ -1967,14 +1967,17 @@ test('habitats establish a few dominant features, use biome-specific growth, and
 });
 
 test('Interstice scenery stays fixed when the world expands and has no input targets',async()=>{
-  const {intersticePlan,abyss}=await loadMod('islands.js');
-  const small=intersticePlan(960,960),large=intersticePlan(1440,1440);
-  assert.deepEqual(intersticePlan(960,960),small);
-  for(const fragment of small.fragments)assert.ok(large.fragments.some((f:any)=>JSON.stringify(f)===JSON.stringify(fragment)));
-  for(const mote of small.motes)assert.ok(large.motes.some((p:any)=>JSON.stringify(p)===JSON.stringify(mote)));
-  assert.ok(small.fragments.length>0&&small.motes.length>0);
+  const {intersticeFrame,intersticeArt,abyss}=await loadMod('interstice.js');
+  const camera={x:0,y:0,zoom:1},viewport={width:960,height:960};
+  const small=intersticeFrame(camera,viewport),large=intersticeFrame(camera,{width:1440,height:1440});
+  assert.deepEqual(intersticeFrame(camera,viewport),small);
+  for(let i=0;i<small.length;i++)for(const feature of small[i].features)assert.ok(large[i].features.some((f:any)=>JSON.stringify(f)===JSON.stringify(feature)));
+  assert.ok(small[0].features.length>0&&small[1].features.length>0);
   const targets=find(abyss(960,960),e=>e.calls?.some(([name]:any)=>name.startsWith('on_')||name==='tab_stop'));
   assert.equal(targets.length,0);
+  const art=intersticeArt(small,viewport,[],camera);
+  assert.equal(find(art,e=>e.calls?.some(([name]:any)=>name.startsWith('on_')||name==='tab_stop')).length,0);
+  assert.ok(find(art,e=>e.kind==='path').every(e=>/^#[0-9a-f]{8}$/.test(e.arg.color)&&parseInt(e.arg.color.slice(-2),16)<170),'native paths carry low contrast in fill alpha');
 });
 
 test('scenery contact shadows follow ground anchors rather than canvas bounds',async()=>{
@@ -2058,4 +2061,71 @@ test('ground paths are cached and have no input handlers',async()=>{
   const paths=find(first,e=>e.kind==='path'),again=find(second,e=>e.kind==='path');
   assert.equal(paths.length,4);assert.ok(paths[0].arg.path===again[0].arg.path,'native geometry is reused across frames');
   assert.equal(find(first,e=>e.calls?.some(([k]:any)=>k.startsWith('on_')||k==='tab_stop')).length,0);
+});
+
+test('camera depth responds to pan on both axes and interpolates zoom independently',async()=>{
+  const {depthTransform,worldPoint,screenPoint,zoomCamera,fitCamera}=await loadMod('camera.js');
+  const camera={x:100,y:200,zoom:1};
+  assert.deepEqual(depthTransform(camera,.08),{x:-8,y:-16,scale:1});
+  assert.deepEqual(depthTransform(camera,.2),{x:-20,y:-40,scale:1});
+  assert.deepEqual(depthTransform({...camera,zoom:2},.2),{x:-20,y:-40,scale:1.2});
+  assert.deepEqual(depthTransform({...camera,zoom:2},.08,true),{x:0,y:0,scale:1});
+  const anchor={x:230,y:115},world=screenPoint(anchor,camera),zoomed=zoomCamera(camera,1.6,anchor);
+  assert.deepEqual(worldPoint(world,zoomed),anchor,'zoom holds the point under the pointer');
+  assert.equal(zoomCamera(camera,100,anchor).zoom,2);assert.equal(zoomCamera(camera,0,anchor).zoom,.18);
+  const fit=fitCamera({width:1500,height:2000},{width:1000,height:800});
+  const first=worldPoint({x:0,y:0},fit),last=worldPoint({x:1500,y:2000},fit);
+  assert.ok(first.x>=35&&first.y>=35&&last.x<=965&&last.y<=765);
+});
+
+test('depth fields cover negative and remote camera positions without texture edges; reduced motion freezes drift',async()=>{
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  const {intersticeFrame,intersticeArt,ambientOffset,abyss}=await loadMod('interstice.js');
+  const viewport={width:1500,height:900};
+  for(const camera of [{x:-600,y:-900,zoom:.18},{x:30000,y:40000,zoom:2},{x:0,y:0,zoom:1}]){
+    const frame=intersticeFrame(camera,viewport);
+    assert.deepEqual(frame,intersticeFrame(camera,viewport));
+    assert.ok(frame.flatMap((l:any)=>l.features).length<30,'sparse visible detail budget');
+    const base=abyss(viewport.width,viewport.height);
+    assert.equal(call(base,'w'),1500);assert.equal(call(base,'h'),900);
+    const art=intersticeArt(frame,viewport,[],camera);
+    assert.equal(call(art,'w'),1500);assert.equal(call(art,'h'),900);
+  }
+  const a=intersticeFrame({x:0,y:0,zoom:1},viewport,0,true);
+  const b=intersticeFrame({x:500,y:800,zoom:2},viewport,120,true);
+  assert.deepEqual(a,b,'reduced mode keeps all background depths stationary');
+  assert.deepEqual(ambientOffset({drift:true,phase:0},120,true),{x:0,y:0});
+  assert.notDeepEqual(ambientOffset({drift:true,phase:0},120),ambientOffset({drift:true,phase:0},0));
+});
+
+test('Hub camera input preserves zoomed sprite dragging and leaves floating chat dimensions alone',async()=>{
+  const call=(el:any,name:string)=>el.calls?.find(([k]:any)=>k===name)?.[1]?.[0];
+  const home=mkdtempSync(join(tmpdir(),'hub-camera-'));setup(home,{props:{hub:true,mode:'battlefield'}});
+  const Mod=await loadMod(),m=new Mod(),{cx,settle}=fakeCx();m.init({},cx);await settle();
+  m.zoom=()=>1.5;
+  const byId=(id:string)=>find(renderSettled(m,cx),e=>call(e,'id')===id)[0];
+  const args=(el:any,name:string)=>el.calls.find(([n]:any)=>n===name)?.[1];
+  call(byId('battlefield-scroll'),'on_scroll_wheel')({delta:{x:-150,y:-75},modifiers:{}},cx);
+  assert.equal(m.battleCamera.x,84);assert.equal(m.battleCamera.y,34);
+  const before={...m.battleCamera};
+  call(byId('battlefield-scroll'),'on_scroll_wheel')({delta:{x:0,y:150},local_position:{x:300,y:300},modifiers:{control:true}},cx);
+  assert.ok(m.battleCamera.zoom>before.zoom);
+  const {screenPoint}=await loadMod('camera.js');
+  const start=screenPoint({x:200,y:200},before),end=screenPoint({x:200,y:200},m.battleCamera);
+  assert.ok(Math.abs(start.x-end.x)<1e-8&&Math.abs(start.y-end.y)<1e-8);
+  m.battleCamera={x:-16,y:-16,zoom:.5};
+  const key='t7:s1';byId(`actor-${key}`);const walker=m.battleWalkers.get(key);
+  walker.x=walker.width/2-56;walker.y=walker.height/2-36;
+  const x=walker.x;
+  args(byId(`actor-${key}`),'on_mouse_down')[1]({position:{x:200,y:200},local_position:{x:8,y:8}},cx);
+  call(byId('battlefield-scroll'),'on_mouse_move')({position:{x:215,y:200}},cx);
+  assert.ok(Math.abs(walker.x-x-20)<1e-6,'15 device pixels at UI 1.5 and world .5 are 20 world pixels');
+  args(byId('battlefield-scroll'),'on_mouse_up')[1]({},cx);
+  assert.equal(m.battleSpriteDrag,null);
+  m.battleSuppressClick=null;call(byId(`actor-${key}`),'on_click')({},cx);
+  assert.equal(m.battleChats.length,1);assert.equal(m.battleChats[0].w,620);
+  call(byId('battle-settings'),'on_click')({},cx);call(byId('battle-reduced-motion'),'on_click')({},cx);
+  assert.equal((globalThis as any).__herdr.shared['companion.interstice.reduced-motion'],true);
+  assert.ok(text(byId('battle-reduced-motion')).includes('Background motion: reduced'));
+  m.dispose();
 });
