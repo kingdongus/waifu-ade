@@ -524,6 +524,9 @@ padding. Deterministic packing keeps terrain still during status updates, and
 large maps scroll in both directions rather than shrinking sprites or controls.
 Walking character sprites represent live sessions; blocked companions have an
 attention label. Drag a sprite to reposition it within its worktree.
+A companion spawned by another companion (`waifu spawn` from its terminal, or
+a quest it posted) is joined to it by a dotted line in the parent's colour,
+with a bead running from parent to child, across islands if need be.
 Hovering does not highlight or pause companions.
 The pencil beside a workspace name opens a compact display-name editor. Enter
 or Save applies the name; Escape or clicking outside dismisses the editor.

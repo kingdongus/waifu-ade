@@ -2588,3 +2588,32 @@ test('letter anchors respect sprite bounds and dragging; art scales with the wor
   assert.ok(Math.abs((call(small,'left')+8)-(call(initial,'left')+16)*.2)<1);
   owner.battleCamera.x=999;assert.equal(call(letter(),'left'),call(small,'left'),'camera pan is applied once by the world parent');
 });
+
+test("the Hub joins a companion to the one that spawned it with a dotted, beaded line", async () => {
+  const { lineageLinks } = await loadMod("battlefield.js");
+  const anchors = new Map([["t7:s1", { x: 100, y: 100, plate: "#ff0000" }], ["t8:s2", { x: 380, y: 100, plate: "#00ff00" }]]);
+  const members = [{ terminal: "t7", spawn: "s1", parent: "" }, { terminal: "t8", spawn: "s2", parent: "t7:s1" }, { terminal: "t9", spawn: "s3", parent: "t7:s1" }];
+  const links = lineageLinks(members, anchors, (v: number) => v, 0);
+  assert.equal(links.length, 1, "a child whose parent or self is not on the field draws nothing");
+  const dots = links[0].kids;
+  assert.equal(dots.length, 22, "one dot every 12 screen pixels of a 280-unit line at scale 1");
+  assert.equal(lineageLinks(members, anchors, (v: number) => v, 0, 0.25)[0].kids.length, 4, "zoomed out, fewer dots");
+  const bg = (d: any) => d.calls.find(([k]: any) => k === "bg")[1][0], size = (d: any) => d.calls.find(([k]: any) => k === "w")[1][0];
+  assert.ok(dots.every((d: any) => bg(d) === "#ff0000"), "the parent's colour");
+  assert.equal(dots.filter((d: any) => size(d) === 6).length, 1, "one bead at a time");
+  const later = lineageLinks(members, anchors, (v: number) => v, 700)[0].kids;
+  assert.notEqual(dots.findIndex((d: any) => size(d) === 6), later.findIndex((d: any) => size(d) === 6), "the bead travels");
+
+  const home = mkdtempSync(join(tmpdir(), "lineage-"));
+  setup(home, { props: { mode: "battlefield" }, terminals: [
+    { address: "t7", state: "live", status: "working", cwd: "/project/a", labels: { "companion.character": "soleil", "companion.spawn": "s1", "companion.project": "/project", "companion.worktree": "/project/a" } },
+    { address: "t8", state: "live", status: "idle", cwd: "/project/b", labels: { "companion.character": "mina", "companion.spawn": "s2", "companion.project": "/project", "companion.worktree": "/project/b", "companion.parent": "t7:s1" } },
+    { address: "vps/t3", state: "live", status: "idle", cwd: "/remote", labels: { "companion.character": "rosalie", "companion.spawn": "s3", "companion.parent": "t1:p1" } },
+  ] });
+  const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
+  const tree = renderSettled(m, cx);
+  const link = find(tree, (e) => e.calls?.some(([k, a]: any) => k === "id" && a[0] === "link-t8:s2"))[0];
+  assert.ok(link && link.kids.length > 3, "the field draws the link between the two sprites");
+  assert.equal(m.partyMembers().find((x: any) => x.terminal === "t8").parent, "t7:s1");
+  assert.equal(m.partyMembers().find((x: any) => x.terminal === "vps/t3").parent, "vps/t1:p1", "a remote parent is keyed like its remote members");
+});

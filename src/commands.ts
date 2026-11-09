@@ -110,10 +110,19 @@ export interface SpawnOptions {
   worktreeName?: string;
   plannedSpawn?: string;
   initialTask?: string;
+  /** Who spawned it; by default the companion whose terminal runs this command. `null`: nobody, whatever the terminal. */
+  parent?: { terminal: string; spawn: string } | null;
   gate?: { argv: string[]; beforeLaunch: () => void; ready: (terminal: string) => void; receipt: () => string | undefined };
 }
 
 export interface SpawnResult { terminal: string; character: Character; tab?: string; space?: string; modPane?: string; warnings: string[]; cwd: string; worktree?: string; branch?: string }
+
+/** The companion running in `terminal`, when a local companion's own terminal runs the command: its record must still match the live label. */
+export function spawnedBy(terminal: string | undefined, terminals: HcTerminal[]): { terminal: string; spawn: string } | undefined {
+  if (!terminal || terminal.includes("/")) return;
+  const rec = readSpawn(terminal), live = terminals.find((t) => t.address === terminal);
+  return rec && live?.state === "live" && live.labels[LABEL.spawn] === rec.spawn ? { terminal, spawn: rec.spawn } : undefined;
+}
 
 export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const agent = adapter(opts.agent);
@@ -126,6 +135,7 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   gc(new Set(terminals.filter((t) => t.state !== "finished").map((t) => t.address)));
   const character = pickCharacter(companions(terminals).map((t) => t.labels[LABEL.character]), opts.character);
   const spawnId = opts.plannedSpawn ?? randomBytes(4).toString("hex");
+  const parent = opts.parent === undefined ? spawnedBy(process.env.HC_TERMINAL_ID, terminals) : opts.parent ?? undefined;
 
   // A space already working in this folder gets the new tab; otherwise a new space.
   const world = h.world();
@@ -152,13 +162,13 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   if (!terminal) throw new HerdrError(`Herdr made no terminal: ${JSON.stringify(made)}`);
 
   const warnings = workspace.warnings;
-  h.label(terminal, { [LABEL.character]: character.id, [LABEL.spawn]: spawnId, [LABEL.agent]: agent.id, [LABEL.project]: workspace.project ?? cwd, [LABEL.worktree]: workspace.worktree ?? cwd, [LABEL.branch]: workspace.branch ?? "" });
+  h.label(terminal, { [LABEL.character]: character.id, [LABEL.spawn]: spawnId, [LABEL.agent]: agent.id, [LABEL.project]: workspace.project ?? cwd, [LABEL.worktree]: workspace.worktree ?? cwd, [LABEL.branch]: workspace.branch ?? "", [LABEL.parent]: parent ? `${parent.terminal}:${parent.spawn}` : "" });
   clearMessages(terminal);
   writeStatus(terminal, { status: "idle", ts: Date.now(), spawn: spawnId });
 
   // Release quest startup before optional UI work: hooks now have durable identity.
   if (opts.gate) {
-    writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile });
+    writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, parent });
     opts.gate.ready(terminal);
   }
 
@@ -184,7 +194,7 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
     warnings.push(`the dialogue box didn't open: ${(e as Error).message}. Run \`waifu install\` and try again.`);
   }
 
-  if (!opts.gate || readSpawn(terminal)?.spawn === spawnId) writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, modPane, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile });
+  if (!opts.gate || readSpawn(terminal)?.spawn === spawnId) writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, modPane, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, parent });
   if (!opts.gate && h.terminal(terminal).state === "finished") {
     throw new HerdrError(`${character.name}'s ${agent.id} process exited during startup. Run \`hc read ${terminal}\` for the error. Workspace retained at ${cwd}.`);
   }

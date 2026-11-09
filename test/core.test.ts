@@ -770,3 +770,29 @@ test("codex questions: the observer pass asks in the chat, holds Needs you, and 
   assert.equal(syncCodexAsk(spawn, state, h, 13), "busy");
   assert.equal(JSON.parse(readFileSync(paths.ask("t9"), "utf8")).id, "q1");
 });
+
+test("spawn from a companion's terminal records who spawned it, in the record and as a label", () => {
+  const { h, calls } = fakeHerdr([{ address: "t1", state: "live", labels: { "companion.character": "soleil", "companion.spawn": "p1" } }]);
+  writeSpawn({ terminal: "t1", character: "soleil", agent: "claude", spawn: "p1", cwd: process.cwd(), ts: 1 });
+  const was = process.env.HC_TERMINAL_ID;
+  process.env.HC_TERMINAL_ID = "t1";
+  try {
+    const r = spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
+    assert.equal(r.terminal, "t2");
+    const label = calls.find(([c, a]) => c === "hc" && a[0] === "label")![1];
+    assert.ok(label.includes("companion.parent=t1:p1"), label.join(" "));
+    assert.deepEqual(readSpawn("t2")!.parent, { terminal: "t1", spawn: "p1" });
+    process.env.HC_TERMINAL_ID = "vps/t1";
+    spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
+    assert.ok(calls.filter(([c, a]) => c === "hc" && a[0] === "label").at(-1)![1].includes("companion.parent="), "a remote caller is not a parent");
+    delete process.env.HC_TERMINAL_ID;
+    spawn({ agent: "claude", cwd: process.cwd(), worktree: false, parent: { terminal: "t5", spawn: "q9" } }, h);
+    assert.ok(calls.filter(([c, a]) => c === "hc" && a[0] === "label").at(-1)![1].includes("companion.parent=t5:q9"), "a quest passes its poster");
+    process.env.HC_TERMINAL_ID = "t1";
+    spawn({ agent: "claude", cwd: process.cwd(), worktree: false, parent: null }, h);
+    assert.ok(calls.filter(([c, a]) => c === "hc" && a[0] === "label").at(-1)![1].includes("companion.parent="), "null: nobody, whoever runs the command");
+    writeSpawn({ terminal: "t1", character: "soleil", agent: "claude", spawn: "stale", cwd: process.cwd(), ts: 1 });
+    spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
+    assert.ok(calls.filter(([c, a]) => c === "hc" && a[0] === "label").at(-1)![1].includes("companion.parent="), "a record the live label no longer matches is not a parent");
+  } finally { if (was === undefined) delete process.env.HC_TERMINAL_ID; else process.env.HC_TERMINAL_ID = was; }
+});

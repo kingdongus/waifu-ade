@@ -388,6 +388,31 @@ export function battlefieldView(owner,cx,Companion) {
   return root;
 }
 
+/**
+ * Who spawned whom: a dotted line from a companion to each companion it
+ * spawned (or whose quest it posted), in the parent's colour, with a brighter
+ * bead running parent → child about every 1.4 s. Both ends must stand in the
+ * Hub; islands apart or not, the line runs straight across. Dots sit about
+ * 12 screen pixels apart whatever the zoom, at most 160 per link.
+ */
+export function lineageLinks(members,anchors,u,now=Date.now(),scale=1){
+  const links=[],phase=(now/1400)%1;
+  for(const m of members){
+    if(!m.parent)continue;
+    const key=sessionKey(m),from=anchors.get(m.parent),to=anchors.get(key);
+    if(!from||!to||m.parent===key)continue;
+    const dx=to.x-from.x,dy=to.y-from.y,length=Math.hypot(dx,dy);
+    const steps=Math.min(160,Math.max(3,Math.floor(length*scale/12))),beadAt=Math.min(steps-1,Math.max(1,Math.round(phase*steps)));
+    const line=div().id(`link-${key}`).absolute().left(u(0)).top(u(0)).w(u(0)).h(u(0));
+    for(let i=1;i<steps;i++){
+      const t=i/steps,bead=i===beadAt;
+      const size=bead?6:3;
+      line.child(div().absolute().left(u(from.x+dx*t-size/2)).top(u(from.y+dy*t-size/2)).w(u(size)).h(u(size)).rounded_full().bg(from.plate).opacity(bead?1:.4));
+    }
+    links.push(line);
+  }
+  return links;
+}
 function battlefieldFields(owner,cx,Companion){
   const terminalRows=terminals(),terminalById=new Map(terminalRows.map(t=>[t.address,t]));
   const members=owner.partyMembers(terminalRows),groups=groupBattlefields(members),liveKeys=new Set(members.map(sessionKey));
@@ -418,8 +443,16 @@ function battlefieldFields(owner,cx,Companion){
   if(!members.length) fields.child(div().absolute().left(20).top(20).child('The camp is quiet. Launch a companion to begin.'));
   const labels=[];
   const map=div().id('battlefield-map').absolute().left(-camera.x).top(-camera.y).w(u(layout.width)).h(u(layout.height));
+  const anchors=new Map(); // session key → where its sprite stands, in world units, for the lineage links
   for(const terrain of layout.projects) {
-    if(!islandVisible(terrain,camera,viewport))continue;
+    if(!islandVisible(terrain,camera,viewport)){
+      // Off screen, the island is not built, but a link to a companion on it still runs off the edge of the view.
+      for(const camp of terrain.camps)for(const m of camp.members){
+        const key=sessionKey(m),w=owner.battleWalkers.get(key);
+        anchors.set(key,{x:terrain.x-terrain.r+camp.x-camp.r+(w?w.x+56:camp.r),y:terrain.y-terrain.r+camp.y-camp.r+(w?w.y+60:camp.r),plate:CHARACTERS[m.character]?.plate||C.gold});
+      }
+      continue;
+    }
     const group=groups.find(g=>g.project===terrain.project);
     const biome=biomeFor(group.project,shared('companion.biomes')?.[group.project]);
     const field=div().id(`field-${group.project}`).absolute().left(u(terrain.x-terrain.r)).top(u(terrain.y-terrain.r))
@@ -510,6 +543,7 @@ function battlefieldFields(owner,cx,Companion){
         // World-space overlays paint after every island and actor, without hit handlers.
         const worldX=terrain.x-terrain.r+clearing.x-clearing.r+w.x;
         const worldY=terrain.y-terrain.r+clearing.y-clearing.r+w.y;
+        anchors.set(key,{x:worldX+20+bx+bw/2,y:worldY+by+bh*.6,plate:ch.plate});
         labels.push(div().id(`actor-label-anchor-${key}`).absolute().left(u(worldX)).top(u(worldY)).w(u(112)).h(u(112))
           .child(v_flex().id(`actor-label-${key}`).absolute().left(u(0)).top(u(74)).w(u(112)).items_center().gap(u(2))
             .child(div().max_w(u(112)).text_size(u(11)).text_color(ch.plate).truncate().bg(C.bg).child(ch.name))
@@ -523,8 +557,8 @@ function battlefieldFields(owner,cx,Companion){
     field.child(owner.battleIslandViews?.get(group.project)?.front||div());
     map.child(field);
   }
-  // Letters pass through the world above scenery, below labels and UI, with no hit handlers.
-  map.child(owner.battleMailView).children(labels);
+  // Lineage links, then letters, pass through the world above scenery, below labels and UI, with no hit handlers.
+  map.children(lineageLinks(members,anchors,u,Date.now(),s)).child(owner.battleMailView).children(labels);
   fields.child(map);
   const zoomAtCentre=value=>zoomCamera(owner.battleCamera,value,{x:viewport.width/2,y:viewport.height/2});
   const control=(id,label,title,fn)=>button(id,label,fn).px(9).py(5).text_size(12).tooltip(title)

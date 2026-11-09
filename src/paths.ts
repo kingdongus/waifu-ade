@@ -15,6 +15,8 @@ export const LABEL = {
   worktree: "companion.worktree",
   project: "companion.project",
   branch: "companion.branch",
+  /** `<terminal>:<spawn>` of the companion that spawned this one (or posted its quest). */
+  parent: "companion.parent",
 } as const;
 
 export function home(): string {

@@ -158,7 +158,9 @@ test("post from sibling worktree resolves canonical main project", () => {
   const root=repo(),sibling=prepareWorkspace(root,"soleil","sibling");
   writeSpawn({terminal:"t1",character:"soleil",agent:"claude",spawn:"source",cwd:sibling.cwd,worktree:sibling.worktree,ts:Date.now()});
   const h=new Herdr(()=>({code:0,stderr:"",stdout:JSON.stringify({state:"live",labels:{[LABEL.spawn]:"source"}})}));
-  assert.equal(postFromSession("title","summary","",2,4,h).project,root);
+  const posted=postFromSession("title","summary","",2,4,h);
+  assert.equal(posted.project,root);
+  assert.deepEqual(posted.parent,{terminal:process.env.HC_TERMINAL_ID,spawn:"source"},"the poster is the performer's parent");
 });
 test("gate never starts a dismissed attempt and reports child exit despite live terminal", () => {
   const f=launchFixture();performQuest(f.q.id,f.a.id,f.h);

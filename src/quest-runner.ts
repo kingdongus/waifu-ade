@@ -36,7 +36,7 @@ export function postFromSession(title: string, summary: string, details: string,
   if (!rec || t.state !== "live" || t.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
   const workspace = prepareWorkspace(rec.worktree || rec.cwd || "", "", "", false);
   if (!workspace.project || !workspace.worktree) throw new Error("Quest worktrees require a Git project.");
-  return postQuest({ title, summary, details, ...estimates, project: workspace.project, agent: rec.agent, author: rec.character });
+  return postQuest({ title, summary, details, ...estimates, project: workspace.project, agent: rec.agent, author: rec.character, parent: { terminal, spawn: rec.spawn } });
 }
 export function acceptQuest(id: string, revision: number, character = "random") {
   const q = reserveQuest(id, revision, character), a = attempt(q)!;
@@ -59,7 +59,7 @@ export function performQuest(id: string, token: string, h = new Herdr()) {
       a.pid = process.pid;
     })) return;
     ownsLaunch = true;
-    spawn({ agent: q.agent, cwd: q.project, character: a.character, plannedSpawn: a.spawn, worktreeName: a.name,
+    spawn({ agent: q.agent, cwd: q.project, character: a.character, plannedSpawn: a.spawn, worktreeName: a.name, parent: q.parent ?? null, // a quest nobody posted has no parent, whoever accepted it
       initialTask: questTask(q), gate: {
         argv: [...prefix(), "gate", id, token, "--"],
         beforeLaunch: () => { sameAttempt(id, token); },

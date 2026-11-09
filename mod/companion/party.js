@@ -79,7 +79,7 @@ export const partyMethods = {
       const worktree = workspace?.worktree || labelOf(t, "companion.worktree") || t.cwd || t.address;
       const project = workspace?.project || labelOf(t, "companion.project") || worktree;
       const remote = t.address.includes("/") ? `${t.address.split("/")[0]}:` : "";
-      return { terminal: t.address, spawn:labelOf(t,"companion.spawn"), character, state, news, reason, cwd: t.cwd, worktree: remote + worktree, project: remote + project, name: workspace?.name ?? "", branch: workspace?.branch ?? labelOf(t, "companion.branch") ?? "", current: t.address === this.contextProps()?.terminal };
+      return { terminal: t.address, spawn:labelOf(t,"companion.spawn"), parent: labelOf(t,"companion.parent") ? (t.address.includes("/") ? `${t.address.split("/")[0]}/` : "") + labelOf(t,"companion.parent") : "", character, state, news, reason, cwd: t.cwd, worktree: remote + worktree, project: remote + project, name: workspace?.name ?? "", branch: workspace?.branch ?? labelOf(t, "companion.branch") ?? "", current: t.address === this.contextProps()?.terminal };
     });
   },
 

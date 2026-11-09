@@ -17,6 +17,8 @@ export interface Quest {
   project: string; agent: string; author: string; state: QuestState; ts: number;
   effort: QuestEstimate; impact: QuestEstimate;
   updated: number; attempts: Attempt[]; reason?: string; dismissed?: boolean;
+  /** The companion session that posted it: its performer is drawn as that companion's child. */
+  parent?: { terminal: string; spawn: string };
 }
 interface Board { quests: Quest[]; preferences: Record<string, boolean> }
 const directory = () => join(stateDir(), "quest-board");
@@ -66,7 +68,7 @@ export function parseEstimate(value: unknown, label: string): QuestEstimate {
   if ((typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5) || (typeof value === "string" && /^[1-5]$/.test(value))) return Number(value) as QuestEstimate;
   throw new Error(`${label} is required: use 1–5 or "unknown" (--${label.toLowerCase()}).`);
 }
-export function postQuest(input: Pick<Quest, "title" | "summary" | "details" | "project" | "agent" | "author" | "effort" | "impact">): Quest {
+export function postQuest(input: Pick<Quest, "title" | "summary" | "details" | "project" | "agent" | "author" | "effort" | "impact" | "parent">): Quest {
   const effort = parseEstimate(input.effort,"Effort"), impact = parseEstimate(input.impact,"Impact");
   const title = field(input.title, 100, "Title"), summary = field(input.summary, 400, "Summary");
   const details = input.details ? field(input.details, 16000, "Details") : "";

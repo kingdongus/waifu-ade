@@ -68,6 +68,8 @@ export interface SpawnRecord {
   branch?: string;
   ts: number;
   settingsFile?: string;
+  /** The companion session that spawned this one, or posted the quest it performs. */
+  parent?: { terminal: string; spawn: string };
 }
 
 export function ensureStateDirs(): void {
