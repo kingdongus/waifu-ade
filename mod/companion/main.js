@@ -1432,9 +1432,9 @@ export default class Companion extends View {
         (compact ? v_flex() : h_flex()).w_full().min_w(0).key_context(this.slashOptions().length ? "CompanionSlash" : this.canRecallWithArrows() ? "CompanionRecall" : "CompanionDraft").gap(8).items_center().child(
           Textarea.new(this.input).when(compact, (el) => el.w_full()).when(!compact, (el) => el.flex_1()).min_w(0).min_h(INPUT_H - 4).px(10).border(2).border_color(blocked ? (t.blocked ?? ch.plate) : COLORS.dark)
             .bg(COLORS.fill).text_color(COLORS.text).text_size(16),
-        ).child(h_flex().flex_none().flex_wrap().gap(8).items_center().child(div().id("paste-image").px(6).py(2).text_size(12).text_color(COLORS.light).child("Paste image")
-          .on_click((_e, cx) => { cx.stop_propagation(); cx.spawn(async (cx) => this.pasteImage(cx)); }))
-        .child(div().text_color(COLORS.dim).text_size(12).child("⏎ send · ⇧⏎ line · ⌥↑↓ history · Esc stop"))
+        ).child(h_flex().flex_none().flex_wrap().gap(8).items_center()
+          // Cmd+V / Ctrl+V paste images and ⇧⏎ adds a line (see the guide); the row keeps the hints that are not obvious.
+          .child(div().text_color(COLORS.dim).text_size(12).child("⏎ send · ⌥↑↓ history · Esc stop"))
           .child(div().id("term-toggle").px(6).py(2).text_size(12).text_color(COLORS.dim).hover((st) => st.text_color(COLORS.light))
             .on_click((_e, cx) => { if (this.detachedChat()) this.setTerminal(true,cx); else if (this.slashCommand && this.termOpen) this.backToChat(cx); else { this.autoOpened = false; this.setTerminal(!this.termOpen, cx); } })
             .child(this.detachedChat() ? "Terminal ↗" : this.termOpen ? "terminal ▾" : "terminal ▴"))),

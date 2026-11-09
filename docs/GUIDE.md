@@ -60,7 +60,7 @@ survives restarts. Background decoration never receives clicks.
   favourites; they play for 8 s, then hold still.
 
 **Paste images (macOS, local agents).** Copy an image or screenshot, focus the
-chat input, and press Cmd+V. Ctrl+V or **Paste image** explicitly checks the
+chat input, and press Cmd+V. Ctrl+V explicitly checks the
 clipboard for an image, including copied image files. A thumbnail appears
 above the input; **Remove** detaches it. Add a message and press Enter (or
 send the image alone). Up to four images, 20 MB each. Text paste still works

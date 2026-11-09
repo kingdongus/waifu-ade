@@ -31,7 +31,7 @@ agent's terminal. It sits in a pane under the agent's terminal.
   small blocked face beside it.
 - Input row: a framed field (`#141428`, 2 px `#3b3a5c` border, the theme's
   `blocked` colour while the agent waits on you), placeholder "Talk to
-  <Name>…" (grows to 6 lines), `⏎ send · ⇧⏎ line`, and "terminal ▴/▾"; a note above it when the agent
+  <Name>…" (grows to 6 lines), `⏎ send · ⌥↑↓ history · Esc stop`, and "terminal ▴/▾"; a note above it when the agent
   waits in the terminal, the session has ended, or sending failed.
 
 ## How it behaves
