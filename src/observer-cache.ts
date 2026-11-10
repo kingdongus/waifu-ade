@@ -32,6 +32,11 @@ export class ObserverCache {
     this.entries[key] = { stamp, value }; this.dirty = true;
     return value;
   }
+  /** Records a value for a stamp directly (a pass that learned something about the file it just looked at). */
+  set<T>(key: string, stamp: string, value: T) {
+    this.used.add(key);
+    this.entries[key] = { stamp, value }; this.dirty = true;
+  }
   flush() {
     for (const key of Object.keys(this.entries)) if (!this.used.has(key)) { delete this.entries[key]; this.dirty = true; }
     if (!this.dirty) return;

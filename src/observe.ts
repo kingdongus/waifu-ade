@@ -5,6 +5,7 @@ import { workspaceRows } from "./commands.ts";
 import { boardSnapshot } from "./quest-runner.ts";
 import { subagentSnapshot } from "./subagents.ts";
 import { syncCodexQuestions } from "./codex-questions.ts";
+import { syncCodexProgress } from "./codex-progress.ts";
 
 export function observe(h = new Herdr()) {
   const errors: Record<string, string> = {};
@@ -19,5 +20,7 @@ export function observe(h = new Herdr()) {
   };
   // Not part of the snapshot: Codex's questions become asks in the chat, and the chat's answers go into Codex's form.
   const questions = part("questions", () => syncCodexQuestions(result.children ?? [], h));
-  return { ...result, questions };
+  // Nor this: a running Codex turn's prompt and messages go into its chat before the turn ends.
+  const progress = part("progress", () => syncCodexProgress(result.children ?? []));
+  return { ...result, questions, progress };
 }

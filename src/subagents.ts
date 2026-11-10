@@ -80,6 +80,7 @@ export function subagentSnapshot() {
     let quests: Quest[] | null = null;
     let vitals: Vitals | null = null;
     let questions: QuestionState | null | undefined; // Codex only: what its session file says about questions to the user
+    let session: string | undefined; // Codex only: the companion's own session file, once it is known
     if (spawn.agent === "codex") {
       let turns: string[] = [];
       try { turns = cache.get(`turns:${spawn.terminal}:${spawn.spawn}`,fileStamp(paths.messages(spawn.terminal)),() => readItems(spawn.terminal).filter(i => i.spawn === spawn.spawn && i.kind === "say" && i.turn).map(i => i.turn!)); } catch {}
@@ -90,6 +91,7 @@ export function subagentSnapshot() {
       questions = roots.length === 1 ? tail(roots[0]).questions : null;
       if (roots.length === 1) {
         available = true;
+        session = roots[0].file;
         quests = questsFor(roots[0].file, "codex");
         vitals = codexVitalsFromReport(tail(roots[0]).vitals);
         const root = roots[0].meta.id;
@@ -109,7 +111,7 @@ export function subagentSnapshot() {
       if (!quests) try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = questsFor(data.file, "claude"); } catch {}
       try { const data = JSON.parse(readFileSync(paths.subagents(spawn.terminal),"utf8")); if(data.spawn === spawn.spawn) { available = true; children = data.children; } } catch {}
     }
-    return { terminal:spawn.terminal, spawn:spawn.spawn, agent:spawn.agent, available, children, vitals, quests, ...(questions !== undefined ? { questions } : {}) };
+    return { terminal:spawn.terminal, spawn:spawn.spawn, agent:spawn.agent, available, children, vitals, quests, ...(questions !== undefined ? { questions } : {}), ...(session ? { session } : {}) };
   });
   cache.flush();
   return rows;

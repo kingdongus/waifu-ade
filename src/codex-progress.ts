@@ -1,0 +1,99 @@
+// A Codex companion's chat used to stay empty for a whole turn: its prompt and messages are logged
+// when Codex's turn-end notification fires (adapters/codex.ts), and a first turn can run for many
+// minutes. Its session file has them earlier: the observer reads the running turn there on every pass
+// and logs what is new, through the same builder as that notification (`turnItems`), so the turn-end
+// tap finds them in place and only closes the turn (the last message's face, the activity, a final answer).
+import { statSync } from "node:fs";
+import { turnContent, turnItems } from "./adapters/codex.ts";
+import type { TapResult } from "./adapters/types.ts";
+import { section } from "./jsonl.ts";
+import { fileStamp, ObserverCache } from "./observer-cache.ts";
+import { paths } from "./paths.ts";
+import { findCharacter } from "./roster/characters.ts";
+import { readItems, readSpawn } from "./store.ts";
+import { applyTap } from "./tap.ts";
+
+/** A session file's end is read in this window first; a running turn that started earlier gets the larger one. */
+const TAIL_BYTES = 1024 * 1024;
+const LONG_TAIL_BYTES = 8 * 1024 * 1024;
+
+/** The turn the session is in, while it runs; null between turns. An abort without a turn id ends the open turn. */
+export function liveTurn(rollout: string): string | null {
+  let turn = "", open = false;
+  for (const line of rollout.split("\n")) {
+    if (!line.includes('"task_started"') && !line.includes('"task_complete"') && !line.includes('"turn_aborted"')) continue;
+    let e: any;
+    try { e = JSON.parse(line); } catch { continue; }
+    const p = e?.payload;
+    if (e?.type !== "event_msg") continue;
+    const id = String(p?.turn_id ?? "");
+    if (p?.type === "task_started") { turn = id; open = Boolean(turn); }
+    else if (p?.type === "task_complete" && id === turn) open = false;
+    else if (p?.type === "turn_aborted" && (!id || id === turn)) open = false;
+  }
+  return open ? turn : null;
+}
+
+/** The running turn so far, as a tap result: its prompt, the messages queued into it, the messages written. */
+export function turnSoFar(rollout: string): TapResult | null {
+  const turn = liveTurn(rollout);
+  if (!turn) return null;
+  // Only the running turn is parsed: from its start marker on.
+  const at = rollout.lastIndexOf('"task_started"');
+  const text = at < 0 ? rollout : rollout.slice(rollout.lastIndexOf("\n", at) + 1);
+  const items = turnItems(turnContent(text, turn), turn, false);
+  return items.you ? items : null; // without its prompt the messages would have nothing to answer
+}
+
+/** The running turn of a session file, reading more of its end only when the turn started outside the first window. */
+function runningTurn(file: string): TapResult | null {
+  let text = section(file, true, TAIL_BYTES);
+  if (!text.includes('"task_started"') && statSync(file).size > TAIL_BYTES) text = section(file, true, LONG_TAIL_BYTES);
+  return turnSoFar(text);
+}
+
+/**
+ * Whether the session was started for this companion: Codex records the persona it was launched with
+ * (`developer_instructions`, roster/persona.ts). Before any turn ends, the companion's session is only a
+ * guess (the one started in its folder since the spawn); a `codex` the user runs there must not fill its chat.
+ */
+function launchedAs(file: string, name: string): boolean {
+  return section(file).includes(`You are speaking as ${name}, a companion character`);
+}
+
+/** One observer pass over the Codex companions whose session file is known. Returns what it did, per terminal. */
+export function syncCodexProgress(rows: { terminal: string; spawn: string; agent?: string; session?: string }[], now = Date.now()): Record<string, string> {
+  const out: Record<string, string> = {};
+  const codex = rows.filter((r) => r.agent === "codex" && r.session);
+  if (!codex.length) return out;
+  const cache = new ObserverCache("codex-progress", 2);
+  for (const row of codex) {
+    try {
+      const file = row.session!;
+      const stamp = () => `${fileStamp(file)}|${(() => { try { return fileStamp(paths.messages(row.terminal)); } catch { return "none"; } })()}`;
+      // Neither the session file nor the chat log changed since the last pass: nothing can be new.
+      const key = `seen:${row.terminal}:${row.spawn}`;
+      if (cache.get(key, stamp(), () => false)) { out[row.terminal] = "current"; continue; }
+      const rec = readSpawn(row.terminal);
+      const name = rec ? findCharacter(rec.character)?.name : undefined;
+      if (!rec || !name) { out[row.terminal] = "unknown"; continue; }
+      if (!cache.get(`persona:${file}:${name}`, "head", () => launchedAs(file, name))) { out[row.terminal] = "not its session"; continue; }
+      const so = runningTurn(file);
+      let note = "idle";
+      if (so) {
+        const have = new Set(readItems(row.terminal).filter((m) => m.spawn === row.spawn).map((m) => m.id));
+        const fresh = [so.you!.id, ...(so.steered ?? []).map((s) => s.id), ...(so.says ?? []).map((s) => s.id)].filter((id) => !have.has(id));
+        if (fresh.length) {
+          applyTap(so, { terminal: row.terminal, character: rec.character, agent: "codex", spawn: row.spawn, now }); // it checks the spawn itself
+          note = `logged ${fresh.length}`;
+        } else note = "current";
+      }
+      cache.set(key, stamp(), true); // after any write of ours, so our own write is not news
+      out[row.terminal] = note;
+    } catch (e: any) {
+      out[row.terminal] = `error: ${e?.message ?? e}`;
+    }
+  }
+  cache.flush();
+  return out;
+}

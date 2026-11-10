@@ -289,7 +289,7 @@ test("codex rollout: only this turn's public content and original user text", ()
     { type: "turn_context", payload: { turn_id: "later" } },
     message("assistant", "later reply"),
   ].map(x => JSON.stringify(x)).join("\n");
-  assert.deepEqual(turnContent(rollout, "new"), { prompt: "hello\n  world", messages: [{ id: "a", text: "progress" }, { id: "b", text: "done" }] });
+  assert.deepEqual(turnContent(rollout, "new"), { prompt: "hello\n  world", messages: [{ id: "a", text: "progress" }, { id: "b", text: "done" }], queued: [] });
 });
 
 test("tap: a turn becomes you + A + B + C with frozen faces; the last gets done at turn end", () => {
@@ -669,7 +669,7 @@ test("observe gathers the quest board, workspaces and children from one listing 
   let listings = 0;
   const h = new Herdr((cmd, args) => { if (args[0] === "events") listings++; return { code: 0, stdout: JSON.stringify(args[0] === "events" ? { terminals: [] } : []), stderr: "" }; });
   const all = observe(h);
-  assert.deepEqual(Object.keys(all), ["quests", "workspaces", "children", "errors", "questions"]);
+  assert.deepEqual(Object.keys(all), ["quests", "workspaces", "children", "errors", "questions", "progress"]);
   assert.ok(Array.isArray(all.quests?.quests) && Array.isArray(all.workspaces) && Array.isArray(all.children));
   assert.deepEqual(all.questions, {}, "no Codex companion: nothing to sync");
   assert.deepEqual(all.errors, {});

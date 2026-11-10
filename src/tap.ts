@@ -64,11 +64,12 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
   const render = (md: string) => { const blocks = toBlocks(md, c?.stageDirections ?? []); return { blocks, parts: blocksToParts(blocks) }; };
   const says: Item[] = (r.says ?? []).flatMap((s) => {
     const { blocks, parts } = render(s.text);
-    return parts.length ? [{ ...base, kind: "say" as const, id: s.id, turn: s.turn, parts, blocks, text: plainText(parts), raw: s.text, face: s.face }] : [];
+    return parts.length ? [{ ...base, ...(s.ts !== undefined ? { ts: s.ts } : {}), kind: "say" as const, id: s.id, turn: s.turn, parts, blocks, text: plainText(parts), raw: s.text, face: s.face }] : [];
   });
   let you: Item | null = null;
   if (r.you) {
-    you = { ...base, kind: "you", id: r.you.id, ...promptContent(r.you.text, ctx.agent, r.you.sender, { at: ctx.now }) };
+    const at = r.you.ts ?? ctx.now;
+    you = { ...base, ts: at, kind: "you", id: r.you.id, ...promptContent(r.you.text, ctx.agent, r.you.sender, { at }) };
   }
   // Queued during a turn: dated when the user sent it, never from before this spawn.
   const steered: Item[] = (r.steered ?? [])
@@ -95,7 +96,11 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
         const since = turnStart(out);
         const standIn = out.findIndex((m, i) => i > since && m.kind === "say" && m.id.startsWith("end-") && m.text === s.text);
         if (standIn >= 0) out[standIn] = { ...s, face: out[standIn].face, ...(out[standIn].activity ? { activity: out[standIn].activity } : {}) };
-        else out.push(s);
+        else if (r.says?.find((x) => x.id === s.id)?.ts !== undefined) {
+          // Dated by the agent's own record: in time order with what is already there (a queued relay, the prompt).
+          const at = out.findIndex((m) => m.ts > s.ts);
+          if (at < 0) out.push(s); else out.splice(at, 0, s);
+        } else out.push(s);
       }
       const lastYou = turnStart(out);
       if (r.end) {

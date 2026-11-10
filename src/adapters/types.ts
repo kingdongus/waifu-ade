@@ -21,14 +21,15 @@ export interface Launch {
 }
 
 /** One message the agent wrote, raw markdown. */
-export interface Said { id: string; turn?: string; text: string; face: Face }
+/** `ts`: when the agent wrote it, from its own record (Codex's session file); the item is placed by it. */
+export interface Said { id: string; turn?: string; text: string; face: Face; ts?: number }
 
 /** What a hook invocation told us. Every field is optional. */
 export interface TapResult {
   status?: AgentStatus;
   activity?: import("../activity.ts").ToolActivity[];
   /** A prompt started a turn. A `sender` marks one the user did not type (a background task waking the agent). */
-  you?: { id: string; text: string; sender?: Item["sender"] };
+  you?: { id: string; text: string; sender?: Item["sender"]; ts?: number };
   /** Messages the user queued during a turn and the agent took up inside it, without a prompt hook. */
   steered?: { id: string; text: string; ts: number; sender?: Item["sender"] }[];
   /** Messages the agent wrote, in order. */

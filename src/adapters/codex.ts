@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 import { codexActivity, type ToolActivity } from "../activity.ts";
 import { home } from "../paths.ts";
 import { companionPrompt } from "../instructions.ts";
-import type { Adapter, Launch, LaunchContext, Said, TapInput, TapResult } from "./types.ts";
+import type { Adapter, Launch, LaunchContext, TapInput, TapResult } from "./types.ts";
 
 /** A TOML value for `-c key=value`: JSON strings and arrays of strings are valid TOML. */
 export const toml = (v: string | string[]) => JSON.stringify(v);
@@ -121,12 +121,26 @@ export function findRollout(threadId: string, home = codexHome()): string | null
   return null;
 }
 
-/** Public messages for one turn. Internal reasoning and injected user context stay out. */
-export function turnContent(rollout: string, turnId: string): { messages: { id: string; text: string }[]; prompt?: string } {
-  const messages: { id: string; text: string }[] = [];
-  const prompts: string[] = [];
+/** What one turn of a Codex session file says, in public. Times are the file's own, when it has them. */
+export interface TurnContent {
+  messages: { id: string; text: string; ts?: number }[];
+  prompt?: string;
+  promptTs?: number;
+  queued: { id: string; text: string; ts: number }[];
+}
+
+/**
+ * Public messages for one turn. Internal reasoning and injected user context stay out.
+ * The first user text started the turn (`prompt`); later ones arrived while it ran (a relay from another
+ * companion, the user typing ahead) and are `queued`, each with its own id and time, the way a Claude
+ * turn reports them. The ids are the same whoever reads the file (the turn-end tap, the observer).
+ */
+export function turnContent(rollout: string, turnId: string, now = Date.now()): TurnContent {
+  const messages: TurnContent["messages"] = [];
+  const prompts: { text: string; ts?: number }[] = [];
   const seen = new Set<string>();
   let activeTurn = "";
+  const time = (e: any) => { const t = Date.parse(e?.timestamp ?? ""); return Number.isFinite(t) ? t : undefined; };
   for (const line of rollout.split("\n")) {
     let e: any;
     try { e = JSON.parse(line); } catch { continue; }
@@ -142,14 +156,37 @@ export function turnContent(rollout: string, turnId: string): { messages: { id: 
         .filter((c: any) => ["output_text", "text"].includes(c?.type) && typeof c.text === "string")
         .map((c: any) => c.text).join("\n");
       const id = String(p.id ?? `${turnId}-${messages.length}`);
-      if (text.trim() && !seen.has(id)) { seen.add(id); messages.push({ id, text }); }
+      const ts = time(e);
+      if (text.trim() && !seen.has(id)) { seen.add(id); messages.push({ id, text, ...(ts !== undefined ? { ts } : {}) }); }
     } else if (p.role === "user" && Array.isArray(meta?.content_item_kinds) && meta.content_item_kinds.includes("user.text")) {
       const text = (p.content ?? []).filter((c: any, i: number) => meta.content_item_kinds[i] === "user.text" && typeof c.text === "string").map((c: any) => c.text).join("\n");
-      if (text.trim()) prompts.push(text);
+      if (text.trim()) prompts.push({ text, ts: time(e) });
     }
   }
-  return { messages, ...(prompts.length ? { prompt: prompts.join("\n") } : {}) };
+  // A queued message without a time of its own is dated with the turn's prompt (never 0: the log drops what predates the spawn).
+  const fallback = prompts[0]?.ts ?? now;
+  const queued = prompts.slice(1).map((q, i) => ({ id: `queued-${turnId}-${i + 1}`, text: q.text, ts: q.ts ?? fallback }));
+  return { messages, ...(prompts.length ? { prompt: prompts[0].text, ...(prompts[0].ts !== undefined ? { promptTs: prompts[0].ts } : {}) } : {}), queued };
 }
+
+/**
+ * The chat items of one turn, for the turn-end tap (`ended`: the last message is the done one) and for the
+ * observer while the turn runs. One builder, so both write the same ids and the second finds the first's.
+ */
+export function turnItems(c: TurnContent, turn: string, ended: boolean): Pick<TapResult, "you" | "steered" | "says"> {
+  return {
+    ...(c.prompt?.trim() ? { you: { id: `you-${turn}`, text: c.prompt, ...(c.promptTs !== undefined ? { ts: c.promptTs } : {}) } } : {}),
+    ...(c.queued.length ? { steered: c.queued } : {}),
+    says: c.messages.map((m, i) => ({
+      id: m.id,
+      turn,
+      text: m.text,
+      face: ended && i === c.messages.length - 1 ? ("done" as const) : ("working" as const),
+      ...(m.ts !== undefined ? { ts: m.ts } : {}),
+    })),
+  };
+}
+
 export function turnMessages(rollout: string, turnId: string): { id: string; text: string }[] {
   return turnContent(rollout, turnId).messages;
 }
@@ -200,24 +237,23 @@ export const codex: Adapter = {
     if (!prompt && !turn && typeof last === "string" && isInternalTurn(last)) return {};
 
     let activity: ToolActivity[] = [];
-    let messages: { id: string; text: string }[] = [];
+    let content: TurnContent = { messages: [], queued: [] };
     const file = turn ? findRollout(thread) : null;
     if (file) {
       try { const rollout = readFileSync(file, "utf8");
         const meta = JSON.parse(rollout.split("\n", 1)[0])?.payload;
         if (meta?.thread_source === "subagent" || meta?.source?.subagent) return {};
-        activity = codexActivity(rollout, turn); const content = turnContent(rollout, turn); messages = content.messages; prompt = content.prompt ?? prompt; } catch { /* unreadable: fall back to the last message */ }
+        activity = codexActivity(rollout, turn); content = turnContent(rollout, turn); } catch { /* unreadable: fall back to the last message */ }
     }
+    if (!content.prompt && prompt.trim()) content = { ...content, prompt };
     // Title generation also sends a turn id and synthetic input-messages, but
     // has no public conversation turn in the rollout. Do not render or update
     // status for this side task while the real reply is still running.
-    if (!messages.length && typeof last === "string" && isTitleGeneration(prompt, last)) return {};
-    if (!messages.length && typeof last === "string" && last.trim()) messages = [{ id: `${turn || Date.now()}-last`, text: last }];
-    const says: Said[] = messages.map((m, i) => ({ id: m.id, turn, text: m.text, face: i === messages.length - 1 ? "done" : "working" }));
+    if (!content.messages.length && typeof last === "string" && isTitleGeneration(content.prompt ?? "", last)) return {};
+    if (!content.messages.length && typeof last === "string" && last.trim()) content = { ...content, messages: [{ id: `${turn || Date.now()}-last`, text: last }] };
     return {
       status: "done",
-      you: prompt.trim() ? { id: `you-${turn || Date.now()}`, text: prompt } : undefined,
-      says,
+      ...turnItems(content, turn || String(Date.now()), true),
       ...(activity.length ? { activity } : {}),
       end: {},
     };
