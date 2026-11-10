@@ -28,14 +28,27 @@ trap '[ -n "$pid" ] && kill "$pid" 2>/dev/null; rm -f "$f"' EXIT TERM INT
 IFS= read -r line < "$f"
 printf '%s' "$line"`;
 
+/**
+ * The environment for a CLI call. `hc` may start the core, and the core hands its environment to every
+ * terminal it starts: the standalone flag stays with the helpers and is never passed to it, so agents in
+ * the Herdr app still reach their window.
+ */
+function envFor(cmd: string): NodeJS.ProcessEnv {
+  if (cmd !== "hc" || !(STANDALONE_ENV in process.env)) return process.env;
+  const env = { ...process.env };
+  delete env[STANDALONE_ENV];
+  return env;
+}
+
 export const defaultRunner: Runner = (cmd, args) => {
   const bin = findBin(cmd) ?? cmd;
+  const env = envFor(cmd);
   if (cmd === "hc" && args[0] === "events") {
-    const r = spawnSync("/bin/sh", ["-c", SNAPSHOT_SH, "sh", bin], { encoding: "utf8", timeout: 10_000, maxBuffer: 64 * 1024 * 1024 });
+    const r = spawnSync("/bin/sh", ["-c", SNAPSHOT_SH, "sh", bin], { encoding: "utf8", timeout: 10_000, maxBuffer: 64 * 1024 * 1024, env });
     if (r.error) return { code: 127, stdout: "", stderr: String(r.error.message) };
     return { code: r.status ?? 1, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
   }
-  const r = spawnSync(bin, args, { encoding: "utf8", timeout: 40_000 });
+  const r = spawnSync(bin, args, { encoding: "utf8", timeout: 40_000, env });
   if (r.error) return { code: 127, stdout: "", stderr: String(r.error.message) };
   return { code: r.status ?? 1, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
 };
@@ -48,7 +61,9 @@ export class HerdrError extends Error {}
  * Every other failure of the window stays an error.
  */
 export function noWindow(e: unknown): boolean {
-  return e instanceof HerdrError && e.message.startsWith("herdr-app ") && /no Herdr window|ENOENT/.test(e.message);
+  // A window that is not running, the standalone client, or a herdr-app binary that is not installed
+  // (the runner's spawn error): never an ENOENT the running app reports about something else.
+  return e instanceof HerdrError && e.message.startsWith("herdr-app ") && /no Herdr window|spawnSync \S*herdr-app ENOENT/.test(e.message);
 }
 
 /**

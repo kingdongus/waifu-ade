@@ -877,3 +877,18 @@ test("standalone: a background spawn starts through hc alone, with no herdr-app 
     assert.deepEqual(r.warnings,[]);
   } finally { delete process.env.COMPANION_STANDALONE; }
 });
+
+test("standalone: the flag never reaches hc (the core passes its environment to every terminal it starts)", async () => {
+  const { defaultRunner } = await import("../src/herdr.ts");
+  const dir = mkdtempSync(join(tmpdir(), "hc-env-"));
+  writeFileSync(join(dir, "hc"), '#!/bin/sh\nprintf "%s" "${COMPANION_STANDALONE-unset}"\n', { mode: 0o755 });
+  const path = process.env.PATH;
+  process.env.PATH = `${dir}:${path}`; process.env.COMPANION_STANDALONE = "1";
+  try { assert.equal(defaultRunner("hc", ["version"]).stdout, "unset"); }
+  finally { process.env.PATH = path; delete process.env.COMPANION_STANDALONE; }
+});
+
+test("noWindow: a missing herdr-app binary or window, never any ENOENT the running app reports", () => {
+  assert.equal(noWindow(new HerdrError("herdr-app ls: spawnSync /usr/local/bin/herdr-app ENOENT")), true);
+  assert.equal(noWindow(new HerdrError("herdr-app do pane.split: ENOENT: no such file or directory, open '/x/mod.js'")), false);
+});

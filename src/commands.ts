@@ -11,7 +11,7 @@ import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync,
 import { dirname, join, resolve } from "node:path";
 import { hookSettings, installStatusDispatcher, preserveStatusLine, shellQuote } from "./adapters/claude.ts";
 import { adapter } from "./adapters/index.ts";
-import { Herdr, HerdrError, closePane, findBin, noWindow, type HcTerminal } from "./herdr.ts";
+import { Herdr, HerdrError, closePane, findBin, noWindow, standalone, type HcTerminal } from "./herdr.ts";
 import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
 import { LABEL, MOD_NAME, MOD_SOURCE, REPO, appHome, home, paths, fileKey, stateDir, tapCommand } from "./paths.ts";
@@ -210,6 +210,8 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
   h.label(terminal,{[LABEL.character]:"",[LABEL.spawn]:"",[LABEL.agent]:"",[LABEL.project]:"",[LABEL.worktree]:"",[LABEL.branch]:""});
   forgetTerminal(terminal);
   const warnings: string[] = [];
+  // The standalone client never asks the window; a companion the Herdr app spawned may leave its box there.
+  if (!windowOpen && standalone() && rec?.modPane) warnings.push("If the Herdr app is open, its box for this companion stays until you close it.");
   if (windowOpen) for (const id of new Set([pane,rec?.modPane].filter((p): p is string => Boolean(p)))) {
     try { closePane(h,id); } catch (e) { if (!noWindow(e)) warnings.push(`Companion stopped, but pane ${id} could not be closed: ${(e as Error).message}`); }
   }

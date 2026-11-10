@@ -214,8 +214,9 @@ function guardProject(id: string) {
   const real = (p: string) => { try { return realpathSync(p); } catch { return p; } };
   // The project is the main checkout: the parent of the repository's common Git directory (one git call).
   const common = spawnSync("git", ["-C", rec.worktree || rec.cwd || ".", "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" });
-  const project = common.status === 0 ? dirname(common.stdout.trim()) : "";
-  if (!project || real(questById(id).project) !== real(project)) throw new Error("A companion can change only its own project's quests.");
+  // As prepareWorkspace derives a quest's project: the resolved common directory's parent.
+  const project = common.status === 0 ? dirname(real(common.stdout.trim())) : "";
+  if (!project || real(questById(id).project) !== project) throw new Error("A companion can change only its own project's quests.");
 }
 
 export function questCLI(args: string[]): unknown {
