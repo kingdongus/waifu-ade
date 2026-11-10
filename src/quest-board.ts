@@ -58,6 +58,8 @@ export function questById(id: string): Quest {
   if (!q) throw new Error("Quest no longer on the board.");
   return q;
 }
+/** A title is one line: runs of whitespace, newlines included, become one space (cards, slugs and windows show one line). */
+const titleField = (value: string) => field(value.replace(/\s+/g, " "), 100, "Title");
 function field(value: string, max: number, name: string): string {
   value = value.trim();
   if (!value || value.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)) throw new Error(`${name} must contain 1–${max} characters of plain text.`);
@@ -70,7 +72,7 @@ export function parseEstimate(value: unknown, label: string): QuestEstimate {
 }
 export function postQuest(input: Pick<Quest, "title" | "summary" | "details" | "project" | "agent" | "author" | "effort" | "impact" | "parent">): Quest {
   const effort = parseEstimate(input.effort,"Effort"), impact = parseEstimate(input.impact,"Impact");
-  const title = field(input.title, 100, "Title"), summary = field(input.summary, 400, "Summary");
+  const title = titleField(input.title), summary = field(input.summary, 400, "Summary");
   const details = input.details ? field(input.details, 16000, "Details") : "";
   return editBoard(b => {
     if (b.quests.filter(q => !q.dismissed).length >= 200) throw new Error("Board full (200 quests). Dismiss old entries first.");
@@ -110,7 +112,7 @@ export function failQuest(id: string, token: string, reason: string): boolean {
  */
 export function editQuest(id: string, revision: number, changes: { title?: string; summary?: string; details?: string }) {
   if (changes.title === undefined && changes.summary === undefined && changes.details === undefined) throw new Error("Nothing to change: give --title, --summary or --details.");
-  const title = changes.title !== undefined ? field(changes.title, 100, "Title") : undefined;
+  const title = changes.title !== undefined ? titleField(changes.title) : undefined;
   const summary = changes.summary !== undefined ? field(changes.summary, 400, "Summary") : undefined;
   const details = changes.details !== undefined ? (changes.details.trim() ? field(changes.details, 16000, "Details") : "") : undefined;
   return editBoard(b => {

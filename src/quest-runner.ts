@@ -1,7 +1,7 @@
 import { castOf, chooseCharacter, type CastMember } from "./cast.ts";
 import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
@@ -19,6 +19,7 @@ export const QUEST_HELP = `Quest board — shared tasks for later, separate from
 Both estimates are required. Effort: 1 trivial, 5 major. Impact: 1 small benefit, 5 major benefit.
 Edit amends an open or failed quest's text (the revision is in \`waifu quest list\`); a running or
 completed quest keeps its text. Only the fields given change; an empty --details clears them.
+From a companion terminal, edit and delete reach only that companion's project.
 Delete takes a quest off the board (the board's Dismiss); a companion already working on it keeps working.
 Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
@@ -188,6 +189,30 @@ export function jumpQuest(id: string, h = new Herdr()) {
   openChatTab(a.terminal,a.spawn,h);
   return { focused: a.terminal };
 }
+/** `--flag value` pairs, only the allowed flags; anything else shows the help. */
+function parseFlags(args: string[], allowed: string[]): Record<string, string> {
+  const fields: Record<string, string> = {};
+  for (let i = 0; i < args.length; i += 2) {
+    if (!allowed.includes(args[i]) || args[i + 1] === undefined) throw new Error(QUEST_HELP);
+    fields[args[i]] = args[i + 1];
+  }
+  return fields;
+}
+
+/**
+ * Run inside a companion's terminal, edit and delete reach only that companion's project: an agent
+ * sharpens its own project's quests, never another's. The user (a shell, the board, the app) is not gated.
+ */
+function guardProject(id: string) {
+  const terminal = process.env.HC_TERMINAL_ID || "";
+  const rec = terminal && !terminal.includes("/") ? readSpawn(terminal) : null;
+  if (!rec) return;
+  const real = (p: string) => { try { return realpathSync(p); } catch { return p; } };
+  let project = "";
+  try { project = prepareWorkspace(rec.worktree || rec.cwd || "", "", "", false).project || ""; } catch { /* not a Git project: nothing of it is on the board */ }
+  if (!project || real(questById(id).project) !== real(project)) throw new Error("A companion can change only its own project's quests.");
+}
+
 export function questCLI(args: string[]): unknown {
   const [cmd, id, arg, ...rest] = args;
   if (!cmd || cmd === "help" || cmd === "--help") return { help: QUEST_HELP };
@@ -195,15 +220,13 @@ export function questCLI(args: string[]): unknown {
   if (cmd === "accept") return acceptQuest(id, Number(arg), rest[0] || "random");
   if (cmd === "dismiss" || cmd === "delete") {
     if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
+    guardProject(id);
     return dismissQuest(id, Number(arg));
   }
   if (cmd === "edit") {
     if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
-    const fields: Record<string, string> = {};
-    for (let i = 0; i < rest.length; i += 2) {
-      if (!["--title", "--summary", "--details", "--details-file"].includes(rest[i]) || rest[i + 1] === undefined) throw new Error(QUEST_HELP);
-      fields[rest[i]] = rest[i + 1];
-    }
+    const fields = parseFlags(rest, ["--title", "--summary", "--details", "--details-file"]);
+    guardProject(id);
     if ("--details" in fields && "--details-file" in fields) throw new Error("Give --details or --details-file, not both.");
     const details = "--details-file" in fields ? readFileSync(fields["--details-file"], "utf8") : fields["--details"];
     return editQuest(id, Number(arg), { title: fields["--title"], summary: fields["--summary"], details });
@@ -214,11 +237,7 @@ export function questCLI(args: string[]): unknown {
   if (cmd === "gate") { process.exitCode = questGate(id, arg, rest[0] === "--" ? rest.slice(1) : rest); return undefined; }
   if (cmd === "complete" || cmd === "fail") return reportQuest(id, arg, rest.join(" "), cmd === "complete");
   if (cmd === "post") {
-    const fields: Record<string, string> = {};
-    for (let i = 1; i < args.length; i += 2) {
-      if (!["--title", "--summary", "--details-file", "--effort", "--impact"].includes(args[i]) || args[i + 1] === undefined) throw new Error(QUEST_HELP);
-      fields[args[i]] = args[i + 1];
-    }
+    const fields = parseFlags(args.slice(1), ["--title", "--summary", "--details-file", "--effort", "--impact"]);
     const details = fields["--details-file"] ? readFileSync(fields["--details-file"], "utf8") : "";
     return postFromSession(fields["--title"] || "", fields["--summary"] || "", details, fields["--effort"], fields["--impact"]);
   }

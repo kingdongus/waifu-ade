@@ -261,3 +261,15 @@ test("quest CLI: delete takes a quest off the board against its revision (dismis
   assert.deepEqual(questCLI(["dismiss", other.id, String(other.revision)]), { dismissed: true });
   assert.match((questCLI(["help"]) as any).help, /waifu quest delete QUEST REVISION/);
 });
+
+test("quest edit: a title is one line; from a companion terminal only its own project's quests change", () => {
+  const repo = mkdtempSync(join(tmpdir(), "quest-proj-")), other = mkdtempSync(join(tmpdir(), "quest-other-"));
+  spawnSync("git", ["-C", repo, "init", "-q"]); spawnSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "init"]);
+  const mine = post(realpathSync(repo)), theirs = post(other);
+  assert.equal(editQuest(mine.id, mine.revision, { title: "Fix\n  the\tbug" }).title, "Fix the bug");
+  writeSpawn({ terminal: "t1", spawn: "s1", character: "mina", agent: "claude", cwd: repo, worktree: repo, ts: Date.now() });
+  assert.equal((questCLI(["edit", mine.id, String(mine.revision + 1), "--summary", "Own project"]) as any).summary, "Own project");
+  assert.throws(() => questCLI(["edit", theirs.id, String(theirs.revision), "--title", "Nope"]), /only its own project's quests/);
+  assert.throws(() => questCLI(["delete", theirs.id, String(theirs.revision)]), /only its own project's quests/);
+  assert.equal(questById(theirs.id).title, "Fix the thing", "untouched");
+});

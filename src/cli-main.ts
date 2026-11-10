@@ -21,7 +21,7 @@ const HELP = `waifu — anime companions for coding agents in Herdr
       (--terminal open or --new-space: legacy terminal tab with a companion pane)
   waifu views hub                  open the persistent Battlefield hub
   waifu views chat <terminal> <spawn>  open or focus a dedicated chat tab
-  waifu quest help                 shared quest board: post, list, complete, fail
+  waifu quest help                 shared quest board: post, list, edit, delete, complete, fail
   waifu project-add <terminal> <spawn>  new worktree with a random companion in this project
   waifu add <terminal>             add a random companion to this companion’s worktree
   waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
