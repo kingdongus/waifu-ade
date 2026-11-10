@@ -37,14 +37,17 @@ export function groupBattlefields(members) {
   return [...projects].map(([project,camps])=>({project,camps:[...camps].map(([path,members])=>({path,members,name:members[0].name || worktreeLabel(basename(path))}))}));
 }
 /**
- * A worktree's clearing has its own size, spacing and packing angle, drawn from its path: the field looks
- * grown rather than gridded, and the same worktree always gets the same shape. The size is a little under
- * the room its companions need (15 %), then ±8 %; the gap to its neighbours 24–54; the angle any.
+ * A worktree's clearing has its own size, spacing and packing, drawn from its path: the field looks grown
+ * rather than gridded, and the same worktree always gets the same shape. The size is a little under the room
+ * its companions need (15 %), then ±12 %; the gap to its neighbours 24–64; the directions tried are turned by
+ * any angle, and each spot gets a seeded bonus of up to 80 px, so the packer stops preferring aligned spots.
  */
 export function campShape(path, members) {
   const seed=hashSeed(path),f=k=>((seed>>>(k*8))&255)/255;
-  return {r:.85*Math.sqrt(90*90+members*70*70)*(.92+.16*f(0)),gap:24+30*f(1),phase:f(2)*Math.PI*2};
+  return {r:.85*Math.sqrt(90*90+members*70*70)*(.88+.24*f(0)),gap:24+40*f(1),phase:f(2)*Math.PI*2,seed};
 }
+/** A spot's seeded share of the packing score (0–80 px): the same for the same clearing and spot. */
+const spotNoise=(seed,k)=>80*(Math.imul((seed^k)>>>0,2654435761)>>>0)/4294967296;
 // Deterministic circle packing: status updates and sprite animation never move terrain.
 // `shapes` (optional, per circle): its own gap to the others and a turn of the directions tried.
 function packCircles(radii, width=Infinity, gap=24, shapes=null) {
@@ -57,9 +60,10 @@ function packCircles(radii, width=Infinity, gap=24, shapes=null) {
     })):[{x:r,y:r}];
     // Always provide a valid fallback below the existing cluster.
     candidates.push({x:r,y:Math.max(0,...placed.map(p=>p.y+p.r))+g+r});
-    for(const c of candidates){
+    const seed=shapes?.[n]?.seed;
+    for(const [k,c] of candidates.entries()){
       if(c.x<r-.01||c.y<r-.01||c.x+r>width+.01||placed.some(p=>Math.hypot(c.x-p.x,c.y-p.y)<r+p.r+g-.01))continue;
-      const value=Number.isFinite(width)?Math.max(c.y+r,...placed.map(p=>p.y+p.r))+.18*(c.x+r):Math.hypot(c.x,c.y)+r;
+      const value=(Number.isFinite(width)?Math.max(c.y+r,...placed.map(p=>p.y+p.r))+.18*(c.x+r):Math.hypot(c.x,c.y)+r)+(seed===undefined?0:spotNoise(seed,k));
       if(value<score){best=c;score=value;}
     }
     placed.push({...best,r});
