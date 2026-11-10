@@ -44,10 +44,43 @@ export function groupBattlefields(members) {
  */
 export function campShape(path, members) {
   const seed=hashSeed(path),f=k=>((seed>>>(k*8))&255)/255;
-  return {r:.85*Math.sqrt(90*90+members*70*70)*(.88+.24*f(0)),gap:24+40*f(1),phase:f(2)*Math.PI*2,seed};
+  return {r:.85*Math.sqrt(90*90+members*70*70)*(.88+.24*f(0)),gap:24+40*f(1),phase:f(2)*Math.PI*2,seed,jitter:80};
 }
-/** A spot's seeded share of the packing score (0–80 px): the same for the same clearing and spot. */
-const spotNoise=(seed,k)=>80*(Math.imul((seed^k)>>>0,2654435761)>>>0)/4294967296;
+/**
+ * An island's place in the archipelago, like a clearing's in its island: its own gap (64–128), a turn of
+ * the directions tried, and a seeded bonus per spot of up to a third of its footprint.
+ */
+export function islandShape(project, footprint) {
+  const seed=hashSeed('island:'+project),f=k=>((seed>>>(k*8))&255)/255;
+  return {r:footprint,gap:64+64*f(1),phase:f(2)*Math.PI*2,seed,jitter:footprint/3};
+}
+/** A spot's seeded share of the packing score (0–`jitter` px): the same for the same circle and spot. */
+const spotNoise=(seed,k,jitter)=>jitter*(Math.imul((seed^k)>>>0,2654435761)>>>0)/4294967296;
+/**
+ * Islands grown as an archipelago, not packed in rows. Each takes the free spot (touching one already
+ * placed, at its gap) nearest the middle of those placed, distances across counting 1/aspect of distances
+ * down, so the cluster takes the view's proportions; plus its seeded bonus. Centres relative to the first.
+ */
+function scatterIslands(shapes, aspect) {
+  const placed=[];
+  for(const s of shapes){
+    const r=s.r;
+    if(!placed.length){placed.push({x:0,y:0,r});continue;}
+    const mx=(Math.min(...placed.map(p=>p.x-p.r))+Math.max(...placed.map(p=>p.x+p.r)))/2;
+    const my=(Math.min(...placed.map(p=>p.y-p.r))+Math.max(...placed.map(p=>p.y+p.r)))/2;
+    let best={x:NaN,y:NaN},score=Infinity;
+    const candidates=placed.flatMap(p=>Array.from({length:72},(_,i)=>{
+      const a=i*Math.PI/36+s.phase,d=p.r+r+s.gap;return {x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d};
+    }));
+    for(const [k,c] of candidates.entries()){
+      if(placed.some(p=>Math.hypot(c.x-p.x,c.y-p.y)<r+p.r+s.gap-.01))continue;
+      const value=Math.hypot((c.x-mx)/aspect,c.y-my)+spotNoise(s.seed,k,s.jitter);
+      if(value<score){best=c;score=value;}
+    }
+    placed.push({...best,r});
+  }
+  return placed;
+}
 // Deterministic circle packing: status updates and sprite animation never move terrain.
 // `shapes` (optional, per circle): its own gap to the others and a turn of the directions tried.
 function packCircles(radii, width=Infinity, gap=24, shapes=null) {
@@ -63,14 +96,15 @@ function packCircles(radii, width=Infinity, gap=24, shapes=null) {
     const seed=shapes?.[n]?.seed;
     for(const [k,c] of candidates.entries()){
       if(c.x<r-.01||c.y<r-.01||c.x+r>width+.01||placed.some(p=>Math.hypot(c.x-p.x,c.y-p.y)<r+p.r+g-.01))continue;
-      const value=(Number.isFinite(width)?Math.max(c.y+r,...placed.map(p=>p.y+p.r))+.18*(c.x+r):Math.hypot(c.x,c.y)+r)+(seed===undefined?0:spotNoise(seed,k));
+      const value=(Number.isFinite(width)?Math.max(c.y+r,...placed.map(p=>p.y+p.r))+.18*(c.x+r):Math.hypot(c.x,c.y)+r)+(seed===undefined?0:spotNoise(seed,k,shapes[n].jitter));
       if(value<score){best=c;score=value;}
     }
     placed.push({...best,r});
   }
   return placed;
 }
-export function battlefieldLayout(groups, viewportWidth) {
+/** `viewportWidth`/`viewportHeight`: the field's size in world units; only their proportions matter. */
+export function battlefieldLayout(groups, viewportWidth, viewportHeight=650) {
   const projects=groups.map(group=>{
     const shapes=group.camps.map(c=>campShape(c.path,c.members.length));
     const packed=packCircles(shapes.map(s=>s.r),Infinity,24,shapes);
@@ -81,10 +115,12 @@ export function battlefieldLayout(groups, viewportWidth) {
     return {...group,r:radius,camps:group.camps.map((c,i)=>({...c,...packed[i],x:packed[i].x-cx+radius,y:packed[i].y-cy+radius}))};
   });
   const footprints=projects.map(p=>p.r+islandDepth(p.r)/2+20);
-  const width=Math.max(320,viewportWidth-48,...footprints.map(r=>r*2));
-  const packed=packCircles(footprints,width,64);
-  const offset=(width-Math.max(0,...packed.map(p=>p.x+p.r)))/2;
-  return {width,height:Math.max(240,...packed.map(p=>p.y+p.r))+24,projects:projects.map((p,i)=>({...p,x:packed[i].x+offset,y:packed[i].y-islandDepth(p.r)/2}))};
+  const shapes=projects.map((p,i)=>islandShape(p.project,footprints[i]));
+  const placed=scatterIslands(shapes,Math.min(3,Math.max(.5,viewportWidth/Math.max(1,viewportHeight))));
+  const left=Math.min(...placed.map(p=>p.x-p.r)),top=Math.min(...placed.map(p=>p.y-p.r));
+  const right=Math.max(...placed.map(p=>p.x+p.r)),bottom=Math.max(...placed.map(p=>p.y+p.r));
+  const width=Math.max(320,right-left),offset=(width-(right-left))/2-left;
+  return {width,height:Math.max(240,bottom-top)+24,projects:projects.map((p,i)=>({...p,x:placed[i].x+offset,y:placed[i].y-top-islandDepth(p.r)/2}))};
 }
 /** `shownH`: the height the window takes on screen when that differs from its stored size (folded to its title). */
 export function clampWindow(w,width,height,shownH) {
@@ -95,8 +131,8 @@ export function clampWindow(w,width,height,shownH) {
 const TITLE_H=42; // a floating window's title bar; folded, the window is this and its border
 const SCENES=new Map();let nextScene=0,nextChatResource=0;
 function prepareBattlefield(owner,groups){
-  const signature=JSON.stringify([owner.battleW,groups.map(g=>[g.project,g.camps.map(c=>[c.path,c.members.length])])]);
-  if(owner.battleLayoutKey!==signature){owner.battleLayout=battlefieldLayout(groups,owner.battleW);owner.battleLayoutKey=signature;}
+  const signature=JSON.stringify([owner.battleW,owner.battleH,groups.map(g=>[g.project,g.camps.map(c=>[c.path,c.members.length])])]);
+  if(owner.battleLayoutKey!==signature){owner.battleLayout=battlefieldLayout(groups,owner.battleW,owner.battleH);owner.battleLayoutKey=signature;}
   const layout=owner.battleLayout;
   owner.battleIslandPlans ||= new Map();
   for(const project of owner.battleIslandPlans.keys())if(!groups.some(g=>g.project===project))owner.battleIslandPlans.delete(project);
