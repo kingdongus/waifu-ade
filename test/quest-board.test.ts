@@ -251,3 +251,13 @@ test("quest CLI: edit takes the quest, its revision and the fields to change", (
   assert.throws(() => questCLI(["edit", q.id, String(e.revision + 1), "--details", "a", "--details-file", file]), /not both/);
   assert.match((questCLI(["help"]) as any).help, /waifu quest edit QUEST REVISION/);
 });
+
+test("quest CLI: delete takes a quest off the board against its revision (dismiss is the same)", () => {
+  const q = post(), other = post();
+  assert.throws(() => questCLI(["delete", q.id]), /Quest board/, "a revision is required");
+  assert.throws(() => questCLI(["delete", q.id, String(q.revision + 1)]), /Quest changed/);
+  assert.deepEqual(questCLI(["delete", q.id, String(q.revision)]), { dismissed: true });
+  assert.throws(() => questById(q.id), /no longer on the board/);
+  assert.deepEqual(questCLI(["dismiss", other.id, String(other.revision)]), { dismissed: true });
+  assert.match((questCLI(["help"]) as any).help, /waifu quest delete QUEST REVISION/);
+});

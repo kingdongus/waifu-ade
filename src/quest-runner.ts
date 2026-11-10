@@ -13,11 +13,13 @@ export const QUEST_HELP = `Quest board — shared tasks for later, separate from
   waifu quest post --title "Short title" --summary "Actionable summary" --effort <1-5|unknown> --impact <1-5|unknown> [--details-file FILE]
   waifu quest list
   waifu quest edit QUEST REVISION [--title "…"] [--summary "…"] [--details-file FILE | --details "…"]
+  waifu quest delete QUEST REVISION
   waifu quest complete QUEST ATTEMPT "What changed and how you verified it"
   waifu quest fail QUEST ATTEMPT "Why the task cannot continue"
 Both estimates are required. Effort: 1 trivial, 5 major. Impact: 1 small benefit, 5 major benefit.
 Edit amends an open or failed quest's text (the revision is in \`waifu quest list\`); a running or
 completed quest keeps its text. Only the fields given change; an empty --details clears them.
+Delete takes a quest off the board (the board's Dismiss); a companion already working on it keeps working.
 Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
 and outside the current task. Check the board for duplicates. Subagents report to their parent.
@@ -191,7 +193,10 @@ export function questCLI(args: string[]): unknown {
   if (!cmd || cmd === "help" || cmd === "--help") return { help: QUEST_HELP };
   if (cmd === "list") return boardSnapshot();
   if (cmd === "accept") return acceptQuest(id, Number(arg), rest[0] || "random");
-  if (cmd === "dismiss") return dismissQuest(id, Number(arg));
+  if (cmd === "dismiss" || cmd === "delete") {
+    if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
+    return dismissQuest(id, Number(arg));
+  }
   if (cmd === "edit") {
     if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
     const fields: Record<string, string> = {};
