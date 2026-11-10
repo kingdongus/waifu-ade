@@ -2,6 +2,7 @@ import { castOf, chooseCharacter, type CastMember } from "./cast.ts";
 import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { dirname } from "node:path";
 import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
@@ -201,15 +202,19 @@ function parseFlags(args: string[], allowed: string[]): Record<string, string> {
 
 /**
  * Run inside a companion's terminal, edit and delete reach only that companion's project: an agent
- * sharpens its own project's quests, never another's. The user (a shell, the board, the app) is not gated.
+ * sharpens its own project's quests, never another's. A remote companion is refused, as for posting.
+ * The user (a shell, the board, the app) is not gated. This is a guard for cooperating agents, not a
+ * security boundary: the terminal id comes from the environment the agent runs in.
  */
 function guardProject(id: string) {
   const terminal = process.env.HC_TERMINAL_ID || "";
-  const rec = terminal && !terminal.includes("/") ? readSpawn(terminal) : null;
+  if (terminal.includes("/")) throw new Error("Change quests from a local companion terminal.");
+  const rec = terminal ? readSpawn(terminal) : null;
   if (!rec) return;
   const real = (p: string) => { try { return realpathSync(p); } catch { return p; } };
-  let project = "";
-  try { project = prepareWorkspace(rec.worktree || rec.cwd || "", "", "", false).project || ""; } catch { /* not a Git project: nothing of it is on the board */ }
+  // The project is the main checkout: the parent of the repository's common Git directory (one git call).
+  const common = spawnSync("git", ["-C", rec.worktree || rec.cwd || ".", "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" });
+  const project = common.status === 0 ? dirname(common.stdout.trim()) : "";
   if (!project || real(questById(id).project) !== real(project)) throw new Error("A companion can change only its own project's quests.");
 }
 

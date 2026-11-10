@@ -5,7 +5,7 @@ import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { basename, join, relative, isAbsolute } from "node:path";
 import { appHome, CLI_ENTRY, LABEL } from "./paths.ts";
 import { forgetTerminal, readSpawn } from "./store.ts";
-import { Herdr, closePane } from "./herdr.ts";
+import { Herdr, closePane, noWindow } from "./herdr.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 const nameFile = (path: string) => join(appHome(), "companion", "worktree-names", createHash("sha256").update(path).digest("hex") + ".json");
 export function worktreeName(path: string): string {
@@ -78,7 +78,10 @@ export function nukeWorktree(terminal: string, spawn: string, token: string, phr
   try { writeFileSync(lock,JSON.stringify({pid:process.pid,path:plan.path}),{flag:"wx",mode:0o600}); }
   catch { throw new Error("Another removal is already running for this worktree."); }
   try {
-    const panes = h.world().spaces.flatMap(s => s.tabs.flatMap(t => t.terminals)).filter(t => plan.terminals.some(p => p.terminal === t.terminal)).map(t=>t.pane);
+    // The panes showing these terminals, to close at the end; without a Herdr window there are none.
+    let panes: string[] = [], windowOpen = true;
+    try { panes = h.world().spaces.flatMap(s => s.tabs.flatMap(t => t.terminals)).filter(t => plan.terminals.some(p => p.terminal === t.terminal)).map(t=>t.pane); }
+    catch (e) { if (!noWindow(e)) throw e; windowOpen = false; }
     const records = plan.terminals.map(t=>({terminal:t.terminal,spawn:t.spawn,record:readSpawn(t.terminal)}));
     for (const member of plan.terminals) {
       progress(`Stopping ${member.name} (${member.terminal})…`);
@@ -105,7 +108,7 @@ export function nukeWorktree(terminal: string, spawn: string, token: string, phr
       try { forgetTerminal(terminal); } catch (e) { warnings.push(`Companion cleanup failed for ${terminal}: ${(e as Error).message}`); }
       if (record?.modPane) panes.push(record.modPane);
     }
-    for (const pane of new Set(panes)) { try { closePane(h,pane); } catch (e) { warnings.push(`Pane ${pane} could not be closed: ${(e as Error).message}`); } }
+    if (windowOpen) for (const pane of new Set(panes)) { try { closePane(h,pane); } catch (e) { if (!noWindow(e)) warnings.push(`Pane ${pane} could not be closed: ${(e as Error).message}`); } }
     return {path:plan.path,warnings};
   } finally { rmSync(lock,{force:true}); }
 }

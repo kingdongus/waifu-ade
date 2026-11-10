@@ -42,6 +42,22 @@ export const defaultRunner: Runner = (cmd, args) => {
 
 export class HerdrError extends Error {}
 
+/**
+ * No Herdr window to talk to: `herdr-app` is not running, or not installed. Its tabs and panes are then
+ * optional (the standalone client draws the companions itself); the work that `hc` does still happens.
+ * Every other failure of the window stays an error.
+ */
+export function noWindow(e: unknown): boolean {
+  return e instanceof HerdrError && e.message.startsWith("herdr-app ") && /no Herdr window|ENOENT/.test(e.message);
+}
+
+/**
+ * Set by the standalone client for every helper it runs (and inherited by what they start, such as a
+ * quest's launcher): the Herdr desktop app is never started or asked, whether or not a window is open.
+ */
+export const STANDALONE_ENV = "COMPANION_STANDALONE";
+export const standalone = () => process.env[STANDALONE_ENV] === "1";
+
 export interface HcTerminal {
   address: string;
   labels: Record<string, string>;
@@ -61,6 +77,7 @@ export class Herdr {
   constructor(run: Runner = defaultRunner) { this.run = run; }
 
   private json(cmd: string, args: string[]): any {
+    if (cmd === "herdr-app" && standalone()) throw new HerdrError(`herdr-app ${args.slice(0, 2).join(" ")}: no Herdr window: the standalone client draws the companions`);
     const r = this.run(cmd, args);
     let out: any = null;
     try { out = JSON.parse(r.stdout); } catch { /* not JSON */ }

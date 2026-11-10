@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
 import { MOD_CODE, broadcast, dismiss, addProjectWorktree, addToWorktree, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
 import { castOf, chooseCharacter } from "../src/cast.ts";
-import { Herdr, HerdrError, closePane, normalizeLabels, type RunResult } from "../src/herdr.ts";
+import { Herdr, HerdrError, closePane, noWindow, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
 import { ROSTER } from "../src/roster/characters.ts";
 import { VOICE_ONLY_CLAUSE, personaPrompt } from "../src/roster/persona.ts";
@@ -837,4 +837,43 @@ test("broadcast sends one message to every live companion and reports each outco
   assert.deepEqual(broadcast("all hands", h, { everyone: true }).map((r) => r.terminal), ["t1", "t2", "vps/t5", "t6", "t7", "vps/t8"], "--all: the spawned ones too");
   assert.match(results[1].error ?? "", /dialog is open/);
   assert.throws(() => broadcast("   ", h), /Nothing to send/);
+});
+
+test("without a Herdr window, dismiss still stops, archives and forgets; it only skips the panes", () => {
+  const cwd = mkdtempSync(join(tmpdir(),'dismiss-nowindow-'));
+  writeSpawn({terminal:'t8',spawn:'s1',character:'mina',agent:'codex',cwd,ts:1,modPane:'chat8'});
+  appendMessage({...rec(1,'s1'),terminal:'t8'});
+  const target = {address:'t8',state:'live',labels:{'companion.character':'mina','companion.spawn':'s1'}};
+  const stops:string[] = [];
+  const gone = () => { throw new HerdrError('herdr-app ls: herdr-app: no Herdr window at /x/herdr-app.sock: Connection refused (os error 61)'); };
+  const h:any = {terminal:()=>target,paneOf:gone,do:gone,stop:(t:string)=>{stops.push(t);target.state='finished';},label:()=>{}};
+  const result = dismiss('t8','s1',h);
+  assert.deepEqual(stops,['t8']); assert.deepEqual(result.warnings,[]);
+  assert.ok(result.history); assert.equal(readSpawn('t8'),null);
+  const broken:any = {...h,paneOf:()=>{ throw new HerdrError('herdr-app ls: permission denied'); }};
+  writeSpawn({terminal:'t8',spawn:'s2',character:'mina',agent:'codex',cwd,ts:1});
+  target.state='live'; target.labels['companion.spawn']='s2';
+  assert.throws(()=>dismiss('t8','s2',broken),/permission denied/,'any other window failure is still an error');
+});
+
+test("standalone: the helpers never start the Herdr desktop app", () => {
+  const calls: string[] = [];
+  const h = new Herdr((cmd, args) => { calls.push(`${cmd} ${args[0]}`); return { code: 0, stdout: "{}", stderr: "" }; });
+  process.env.COMPANION_STANDALONE = "1";
+  try {
+    assert.throws(() => h.world(), (e: unknown) => noWindow(e));
+    assert.throws(() => h.do("pane.close", { pane: "p" }), (e: unknown) => noWindow(e));
+    assert.deepEqual(calls, [], "no herdr-app process at all");
+  } finally { delete process.env.COMPANION_STANDALONE; }
+});
+
+test("standalone: a background spawn starts through hc alone, with no herdr-app call and no warning (dismiss: see the no-window test)", () => {
+  const {h,calls}=fakeHerdr();
+  process.env.COMPANION_STANDALONE = "1";
+  try {
+    const r = spawn({agent:"claude",cwd:process.cwd(),worktree:false},h);
+    assert.ok(calls.some(([cmd,args])=>cmd==="hc"&&args[0]==="run"));
+    assert.deepEqual(calls.filter(([cmd])=>cmd==="herdr-app"),[],"the desktop app is never asked");
+    assert.deepEqual(r.warnings,[]);
+  } finally { delete process.env.COMPANION_STANDALONE; }
 });

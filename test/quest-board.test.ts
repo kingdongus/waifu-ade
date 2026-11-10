@@ -273,3 +273,13 @@ test("quest edit: a title is one line; from a companion terminal only its own pr
   assert.throws(() => questCLI(["delete", theirs.id, String(theirs.revision)]), /only its own project's quests/);
   assert.equal(questById(theirs.id).title, "Fix the thing", "untouched");
 });
+
+test("quest edit from a remote companion terminal is refused; a deleted quest says so", () => {
+  const q = post();
+  process.env.HC_TERMINAL_ID = "host/t3";
+  assert.throws(() => questCLI(["edit", q.id, String(q.revision), "--title", "x"]), /local companion terminal/);
+  assert.throws(() => questCLI(["delete", q.id, String(q.revision)]), /local companion terminal/);
+  process.env.HC_TERMINAL_ID = "t1";
+  dismissQuest(q.id, q.revision);
+  assert.throws(() => editQuest(q.id, q.revision + 1, { title: "x" }), /no longer on the board/);
+});

@@ -117,7 +117,8 @@ export function editQuest(id: string, revision: number, changes: { title?: strin
   const details = changes.details !== undefined ? (changes.details.trim() ? field(changes.details, 16000, "Details") : "") : undefined;
   return editBoard(b => {
     const q = b.quests.find(q => q.id === id && !q.dismissed);
-    if (!q || q.revision !== revision) throw new Error("Quest changed. Refresh the board.");
+    if (!q) throw new Error("Quest no longer on the board.");
+    if (q.revision !== revision) throw new Error("Quest changed. Refresh the board.");
     if (!["open", "failed"].includes(q.state)) throw new Error(`A ${q.state === "completed" ? "completed" : "running"} quest cannot be edited.`);
     if (title !== undefined) q.title = title;
     if (summary !== undefined) q.summary = summary;

@@ -11,7 +11,7 @@ import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync,
 import { dirname, join, resolve } from "node:path";
 import { hookSettings, installStatusDispatcher, preserveStatusLine, shellQuote } from "./adapters/claude.ts";
 import { adapter } from "./adapters/index.ts";
-import { Herdr, HerdrError, closePane, findBin, type HcTerminal } from "./herdr.ts";
+import { Herdr, HerdrError, closePane, findBin, noWindow, type HcTerminal } from "./herdr.ts";
 import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
 import { LABEL, MOD_NAME, MOD_SOURCE, REPO, appHome, home, paths, fileKey, stateDir, tapCommand } from "./paths.ts";
@@ -122,8 +122,10 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const spawnId = opts.plannedSpawn ?? randomBytes(4).toString("hex");
   const parent = opts.parent === undefined ? spawnedBy(process.env.HC_TERMINAL_ID, terminals) : opts.parent ?? undefined;
 
-  // A space already working in this folder gets the new tab; otherwise a new space.
-  const world = h.world();
+  // A space already working in this folder gets the new tab; otherwise a new space. Only a terminal tab
+  // needs the window, and it is asked before any worktree exists; a background companion starts through hc alone.
+  const background = opts.terminal !== "open" && !opts.newSpace;
+  const world = background || opts.newSpace ? null : h.world();
   const workspace = prepareWorkspace(cwd, character.id, spawnId, opts.worktree !== false, opts.worktreeName);
   cwd = workspace.cwd;
   const context = { cwd, project: workspace.project ?? cwd, character, spawn: spawnId, extra: opts.extra ?? [], tap: tapCommand(), initialTask: opts.initialTask };
@@ -132,8 +134,7 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const agentArgv = [...command, ...launch.argv.slice(1)];
   const argv = opts.gate ? [...opts.gate.argv, ...agentArgv] : agentArgv;
   opts.gate?.beforeLaunch();
-  const space = opts.newSpace ? undefined : world.spaces?.find((s) => !s.machine && samePath(s.folder, cwd));
-  const background = opts.terminal !== "open" && !opts.newSpace;
+  const space = world?.spaces?.find((s) => !s.machine && samePath(s.folder, cwd));
   let made: {terminal:string;tab?:string;space?:string};
   try { made = background ? h.start(argv,cwd) : space
     ? h.do("tab.new", { space: space.id, name: character.name, folder: cwd, argv })
@@ -176,7 +177,8 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
     }
     }
   } catch (e) {
-    warnings.push(`the dialogue box didn't open: ${(e as Error).message}. Run \`waifu install\` and try again.`);
+    // Without a Herdr window there is no hub or box to open: the standalone client shows the companion.
+    if (!noWindow(e)) warnings.push(`the dialogue box didn't open: ${(e as Error).message}. Run \`waifu install\` and try again.`);
   }
 
   if (!opts.gate || readSpawn(terminal)?.spawn === spawnId) writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, modPane, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, parent });
@@ -193,7 +195,8 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
   const rec = readSpawn(terminal);
   if (!target || !target.labels[LABEL.character] || target.labels[LABEL.spawn] !== expectedSpawn || (rec && rec.spawn !== expectedSpawn)) throw new Error("This companion session has changed. Refresh the party and try again.");
   const archive = join(stateDir(),"archives",`${fileKey(terminal)}-${fileKey(expectedSpawn)}.jsonl`);
-  const pane = h.paneOf(terminal)?.pane;
+  let pane: string | undefined, windowOpen = true;
+  try { pane = h.paneOf(terminal)?.pane; } catch (e) { if (!noWindow(e)) throw e; windowOpen = false; }
   if (target.state === "live") h.stop(terminal);
   const stopped = h.terminal(terminal);
   if (!stopped || stopped.state !== "finished" || stopped.labels[LABEL.spawn] !== expectedSpawn) throw new Error("The companion has not stopped or its session changed. No state was removed.");
@@ -207,8 +210,8 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
   h.label(terminal,{[LABEL.character]:"",[LABEL.spawn]:"",[LABEL.agent]:"",[LABEL.project]:"",[LABEL.worktree]:"",[LABEL.branch]:""});
   forgetTerminal(terminal);
   const warnings: string[] = [];
-  for (const id of new Set([pane,rec?.modPane].filter((p): p is string => Boolean(p)))) {
-    try { closePane(h,id); } catch (e) { warnings.push(`Companion stopped, but pane ${id} could not be closed: ${(e as Error).message}`); }
+  if (windowOpen) for (const id of new Set([pane,rec?.modPane].filter((p): p is string => Boolean(p)))) {
+    try { closePane(h,id); } catch (e) { if (!noWindow(e)) warnings.push(`Companion stopped, but pane ${id} could not be closed: ${(e as Error).message}`); }
   }
   return {terminal,history,warnings};
 }

@@ -229,3 +229,15 @@ test("quest fails immediately after its worker stops even if later worktree remo
  assert.equal(board.questById(q.id).state,'failed');
  assert.equal(readFileSync(join(linked.cwd,'src/file'),'utf8'),'committed');
 });
+
+test("without a Herdr window, a worktree is still removed with its companions; only the panes are skipped", async () => {
+ const {admin,store,root,linked,stopped,h} = await removalFixture();
+ const { HerdrError } = await import('../src/herdr.ts');
+ const gone = () => { throw new HerdrError('herdr-app ls: herdr-app: no Herdr window at /x/herdr-app.sock: Connection refused (os error 61)'); };
+ const noWindow:any = {...h, world:gone, do:gone};
+ const plan = admin.nukePreview('t1','s1',noWindow);
+ const result = admin.nukeWorktree('t1','s1',plan.token,plan.phrase,noWindow);
+ assert.deepEqual(result.warnings,[]); assert.deepEqual(stopped,['t1','t2']);
+ assert.equal(git(root,'worktree','list','--porcelain').includes(linked.worktree!),false);
+ assert.equal(store.readSpawn('t1'),null);
+});
