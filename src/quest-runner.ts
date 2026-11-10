@@ -2,7 +2,7 @@ import { castOf, chooseCharacter, type CastMember } from "./cast.ts";
 import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { attempt, parseEstimate, dismissQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
+import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
@@ -12,9 +12,12 @@ import { prepareWorkspace } from "./worktrees.ts";
 export const QUEST_HELP = `Quest board — shared tasks for later, separate from your current task.
   waifu quest post --title "Short title" --summary "Actionable summary" --effort <1-5|unknown> --impact <1-5|unknown> [--details-file FILE]
   waifu quest list
+  waifu quest edit QUEST REVISION [--title "…"] [--summary "…"] [--details-file FILE | --details "…"]
   waifu quest complete QUEST ATTEMPT "What changed and how you verified it"
   waifu quest fail QUEST ATTEMPT "Why the task cannot continue"
 Both estimates are required. Effort: 1 trivial, 5 major. Impact: 1 small benefit, 5 major benefit.
+Edit amends an open or failed quest's text (the revision is in \`waifu quest list\`); a running or
+completed quest keeps its text. Only the fields given change; an empty --details clears them.
 Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
 and outside the current task. Check the board for duplicates. Subagents report to their parent.
@@ -189,6 +192,17 @@ export function questCLI(args: string[]): unknown {
   if (cmd === "list") return boardSnapshot();
   if (cmd === "accept") return acceptQuest(id, Number(arg), rest[0] || "random");
   if (cmd === "dismiss") return dismissQuest(id, Number(arg));
+  if (cmd === "edit") {
+    if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
+    const fields: Record<string, string> = {};
+    for (let i = 0; i < rest.length; i += 2) {
+      if (!["--title", "--summary", "--details", "--details-file"].includes(rest[i]) || rest[i + 1] === undefined) throw new Error(QUEST_HELP);
+      fields[rest[i]] = rest[i + 1];
+    }
+    if ("--details" in fields && "--details-file" in fields) throw new Error("Give --details or --details-file, not both.");
+    const details = "--details-file" in fields ? readFileSync(fields["--details-file"], "utf8") : fields["--details"];
+    return editQuest(id, Number(arg), { title: fields["--title"], summary: fields["--summary"], details });
+  }
   if (cmd === "preference") return preference(id, arg === "true");
   if (cmd === "jump") return jumpQuest(id);
   if (cmd === "perform") { performQuest(id, arg); return { done: true }; }

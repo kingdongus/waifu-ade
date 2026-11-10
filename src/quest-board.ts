@@ -103,6 +103,27 @@ export function updateAttempt(id: string, token: string, fn: (q: Quest, a: Attem
 export function failQuest(id: string, token: string, reason: string): boolean {
   return updateAttempt(id, token, q => { q.state = "failed"; q.reason = reason.slice(0, 2000); });
 }
+/**
+ * Amends a quest's text while nobody works on it (open, or failed and waiting for a restart): a running
+ * attempt already has its brief, and a completed quest is history. Like accept and dismiss, the edit names
+ * the revision it was made against, so a concurrent change is refused rather than overwritten.
+ */
+export function editQuest(id: string, revision: number, changes: { title?: string; summary?: string; details?: string }) {
+  if (changes.title === undefined && changes.summary === undefined && changes.details === undefined) throw new Error("Nothing to change: give --title, --summary or --details.");
+  const title = changes.title !== undefined ? field(changes.title, 100, "Title") : undefined;
+  const summary = changes.summary !== undefined ? field(changes.summary, 400, "Summary") : undefined;
+  const details = changes.details !== undefined ? (changes.details.trim() ? field(changes.details, 16000, "Details") : "") : undefined;
+  return editBoard(b => {
+    const q = b.quests.find(q => q.id === id && !q.dismissed);
+    if (!q || q.revision !== revision) throw new Error("Quest changed. Refresh the board.");
+    if (!["open", "failed"].includes(q.state)) throw new Error(`A ${q.state === "completed" ? "completed" : "running"} quest cannot be edited.`);
+    if (title !== undefined) q.title = title;
+    if (summary !== undefined) q.summary = summary;
+    if (details !== undefined) q.details = details;
+    changed(q);
+    return q;
+  });
+}
 export function dismissQuest(id: string, revision: number) {
   return editBoard(b => {
     const q = b.quests.find(q => q.id === id && !q.dismissed);

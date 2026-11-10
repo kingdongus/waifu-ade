@@ -4,7 +4,7 @@ import { spawn as child, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { attempt, parseEstimate, dismissQuest, editBoard, failQuest, failSessionQuests, failWorktreeQuests, postQuest, preference, questById, readBoard, reserveQuest, updateAttempt } from "../src/quest-board.ts";
+import { attempt, parseEstimate, dismissQuest, editBoard, editQuest, failQuest, failSessionQuests, failWorktreeQuests, postQuest, preference, questById, readBoard, reserveQuest, updateAttempt } from "../src/quest-board.ts";
 import { boardSnapshot, questCLI, performQuest, postFromSession, questCharacter, questGate, reportQuest } from "../src/quest-runner.ts";
 import { chooseCharacter } from "../src/cast.ts";
 import { Herdr, type HcTerminal } from "../src/herdr.ts";
@@ -221,4 +221,33 @@ test("a quest accepted as Random picks a character absent from its project; a na
   assert.ok(ROSTER.some(c => c.id === free));
   const blind = questCharacter(q.id, "random", new Herdr(() => ({ code: 1, stdout: "", stderr: "core down" })));
   assert.ok(ROSTER.some(c => c.id === blind), `no listing: still a fair pick, got ${JSON.stringify(blind)}`);
+});
+
+test("edit amends an open or failed quest's text against the revision it saw", () => {
+  const q = post();
+  assert.throws(() => editQuest(q.id, q.revision, {}), /Nothing to change/);
+  assert.throws(() => editQuest(q.id, q.revision + 1, { title: "New" }), /Quest changed/, "a stale revision is refused, not overwritten");
+  const e = editQuest(q.id, q.revision, { title: "  Fix the other thing ", summary: "Sharper summary" });
+  assert.deepEqual([e.title, e.summary, e.details, e.revision], ["Fix the other thing", "Sharper summary", "Steps\n1. Open", q.revision + 1], "trimmed; untouched fields stay");
+  assert.equal(editQuest(q.id, e.revision, { details: "  " }).details, "", "empty details clear them");
+  assert.throws(() => editQuest(q.id, e.revision + 1, { title: "x".repeat(101) }), /Title must contain 1–100/);
+  assert.throws(() => editQuest(q.id, e.revision + 1, { summary: "" }), /Summary must contain/);
+  const r = reserveQuest(q.id, e.revision + 1, ROSTER[0].id);
+  assert.throws(() => editQuest(q.id, r.revision, { title: "Too late" }), /running quest cannot be edited/, "the running attempt already has its brief");
+  failQuest(q.id, attempt(r)!.id, "stopped");
+  const failed = questById(q.id);
+  assert.equal(editQuest(q.id, failed.revision, { title: "Retry with this" }).title, "Retry with this", "a failed quest can be sharpened before a restart");
+});
+
+test("quest CLI: edit takes the quest, its revision and the fields to change", () => {
+  const q = post();
+  const file = join(mkdtempSync(join(tmpdir(), "quest-edit-")), "details.md");
+  writeFileSync(file, "New steps\n1. Close");
+  const e = questCLI(["edit", q.id, String(q.revision), "--title", "Renamed", "--details-file", file]) as any;
+  assert.deepEqual([e.title, e.summary, e.details], ["Renamed", "Reproduce and fix the unrelated bug", "New steps\n1. Close"]);
+  assert.equal((questCLI(["edit", q.id, String(e.revision), "--details", "Inline"]) as any).details, "Inline");
+  assert.throws(() => questCLI(["edit", q.id, "x", "--title", "T"]), /Quest board/, "a revision is required");
+  assert.throws(() => questCLI(["edit", q.id, String(e.revision + 1), "--colour", "red"]), /Quest board/, "unknown flags show the help");
+  assert.throws(() => questCLI(["edit", q.id, String(e.revision + 1), "--details", "a", "--details-file", file]), /not both/);
+  assert.match((questCLI(["help"]) as any).help, /waifu quest edit QUEST REVISION/);
 });
