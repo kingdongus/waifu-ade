@@ -6,7 +6,7 @@ import { CHARACTERS } from "./sprites.js";
 import { labelOf, portraitElement, releaseChatResources, focusChatResources, describeSendFailure } from "./box.js";
 import { boardView } from "./quest-board.js";
 import { leaderboardView } from "./leaderboard.js";
-import {BIOMES,biomeFor,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
+import {BIOMES,biomeFor,hashSeed,islandDepth,islandBase,islandPlanSteps,islandArt,islandForeground,clearingArt} from "./islands.js";
 import {abyss,intersticeFrame,intersticeArt} from './interstice.js';
 import {zoomCamera,fitCamera,constrainCamera,islandVisible} from './camera.js';
 import { setFolded, viewWatched } from './news.js';
@@ -36,18 +36,29 @@ export function groupBattlefields(members) {
   }
   return [...projects].map(([project,camps])=>({project,camps:[...camps].map(([path,members])=>({path,members,name:members[0].name || worktreeLabel(basename(path))}))}));
 }
+/**
+ * A worktree's clearing has its own size, spacing and packing angle, drawn from its path: the field looks
+ * grown rather than gridded, and the same worktree always gets the same shape. The size is a little under
+ * the room its companions need (15 %), then ±8 %; the gap to its neighbours 24–54; the angle any.
+ */
+export function campShape(path, members) {
+  const seed=hashSeed(path),f=k=>((seed>>>(k*8))&255)/255;
+  return {r:.85*Math.sqrt(90*90+members*70*70)*(.92+.16*f(0)),gap:24+30*f(1),phase:f(2)*Math.PI*2};
+}
 // Deterministic circle packing: status updates and sprite animation never move terrain.
-function packCircles(radii, width=Infinity, gap=24) {
+// `shapes` (optional, per circle): its own gap to the others and a turn of the directions tried.
+function packCircles(radii, width=Infinity, gap=24, shapes=null) {
   const placed=[];
-  for(const r of radii){
+  for(const [n,r] of radii.entries()){
     let best=null,score=Infinity;
+    const g=shapes?.[n]?.gap??gap,phase=shapes?.[n]?.phase??0;
     const candidates=placed.length?placed.flatMap(p=>Array.from({length:72},(_,i)=>{
-      const a=i*Math.PI/36,d=p.r+r+gap;return {x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d};
+      const a=i*Math.PI/36+phase,d=p.r+r+g;return {x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d};
     })):[{x:r,y:r}];
     // Always provide a valid fallback below the existing cluster.
-    candidates.push({x:r,y:Math.max(0,...placed.map(p=>p.y+p.r))+gap+r});
+    candidates.push({x:r,y:Math.max(0,...placed.map(p=>p.y+p.r))+g+r});
     for(const c of candidates){
-      if(c.x<r-.01||c.y<r-.01||c.x+r>width+.01||placed.some(p=>Math.hypot(c.x-p.x,c.y-p.y)<r+p.r+gap-.01))continue;
+      if(c.x<r-.01||c.y<r-.01||c.x+r>width+.01||placed.some(p=>Math.hypot(c.x-p.x,c.y-p.y)<r+p.r+g-.01))continue;
       const value=Number.isFinite(width)?Math.max(c.y+r,...placed.map(p=>p.y+p.r))+.18*(c.x+r):Math.hypot(c.x,c.y)+r;
       if(value<score){best=c;score=value;}
     }
@@ -57,8 +68,8 @@ function packCircles(radii, width=Infinity, gap=24) {
 }
 export function battlefieldLayout(groups, viewportWidth) {
   const projects=groups.map(group=>{
-    const radii=group.camps.map(c=>Math.sqrt(90*90+c.members.length*70*70));
-    const packed=packCircles(radii);
+    const shapes=group.camps.map(c=>campShape(c.path,c.members.length));
+    const packed=packCircles(shapes.map(s=>s.r),Infinity,24,shapes);
     const left=Math.min(...packed.map(c=>c.x-c.r)),right=Math.max(...packed.map(c=>c.x+c.r));
     const top=Math.min(...packed.map(c=>c.y-c.r)),bottom=Math.max(...packed.map(c=>c.y+c.r));
     const cx=(left+right)/2,cy=(top+bottom)/2;
