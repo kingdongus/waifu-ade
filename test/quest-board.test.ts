@@ -19,6 +19,7 @@ beforeEach(() => {
   process.env.HOME = mkdtempSync(join(tmpdir(), "quest-home-"));
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "quest-state-"));
   process.env.HERDR_APP_HOME = mkdtempSync(join(tmpdir(), "quest-app-"));
+  process.env.WAIFU_HOME = mkdtempSync(join(tmpdir(), "quest-app-waifu-"));
   process.env.HC_TERMINAL_ID = "t1";
 });
 function post(project = process.env.HOME!) { return postQuest({ effort:2, impact:4, title: "Fix the thing", summary: "Reproduce and fix the unrelated bug", details: "Steps\n1. Open", project, agent: "claude", author: "soleil" }); }

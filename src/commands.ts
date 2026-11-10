@@ -14,7 +14,7 @@ import { adapter } from "./adapters/index.ts";
 import { Herdr, HerdrError, closePane, findBin, noWindow, standalone, type HcTerminal } from "./herdr.ts";
 import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
-import { LABEL, MOD_NAME, MOD_SOURCE, REPO, appHome, home, paths, fileKey, stateDir, tapCommand } from "./paths.ts";
+import { LABEL, MOD_NAME, MOD_SOURCE, REPO, herdrHome, home, imagesDir, paths, fileKey, stateDir, tapCommand, waifuHome } from "./paths.ts";
 import { ROSTER, findCharacter, type Character } from "./roster/characters.ts";
 import { appendMessage, clearMessages, ensureStateDirs, forgetTerminal, gc, listSpawns, loggedTerminals, promptContent, readSpawn, rewriteLog, writeSpawn, writeStatus } from "./store.ts";
 import { blocksToParts as flatten, plainText as flatText } from "./normalize.ts";
@@ -281,7 +281,7 @@ export function listRows(h = new Herdr()): string[][] {
 // ---- install / doctor
 
 /** Every script the mod loads. A test checks the folder against it: a missing one breaks the mod's reload in Herdr. */
-export const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js", "news.js", "leaderboard.js", "mail.js"];
+export const MOD_CODE = ["main.js", "mod.json", "sprites.js", "box.js", "rich.js", "vitals.js", "file-refs.js", "quest-board.js", "slash-commands.js", "battlefield.js", "party.js", "walk-bounds.js", "islands.js", "biome-assets.js", "ground.js", "live-data.js", "camera.js", "interstice.js", "news.js", "leaderboard.js", "mail.js", "waifu-home.js"];
 
 /** Every file the installed mod needs, relative to mod/companion: its code, portraits and fonts. */
 export function modFiles(): string[] {
@@ -320,7 +320,7 @@ export function migrateSettings(text: string): string | null {
 }
 
 export function installedModDir(): string {
-  return join(appHome(), "mods", MOD_NAME);
+  return join(herdrHome(), "mods", MOD_NAME);
 }
 
 export function install(opts: { bin?: boolean } = {}): string[] {
@@ -346,7 +346,7 @@ export function install(opts: { bin?: boolean } = {}): string[] {
     for (const e of readdirSync(installedArt, { recursive: true, withFileTypes: true }))
       if (e.isFile() && !keep.has(join(e.parentPath, e.name).slice(dest.length + 1))) rmSync(join(e.parentPath, e.name));
   if (process.platform === "darwin") {
-    const helperDir = join(appHome(), "helpers");
+    const helperDir = join(waifuHome(), "helpers");
     mkdirSync(helperDir, { recursive: true });
     const helper = join(helperDir, "companion-clipboard");
     const build = spawnSync("/usr/bin/swiftc", [join(REPO, "native/clipboard-image.swift"), "-o", helper], { encoding: "utf8" });
@@ -354,7 +354,7 @@ export function install(opts: { bin?: boolean } = {}): string[] {
     chmodSync(helper, 0o700);
     notes.push("installed macOS image-paste helper");
   }
-  const observerDir = join(appHome(), "helpers");
+  const observerDir = join(waifuHome(), "helpers");
   mkdirSync(observerDir, { recursive: true });
   // Child agent shells may inherit the core's stale PATH. The waifu shim can
   // use this same known-working runtime without restarting any live session.
@@ -381,6 +381,15 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   writeFileSync(addHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "add"].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
   chmodSync(addHelper, 0o700);
   for (const retired of ["companion-workspaces", "companion-subagents"]) rmSync(join(observerDir, retired), { force: true }); // the mod polls companion-observe
+  // The helpers used to be in Herdr's folder: the copies there are stale now (the mod installed above calls Waifu's).
+  const oldHelpers = join(herdrHome(), "helpers");
+  if (existsSync(oldHelpers)) for (const name of readdirSync(oldHelpers)) if (name.startsWith("companion-")) rmSync(join(oldHelpers, name), { force: true });
+  // The mod shows pasted-image previews relative to Herdr's folder: link that place to Waifu's images.
+  const images = imagesDir(), link = join(herdrHome(), "attachments", "companion");
+  mkdirSync(images, { recursive: true, mode: 0o700 });
+  try { if (!lstatSync(link).isSymbolicLink()) notes.push(`left ${link} alone (a folder, not a link to ${images})`); }
+  catch { mkdirSync(dirname(link), { recursive: true }); symlinkSync(images, link); }
+  notes.push(`helpers and settings live in ${waifuHome().replace(home(), "~")}`);
   const observeHelper = join(observerDir, "companion-observe");
   writeFileSync(observeHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "observe"].map(shellQuote).join(" ") + "\n", { mode: 0o700 });
   chmodSync(observeHelper, 0o700);

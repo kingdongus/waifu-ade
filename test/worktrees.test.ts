@@ -100,7 +100,7 @@ test("project identity groups legacy linked worktrees and separates repositories
 test("display names persist independently of folders and branches, reset, and reject stale sessions", async () => {
   const {renameWorktree,worktreeName} = await import('../src/workspace-admin.ts');
   const root = repo(), linked = prepareWorkspace(root,'mina','display');
-  process.env.HERDR_APP_HOME = join(root,'app-state');
+  process.env.HERDR_APP_HOME = join(root,'app-state'); process.env.WAIFU_HOME = join(root,'waifu-home');
   const h = {terminals:()=>[{address:'t1',cwd:linked.cwd,state:'live',labels:{'companion.character':'mina','companion.spawn':'s1'}}]} as any;
   const saved = renameWorktree('t1','s1','  UI polish ✨  ',h);
   assert.equal(saved.name,'UI polish ✨');
@@ -117,7 +117,7 @@ async function removalFixture() {
  const admin = await import('../src/workspace-admin.ts');
  const store = await import('../src/store.ts');
  const root = repo(), linked = prepareWorkspace(root,'soleil','nuke');
- process.env.HERDR_APP_HOME = join(root,'app-state');
+ process.env.HERDR_APP_HOME = join(root,'app-state'); process.env.WAIFU_HOME = join(root,'waifu-home');
  process.env.COMPANION_STATE_DIR = join(root,'companion-state');
  const terminals = [
   {address:'t1',cwd:linked.cwd,state:'live',labels:{'companion.character':'soleil','companion.spawn':'s1'}},

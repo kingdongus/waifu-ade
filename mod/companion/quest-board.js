@@ -1,13 +1,14 @@
 import { div, image } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { appHome, exec, shared, setShared, openOverlay, closeOverlay, props, notify as toast } from "herdr";
+import { exec, shared, setShared, openOverlay, closeOverlay, props, notify as toast } from "herdr";
+import { helper as waifuHelper } from "./waifu-home.js";
 import { CHARACTERS } from "./sprites.js";
 import { portraitElement } from "./box.js";
 import { observe } from "./live-data.js";
 
 const key = "companion.quest-board";
 const snapshot = () => shared(key) || { quests: [], preferences: {} };
-const helper = () => `${appHome()}/helpers/companion-quest`;
+const helper = () => waifuHelper("companion-quest");
 export function initBoard(owner, cx) {
   owner.questCharacter = "random"; owner.questPickerOpen = false;
   owner.questPage = 0; owner.questDonePage = 0;

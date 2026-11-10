@@ -2,16 +2,17 @@
 // file says "done" at a time; it counts as seen once a chat for it was open on
 // the shown tab at or after that time. The record is shared by every mod copy
 // in the window and kept in the app home, so it survives restarts.
-import { appHome, focused, readTextFile, window, writeTextFile } from "herdr";
+import { focused, readTextFile, window, writeTextFile } from "herdr";
+import { waifuHome } from "./waifu-home.js";
 
 const namespace = Symbol.for("herdr-companions.news.v1");
 const states = globalThis[namespace] ??= new Map();
 function state() {
-  const key = appHome();
+  const key = waifuHome();
   if (!states.has(key)) states.set(key, { seen: {}, loaded: null, text: null, saving: false, dirty: false });
   return states.get(key);
 }
-const file = () => `${appHome()}/companion/seen.json`;
+const file = () => `${waifuHome()}/seen.json`;
 
 export function loadSeen() {
   const s = state();

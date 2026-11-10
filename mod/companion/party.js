@@ -5,7 +5,8 @@
 
 import { div } from "gpui-kit";
 import { h_flex, v_flex, TextareaState, Textarea, Popover } from "gpui-base";
-import { terminals, agents, shared, setShared, appHome, exec, readTextFile, writeTextFile, run, notify as toast } from "herdr";
+import { terminals, agents, shared, setShared, exec, readTextFile, writeTextFile, run, notify as toast } from "herdr";
+import { helper, waifuHome } from "./waifu-home.js";
 import { refreshBoard, boardBudget } from "./quest-board.js";
 import { openBattleChat, stateLabel, worktreeLabel } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
@@ -125,7 +126,7 @@ export const partyMethods = {
     if (shared(key)?.busy || member.terminal.includes("/")) return;
     setShared(key,{busy:true}); cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-dismiss`,[member.terminal,member.spawn || ""]);
+      const result = await exec(helper("companion-dismiss"),[member.terminal,member.spawn || ""]);
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not dismiss companion.");
       const data = JSON.parse(result.stdout);
       setShared(key,{busy:false});
@@ -146,7 +147,7 @@ export const partyMethods = {
     if (shared(key)?.busy) return;
     setShared(key,{busy:true}); cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-project-add`,[source.terminal,source.spawn || ""]);
+      const result = await exec(helper("companion-project-add"),[source.terminal,source.spawn || ""]);
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not create worktree.");
       const added = JSON.parse(result.stdout);
       if (!added.terminal || !added.worktree) throw new Error("The launcher did not return a worktree.");
@@ -164,7 +165,7 @@ export const partyMethods = {
     setShared(key, { busy: true });
     cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-add`, [terminal]);
+      const result = await exec(helper("companion-add"), [terminal]);
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not launch companion.");
       const added = JSON.parse(result.stdout);
       if (!added.terminal) throw new Error("The launcher did not return a companion.");
@@ -176,7 +177,7 @@ export const partyMethods = {
     cx.notify();
   },
 
-  instructionsPath() { return `${appHome()}/companion/instructions.md`; },
+  instructionsPath() { return `${waifuHome()}/instructions.md`; },
 
   async openInstructions(cx) {
     if (this.instructionsOpen) { if (this.instructionsLoaded) this.instructionsText.focus(); return; }
@@ -250,7 +251,7 @@ export const partyMethods = {
     if (!edit || edit.busy) return;
     edit.busy = true; edit.error = null; cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-worktree-admin`, ["rename", edit.terminal, edit.spawn, this.worktreeText.value()]);
+      const result = await exec(helper("companion-worktree-admin"), ["rename", edit.terminal, edit.spawn, this.worktreeText.value()]);
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not rename worktree");
       const saved = JSON.parse(result.stdout);
       setShared("companion.workspaces", (shared("companion.workspaces") || []).map(w => w.worktree === saved.path ? {...w,name:saved.name} : w));
@@ -265,7 +266,7 @@ export const partyMethods = {
     if (!edit || edit.busy) return;
     edit.busy = true; edit.error = null; edit.preview = null; edit.notice = "Inspecting worktree…"; this.worktreeText.set_value(""); cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-worktree-admin`,["inspect",edit.terminal,edit.spawn]);
+      const result = await exec(helper("companion-worktree-admin"),["inspect",edit.terminal,edit.spawn]);
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not inspect worktree");
       edit.preview = JSON.parse(result.stdout); edit.notice = null;
     } catch (e) { edit.error = String(e?.message ?? e); edit.notice = null; }
@@ -277,11 +278,11 @@ export const partyMethods = {
     if (!plan || edit.busy) return;
     edit.busy = true; edit.error = null; edit.notice = "Starting removal…"; cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-worktree-admin`,["delete",edit.terminal,edit.spawn,plan.token,plan.phrase]);
+      const result = await exec(helper("companion-worktree-admin"),["delete",edit.terminal,edit.spawn,plan.token,plan.phrase]);
       if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not remove worktree");
       const {id} = JSON.parse(result.stdout); edit.job = id;
       for (let i = 0; i < 600; i++) {
-        const poll = await exec(`${appHome()}/helpers/companion-worktree-admin`,["status",id]);
+        const poll = await exec(helper("companion-worktree-admin"),["status",id]);
         if (poll.code !== 0) throw new Error(`Could not read removal status. Job ${id} continues independently.`);
         const job = JSON.parse(poll.stdout); edit.notice = job.message; cx.notify();
         if (job.state === "failed") throw new Error(job.message);

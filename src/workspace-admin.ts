@@ -3,11 +3,11 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync, realpathSync, rmSync } from "node:fs";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { basename, join, relative, isAbsolute } from "node:path";
-import { appHome, CLI_ENTRY, LABEL } from "./paths.ts";
+import { waifuHome, CLI_ENTRY, LABEL } from "./paths.ts";
 import { forgetTerminal, readSpawn } from "./store.ts";
 import { Herdr, closePane, noWindow, standalone } from "./herdr.ts";
 import { prepareWorkspace } from "./worktrees.ts";
-const nameFile = (path: string) => join(appHome(), "companion", "worktree-names", createHash("sha256").update(path).digest("hex") + ".json");
+const nameFile = (path: string) => join(waifuHome(), "worktree-names", createHash("sha256").update(path).digest("hex") + ".json");
 export function worktreeName(path: string): string {
   try { const data = JSON.parse(readFileSync(nameFile(path), "utf8")); return data.path === path && typeof data.name === "string" ? data.name : ""; } catch { return ""; }
 }
@@ -27,7 +27,7 @@ export function renameWorktree(terminal: string, spawn: string, name: string, h 
   if (name.length > 80 || /[\x00-\x1f\x7f]/.test(name)) throw new Error("Use a display name of at most 80 characters, without line breaks.");
   const {path} = workspaceFor(terminal,spawn,h);
   const file = nameFile(path);
-  mkdirSync(join(appHome(),"companion","worktree-names"), {recursive:true,mode:0o700});
+  mkdirSync(join(waifuHome(),"worktree-names"), {recursive:true,mode:0o700});
   const tmp = `${file}.${process.pid}.tmp`;
   writeFileSync(tmp,JSON.stringify({path,name}),{mode:0o600}); renameSync(tmp,file);
   return {path,name};
@@ -73,7 +73,7 @@ export function nukePreview(terminal: string, spawn: string, h = new Herdr()) {
 export function nukeWorktree(terminal: string, spawn: string, token: string, phrase: string, h = new Herdr(), progress = (_message: string) => {}) {
   const plan = nukePreview(terminal,spawn,h);
   if (token !== plan.token || phrase !== plan.phrase) throw new Error("The worktree or its terminals changed, or the confirmation does not match. Review it again.");
-  const dir = join(appHome(),"companion","worktree-jobs"); mkdirSync(dir,{recursive:true,mode:0o700});
+  const dir = join(waifuHome(),"worktree-jobs"); mkdirSync(dir,{recursive:true,mode:0o700});
   const lock = join(dir,createHash("sha256").update(plan.path).digest("hex") + ".lock");
   try { writeFileSync(lock,JSON.stringify({pid:process.pid,path:plan.path}),{flag:"wx",mode:0o600}); }
   catch { throw new Error("Another removal is already running for this worktree."); }
@@ -115,7 +115,7 @@ export function nukeWorktree(terminal: string, spawn: string, token: string, phr
 }
 const jobPath = (id: string) => {
   if (!/^[a-f0-9]{24}$/.test(id)) throw new Error("Invalid removal job.");
-  return join(appHome(),"companion","worktree-jobs",`${id}.json`);
+  return join(waifuHome(),"worktree-jobs",`${id}.json`);
 };
 function writeJob(id: string, data: any) {
   const file = jobPath(id), tmp = file + `.${process.pid}.tmp`;
@@ -126,7 +126,7 @@ export function startNuke(terminal: string, spawn: string, token: string, phrase
   const preview = nukePreview(terminal,spawn);
   if (preview.token !== token || preview.phrase !== phrase) throw new Error("The worktree changed or confirmation does not match. Review it again.");
   const id = randomBytes(12).toString("hex");
-  mkdirSync(join(appHome(),"companion","worktree-jobs"),{recursive:true,mode:0o700});
+  mkdirSync(join(waifuHome(),"worktree-jobs"),{recursive:true,mode:0o700});
   const job = {id,terminal,spawn,token,phrase,path:preview.path,state:"running",message:"Starting removal…",ts:Date.now()};
   writeJob(id,job);
   const child = spawnProcess(process.execPath,["--disable-warning=ExperimentalWarning",CLI_ENTRY,"worktree-admin","perform",id],{detached:true,stdio:"ignore"});

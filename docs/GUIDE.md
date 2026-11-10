@@ -73,7 +73,7 @@ above the input; **Remove** detaches it. Add a message and press Enter (or
 send the image alone). Up to four images, 20 MB each. Text paste still works
 normally. Slash commands require removing attachments first.
 
-Images are stored privately in `~/.config/herdr-app/attachments/companion/`
+Images are stored privately in `~/.config/waifu/attachments/companion/`
 and sent as local file references with instructions to open them visually.
 Claude uses its image-capable Read tool; the agent's normal permissions still
 apply. Images remain available for saved chat history and are not silently
@@ -163,7 +163,7 @@ Then:
 
 ```sh
 waifu uninstall      # removes the mod and the ~/.local/bin link
-rm -rf ~/.local/state/herdr-companion    # the chat logs, if you like
+rm -rf ~/.local/state/waifu    # the chat logs, if you like
 ```
 
 Agents keep running after chat tabs close. Dismiss them from the party roster
@@ -179,10 +179,10 @@ leaves that dispatcher in place; see the usage-meter notes below.
 - **`waifu doctor`** first: Node, Herdr, herdr-core, whether Herdr is
   open, whether the installed mod is current, agent versions, the state
   folder.
-- **No messages in the chat.** Check `~/.local/state/herdr-companion/tap.log`
+- **No messages in the chat.** Check `~/.local/state/waifu/tap.log`
   (hook errors land there). Agents spawned before an update don't have the
   newer hooks: respawn. For Claude's per-message hook,
-  `touch ~/.local/state/herdr-companion/spool/TRACE` logs every call to
+  `touch ~/.local/state/waifu/spool/TRACE` logs every call to
   `spool/trace.log`; remove `TRACE` when done.
 - **The chat is blank or a row shows a red line.** Run
   `herdr-app check ~/.config/herdr-app/mods/companion` and
@@ -214,7 +214,7 @@ Claude Code hooks (a generated --settings file)    Codex (-c on its command line
   MessageDisplay   → each message, live               + the turn's messages from its
   Stop             → the turn's end                     session file
   PermissionRequest → asked in the chat, waits for the answer
-        └─> waifu tap → ~/.local/state/herdr-companion/
+        └─> waifu tap → ~/.local/state/waifu/
               messages/<terminal>.jsonl   the chat log (markdown → styled blocks)
               asks/, answers/, alive/     permission questions and answers
 
@@ -234,8 +234,17 @@ mod (gpui-kit)  <── watchFolder(state dir)     the chat log and questions
 - **Portraits are PNGs drawn 1:1.** GPUI samples images linearly, so pixel
   art is crisp only at one image pixel per screen pixel: 384 px PNGs at
   192 px on a 2× display (and 192 px ones for the small faces).
-- **State is private:** `~/.local/state/herdr-companion` is mode 700, files
-  600. The mod invokes local helpers for agent input, worktrees, quests, and
+- **State is private:** `~/.local/state/waifu` is mode 700, files
+  600.
+- **Where things live.** Chat logs, spawn records and the quest board are in
+  `~/.local/state/waifu` (`COMPANION_STATE_DIR` overrides it). The helpers,
+  shared instructions, seen marks, worktree names and pasted images are in
+  `~/.config/waifu` (`WAIFU_HOME` overrides it). Herdr's own folder,
+  `~/.config/herdr-app`, holds only the installed mod and a link to the pasted
+  images, which the mod shows previews from. Older versions kept these in
+  `~/.local/state/herdr-companion` and `~/.config/herdr-app/companion`; the
+  first `waifu` command after an update moves them and leaves links behind,
+  so running agents and recorded image paths keep working. The mod invokes local helpers for agent input, worktrees, quests, and
   attachments. Agents contact their providers according to their own settings.
   Review logs and screenshots before sharing them.
 
@@ -270,7 +279,7 @@ a blocked companion says **Needs you in terminal**. Unknown status is explicit.
 A companion that finished a turn since you last had its chat open on the shown
 tab says **New reply**, in the Hub under its sprite and on its Party card, until
 you open that chat. Which replies you have seen is kept in
-`~/.config/herdr-app/companion/seen.json`.
+`~/.config/waifu/seen.json`.
 
 The strip scrolls horizontally in narrow panes. Click **Party** to collapse it
 to a count, including how many companions need you; click again to expand.
@@ -381,7 +390,7 @@ Grey hearts and `?` mean unknown, never full or empty by assumption. Health repo
 
 Click **Shared instructions** beside the Party toggle to edit rules for all newly launched Claude and Codex companions, across projects and worktrees. **Save** applies the text to future launches, including the worktree **+** button. Existing sessions retain their launch instructions. Save an empty editor to remove shared rules from future launches.
 
-The file is `~/.config/herdr-app/companion/instructions.md` (under `HERDR_APP_HOME` when configured), outside the installed mod. Saved text survives Herdr restarts, mod updates, and session cleanup. You can also edit that file directly. Concurrent editors refuse to overwrite a changed file and retain your draft. The limit is 32,000 characters; concise rules work best. Character voice and normal project instruction files continue to apply. These rules cover companions started by this launcher, not arbitrary agents started outside it.
+The file is `~/.config/waifu/instructions.md` (under `WAIFU_HOME` when configured), outside the installed mod. Saved text survives Herdr restarts, mod updates, and session cleanup. You can also edit that file directly. Concurrent editors refuse to overwrite a changed file and retain your draft. The limit is 32,000 characters; concise rules work best. Character voice and normal project instruction files continue to apply. These rules cover companions started by this launcher, not arbitrary agents started outside it.
 
 The **Quest log** below the conversation shows explicitly reported tasks, with
 completed/total and working counts. Click to expand its scrollable checklist.
@@ -417,7 +426,7 @@ keeps the files; terminals already stopped stay stopped. A branch-cleanup
 failure is reported separately after folder removal.
 
 Removal runs independently of the initiating pane. Progress/errors are saved
-under `~/.config/herdr-app/companion/worktree-jobs`; the UI reports the job ID
+under `~/.config/waifu/worktree-jobs`; the UI reports the job ID
 if polling fails. `waifu worktree-admin status JOB_ID` reads its saved status.
 
 The **+ on a project header** creates a fresh worktree from that project's main

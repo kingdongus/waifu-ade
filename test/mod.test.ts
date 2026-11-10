@@ -99,7 +99,7 @@ function setup(home: string, over: Record<string, unknown> = {}) {
 
 type Row = { kind: "you" | "say"; id: string; text: string; face?: string; spawn?: string; ts?: number };
 function writeLog(home: string, rows: Row[]) {
-  const dir = join(home, ".local/state/herdr-companion/messages");
+  const dir = join(home, ".local/state/waifu/messages");
   mkdirSync(dir, { recursive: true });
   const lines = rows.map((r, i) => JSON.stringify({ v: 2, kind: r.kind, id: r.id, ts: r.ts ?? i + 1, terminal: "t7", character: "soleil", agent: "claude", spawn: r.spawn ?? "s1", parts: [{ t: "say", s: r.text }], text: r.text, face: r.face }));
   writeFileSync(join(dir, "t7.jsonl"), lines.join("\n") + "\n");
@@ -273,7 +273,7 @@ test("a released terminal shows the released notice", async () => {
 test("typing ticks don't rebuild the live portrait; watch loops don't pile up", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-home-"));
   setup(home, { agents: [{ address: "t7", status: "idle" }] });
-  mkdirSync(join(home, ".local/state/herdr-companion"), { recursive: true });
+  mkdirSync(join(home, ".local/state/waifu"), { recursive: true });
   const Mod = await loadMod();
   const m = new Mod();
   const { cx, timers, settle } = fakeCx();
@@ -424,7 +424,7 @@ test("fonts with broken ligatures get a zero-width joiner break; short chats sit
 test("styled text renders in colour; copy puts the message's markdown on the clipboard; select shows it as selectable text", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-home-"));
   setup(home, { agents: [{ address: "t7", status: "idle" }] });
-  const dir = join(home, ".local/state/herdr-companion/messages");
+  const dir = join(home, ".local/state/waifu/messages");
   mkdirSync(dir, { recursive: true });
   const raw = "Fixed `auth.ts`, **finally**.";
   writeFileSync(join(dir, "t7.jsonl"), JSON.stringify({ v: 2, kind: "say", id: "A", ts: 1, terminal: "t7", character: "soleil", agent: "claude", spawn: "s1", raw, text: "Fixed auth.ts, finally.",
@@ -474,7 +474,7 @@ test("chars_per_second 0 shows new text at once", async () => {
 test("a permission question shows above the input with the blocked face; a click writes the answer; the box keeps a heartbeat", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-home-"));
   setup(home, { agents: [{ address: "t7", status: "working" }] });
-  const state = join(home, ".local/state/herdr-companion");
+  const state = join(home, ".local/state/waifu");
   mkdirSync(join(state, "asks"), { recursive: true });
   writeFileSync(join(state, "asks/t7.json"), JSON.stringify({ id: "q1", ts: 1, spawn: "s1", tool: "Bash", summary: "npm test", canAlways: true }));
   const Mod = await loadMod();
@@ -528,7 +528,7 @@ test("effects: rainbow letters get their own colours and flow while playing; the
   const { cx, timers, settle } = fakeCx();
   m.init({}, cx);
   await settle();
-  const dir = join(home, ".local/state/herdr-companion/messages");
+  const dir = join(home, ".local/state/waifu/messages");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "t7.jsonl"), JSON.stringify({ v: 2, kind: "say", id: "A", ts: 1, terminal: "t7", character: "soleil", agent: "claude", spawn: "s1", text: "Yay", parts: [{ t: "say", s: "Yay" }],
     blocks: [{ t: "p", spans: [{ s: "Yay", k: "fx", fx: "rainbow" }] }], face: "done" }) + "\n");
@@ -592,7 +592,7 @@ test("code attachments preserve literal commands, multiple fences, and incomplet
 test("existing swallowed commands are discoverable and copied exactly without sending to the agent", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-code-"));
   setup(home, { agents: [{ address: "t7", status: "idle" }] });
-  const dir = join(home, ".local/state/herdr-companion/messages");
+  const dir = join(home, ".local/state/waifu/messages");
   mkdirSync(dir, { recursive: true });
   const command = 'printf "%s\\n" "<wave>$HOME</wave>"\n  echo "done"';
   const raw = `Run:\n\n\`\`\`sh\nbin/waifu install\n\`\`\`\n\n\`\`\`sh\n${command}\n\`\`\``;
@@ -762,7 +762,7 @@ test("companion senders have their own portrait/name, clean copy, and no persona
   const home = mkdtempSync(join(tmpdir(), "companion-relay-"));
   setup(home);
   writeLog(home, [{kind:"you",id:"relay",text:'<hc from="t1h">Hello\nMina</hc>'}]);
-  const path = join(home, '.local/state/herdr-companion/messages/t7.jsonl');
+  const path = join(home, '.local/state/waifu/messages/t7.jsonl');
   const item = JSON.parse(readFileSync(path, 'utf8'));
   item.sender = {terminal:"t1h",character:"mina",spawn:"jade"};
   writeFileSync(path, JSON.stringify(item)+'\n');
@@ -782,7 +782,7 @@ test("image paste previews, submits real file references, and restores attachmen
   const Mod = await loadMod(); const m = new Mod(); const {cx,settle} = fakeCx();
   m.init({},cx); await settle();
   const id = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.png';
-  const attachment = {path:`${home}/.config/herdr-app/attachments/companion/${id}`,preview:`attachments/companion/${id}`,width:300,height:100};
+  const attachment = {path:`${home}/.config/waifu/attachments/companion/${id}`,preview:`attachments/companion/${id}`,width:300,height:100};
   const state = (globalThis as any).__herdr;
   state.execResult = {code:0,stdout:JSON.stringify(attachment),stderr:''};
   m.input.set_value('Describe the shapes');
@@ -891,7 +891,7 @@ test("party HUD: real status, fresh spawn-matched asks, navigation and shared vi
   const home = mkdtempSync(join(tmpdir(), "companion-party-"));
   const terminal = (address: string, character: string, status: any = "idle", state = "live") => ({ address, state, status, labels: { "companion.character": character, "companion.spawn": address } });
   setup(home, { terminals: [terminal("t7", "soleil"), terminal("t8", "mina", "blocked"), terminal("t9", "vera", null), terminal("t10", "roxie", "done"), terminal("t11", "mimi", "idle", "finished"), terminal("t12", "unknown")], agents: [] });
-  const dir = join(home, ".local/state/herdr-companion/asks");
+  const dir = join(home, ".local/state/waifu/asks");
   mkdirSync(dir, { recursive: true });
   const write = (addr: string, data: object) => writeFileSync(join(dir, `${addr}.json`), JSON.stringify({ id: addr, ts: Date.now(), tool: "Bash", summary: "npm test", spawn: addr, ...data }));
   write("t8", {});
@@ -920,7 +920,7 @@ test("party HUD: real status, fresh spawn-matched asks, navigation and shared vi
 test("activity summary reserves row space and selected reply exposes copyable tool results", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-activity-ui-")); setup(home);
   writeLog(home, [{kind:"say",id:"reply",text:"Finished."}]);
-  const path = join(home, '.local/state/herdr-companion/messages/t7.jsonl');
+  const path = join(home, '.local/state/waifu/messages/t7.jsonl');
   const item = JSON.parse(readFileSync(path, 'utf8'));
   item.activity = [{id:"tool",tool:"Bash",summary:"npm test",outcome:"failed",result:"Exit code 1\nFailed assertion"}];
   writeFileSync(path, JSON.stringify(item)+'\n');
@@ -943,7 +943,7 @@ test("activity summary reserves row space and selected reply exposes copyable to
 test("cross-session broadcasts show the resolved sender portrait and never enter personal history", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-cross-ui-")); setup(home);
   writeLog(home, [{kind:"you",id:"broadcast",text:'<cross-session-message from="uds:/tmp/cc-socks/90556.sock" from-name="session" from-mode="prompting">\nHello everyone.\n</cross-session-message>'}]);
-  const path = join(home, '.local/state/herdr-companion/messages/t7.jsonl');
+  const path = join(home, '.local/state/waifu/messages/t7.jsonl');
   const item = JSON.parse(readFileSync(path, 'utf8'));
   item.sender = {terminal:"t16",character:"the-archivist",spawn:"archive",source:"uds:/tmp/cc-socks/90556.sock"};
   writeFileSync(path, JSON.stringify(item)+'\n');
@@ -1299,7 +1299,7 @@ test("reply file references render retained controls and dispatch exact argument
  button.calls.find(([k]:any)=>k==='on_click')[1][0]({},cx); await settle();
  assert.equal(view.notice,'Opened in VS Code');
  const state = (globalThis as any).__herdr;
- assert.deepEqual(state.execCalls.at(-1), [home+'/.config/herdr-app/helpers/companion-examine',['t7','s1','src/main.ts:12','open']]);
+ assert.deepEqual(state.execCalls.at(-1), [home+'/.config/waifu/helpers/companion-examine',['t7','s1','src/main.ts:12','open']]);
  state.execResult = {code:1,stderr:'File not found',stdout:''};
  view.open({label:'gone.ts'},'open',cx); await settle();
  assert.equal(view.notice,'File not found');
@@ -2121,7 +2121,7 @@ test("a chat window's title bar shows the companion's state, and news when it is
   // folded, the chat sees nothing: a finish stays news, and the title bar says so
   call(byId(tree, `battle-collapse-${key}`), "on_click")({}, cx);
   state.agents[0].status = "done";
-  const statusDir = join(home, ".local/state/herdr-companion/status"); mkdirSync(statusDir, { recursive: true });
+  const statusDir = join(home, ".local/state/waifu/status"); mkdirSync(statusDir, { recursive: true });
   writeFileSync(join(statusDir, "t7.json"), JSON.stringify({ status: "done", ts: 100, spawn: "s1" }));
   const realNow = Date.now; let now = realNow(); Date.now = () => now;
   try { now += 2000; await m.refreshParty(cx); } finally { Date.now = realNow; } // past the status poll's cache
@@ -2189,7 +2189,7 @@ test("news: a finished companion shows a new reply until a chat for it is open o
   const home = mkdtempSync(join(tmpdir(), "companion-news-"));
   const labels = {'companion.character':'soleil','companion.agent':'claude','companion.spawn':'s1','companion.project':'/project','companion.worktree':'/project'};
   setup(home,{props:{hub:true,mode:'battlefield',tab:'tbhub'},terminals:[{address:'t7',state:'live',status:'done',cwd:'/project',labels}],agents:[{address:'t7',status:'done'}],focused:{tab:'tbhub'}});
-  const statusDir = join(home, ".local/state/herdr-companion/status"); mkdirSync(statusDir, { recursive: true });
+  const statusDir = join(home, ".local/state/waifu/status"); mkdirSync(statusDir, { recursive: true });
   const finished = (ts: number) => writeFileSync(join(statusDir, "t7.json"), JSON.stringify({ status: "done", ts, spawn: "s1" }));
   finished(100);
   const Mod = await loadMod(), m = new Mod(), { cx, settle } = fakeCx(); m.init({}, cx); await settle();
@@ -2201,7 +2201,7 @@ test("news: a finished companion shows a new reply until a chat for it is open o
   assert.ok(labelText().includes("✦ New reply"), "a chat on a tab that is not shown is not looking");
   const shown = new Mod(); shown.init({ floating: true, terminal: 't7', spawn: 's1', character: 'soleil', mode: 'chat', tab: 'tbhub' }, cx); await settle();
   assert.ok(!labelText().includes("New reply") && labelText().includes("Finished"), "a chat on the shown tab marks it seen");
-  assert.deepEqual(JSON.parse(readFileSync(join(home, ".config/herdr-app/companion/seen.json"), "utf8")), { t7: { spawn: 's1', ts: 100 } }, "and remembers it across restarts");
+  assert.deepEqual(JSON.parse(readFileSync(join(home, ".config/waifu/seen.json"), "utf8")), { t7: { spawn: 's1', ts: 100 } }, "and remembers it across restarts");
   shown.close();
   finished(200);
   const realNow = Date.now; let now = realNow(); Date.now = () => now;
@@ -2497,7 +2497,7 @@ test('Hub camera input preserves zoomed sprite dragging and leaves floating chat
 test("a free-text question (Codex's request_user_input without options) takes a typed answer", async () => {
   const home = mkdtempSync(join(tmpdir(), "companion-home-"));
   setup(home, { agents: [{ address: "t7", status: "working" }] });
-  const state = join(home, ".local/state/herdr-companion");
+  const state = join(home, ".local/state/waifu");
   mkdirSync(join(state, "asks"), { recursive: true });
   writeFileSync(join(state, "asks/t7.json"), JSON.stringify({ id: "codex-call_1-1", ts: 1, spawn: "s1", tool: "request_user_input", summary: "What should I call you?", canAlways: false, questions: [{ question: "What should I call you?", options: [] }] }));
   const Mod = await loadMod();
@@ -2558,7 +2558,7 @@ test('Hub mail watches one feed with chats closed, pauses when hidden, and stops
   const Mod=await loadMod(),m=new Mod(),{cx,timers,settle}=fakeCx();m.init({},cx);await settle();m.battleScene.view.render(cx);
   const layer=m.battleMailView.view;
   assert.equal(m.battleChats.length,0);assert.equal(timers.some(t=>t.ms===33),false,'no idle animation timer');
-  const dir=join(home,'.local/state/herdr-companion/relays');mkdirSync(dir,{recursive:true});
+  const dir=join(home,'.local/state/waifu/relays');mkdirSync(dir,{recursive:true});
   const events=[{id:'live',ts:Date.now(),from,to}];writeFileSync(join(dir,'events.json'),JSON.stringify(events));
   await layer.refresh(cx);assert.equal(layer.state.active.length,1);
   let timer=timers.find(t=>t.ms===33&&!t.cancelled)!;assert.ok(timer);

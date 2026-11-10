@@ -4,11 +4,12 @@
 // earlier boxes keep the face they had, the newest follows the agent live.
 // Your prompts are small lines on the right; the field at the bottom sends to
 // the agent's terminal (`hc send`). Reads only its own state files
-// (~/.local/state/herdr-companion); no network.
+// (~/.local/state/waifu); no network.
 
 import { View, div, image } from "gpui-kit";
 import { h_flex, v_flex, v_virtual_list, VirtualListScrollHandle, TextareaState, Textarea, TextView } from "gpui-base";
 import { props, terminals, agents, panes, theme, settings, shared, setShared, home, appHome, exec, readTextFile, writeTextFile, watchFolder, run, nextCommand, hc, notify as toast } from "herdr";
+import { defaultStateDir, helper, waifuHome } from "./waifu-home.js";
 import { imagePrompt, toBlocks } from "./rich.js";
 import { fileReferences } from "./file-refs.js";
 import { initBoard, refreshBoard, boardView, questDetail } from "./quest-board.js";
@@ -101,7 +102,7 @@ class FileReferences extends View {
     this.busy = true; this.notice = "Opening…"; cx.notify();
     cx.spawn(async cx => {
       try {
-        const result = await exec(`${appHome()}/helpers/companion-examine`, [this.refs.terminal, this.refs.spawn, ref.label, mode]);
+        const result = await exec(helper("companion-examine"), [this.refs.terminal, this.refs.spawn, ref.label, mode]);
         if (result.code !== 0) throw new Error(result.stderr?.trim() || "Could not open this file");
         this.notice = JSON.parse(result.stdout).notice;
       } catch (e) { this.notice = String(e?.message ?? e); }
@@ -127,7 +128,7 @@ export default class Companion extends View {
   detachedChat() { return Boolean(this.contextProps()?.floating || this.contextProps()?.dedicated); }
   async openView(args,cx) {
     if(this.viewBusy)return;this.viewBusy=true;cx.notify();
-    try { const r=await exec(`${appHome()}/helpers/companion-views`,args);if(r.code!==0)throw new Error(r.stderr||r.stdout);const result=JSON.parse(r.stdout);if(result.warnings?.length)toast({title:"View migration",body:result.warnings.join("\n"),level:"warning"}); }
+    try { const r=await exec(helper("companion-views"),args);if(r.code!==0)throw new Error(r.stderr||r.stdout);const result=JSON.parse(r.stdout);if(result.warnings?.length)toast({title:"View migration",body:result.warnings.join("\n"),level:"warning"}); }
     catch(e){toast({title:"Could not open view",body:String(e.message||e),level:"error"});}
     finally{this.viewBusy=false;cx.notify();}
   }
@@ -277,7 +278,7 @@ export default class Companion extends View {
   // ---- data: settings, the chat log and status files (the party HUD is in party.js)
 
   stateDir() {
-    return this.cfg.state_dir || `${home()}/.local/state/herdr-companion`;
+    return this.cfg.state_dir || defaultStateDir();
   }
 
   async loadSettings() {
@@ -466,7 +467,7 @@ export default class Companion extends View {
     if (newsKey !== this.lastNewsKey) { this.lastNewsKey = newsKey; dirty = true; }
     if(this.contextProps()?.hub) {
       const blocked=this.partyMembers().filter(m=>m.state==='blocked').length;
-      if(this.lastHubBadge!==blocked){this.lastHubBadge=blocked;cx.spawn(async()=>{try{await exec(`${appHome()}/helpers/companion-views`,['badge',String(blocked)]);}catch{this.lastHubBadge=undefined;}});}
+      if(this.lastHubBadge!==blocked){this.lastHubBadge=blocked;cx.spawn(async()=>{try{await exec(helper("companion-views"),['badge',String(blocked)]);}catch{this.lastHubBadge=undefined;}});}
     }
     const jump=shared("companion.battlefield.jump");
     if(this.battlefieldMode && jump && jump.terminal===this.contextProps()?.terminal && jump.ts!==this.lastBattleJump) {
@@ -727,7 +728,7 @@ export default class Companion extends View {
     this.sendError = null;
     cx.notify();
     try {
-      const result = await exec(`${appHome()}/helpers/companion-clipboard`, [`${appHome()}/attachments/companion`]);
+      const result = await exec(helper("companion-clipboard"), [`${waifuHome()}/attachments/companion`]);
       const data = JSON.parse(result.stdout || "{}");
       if (result.code !== 0 || data.error) throw new Error(data.error || result.stderr || "Could not paste the image.");
       if (data.empty) this.sendError = "No image on the clipboard. Copy an image, then paste again.";

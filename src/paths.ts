@@ -1,3 +1,4 @@
+import { existsSync, lstatSync, mkdirSync, readdirSync, renameSync, rmdirSync, symlinkSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,16 +24,65 @@ export function home(): string {
   return process.env.HOME || homedir();
 }
 
-/** Herdr's app folder (layouts, mods). */
-export function appHome(): string {
+/** The Herdr desktop app's own folder (its layouts and mods): only the mod is installed there. */
+export function herdrHome(): string {
   return process.env.HERDR_APP_HOME || join(home(), ".config/herdr-app");
 }
 
-/** Where companion state lives. Outside the mod folder: Herdr reloads a mod whenever a file in it changes. */
+/**
+ * Waifu's folder: the helpers `waifu install` builds, the shared instructions, the seen marks, the app's
+ * settings, worktree names and removal jobs, pasted images (`attachments/companion/`, the path recorded in
+ * chats). `WAIFU_HOME` overrides it. These used to live in Herdr's folder (`companion/`,
+ * `attachments/companion/`); the first call moves them over (see `moveFromHerdr`).
+ */
+export function waifuHome(): string {
+  if (process.env.WAIFU_HOME) return process.env.WAIFU_HOME;
+  const dir = join(home(), ".config", "waifu");
+  if (!existsSync(dir)) moveFromHerdr(dir);
+  return dir;
+}
+
+/** Pasted images inside Waifu's folder; Herdr's folder links here, as the mod shows previews relative to it. */
+export const imagesDir = () => join(waifuHome(), "attachments", "companion");
+
+/**
+ * One-time move of Waifu's files out of Herdr's folder. Renames on one disk are atomic; whoever creates the
+ * folder first does the move, everyone else finds it done. The images' old place becomes a link, so paths
+ * recorded in chats and agent sessions keep resolving.
+ */
+function moveFromHerdr(dir: string) {
+  try { mkdirSync(dirname(dir), { recursive: true }); mkdirSync(dir, { mode: 0o700 }); } catch { return; }
+  const old = join(herdrHome(), "companion");
+  try { for (const name of readdirSync(old)) renameSync(join(old, name), join(dir, name)); rmdirSync(old); } catch { /* nothing there */ }
+  const oldImages = join(herdrHome(), "attachments", "companion");
+  try {
+    if (lstatSync(oldImages).isDirectory()) {
+      mkdirSync(join(dir, "attachments"), { recursive: true, mode: 0o700 });
+      renameSync(oldImages, join(dir, "attachments", "companion"));
+      symlinkSync(join(dir, "attachments", "companion"), oldImages);
+    }
+  } catch { /* no images yet */ }
+}
+
+/**
+ * Where companion state lives (chat logs, spawn records, the quest board): `COMPANION_STATE_DIR`, else
+ * `${XDG_STATE_HOME:-~/.local/state}/waifu`. Outside the mod folder: Herdr reloads a mod whenever a file in
+ * it changes. The old `herdr-companion` folder is renamed on first use and left as a link: running agents'
+ * settings files and hooks still name it.
+ */
 export function stateDir(): string {
   if (process.env.COMPANION_STATE_DIR) return process.env.COMPANION_STATE_DIR;
   const xdg = process.env.XDG_STATE_HOME || join(home(), ".local/state");
-  return join(xdg, "herdr-companion");
+  const dir = join(xdg, "waifu");
+  if (!existsSync(dir)) {
+    const old = join(xdg, "herdr-companion");
+    try { renameSync(old, dir); symlinkSync(dir, old); }
+    catch (e: any) {
+      // Another disk: the new name points at the old folder instead. Nothing to move: the folder is made on demand.
+      if (e?.code === "EXDEV") try { symlinkSync(old, dir); } catch { /* another process did */ }
+    }
+  }
+  return dir;
 }
 
 /** A terminal address as a file name ("vps/t7" → "vps__t7"). */
@@ -42,7 +92,7 @@ export function fileKey(terminal: string): string {
 }
 
 export const paths = {
-  instructions: () => join(appHome(), "companion", "instructions.md"),
+  instructions: () => join(waifuHome(), "instructions.md"),
   messages: (t: string) => join(stateDir(), "messages", `${fileKey(t)}.jsonl`),
   relayEvents: () => join(stateDir(), "relays", "events.json"),
   quests: (t: string) => join(stateDir(), "quests", `${fileKey(t)}.json`),

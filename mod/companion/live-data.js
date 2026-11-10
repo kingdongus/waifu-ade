@@ -1,4 +1,5 @@
-import { appHome, exec, shared, setShared } from "herdr";
+import { exec, shared, setShared } from "herdr";
+import { helper, waifuHome } from "./waifu-home.js";
 
 // Herdr has one JS context per window, but a separate module generation for
 // every mod copy. A namespaced global shares plain caches across those copies.
@@ -28,12 +29,12 @@ export async function pollData(key, interval, load, {force=false, revision} = {}
   return entry;
 }
 
-export const observeKey=()=>`${appHome()}:observe`;
+export const observeKey=()=>`${waifuHome()}:observe`;
 const childrenAt=globalThis[Symbol.for('herdr-companions.children-at.v1')]??=new Map(); // when children rows last arrived, per app home
 const publishedAt=globalThis[Symbol.for('herdr-companions.published-at.v1')]??=new Map(); // which observe load was last published
 /** Children rows count as fresh for 45 s after they last arrived or were published: two slow polls. */
 export function childrenFresh(snapshot,maxAge=45000) {
-  return Boolean(snapshot && Date.now()-Math.max(snapshot.ts||0,childrenAt.get(appHome())||0)<maxAge);
+  return Boolean(snapshot && Date.now()-Math.max(snapshot.ts||0,childrenAt.get(waifuHome())||0)<maxAge);
 }
 /**
  * One helper process for the quest board, the workspace rows and the
@@ -45,7 +46,7 @@ export async function observe(owner,{force=false}={}) {
   let busy=(board?.quests||[]).some(q=>q.state==="starting"||q.state==="active");
   try { busy||=Boolean(owner?.partyMembers?.().some(m=>m.state==="working"||m.state==="blocked")); } catch { /* a view still setting up: poll at the slow pace */ }
   const r=await pollData(observeKey(),busy?5000:20000,async()=>{
-    const result=await exec(`${appHome()}/helpers/companion-observe`,[]);
+    const result=await exec(helper("companion-observe"),[]);
     if(result.code!==0)throw new Error(result.stderr||"Could not observe companions.");
     return JSON.parse(result.stdout);
   },{force,revision:shared("companion.workspaces.poll")});
@@ -58,7 +59,7 @@ export async function observe(owner,{force=false}={}) {
     publishChanged("companion.quest-board.error",trouble);
     if(Array.isArray(v.workspaces))publishChanged("companion.workspaces",v.workspaces);
     if(Array.isArray(v.children)){
-      childrenAt.set(appHome(),r.success);
+      childrenAt.set(waifuHome(),r.success);
       if(JSON.stringify(shared("companion.children")?.rows)!==JSON.stringify(v.children))publishChanged("companion.children",{ts:r.success,rows:v.children});
     }
   } else if(r.error)publishChanged("companion.quest-board.error",String(r.error.message||r.error));

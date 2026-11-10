@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { claude, hookSettings, lastAssistantText, harnessPrompt, queuedPrompts, lastTurnFromFile } from "../src/adapters/claude.ts";
 import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
@@ -27,6 +27,7 @@ beforeEach(() => {
   process.env.HOME = mkdtempSync(join(tmpdir(), "companion-user-"));
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-state-"));
   process.env.HERDR_APP_HOME = mkdtempSync(join(tmpdir(), "companion-app-"));
+  process.env.WAIFU_HOME = mkdtempSync(join(tmpdir(), "companion-app-waifu-"));
   // Spawn is routed through fake Herdr, but its executable preflight still runs.
   // A clean CI machine must not need real agent installations or credentials.
   const bin = join(process.env.HOME, ".local/bin");
@@ -556,7 +557,7 @@ test("add to worktree scopes assignment to that checkout and preserves backend a
 
 test("shared instructions persist and each backend snapshots them at launch", () => {
   const file = paths.instructions();
-  mkdirSync(join(process.env.HERDR_APP_HOME!, "companion"), { recursive: true });
+  mkdirSync(dirname(file), { recursive: true });
   const ctx = { character: ROSTER[0], spawn: "shared", extra: [], tap: ["/n", "/c", "tap"] };
   const promptOf = (agent: any) => {
     const argv = agent.launch(ctx).argv;
@@ -891,4 +892,32 @@ test("standalone: the flag never reaches hc (the core passes its environment to 
 test("noWindow: a missing herdr-app binary or window, never any ENOENT the running app reports", () => {
   assert.equal(noWindow(new HerdrError("herdr-app ls: spawnSync /usr/local/bin/herdr-app ENOENT")), true);
   assert.equal(noWindow(new HerdrError("herdr-app do pane.split: ENOENT: no such file or directory, open '/x/mod.js'")), false);
+});
+
+test("paths: Waifu's files and the state folder move out of the old places once, and the old places still resolve", async () => {
+  const { stateDir, waifuHome } = await import("../src/paths.ts");
+  const saved = { HOME: process.env.HOME, WAIFU_HOME: process.env.WAIFU_HOME, COMPANION_STATE_DIR: process.env.COMPANION_STATE_DIR, HERDR_APP_HOME: process.env.HERDR_APP_HOME, XDG_STATE_HOME: process.env.XDG_STATE_HOME };
+  const h = mkdtempSync(join(tmpdir(), "move-home-"));
+  try {
+    process.env.HOME = h; delete process.env.WAIFU_HOME; delete process.env.COMPANION_STATE_DIR; delete process.env.HERDR_APP_HOME; delete process.env.XDG_STATE_HOME;
+    mkdirSync(join(h, ".config/herdr-app/companion/worktree-names"), { recursive: true });
+    writeFileSync(join(h, ".config/herdr-app/companion/seen.json"), "{}");
+    writeFileSync(join(h, ".config/herdr-app/companion/instructions.md"), "Be kind.");
+    mkdirSync(join(h, ".config/herdr-app/attachments/companion"), { recursive: true });
+    writeFileSync(join(h, ".config/herdr-app/attachments/companion/a.png"), "png");
+    mkdirSync(join(h, ".config/herdr-app/mods/companion"), { recursive: true });
+    mkdirSync(join(h, ".local/state/herdr-companion/messages"), { recursive: true });
+    writeFileSync(join(h, ".local/state/herdr-companion/messages/t1.jsonl"), "x\n");
+    assert.equal(waifuHome(), join(h, ".config/waifu"));
+    assert.equal(readFileSync(join(h, ".config/waifu/instructions.md"), "utf8"), "Be kind.");
+    assert.ok(existsSync(join(h, ".config/waifu/seen.json")) && existsSync(join(h, ".config/waifu/worktree-names")));
+    assert.equal(readFileSync(join(h, ".config/herdr-app/attachments/companion/a.png"), "utf8"), "png", "recorded image paths still resolve");
+    assert.ok(existsSync(join(h, ".config/herdr-app/mods/companion")), "Herdr's own files stay");
+    assert.equal(stateDir(), join(h, ".local/state/waifu"));
+    assert.equal(readFileSync(join(h, ".local/state/waifu/messages/t1.jsonl"), "utf8"), "x\n");
+    assert.equal(readFileSync(join(h, ".local/state/herdr-companion/messages/t1.jsonl"), "utf8"), "x\n", "the old state path is a link");
+    writeFileSync(join(h, ".config/waifu/seen.json"), "{\"t\":1}");
+    assert.equal(waifuHome(), join(h, ".config/waifu"), "once moved, nothing moves again");
+    assert.equal(readFileSync(join(h, ".config/waifu/seen.json"), "utf8"), "{\"t\":1}");
+  } finally { for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } }
 });

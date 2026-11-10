@@ -37,7 +37,7 @@ agent's terminal. It sits in a pane under the agent's terminal.
 
 ## How it behaves
 
-- The log: `~/.local/state/herdr-companion/messages/<terminal>.jsonl`
+- The log: `~/.local/state/waifu/messages/<terminal>.jsonl`
   (`/` in an address becomes `__`), one JSON item per line:
   `{v: 2, kind: "you" | "say", id, turn, ts, parts, text, face, ended}`.
   Read on load and whenever the folder changes, plus a 10 s backstop.
