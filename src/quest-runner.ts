@@ -83,7 +83,7 @@ export function acceptQuest(id: string, revision: number, character = "random", 
 }
 export function questTask(q: Quest): string {
   const a = attempt(q)!;
-  return `Quest assignment: ${q.title}\n\n${q.summary}\n\n${q.details}\n\nWork in this isolated worktree. Complete the task, verify it, and commit significant work. Do not merge or push unless instructed. If you need clarification, ask the user and wait; do not mark the quest complete.\nAfter the work is actually complete, run:\nwaifu quest complete ${q.id} ${a.id} "Brief outcome and verification"\nIf you cannot continue, run:\nwaifu quest fail ${q.id} ${a.id} "Reason"\nThese commands must run from your assigned companion session.`;
+  return `Quest assignment: ${q.title}\n\n${q.summary}\n\n${q.details}\n\nWork in this isolated worktree. Complete the task, verify it, and commit significant work. When it is done, push your branch and open a pull request (if the repository has a remote), unless the quest says otherwise. Do not merge it, do not force-push, and do not push to the main branch. If you need clarification, ask the user and wait; do not mark the quest complete.\nAfter the work is actually complete, run:\nwaifu quest complete ${q.id} ${a.id} "Brief outcome and verification"\nIf you cannot continue, run:\nwaifu quest fail ${q.id} ${a.id} "Reason"\nThese commands must run from your assigned companion session.`;
 }
 export function performQuest(id: string, token: string, h = new Herdr()) {
   let ownsLaunch = false;

@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { attempt, parseEstimate, dismissQuest, editBoard, editQuest, failQuest, failSessionQuests, failWorktreeQuests, postQuest, preference, questById, readBoard, reserveQuest, updateAttempt } from "../src/quest-board.ts";
-import { boardSnapshot, questCLI, performQuest, postFromSession, questCharacter, questGate, reportQuest, takeFromSession } from "../src/quest-runner.ts";
+import { boardSnapshot, questCLI, performQuest, postFromSession, questCharacter, questGate, questTask, reportQuest, takeFromSession } from "../src/quest-runner.ts";
 import { chooseCharacter } from "../src/cast.ts";
 import { Herdr, type HcTerminal } from "../src/herdr.ts";
 import { LABEL, CLI_ENTRY } from "../src/paths.ts";
@@ -39,6 +39,13 @@ function node(code: string) {
   });
 }
 const modulePath = resolve("src/quest-board.ts");
+test("the quest's first task lets the companion push its branch and open a pull request, never merge or touch main", () => {
+  const q = post(), task = questTask(reserveQuest(q.id, q.revision, "mina"));
+  assert.match(task, /push your branch and open a pull request/);
+  assert.match(task, /Do not merge it, do not force-push, and do not push to the main branch\./);
+  assert.doesNotMatch(task, /Do not merge or push/, "nothing forbids what the PR needs");
+});
+
 test("concurrent posting and accepting preserve all entries and reserve exactly one attempt", async () => {
   const results = await Promise.all(Array.from({ length: 8 }, (_, i) => node(`import {postQuest} from ${JSON.stringify(modulePath)};postQuest({effort:'unknown',impact:3,title:'${i}',summary:'task',details:'',project:'/repo',agent:'codex',author:'mina'});`)));
   for (const r of results) assert.equal(r.code, 0, r.stderr);
