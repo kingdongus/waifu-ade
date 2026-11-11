@@ -766,6 +766,13 @@ test("codex questions: a turn that ends unanswered takes the answer as a message
   const after = questionState([...ended, event({ type: "task_started", turn_id: "turn2" }), userSays("May I use the credentials?: Yes, use them temporarily")].join("\n"));
   assert.equal(syncCodexAsk(spawn, after, h, 8 + DELIVERY_GRACE_MS + 1), "none", "and it is not asked again");
   assert.ok(!existsSync(paths.ask("t8")));
+  // An ask left up while the turns went on: cleared, and the companion shows done once the last turn finished.
+  rmSync(`${paths.answer(ask.id)}.sent`, { force: true });
+  assert.equal(syncCodexAsk(spawn, state, h, 9), "asked");
+  assert.equal(readStatus("t8")?.status, "blocked");
+  const finished = questionState([...ended, event({ type: "task_started", turn_id: "turn2" }), userSays("1"), event({ type: "task_complete", turn_id: "turn2" })].join("\n"));
+  assert.equal(syncCodexAsk(spawn, finished, h, 10), "cleared");
+  assert.equal(readStatus("t8")?.status, "done");
 });
 
 test("codex questions: the observer pass asks in the chat, holds Needs you, and types the chat's answer into the form", () => {

@@ -20,8 +20,8 @@ import { readStatus, writeStatus } from "./store.ts";
 export interface CodexQuestion { index: number; title: string; options: string[] }
 /** `ended`: the turn that asked has finished without an answer. */
 export interface CodexAsk { callId: string; ts: number; questions: CodexQuestion[]; ended?: boolean }
-/** What a session file's tail says about questions: the oldest open call, and every call it mentions. */
-export interface QuestionState { pending: CodexAsk | null; calls: string[] }
+/** What a session file's tail says about questions: the oldest open call, every call it mentions, and whether its last turn has finished. */
+export interface QuestionState { pending: CodexAsk | null; calls: string[]; idle?: boolean }
 /** How long a delivered answer may take to show up in the session file before the question is asked again. */
 export const DELIVERY_GRACE_MS = 120_000;
 
@@ -31,12 +31,14 @@ export function questionState(text: string): QuestionState {
   const calls = new Set<string>();
   const turnOf = new Map<CodexAsk, string | null>();
   let turn: string | null = null; // the turn in progress, when the tail saw it start
+  let idle = false;
   for (const line of text.split("\n")) {
     let e: any; try { e = JSON.parse(line); } catch { continue; }
     const p = e?.payload;
     if (e?.type === "event_msg" && p) {
-      if (p.type === "task_started") turn = typeof p.turn_id === "string" ? p.turn_id : null;
+      if (p.type === "task_started") { turn = typeof p.turn_id === "string" ? p.turn_id : null; idle = false; }
       else if (p.type === "task_complete" || p.type === "turn_aborted") {
+        idle = true;
         const done = typeof p.turn_id === "string" ? p.turn_id : null;
         for (const a of asks) if (!a.ended && (done === null || turnOf.get(a) === null || turnOf.get(a) === done)) a.ended = true;
         if (done === null || done === turn) turn = null;
@@ -85,7 +87,7 @@ export function questionState(text: string): QuestionState {
     const open = ask.questions.filter((q) => !answered.has(`${ask.callId}:${q.index}`));
     if (open.length) { pending = { ...ask, questions: open }; break; }
   }
-  return { pending, calls: [...calls] };
+  return { pending, calls: [...calls], idle };
 }
 
 /** The oldest request_user_input call whose questions are not all answered, with the open ones. */
@@ -152,7 +154,8 @@ export function syncCodexAsk(spawn: { terminal: string; spawn: string }, state: 
     // A session we cannot see, or a tail the call has scrolled out of, says nothing about the question.
     if (!state || (ours.codex && !state.calls.includes(ours.codex.callId))) return "unseen";
     rmSync(paths.ask(terminal), { force: true });
-    if (held) writeStatus(terminal, { status: "working", ts: now, spawn: spawn.spawn });
+    // Settled after its turn ended (and maybe the next turns too): the notify that said "done" came before the fix-up.
+    if (held) writeStatus(terminal, { status: state.idle ? "done" : "working", ts: now, spawn: spawn.spawn });
     return "cleared";
   }
   const rec = askRecordFor(pending, spawn.spawn);
