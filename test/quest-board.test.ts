@@ -84,6 +84,52 @@ test("only assigned session can complete; completed survives teardown and duplic
   assert.equal(after.quests.length, 0, "dismissed from the board");
   assert.deepEqual(after.completed.map(c => c.count), [1], "still counted");
 });
+/** Monke (t3) spawned Gigachad (t2), who posted a quest Mina (t1) performs; Pepe (t4) is unrelated. */
+function lineageSetup() {
+  writeSpawn({ terminal: "t3", spawn: "s3", character: "monke", agent: "claude", cwd: process.env.HOME!, ts: Date.now() });
+  writeSpawn({ terminal: "t2", spawn: "s2", character: "gigachad", agent: "claude", cwd: process.env.HOME!, ts: Date.now(), parent: { terminal: "t3", spawn: "s3" } });
+  writeSpawn({ terminal: "t4", spawn: "s4", character: "pepe", agent: "claude", cwd: process.env.HOME!, ts: Date.now() });
+  const posted = postQuest({ effort: 2, impact: 4, title: "Fix the thing", summary: "Fix it", details: "", project: process.env.HOME!, agent: "claude", author: "gigachad", parent: { terminal: "t2", spawn: "s2" } });
+  const reserved = reserveQuest(posted.id, posted.revision, "mina"), a = attempt(reserved)!;
+  mkdirSync(a.worktree, { recursive: true });
+  updateAttempt(posted.id, a.id, (q, a) => { q.state = "active"; a.terminal = "t1"; a.ready = true; a.claimed = true; a.pid = 1; });
+  writeSpawn({ terminal: "t1", spawn: a.spawn, character: "mina", agent: "claude", cwd: a.worktree, worktree: a.worktree, ts: Date.now(), parent: { terminal: "t2", spawn: "s2" } });
+  const spawns: Record<string, string> = { t1: a.spawn, t2: "s2", t3: "s3", t4: "s4" };
+  const h = new Herdr((_cmd, args) => ({ code: 0, stderr: "", stdout: JSON.stringify(args[0] === "ls"
+    ? Object.entries(spawns).map(([address, spawn]) => ({ address, state: "live", labels: { [LABEL.spawn]: spawn } }))
+    : { address: args[1], state: "live", labels: { [LABEL.spawn]: spawns[args[1]] } }) }));
+  return { q: questById(posted.id), a, h };
+}
+test("a supervisor up the lineage can complete its performer's quest, also after the performer was dismissed", () => {
+  const { q, a, h } = lineageSetup();
+  assert.deepEqual(attempt(q)!.supervisors, [{ terminal: "t2", spawn: "s2" }, { terminal: "t3", spawn: "s3" }], "poster first, then above it");
+  process.env.HC_TERMINAL_ID = "t4";
+  assert.throws(() => reportQuest(q.id, a.id, "done", true, h), /supervisor above it/, "an unrelated companion cannot");
+  // Dismissing the performer fails the quest, though its pull request merged.
+  failSessionQuests("t1", a.spawn, "Companion was dismissed before completion.");
+  rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t1.json"));
+  process.env.HC_TERMINAL_ID = "t3";
+  assert.throws(() => reportQuest(q.id, "old-token", "done", true, h), /supervisor above it/);
+  const done = reportQuest(q.id, a.id, "PR #12 merged", true, h);
+  assert.equal(done.state, "completed");
+  assert.equal(done.reason, "PR #12 merged (reported by monke)");
+  assert.equal(reportQuest(q.id, a.id, "again", true, h).reason, "PR #12 merged (reported by monke)", "a repeated report changes nothing");
+  assert.deepEqual(boardSnapshot(h).completed.map(c => [c.character, c.count]), [["mina", 1]], "the performer gets the credit");
+  process.env.HC_TERMINAL_ID = "t2";
+  assert.throws(() => reportQuest(q.id, a.id, "nope", false, h), /completed/, "a completed quest is not failed afterwards");
+});
+test("a supervisor can fail a running attempt; an older attempt finds its lineage through the board", () => {
+  const { q, a, h } = lineageSetup();
+  // An attempt from before supervisors were recorded, whose poster's companion is gone too.
+  editBoard(b => { delete attempt(b.quests.find(x => x.id === q.id)!)!.supervisors; });
+  rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t1.json"));
+  const gigachad = postQuest({ effort: 1, impact: 1, title: "Earlier", summary: "Gigachad's own quest", details: "", project: process.env.HOME!, agent: "claude", author: "monke", parent: { terminal: "t3", spawn: "s3" } });
+  editBoard(b => { b.quests.find(x => x.id === gigachad.id)!.attempts.push({ id: "g", spawn: "s2", character: "gigachad", name: "quest-earlier-s2", worktree: "/gone", ts: 1, terminal: "t2", pid: 2 }); });
+  rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t2.json"));
+  process.env.HC_TERMINAL_ID = "t3";
+  assert.equal(reportQuest(q.id, a.id, "Superseded by #13", false, h).state, "failed");
+  assert.equal(questById(q.id).reason, "Superseded by #13 (reported by monke)");
+});
 test("restart rejects stale completion and stale failure; GC leaves the board intact", () => {
   const { q, a, h } = active();
   failSessionQuests("t1", a.spawn, "stopped");

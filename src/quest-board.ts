@@ -5,12 +5,16 @@ import { DatabaseSync } from "node:sqlite";
 import { basename, dirname, join } from "node:path";
 import { ROSTER } from "./roster/characters.ts";
 import { stateDir } from "./paths.ts";
+import { readSpawn } from "./store.ts";
 
 export type QuestEstimate = 1 | 2 | 3 | 4 | 5 | "unknown";
 export type QuestState = "open" | "starting" | "active" | "completed" | "failed";
+export interface SessionRef { terminal: string; spawn: string }
 export interface Attempt {
   id: string; spawn: string; character: string; worktree: string; name: string;
   ts: number; terminal?: string; gatePid?: number; ready?: boolean; claimed?: boolean; pid?: number;
+  /** The sessions above the performer in its lineage when the attempt began, nearest first: they may report it too. */
+  supervisors?: SessionRef[];
 }
 export interface Quest {
   id: string; revision: number; title: string; summary: string; details: string;
@@ -18,7 +22,7 @@ export interface Quest {
   effort: QuestEstimate; impact: QuestEstimate;
   updated: number; attempts: Attempt[]; reason?: string; dismissed?: boolean;
   /** The companion session that posted it: its performer is drawn as that companion's child. */
-  parent?: { terminal: string; spawn: string };
+  parent?: SessionRef;
 }
 interface Board { quests: Quest[]; preferences: Record<string, boolean> }
 const directory = () => join(stateDir(), "quest-board");
@@ -90,7 +94,8 @@ export function reserveQuest(id: string, revision: number, character: string): Q
     const slug = q.title.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").slice(0, 48).replace(/^-+|-+$/g, "") || "task";
     const name = `quest-${slug}-${spawn}`;
-    q.attempts.push({ id: randomUUID(), spawn, character, name, ts: Date.now(), worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name) });
+    // The performer is launched as the poster's child: its supervisors are the poster and those above it.
+    q.attempts.push({ id: randomUUID(), spawn, character, name, ts: Date.now(), worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name), supervisors: lineage(q.parent, b) });
     q.state = "starting"; q.reason = undefined; changed(q); return q;
   });
 }
@@ -102,7 +107,7 @@ export function takeQuest(id: string, revision: number, session: { terminal: str
   return editBoard(b => {
     const q = b.quests.find(q => q.id === id && !q.dismissed);
     if (!q || q.revision !== revision || !["open", "failed"].includes(q.state)) throw new Error("Quest changed or already accepted. Refresh the board.");
-    q.attempts.push({ id: randomUUID(), spawn: session.spawn, character: session.character, name: basename(session.worktree), ts: Date.now(), worktree: session.worktree, terminal: session.terminal, ready: true, claimed: true });
+    q.attempts.push({ id: randomUUID(), spawn: session.spawn, character: session.character, name: basename(session.worktree), ts: Date.now(), worktree: session.worktree, terminal: session.terminal, ready: true, claimed: true, supervisors: lineage(parentOf(session, b), b) });
     q.state = "active"; q.reason = undefined; changed(q); return q;
   });
 }
@@ -116,6 +121,44 @@ export function updateAttempt(id: string, token: string, fn: (q: Quest, a: Attem
 }
 export function failQuest(id: string, token: string, reason: string): boolean {
   return updateAttempt(id, token, q => { q.state = "failed"; q.reason = reason.slice(0, 2000); });
+}
+const same = (a: SessionRef, b: SessionRef) => a.terminal === b.terminal && a.spawn === b.spawn;
+/**
+ * A session's parent: from its spawn record while the terminal still holds that session, else (the record
+ * gone with a dismissed companion) from the quest it was launched for, whose poster is its parent. Only
+ * launched attempts count (they have a launcher pid): a companion that took a quest itself is not its
+ * poster's child.
+ */
+export function parentOf(s: SessionRef, board: Board = readBoard()): SessionRef | undefined {
+  const rec = readSpawn(s.terminal);
+  if (rec?.spawn === s.spawn && rec.parent) return rec.parent;
+  return board.quests.find(q => q.attempts.some(a => a.pid !== undefined && a.terminal === s.terminal && a.spawn === s.spawn))?.parent;
+}
+/** `from` and the sessions above it, nearest first. */
+export function lineage(from: SessionRef | undefined, board: Board = readBoard()): SessionRef[] {
+  const out: SessionRef[] = [];
+  for (let at = from; at && out.length < 32 && !out.some(s => same(s, at!)); at = parentOf(at, board)) out.push({ terminal: at.terminal, spawn: at.spawn });
+  return out;
+}
+/** Who may report an attempt besides its performer: as recorded when it began, else (an older attempt) resolved now. */
+export function supervisorsOf(a: Attempt, board: Board = readBoard()): SessionRef[] {
+  if (a.supervisors) return a.supervisors;
+  return a.terminal ? lineage(parentOf({ terminal: a.terminal, spawn: a.spawn }, board), board) : [];
+}
+/**
+ * A supervisor's report on the current attempt: it completes one still running, or one that failed when
+ * its performer stopped although the work got done (a PR merged after the companion was dismissed); it
+ * fails one still running. A repeated report returns the quest unchanged.
+ */
+export function settleAttempt(id: string, token: string, completed: boolean, reason: string): Quest {
+  return editBoard(b => {
+    const q = b.quests.find(q => q.id === id && !q.dismissed);
+    if (!q || attempt(q)?.id !== token) throw new Error("Quest attempt is no longer current.");
+    const to: QuestState = completed ? "completed" : "failed";
+    if (q.state === to) return q;
+    if (!(completed ? ["active", "failed"] : ["starting", "active"]).includes(q.state)) throw new Error(`Quest is ${q.state}.`);
+    q.state = to; q.reason = reason.slice(0, 2000); changed(q); return q;
+  });
 }
 /**
  * Amends a quest's text while nobody works on it (open, or failed and waiting for a restart): a running

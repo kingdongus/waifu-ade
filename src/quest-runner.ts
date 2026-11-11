@@ -3,7 +3,7 @@ import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname } from "node:path";
-import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, takeQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
+import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, settleAttempt, supervisorsOf, takeQuest, unfinished, updateAttempt, type Attempt, type Quest } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
@@ -32,6 +32,9 @@ Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
 and outside the current task. Check the board for duplicates. Subagents report to their parent.
 Accept/Restart in the board launches the selected companion (Random by default) in a new worktree at the main project HEAD.
+Complete and fail run from the assigned session, or from a supervisor above it in its lineage (the
+companion that posted the quest, or one above that). A supervisor can also complete an attempt that
+failed because its companion was dismissed after the work landed (say, its pull request merged).
 Completion is explicit: finishing a reply does not complete a quest. Dismiss removes only the
 board entry; an already running companion keeps working. Failed worktrees are retained.
 `;
@@ -151,9 +154,11 @@ export function questGate(id: string, token: string, argv: string[]): number {
   failQuest(id, token, "Quest startup timed out before session initialization. Worktree retained; Restart creates a fresh attempt.");
   return 1;
 }
+const NOT_YOURS = "Only the assigned quest session, or a supervisor above it in its lineage, can report this attempt.";
 export function reportQuest(id: string, token: string, result: string, completed: boolean, h = new Herdr()) {
   const q = questById(id), a = attempt(q), terminal = process.env.HC_TERMINAL_ID;
-  if (!a || a.id !== token || !terminal || a.terminal !== terminal || readSpawn(terminal)?.spawn !== a.spawn) throw new Error("Only the assigned quest session can report this attempt.");
+  if (!a || a.id !== token || !terminal) throw new Error(NOT_YOURS);
+  if (a.terminal !== terminal || readSpawn(terminal)?.spawn !== a.spawn) return superviseQuest(q, a, terminal, result, completed, h);
   if (completed && q.state === "completed") return q; // Lost response retry.
   if (q.state !== "active" || !a.claimed) throw new Error("Quest is not active.");
   if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
@@ -161,6 +166,19 @@ export function reportQuest(id: string, token: string, result: string, completed
   if (live.state !== "live" || live.labels[LABEL.spawn] !== a.spawn || !existsSync(a.worktree)) throw new Error("Quest session or worktree is no longer live.");
   if (!updateAttempt(id, token, q => { q.state = completed ? "completed" : "failed"; q.reason = result.trim(); })) throw new Error("Quest changed while reporting.");
   return questById(id);
+}
+/**
+ * A report from a session above the performer in its lineage (the quest's poster, or one above it): it
+ * may complete the attempt, also once it failed because its performer was dismissed, or fail it. The
+ * leaderboard still credits the performer. Like the project guard, this trusts the terminal id.
+ */
+function superviseQuest(q: Quest, a: Attempt, terminal: string, result: string, completed: boolean, h: Herdr) {
+  const rec = terminal.includes("/") ? null : readSpawn(terminal);
+  if (!rec || !supervisorsOf(a).some(s => s.terminal === terminal && s.spawn === rec.spawn)) throw new Error(NOT_YOURS);
+  if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
+  const live = h.terminal(terminal);
+  if (live.state !== "live" || live.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
+  return settleAttempt(q.id, a.id, completed, `${result.trim()} (reported by ${rec.character})`);
 }
 /** `listed`: a terminal listing to reuse; null when listing failed (quests keep their states), undefined to list here. */
 export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
