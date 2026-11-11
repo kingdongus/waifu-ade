@@ -94,6 +94,18 @@ export function reserveQuest(id: string, revision: number, character: string): Q
     q.state = "starting"; q.reason = undefined; changed(q); return q;
   });
 }
+/**
+ * A companion takes a quest itself, in the session and worktree it already has: an attempt bound to that
+ * session from the start (no launch, no gate), so `waifu quest complete|fail` work from it at once.
+ */
+export function takeQuest(id: string, revision: number, session: { terminal: string; spawn: string; character: string; worktree: string }): Quest {
+  return editBoard(b => {
+    const q = b.quests.find(q => q.id === id && !q.dismissed);
+    if (!q || q.revision !== revision || !["open", "failed"].includes(q.state)) throw new Error("Quest changed or already accepted. Refresh the board.");
+    q.attempts.push({ id: randomUUID(), spawn: session.spawn, character: session.character, name: basename(session.worktree), ts: Date.now(), worktree: session.worktree, terminal: session.terminal, ready: true, claimed: true });
+    q.state = "active"; q.reason = undefined; changed(q); return q;
+  });
+}
 /** All callbacks are fenced against replacement and dismissal. */
 export function updateAttempt(id: string, token: string, fn: (q: Quest, a: Attempt) => void): boolean {
   return editBoard(b => {

@@ -3,7 +3,7 @@ import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname } from "node:path";
-import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
+import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, takeQuest, unfinished, updateAttempt, type Quest } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
@@ -15,6 +15,8 @@ export const QUEST_HELP = `Quest board — shared tasks for later, separate from
   waifu quest list
   waifu quest edit QUEST REVISION [--title "…"] [--summary "…"] [--details-file FILE | --details "…"]
   waifu quest delete QUEST REVISION
+  waifu quest take QUEST REVISION
+  waifu quest accept QUEST REVISION [CHARACTER|random]
   waifu quest complete QUEST ATTEMPT "What changed and how you verified it"
   waifu quest fail QUEST ATTEMPT "Why the task cannot continue"
 Both estimates are required. Effort: 1 trivial, 5 major. Impact: 1 small benefit, 5 major benefit.
@@ -22,6 +24,10 @@ Edit amends an open or failed quest's text (the revision is in \`waifu quest lis
 completed quest keeps its text. Only the fields given change; an empty --details clears them.
 From a companion terminal, edit and delete reach only that companion's project.
 Delete takes a quest off the board (the board's Dismiss); a companion already working on it keeps working.
+Take puts an open or failed quest on yourself, in this session and worktree: it turns active at once and
+prints the attempt to report with complete or fail. Accept starts another companion on it instead, in a new
+worktree at the main project HEAD (the board's Accept; Random by default). From a companion terminal,
+take and accept reach only that companion's project.
 Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
 and outside the current task. Check the board for duplicates. Subagents report to their parent.
@@ -45,6 +51,20 @@ export function postFromSession(title: string, summary: string, details: string,
   const workspace = prepareWorkspace(rec.worktree || rec.cwd || "", "", "", false);
   if (!workspace.project || !workspace.worktree) throw new Error("Quest worktrees require a Git project.");
   return postQuest({ title, summary, details, ...estimates, project: workspace.project, agent: rec.agent, author: rec.character, parent: { terminal, spawn: rec.spawn } });
+}
+/** `waifu quest take`: the calling companion takes the quest in its own live session and worktree. */
+export function takeFromSession(id: string, revision: number, h = new Herdr()) {
+  const terminal = process.env.HC_TERMINAL_ID || "";
+  if (!terminal || terminal.includes("/")) throw new Error("Take quests from a local companion terminal; to start someone on it, use waifu quest accept.");
+  const t = h.terminal(terminal), rec = readSpawn(terminal);
+  if (!rec || t.state !== "live" || t.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
+  guardProject(id);
+  const worktree = rec.worktree || rec.cwd || "";
+  if (!worktree || !existsSync(worktree)) throw new Error("This session has no folder to work in.");
+  const q = takeQuest(id, revision, { terminal, spawn: rec.spawn, character: rec.character, worktree }), a = attempt(q)!;
+  return { quest: q.id, attempt: a.id, state: q.state, title: q.title,
+    complete: `waifu quest complete ${q.id} ${a.id} "What changed and how you verified it"`,
+    fail: `waifu quest fail ${q.id} ${a.id} "Why the task cannot continue"` };
 }
 /** "random" means semi-random: a character free everywhere, else free in the quest's project (see cast.ts). */
 export function questCharacter(id: string, requested = "random", h = new Herdr()): string {
@@ -223,7 +243,12 @@ export function questCLI(args: string[]): unknown {
   const [cmd, id, arg, ...rest] = args;
   if (!cmd || cmd === "help" || cmd === "--help") return { help: QUEST_HELP };
   if (cmd === "list") return boardSnapshot();
-  if (cmd === "accept") return acceptQuest(id, Number(arg), rest[0] || "random");
+  if (cmd === "accept" || cmd === "take") {
+    if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
+    if (cmd === "take") return takeFromSession(id, Number(arg));
+    guardProject(id);
+    return acceptQuest(id, Number(arg), rest[0] || "random");
+  }
   if (cmd === "dismiss" || cmd === "delete") {
     if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
     guardProject(id);

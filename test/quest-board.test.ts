@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { attempt, parseEstimate, dismissQuest, editBoard, editQuest, failQuest, failSessionQuests, failWorktreeQuests, postQuest, preference, questById, readBoard, reserveQuest, updateAttempt } from "../src/quest-board.ts";
-import { boardSnapshot, questCLI, performQuest, postFromSession, questCharacter, questGate, reportQuest } from "../src/quest-runner.ts";
+import { boardSnapshot, questCLI, performQuest, postFromSession, questCharacter, questGate, reportQuest, takeFromSession } from "../src/quest-runner.ts";
 import { chooseCharacter } from "../src/cast.ts";
 import { Herdr, type HcTerminal } from "../src/herdr.ts";
 import { LABEL, CLI_ENTRY } from "../src/paths.ts";
@@ -283,4 +283,37 @@ test("quest edit from a remote companion terminal is refused; a deleted quest sa
   process.env.HC_TERMINAL_ID = "t1";
   dismissQuest(q.id, q.revision);
   assert.throws(() => editQuest(q.id, q.revision + 1, { title: "x" }), /no longer on the board/);
+});
+
+function ownRepo() {
+  const repo = mkdtempSync(join(tmpdir(), "quest-take-"));
+  spawnSync("git", ["-C", repo, "init", "-q"]); spawnSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "init"]);
+  writeSpawn({ terminal: "t1", spawn: "s1", character: "mina", agent: "claude", cwd: repo, worktree: repo, ts: Date.now() });
+  const live: HcTerminal = { address: "t1", state: "live", labels: { [LABEL.spawn]: "s1" } };
+  return { repo, h: new Herdr((_cmd, args) => ({ code: 0, stderr: "", stdout: JSON.stringify(args[0] === "ls" ? [live] : live) })) };
+}
+
+test("quest take: a companion works a quest in its own session and reports it from there", () => {
+  const { repo, h } = ownRepo();
+  const q = post(realpathSync(repo));
+  const took = takeFromSession(q.id, q.revision, h);
+  const a = attempt(questById(q.id))!;
+  assert.equal(took.state, "active");
+  assert.deepEqual([a.terminal, a.spawn, a.character, a.claimed, a.worktree], ["t1", "s1", "mina", true, repo]);
+  assert.equal(took.complete, `waifu quest complete ${q.id} ${a.id} "What changed and how you verified it"`);
+  assert.equal(boardSnapshot(h).quests[0].state, "active", "no launch gate, and the session is live: it stays active");
+  assert.equal(reportQuest(q.id, a.id, "Fixed and verified", true, h).state, "completed");
+  assert.deepEqual(boardSnapshot(h).completed.map(c => [c.character, c.count]), [["mina", 1]], "it counts for the leaderboard");
+});
+
+test("quest take is refused remotely, for another project and when already running; accept keeps to the project too", () => {
+  const { repo, h } = ownRepo();
+  const mine = post(realpathSync(repo)), theirs = post(mkdtempSync(join(tmpdir(), "quest-other-")));
+  assert.throws(() => takeFromSession(theirs.id, theirs.revision, h), /only its own project's quests/);
+  assert.throws(() => questCLI(["accept", theirs.id, String(theirs.revision)]), /only its own project's quests/);
+  assert.throws(() => questCLI(["take", mine.id]), /Quest board/, "a revision is required");
+  takeFromSession(mine.id, mine.revision, h);
+  assert.throws(() => takeFromSession(mine.id, questById(mine.id).revision, h), /already accepted/);
+  process.env.HC_TERMINAL_ID = "host/t3";
+  assert.throws(() => takeFromSession(mine.id, questById(mine.id).revision, h), /local companion terminal/);
 });
