@@ -733,6 +733,41 @@ test("codex questions: an unanswered request_user_input call is pending until ev
   assert.equal(askRecordFor(both, "s1").id, "codex-call_1-0", "the id follows the first open question");
 });
 
+test("codex questions: a turn that ends unanswered takes the answer as a message, and the next user message settles it", () => {
+  const event = (payload: object) => JSON.stringify({ timestamp: "2026-11-11T09:19:49.000Z", type: "event_msg", payload });
+  const userSays = (text: string) => codexLine({ type: "message", role: "user", content: [{ type: "input_text", text }] });
+  const call = codexQuestionCall("call_k", [{ title: "May I use the credentials?", options: ["Yes, use them temporarily", "No, use existing snapshots only"] }]);
+  const accepted = codexLine({ type: "function_call_output", call_id: "call_k", output: '{"accepted":true}' });
+  const asking = [event({ type: "task_started", turn_id: "turn1" }), userSays("the matches are gucci"), call, accepted];
+  assert.equal(pendingQuestions(asking.join("\n"))!.ended, undefined, "still in its turn: the form is up");
+  assert.equal(pendingQuestions([...asking, userSays("also check the logs")].join("\n"))!.callId, "call_k", "a follow-up typed during the turn does not answer it");
+  assert.equal(pendingQuestions([...asking, event({ type: "task_complete", turn_id: "other" })].join("\n"))!.ended, undefined, "another turn ending says nothing");
+  const ended = [...asking, event({ type: "task_complete", turn_id: "turn1" })];
+  assert.equal(pendingQuestions(ended.join("\n"))!.ended, true);
+  assert.equal(pendingQuestions([...ended, event({ type: "task_started", turn_id: "turn2" }), userSays("1")].join("\n")), null, "said after the turn: settled");
+  assert.equal(pendingQuestions([call, event({ type: "turn_aborted", turn_id: "turn1" }), userSays("never mind")].join("\n")), null, "a turn seen only from its end, interrupted, ends too");
+
+  const calls: string[][] = [];
+  const h = new Herdr((cmd, args) => { calls.push([cmd, ...args]); return { code: 0, stdout: "{}", stderr: "" }; });
+  const spawn = { terminal: "t8", spawn: "s8" };
+  const state = questionState(ended.join("\n"));
+  assert.equal(syncCodexAsk(spawn, state, h, 5), "asked");
+  const ask = JSON.parse(readFileSync(paths.ask("t8"), "utf8"));
+  mkdirSync(join(process.env.COMPANION_STATE_DIR!, "answers"), { recursive: true });
+  writeFileSync(paths.answer(ask.id), JSON.stringify({ answer: "terminal" }));
+  assert.equal(syncCodexAsk(spawn, state, h, 6), "terminal");
+  assert.deepEqual(calls, [], "no form to open");
+  writeFileSync(paths.answer(ask.id), JSON.stringify({ answer: { answers: { "May I use the credentials?": "  " } } }));
+  assert.equal(syncCodexAsk(spawn, state, h, 6), "waiting", "blank answers send nothing");
+  assert.ok(existsSync(paths.ask("t8")) && !existsSync(`${paths.answer(ask.id)}.sent`), "and the question stays up");
+  writeFileSync(paths.answer(ask.id), JSON.stringify({ answer: { answers: { "May I use the credentials?": "Yes, use them temporarily" } } }));
+  assert.equal(syncCodexAsk(spawn, state, h, 7), "answered");
+  assert.deepEqual(calls, [["hc", "send", "--json", "t8", "May I use the credentials?: Yes, use them temporarily"]], "sent as a message, at the prompt");
+  const after = questionState([...ended, event({ type: "task_started", turn_id: "turn2" }), userSays("May I use the credentials?: Yes, use them temporarily")].join("\n"));
+  assert.equal(syncCodexAsk(spawn, after, h, 8 + DELIVERY_GRACE_MS + 1), "none", "and it is not asked again");
+  assert.ok(!existsSync(paths.ask("t8")));
+});
+
 test("codex questions: the observer pass asks in the chat, holds Needs you, and types the chat's answer into the form", () => {
   const calls: string[][] = [];
   const h = new Herdr((cmd, args) => { calls.push([cmd, ...args]); return { code: 0, stdout: "{}", stderr: "" }; });

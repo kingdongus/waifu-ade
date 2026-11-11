@@ -6,6 +6,9 @@
 // the chat and a "blocked" status, and an answer written by the chat is typed
 // into the TUI's form: ⇧← opens it, a number picks an option, text fills
 // "Other" or a free-text question, and Enter submits (verified with 0.167).
+// A turn can also end with the question unanswered; the TUI then holds no
+// form, so the answer goes in as a plain message, and the next user message
+// settles the question (otherwise every answer would be asked again).
 
 import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import type { AskRecord } from "./ask.ts";
@@ -15,7 +18,8 @@ import { paths } from "./paths.ts";
 import { readStatus, writeStatus } from "./store.ts";
 
 export interface CodexQuestion { index: number; title: string; options: string[] }
-export interface CodexAsk { callId: string; ts: number; questions: CodexQuestion[] }
+/** `ended`: the turn that asked has finished without an answer. */
+export interface CodexAsk { callId: string; ts: number; questions: CodexQuestion[]; ended?: boolean }
 /** What a session file's tail says about questions: the oldest open call, and every call it mentions. */
 export interface QuestionState { pending: CodexAsk | null; calls: string[] }
 /** How long a delivered answer may take to show up in the session file before the question is asked again. */
@@ -25,9 +29,20 @@ export function questionState(text: string): QuestionState {
   const asks: CodexAsk[] = [];
   const answered = new Set<string>(); // `${callId}:${index}`, or callId for the whole call
   const calls = new Set<string>();
+  const turnOf = new Map<CodexAsk, string | null>();
+  let turn: string | null = null; // the turn in progress, when the tail saw it start
   for (const line of text.split("\n")) {
     let e: any; try { e = JSON.parse(line); } catch { continue; }
     const p = e?.payload;
+    if (e?.type === "event_msg" && p) {
+      if (p.type === "task_started") turn = typeof p.turn_id === "string" ? p.turn_id : null;
+      else if (p.type === "task_complete" || p.type === "turn_aborted") {
+        const done = typeof p.turn_id === "string" ? p.turn_id : null;
+        for (const a of asks) if (!a.ended && (done === null || turnOf.get(a) === null || turnOf.get(a) === done)) a.ended = true;
+        if (done === null || done === turn) turn = null;
+      }
+      continue;
+    }
     if (e?.type !== "response_item" || !p) continue;
     if (p.type === "function_call" && /^request_user_input(_async)?$/.test(String(p.name)) && typeof p.call_id === "string") {
       calls.add(p.call_id);
@@ -39,14 +54,22 @@ export function questionState(text: string): QuestionState {
         const options = Array.isArray(q.options) ? q.options.map((o: any) => typeof o === "string" ? o : o?.label).filter((s: unknown): s is string => typeof s === "string" && s.trim() !== "") : [];
         questions.push({ index, title, options });
       });
-      if (questions.length) asks.push({ callId: p.call_id, ts: Date.parse(e.timestamp) || 0, questions });
+      if (questions.length) {
+        const ask: CodexAsk = { callId: p.call_id, ts: Date.parse(e.timestamp) || 0, questions };
+        asks.push(ask);
+        turnOf.set(ask, turn);
+      }
     } else if (p.type === "function_call_output" && typeof p.call_id === "string") {
       // The async call is acknowledged at once ({"accepted":true}); the blocking one's output is the answer.
       if (!/^\s*\{\s*"accepted"/.test(String(p.output ?? ""))) answered.add(p.call_id);
     } else if (p.type === "message" && p.role === "user") {
       const text = Array.isArray(p.content) ? p.content.map((c: any) => c?.text ?? "").join("\n") : "";
       const m = text.match(/<send_user_message_question_reply>\s*([\s\S]*?)\s*<\/send_user_message_question_reply>/);
-      if (!m) continue;
+      if (!m) {
+        // Said after the asking turn ended: the user has moved on (or answered in words), and Codex reads it.
+        for (const a of asks) if (a.ended) answered.add(a.callId);
+        continue;
+      }
       let replies: any[] = [];
       try { replies = JSON.parse(m[1]); } catch {}
       let parsed = false;
@@ -79,6 +102,14 @@ export function askRecordFor(ask: CodexAsk, spawn: string): AskRecord {
     questions: ask.questions.map((q) => ({ question: unique(q.title), options: q.options.map((label) => ({ label })) })),
     codex: { callId: ask.callId },
   };
+}
+
+/** The answers as one plain message, for a question whose turn has ended: "question: answer" per line. */
+export function answerMessage(rec: AskRecord, answers: Record<string, string>): string {
+  return (rec.questions ?? []).flatMap((q) => {
+    const value = String(answers[q.question] ?? "").trim();
+    return value ? [`${q.question}: ${value}`] : [];
+  }).join("\n");
 }
 
 /** Types the chat's answers into the TUI's form, one question after the other. The cursor starts on the first option. */
@@ -135,9 +166,14 @@ export function syncCodexAsk(spawn: { terminal: string; spawn: string }, state: 
   try { renameSync(file, claimed); } catch { return ours?.id === rec.id ? "waiting" : "asked"; }
   let answer: any;
   try { answer = JSON.parse(readFileSync(claimed, "utf8"))?.answer; } catch { renameSync(claimed, file); return "waiting"; } // half-written: next pass
-  if (answer === "terminal") { rmSync(claimed, { force: true }); try { h.keys(terminal, ["shift+left"]); } catch {} return "terminal"; }
+  if (answer === "terminal") { rmSync(claimed, { force: true }); if (!pending.ended) try { h.keys(terminal, ["shift+left"]); } catch {} return "terminal"; } // no form once the turn ended
   if (!answer || typeof answer !== "object" || !answer.answers) { rmSync(claimed, { force: true }); return "waiting"; }
-  try { deliverAnswers(h, terminal, rec, answer.answers); }
+  const message = pending.ended ? answerMessage(rec, answer.answers) : null;
+  if (message === "") { rmSync(claimed, { force: true }); return "waiting"; } // nothing to say: the question stays
+  try {
+    if (message === null) deliverAnswers(h, terminal, rec, answer.answers);
+    else h.send(terminal, message);
+  }
   catch (e) { renameSync(claimed, file); throw e; } // the answer stays for the next pass
   rmSync(claimed, { force: true });
   writeFileSync(sentMarker(rec.id), String(now));
