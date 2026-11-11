@@ -2,6 +2,8 @@
 import { peerDirectory } from "./peers.ts";
 import { ensureHub, openChatTab, migrateViews, hubBadge } from "./views.ts";
 import { questCLI } from "./quest-runner.ts";
+import { NOTIFY_HELP, listNotices, notifyFromSession, setNoticeState } from "./inbox.ts";
+import { readFileSync as readText } from "node:fs";
 // waifu: give coding agents in Herdr a companion character.
 
 import { renameWorktree, nukePreview, startNuke, readNukeJob, performNuke } from "./workspace-admin.ts";
@@ -22,6 +24,9 @@ const HELP = `waifu — anime companions for coding agents in Herdr
   waifu views hub                  open the persistent Battlefield hub
   waifu views chat <terminal> <spawn>  open or focus a dedicated chat tab
   waifu quest help                 shared quest board: post, list, edit, delete, complete, fail
+  waifu notify <kind> "title" [--body TEXT | --body-file FILE] [--url URL] [--key KEY]
+                                   a notice for the user: pr, needs-you, done, subtasks, info
+  waifu inbox [--all] [--json]     the notices; waifu inbox read|dismiss <id|all>
   waifu project-add <terminal> <spawn>  new worktree with a random companion in this project
   waifu add <terminal>             add a random companion to this companion’s worktree
   waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
@@ -175,6 +180,26 @@ export function main(argv: string[]): number {
       else if (!results.length) console.log("No companions running.");
       else console.log(table(results.map((r) => [r.terminal, r.character, r.ok ? (r.started === false ? "queued" : "sent") : `failed: ${r.error}`]), ["TERMINAL", "CHARACTER", "RESULT"]));
       return results.every((r) => r.ok) ? 0 : 1;
+    }
+    case "notify": {
+      if (!pos.length || opt.help) { console.error(NOTIFY_HELP); return pos.length ? 0 : 2; }
+      if (typeof opt.body === "string" && typeof opt["body-file"] === "string") { console.error("Give --body or --body-file, not both."); return 2; }
+      const body = typeof opt["body-file"] === "string" ? readText(opt["body-file"], "utf8") : typeof opt.body === "string" ? opt.body : undefined;
+      const notice = notifyFromSession({ kind: pos[0], title: pos.slice(1).join(" "), body, url: typeof opt.url === "string" ? opt.url : undefined, key: typeof opt.key === "string" ? opt.key : undefined });
+      console.log(JSON.stringify({ id: notice.id, kind: notice.kind, state: notice.state }));
+      return 0;
+    }
+    case "inbox": {
+      if (pos[0] === "read" || pos[0] === "dismiss") {
+        if (!pos[1]) { console.error("usage: waifu inbox read|dismiss <id|all>"); return 2; }
+        console.log(JSON.stringify({ changed: setNoticeState(pos[1], pos[0] === "read" ? "read" : "dismissed") }));
+        return 0;
+      }
+      const notices = listNotices(Boolean(opt.all));
+      if (opt.json) console.log(JSON.stringify(notices));
+      else if (!notices.length) console.log("No notices.");
+      else console.log(table(notices.map(n => [n.id, n.state, n.kind, `${n.character} (${n.terminal})`, n.title]), ["ID", "STATE", "KIND", "FROM", "TITLE"]));
+      return 0;
     }
     case "say": {
       if (pos.length < 2) { console.error("usage: waifu say <terminal> <text> [--character ID]"); return 2; }

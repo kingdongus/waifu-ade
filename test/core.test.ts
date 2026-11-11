@@ -1,5 +1,6 @@
 import { PEER_INSTRUCTIONS } from "../src/peers.ts";
 import { QUEST_INSTRUCTIONS } from "../src/quest-instructions.ts";
+import { NOTIFY_INSTRUCTIONS } from "../src/inbox.ts";
 // Store, adapters, tap and spawn, against a temp state dir and a fake Herdr.
 
 import { test, beforeEach } from "node:test";
@@ -563,7 +564,7 @@ test("shared instructions persist and each backend snapshots them at launch", ()
     const argv = agent.launch(ctx).argv;
     return agent.id === "claude" ? argv[argv.indexOf("--append-system-prompt") + 1] : JSON.parse(argv.find((x: string) => x.startsWith("developer_instructions=")).split("=").slice(1).join("="));
   };
-  for (const agent of [claude, codex]) assert.equal(promptOf(agent), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS);
+  for (const agent of [claude, codex]) assert.equal(promptOf(agent), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS + NOTIFY_INSTRUCTIONS);
   const rules = 'Commit after every significant work item.\nLiteral text: `code`, $HOME, "quotes".';
   writeFileSync(file, rules);
   const snapshots = [claude, codex].map(promptOf);
@@ -574,7 +575,7 @@ test("shared instructions persist and each backend snapshots them at launch", ()
   gc(new Set(), 0, Date.now() + 1000);
   assert.equal(readFileSync(file, "utf8"), "Updated shared rules.", "session cleanup preserves shared instructions");
   writeFileSync(file, " ");
-  assert.equal(promptOf(codex), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS, "empty instructions disable the shared rules");
+  assert.equal(promptOf(codex), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS + NOTIFY_INSTRUCTIONS, "empty instructions disable the shared rules");
   writeFileSync(file, "x".repeat(32001));
   assert.throws(() => promptOf(codex), /32,000/);
 });
