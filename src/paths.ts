@@ -1,4 +1,4 @@
-import { existsSync, lstatSync, mkdirSync, readdirSync, renameSync, rmdirSync, symlinkSync } from "node:fs";
+import { existsSync, renameSync, symlinkSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,9 +6,6 @@ import { fileURLToPath } from "node:url";
 /** The repo (or installed copy) this CLI runs from. */
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const CLI_ENTRY = join(REPO, "src/cli.ts");
-export const MOD_SOURCE = join(REPO, "mod/companion");
-
-export const MOD_NAME = "companion";
 export const LABEL = {
   character: "companion.character",
   spawn: "companion.spawn",
@@ -24,62 +21,21 @@ export function home(): string {
   return process.env.HOME || homedir();
 }
 
-/** The Herdr desktop app's own folder (its layouts and mods): only the mod is installed there. */
-export function herdrHome(): string {
-  return process.env.HERDR_APP_HOME || join(home(), ".config/herdr-app");
-}
-
 /**
  * Waifu's folder: the helpers `waifu install` builds, the shared instructions, the seen marks, the app's
  * settings, worktree names and removal jobs, pasted images (`attachments/companion/`, the path recorded in
- * chats). `WAIFU_HOME` overrides it. These used to live in Herdr's folder (`companion/`,
- * `attachments/companion/`); the first call moves them over (see `moveFromHerdr`).
+ * chats). `WAIFU_HOME` overrides it.
  */
 export function waifuHome(): string {
-  if (process.env.WAIFU_HOME) return process.env.WAIFU_HOME;
-  const dir = join(home(), ".config", "waifu");
-  if (!existsSync(dir)) moveFromHerdr(dir);
-  return dir;
+  return process.env.WAIFU_HOME || join(home(), ".config", "waifu");
 }
 
-/** Pasted images inside Waifu's folder; Herdr's folder links here, as the mod shows previews relative to it. */
+/** Pasted images inside Waifu's folder. */
 export const imagesDir = () => join(waifuHome(), "attachments", "companion");
 
 /**
- * One-time move of Waifu's files out of Herdr's folder. Renames on one disk are atomic; whoever creates the
- * folder first does the move, everyone else finds it done. The images' old place becomes a link, so paths
- * recorded in chats and agent sessions keep resolving.
- */
-function moveFromHerdr(dir: string) {
-  try {
-    mkdirSync(dirname(dir), { recursive: true });
-    mkdirSync(dir, { mode: 0o700 });
-  } catch {
-    return;
-  }
-  const old = join(herdrHome(), "companion");
-  try {
-    for (const name of readdirSync(old)) renameSync(join(old, name), join(dir, name));
-    rmdirSync(old);
-  } catch {
-    /* nothing there */
-  }
-  const oldImages = join(herdrHome(), "attachments", "companion");
-  try {
-    if (lstatSync(oldImages).isDirectory()) {
-      mkdirSync(join(dir, "attachments"), { recursive: true, mode: 0o700 });
-      renameSync(oldImages, join(dir, "attachments", "companion"));
-      symlinkSync(join(dir, "attachments", "companion"), oldImages);
-    }
-  } catch {
-    /* no images yet */
-  }
-}
-
-/**
  * Where companion state lives (chat logs, spawn records, the quest board): `COMPANION_STATE_DIR`, else
- * `${XDG_STATE_HOME:-~/.local/state}/waifu`. Outside the mod folder: Herdr reloads a mod whenever a file in
- * it changes. The old `herdr-companion` folder is renamed on first use and left as a link: running agents'
+ * `${XDG_STATE_HOME:-~/.local/state}/waifu`. The old `herdr-companion` folder is renamed on first use and left as a link: running agents'
  * settings files and hooks still name it.
  */
 export function stateDir(): string {

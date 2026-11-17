@@ -1,5 +1,5 @@
-//! companion-chat against the mod's own JavaScript (app/fixtures/chat, written
-//! by scripts/build-chat-goldens.ts from mod/companion/*.js and src/rich.ts).
+//! companion-chat against recorded results (app/fixtures/chat). They were recorded from the
+//! JavaScript this crate was ported from; that code is gone, so they are regression fixtures.
 
 use companion_chat::extras::{Roster, file_references, slash_matches};
 use companion_chat::fx;

@@ -5,11 +5,11 @@ are welcome. Discuss larger UI or architecture changes in an issue first.
 
 ## Development
 
-Use Node 24+. Run `npm ci`, then `npm run check` and `npm run check:assets`.
-On an Apple Silicon Mac, run `scripts/ci-herdr-check.sh` for native rendering.
-`HERDR_APP=/path/to/herdr-app scripts/ci-herdr-check.sh` uses an installed app.
-Fake-UI tests exercise state and events; native checks catch renderer/API issues.
-Neither substitutes for checking the actual interaction in Herdr.
+`AGENTS.md` has the layout, the commands and the rules; `app/AGENTS.md` the Rust side.
+Use Node 24+. Run `npm ci`, then `npm run check` and `npm run check:assets`; in `app/`,
+`cargo test --release --workspace` and Clippy. The unit tests exercise state and logic; the
+native checks (`scripts/smoke-hearth.py`) drive the real window. Neither substitutes for
+using the change in the app.
 
 Run `./install.sh` to install a checkout. Keep the checkout in place: the CLI
 and installed helper scripts refer to it. See the README for prerequisites.

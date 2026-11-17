@@ -15,19 +15,6 @@ jobs:
       - run: npm test
       - run: npm run check:assets
 
-  # `herdr-app check` against the pinned Herdr release (reference/README.md):
-  # the script downloads it, verifies its SHA-256 and checks the mod twice
-  # (empty props, then demo props). Herdr's macOS build is Apple Silicon only.
-  herdr-check:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: scripts/ci-herdr-check.sh
-      - run: node scripts/check-clean-install.ts
-
   # The Rust client (app/, see app/PROGRESS.md). The fixture check runs the TS
   # store against app/fixtures: a state-format change on the TS side must be
   # regenerated (node scripts/build-state-fixtures.ts) and the Rust types follow.
@@ -40,8 +27,6 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: node --disable-warning=ExperimentalWarning scripts/build-state-fixtures.ts --check
-      - run: node --disable-warning=ExperimentalWarning scripts/build-chat-goldens.ts --check
-      - run: node --disable-warning=ExperimentalWarning scripts/build-hub-goldens.ts --check
       - run: node --disable-warning=ExperimentalWarning scripts/build-reward-icons.ts --check
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
       - run: cargo fmt --manifest-path app/Cargo.toml --all -- --check

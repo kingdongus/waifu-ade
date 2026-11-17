@@ -51,10 +51,8 @@ Reimport and regenerate the Rust app's shared art and metadata with:
 
 ```sh
 node scripts/import-character-batch.ts art/character-batches/batch-three.json /path/to/characters_batch_3
-npm run sprites
-npm run walks
-node scripts/build-chat-goldens.ts
-node scripts/build-hub-goldens.ts
+npm run sprites   # the portraits and app/assets/roster.json
+npm run walks     # the walking frames and app/assets/walk-bounds.json
 ```
 
 The importer validates the complete batch before copying and supports `--check`

@@ -14,9 +14,6 @@ notices remain applicable:
   third-party Google Fonts releases under SIL Open Font License 1.1. Their
   original notices are preserved in [the fonts directory](mod/companion/fonts/README.md).
 - PxPlus IBM VGA 8x16 is referenced from Herdr; its font file is not bundled here.
-- `reference/` contains Herdr API declarations/schema for interoperability;
-  these are upstream reference material, not AI-generated artwork or an
-  assertion of ownership of Herdr. See [the reference notes](reference/README.md).
 - Node.js development dependencies retain their own licenses. `node_modules`
   is not included in the repository or source release.
 - `app/vendor/gpui-pre` and `app/vendor/gpui-pre-apple` contain GPUI 0.3.12

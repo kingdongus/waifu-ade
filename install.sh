@@ -1,6 +1,6 @@
 #!/bin/sh
-# Installs Herdr Companions from this checkout: the Herdr mod, and `waifu`
-# on ~/.local/bin. Needs Node 24+, the Herdr app and herdr-core.
+# Installs the `waifu` CLI from this checkout: the helpers Waifu ADE calls, and
+# `waifu` on ~/.local/bin. Needs Node 24+ and herdr-core.
 set -eu
 root=$(cd "$(dirname "$0")" && pwd)
 command -v node >/dev/null 2>&1 || { echo "waifu needs Node 24+ (node not found)" >&2; exit 1; }

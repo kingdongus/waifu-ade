@@ -78,9 +78,6 @@ fn run_command(mut cmd: Command, name: &str, timeout: Duration) -> Result<Value,
     // Started from a companion's terminal, the app would otherwise pass that terminal on: the helpers would
     // act as that companion (quest edits gated to its project, spawns recorded as its children).
     cmd.env_remove("HC_TERMINAL_ID");
-    // Never the Herdr desktop app: the helpers skip its tabs and panes (src/herdr.ts `standalone`), and so does
-    // whatever they start, such as a quest's launcher.
-    cmd.env("COMPANION_STANDALONE", "1");
     let mut child = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| format!("{name}: {e}"))?;
     // Both pipes are drained on their own threads, so a chatty helper cannot block on a full pipe.
     let drain = |pipe: Option<std::process::ChildStdout>| {

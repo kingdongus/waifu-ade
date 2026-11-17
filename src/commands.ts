@@ -1,8 +1,7 @@
 import { characterLaunch } from "./harness-settings.ts";
-import { ensureHub } from "./views.ts";
 import { failSessionQuests } from "./quest-board.ts";
 import { worktreeName, workspaceFor } from "./workspace-admin.ts";
-import { prepareWorkspace, samePath } from "./worktrees.ts";
+import { prepareWorkspace } from "./worktrees.ts";
 import { ObserverCache } from "./observer-cache.ts";
 import { workspaceDisplay } from "./workspace-observer.ts";
 import { agentCommand } from "./agent-command.ts";
@@ -14,9 +13,7 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
-  readdirSync,
   readFileSync,
-  renameSync,
   readlinkSync,
   realpathSync,
   rmSync,
@@ -28,10 +25,10 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { hookSettings, installStatusDispatcher, preserveStatusLine, shellQuote } from "./adapters/claude.ts";
 import { adapter, randomAdapter } from "./adapters/index.ts";
-import { Herdr, HerdrError, closePane, findBin, noWindow, standalone, type HcTerminal } from "./herdr.ts";
+import { Herdr, HerdrError, findBin, type HcTerminal } from "./herdr.ts";
 import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
-import { LABEL, MOD_NAME, MOD_SOURCE, REPO, herdrHome, home, imagesDir, paths, fileKey, stateDir, tapCommand, waifuHome } from "./paths.ts";
+import { LABEL, REPO, home, imagesDir, paths, fileKey, stateDir, tapCommand, waifuHome } from "./paths.ts";
 import { ROSTER, findCharacter, type Character } from "./roster/characters.ts";
 import {
   appendMessage,
@@ -50,10 +47,6 @@ import {
 } from "./store.ts";
 import { blocksToParts as flatten, plainText as flatText } from "./normalize.ts";
 import { toBlocks } from "./rich.ts";
-
-export const DEFAULT_BOX_PX = 480; // with --terminal open: room for two or three boxes and the input field
-/** A collapsed terminal pane: just its header bar (the agent keeps running on one row). */
-export const TERMINAL_HEADER_PX = 34;
 
 /** The character asked for by id, or a semi-random one that avoids doubles (see cast.ts). `--character` is the only deterministic path. */
 export function pickCharacter(cast: CastMember[], requested?: string, stage: Stage = {}): Character {
@@ -136,11 +129,7 @@ export interface SpawnOptions {
   random?: (n: number) => number;
   cwd?: string;
   character?: string;
-  height?: number;
-  /** "collapsed" (default): the agent's terminal folds to its header and the chat takes the tab. "open": a split. */
-  terminal?: "collapsed" | "open";
   extra?: string[];
-  newSpace?: boolean;
   worktree?: boolean;
   worktreeName?: string;
   /** What a new worktree starts from, instead of the project's setting: `default`, `head` or a branch. */
@@ -160,9 +149,6 @@ export interface SpawnResult {
   agent: string;
   terminal: string;
   character: Character;
-  tab?: string;
-  space?: string;
-  modPane?: string;
   warnings: string[];
   cwd: string;
   worktree?: string;
@@ -208,10 +194,6 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const spawnId = opts.plannedSpawn ?? randomBytes(4).toString("hex");
   const parent = opts.parent === undefined ? spawnedBy(process.env.HC_TERMINAL_ID, terminals) : (opts.parent ?? undefined);
 
-  // A space already working in this folder gets the new tab; otherwise a new space. Only a terminal tab
-  // needs the window, and it is asked before any worktree exists; a background companion starts through hc alone.
-  const background = opts.terminal !== "open" && !opts.newSpace;
-  const world = background || opts.newSpace ? null : h.world();
   const workspace = prepareWorkspace(cwd, character.id, spawnId, opts.worktree !== false, opts.worktreeName, opts.base);
   cwd = workspace.cwd;
   const context = {
@@ -228,15 +210,11 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   const agentArgv = [...(launch.prefix ?? []), ...command, ...launch.argv.slice(1)];
   const argv = opts.gate ? [...opts.gate.argv, ...agentArgv] : agentArgv;
   opts.gate?.beforeLaunch();
-  const space = world?.spaces?.find((s) => !s.machine && samePath(s.folder, cwd));
-  let made: { terminal: string; tab?: string; space?: string };
+  // The session runs in herdr-core, in no window: the app shows it.
+  let made: { terminal: string };
   opts.beforeStart?.();
   try {
-    made = background
-      ? h.start(argv, cwd)
-      : space
-        ? h.do("tab.new", { space: space.id, name: character.name, folder: cwd, argv })
-        : h.do("space.new", { folder: cwd, tab: character.name, argv, machine: "" });
+    made = h.start(argv, cwd);
   } catch (e) {
     const receipt = opts.gate?.receipt();
     if (receipt) made = { terminal: receipt };
@@ -258,15 +236,13 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   clearMessages(terminal);
   writeStatus(terminal, { status: "idle", ts: Date.now(), spawn: spawnId });
 
-  // Release quest startup before optional UI work: hooks now have durable identity.
+  // Release quest startup: hooks now have durable identity.
   if (opts.gate) {
     writeSpawn({
       terminal,
       character: character.id,
       agent: agent.id,
       spawn: spawnId,
-      space: made.space,
-      tab: made.tab,
       cwd,
       worktree: workspace.worktree,
       branch: workspace.branch,
@@ -278,45 +254,12 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
     opts.gate.ready(terminal);
   }
 
-  let modPane: string | undefined;
-  try {
-    if (background) {
-      ensureHub(h);
-    } else {
-      const where = h.paneOf(terminal);
-      const collapsed = (opts.terminal ?? "collapsed") === "collapsed";
-      const props = {
-        terminal,
-        character: character.id,
-        spawn: spawnId,
-        tab: where?.tab.id ?? made.tab,
-        terminalLayout: collapsed ? "collapsed" : "open",
-      };
-      const split = h.do("pane.split", { direction: "down", pane: where?.pane, mod: MOD_NAME, props });
-      modPane = split.pane;
-      if (modPane && collapsed && where?.pane) {
-        h.do("layout.resize", { id: where.pane, px: TERMINAL_HEADER_PX });
-        h.do("layout.resize", { id: modPane, weight: 1 });
-        h.do("pane.focus", { pane: modPane });
-      } else {
-        if (modPane) h.do("layout.resize", { id: modPane, px: opts.height ?? DEFAULT_BOX_PX });
-        h.do("pane.focus", { terminal });
-      }
-    }
-  } catch (e) {
-    // Without a Herdr window there is no hub or box to open: the standalone client shows the companion.
-    if (!noWindow(e)) warnings.push(`the dialogue box didn't open: ${(e as Error).message}. Run \`waifu install\` and try again.`);
-  }
-
   if (!opts.gate || readSpawn(terminal)?.spawn === spawnId)
     writeSpawn({
       terminal,
       character: character.id,
       agent: agent.id,
       spawn: spawnId,
-      space: made.space,
-      tab: made.tab,
-      modPane,
       cwd,
       worktree: workspace.worktree,
       branch: workspace.branch,
@@ -334,9 +277,6 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
     agent: agent.id,
     terminal,
     character,
-    tab: made.tab,
-    space: made.space,
-    modPane,
     warnings,
     cwd,
     worktree: workspace.worktree,
@@ -353,14 +293,6 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
   if (!target || !target.labels[LABEL.character] || target.labels[LABEL.spawn] !== expectedSpawn || (rec && rec.spawn !== expectedSpawn))
     throw new Error("This companion session has changed. Refresh the party and try again.");
   const archive = join(stateDir(), "archives", `${fileKey(terminal)}-${fileKey(expectedSpawn)}.jsonl`);
-  let pane: string | undefined,
-    windowOpen = true;
-  try {
-    pane = h.paneOf(terminal)?.pane;
-  } catch (e) {
-    if (!noWindow(e)) throw e;
-    windowOpen = false;
-  }
   if (target.state === "live") h.stop(terminal);
   const stopped = h.terminal(terminal);
   if (!stopped || stopped.state !== "finished" || stopped.labels[LABEL.spawn] !== expectedSpawn)
@@ -384,17 +316,6 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
   });
   forgetTerminal(terminal);
   const warnings: string[] = [];
-  // The standalone client never asks the window; a companion the Herdr app spawned may leave its box there.
-  if (!windowOpen && standalone() && rec?.modPane)
-    warnings.push("If the Herdr app is open, its box for this companion stays until you close it.");
-  if (windowOpen)
-    for (const id of new Set([pane, rec?.modPane].filter((p): p is string => Boolean(p)))) {
-      try {
-        closePane(h, id);
-      } catch (e) {
-        if (!noWindow(e)) warnings.push(`Companion stopped, but pane ${id} could not be closed: ${(e as Error).message}`);
-      }
-    }
   return { terminal, history, warnings };
 }
 
@@ -412,13 +333,6 @@ export function release(terminal: string, h = new Herdr()): string[] {
     });
   } catch (e) {
     notes.push(`labels not cleared: ${(e as Error).message}`);
-  }
-  if (rec?.modPane) {
-    try {
-      closePane(h, rec.modPane);
-    } catch (e) {
-      notes.push(`could not close the dialogue box: ${(e as Error).message}`);
-    }
   }
   if (rec) failSessionQuests(terminal, rec.spawn, "Companion detached before completion; its agent may still be running.");
   forgetTerminal(terminal);
@@ -500,114 +414,10 @@ export function listRows(h = new Herdr()): string[][] {
 
 // ---- install / doctor
 
-/** Every script the mod loads. A test checks the folder against it: a missing one breaks the mod's reload in Herdr. */
-export const MOD_CODE = [
-  "main.js",
-  "mod.json",
-  "sprites.js",
-  "box.js",
-  "rich.js",
-  "vitals.js",
-  "file-refs.js",
-  "quest-board.js",
-  "slash-commands.js",
-  "battlefield.js",
-  "party.js",
-  "walk-bounds.js",
-  "islands.js",
-  "biome-assets.js",
-  "ground.js",
-  "live-data.js",
-  "camera.js",
-  "interstice.js",
-  "news.js",
-  "leaderboard.js",
-  "mail.js",
-  "waifu-home.js",
-];
-
-/** Every file the installed mod needs, relative to mod/companion: its code, portraits and fonts. */
-export function modFiles(): string[] {
-  const under = (dir: string, ok: (name: string) => boolean) => {
-    const root = join(MOD_SOURCE, dir);
-    return existsSync(root)
-      ? readdirSync(root, { recursive: true, withFileTypes: true })
-          .filter((e) => e.isFile() && ok(e.name))
-          .map((e) => join(e.parentPath, e.name).slice(MOD_SOURCE.length + 1))
-      : [];
-  };
-  const art = under("portraits", (n) => n.endsWith(".png"));
-  const fonts = under("fonts", (n) => /\.(ttf|otf|txt|md)$/i.test(n));
-  return [
-    ...MOD_CODE,
-    ...art.sort(),
-    ...under("biomes", (n) => n.endsWith(".png")).sort(),
-    ...under("walks", (n) => n.endsWith(".png")).sort(),
-    ...fonts.sort(),
-    ...under("icons", (n) => /\.(svg|png)$/.test(n)).sort(),
-  ];
-}
-
-/**
- * Settings from before per-character fonts had "font" and "text_size" set to
- * the old defaults, which would now override every character. Those two keys
- * are dropped when they still hold the old defaults; a changed value is kept
- * as the explicit override.
- */
-export function migrateSettings(text: string): string | null {
-  let s: Record<string, unknown>;
-  try {
-    s = JSON.parse(text);
-  } catch {
-    return null;
-  }
-  if (s === null || typeof s !== "object" || Array.isArray(s)) return null;
-  if (!("font" in s) && !("text_size" in s) && "font_override" in s) return null;
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(s)) {
-    if (k === "font") {
-      if (v !== "PxPlus IBM VGA 8x16" && v) out.font_override = v;
-      continue;
-    }
-    if (k === "text_size") {
-      if (v !== 16 && v) out.text_size_override = v;
-      continue;
-    }
-    if (k === "portrait_scale") continue;
-    out[k] = v;
-  }
-  out.font_override ??= null;
-  out.text_size_override ??= null;
-  return JSON.stringify(out, null, 2) + "\n";
-}
-
-export function installedModDir(): string {
-  return join(herdrHome(), "mods", MOD_NAME);
-}
-
 export function install(opts: { bin?: boolean } = {}): string[] {
   const notes: string[] = [];
   ensureStateDirs();
   mkdirSync(dirname(paths.instructions()), { recursive: true });
-  const dest = installedModDir();
-  mkdirSync(dest, { recursive: true });
-  const files = modFiles();
-  for (const f of files) {
-    mkdirSync(dirname(join(dest, f)), { recursive: true });
-    const target = join(dest, f),
-      content = readFileSync(join(MOD_SOURCE, f));
-    if (existsSync(target) && readFileSync(target).equals(content)) continue;
-    // Herdr watches this directory: never expose a truncated script or asset.
-    const pending = `${target}.install-${process.pid}`;
-    writeFileSync(pending, content);
-    renameSync(pending, target);
-  }
-  // Portraits of characters no longer in the build go too.
-  const keep = new Set(files);
-  const installedArt = join(dest, "portraits");
-  if (existsSync(installedArt))
-    for (const e of readdirSync(installedArt, { recursive: true, withFileTypes: true }))
-      if (e.isFile() && !keep.has(join(e.parentPath, e.name).slice(dest.length + 1))) rmSync(join(e.parentPath, e.name));
   if (process.platform === "darwin") {
     const helperDir = join(waifuHome(), "helpers");
     mkdirSync(helperDir, { recursive: true });
@@ -633,11 +443,6 @@ export function install(opts: { bin?: boolean } = {}): string[] {
     mode: 0o700,
   });
   chmodSync(adminHelper, 0o700);
-  const viewsHelper = join(observerDir, "companion-views");
-  writeFileSync(viewsHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "views"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(viewsHelper, 0o700);
   const questHelper = join(observerDir, "companion-quest");
   writeFileSync(questHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "quest"].map(shellQuote).join(" ") + ' "$@"\n', {
     mode: 0o700,
@@ -670,21 +475,9 @@ export function install(opts: { bin?: boolean } = {}): string[] {
     { mode: 0o700 },
   );
   chmodSync(dispatchHelper, 0o700);
-  for (const retired of ["companion-workspaces", "companion-subagents"]) rmSync(join(observerDir, retired), { force: true }); // the mod polls companion-observe
-  // The helpers used to be in Herdr's folder: the copies there are stale now (the mod installed above calls Waifu's).
-  const oldHelpers = join(herdrHome(), "helpers");
-  if (existsSync(oldHelpers))
-    for (const name of readdirSync(oldHelpers)) if (name.startsWith("companion-")) rmSync(join(oldHelpers, name), { force: true });
-  // The mod shows pasted-image previews relative to Herdr's folder: link that place to Waifu's images.
-  const images = imagesDir(),
-    link = join(herdrHome(), "attachments", "companion");
-  mkdirSync(images, { recursive: true, mode: 0o700 });
-  try {
-    if (!lstatSync(link).isSymbolicLink()) notes.push(`left ${link} alone (a folder, not a link to ${images})`);
-  } catch {
-    mkdirSync(dirname(link), { recursive: true });
-    symlinkSync(images, link);
-  }
+  for (const retired of ["companion-workspaces", "companion-subagents", "companion-views"])
+    rmSync(join(observerDir, retired), { force: true });
+  mkdirSync(imagesDir(), { recursive: true, mode: 0o700 });
   notes.push(`helpers and settings live in ${waifuHome().replace(home(), "~")}`);
   const observeHelper = join(observerDir, "companion-observe");
   writeFileSync(observeHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "observe"].map(shellQuote).join(" ") + "\n", {
@@ -710,17 +503,6 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   installStatusDispatcher();
   const rerendered = rerenderLogs();
   if (rerendered) notes.push(`re-rendered ${rerendered} stored message(s) with the current formatting`);
-  const settingsPath = join(dest, "settings.json");
-  if (!existsSync(settingsPath)) copyFileSync(join(MOD_SOURCE, "settings.default.json"), settingsPath);
-  else {
-    const migrated = migrateSettings(readFileSync(settingsPath, "utf8"));
-    if (migrated) {
-      writeFileSync(settingsPath, migrated);
-      notes.push("settings.json: per-character fonts now apply (font_override / text_size_override to force one)");
-    }
-  }
-  notes.push(`mod installed to ${dest.replace(home(), "~")}`);
-  notes.push("New or changed fonts load when Herdr restarts.");
   if (opts.bin !== false) {
     const binDir = join(home(), ".local/bin");
     mkdirSync(binDir, { recursive: true });
@@ -766,17 +548,6 @@ export function rerenderLogs(): number {
   return n;
 }
 
-export function modIsCurrent(): boolean {
-  const dest = installedModDir();
-  return modFiles().every((f) => {
-    try {
-      return readFileSync(join(dest, f)).equals(readFileSync(join(MOD_SOURCE, f)));
-    } catch {
-      return false;
-    }
-  });
-}
-
 /** Removes ~/.local/bin/companion when it is our link from before the rename (it now points at a missing file). */
 function removeLegacyLink(): boolean {
   const link = join(home(), ".local/bin/companion");
@@ -791,11 +562,6 @@ function removeLegacyLink(): boolean {
 
 export function uninstall(): string[] {
   const notes: string[] = [];
-  const dest = installedModDir();
-  if (existsSync(dest)) {
-    rmSync(dest, { recursive: true, force: true });
-    notes.push(`removed ${dest.replace(home(), "~")}`);
-  }
   const link = join(home(), ".local/bin/waifu");
   try {
     if (lstatSync(link).isSymbolicLink() && realpathSync(link) === realpathSync(join(REPO, "bin/waifu"))) {
@@ -843,12 +609,6 @@ export function doctor(h = new Herdr()): Check[] {
     what: "herdr-core (hc)",
     detail: hcV ?? "not found: curl -fsSL https://releases.herdr.dev/core/install.sh | sh",
   });
-  const appV = version("herdr-app");
-  checks.push({
-    ok: appV !== null,
-    what: "Herdr app",
-    detail: appV ?? "not found: curl -fsSL https://releases.herdr.dev/app/install.sh | sh",
-  });
   if (hcV) {
     try {
       h.terminals();
@@ -857,23 +617,6 @@ export function doctor(h = new Herdr()): Check[] {
       checks.push({ ok: false, what: "core reachable", detail: (e as Error).message });
     }
   }
-  if (appV) {
-    try {
-      h.world();
-      checks.push({ ok: true, what: "Herdr window", detail: "open" });
-    } catch {
-      checks.push({ ok: "warn", what: "Herdr window", detail: "not open; start Herdr before spawning" });
-    }
-  }
-  checks.push({
-    ok: modIsCurrent() ? true : existsSync(installedModDir()) ? "warn" : false,
-    what: "mod",
-    detail: modIsCurrent()
-      ? `installed, current (${installedModDir().replace(home(), "~")})`
-      : existsSync(installedModDir())
-        ? "installed but stale: waifu install"
-        : "not installed: waifu install",
-  });
   const claudeV = version("claude");
   checks.push({
     ok: claudeV === null ? "warn" : atLeast(claudeV, "2.1.295") ? true : "warn",
@@ -897,8 +640,4 @@ export function doctor(h = new Herdr()): Check[] {
     detail: `${dir.replace(home(), "~")} (${mode === "missing" ? "created on first spawn" : `mode ${mode}`})`,
   });
   return checks;
-}
-
-export function listModFiles(): string[] {
-  return readdirSync(MOD_SOURCE);
 }

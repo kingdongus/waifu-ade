@@ -47,9 +47,6 @@ const spawns: SpawnRecord[] = [
     character: "miso",
     agent: "claude",
     spawn: "s-miso",
-    space: "sp1",
-    tab: "tab1",
-    modPane: "p1",
     cwd: "/w/proj",
     worktree: "/w/.proj-companions/miso-1",
     branch: "companion/miso-1",
@@ -315,7 +312,7 @@ for (const [name, value] of Object.entries(expected))
   writeFileSync(join(work, "expected", `${name}.json`), JSON.stringify(value, null, 2) + "\n");
 
 // Files that are not part of the contract: locks, logs, empty dirs, the binary db (compared by content).
-// This script owns state/ and expected/ only; app/fixtures/chat belongs to build-chat-goldens.ts.
+// This script owns state/ and expected/ only; app/fixtures/chat and hub are recorded goldens with no generator.
 const OWNED = ["state", "expected"];
 function files(dir: string): string[] {
   if (!existsSync(dir)) return [];

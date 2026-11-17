@@ -11,11 +11,11 @@ this file says how to work on it. `app/AGENTS.md` has the Rust side in detail.
 |---|---|
 | `app/` | The app: a Cargo workspace of five crates, its assets and vendored GPUI. Binary: `waifu-ade` |
 | `src/` | The `waifu` CLI and the helpers the app calls (TypeScript, run by Node directly, no build step) |
-| `test/` | Tests of `src/` (`node --test`), with a fake Herdr in `test/fake/` |
+| `test/` | Tests of `src/` (`node --test`); herdr-core is replaced by a fake runner inside the tests |
 | `scripts/` | Asset builders and importers, and the native UI checks (`smoke-hearth.py`, `bench-rust-ui.py`) |
-| `mod/companion/` | Portraits, walk sprites, fonts, icons and island scenery the app draws, beside the legacy Herdr mod's JavaScript, which the app does not run. `mod/README.md` says which is which |
+| `mod/companion/` | Assets the app draws: portraits, walk sprites, fonts, icons and island scenery. The folder is named for the Herdr mod it once was (`mod/README.md`) |
 | `docs/` | Reference and design notes; `docs/README.md` says which are current |
-| `art/`, `native/`, `reference/` | Source art and its builders; a Swift clipboard helper; the pinned Herdr release |
+| `art/`, `native/` | Source art and its builders; a Swift clipboard helper |
 
 The app never writes agent state itself. It reads the state directory (`companion-state`) and
 asks for changes through helper scripts that `waifu install` writes to `~/.config/waifu/helpers`;
@@ -54,15 +54,17 @@ change to anything drawn also needs a look at the result: see "Checking what is 
 
 ## Rules
 
-- **The app must not touch the Herdr desktop app** or its folder (`~/.config/herdr-app`). The
-  app's own state is in `~/.config/waifu` and `~/.local/state/waifu`. The CLI is the exception:
-  `waifu install` (what `./install.sh` runs) still installs the legacy mod into Herdr's folder.
+- **Nothing here touches the Herdr desktop app** or its folder (`~/.config/herdr-app`): the app
+  and the CLI talk to herdr-core (`hc`) only. Their own state is in `~/.config/waifu` and
+  `~/.local/state/waifu`.
 - **Never edit a user's settings or state by hand** to make something work, and do not run
   `waifu install` or `./install.sh` to try something out: they write to the real folders. Tests
-  set `WAIFU_HOME`, `COMPANION_STATE_DIR` and `HERDR_APP_HOME` to temporary folders.
-- **Stored formats stay readable.** Settings (`app-settings.json`), message logs, quest and Key
-  Item files are read by older and newer builds alike: add fields with defaults, do not rename
-  or repurpose them. Character ids are permanent.
+  set `WAIFU_HOME` and `COMPANION_STATE_DIR` to temporary folders.
+- **Pre-release: no compatibility promises.** There are no outside users, so a format, a flag
+  or a file may change without a migration. The machines that run this do hold live sessions
+  and saved state, though: say in the commit what a change breaks for those (a setting that
+  resets, a running session that must be restarted). Character ids stay as they are, because
+  sessions and saved history are keyed by them.
 - **Agents are real.** Nothing may answer a permission prompt, delete a worktree or change what
   every session reads (Key Items, instructions) without the user's decision.
   `docs/SECURITY-REVIEW.md` lists what is known.

@@ -7,7 +7,7 @@ Keep the repository private until the remaining manual checks are complete.
 ## Supported setup
 
 - macOS on Apple Silicon; Node 24+; Git; Xcode Command Line Tools/Swift compiler.
-- Herdr 0.1.14 and herdr-core 0.1.19 validated locally.
+- herdr-core 0.1.19 validated locally.
 - Claude Code 2.1.319 and Codex CLI 0.167.0 used during development.
 - Rust app: OpenCode 1.19.5, using its per-process plugin API. OpenCode 2 is not yet validated.
 - An authenticated Claude Code or Codex installation. Provider access and usage
@@ -20,15 +20,12 @@ Keep the repository private until the remaining manual checks are complete.
 npm ci
 npm run check
 npm run check:assets
-scripts/ci-herdr-check.sh
-node scripts/check-clean-install.ts
+(cd app && cargo test --release --workspace && cargo clippy --release --workspace --all-targets -- -D warnings)
 ```
 
-The native check covers an empty mod, a demo chat, and a populated two-project
-Hub with completed scenery. The clean-install check copies tracked files to a
-fresh temporary checkout and isolates its home/config/state. It checks native
-helper compilation, install/update, instruction persistence, and uninstall;
-it never launches an agent or alters the real user's configuration.
+The native checks (`scripts/smoke-hearth.py`, see `app/AGENTS.md`) drive the real window
+against a fake herdr-core; run the cases a release touches. Installing from a clean checkout
+is not covered by an automated check.
 
 ## Manual acceptance with a new tester
 
@@ -43,15 +40,15 @@ isolated installer test. Have someone unfamiliar with the project perform them:
 - Add a workspace, rename it, add/dismiss a companion, and verify project isolation.
 - Post and accept a quest, inspect its session, finish it, and verify completion.
 - Delete an unfinished quest worktree, verify failed status, and restart the quest.
-- Save shared instructions, restart Herdr, and verify persistence and agent status.
+- Save shared instructions, restart the app, and verify persistence and agent status.
 - Open/close/resize chats and utility panels; check narrow panes and scrolling.
 - Uninstall and confirm the documented retained data is retained.
 
 ## Known limitations
 
-- This is a preview with evolving agent/Herdr integrations, not a stable API.
+- This is a preview with evolving agent and herdr-core integrations, not a stable API.
 - The checkout must remain on disk: the installed CLI and helpers refer to it.
-- New fonts require a Herdr restart; updated agent hooks may require new sessions.
+- Updated agent hooks may require new sessions.
 - Chat window positions/open windows are not persisted across reloads/restarts.
 - Context/session indicators depend on provider data and can be unknown.
 - Some agent commands require the terminal view; provider interfaces can change.

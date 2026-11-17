@@ -4,15 +4,15 @@ This preview supports macOS on Apple Silicon. Install Node 24+, Git, and
 Xcode Command Line Tools (`xcode-select --install`) if needed. The installer
 compiles a small Swift clipboard helper.
 
-Install [Herdr](https://herdr.dev) and herdr-core:
+Install herdr-core (`hc`), which runs the agents' terminals:
 
 ```sh
-curl -fsSL https://releases.herdr.dev/app/install.sh | sh
+curl -fsSL https://releases.herdr.dev/core/install.sh | sh
 ```
 
 Install [Claude Code](https://claude.com/claude-code) or
 [Codex CLI](https://github.com/openai/codex), then authenticate it in a terminal.
-The Rust app also supports [OpenCode 1.x](https://opencode.ai/v1/docs/). Install it with `npm install -g opencode-ai@1` and use `/connect` to configure a provider, then `waifu spawn opencode --cwd ~/code/your-project`.
+The app also supports [OpenCode 1.x](https://opencode.ai/v1/docs/). Install it with `npm install -g opencode-ai@1` and use `/connect` to configure a provider, then `waifu spawn opencode --cwd ~/code/your-project`.
 See [tested versions and limitations](RELEASE.md). Provider usage costs are separate.
 
 To build the app you also need a Rust toolchain (1.95 or newer, from
@@ -24,7 +24,7 @@ Clone, install the CLI and build the app (private-repository access is currently
 ```sh
 git clone https://github.com/kingdongus/herdr-companions.git
 cd herdr-companions
-./install.sh                          # the waifu CLI, the helpers the app calls, and the legacy mod into Herdr's folder
+./install.sh                          # the waifu CLI and the helpers the app calls
 cd app
 cargo build --release -p companions   # the first build takes several minutes
 ./target/release/waifu-ade

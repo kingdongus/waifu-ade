@@ -6,11 +6,9 @@ import { join } from "node:path";
 import { ROSTER } from "../src/roster/characters.ts";
 import { decodePng } from "../src/png.ts";
 import { walkCanvasSize } from "../src/walks.ts";
-import { modFiles } from "../src/commands.ts";
 const root = join(import.meta.dirname, "..");
-test("all active walking sets are reproducible, installed and preserve transparent sprite silhouettes", () => {
+test("all active walking sets are reproducible and preserve transparent sprite silhouettes", () => {
   execFileSync(process.execPath, ["--disable-warning=ExperimentalWarning", "scripts/build-walks.ts", "--check"], { cwd: root });
-  const files = new Set(modFiles());
   for (const c of ROSTER)
     for (const dir of ["down", "left", "right", "up"])
       for (let f = 0; f < 4; f++) {
@@ -18,8 +16,6 @@ test("all active walking sets are reproducible, installed and preserve transpare
           normal = decodePng(readFileSync(join(root, "mod/companion", path + ".png"))),
           hover = decodePng(readFileSync(join(root, "mod/companion", path + "-hover.png")));
         const size = walkCanvasSize(JSON.parse(readFileSync(join(root, "art/walks", c.id, "manifest.json"), "utf8")));
-        assert.ok(files.has(path + ".png"));
-        assert.ok(files.has(path + "-hover.png"));
         assert.equal(normal.width, size);
         assert.equal(normal.height, size);
         let outline = 0;

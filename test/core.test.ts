@@ -16,20 +16,9 @@ import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
 import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
 import { randomAdapter } from "../src/adapters/index.ts";
-import {
-  MOD_CODE,
-  broadcast,
-  dismiss,
-  addProjectWorktree,
-  addToWorktree,
-  migrateSettings,
-  modFiles,
-  pickCharacter,
-  spawn,
-  release,
-} from "../src/commands.ts";
+import { broadcast, dismiss, addProjectWorktree, addToWorktree, pickCharacter, spawn, release } from "../src/commands.ts";
 import { castOf, chooseCharacter } from "../src/cast.ts";
-import { Herdr, HerdrError, closePane, noWindow, normalizeLabels, type RunResult } from "../src/herdr.ts";
+import { Herdr, HerdrError, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
 import { ROSTER, findCharacter } from "../src/roster/characters.ts";
 import { VOICE_ONLY_CLAUSE, personaPrompt } from "../src/roster/persona.ts";
@@ -713,60 +702,32 @@ function fakeHerdr(live: any[] = [{ address: "t1", state: "live", labels: { "com
     if (cmd === "hc" && args[0] === "ls") return ok({ terminals: live });
     if (cmd === "hc" && args[0] === "label") return ok({});
     if (cmd === "hc" && args[0] === "run") return ok({ address: "t2" });
-    if (cmd === "herdr-app" && args[0] === "ls")
-      return ok({
-        spaces: [{ id: "sp1", folder: process.cwd(), machine: null, tabs: [{ id: "tb9", terminals: [{ terminal: "t2", pane: "p5" }] }] }],
-      });
-    const [_, command, json] = args;
-    if (command === "tab.new" || command === "space.new") return ok({ space: "sp1", tab: "tb9", terminal: "t2" });
-    if (command === "pane.split") return ok({ pane: "p6" });
+    // herdr-core is the only program the CLI talks to.
+    assert.equal(cmd, "hc", `unexpected program ${cmd}`);
     return ok({ ok: true });
   });
   return { h, calls };
 }
 
-test("spawn: tab in the matching space, labels, box split under the terminal, resized, focus back", () => {
+test("spawn: starts the session in herdr-core, labels its terminal and records it; release frees the character", () => {
   const { h, calls } = fakeHerdr();
-  const r = spawn({ agent: "claude", cwd: process.cwd(), worktree: false, terminal: "open" }, h);
+  const r = spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
   assert.notEqual(r.character.id, "soleil", "soleil is taken");
   assert.equal(r.terminal, "t2");
-  const doCalls = calls.filter(([c, a]) => c === "herdr-app" && a[0] === "do").map(([, a]) => [a[1], JSON.parse(a[2])]);
-  assert.equal(doCalls[0][0], "tab.new");
-  assert.equal(doCalls[0][1].space, "sp1");
-  assert.equal(doCalls[0][1].name, r.character.name);
-  assert.match(doCalls[0][1].argv[0], /^\//, "launch executable is pinned outside the core's PATH");
-  assert.match(doCalls[0][1].argv[doCalls[0][1].argv.indexOf("--append-system-prompt") - 1], /\/claude$/);
-  assert.deepEqual(doCalls[1], [
-    "pane.split",
-    {
-      direction: "down",
-      pane: "p5",
-      mod: "companion",
-      props: { terminal: "t2", character: r.character.id, spawn: r.terminal && readSpawn("t2")!.spawn, tab: "tb9", terminalLayout: "open" },
-    },
-  ]);
-  assert.deepEqual(doCalls[2], ["layout.resize", { id: "p6", px: 480 }]);
-  assert.deepEqual(doCalls[3], ["pane.focus", { terminal: "t2" }]);
+  const run = calls.find(([c, a]) => c === "hc" && a[0] === "run")![1];
+  assert.ok(run.includes("--bg") && run.includes("--no-parent"), "in the background, owned by nobody's terminal");
+  const argv = run.slice(run.indexOf("--") + 1);
+  assert.match(argv[0], /^\//, "launch executable is pinned outside the core's PATH");
+  assert.match(argv[argv.indexOf("--append-system-prompt") - 1], /\/claude$/);
   const label = calls.find(([c, a]) => c === "hc" && a[0] === "label")![1];
   assert.ok(label.includes(`companion.character=${r.character.id}`));
-  assert.equal(readSpawn("t2")!.modPane, "p6");
+  assert.equal(readSpawn("t2")!.character, r.character.id);
   assert.equal(r.warnings.length, 0);
+  assert.deepEqual([...new Set(calls.map(([c]) => c))], ["hc"], "nothing but herdr-core is asked");
 
   const notes = release("t2", h);
-  assert.ok(calls.some(([c, a]) => c === "herdr-app" && a[1] === "pane.close" && a[2].includes("p6")));
   assert.equal(readSpawn("t2"), null);
   assert.ok(notes.length >= 1);
-});
-
-test("default spawn runs in background without owning a terminal tab or the hub pane", () => {
-  const { h, calls } = fakeHerdr();
-  spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
-  assert.ok(calls.some(([cmd, args]) => cmd === "hc" && args[0] === "run" && args.includes("--no-parent")));
-  const mutations = calls.filter(([cmd, args]) => cmd === "herdr-app" && args[0] === "do");
-  assert.ok(!mutations.some(([, args]) => args[1] === "pane.split" || args[1] === "space.new"));
-  assert.equal(readSpawn("t2")?.modPane, undefined);
-  release("t2", h);
-  assert.ok(!calls.some(([cmd, args]) => cmd === "herdr-app" && args[1] === "pane.close"));
 });
 
 test("spawn reports an immediate process crash and preserves its diagnostic terminal and workspace", () => {
@@ -797,24 +758,6 @@ test("terminals: compact hc ls records are completed from hc get", () => {
   const [t] = h.terminals();
   assert.equal(t.labels["companion.character"], "soleil");
   assert.equal(t.status?.state, "working");
-});
-
-test("install ships the fonts; old settings stop overriding per-character fonts", () => {
-  const files = modFiles();
-  for (const f of [
-    "fonts/Jersey15-Regular.ttf",
-    "fonts/DotGothic16-Regular.ttf",
-    "fonts/PixelifySans-Variable.ttf",
-    "fonts/OFL-Jersey15.txt",
-    "portraits/soleil/idle.png",
-    "main.js",
-  ])
-    assert.ok(files.includes(f), f);
-  const old = JSON.stringify({ chars_per_second: 30, font: "PxPlus IBM VGA 8x16", text_size: 16, portrait_scale: 4 });
-  assert.deepEqual(JSON.parse(migrateSettings(old)!), { chars_per_second: 30, font_override: null, text_size_override: null });
-  const custom = JSON.stringify({ font: "Comic Pixel", text_size: 18 });
-  assert.deepEqual(JSON.parse(migrateSettings(custom)!), { font_override: "Comic Pixel", text_size_override: 18 });
-  assert.equal(migrateSettings(JSON.stringify({ font_override: null })), null, "already migrated");
 });
 
 test("labels normalise from object or k=v list", () => {
@@ -1150,27 +1093,24 @@ test("project plus draws its own harness and creates a randomly named sibling fr
 test("dismiss stops only the selected session, archives chat and preserves its worktree", () => {
   const cwd = mkdtempSync(join(tmpdir(), "dismiss-checkout-"));
   writeFileSync(join(cwd, "uncommitted.txt"), "keep");
-  writeSpawn({ terminal: "t7", spawn: "s1", character: "mina", agent: "codex", cwd, ts: 1, modPane: "chat7" });
+  writeSpawn({ terminal: "t7", spawn: "s1", character: "mina", agent: "codex", cwd, ts: 1 });
   appendMessage({ ...rec(1, "s1"), terminal: "t7" });
   const original = readFileSync(paths.messages("t7"), "utf8");
   let target = { address: "t7", state: "live", labels: { "companion.character": "mina", "companion.spawn": "s1" } };
-  const stops: string[] = [],
-    closed: string[] = [];
+  const stops: string[] = [];
   const h: any = {
     terminal: () => target,
-    paneOf: () => ({ pane: "terminal7" }),
     stop: (t: string) => {
       stops.push(t);
       target.state = "finished";
     },
     label: () => {},
-    do: (_cmd: string, args: any) => closed.push(args.pane),
   };
   assert.throws(() => dismiss("t7", "stale", h), /changed/);
   assert.deepEqual(stops, []);
   const result = dismiss("t7", "s1", h);
   assert.deepEqual(stops, ["t7"]);
-  assert.deepEqual(closed, ["terminal7", "chat7"]);
+  assert.deepEqual(result.warnings, []);
   assert.equal(readFileSync(join(cwd, "uncommitted.txt"), "utf8"), "keep");
   assert.equal(readFileSync(result.history!, "utf8"), original);
   assert.equal(readSpawn("t7"), null);
@@ -1197,38 +1137,6 @@ test("dismiss failure and terminal reuse preserve session state", () => {
   };
   assert.throws(() => dismiss("t7", "s1", h), /session changed/);
   assert.ok(readSpawn("t7"));
-});
-
-test("pane cleanup tolerates only the exact already-closed response", () => {
-  const missing = new Herdr(() => ({ code: 1, stdout: JSON.stringify({ error: 'no pane "gone"' }), stderr: "" }));
-  assert.doesNotThrow(() => closePane(missing, "gone"));
-  assert.throws(() => closePane(missing, "different"), /no pane/);
-  const broken = new Herdr(() => ({ code: 1, stdout: "", stderr: "connection refused" }));
-  assert.throws(() => closePane(broken, "gone"), /connection refused/);
-});
-
-test("dismiss succeeds when Herdr auto-closes both panes while stopping the agent", () => {
-  writeSpawn({ terminal: "t7", spawn: "s1", character: "mina", agent: "codex", cwd: "/tmp", ts: 1, modPane: "chat7" });
-  let state = "live";
-  const h: any = {
-    terminal: () => ({ state, labels: { "companion.character": "mina", "companion.spawn": "s1" } }),
-    paneOf: () => ({ pane: "terminal7" }),
-    stop: () => {
-      state = "finished";
-    },
-    label: () => {},
-    do: (_cmd: string, args: any) => {
-      throw new HerdrError("herdr-app do pane.close: no pane " + JSON.stringify(args.pane));
-    },
-  };
-  assert.deepEqual(dismiss("t7", "s1", h).warnings, []);
-  assert.equal(readSpawn("t7"), null);
-});
-
-test("the installer ships every script in the mod folder", () => {
-  const folder = join(import.meta.dirname, "../mod/companion");
-  for (const f of readdirSync(folder).filter((n) => n.endsWith(".js") || n === "mod.json"))
-    assert.ok(MOD_CODE.includes(f), `${f} is not in MOD_CODE: Herdr could not reload the mod`);
 });
 
 test("one terminal listing: the events snapshot carries labels, else ls and one get per terminal", () => {
@@ -1708,108 +1616,12 @@ test("broadcast sends one message to every live companion and reports each outco
   assert.throws(() => broadcast("   ", h), /Nothing to send/);
 });
 
-test("without a Herdr window, dismiss still stops, archives and forgets; it only skips the panes", () => {
-  const cwd = mkdtempSync(join(tmpdir(), "dismiss-nowindow-"));
-  writeSpawn({ terminal: "t8", spawn: "s1", character: "mina", agent: "codex", cwd, ts: 1, modPane: "chat8" });
-  appendMessage({ ...rec(1, "s1"), terminal: "t8" });
-  const target = { address: "t8", state: "live", labels: { "companion.character": "mina", "companion.spawn": "s1" } };
-  const stops: string[] = [];
-  const gone = () => {
-    throw new HerdrError("herdr-app ls: herdr-app: no Herdr window at /x/herdr-app.sock: Connection refused (os error 61)");
-  };
-  const h: any = {
-    terminal: () => target,
-    paneOf: gone,
-    do: gone,
-    stop: (t: string) => {
-      stops.push(t);
-      target.state = "finished";
-    },
-    label: () => {},
-  };
-  const result = dismiss("t8", "s1", h);
-  assert.deepEqual(stops, ["t8"]);
-  assert.deepEqual(result.warnings, []);
-  assert.ok(result.history);
-  assert.equal(readSpawn("t8"), null);
-  const broken: any = {
-    ...h,
-    paneOf: () => {
-      throw new HerdrError("herdr-app ls: permission denied");
-    },
-  };
-  writeSpawn({ terminal: "t8", spawn: "s2", character: "mina", agent: "codex", cwd, ts: 1 });
-  target.state = "live";
-  target.labels["companion.spawn"] = "s2";
-  assert.throws(() => dismiss("t8", "s2", broken), /permission denied/, "any other window failure is still an error");
-});
-
-test("standalone: the helpers never start the Herdr desktop app", () => {
-  const calls: string[] = [];
-  const h = new Herdr((cmd, args) => {
-    calls.push(`${cmd} ${args[0]}`);
-    return { code: 0, stdout: "{}", stderr: "" };
-  });
-  process.env.COMPANION_STANDALONE = "1";
-  try {
-    assert.throws(
-      () => h.world(),
-      (e: unknown) => noWindow(e),
-    );
-    assert.throws(
-      () => h.do("pane.close", { pane: "p" }),
-      (e: unknown) => noWindow(e),
-    );
-    assert.deepEqual(calls, [], "no herdr-app process at all");
-  } finally {
-    delete process.env.COMPANION_STANDALONE;
-  }
-});
-
-test("standalone: a background spawn starts through hc alone, with no herdr-app call and no warning (dismiss: see the no-window test)", () => {
-  const { h, calls } = fakeHerdr();
-  process.env.COMPANION_STANDALONE = "1";
-  try {
-    const r = spawn({ agent: "claude", cwd: process.cwd(), worktree: false }, h);
-    assert.ok(calls.some(([cmd, args]) => cmd === "hc" && args[0] === "run"));
-    assert.deepEqual(
-      calls.filter(([cmd]) => cmd === "herdr-app"),
-      [],
-      "the desktop app is never asked",
-    );
-    assert.deepEqual(r.warnings, []);
-  } finally {
-    delete process.env.COMPANION_STANDALONE;
-  }
-});
-
-test("standalone: the flag never reaches hc (the core passes its environment to every terminal it starts)", async () => {
-  const { defaultRunner } = await import("../src/herdr.ts");
-  const dir = mkdtempSync(join(tmpdir(), "hc-env-"));
-  writeFileSync(join(dir, "hc"), '#!/bin/sh\nprintf "%s" "${COMPANION_STANDALONE-unset}"\n', { mode: 0o755 });
-  const path = process.env.PATH;
-  process.env.PATH = `${dir}:${path}`;
-  process.env.COMPANION_STANDALONE = "1";
-  try {
-    assert.equal(defaultRunner("hc", ["version"]).stdout, "unset");
-  } finally {
-    process.env.PATH = path;
-    delete process.env.COMPANION_STANDALONE;
-  }
-});
-
-test("noWindow: a missing herdr-app binary or window, never any ENOENT the running app reports", () => {
-  assert.equal(noWindow(new HerdrError("herdr-app ls: spawnSync /usr/local/bin/herdr-app ENOENT")), true);
-  assert.equal(noWindow(new HerdrError("herdr-app do pane.split: ENOENT: no such file or directory, open '/x/mod.js'")), false);
-});
-
-test("paths: Waifu's files and the state folder move out of the old places once, and the old places still resolve", async () => {
+test("paths: Waifu's folder is in ~/.config, and the state folder moves out of its old place once, leaving a link", async () => {
   const { stateDir, waifuHome } = await import("../src/paths.ts");
   const saved = {
     HOME: process.env.HOME,
     WAIFU_HOME: process.env.WAIFU_HOME,
     COMPANION_STATE_DIR: process.env.COMPANION_STATE_DIR,
-    HERDR_APP_HOME: process.env.HERDR_APP_HOME,
     XDG_STATE_HOME: process.env.XDG_STATE_HOME,
   };
   const h = mkdtempSync(join(tmpdir(), "move-home-"));
@@ -1817,31 +1629,17 @@ test("paths: Waifu's files and the state folder move out of the old places once,
     process.env.HOME = h;
     delete process.env.WAIFU_HOME;
     delete process.env.COMPANION_STATE_DIR;
-    delete process.env.HERDR_APP_HOME;
     delete process.env.XDG_STATE_HOME;
-    mkdirSync(join(h, ".config/herdr-app/companion/worktree-names"), { recursive: true });
+    mkdirSync(join(h, ".config/herdr-app/companion"), { recursive: true });
     writeFileSync(join(h, ".config/herdr-app/companion/seen.json"), "{}");
-    writeFileSync(join(h, ".config/herdr-app/companion/instructions.md"), "Be kind.");
-    mkdirSync(join(h, ".config/herdr-app/attachments/companion"), { recursive: true });
-    writeFileSync(join(h, ".config/herdr-app/attachments/companion/a.png"), "png");
-    mkdirSync(join(h, ".config/herdr-app/mods/companion"), { recursive: true });
     mkdirSync(join(h, ".local/state/herdr-companion/messages"), { recursive: true });
     writeFileSync(join(h, ".local/state/herdr-companion/messages/t1.jsonl"), "x\n");
     assert.equal(waifuHome(), join(h, ".config/waifu"));
-    assert.equal(readFileSync(join(h, ".config/waifu/instructions.md"), "utf8"), "Be kind.");
-    assert.ok(existsSync(join(h, ".config/waifu/seen.json")) && existsSync(join(h, ".config/waifu/worktree-names")));
-    assert.equal(
-      readFileSync(join(h, ".config/herdr-app/attachments/companion/a.png"), "utf8"),
-      "png",
-      "recorded image paths still resolve",
-    );
-    assert.ok(existsSync(join(h, ".config/herdr-app/mods/companion")), "Herdr's own files stay");
+    assert.ok(!existsSync(join(h, ".config/waifu")), "asking where it is makes nothing");
+    assert.ok(existsSync(join(h, ".config/herdr-app/companion/seen.json")), "Herdr's folder is not touched");
     assert.equal(stateDir(), join(h, ".local/state/waifu"));
     assert.equal(readFileSync(join(h, ".local/state/waifu/messages/t1.jsonl"), "utf8"), "x\n");
     assert.equal(readFileSync(join(h, ".local/state/herdr-companion/messages/t1.jsonl"), "utf8"), "x\n", "the old state path is a link");
-    writeFileSync(join(h, ".config/waifu/seen.json"), '{"t":1}');
-    assert.equal(waifuHome(), join(h, ".config/waifu"), "once moved, nothing moves again");
-    assert.equal(readFileSync(join(h, ".config/waifu/seen.json"), "utf8"), '{"t":1}');
   } finally {
     for (const [k, v] of Object.entries(saved)) {
       if (v === undefined) delete process.env[k];

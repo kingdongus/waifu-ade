@@ -5,7 +5,7 @@ import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { basename, join, relative, isAbsolute } from "node:path";
 import { waifuHome, CLI_ENTRY, LABEL } from "./paths.ts";
 import { forgetTerminal, readSpawn } from "./store.ts";
-import { Herdr, closePane, noWindow, standalone } from "./herdr.ts";
+import { Herdr } from "./herdr.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 const nameFile = (path: string) => join(waifuHome(), "worktree-names", createHash("sha256").update(path).digest("hex") + ".json");
 export function worktreeName(path: string): string {
@@ -130,20 +130,7 @@ export function nukeWorktree(
     throw new Error("Another removal is already running for this worktree.");
   }
   try {
-    // The panes showing these terminals, to close at the end; without a Herdr window there are none.
-    let panes: string[] = [],
-      windowOpen = true;
-    try {
-      panes = h
-        .world()
-        .spaces.flatMap((s) => s.tabs.flatMap((t) => t.terminals))
-        .filter((t) => plan.terminals.some((p) => p.terminal === t.terminal))
-        .map((t) => t.pane);
-    } catch (e) {
-      if (!noWindow(e)) throw e;
-      windowOpen = false;
-    }
-    const records = plan.terminals.map((t) => ({ terminal: t.terminal, spawn: t.spawn, record: readSpawn(t.terminal) }));
+    const records = plan.terminals.map((t) => ({ terminal: t.terminal, spawn: t.spawn }));
     for (const member of plan.terminals) {
       progress(`Stopping ${member.name} (${member.terminal})…`);
       const current = h.terminals().find((t) => t.address === member.terminal && t.state === "live");
@@ -174,25 +161,14 @@ export function nukeWorktree(
     } catch (e) {
       warnings.push(`Display-name cleanup failed: ${(e as Error).message}`);
     }
-    for (const { terminal, spawn, record } of records) {
+    for (const { terminal, spawn } of records) {
       if (readSpawn(terminal)?.spawn !== spawn) continue;
       try {
         forgetTerminal(terminal);
       } catch (e) {
         warnings.push(`Companion cleanup failed for ${terminal}: ${(e as Error).message}`);
       }
-      if (record?.modPane) panes.push(record.modPane);
     }
-    if (!windowOpen && standalone() && records.some((r) => r.record?.modPane))
-      warnings.push("If the Herdr app is open, its boxes for these companions stay until you close them.");
-    if (windowOpen)
-      for (const pane of new Set(panes)) {
-        try {
-          closePane(h, pane);
-        } catch (e) {
-          if (!noWindow(e)) warnings.push(`Pane ${pane} could not be closed: ${(e as Error).message}`);
-        }
-      }
     return { path: plan.path, warnings };
   } finally {
     rmSync(lock, { force: true });

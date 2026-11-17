@@ -1,5 +1,5 @@
-//! companion-hub against the mod's JavaScript (app/fixtures/hub, written by
-//! scripts/build-hub-goldens.ts from mod/companion/*.js).
+//! companion-hub against recorded results (app/fixtures/hub). They were recorded from the
+//! JavaScript this crate was ported from; that code is gone, so they are regression fixtures.
 
 use companion_hub::islands::{Catalogue, island_plan, scenery_contact};
 use companion_hub::js::hash_seed;

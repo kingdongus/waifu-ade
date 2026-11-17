@@ -86,9 +86,12 @@ milliseconds a frame:
 
 - **Unit tests** sit beside the code (`mod tests`). Most of the app's logic is covered in the
   three pure crates.
-- **Goldens** (`crates/*/tests/goldens.rs`, data in `fixtures/`) pin layout and text output.
-  A golden that changes is either a bug or an intended change to regenerate
-  (`scripts/build-hub-goldens.ts`, `build-chat-goldens.ts`); say which in the commit.
+- **Goldens** (`crates/*/tests/goldens.rs`, data in `fixtures/hub` and `fixtures/chat`) pin
+  layout and text output. They were recorded from the JavaScript the Rust code was ported
+  from, which is gone: they are regression fixtures now, with no generator. A golden that
+  fails is either a bug or an intended change; for the latter, change the expected values in
+  the fixture in the same commit and say why. `fixtures/state` and `fixtures/expected` are
+  still generated, by `scripts/build-state-fixtures.ts` from the CLI's own store.
 - **`hc-client/tests/live.rs`** needs a running herdr-core and is ignored by default.
 
 ## Checking what is drawn

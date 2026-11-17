@@ -176,12 +176,6 @@ pub struct SpawnRecord {
     pub agent: String,
     pub spawn: String,
     #[serde(default)]
-    pub space: Option<String>,
-    #[serde(default)]
-    pub tab: Option<String>,
-    #[serde(default)]
-    pub mod_pane: Option<String>,
-    #[serde(default)]
     pub cwd: String,
     #[serde(default)]
     pub worktree: Option<String>,

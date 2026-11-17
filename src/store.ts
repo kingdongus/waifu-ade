@@ -89,9 +89,6 @@ export interface SpawnRecord {
   character: string;
   agent: string;
   spawn: string;
-  space?: string;
-  tab?: string;
-  modPane?: string;
   cwd: string;
   worktree?: string;
   branch?: string;

@@ -328,24 +328,20 @@ async function removalFixture() {
       agent: "claude",
       cwd: t.cwd,
       ts: 1,
-      modPane: `chat-${t.address}`,
     });
-  const stopped: string[] = [],
-    closed: string[] = [];
+  const stopped: string[] = [];
   const h: any = {
     terminals: () => terminals,
-    world: () => ({ spaces: [{ tabs: [{ terminals: terminals.map((t) => ({ terminal: t.address, pane: `pane-${t.address}` })) }] }] }),
     stop: (id: string) => {
       stopped.push(id);
       terminals.find((t) => t.address === id)!.state = "finished";
     },
-    do: (_cmd: string, args: any) => closed.push(args.pane),
   };
-  return { admin, store, root, linked, terminals, stopped, closed, h };
+  return { admin, store, root, linked, terminals, stopped, h };
 }
 
 test("nuke removes only the reviewed linked worktree, its branch and companions, including dirty and ignored files", async () => {
-  const { admin, store, root, linked, terminals, stopped, closed, h } = await removalFixture();
+  const { admin, store, root, linked, terminals, stopped, h } = await removalFixture();
   writeFileSync(join(linked.cwd, "src/file"), "uncommitted");
   writeFileSync(join(linked.cwd, ".gitignore"), "ignored\n");
   writeFileSync(join(linked.cwd, "ignored"), "cache");
@@ -365,7 +361,6 @@ test("nuke removes only the reviewed linked worktree, its branch and companions,
   assert.equal(git(root, "branch", "--list", linked.branch!), "");
   assert.equal(store.readSpawn("t1"), null);
   assert.ok(store.readSpawn("t3"));
-  assert.deepEqual(new Set(closed), new Set(["pane-t1", "pane-t2", "chat-t1", "chat-t2"]));
   assert.equal(readFileSync(join(root, "src/file"), "utf8"), "committed");
   assert.equal(admin.worktreeName(linked.worktree!), "");
 });
@@ -486,19 +481,4 @@ test("quest fails immediately after its worker stops even if later worktree remo
   assert.throws(() => admin.nukeWorktree("t1", "s1", plan.token, plan.phrase, h), /cannot stop/);
   assert.equal(board.questById(q.id).state, "failed");
   assert.equal(readFileSync(join(linked.cwd, "src/file"), "utf8"), "committed");
-});
-
-test("without a Herdr window, a worktree is still removed with its companions; only the panes are skipped", async () => {
-  const { admin, store, root, linked, stopped, h } = await removalFixture();
-  const { HerdrError } = await import("../src/herdr.ts");
-  const gone = () => {
-    throw new HerdrError("herdr-app ls: herdr-app: no Herdr window at /x/herdr-app.sock: Connection refused (os error 61)");
-  };
-  const noWindow: any = { ...h, world: gone, do: gone };
-  const plan = admin.nukePreview("t1", "s1", noWindow);
-  const result = admin.nukeWorktree("t1", "s1", plan.token, plan.phrase, noWindow);
-  assert.deepEqual(result.warnings, []);
-  assert.deepEqual(stopped, ["t1", "t2"]);
-  assert.equal(git(root, "worktree", "list", "--porcelain").includes(linked.worktree!), false);
-  assert.equal(store.readSpawn("t1"), null);
 });

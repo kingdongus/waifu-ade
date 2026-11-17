@@ -1,5 +1,4 @@
 import { castOf, chooseCharacter, type CastMember } from "./cast.ts";
-import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname } from "node:path";
@@ -367,14 +366,6 @@ export interface Completion {
   effort: [number, number];
   impact: [number, number];
 }
-export function jumpQuest(id: string, h = new Herdr()) {
-  const a = attempt(questById(id));
-  if (!a?.terminal) throw new Error("Quest has no assigned session yet.");
-  const t = h.terminal(a.terminal);
-  if (t.state !== "live" || t.labels[LABEL.spawn] !== a.spawn) throw new Error("The quest session is no longer available.");
-  openChatTab(a.terminal, a.spawn, h);
-  return { focused: a.terminal };
-}
 /** `--flag value` pairs, only the allowed flags; anything else shows the help. */
 function parseFlags(args: string[], allowed: string[]): Record<string, string> {
   const fields: Record<string, string> = {};
@@ -436,7 +427,6 @@ export function questCLI(args: string[]): unknown {
     return editQuest(id, Number(arg), { title: fields["--title"], summary: fields["--summary"], details });
   }
   if (cmd === "preference") return preference(id, arg === "true");
-  if (cmd === "jump") return jumpQuest(id);
   if (cmd === "perform") {
     performQuest(id, arg);
     return { done: true };

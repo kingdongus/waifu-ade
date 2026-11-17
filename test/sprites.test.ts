@@ -33,7 +33,7 @@ const upscale = (src: Image, k: number) =>
       ] as any,
   );
 
-test("mod/companion/portraits and sprites.js are built from the current roster and art", () => {
+test("mod/companion/portraits and app/assets/roster.json are built from the current roster and art", () => {
   assert.deepEqual(writeBuild(build(), true), [], "run npm run sprites");
 });
 
@@ -112,7 +112,7 @@ test("imported art builds all characters; replacement art and extra frames are p
     /illustration/,
   );
   assert.ok(b.files.has("mina/blink.png"));
-  assert.match(b.js, /"mina":\{[^}]*"frames":\["idle","working","blocked","done","error","talk","blink"\]/);
+  assert.deepEqual(JSON.parse(b.roster).characters.mina.frames, ["idle", "working", "blocked", "done", "error", "talk", "blink"]);
 });
 
 test("procedural template has five distinct expressions", () => {

@@ -5,7 +5,6 @@ import { memoryCLI } from "./memories.ts";
 import { inventoryCLI, type Submitter } from "./key-items.ts";
 import { restPreview, restCompanion } from "./rest.ts";
 import { peerDirectory } from "./peers.ts";
-import { ensureHub, openChatTab, migrateViews, hubBadge } from "./views.ts";
 import { questCLI } from "./quest-runner.ts";
 import { NOTIFY_HELP, dismissNoticeKey, listNotices, notifyFromSession, postNotice, sessionSender, setNoticeState } from "./inbox.ts";
 import { readFileSync as readText } from "node:fs";
@@ -25,7 +24,6 @@ import {
   say,
   spawn,
   uninstall,
-  DEFAULT_BOX_PX,
   broadcast,
 } from "./commands.ts";
 import { ROSTER, findCharacter } from "./roster/characters.ts";
@@ -35,13 +33,10 @@ import { subagentSnapshot } from "./subagents.ts";
 import { observe } from "./observe.ts";
 import { artStatus, importArt } from "./art.ts";
 
-const HELP = `waifu — anime companions for coding agents in Herdr
+const HELP = `waifu — the command line of Waifu ADE: start, list and stop the waifus the app shows
 
-  waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID] [--terminal open|collapsed] [--height PX] [--new-space] [--no-worktree | --worktree-name NAME] [--base default|head|BRANCH] [-- AGENT ARGS...]
-      launch a background companion in the Battlefield hub; no extra tab is selected
-      (--terminal open or --new-space: legacy terminal tab with a companion pane)
-  waifu views hub                  open the persistent Battlefield hub
-  waifu views chat <terminal> <spawn>  open or focus a dedicated chat tab
+  waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID] [--no-worktree | --worktree-name NAME] [--base default|head|BRANCH] [-- AGENT ARGS...]
+      start a waifu in herdr-core; the app shows it
   waifu memory help                retrieve character memories and propose learnings
   waifu inventory help             manage the Key Items library (list, create, edit, move, delete)
   waifu quest help                 shared quest board: post, list, edit, delete, complete, fail
@@ -52,19 +47,19 @@ const HELP = `waifu — anime companions for coding agents in Herdr
   waifu add <terminal>             add a random companion to this companion’s worktree
   waifu rest preview|apply <terminal> <spawn>  restart in place with resume or reviewed handoff
   waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
-  waifu release <terminal>         free a character and close their dialogue box
+  waifu release <terminal>         free a character without stopping its agent
   waifu peers [--project] [--terminal ADDRESS]  live companions sharing your worktree (JSON)
   waifu ls                         live companions
   waifu broadcast <text> [--all] [--json]  one message to every top-level companion (--all: everyone), as from you
   waifu roster                     the characters
   waifu persona <id>               print a character's persona prompt
-  waifu say <terminal> <text>      put a line in a dialogue box (testing)
+  waifu say <terminal> <text>      put a line in a waifu's chat (testing)
   waifu art import <dir> [--dry-run]
                                    bring in portrait art: <dir>/<character>/<state>.png
                                    (idle working blocked done error; optional talk blink)
   waifu art status                 where each character's portraits come from
-  waifu install                    install the Herdr mod and link waifu into ~/.local/bin
-  waifu uninstall                  remove the mod and the link (state is kept)
+  waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
+  waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup
   waifu tap ...                    hook entry point (used by agents, not people)
 `;
@@ -80,7 +75,7 @@ function flags(args: string[]): { pos: string[]; opt: Record<string, string | tr
     if (a.startsWith("--")) {
       const [k, v] = a.slice(2).split("=", 2);
       if (v !== undefined) opt[k] = v;
-      else if (["new-space", "no-worktree", "no-bin", "json", "help", "dry-run", "project", "all"].includes(k)) opt[k] = true;
+      else if (["no-worktree", "no-bin", "json", "help", "dry-run", "project", "all"].includes(k)) opt[k] = true;
       else opt[k] = main[++i] ?? "";
     } else pos.push(a);
   }
@@ -102,14 +97,6 @@ function table(rows: string[][], head: string[]): string {
 
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  if (cmd === "views") {
-    if (rest[0] === "hub") console.log(JSON.stringify(ensureHub(undefined, true)));
-    else if (rest[0] === "badge") console.log(JSON.stringify(hubBadge(Number(rest[1]))));
-    else if (rest[0] === "chat" && rest.length === 3) console.log(JSON.stringify(openChatTab(rest[1], rest[2])));
-    else if (rest[0] === "migrate" && rest.length === 2) console.log(JSON.stringify(migrateViews(JSON.parse(rest[1]))));
-    else throw new Error("Usage: waifu views hub | chat TERMINAL SPAWN | migrate PANES_JSON");
-    return 0;
-  }
   if (cmd === "harnesses") {
     console.log(JSON.stringify(harnessCatalog()));
     return 0;
@@ -198,12 +185,9 @@ export function main(argv: string[]): number {
         agent,
         cwd: typeof opt.cwd === "string" ? opt.cwd : undefined,
         character: typeof opt.character === "string" ? opt.character : undefined,
-        height: typeof opt.height === "string" ? Number(opt.height) || DEFAULT_BOX_PX : undefined,
         worktree: opt["no-worktree"] !== true,
         worktreeName: typeof opt["worktree-name"] === "string" ? opt["worktree-name"] : undefined,
         base: typeof opt.base === "string" ? opt.base : undefined,
-        newSpace: opt["new-space"] === true,
-        terminal: opt.terminal === "open" ? "open" : "collapsed",
         extra,
       });
       if (opt.json)
@@ -212,9 +196,6 @@ export function main(argv: string[]): number {
             agent: r.agent,
             terminal: r.terminal,
             character: r.character.id,
-            tab: r.tab,
-            space: r.space,
-            pane: r.modPane,
             warnings: r.warnings,
             cwd: r.cwd,
             worktree: r.worktree,
@@ -412,7 +393,7 @@ export function main(argv: string[]): number {
         console.log("Dry run: nothing written.");
         return 0;
       }
-      console.log(`Imported. ${written.length} portrait file(s) rebuilt. Run \`waifu install\` to update the Herdr mod.`);
+      console.log(`Imported. ${written.length} portrait file(s) rebuilt. Restart the app to see them.`);
       return 0;
     }
     case "install":
