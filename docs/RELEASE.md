@@ -60,7 +60,7 @@ isolated installer test. Have someone unfamiliar with the project perform them:
 
 ## Publishing
 
-1. Verify CI on the private `kingdongus/herdr-companions` repository.
+1. Verify CI on the private `kingdongus/waifu-ade` repository.
 2. Complete the fresh-tester acceptance above and record the tested versions.
 3. Review the repository snapshot, images, notices, and release description.
 4. Tag the tested commit `v0.1.0-preview.1` and create a prerelease with the

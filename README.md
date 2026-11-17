@@ -109,8 +109,8 @@ You need Node 24+, Git, the Xcode Command Line Tools, a Rust toolchain, Zig 0.17
 herdr-core, which runs the sessions. [Prerequisites and harness setup](docs/INSTALL.md).
 
 ```sh
-git clone https://github.com/kingdongus/herdr-companions.git
-cd herdr-companions
+git clone https://github.com/kingdongus/waifu-ade.git
+cd waifu-ade
 ./install.sh                              # the waifu CLI and its helpers
 cd app
 cargo build --release -p companions       # Zig is found through $ZIG or on PATH

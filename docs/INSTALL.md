@@ -22,8 +22,8 @@ terminal emulator is built with. Put `zig` on your PATH or set `ZIG` to its path
 Clone, install the CLI and build the app (private-repository access is currently required):
 
 ```sh
-git clone https://github.com/kingdongus/herdr-companions.git
-cd herdr-companions
+git clone https://github.com/kingdongus/waifu-ade.git
+cd waifu-ade
 ./install.sh                          # the waifu CLI and the helpers the app calls
 cd app
 cargo build --release -p companions   # the first build takes several minutes
