@@ -384,6 +384,8 @@ CASES["chat-thinking"] = dict(count=1, idle=True, expected=0, accept_send=True, 
 # Control-Tab goes to the next tab (here round to the Hub). Option-Left belongs to the text field: the chat's tab stays in front.
 CASES["tab-keys-switch"] = dict(count=1, args=["--terminal","tH0","--tab","chat","--press","ctrl-tab"], stdout_expect=["active=0"])
 CASES["tab-keys-word"] = dict(count=1, args=["--terminal","tH0","--tab","chat","--type","one two","--press","alt-left"], stdout_expect=["active=1"])
+# A message written while a reply is due waits in the queue: it is not sent, and not refused.
+CASES["chat-queue"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=6, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter"], window="chat:tH0", stdout_expect=["queued=1"])
 CASES["chat-overhaul-pin"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--click-at","244,688"],chat_pins=1)
 CASES["chat-overhaul-unpin"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","244,688"],chat_pins=0)
 CASES["chat-overhaul-pins-panel"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","230,165"])

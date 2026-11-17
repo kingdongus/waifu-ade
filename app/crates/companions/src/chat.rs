@@ -48,6 +48,12 @@ struct Pending {
     known: HashSet<String>,
 }
 
+/// A message that waits for its turn.
+struct Queued {
+    text: String,
+    attachments: Vec<ImageAttachment>,
+}
+
 struct HistoryBrowse {
     entries: Vec<String>,
     index: usize,
@@ -173,6 +179,10 @@ pub struct ChatView {
     slash_index: usize,
     sending: bool,
     interrupting: bool,
+    /// Messages written while she works, oldest first: each is sent when she is at rest again.
+    queue: Vec<Queued>,
+    /// The user stopped her: what is queued waits for the user to send something or to resume it.
+    queue_paused: bool,
     error: Option<String>,
     focus_id: Option<String>,
     notice: Option<(String, Instant)>,
@@ -320,6 +330,8 @@ impl ChatView {
             slash_index: 0,
             sending: false,
             interrupting: false,
+            queue: vec![],
+            queue_paused: false,
             error: None,
             focus_id: None,
             notice: None,
@@ -442,6 +454,10 @@ impl ChatView {
         if self.tick_n % if self.watched { 6 } else { 25 } == 1 {
             dirty |= self.reload(cx); // every ~240 ms
             self.flush_draft(cx);
+        }
+        // Queued messages go one at a time, also while the chat is out of view.
+        if !self.queue.is_empty() {
+            self.advance_queue(cx);
         }
         if self.tick_n % 50 == 1 && self.term_info(cx).3 && crate::HEARTBEAT.load(std::sync::atomic::Ordering::Relaxed) {
             let _ = self.state.write_heartbeat(&self.terminal, now_ms()); // every 2 s: the hooks may ask here

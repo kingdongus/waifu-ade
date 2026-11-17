@@ -394,13 +394,8 @@ impl ChatView {
             .child(div().relative().flex_1().min_h_0().flex().flex_col().child(list).children(jump))
             .children(ask)
             .child(div().h(px(25.)).flex_none().text_size(px(crate::tokens::text::BODY)).text_color(hex(0xb4acc2)).child(
-                if self.status_word(cx).as_deref() == Some("working") {
-                    "Working…"
-                } else if self.interrupting {
-                    "Stopping…"
-                } else {
-                    ""
-                },
+                // That she works is said by her header and her newest row; only a stop of ours is said here.
+                if self.interrupting { "Stopping…" } else { "" },
             ))
             .child(self.input_row(&ch, alive, cx))
             .children(self.image_preview.clone().map(|path| {

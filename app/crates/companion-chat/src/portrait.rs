@@ -72,6 +72,24 @@ pub struct Waiting {
     pub active: bool,
 }
 
+/// How long after a prompt was sent a session that still reports no work counts as free again: a
+/// turn can be over before its start was ever seen.
+pub const QUEUE_GRACE_MS: u64 = 20_000;
+
+/// Whether the next message the user queued may be sent now: the session is there, at rest, and
+/// nothing of ours is on its way. `waiting`: the prompt the chat last sent, as whether its turn was
+/// seen to start and how long ago it was sent. A session that waits for the user (a permission, a
+/// question) is not at rest: Enter there would answer its prompt.
+pub fn queue_ready(status: Option<&str>, alive: bool, asking: bool, busy: bool, waiting: Option<(bool, u64)>) -> bool {
+    if !alive || asking || busy || !matches!(status, Some("idle" | "done")) {
+        return false;
+    }
+    match waiting {
+        None => true,
+        Some((started, age_ms)) => started || age_ms >= QUEUE_GRACE_MS,
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Indicator {
     pub state: Face,
@@ -123,6 +141,27 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_queued_message_goes_when_the_session_is_at_rest() {
+        // At rest, nothing of ours under way.
+        assert!(queue_ready(Some("idle"), true, false, false, None));
+        assert!(queue_ready(Some("done"), true, false, false, None));
+        // Working, waiting for the user, gone, or a send or a stop of ours in flight: not now.
+        assert!(!queue_ready(Some("working"), true, false, false, None));
+        assert!(!queue_ready(Some("blocked"), true, false, false, None));
+        assert!(!queue_ready(Some("error"), true, false, false, None));
+        assert!(!queue_ready(None, true, false, false, None));
+        assert!(!queue_ready(Some("idle"), false, false, false, None));
+        assert!(!queue_ready(Some("idle"), true, true, false, None));
+        assert!(!queue_ready(Some("idle"), true, false, true, None));
+        // A prompt was just sent and its turn has not been seen to start: the rest it reports is from before.
+        assert!(!queue_ready(Some("idle"), true, false, false, Some((false, 1_000))));
+        // Its turn started and is over.
+        assert!(queue_ready(Some("done"), true, false, false, Some((true, 1_000))));
+        // A turn too short to be seen: free again after the grace.
+        assert!(queue_ready(Some("idle"), true, false, false, Some((false, QUEUE_GRACE_MS))));
+    }
 
     fn ri(waiting: &mut Option<Waiting>, status: Option<&str>, alive: bool, last_is_prompt: bool, new_reply: bool) -> Option<&'static str> {
         reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt }, |_| new_reply).map(|i| i.text)
