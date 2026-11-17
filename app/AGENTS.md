@@ -100,12 +100,12 @@ with no real sessions, settings or helpers involved:
 
 ```sh
 cargo build --release -p companions --features selftest
-python3.12 scripts/smoke-hearth.py chat-relayed usability-biomes --output /tmp/shots
-python3.12 scripts/smoke-hearth.py --list hearth                                     # cases by name
+python3 scripts/smoke-hearth.py chat-relayed usability-biomes --output /tmp/shots
+python3 scripts/smoke-hearth.py --list hearth                                     # cases by name
 ```
 
-It needs Python 3.12 or newer. macOS's own `python3` is 3.9 and stops with a `SyntaxError` that
-does not mention the version.
+`python3` must be 3.12 or newer here (`python3 --version`). macOS's own `/usr/bin/python3` is 3.9
+and stops with a `SyntaxError` that does not mention the version; Homebrew's is new enough.
 
 - It opens real windows that take the keyboard focus for a few seconds each: run the cases a
   change touches, not the whole suite, and never while the screen is locked (screenshots and
