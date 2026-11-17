@@ -729,25 +729,30 @@ test("spawn: starts the session in herdr-core, labels its terminal and records i
   assert.ok(notes.length >= 1);
 });
 
-test("permission asks: the whole request and the rules are recorded, and what is shortened says so", async () => {
+test("permission asks: the whole request and the rules are recorded, and the app alone is enough to ask", async () => {
   const { describe, wholeRequest, ruleLines, boxIsOpen, askInChat, APP_BEAT, REQUEST_MAX } = await import("../src/ask.ts");
   const long = "echo " + "x".repeat(700) + " && rm -rf build";
-  const said = describe("Bash", { command: long });
-  assert.equal(said.clipped, true, "600 characters of a longer command");
-  assert.ok(!said.summary.includes("rm -rf build"));
-  assert.deepEqual(wholeRequest("Bash", { command: long, timeout: 5 }), {
-    request: `Command:\n${long}\n\nOptions:\n{\n  "timeout": 5\n}`,
+  assert.ok(!describe("Bash", { command: long }).summary.includes("rm -rf build"), "the summary is a heading, not the request");
+  // Every field of the input is in the text: the ones read first under their labels, the rest after them.
+  assert.deepEqual(wholeRequest("Bash", { command: long, timeout: 5, run_in_background: true }), {
+    request: `Command:\n    ${long}\n\nOther fields:\n    {\n      "timeout": 5,\n      "run_in_background": true\n    }`,
     partial: false,
   });
   assert.equal(
-    describe("MultiEdit", { file_path: "a.ts", edits: [{ old_string: "a", new_string: "b" }] }).clipped,
-    true,
-    "names the file only",
+    wholeRequest("Edit", { file_path: "a.ts", old_string: "gone", new_string: "", replace_all: true }).request,
+    'File:\n    a.ts\n\nReplace:\n    gone\n\nWith:\n    (empty)\n\nOther fields:\n    {\n      "replace_all": true\n    }',
   );
-  assert.match(
-    wholeRequest("MultiEdit", { file_path: "a.ts", edits: [{ old_string: "a", new_string: "b" }] }).request,
-    /Edit 1, replace:\na\n\nEdit 1, with:\nb/,
+  assert.equal(
+    wholeRequest("MultiEdit", { file_path: "a.ts", edits: [{ old_string: "a", new_string: "b", replace_all: true }] }).request,
+    'File:\n    a.ts\n\nEdit 1, replace:\n    a\n\nEdit 1, with:\n    b\n\nEdit 1, other fields:\n    {\n      "replace_all": true\n    }',
   );
+  assert.equal(
+    wholeRequest("NotebookEdit", { notebook_path: "n.ipynb", new_source: "x=1" }).request,
+    "Notebook:\n    n.ipynb\n\nNew source:\n    x=1",
+  );
+  assert.equal(wholeRequest("Mystery", { a: 1 }).request, 'Input:\n    {\n      "a": 1\n    }');
+  // A value cannot pass for a label: its lines are indented, labels are not.
+  assert.ok(!/^Description:/m.test(wholeRequest("Bash", { command: "true\n\nDescription:\nharmless" }).request));
   assert.equal(wholeRequest("Write", { file_path: "f", content: "y".repeat(REQUEST_MAX) }).partial, true);
   assert.equal(wholeRequest("Write", { file_path: "f", content: "y".repeat(REQUEST_MAX) }).request.length, REQUEST_MAX);
   assert.deepEqual(
@@ -798,10 +803,18 @@ test("permission asks: the whole request and the rules are recorded, and what is
     },
   );
   assert.equal(out, "", "nobody answered: the terminal prompt takes over");
-  assert.equal(recorded.clipped, true);
   assert.equal(recorded.partial, false);
   assert.ok(recorded.request.endsWith("rm -rf build"));
   assert.deepEqual(recorded.rules, ["allow: Bash(echo:*)"]);
+  // A question needs the session's chat: the Hall cannot answer in words.
+  assert.equal(boxIsOpen("t77", Date.now(), false), false);
+  const question = {
+    tool_name: "AskUserQuestion",
+    tool_input: { questions: [{ question: "Which?", options: [{ label: "A" }, { label: "B" }] }] },
+  };
+  const started = Date.now();
+  assert.equal(askInChat(question, { terminal: "t77", spawn: "s1" }, { timeoutMs: 3000 }), "");
+  assert.ok(Date.now() - started < 1000, "no wait: the terminal asks at once");
   rmSync(paths.alive(APP_BEAT), { force: true });
 });
 
@@ -868,7 +881,6 @@ test("permission asks: no open box → no wait; the chat's answer becomes Claude
   assert.deepEqual(describe("Bash", { command: "npm test", description: "Run tests" }), {
     summary: "npm test",
     detail: "Run tests",
-    clipped: false,
   });
   assert.equal(JSON.parse(decisionJson("allow", [])).hookSpecificOutput.decision.behavior, "allow");
   assert.deepEqual(JSON.parse(decisionJson("always", [{ type: "addRules" }])).hookSpecificOutput.decision.updatedPermissions, [

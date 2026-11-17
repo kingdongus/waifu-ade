@@ -458,7 +458,8 @@ CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
 # A request too long to show whole offers no Allow: the click finds nothing, and no answer is written.
 CASES["ui-dispatch-partial"] = dict(CASES["ui-dispatch-request"],request_partial=True,args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-answer-terminal"],answer_expect="terminal",stdout_expect=["allow_offered=false"])
-CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab enter"],window="chat:tH0",menu_terminal=True)
+# By keyboard, the answers come before the ways to the session: seven tabs reach "Open originating terminal" (four reach Allow), and no answer is written on the way.
+CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
 
 # Spires are native Rust scenery, with episode-driven, best-effort ceremonies.
 for biome in ("forest", "cave", "crystal_cavern", "desert", "ancient_ruins", "cyberpunk_city", "volcano", "crypt",
@@ -989,7 +990,7 @@ def run(name, spec, output, binary=None):
         if spec.get("pending_input"):
             asks = root / "state/asks"; asks.mkdir()
             (asks / "tH0.json").write_text(json.dumps({"id":"ui-request","ts":round(time.time()*1000),"spawn":"hearth-smoke","tool":"Read","summary":"Read README.md?","detail":"Inspect the project overview before planning the change.","canAlways":False,
-                "request":"File:\nREADME.md","partial":bool(spec.get("request_partial")),"clipped":False,"rules":[]}))
+                "request":"File:\n    README.md","partial":bool(spec.get("request_partial")),"rules":[]}))
         chat_timer = None
         if spec.get("chat_history"):
             messages = root / "state/messages"

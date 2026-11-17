@@ -23,7 +23,7 @@ import {
 } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
-import { postNotice, sessionSender } from "./inbox.ts";
+import { dismissNoticeKey, postNotice, sessionSender } from "./inbox.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
 import { readSpawn, companionStatus } from "./store.ts";
 import { prepareWorkspace } from "./worktrees.ts";
@@ -250,6 +250,12 @@ const NOT_YOURS = "Only the assigned quest session, or a supervisor above it in 
 /** The longest completion note (or reason for a failure): what a notice's body holds. */
 export const NOTE_MAX = 4000;
 const noteError = `Include a note of 1–${NOTE_MAX} characters.`;
+/** A note the inbox would refuse (terminal colour codes, mostly) is refused here, before the quest changes. */
+function checkNote(note: string): void {
+  if (!note.trim() || note.length > NOTE_MAX) throw new Error(noteError);
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(note))
+    throw new Error("The note must be plain text or markdown: remove control characters such as colour codes.");
+}
 
 /**
  * Tells the user that a quest was reported complete or failed: a notice from the session that reported
@@ -258,7 +264,9 @@ const noteError = `Include a note of 1–${NOTE_MAX} characters.`;
  */
 function announce(q: Quest, completed: boolean, url: string | undefined, h: Herdr): void {
   try {
-    const title = `Quest ${completed ? "completed" : "failed"}: ${q.title}`.replace(/\s+/g, " ").slice(0, 120);
+    const title = `Quest ${completed ? "completed" : "failed"}: ${q.title}`.replace(/[\x00-\x1f\s]+/g, " ").slice(0, 120);
+    // An earlier report's notice, whoever sent it, no longer says where the quest stands.
+    dismissNoticeKey(`quest:${q.id}`);
     postNotice(
       sessionSender(h),
       { kind: completed ? (url ? "pr" : "done") : "needs-you", title, body: (q.reason ?? "").slice(0, 4000), url, key: `quest:${q.id}` },
@@ -288,7 +296,7 @@ function settle(id: string, token: string, result: string, completed: boolean, h
   if (a.terminal !== terminal || readSpawn(terminal)?.spawn !== a.spawn) return superviseQuest(q, a, terminal, result, completed, h);
   if (completed && q.state === "completed") return q; // Lost response retry.
   if (q.state !== "active" || !a.claimed) throw new Error("Quest is not active.");
-  if (!result.trim() || result.length > NOTE_MAX) throw new Error(noteError);
+  checkNote(result);
   const live = h.terminal(terminal);
   if (live.state !== "live" || live.labels[LABEL.spawn] !== a.spawn || !existsSync(a.worktree))
     throw new Error("Quest session or worktree is no longer live.");
@@ -309,7 +317,7 @@ function settle(id: string, token: string, result: string, completed: boolean, h
 function superviseQuest(q: Quest, a: Attempt, terminal: string, result: string, completed: boolean, h: Herdr) {
   const rec = terminal.includes("/") ? null : readSpawn(terminal);
   if (!rec || !supervisorsOf(a).some((s) => s.terminal === terminal && s.spawn === rec.spawn)) throw new Error(NOT_YOURS);
-  if (!result.trim() || result.length > NOTE_MAX) throw new Error(noteError);
+  checkNote(result);
   const live = h.terminal(terminal);
   if (live.state !== "live" || live.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
   return settleAttempt(q.id, a.id, completed, `${result.trim()} (reported by ${rec.character})`);
@@ -478,13 +486,16 @@ export function questCLI(args: string[]): unknown {
     const words: string[] = [],
       flags: Record<string, string> = {};
     for (let i = 0; i < rest.length; i++) {
-      if (rest[i] === "--note-file" || rest[i] === "--url") flags[rest[i]] = rest[++i] ?? "";
+      if (rest[i] === "--note-file" || rest[i] === "--url") {
+        if (!rest[i + 1]) throw new Error(`${rest[i]} needs a value.`);
+        flags[rest[i]] = rest[++i];
+      } else if (/^--[a-z]/.test(rest[i]) && words.length === 0) throw new Error(`Unknown option ${rest[i]}. ${QUEST_HELP}`);
       else words.push(rest[i]);
     }
     if ("--note-file" in flags && words.length) throw new Error("Give the note in words or with --note-file, not both.");
     if ("--url" in flags && cmd === "fail") throw new Error("--url goes with complete.");
     const note = "--note-file" in flags ? readFileSync(flags["--note-file"], "utf8") : words.join(" ");
-    return reportQuest(id, arg, note, cmd === "complete", undefined, flags["--url"] || undefined);
+    return reportQuest(id, arg, note, cmd === "complete", undefined, flags["--url"]);
   }
   if (cmd === "post") {
     const fields = parseFlags(args.slice(1), ["--title", "--summary", "--details-file", "--effort", "--impact"]);

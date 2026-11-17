@@ -106,7 +106,7 @@ impl ChatView {
                     ),
             );
         } else {
-            let offers = ask.offers(false);
+            let offers = ask.offers();
             let verb = match ask.tool.as_str() {
                 "Bash" => "run".to_string(),
                 "Edit" | "MultiEdit" => "edit".into(),
@@ -130,22 +130,26 @@ impl ChatView {
                 } else {
                     ask.summary.clone()
                 }))
-                .children(ask.detail.clone().map(|d| {
-                    // All of it can be read here: what is approved must not end below an edge.
+                .children(ask.detail.clone().map(|d| div().text_size(px(13.)).text_color(hex(colors::DIM)).child(d)))
+                // The whole request, as the harness sent it: what Allow approves. All of it can be reached by scrolling.
+                .children(ask.request.clone().map(|text| {
                     div()
-                        .id("ask-detail")
-                        .max_h(px(24. * 6.))
+                        .id("ask-request")
+                        .max_h(px(24. * 5.))
                         .overflow_y_scroll()
-                        .text_size(px(13.))
-                        .line_height(px(18.))
-                        .text_color(hex(colors::DIM))
-                        .child(d)
+                        .p(px(8.))
+                        .bg(hex(0x15131f))
+                        .font_family("Menlo")
+                        .text_size(px(12.))
+                        .line_height(px(17.))
+                        .text_color(hex(colors::TEXT))
+                        .child(text)
                 }))
-                // The chat shows a summary: a request it shortens is approved where all of it shows.
                 .children((!offers.allow).then(|| {
-                    div().text_size(px(13.)).text_color(hex(colors::DIM)).child(
-                        "This request is longer than shown here. Read all of it in the Dispatch Hall or the terminal before approving.",
-                    )
+                    div()
+                        .text_size(px(13.))
+                        .text_color(hex(colors::DIM))
+                        .child("This request cannot be shown in full here, so it cannot be allowed here. Answer it in the terminal.")
                 }))
                 .children(offers.always.then(|| {
                     div()

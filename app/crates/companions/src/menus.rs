@@ -270,7 +270,7 @@ impl MenuView {
                 .as_ref()
                 .and_then(|id| self.signals.iter().find(|s| &s.id == id))
                 .and_then(|s| self.request_of(s))
-                .is_some_and(|ask| ask.offers(true).allow)
+                .is_some_and(|ask| ask.offers().allow)
         )
     }
     pub fn open(&mut self, cx: &mut Context<Self>) {
@@ -291,10 +291,9 @@ impl MenuView {
             if changed {
                 self.signals = signals(&self.data);
                 if self.selected.as_ref().is_some_and(|id| !self.signal_rows().iter().any(|s| &s.id == id)) {
-                    // A request that was answered is gone: the next one waiting takes its place.
-                    let was_request = self.selected.as_deref().is_some_and(|id| id.starts_with("request:"));
-                    self.selected =
-                        was_request.then(|| self.signal_rows().into_iter().find(|s| s.id.starts_with("request:")).map(|s| s.id)).flatten();
+                    // Nothing takes a vanished request's place: an answer button must never end up under
+                    // the pointer for a request that was not chosen and read.
+                    self.selected = None;
                     cx.emit(Action::Highlight(None));
                 }
             }
@@ -739,7 +738,6 @@ mod tests {
             summary: "Read README?".into(),
             detail: None,
             can_always: false,
-            clipped: false,
             request: Some("File:\nREADME".into()),
             partial: false,
             rules: vec![],

@@ -60,8 +60,6 @@ export interface AskRecord {
   detail?: string;
   /** Claude offered rules to stop asking (e.g. "Bash(npm test:*)"): "Always allow" applies them. */
   canAlways: boolean;
-  /** `summary` or `detail` is shorter than what it describes: only `request` says everything. */
-  clipped?: boolean;
   /** The whole request as text. Approving approves this, so nothing may be approved that it does not show. */
   request?: string;
   /** `request` itself had to be cut at `REQUEST_MAX`: the terminal is the only place that shows all of it. */
@@ -75,29 +73,15 @@ export interface AskRecord {
 
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-/** One readable line (and maybe a detail) for a tool call. `clipped`: they say less than the call does. */
-export function describe(tool: string, input: any): { summary: string; detail?: string; clipped: boolean } {
-  let clipped = false;
-  const cut = (text: string, n: number) => {
-    if (text.length > n) clipped = true;
-    return clip(text, n);
-  };
+/** One readable line (and maybe a detail) for a tool call: a heading, not the request (`wholeRequest` is that). */
+export function describe(tool: string, input: any): { summary: string; detail?: string } {
   const i = input && typeof input === "object" ? input : {};
-  const said = ((): { summary: string; detail?: string } => {
-    if (tool === "Bash") return { summary: cut(String(i.command ?? ""), 600), detail: i.description ? String(i.description) : undefined };
-    if (tool === "Edit") return { summary: String(i.file_path ?? ""), detail: i.new_string ? cut(String(i.new_string), 800) : undefined };
-    if (tool === "MultiEdit") {
-      // Only the file is named: the edits themselves are in the whole request.
-      clipped = true;
-      return { summary: String(i.file_path ?? "") };
-    }
-    if (tool === "Write") return { summary: String(i.file_path ?? ""), detail: i.content ? cut(String(i.content), 800) : undefined };
-    if (tool === "Read" || tool === "NotebookEdit") return { summary: String(i.file_path ?? i.notebook_path ?? "") };
-    if (tool === "WebFetch") return { summary: String(i.url ?? ""), detail: i.prompt ? cut(String(i.prompt), 300) : undefined };
-    if (tool === "WebSearch") return { summary: String(i.query ?? "") };
-    return { summary: cut(JSON.stringify(i), 600) };
-  })();
-  return { ...said, clipped };
+  if (tool === "Bash") return { summary: clip(String(i.command ?? ""), 600), detail: i.description ? String(i.description) : undefined };
+  if (tool === "Edit" || tool === "MultiEdit" || tool === "Write") return { summary: String(i.file_path ?? "") };
+  if (tool === "Read" || tool === "NotebookEdit") return { summary: String(i.file_path ?? i.notebook_path ?? "") };
+  if (tool === "WebFetch") return { summary: String(i.url ?? ""), detail: i.prompt ? clip(String(i.prompt), 300) : undefined };
+  if (tool === "WebSearch") return { summary: String(i.query ?? "") };
+  return { summary: clip(JSON.stringify(i), 600) };
 }
 
 export function writeJson(path: string, value: unknown) {
@@ -108,7 +92,7 @@ export function writeJson(path: string, value: unknown) {
 }
 
 /** Whether someone can answer a request of this terminal in the app: its chat is open, or the app is running. */
-export function boxIsOpen(terminal: string, now = Date.now()): boolean {
+export function boxIsOpen(terminal: string, now = Date.now(), anywhere = true): boolean {
   const fresh = (name: string) => {
     try {
       return now - Number(readFileSync(paths.alive(name), "utf8").trim()) < ALIVE_MS;
@@ -116,37 +100,56 @@ export function boxIsOpen(terminal: string, now = Date.now()): boolean {
       return false;
     }
   };
-  return fresh(terminal) || fresh(APP_BEAT);
+  return fresh(terminal) || (anywhere && fresh(APP_BEAT));
 }
 
-/** The whole request as text: every field of the tool's input, the long ones (a command, new file content) as written. */
+/**
+ * The whole request as text: every field of the tool's input. The fields a person reads first (a
+ * command, a file, the new text) come under labels of their own, everything else under "Other
+ * fields", so nothing the tool was given is left out. Values are indented and labels are not, so
+ * a value cannot pass for a label.
+ */
 export function wholeRequest(tool: string, input: any): { request: string; partial: boolean } {
-  const i = input && typeof input === "object" ? input : {};
+  const i: Record<string, unknown> = input && typeof input === "object" ? input : {};
   const parts: string[] = [];
   const block = (label: string, value: unknown) => {
-    if (value !== undefined && value !== null && value !== "")
-      parts.push(`${label}:\n${typeof value === "string" ? value : JSON.stringify(value, null, 2)}`);
+    const text = typeof value === "string" ? value || "(empty)" : JSON.stringify(value, null, 2);
+    parts.push(`${label}:\n${text.replace(/^/gm, "    ")}`);
   };
-  if (tool === "Bash") {
-    block("Command", i.command);
-    block("Description", i.description);
-    const rest = Object.fromEntries(Object.entries(i).filter(([k]) => !["command", "description"].includes(k)));
-    if (Object.keys(rest).length) block("Options", rest);
-  } else if (tool === "Edit") {
-    block("File", i.file_path);
-    block("Replace", i.old_string);
-    block("With", i.new_string);
-    if (i.replace_all) block("Every occurrence", "yes");
-  } else if (tool === "MultiEdit") {
-    block("File", i.file_path);
-    for (const [n, e] of (Array.isArray(i.edits) ? i.edits : []).entries()) {
-      block(`Edit ${n + 1}, replace`, e?.old_string);
-      block(`Edit ${n + 1}, with`, e?.new_string);
+  const first: Record<string, [string, string][]> = {
+    Bash: [
+      ["command", "Command"],
+      ["description", "Description"],
+    ],
+    Edit: [
+      ["file_path", "File"],
+      ["old_string", "Replace"],
+      ["new_string", "With"],
+    ],
+    MultiEdit: [["file_path", "File"]],
+    Write: [
+      ["file_path", "File"],
+      ["content", "Content"],
+    ],
+    NotebookEdit: [
+      ["notebook_path", "Notebook"],
+      ["new_source", "New source"],
+    ],
+  };
+  const named = first[tool] ?? [];
+  for (const [key, label] of named) if (key in i) block(label, i[key]);
+  const shown = new Set(named.map(([key]) => key));
+  if (tool === "MultiEdit" && Array.isArray(i.edits)) {
+    shown.add("edits");
+    for (const [n, e] of (i.edits as any[]).entries()) {
+      const { old_string, new_string, ...rest } = e && typeof e === "object" ? e : { old_string: e };
+      block(`Edit ${n + 1}, replace`, old_string ?? "");
+      block(`Edit ${n + 1}, with`, new_string ?? "");
+      if (Object.keys(rest).length) block(`Edit ${n + 1}, other fields`, rest);
     }
-  } else if (tool === "Write") {
-    block("File", i.file_path);
-    block("Content", i.content);
-  } else block("Input", i);
+  }
+  const rest = Object.fromEntries(Object.entries(i).filter(([key]) => !shown.has(key)));
+  if (Object.keys(rest).length || !parts.length) block(named.length ? "Other fields" : "Input", rest);
   const text = parts.join("\n\n");
   return text.length > REQUEST_MAX ? { request: text.slice(0, REQUEST_MAX), partial: true } : { request: text, partial: false };
 }
@@ -199,10 +202,12 @@ export function askInChat(
   opts: { timeoutMs?: number; pollMs?: number; now?: () => number } = {},
 ): string {
   const now = opts.now ?? Date.now;
-  if (!boxIsOpen(ctx.terminal, now())) return "";
-  const id = `${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`;
   const tool = String(input?.tool_name ?? "a tool");
-  const { summary, detail, clipped } = describe(tool, input?.tool_input);
+  // A question is answered in words, which only the session's chat can do: the Dispatch Hall answers permissions.
+  const anywhere = tool !== "AskUserQuestion";
+  if (!boxIsOpen(ctx.terminal, now(), anywhere)) return "";
+  const id = `${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`;
+  const { summary, detail } = describe(tool, input?.tool_input);
   const { request, partial } = wholeRequest(tool, input?.tool_input);
   const questions = tool === "AskUserQuestion" ? questionsFrom(input?.tool_input) : undefined;
   // Never approve an interactive question without supplying a real answer.
@@ -218,7 +223,6 @@ export function askInChat(
     detail,
     questions,
     canAlways: Array.isArray(suggestions) && suggestions.length > 0,
-    clipped,
     request,
     partial,
     rules: ruleLines(suggestions),
@@ -241,7 +245,7 @@ export function askInChat(
         rmSync(file, { force: true });
         break;
       }
-      if (!boxIsOpen(ctx.terminal, now())) break; // the box closed: the terminal prompt takes over
+      if (!boxIsOpen(ctx.terminal, now(), anywhere)) break; // the box closed: the terminal prompt takes over
       sleep(opts.pollMs ?? 200);
     }
   } finally {

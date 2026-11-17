@@ -231,6 +231,9 @@ test("a completion note is stored with the quest and sent to the user as a notic
   const before = listNotices().length;
   assert.throws(() => reportQuest(q.id, a.id, "done", true, h, "not a link"), /http/);
   assert.throws(() => reportQuest(q.id, a.id, "x".repeat(4001), true, h), /1–4000/);
+  assert.throws(() => reportQuest(q.id, a.id, "ok \x1b[32mgreen\x1b[0m", true, h), /control characters/);
+  assert.throws(() => questCLI(["complete", q.id, a.id, "--note", "notes.md"]), /Unknown option --note/);
+  assert.throws(() => questCLI(["complete", q.id, a.id, "done", "--url"]), /--url needs a value/);
   assert.equal(questById(q.id).state, "active", "a refused report changes nothing");
   const note = "## What changed\nThe parser accepts tabs.\n\n## Verified\nnpm test";
   assert.equal(reportQuest(q.id, a.id, note, true, h, "https://example.com/pull/7").reason, note);
@@ -253,6 +256,20 @@ test("a failed quest tells the user too", async () => {
   reportQuest(q.id, a.id, "The API key is missing.", false, h);
   const sent = listNotices().find((n) => n.key === `quest:${q.id}`)!;
   assert.deepEqual([sent.kind, sent.title, sent.body], ["needs-you", `Quest failed: ${q.title}`, "The API key is missing."]);
+});
+test("a quest's notice says where it stands now, whoever reported before", async () => {
+  const { listNotices } = await import("../src/inbox.ts");
+  const { q, a, h } = lineageSetup();
+  process.env.HC_TERMINAL_ID = "t1";
+  reportQuest(q.id, a.id, "Stuck on the build.", false, h);
+  process.env.HC_TERMINAL_ID = "t3";
+  reportQuest(q.id, a.id, "PR merged", true, h);
+  const open = listNotices().filter((n) => n.key === `quest:${q.id}`);
+  assert.deepEqual(
+    open.map((n) => [n.kind, n.terminal]),
+    [["done", "t3"]],
+    "the failure's notice is dismissed",
+  );
 });
 test("a supervisor up the lineage can complete its performer's quest, also after the performer was dismissed", () => {
   const { q, a, h } = lineageSetup();

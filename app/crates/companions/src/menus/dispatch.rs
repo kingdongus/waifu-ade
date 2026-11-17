@@ -237,16 +237,16 @@ impl MenuView {
     }
 
     /// The permission request a signal stands for, when it is one that can be answered here.
-    pub(super) fn request_of(&self, s: &Signal) -> Option<AskRecord> {
+    pub(super) fn request_of(&self, s: &Signal) -> Option<&AskRecord> {
         let m = s.member.as_ref().filter(|_| s.notice.is_none())?;
-        self.data.requests.get(&m.terminal).filter(|a| a.spawn == m.spawn && s.id.ends_with(&a.id) && a.is_permission()).cloned()
+        self.data.requests.get(&m.terminal).filter(|a| a.spawn == m.spawn && s.id.ends_with(&a.id) && a.is_permission())
     }
 
     /// A permission request in full, as its harness sent it, and the answers that may be given
     /// to it here. The text is shown as it is, never as markup: its author is the agent.
     fn request_detail(&self, mut body: gpui::Div, s: &Signal, ask: &AskRecord, cx: &mut Context<Self>) -> gpui::Div {
         let Some(member) = s.member.clone() else { return body };
-        let offers = ask.offers(true);
+        let offers = ask.offers();
         let text = ask.request.clone().unwrap_or_else(|| format!("{}\n\n{}", ask.summary, ask.detail.as_deref().unwrap_or("")));
         body = body.child(
             div()
@@ -317,7 +317,7 @@ impl MenuView {
             }
             Some((_, None)) => body.child(self.label("Loading…")),
             None => match self.request_of(s) {
-                Some(ask) => self.request_detail(body, s, &ask, cx),
+                Some(ask) => self.request_detail(body, s, ask, cx),
                 None => body.child(TextView::markdown(SharedString::from(format!("signal-body-{}", s.id)), s.body.clone())),
             },
         };

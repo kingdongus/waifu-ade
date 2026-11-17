@@ -35,7 +35,8 @@ impl crate::Main {
             settings: self.settings.clone(),
             children: self.snapshot.as_ref().and_then(|s| s.children.clone()).unwrap_or_default(),
             busy: self.busy.clone(),
-            requests: self.hub.read(cx).pending_requests().clone(),
+            // Only the Dispatch Hall shows requests; their text can be long.
+            requests: if page == Page::Dispatch { self.hub.read(cx).pending_requests().clone() } else { Default::default() },
             answered: self.dispatch_answers.clone(),
             biomes: self.hub.read(cx).catalogue().biomes.iter().map(|b| (b.id.clone(), b.name.clone())).collect(),
             debug_islands: if page == Page::Workshop { self.hub.read(cx).debug_islands().to_vec() } else { vec![] },
@@ -103,8 +104,12 @@ impl crate::Main {
                     // Answered a moment ago: the hook has not taken it yet.
                 } else {
                     match self.state.write_answer(id, &companion_state::Answer::Word((*word).into())) {
-                        Ok(_) => {
+                        Ok(true) => {
                             self.dispatch_answers.insert(id.clone(), (*word).into());
+                        }
+                        // Another view answered first, and that answer stands.
+                        Ok(false) => {
+                            self.toasts.push(("Already answered".into(), "That request was answered a moment ago elsewhere.".into()))
                         }
                         Err(e) => self.toasts.push(("Could not answer".into(), format!("{e}. Answer in the session's terminal."))),
                     }

@@ -200,8 +200,7 @@ const askRec: AskRecord = {
   summary: "rm -rf build",
   detail: "Clean the build folder",
   canAlways: true,
-  clipped: true,
-  request: "Command:\nrm -rf build\n\nDescription:\nClean the build folder",
+  request: "Command:\n    rm -rf build\n\nDescription:\n    Clean the build folder",
   partial: true,
   rules: ["allow: Bash(rm:*) (localSettings)"],
 };
