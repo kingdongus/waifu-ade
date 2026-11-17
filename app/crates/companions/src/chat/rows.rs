@@ -1,0 +1,614 @@
+//! The rows of a chat: a message of yours or of another waifu, a reply with its portrait, and the lines of text in them.
+use super::{ChatView, Metrics, Piece, UI_FONT, item_stub, now_ms};
+use crate::ui::{Frame, hex, hsla, parse_hex, portrait};
+use companion_chat::extras::Character;
+use companion_chat::layout::{self, Line, Row, Seg};
+use companion_chat::portrait::{FaceInputs, face_word, portrait_state};
+use companion_chat::{colors, defaults, fx};
+use companion_state::{Face, Item, ItemKind};
+use gpui::prelude::*;
+use gpui::{AnyElement, App, ClipboardItem, Context, Hsla, MouseButton, SharedString, div, img, px};
+use std::path::PathBuf;
+use std::time::Instant;
+
+/// The id of a message of yours that is still on its way: this and its place in the queue.
+pub(super) const PENDING: &str = "pending-";
+
+/// Whether the row is a message of yours that is still on its way.
+pub(super) fn is_pending(r: &Row) -> bool {
+    r.item.starts_with(PENDING)
+}
+
+/// Such a row's place in the queue of unsent messages, if its id says one.
+pub(super) fn pending_index(r: &Row) -> Option<usize> {
+    r.item.strip_prefix(PENDING)?.parse().ok()
+}
+
+/// A row's box: as wide as the chat, as tall as the row was laid out.
+pub(super) fn column(r: &Row, inner: gpui::Div) -> gpui::Div {
+    div().w_full().flex_none().flex().justify_start().h(px(r.height as f32)).child(inner)
+}
+
+/// How large the sender's face beside a relayed message is: the bubble may be as wide as `you_width`
+/// allows (plus its padding), and the face goes beside it only where the column has room for both.
+pub(super) fn sender_face(side: f64, column_w: f64, you_width: f64) -> Option<f64> {
+    let face = if side > 100. { 96. } else { 36. };
+    (column_w >= you_width + 28. + 8. + face).then_some(face)
+}
+
+/// A separator between days: its label between two rules.
+pub(super) fn row_separator(r: &Row, m: &Metrics) -> AnyElement {
+    column(
+        r,
+        div()
+            .w(px(m.column_w as f32))
+            .flex()
+            .items_center()
+            .gap(px(10.))
+            .justify_center()
+            .text_size(px(12.))
+            .text_color(hex(colors::OFF))
+            .font_family(UI_FONT)
+            .child(r.label.clone().unwrap_or_default()),
+    )
+    .into_any_element()
+}
+
+impl ChatView {
+    /// One row of the chat: a day's separator, a message of yours, or a reply.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn row(
+        &self,
+        r: &Row,
+        cid: &str,
+        ch: &Character,
+        m: &Metrics,
+        frame: Frame,
+        face: Face,
+        viewport_bottom: f64,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        if r.sep {
+            return row_separator(r, m);
+        }
+        let item = self.items.iter().find(|i| i.id == r.item);
+        if item.is_some_and(|i| i.kind == ItemKind::You) || is_pending(r) {
+            return self.row_yours(r, item, ch, m, frame, cx);
+        }
+        self.row_reply(r, item, cid, ch, m, frame, face, viewport_bottom, cx)
+    }
+
+    /// A message of yours (or one still on its way, `pending`): a bubble on the right, with the
+    /// sender's face when a companion sent it for you.
+    pub(super) fn row_yours(
+        &self,
+        r: &Row,
+        item: Option<&Item>,
+        _ch: &Character,
+        m: &Metrics,
+        _frame: Frame,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let pending = is_pending(r);
+        let it = item.cloned().unwrap_or_else(|| item_stub(ItemKind::You, &r.item, ""));
+        let attachments = if pending {
+            pending_index(r).and_then(|i| self.pending.get(i)).map(|p| p.attachments.clone()).unwrap_or_default()
+        } else {
+            it.attachments.clone().unwrap_or_default()
+        };
+        let measured = r
+            .lines
+            .iter()
+            .map(|l| {
+                l.segs
+                    .iter()
+                    .map(|s| {
+                        s.s.chars()
+                            .map(|c| self.glyphs.get(&(UI_FONT.into(), (m.small * 100.) as u32, c)).copied().unwrap_or(9.))
+                            .sum::<f64>()
+                    })
+                    .sum::<f64>()
+                    + l.indent
+            })
+            .fold(0., f64::max);
+        let bubble_width = (measured + 28.).max(if attachments.is_empty() { 100. } else { 180. }).min(m.you_width + 28.);
+        let mut bubble = div()
+            .w(px(bubble_width as f32))
+            .flex_none()
+            .flex()
+            .flex_col()
+            .px(px(14.))
+            .py(px(10.))
+            .rounded(px(5.))
+            .bg(hex(0x30283f))
+            .text_size(px(16.))
+            .line_height(px(24.))
+            .font_family(UI_FONT)
+            .text_color(hex(0xe9e6f0));
+        if !attachments.is_empty() {
+            bubble = bubble.child(div().h(px(104.)).flex().gap(px(4.)).children(attachments.iter().map(|a| {
+                div()
+                    .id(SharedString::from(format!("image-{}-{}", r.item, a.path)))
+                    .tab_index(0)
+                    .role(gpui::Role::Button)
+                    .aria_label("Open attached image")
+                    .cursor_pointer()
+                    .child(img(PathBuf::from(&a.path)).size(px((bubble_width as f32 / attachments.len() as f32 - 8.).min(96.))))
+                    .on_click(cx.listener({
+                        let path = a.path.clone();
+                        move |v, _, _, cx| {
+                            v.image_preview = Some(path.clone());
+                            cx.notify();
+                        }
+                    }))
+            })));
+        }
+        for (n, l) in r.lines.iter().enumerate() {
+            bubble = bubble.child(div().h(px(l.h as f32)).pl(px(l.indent as f32)).whitespace_nowrap().child(self.text_line(
+                format!("{}#{n}", r.item),
+                vec![Piece { s: l.segs.iter().map(|g| g.s.as_str()).collect(), color: hex(0xe9e6f0).into(), underline: false, link: None }],
+                UI_FONT,
+                cx,
+            )));
+        }
+        // Who it is from: the waifu who sent it, in her colour and with her face beside the bubble; another
+        // session by its name or terminal; otherwise you.
+        let sender = self.sender_character(&it);
+        let label = match (&it.sender, sender) {
+            (_, Some(ch)) => ch.name.clone(),
+            (Some(s), None) => s.name.clone().unwrap_or_else(|| format!("From {}", s.terminal)),
+            (None, None) => "You".into(),
+        };
+        let label_color = sender.map_or(hex(0xb4acc2), |ch| parse_hex(&ch.plate));
+        let sender_id = it.sender.as_ref().and_then(|s| s.character.as_deref()).unwrap_or_default();
+        let face = sender.zip(sender_face(m.side, m.column_w, m.you_width)).map(|(ch, side)| {
+            div()
+                .id(SharedString::from(format!("sender-face-{}", r.item)))
+                .flex_none()
+                .size(px(side as f32))
+                .border_1()
+                .border_color(parse_hex(&ch.plate))
+                .bg(hex(colors::WELL))
+                .overflow_hidden()
+                .child(portrait(&self.repo, sender_id, "idle", side as f32 - 2., true))
+        });
+        div()
+            .id(SharedString::from(format!("row-{}", r.item)))
+            .h(px(r.height as f32))
+            .flex_none()
+            .w_full()
+            .flex()
+            .justify_center()
+            .child(
+                div()
+                    .w(px(m.column_w as f32))
+                    .flex()
+                    .flex_col()
+                    .items_end()
+                    .gap(px(0.))
+                    .child(div().h(px(26.)).text_size(px(12.)).text_color(label_color).child(label))
+                    // The buttons stay under the bubble they belong to, however tall the face beside it.
+                    .child(div().flex().flex_none().items_start().gap(px(8.)).children(face).child(
+                        div().flex().flex_col().items_end().child(bubble).children((!pending).then(|| self.message_actions(&it, cx))),
+                    )),
+            )
+            .into_any_element()
+    }
+
+    /// A reply: her portrait, the text box with its effects and links, and what she is doing.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn row_reply(
+        &self,
+        r: &Row,
+        item: Option<&Item>,
+        cid: &str,
+        ch: &Character,
+        m: &Metrics,
+        _frame: Frame,
+        face: Face,
+        _viewport_bottom: f64,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        // Her reply.
+        let temporary = r.item == "reply-indicator";
+        let it = item.cloned().unwrap_or_else(|| item_stub(ItemKind::Say, &r.item, ""));
+        let typing = self.typing_id.as_deref() == Some(&r.item);
+        let lines = if typing { layout::visible_rich(&r.lines, self.revealed) } else { r.lines.clone() };
+        let plate_light = fx::lighten(&ch.plate, 0.45);
+        let fx_t = None;
+        let mut letter = 0usize;
+        let size = m.size;
+        // Links open in the browser: their targets are found again in the message as written.
+        let raw = it.raw.clone().unwrap_or_else(|| it.text.clone());
+        let color_of = |sg: &Seg| -> Hsla {
+            match sg.k.as_deref() {
+                Some("code") => hex(colors::CODE).into(),
+                Some("link") => hex(colors::LINK).into(),
+                Some("bold" | "head") => hsla(&plate_light),
+                Some("stage") => hex(colors::DIM).into(),
+                Some("marker") => hsla(&ch.plate),
+                _ => hex(colors::TEXT).into(),
+            }
+        };
+        let seg = |sg: &Seg, letter: &mut usize| -> AnyElement {
+            let color = color_of(sg);
+            if sg.k.as_deref() == Some("fx") {
+                let name = sg.fx.as_deref().unwrap_or("");
+                if name == "pulse" {
+                    return div()
+                        .flex_none()
+                        .whitespace_nowrap()
+                        .text_color(hsla(&plate_light))
+                        .opacity(fx::pulse_opacity(fx_t) as f32)
+                        .child(sg.s.clone())
+                        .into_any_element();
+                }
+                return div()
+                    .flex()
+                    .flex_none()
+                    .children(sg.s.chars().map(|c| {
+                        let l = fx::letter(name, *letter, fx_t, size);
+                        *letter += 1;
+                        let col = l.color.as_deref().map(hsla).unwrap_or(hsla(&plate_light));
+                        div()
+                            .flex_none()
+                            .relative()
+                            .top(px(l.dy as f32))
+                            .left(px(l.dx as f32))
+                            .text_color(col)
+                            .whitespace_nowrap()
+                            .child(c.to_string())
+                    }))
+                    .into_any_element();
+            }
+            let el = div().flex_none().whitespace_nowrap().text_color(color).child(sg.s.clone());
+            if sg.k.as_deref() != Some("link") {
+                return el.into_any_element();
+            }
+            let el = el.underline();
+            match companion_chat::links::link_target(&sg.s, &raw).and_then(|t| companion_chat::links::resolve(&t)) {
+                Some(url) => {
+                    let spot = crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed).then(|| {
+                        let url = url.clone();
+                        gpui::canvas(
+                            |_, _, _| (),
+                            // While painting, when scrolling boxes clip: only a link in view is recorded.
+                            move |b: gpui::Bounds<gpui::Pixels>, _, window, _| {
+                                if window.content_mask().bounds.contains(&b.center())
+                                    && let Ok(mut s) = crate::LINK_SPOTS.lock()
+                                {
+                                    s.push((f32::from(b.center().x), f32::from(b.center().y), url.clone()));
+                                }
+                            },
+                        )
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        .size_full()
+                    });
+                    el.relative()
+                        .cursor_pointer()
+                        .on_mouse_down(MouseButton::Left, move |_, _, cx| {
+                            cx.stop_propagation();
+                            crate::open_link(&url, cx);
+                        })
+                        .children(spot)
+                        .into_any_element()
+                }
+                None => el.into_any_element(),
+            }
+        };
+        let mut body = div().flex().flex_col().w_full();
+        for (n, l) in lines.iter().enumerate() {
+            body = body.child(self.line(l, n, &it, m, &seg, &color_of, &mut letter, cx));
+        }
+        let live = temporary || self.latest_id.as_deref() == Some(&r.item);
+        let portrait = self.bordered_portrait(
+            if it.character.is_empty() { cid } else { &it.character },
+            ch,
+            if live { face } else { Face::Idle },
+            m.side as f32,
+            live && !cx.reduce_motion(),
+        );
+        let text = div()
+            .flex_none()
+            .w(px(m.box_w as f32))
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .text_size(px(16.))
+            .line_height(px(24.))
+            .font_family(UI_FONT)
+            .child(div().h(px(26.)).text_size(px(13.)).text_color(parse_hex(&ch.plate)).child(ch.name.clone()))
+            .child(body)
+            .children((!temporary).then(|| self.message_actions(&it, cx)));
+        div()
+            .id(SharedString::from(format!("row-{}", r.item)))
+            .flex_none()
+            .w_full()
+            .h(px(r.height as f32))
+            .flex()
+            .justify_center()
+            .child(
+                div()
+                    .w(px(m.column_w as f32))
+                    .flex()
+                    .items_start()
+                    .gap(px(if self.size.0 > 720. { 18. } else { 12. }))
+                    .child(div().flex_none().size(px(m.side as f32)).child(portrait))
+                    .child(text),
+            )
+            .into_any_element()
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn line(
+        &self,
+        l: &Line,
+        n: usize,
+        it: &Item,
+        m: &Metrics,
+        seg: &dyn Fn(&Seg, &mut usize) -> AnyElement,
+        color_of: &dyn Fn(&Seg) -> Hsla,
+        letter: &mut usize,
+        _cx: &mut Context<Self>,
+    ) -> AnyElement {
+        if let Some(companion_state::Block::Code { language, text }) = &l.code {
+            // Lines wrap (and the block scrolls when they need more room than it has); each is selectable,
+            // and Copy takes the whole block.
+            let copy_text = text.clone();
+            let key = format!("{}#{n}", it.id);
+            return div()
+                .h(px(l.h as f32))
+                .w_full()
+                .py(px(4.))
+                .child(
+                    div()
+                        .size_full()
+                        .flex()
+                        .flex_col()
+                        .bg(hex(colors::WELL))
+                        .border_1()
+                        .border_color(hex(colors::DARK))
+                        .p(px(8.))
+                        .overflow_hidden()
+                        .font_family("Menlo")
+                        .text_size(px(14.))
+                        .line_height(px(22.))
+                        .text_color(hex(colors::CODE))
+                        .child(
+                            div()
+                                .flex_none()
+                                .flex()
+                                .justify_between()
+                                .text_color(hex(colors::DIM))
+                                .child(if language.is_empty() { "code".to_string() } else { language.clone() })
+                                .child(
+                                    div()
+                                        .id(SharedString::from(format!("code-copy-{key}")))
+                                        .tab_index(0)
+                                        .role(gpui::Role::Button)
+                                        .aria_label("Copy code")
+                                        .px(px(6.))
+                                        .cursor_pointer()
+                                        .hover(|d| d.text_color(hex(colors::LIGHT)))
+                                        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                        .on_click(_cx.listener(move |v, _, _, cx| {
+                                            cx.write_to_clipboard(ClipboardItem::new_string(copy_text.clone()));
+                                            v.notice = Some(("Copied".into(), Instant::now()));
+                                            cx.notify();
+                                        }))
+                                        .child("Copy"),
+                                ),
+                        )
+                        .child(
+                            div()
+                                .id(SharedString::from(format!("code-body-{key}")))
+                                .tab_index(0)
+                                .overflow_x_scroll()
+                                .flex_1()
+                                .min_h_0()
+                                .overflow_y_scroll()
+                                .flex()
+                                .flex_col()
+                                .children(text.lines().enumerate().map(|(k, t)| {
+                                    let piece = Piece { s: t.to_string(), color: hex(colors::CODE).into(), underline: false, link: None };
+                                    div().whitespace_nowrap().child(self.text_line(format!("{key}#code{k}"), vec![piece], "Menlo", _cx))
+                                })),
+                        ),
+                )
+                .into_any_element();
+        }
+        if l.files.is_some() {
+            let refs = self.refs.get(&it.id).cloned().unwrap_or_default();
+            let cwd = self.core.read(_cx).terminal(&self.terminal).map(|t| t.cwd.clone()).unwrap_or_default();
+            let more = refs.len().saturating_sub(3);
+            return div()
+                .h(px(l.h as f32))
+                .flex()
+                .flex_col()
+                .font_family(UI_FONT)
+                .text_size(px(12.))
+                // The layout gives the list 24 px a line, the heading included (not the reply's line height).
+                .line_height(px(24.))
+                .text_color(hex(colors::LINK))
+                .child(div().h(px(24.)).text_color(hex(colors::DIM)).child("Files"))
+                .children(refs.iter().take(3).enumerate().map(|(i, r)| {
+                    let (open, reveal) = (r.label.clone(), r.label.clone());
+                    // Resolved as `companion-examine` does: `~/`, absolute, or against the session's folder.
+                    let path = if let Some(rest) = r.path.strip_prefix("~/") {
+                        std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default()).join(rest)
+                    } else {
+                        std::path::Path::new(&cwd).join(&r.path)
+                    };
+                    let row = div().h(px(24.)).flex().items_center().gap(px(10.));
+                    // Only a path known in full is checked here; otherwise the helper, which knows the
+                    // session's folder, decides when it is clicked.
+                    if path.is_absolute() && !path.exists() {
+                        // Not written yet (an agent often names a file it is waiting for): no opening, but its
+                        // folder, or the nearest one there is, opens in Finder.
+                        let folder = path.ancestors().skip(1).find(|d| d.is_dir()).map(|d| d.to_string_lossy().to_string());
+                        return row
+                            .child(
+                                div()
+                                    .min_w_0()
+                                    .overflow_hidden()
+                                    .whitespace_nowrap()
+                                    .text_color(hex(colors::DIM))
+                                    // A bare name is only looked for in the session's folder: it may well be elsewhere.
+                                    .child(format!(
+                                        "↗ {} · {}",
+                                        r.label,
+                                        if r.path.contains('/') { "not there yet" } else { "not found here" }
+                                    )),
+                            )
+                            .children(folder.map(|f| {
+                                div()
+                                    .id(SharedString::from(format!("file-folder-{}-{i}", it.id)))
+                                    .flex_none()
+                                    .text_color(hex(colors::DIM))
+                                    .cursor_pointer()
+                                    .hover(|d| d.text_color(hex(colors::LINK)))
+                                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                    .on_click(move |_, _, cx| {
+                                        if let Some(url) = companion_chat::links::resolve(&f) {
+                                            crate::open_link(&url, cx);
+                                        }
+                                    })
+                                    .child("Open folder")
+                            }));
+                    }
+                    row.child(
+                        div()
+                            .id(SharedString::from(format!("file-open-{}-{i}", it.id)))
+                            .min_w_0()
+                            .overflow_hidden()
+                            .whitespace_nowrap()
+                            .cursor_pointer()
+                            .hover(|d| d.underline())
+                            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                            .on_click(_cx.listener(move |v, _, _, cx| v.examine(&open, "open", cx)))
+                            .child(format!("↗ {}", r.label)),
+                    )
+                    .child(
+                        div()
+                            .id(SharedString::from(format!("file-reveal-{}-{i}", it.id)))
+                            .flex_none()
+                            .text_color(hex(colors::DIM))
+                            .cursor_pointer()
+                            .hover(|d| d.text_color(hex(colors::LINK)))
+                            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                            .on_click(_cx.listener(move |v, _, _, cx| v.examine(&reveal, "reveal", cx)))
+                            .child("Finder"),
+                    )
+                }))
+                .children((more > 0).then(|| div().text_color(hex(colors::DIM)).child(format!("+{more} more"))))
+                .into_any_element();
+        }
+        if let Some(cells) = &l.cells {
+            let mut row = div().h(px(l.h as f32)).flex().items_center();
+            if l.header == Some(true) {
+                row = row.border_b_1().border_color(hex(colors::DARK));
+            }
+            for c in cells {
+                row = row.child(
+                    div().flex().flex_none().w(px(c.w as f32)).px(px(m.cell_pad as f32)).children(c.segs.iter().map(|g| seg(g, letter))),
+                );
+            }
+            return row.into_any_element();
+        }
+        // Lines with effects keep their letters apart (they move); every other line is one run of text,
+        // selectable, its links found again in the message as written.
+        if l.segs.iter().any(|g| g.k.as_deref() == Some("fx")) {
+            return div()
+                .h(px(l.h as f32))
+                .pl(px(l.indent as f32))
+                .flex()
+                .children(l.segs.iter().map(|g| seg(g, letter)).collect::<Vec<_>>())
+                .into_any_element();
+        }
+        let raw = it.raw.clone().unwrap_or_else(|| it.text.clone());
+        let pieces = l
+            .segs
+            .iter()
+            .map(|g| {
+                let link = (g.k.as_deref() == Some("link"))
+                    .then(|| companion_chat::links::link_target(&g.s, &raw).and_then(|t| companion_chat::links::resolve(&t)))
+                    .flatten();
+                Piece { s: g.s.clone(), color: color_of(g), underline: g.k.as_deref() == Some("link"), link }
+            })
+            .collect();
+        let family = m.family.clone();
+        div()
+            .h(px(l.h as f32))
+            .pl(px(l.indent as f32))
+            .flex()
+            .whitespace_nowrap() // already wrapped by the layout
+            .child(self.text_line(format!("{}#{n}", it.id), pieces, &family, _cx))
+            .into_any_element()
+    }
+
+    pub(super) fn live_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, animate: bool) -> AnyElement {
+        let state = face_word(face);
+        let overlay = if animate && self.talking_until > now_ms() && ch.has_frame("talk") {
+            Some(if self.mouth_open { "talk" } else { "idle" })
+        } else if animate && face == Face::Idle && self.blink_until.is_some() && ch.has_frame("blink") {
+            Some("blink")
+        } else {
+            None
+        };
+        let mut el = div().relative().w(px(side)).h(px(side)).child(portrait(&self.repo, cid, state, side, false));
+        if let Some(o) = overlay {
+            el = el.child(div().absolute().top_0().left_0().child(portrait(&self.repo, cid, o, side, false)));
+        }
+        if animate && face == Face::Working {
+            let size = (side * 0.12).clamp(12.0, 22.0);
+            let t = (self.tick_n as f32) * defaults::TICK_MS as f32;
+            el = el.child(div().absolute().left(px(3.)).top(px(3.)).children((0..3).map(|i| {
+                let period = 850.0 + i as f32 * 180.0;
+                let phase = (t % period) / period;
+                let bob = (phase * std::f32::consts::TAU).sin() * 2.5;
+                div().absolute().left_0().top(px(i as f32 * size + bob)).text_size(px(size)).text_color(parse_hex(&ch.plate)).child("♥")
+            })));
+        }
+        el.into_any_element()
+    }
+
+    pub(super) fn current_face(&self, cx: &App) -> Face {
+        portrait_state(FaceInputs {
+            word: self.status_word(cx).as_deref(),
+            report: None,
+            agent: None,
+            file_status: self.file_status,
+            typing: false,
+            linger: self.done_until > now_ms(),
+            asking: self.asking(),
+        })
+    }
+
+    pub(super) fn bordered_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, live: bool) -> AnyElement {
+        div()
+            .flex_none()
+            .size(px(side))
+            .border_1()
+            .border_color(hex(0x675e75))
+            .overflow_hidden()
+            .child(self.live_portrait(cid, ch, face, side - 2., live && self.watched && !self.reduced_motion))
+            .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod sender_face_tests {
+    use super::sender_face;
+
+    #[test]
+    fn a_senders_face_goes_beside_the_bubble_only_where_both_fit() {
+        // A wide chat: the column is 880 at most and the bubble 82 % of it.
+        assert_eq!(sender_face(132., 880., 880. * 0.82 - 28.), Some(96.));
+        assert_eq!(sender_face(132., 700., 700. * 0.82 - 28.), Some(96.));
+        // A narrow one has a small face, and none once the bubble takes the column.
+        assert_eq!(sender_face(36., 560., 560. * 0.90 - 28.), Some(36.));
+        assert_eq!(sender_face(36., 300., 300. * 0.90 - 28.), None);
+    }
+}

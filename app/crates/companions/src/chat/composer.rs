@@ -1,0 +1,491 @@
+//! Writing to a waifu: the input row, sending, answering, recalling earlier prompts, slash commands and pasted images.
+use super::{ChatView, HistoryBrowse, INPUT_H, Pending, UI_FONT, now_ms, presentation, uuid_v4};
+use crate::ui::{hex, parse_hex};
+use companion_chat::extras::{Character, slash_matches};
+use companion_chat::portrait::Waiting;
+use companion_chat::{colors, text};
+use companion_state::inbox::Which;
+use companion_state::{Answer, ImageAttachment, ItemKind};
+use gpui::prelude::*;
+use gpui::{AnyElement, App, ClipboardEntry, Context, SharedString, Window, div, img, px};
+use gpui_component::input::Textarea;
+use serde_json::{Value, json};
+use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
+
+impl ChatView {
+    pub(super) fn draft(&self, cx: &App) -> String {
+        self.input.read(cx).value().to_string()
+    }
+
+    pub(super) fn set_draft(&mut self, value: &str, window: &mut Window, cx: &mut Context<Self>) {
+        self.input.update(cx, |s, cx| s.set_value(value.to_string(), window, cx));
+    }
+
+    pub(super) fn send(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.status_word(cx).as_deref() == Some("working") || self.waiting.is_some() || self.sending || self.interrupting {
+            self.error = Some("Wait for the current response or stop it before sending.".into());
+            return cx.notify();
+        }
+        let draft = self.draft(cx);
+        let body = draft.trim().to_string();
+        if self.sending || (body.is_empty() && self.attachments.is_empty()) {
+            return;
+        }
+        let Some(client) = self.core.read(cx).client.clone() else {
+            self.error = Some("Not connected to the core.".into());
+            return cx.notify();
+        };
+        if !self.term_info(cx).3 {
+            self.error = Some("This session has ended.".into());
+            return cx.notify();
+        }
+        if self.term_info(cx).2.as_deref() == Some("opencode") && (self.asking() || self.status_word(cx).as_deref() == Some("blocked")) {
+            self.error = Some("Answer the pending OpenCode request before sending another message.".into());
+            return cx.notify();
+        }
+        let slash = body.starts_with('/');
+        if slash && !self.attachments.is_empty() {
+            self.error = Some("Send images with a message, or remove them before using a slash command.".into());
+            return cx.notify();
+        }
+        if slash {
+            // Local command output and menus show in the terminal.
+            self.slash_command = body.split_whitespace().next().map(String::from);
+            self.auto_opened = false;
+            self.set_terminal(true, cx);
+        }
+        let attached = self.attachments.clone();
+        let shown = if body.is_empty() { "What does this image show?".to_string() } else { body.clone() };
+        let payload = text::image_prompt(&body, &attached);
+        let sent_at = now_ms();
+        let known: HashSet<String> = self.items.iter().map(|m| m.id.clone()).collect();
+        self.sending = true;
+        self.history = None;
+        self.error = None;
+        if !slash {
+            self.waiting = Some(Waiting { sent_ms: sent_at, known_ids: known.iter().cloned().collect(), active: false });
+            self.pending.push(Pending { text: shown.clone(), attachments: attached.clone(), ts: sent_at, known });
+        }
+        self.stick = true;
+        self.rows = None;
+        cx.notify();
+        let terminal = self.terminal.clone();
+        let spawn = self.term_info(cx).1;
+        let sent_scope = (terminal.clone(), spawn.clone());
+        let task = cx
+            .background_executor()
+            .spawn(async move { client.call::<Value>("terminal.send", json!({"terminal": terminal, "text": payload})) });
+        cx.spawn_in(window, async move |this, cx| {
+            let result = task.await;
+            let _ = this.update_in(cx, |v, window, cx| {
+                v.sending = false;
+                if v.terminal != sent_scope.0 || v.term_info(cx).1 != sent_scope.1 {
+                    cx.notify();
+                    return;
+                }
+                match result {
+                    Ok(_) => {
+                        // Keep the draft until delivery succeeds; never clobber newer edits.
+                        if v.draft(cx) == draft {
+                            v.set_draft("", window, cx);
+                        }
+                        v.attachments.retain(|a| !attached.iter().any(|sent| sent.path == a.path));
+                        v.flush_draft(cx);
+                        v.focus_input(window, cx);
+                        v.sent_history.push((shown, sent_at));
+                        // The user answered: what this companion said it needed from them is handled.
+                        if let (false, Some(spawn)) = (slash, spawn.clone()) {
+                            let (state, terminal) = (v.state.clone(), v.terminal.clone());
+                            let which = Which::Session { terminal, spawn, kind: "needs-you".into() };
+                            cx.background_executor().spawn(async move { state.mark_notices(&which, "dismissed") }).detach();
+                        }
+                    }
+                    Err(e) => {
+                        if v.slash_command.is_some() {
+                            v.slash_command = None;
+                            v.set_terminal(false, cx);
+                        }
+                        v.pending.retain(|p| p.ts != sent_at);
+                        v.waiting = None;
+                        // Draft and attachments remain available for retry.
+                        v.error = Some(match e.kind() {
+                            Some("blocked") => "They're waiting on you in their terminal.".into(),
+                            _ => e.to_string(),
+                        });
+                    }
+                }
+                v.rows = None;
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Esc: dismiss the slash list, stop the typewriter, interrupt a working agent. False when there was
+    /// nothing to do, so the field's own Escape (extra cursors, IME) can have the key.
+    pub(super) fn escape(&mut self, cx: &mut Context<Self>) -> bool {
+        if self.image_preview.take().is_some() {
+            cx.notify();
+            return true;
+        }
+        if self.pins_open {
+            self.pins_open = false;
+            cx.notify();
+            return true;
+        }
+        if !self.slash_options(cx).is_empty() {
+            self.slash_dismissed = Some(self.draft(cx));
+            cx.notify();
+            return true;
+        }
+        let had_focus = self.typing_id.is_some() || self.focus_id.is_some();
+        self.stop_typing();
+        self.focus_id = None;
+        cx.notify();
+        let working = self.status_word(cx).as_deref() == Some("working");
+        if self.interrupting || (!working && self.waiting.is_none()) || !self.term_info(cx).3 {
+            return had_focus;
+        }
+        let Some(client) = self.core.read(cx).client.clone() else { return had_focus };
+        self.interrupting = true;
+        self.error = None;
+        let terminal = self.terminal.clone();
+        // Core does not yet recognize OpenCode's status protocol and would send
+        // Ctrl-C, which can exit its TUI. OpenCode confirms interruption with
+        // two Escapes; one press in our chat performs that sequence.
+        let opencode = self.term_info(cx).2.as_deref() == Some("opencode");
+        let task = cx.background_executor().spawn(async move {
+            if opencode {
+                client.call::<Value>("terminal.keys", json!({"terminal": terminal, "keys": ["esc", "esc"]}))
+            } else {
+                client.call::<Value>("terminal.interrupt", json!({"terminal": terminal}))
+            }
+        });
+        cx.spawn(async move |this, cx| {
+            let r = task.await;
+            let _ = this.update(cx, |v, cx| {
+                v.interrupting = false;
+                match r {
+                    Ok(_) => v.waiting = None,
+                    Err(e) => v.error = Some(format!("Could not interrupt: {e}")),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+        true
+    }
+
+    pub(super) fn answer(&mut self, kind: Answer, cx: &mut Context<Self>) {
+        let Some(ask) = self.ask.clone() else { return };
+        if self.answered.contains_key(&ask.id) {
+            return;
+        }
+        let word = match &kind {
+            Answer::Word(w) => w.clone(),
+            Answer::Answers { .. } => "answers".into(),
+        };
+        self.answered.insert(ask.id.clone(), word);
+        if let Err(e) = self.state.write_answer(&ask.id, &kind) {
+            self.answered.remove(&ask.id);
+            self.error = Some(format!("Could not answer here ({e}); answer in the terminal."));
+        }
+        cx.notify();
+    }
+
+    /// Your earlier prompts, oldest first, for ↑/↓ recall (main.js `historyEntries`).
+    pub(super) fn history_entries(&self) -> Vec<String> {
+        let mut all: Vec<(String, u64)> = self
+            .items
+            .iter()
+            .filter(|i| i.kind == ItemKind::You && i.sender.is_none())
+            .map(|i| {
+                (
+                    if i.attachments.as_ref().is_some_and(|a| !a.is_empty()) {
+                        i.text.clone()
+                    } else {
+                        i.raw.clone().unwrap_or_else(|| i.text.clone())
+                    },
+                    i.ts,
+                )
+            })
+            .collect();
+        let logged = all.clone();
+        all.extend(self.sent_history.iter().filter(|(t, ts)| !logged.iter().any(|(l, lts)| l == t && lts.abs_diff(*ts) < 5000)).cloned());
+        all.sort_by_key(|(_, ts)| *ts);
+        let mut out: Vec<String> = vec![];
+        for (t, _) in all {
+            if !t.is_empty() && out.last() != Some(&t) {
+                out.push(t);
+            }
+        }
+        out
+    }
+
+    pub(super) fn browse_history(&mut self, dir: i64, window: &mut Window, cx: &mut Context<Self>) {
+        let current = self.draft(cx);
+        if self.history.is_none() {
+            if dir > 0 {
+                return;
+            }
+            let entries = self.history_entries();
+            if entries.is_empty() {
+                return;
+            }
+            let index = entries.len();
+            self.history = Some(HistoryBrowse { entries, index, edits: HashMap::new(), shown: current.clone() });
+        }
+        let h = self.history.as_mut().unwrap();
+        h.edits.insert(h.index, current);
+        let index = (h.index as i64 + dir).clamp(0, h.entries.len() as i64) as usize;
+        h.index = index;
+        let value = h.edits.get(&index).cloned().or_else(|| h.entries.get(index).cloned()).unwrap_or_default();
+        h.shown = value.clone();
+        if index == h.entries.len() {
+            self.history = None;
+        }
+        self.set_draft(&value, window, cx);
+        cx.notify();
+    }
+
+    pub(super) fn can_recall(&self, cx: &App) -> bool {
+        let d = self.draft(cx);
+        d.is_empty() || self.history.as_ref().is_some_and(|h| h.shown == d)
+    }
+
+    pub(super) fn slash_options(&self, cx: &App) -> Vec<companion_chat::extras::SlashCommand> {
+        let d = self.draft(cx);
+        if self.slash_dismissed.as_deref() == Some(d.as_str()) {
+            return vec![];
+        }
+        let agent = self.term_info(cx).2.unwrap_or_default();
+        slash_matches(&agent, &d)
+    }
+
+    /// Cmd+V with an image on the clipboard: save it as an attachment (replaces the Swift helper).
+    pub(super) fn paste_image(&mut self, cx: &mut Context<Self>) -> bool {
+        let Some(item) = cx.read_from_clipboard() else { return false };
+        let Some(image) = item.entries().iter().find_map(|e| if let ClipboardEntry::Image(i) = e { Some(i.clone()) } else { None }) else {
+            return false;
+        };
+        if self.attachments.len() >= 4 {
+            self.error = Some("Up to four images per message.".into());
+            cx.notify();
+            return true;
+        }
+        let png = match image::load_from_memory(&image.bytes) {
+            Ok(decoded) => {
+                let mut out = std::io::Cursor::new(Vec::new());
+                if decoded.write_to(&mut out, image::ImageFormat::Png).is_err() {
+                    return false;
+                }
+                out.into_inner()
+            }
+            Err(e) => {
+                self.error = Some(format!("Could not read the pasted image: {e}"));
+                cx.notify();
+                return true;
+            }
+        };
+        let dir = companion_state::waifu_home().join("attachments/companion");
+        let name = format!("{}.png", uuid_v4());
+        let path = dir.join(&name);
+        if std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&path, &png)).is_err() {
+            self.error = Some("Could not save the pasted image.".into());
+        } else {
+            self.attachments.push(ImageAttachment {
+                path: path.to_string_lossy().into(),
+                preview: format!("attachments/companion/{name}"),
+                width: None,
+                height: None,
+            });
+        }
+        cx.notify();
+        true
+    }
+
+    /// Enter: the slash completion when one is offered and not yet taken, else send.
+    pub(super) fn composing(&self, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        self.input.update(cx, |input, cx| gpui::EntityInputHandler::marked_text_range(input, window, cx).is_some())
+    }
+
+    pub(super) fn on_enter(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.composing(window, cx) {
+            return;
+        }
+        let slash = self.slash_options(cx);
+        if !slash.is_empty() && self.draft(cx) != slash[self.slash_index.min(slash.len() - 1)].command {
+            let cmd = slash[self.slash_index.min(slash.len() - 1)].command.clone();
+            self.set_draft(&cmd, window, cx);
+        } else {
+            self.send(window, cx);
+        }
+        cx.notify();
+    }
+
+    /// ↑/↓ (and ⌥↑/⌥↓): the slash list, else the message history when the draft allows it.
+    pub(super) fn on_arrow(&mut self, dir: i64, alt: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let slash = self.slash_options(cx);
+        if !slash.is_empty() {
+            self.slash_index = if dir < 0 { self.slash_index.saturating_sub(1) } else { (self.slash_index + 1).min(slash.len() - 1) };
+        } else if alt || self.can_recall(cx) {
+            self.browse_history(dir, window, cx);
+        } else {
+            cx.propagate(); // the field moves its cursor
+            return;
+        }
+        cx.notify();
+    }
+
+    pub(super) fn on_complete(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let slash = self.slash_options(cx);
+        if slash.is_empty() {
+            cx.propagate();
+            return;
+        }
+        let cmd = slash[self.slash_index.min(slash.len() - 1)].command.clone();
+        self.set_draft(&cmd, window, cx);
+        cx.notify();
+    }
+
+    pub(super) fn on_paste(&mut self, cx: &mut Context<Self>) {
+        if !self.paste_image(cx) {
+            cx.propagate(); // plain text: the field pastes it
+            return;
+        }
+        cx.notify();
+    }
+
+    pub(super) fn input_row(&self, ch: &Character, alive: bool, cx: &mut Context<Self>) -> AnyElement {
+        let blocked = alive && self.status_word(cx).as_deref() == Some("blocked") && !self.asking();
+        let note = if !alive {
+            Some("The session has ended.".to_string())
+        } else if blocked {
+            Some(format!("{} needs you in their terminal.", ch.name))
+        } else {
+            self.error.clone()
+        };
+        let slash = self.slash_options(cx);
+        let small = |t: String| div().text_size(px(12.)).text_color(hex(colors::DIM)).child(t);
+        let mut col = div().w_full().min_w_0().flex_none().flex().flex_col().gap(px(4.)).font_family(UI_FONT);
+        if !self.attachments.is_empty() {
+            col = col.child(div().flex().flex_wrap().gap(px(8.)).children(self.attachments.iter().enumerate().map(|(i, a)| {
+                div().flex().flex_col().gap(px(2.)).child(img(PathBuf::from(&a.path)).size(px(96.))).child(
+                    div()
+                        .id(SharedString::from(format!("rm-img-{i}")))
+                        .text_size(px(12.))
+                        .text_color(hex(colors::LIGHT))
+                        .cursor_pointer()
+                        .child(format!("Image {} · Remove", i + 1))
+                        .on_click(cx.listener(move |v, _, _, cx| {
+                            if !v.sending && i < v.attachments.len() {
+                                let removed = v.attachments.remove(i);
+                                let path = PathBuf::from(removed.path);
+                                let cache = companion_state::waifu_home().join("attachments/companion");
+                                if path.parent() == Some(cache.as_path()) {
+                                    let _ = std::fs::remove_file(path);
+                                }
+                            }
+                            cx.notify();
+                        })),
+                )
+            })));
+        }
+        if !slash.is_empty() {
+            let sel = self.slash_index.min(slash.len() - 1);
+            col = col.child(div().flex().flex_col().border_1().border_color(parse_hex(&ch.plate)).bg(hex(colors::FILL)).children(
+                slash.iter().take(8).enumerate().map(|(i, s)| {
+                    div()
+                        .flex()
+                        .gap(px(10.))
+                        .px(px(8.))
+                        .py(px(2.))
+                        .text_size(px(13.))
+                        .when(i == sel, |d| d.bg(hex(colors::DARK)))
+                        .child(div().text_color(hex(colors::TEXT)).child(s.command.clone()))
+                        .child(div().text_color(hex(colors::DIM)).child(s.description.clone()))
+                }),
+            ));
+        }
+        if let Some(cmd) = self.slash_command.clone().filter(|_| alive) {
+            col = col.child(
+                div().flex().gap(px(8.)).items_center().child(small(format!("{cmd} sent to the waifu's terminal above."))).child(
+                    div()
+                        .id("back-to-chat")
+                        .px(px(8.))
+                        .py(px(3.))
+                        .border_1()
+                        .border_color(parse_hex(&ch.plate))
+                        .text_size(px(12.))
+                        .text_color(hex(colors::LIGHT))
+                        .cursor_pointer()
+                        .child("Back to chat")
+                        .on_click(cx.listener(|v, _, window, cx| v.back_to_chat(window, cx))),
+                ),
+            );
+        }
+        if self.interrupting {
+            col = col.child(small("Interrupting…".into()));
+        }
+        if let Some((n, _)) = &self.notice {
+            col = col.child(small(n.clone()));
+        }
+        if let Some(n) = note {
+            col = col.child(small(n));
+        }
+        col.child(
+            div()
+                .w_full()
+                .min_w_0()
+                .min_h(px(INPUT_H))
+                .max_h(px(180.))
+                .border_2()
+                .border_color(if blocked { parse_hex(&ch.plate) } else { hex(colors::DARK) })
+                .bg(hex(colors::FILL))
+                .text_color(hex(colors::TEXT))
+                .text_size(px(16.))
+                .on_action(cx.listener(|v, _: &crate::ChatHistoryUp, window, cx| v.on_arrow(-1, false, window, cx)))
+                .on_action(cx.listener(|v, _: &crate::ChatHistoryDown, window, cx| v.on_arrow(1, false, window, cx)))
+                .on_action(cx.listener(|v, _: &crate::ChatRecallUp, window, cx| v.on_arrow(-1, true, window, cx)))
+                .on_action(cx.listener(|v, _: &crate::ChatRecallDown, window, cx| v.on_arrow(1, true, window, cx)))
+                .on_action(cx.listener(|v, _: &crate::ChatComplete, window, cx| v.on_complete(window, cx)))
+                .on_action(cx.listener(|v, _: &crate::ChatStop, window, cx| {
+                    if v.composing(window, cx) || !v.escape(cx) {
+                        cx.propagate();
+                    }
+                }))
+                .on_action(cx.listener(|v, _: &crate::ChatPaste, _, cx| v.on_paste(cx)))
+                .child(Textarea::new(&self.input).appearance(false)),
+        )
+        .child(
+            div()
+                .flex()
+                .flex_wrap()
+                .gap(px(8.))
+                .items_center()
+                .child(presentation::control("chat-attach", "Attach").on_click(cx.listener(|v, _, _, cx| v.pick_images(cx))))
+                .child(presentation::control("term-toggle", "Terminal").on_click(cx.listener(|v, _, _, cx| {
+                    v.auto_opened = false;
+                    v.set_terminal(!v.term_open, cx);
+                })))
+                .child(div().flex_1())
+                .child(
+                    if self.status_word(cx).as_deref() == Some("working") || (self.waiting.is_some() && !self.sending) || self.interrupting
+                    {
+                        presentation::control("chat-stop", if self.interrupting { "Stopping…" } else { "Stop" })
+                            .on_click(cx.listener(|v, _, _, cx| {
+                                v.escape(cx);
+                            }))
+                            .into_any_element()
+                    } else {
+                        presentation::control("chat-send", if self.sending { "Sending…" } else { "Send" })
+                            .when(!alive || self.sending, |d| d.opacity(0.5))
+                            .on_click(cx.listener(|v, _, w, cx| v.on_enter(w, cx)))
+                            .into_any_element()
+                    },
+                ),
+        )
+        .into_any_element()
+    }
+}
