@@ -426,7 +426,8 @@ impl Status {
         match state {
             Some("blocked") => Self::NeedsYou,
             _ if news => Self::NewReply,
-            Some("working") => Self::Working,
+            // A session that is starting up is at work on that.
+            Some("working" | "starting") => Self::Working,
             Some("done") => Self::Finished,
             Some("idle") => Self::Resting,
             Some("error") => Self::Error,
@@ -478,18 +479,14 @@ impl Status {
             other => format!("{n} {}", other.label().to_lowercase()),
         }
     }
-}
 
-/// A waifu's state as a pill's words (the sign before the two states that call for the user) and a
-/// colour (`stateLabel`).
-pub fn state_label(state: Option<&str>, news: bool) -> (&'static str, u32) {
-    let status = Status::of(state, news);
-    let words = match status {
-        Status::NeedsYou => "! Needs you",
-        Status::NewReply => "✦ New reply",
-        other => other.label(),
-    };
-    (words, status.color())
+    /// The state as a pill says it: the sign before the word for the two states that call for the user.
+    pub fn pill(self) -> String {
+        match self {
+            Self::NeedsYou | Self::NewReply => format!("{} {}", self.glyph(), self.label()),
+            other => other.label().to_string(),
+        }
+    }
 }
 
 /// A floating window kept on screen (`clampWindow`); `shown_h`: its folded height.
@@ -585,6 +582,9 @@ mod status_tests {
         assert_eq!(Status::of(Some("done"), false).label(), "Finished");
         assert_eq!(Status::of(Some("idle"), false).label(), "Resting");
         assert_eq!(Status::of(None, false).label(), "Unknown");
+        assert_eq!(Status::of(Some("starting"), false), Status::Working);
+        assert_eq!(Status::NeedsYou.pill(), "! Needs you");
+        assert_eq!(Status::Resting.pill(), "Resting");
         assert_eq!(Status::Working.count(3), "3 working");
         assert_eq!(Status::Finished.count(0), "0 finished");
         assert_eq!(Status::NeedsYou.count(1), "1 needs you");

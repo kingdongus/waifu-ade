@@ -6,7 +6,7 @@ use companion_hub::js::hash_seed;
 use companion_hub::mail::{self, Anchor, MailState, Party};
 use companion_hub::panels::{Completion, QuestLite, completions, leaderboard, quest_preview};
 use companion_hub::scene::{WalkBounds, Walker, inside_arena, interstice_frame};
-use companion_hub::world::{self, Camera, Member, Pt, Terrain, Viewport, WindowBox, clamp_window, state_label, worktree_label};
+use companion_hub::world::{self, Camera, Member, Pt, Terrain, Viewport, WindowBox, clamp_window, worktree_label};
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::path::PathBuf;
@@ -157,7 +157,8 @@ fn labels() {
         assert_eq!(worktree_label(pair[0].as_str().unwrap()), pair[1].as_str().unwrap());
     }
     for row in g["state"].as_array().unwrap() {
-        let (word, color) = state_label(row[0].as_str(), row[1].as_bool().unwrap());
+        let status = world::Status::of(row[0].as_str(), row[1].as_bool().unwrap());
+        let (word, color) = (status.pill(), status.color());
         assert_eq!(word, row[2][0].as_str().unwrap(), "{row}");
         assert_eq!(format!("#{color:06x}"), row[2][1].as_str().unwrap(), "{row}");
     }

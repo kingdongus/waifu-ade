@@ -31,14 +31,15 @@ pub fn counts(row: Option<&ChildRow>) -> String {
             let done = r.children.iter().filter(|c| c.state == "done").count();
             let other = r.children.len() - running - done;
             use companion_hub::world::Status;
+            // Named, since the words are the ones her own state uses on the line above.
             format!(
-                "{} · {}{}",
+                "Sub-agents: {} · {}{}",
                 Status::Working.count(running),
                 Status::Finished.count(done),
                 if other > 0 { format!(" · {other} other") } else { String::new() }
             )
         }
-        _ => "— working · — finished".into(),
+        _ => "Sub-agents: —".into(),
     }
 }
 /// The shell is shared with historical character galleries; callers supply their

@@ -581,7 +581,7 @@ impl gpui::Render for MenuView {
                 .overflow_y_scroll()
                 .vertical_scrollbar(&self.scroll)
                 .when(!self.data.ready && matches!(self.page, Page::Board | Page::Dispatch), |d| {
-                    d.child(self.label("Connecting to the core. What was saved stays visible."))
+                    d.child(self.label(companion_hub::copy::CONNECTING))
                 })
                 .child(content)
                 .into_any_element()

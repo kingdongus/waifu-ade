@@ -3,13 +3,22 @@
 A pass over the Rust app's interface against the Laws of UX, looking for inconsistent wording,
 wasted space and uneven controls. Nothing was changed; this is the report.
 
-## Status (2026-11-16)
+## Status (2026-11-17)
 
-Step 1 of the suggested order (the glossary pass on the strings) is applied, with two overrides
-from the owner: the person is a **waifu** everywhere (not companion, character, actor, agent or
-legend), and the library is **Key Items** in title case. The findings below describe the app
-before that pass. Not applied: the short "UBER" and "AWAKE" badges, the chat header's "Ready",
-subtitles for place names, and everything from step 2 on.
+The findings below describe the app before the work; this says what has been applied since.
+
+- **Step 1, glossary pass:** applied on 2026-11-16, with two overrides from the owner: the person
+  is a **waifu** everywhere (not companion, character, actor, agent or legend), and the library is
+  **Key Items** in title case.
+- **Step 2, status words:** applied. `companion_hub::world::Status` gives each state one word, sign
+  and colour for the Hub's pills, party cards, the chat's header and the counts. The header no
+  longer says "Ready", and a card says "Needs you" where it said "Waiting". Only the Hub's pill can
+  say "Waiting" (for a tool): it alone follows the fights.
+- **Step 3, state messages:** applied where views differed. `companion_hub::copy` holds the
+  sentence for a list a filter emptied and those for a core that is not reachable. Loading was
+  already "Loading {what}…" everywhere after step 1.
+- **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and steps
+  4 to 7.
 
 ## How this was done, and what it cannot say
 

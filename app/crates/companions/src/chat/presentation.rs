@@ -245,12 +245,7 @@ impl ChatView {
         } else if self.interrupting {
             "Stopping"
         } else {
-            // A live session that has reported nothing yet is at rest.
-            match companion_hub::world::Status::of(self.status_word(cx).as_deref(), false) {
-                companion_hub::world::Status::Unknown => companion_hub::world::Status::Resting,
-                known => known,
-            }
-            .label()
+            companion_hub::world::Status::of(self.status_word(cx).as_deref(), false).label()
         };
         let context = self.context.clone();
         let identity = div()

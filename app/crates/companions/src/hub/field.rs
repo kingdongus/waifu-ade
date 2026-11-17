@@ -641,7 +641,8 @@ impl HubView {
         // World anchors and labels, painted above every island.
         let Pt { x: wx, y: wy } = stance.corner(place);
         let anchor = (stance.anchor(place), ch.plate.clone());
-        // What her fight says comes first: it knows a wait for the user from a wait for a tool.
+        // What her fight says comes first. Only the Hub follows fights, so only her pill can tell a wait
+        // for a tool from work; her card and her chat say "Working" for both.
         let status = match self.combat.model.get(&key, combat_now).map(|e| e.state) {
             Some(companion_hub::combat::State::NeedsInput | companion_hub::combat::State::Blocked) => world::Status::NeedsYou,
             Some(companion_hub::combat::State::Waiting) => world::Status::Waiting,
