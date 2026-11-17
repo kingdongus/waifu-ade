@@ -155,6 +155,27 @@ impl SkyBeam {
     }
 }
 
+/// The beam's colours: its body, halo and aura, and the hot thread at its centre.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Tint {
+    pub body: u32,
+    pub core: u32,
+}
+
+/// The Beacon's teal with a warm white core; in Ubermode (`uber` from 0 to 1) it turns the red of
+/// Ubermode's own effects, with a pale rose core.
+pub fn tint(uber: f64) -> Tint {
+    let mix = |from: u32, to: u32| {
+        let t = uber.clamp(0.0, 1.0);
+        (0..3).fold(0, |colour, i| {
+            let shift = 16 - 8 * i;
+            let (a, b) = (f64::from((from >> shift) & 0xff), f64::from((to >> shift) & 0xff));
+            colour | (((a + (b - a) * t).round() as u32) << shift)
+        })
+    };
+    Tint { body: mix(0x70b7ad, 0xd84659), core: mix(0xe3d7a3, 0xffcfc8) }
+}
+
 /// How much wider than the body the halo around it is.
 pub const HALO: f64 = 3.2;
 /// How much wider the beam is at its top than at the core, and where a pulse passes.
@@ -255,6 +276,15 @@ mod tests {
         skewed.flare(500.0);
         skewed.update(Some(3), 10.0, false);
         assert!(!skewed.moving(10.0), "a flare announced for minutes ahead is dropped");
+    }
+
+    #[test]
+    fn ubermode_turns_the_beam_red_by_degrees() {
+        assert_eq!(tint(0.0), Tint { body: 0x70b7ad, core: 0xe3d7a3 });
+        assert_eq!(tint(1.0), Tint { body: 0xd84659, core: 0xffcfc8 });
+        assert_eq!(tint(7.0), tint(1.0));
+        let half = tint(0.5);
+        assert!((half.body >> 16) > 0x70 && (half.body >> 16) < 0xd8, "{:06x}", half.body);
     }
 
     #[test]

@@ -99,6 +99,11 @@ beam flare when its wisp lands (1.1 s): the column brightens, most at its top,
 and a burst with a glint appears near the top, kept inside the view so it shows
 wherever the camera is. Reduced motion has no flare.
 
+While any waifu is in Ubermode the beam turns from teal to Ubermode's red
+(`skybeam::tint`, by the same gain as Ubermode's own effects, so it fades in and
+out with them), and the Beacon's light turns red with it as far as the beam is
+what makes it.
+
 It is drawn over the field as 28 stacked bands in four widths (halo, glow, body
 and a hot thread) with a bloom at the core, in the Beacon's teal and the
 emission's warm white. It is anchored to the core at every zoom and is drawn

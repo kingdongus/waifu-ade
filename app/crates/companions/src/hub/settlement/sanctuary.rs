@@ -269,14 +269,16 @@ impl HubView {
         let wisps = self.hearth.energy.wisps(shaft, now, cam, viewport, reduced);
         let seconds = self.started.elapsed().as_secs_f64();
         let visible = self.hearth_visible();
+        // Red while anyone is in Ubermode, as its own effects are.
+        let tint = skybeam::tint(self.uber_fx.state.gain(reduced));
         let beam = self.hearth.beam.shape(shaft.foot, now as f64 / 1000., cam, viewport, reduced);
         canvas(
             |_, _, _| (),
             move |b: Bounds<Pixels>, _, window, _| {
                 window.paint_layer(b, |window| {
                     if let Some(beam) = &beam {
-                        paint_beam(window, b.origin, beam, viewport.height, seconds, reduced);
-                        paint_flare(window, b.origin, beam, viewport.height, cam.zoom);
+                        paint_beam(window, b.origin, beam, tint, viewport.height, seconds, reduced);
+                        paint_flare(window, b.origin, beam, tint, viewport.height, cam.zoom);
                     }
                     // Twelve deterministic, slow edge motes. No simulated emitters
                     // or ever-growing queues; none cross the central clearing.
@@ -330,7 +332,15 @@ impl HubView {
 
 /// The sky beam: stacked bands from the core upward, each fainter and a little wider than the one
 /// below, as a halo, a body and a hot thread. Bands outside the view are not painted.
-fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, seconds: f64, reduced: bool) {
+fn paint_beam(
+    window: &mut Window,
+    origin: gpui::Point<Pixels>,
+    beam: &skybeam::Shape,
+    tint: skybeam::Tint,
+    view_height: f64,
+    seconds: f64,
+    reduced: bool,
+) {
     const BANDS: usize = 28;
     let flare = f64::from(beam.flare);
     // Its light on the air around the Beacon: three faint discs, widest first.
@@ -343,7 +353,7 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
                 origin,
                 1.,
                 [beam.x - r, beam.foot_y - r, r * 2., r * 2.],
-                0x70b7ad,
+                tint.body,
                 beam.alpha * strength as f32 * (1. + flare as f32),
                 true,
             );
@@ -352,7 +362,7 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
     // Where it leaves the core: a small bloom, so the column reads as coming from the Beacon.
     let bloom = beam.half_width * skybeam::BLOOM;
     if beam.foot_y - bloom < view_height {
-        patch(window, origin, 1., [beam.x - bloom, beam.foot_y - bloom, bloom * 2., bloom * 2.], 0x70b7ad, beam.alpha * 0.22, true);
+        patch(window, origin, 1., [beam.x - bloom, beam.foot_y - bloom, bloom * 2., bloom * 2.], tint.body, beam.alpha * 0.22, true);
     }
     let length = beam.foot_y - beam.top_y;
     let band = length / BANDS as f64;
@@ -377,29 +387,29 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
                 patch(window, origin, 1., [beam.x - half, top, half * 2., bottom - top], colour, a.min(1.) as f32, false);
             }
         };
-        layer(half * skybeam::HALO, 0x70b7ad, alpha * fade * 0.11 + glow * 0.06);
-        layer(half * 1.8, 0x70b7ad, alpha * fade * 0.16 + glow * 0.10);
-        layer(half, 0x70b7ad, alpha * fade * 0.38 + glow * 0.25);
-        layer((half * 0.4).max(0.5), 0xe3d7a3, alpha * fade * 0.75 + glow * 0.55);
+        layer(half * skybeam::HALO, tint.body, alpha * fade * 0.11 + glow * 0.06);
+        layer(half * 1.8, tint.body, alpha * fade * 0.16 + glow * 0.10);
+        layer(half, tint.body, alpha * fade * 0.38 + glow * 0.25);
+        layer((half * 0.4).max(0.5), tint.core, alpha * fade * 0.75 + glow * 0.55);
     }
 }
 
 /// A turn of work that ended well: a burst near the top of the beam, kept inside the view so it
 /// shows from wherever the camera is. Reduced motion has no flare (`Shape::flare` is zero).
-fn paint_flare(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, zoom: f64) {
+fn paint_flare(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, tint: skybeam::Tint, view_height: f64, zoom: f64) {
     let flare = f64::from(beam.flare);
     let y = (beam.foot_y - (beam.foot_y - beam.top_y) * 0.8).max(28.);
     if flare <= 0.01 || y >= view_height || y >= beam.foot_y {
         return;
     }
     let r = beam.half_width * 5. * flare;
-    patch(window, origin, 1., [beam.x - r * 1.8, y - r * 1.8, r * 3.6, r * 3.6], 0x70b7ad, 0.22 * flare as f32, true);
-    patch(window, origin, 1., [beam.x - r, y - r, r * 2., r * 2.], 0xe3d7a3, 0.55 * flare as f32, true);
+    patch(window, origin, 1., [beam.x - r * 1.8, y - r * 1.8, r * 3.6, r * 3.6], tint.body, 0.22 * flare as f32, true);
+    patch(window, origin, 1., [beam.x - r, y - r, r * 2., r * 2.], tint.core, 0.55 * flare as f32, true);
     // A glint across it, and one along it.
     let thick = zoom.max(1.);
     let reach = beam.half_width * skybeam::GLINT * flare;
-    patch(window, origin, 1., [beam.x - reach, y - thick / 2., reach * 2., thick], 0xe3d7a3, 0.7 * flare as f32, false);
-    patch(window, origin, 1., [beam.x - thick / 2., y - reach * 0.6, thick, reach * 1.2], 0xe3d7a3, 0.7 * flare as f32, false);
+    patch(window, origin, 1., [beam.x - reach, y - thick / 2., reach * 2., thick], tint.core, 0.7 * flare as f32, false);
+    patch(window, origin, 1., [beam.x - thick / 2., y - reach * 0.6, thick, reach * 1.2], tint.core, 0.7 * flare as f32, false);
 }
 
 /// The Beacon's place on screen and its glow at one moment.

@@ -19,3 +19,5 @@ Pure tests cover multiple-source aggregation, interrupted release/re-entry, imme
 Remaining manual platform checks: an actual physical sleep/wake cycle, screen-reader narration, high-contrast accessibility appearance and 200% OS text scaling. Native render preparation timing is not a GPU frame-time measurement.
 
 Verified November 14: three pure tests and sixteen final native scenarios passed (single/Cthuga, 600px/430px/long name, keyboard, re-entry, pending/unavailable, remove one, disconnect, offscreen, pan, reduced, crowded and release). Native screenshots and frame records: `/tmp/uber-final`. The 18-source case stayed within the eight-aura / 48-particle budgets. Prior final-capture Hub preparation averaged 0.16ms in the initial crowded run; this excludes retained child rendering and GPU work and is not a full-frame performance claim.
+
+While anyone is in Ubermode, the sky beam over the Beacon (see `RUST-HEARTH-V2.md`, "Sky beam") and the light it casts on the Hearth are red instead of teal.
