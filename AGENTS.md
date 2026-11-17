@@ -13,7 +13,7 @@ this file says how to work on it. `app/AGENTS.md` has the Rust side in detail.
 | `src/` | The `waifu` CLI and the helpers the app calls (TypeScript, run by Node directly, no build step) |
 | `test/` | Tests of `src/` (`node --test`), with a fake Herdr in `test/fake/` |
 | `scripts/` | Asset builders and importers, and the native UI checks (`smoke-hearth.py`, `bench-rust-ui.py`) |
-| `mod/companion/` | Portraits, walk sprites, fonts and icons the app draws, beside the legacy Herdr mod's JavaScript, which the app does not run |
+| `mod/companion/` | Portraits, walk sprites, fonts, icons and island scenery the app draws, beside the legacy Herdr mod's JavaScript, which the app does not run. `mod/README.md` says which is which |
 | `docs/` | Reference and design notes; `docs/README.md` says which are current |
 | `art/`, `native/`, `reference/` | Source art and its builders; a Swift clipboard helper; the pinned Herdr release |
 
