@@ -28,6 +28,9 @@ const DETAIL_W: f32 = 340.;
 /// project's own folder. `name` is the clearing's display name ("" = its folder's).
 pub(super) fn place(project: &str, worktree: &str, name: &str) -> String {
     let project_name = basename(project);
+    if project_name.is_empty() {
+        return if !name.is_empty() { name.to_string() } else { basename(worktree).to_string() };
+    }
     if worktree.is_empty() || worktree.trim_end_matches('/') == project.trim_end_matches('/') {
         return project_name.to_string();
     }
@@ -142,19 +145,24 @@ impl MenuView {
                 (None, Some(n)) => (n.worktree.as_str(), ""),
                 (None, None) => ("", ""),
             };
+            let uber = s.member.as_ref().is_some_and(|m| self.data.settings.uber.contains(&m.key()));
+            let (row_name, clicked) = (self.name(&s.character), s.member.clone());
+            let fallback = row_name.clone();
+            let mark = crate::probe::mark(&format!("signal-{}", s.character));
             let row = self
                 .skin
                 .control(
                     format!("signal-{id}"),
-                    format!("{}: {}", self.name(&s.character), s.title),
+                    format!("{row_name}: {}{}", s.title, if uber { ". Ubermode on" } else { "" }),
                     Skin::Completion(self.page.theme(), if chosen { Surface::Selected } else { Surface::Card }),
                     cx.listener(move |v, _, _, cx| {
                         v.selected = Some(id.clone());
                         v.details_scroll.set_offset(Default::default());
-                        cx.emit(Action::Highlight(v.signal_rows().iter().find(|s| s.id == id).and_then(|s| s.member.clone())));
+                        cx.emit(Action::Highlight(clicked.clone()));
                         cx.notify();
                     }),
                 )
+                .children(mark)
                 .w_full()
                 .min_w_0()
                 .px(px(10.))
@@ -162,7 +170,23 @@ impl MenuView {
                 .flex()
                 .items_center()
                 .gap(px(12.))
-                .child(div().relative().flex_none().child(crate::ui::portrait(&repo, &s.character, face, ROW_FACE, true)))
+                .child(
+                    div().relative().flex_none().size(px(ROW_FACE)).overflow_hidden().child(
+                        gpui::img(crate::ui::portrait_path(&repo, &s.character, face, true))
+                            .size(px(ROW_FACE))
+                            // A character without this portrait still has a name.
+                            .with_fallback(move || {
+                                div()
+                                    .size_full()
+                                    .flex()
+                                    .items_center()
+                                    .justify_center()
+                                    .text_size(px(10.))
+                                    .child(fallback.clone())
+                                    .into_any_element()
+                            }),
+                    ),
+                )
                 .child(
                     div()
                         .relative()
@@ -179,14 +203,30 @@ impl MenuView {
                                 .flex()
                                 .items_center()
                                 .gap(px(6.))
-                                .child(div().min_w_0().truncate().text_color(plate).child(self.name(&s.character)))
+                                .child(div().min_w_0().truncate().text_color(plate).child(row_name))
                                 // Something this waifu said has not been read yet.
-                                .children(
-                                    s.member
-                                        .as_ref()
-                                        .is_some_and(|m| m.news)
-                                        .then(|| div().flex_none().text_color(crate::ui::hex(0x86c79a)).child("●")),
-                                ),
+                                .children(s.member.as_ref().is_some_and(|m| m.news).then(|| {
+                                    div()
+                                        .id(SharedString::from(format!("signal-unread-{}", s.id)))
+                                        .flex_none()
+                                        .text_color(crate::ui::hex(0x69cf9a))
+                                        .text_size(px(12.))
+                                        .aria_label("New reply")
+                                        .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
+                                        .child("●")
+                                }))
+                                .children(uber.then(|| {
+                                    div()
+                                        .flex_none()
+                                        .px(px(5.))
+                                        .bg(crate::ui::hex(0x3f1d2d))
+                                        .border_1()
+                                        .border_color(crate::ui::hex(0xe8767d))
+                                        .text_color(crate::ui::hex(0xf0dfc2))
+                                        .text_size(px(10.))
+                                        .line_height(px(13.))
+                                        .child("UBER")
+                                })),
                         )
                         .child(self.label(place(&s.project, worktree, name)).truncate()),
                 )
@@ -195,7 +235,7 @@ impl MenuView {
             list = list.child(row.on_hover(cx.listener(move |_, hovered, _, cx| {
                 cx.emit(Action::Highlight(if *hovered { hovered_member.clone() } else { None }));
             })));
-            if narrow && self.selected.as_ref() == Some(&s.id) {
+            if narrow && chosen {
                 list = list.child(self.signal_detail(s, cx));
             }
         }
@@ -294,7 +334,14 @@ impl MenuView {
             .flex_col()
             .gap(px(12.))
             .child(div().font_family("Georgia").text_size(px(20.)).text_color(color("gold")).child(s.title.clone()))
-            .child(self.label(format!("{} · {}", self.name(&s.character), basename(&s.project))));
+            .child(self.label(format!("{} · {}", self.name(&s.character), {
+                let (worktree, name) = match (&s.member, &s.notice) {
+                    (Some(m), _) => (m.worktree.as_str(), m.name.as_str()),
+                    (None, Some(n)) => (n.worktree.as_str(), ""),
+                    (None, None) => ("", ""),
+                };
+                place(&s.project, worktree, name)
+            })));
         // A submission for review is shown from its own record: the notice's words are its sender's.
         let review = s.notice.as_ref().filter(|n| n.review().is_some()).map(|n| (n, self.data.reviews.get(&n.id)));
         body = match &review {
@@ -321,7 +368,7 @@ impl MenuView {
         };
         if let Some(m) = &s.member {
             body = body
-                .child(self.label(format!("{} · {}", if m.name.is_empty() { basename(&m.worktree) } else { &m.name }, m.terminal)))
+                .child(self.label(format!("Terminal {}", m.terminal)))
                 .children(crate::ui::harness_badge(&m.agent))
                 .child(self.button("signal-terminal", "Open originating terminal", Action::Chat(m.clone(), true), cx))
                 .child(self.button("signal-chat", "Open chat", Action::Chat(m.clone(), false), cx))
@@ -329,16 +376,33 @@ impl MenuView {
             // What can be done with the waifu itself, apart from this signal.
             if !m.terminal.contains('/') {
                 body = body.child(self.button("signal-rest", "Rest", Action::Rest(m.clone()), cx));
-                body = if self.data.busy.contains(&format!("dismiss:{}", m.key())) {
-                    body.child(self.label("Dismissing…"))
-                } else {
-                    body.child(self.button(
-                        "signal-dismiss-waifu",
-                        format!("Dismiss {}", self.name(&m.character)),
-                        Action::DismissMember(m.clone()),
-                        cx,
-                    ))
-                };
+                // While it is being dismissed the button stays, in the same place and size, and does nothing.
+                let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
+                let dismiss = m.clone();
+                body = body.child(
+                    self.skin
+                        .control(
+                            "signal-dismiss-waifu",
+                            format!("Dismiss {}", self.name(&m.character)),
+                            if busy { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
+                            cx.listener(move |v, _, w, cx| {
+                                v.focus.focus(w, cx);
+                                if !busy {
+                                    cx.emit(Action::DismissMember(dismiss.clone()));
+                                }
+                            }),
+                        )
+                        .px(px(12.))
+                        .py(px(10.))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .child(div().relative().text_color(color("gold")).child(if busy {
+                            "Dismissing…".to_string()
+                        } else {
+                            format!("Dismiss {}", self.name(&m.character))
+                        })),
+                );
             }
         } else if let Some(n) = &s.notice {
             body = body.child(self.label("This session has ended.")).child(self.button(
@@ -373,6 +437,8 @@ mod tests {
         assert_eq!(place("/code/shop", "/code/shop", ""), "shop");
         assert_eq!(place("/code/shop", "/code/shop/", "main"), "shop", "the project's own folder needs no second name");
         assert_eq!(place("/code/shop", "", ""), "shop");
+        assert_eq!(place("", "/trees/shop/quest-fix-1a2b", ""), "quest-fix-1a2b", "no project known: no empty name before a separator");
+        assert_eq!(place("", "", ""), "");
         assert_eq!(place("/code/shop", "/trees/shop/quest-fix-1a2b", ""), "shop / quest-fix-1a2b");
         assert_eq!(place("/code/shop", "/trees/shop/quest-fix-1a2b", "Fix search"), "shop / Fix search");
     }

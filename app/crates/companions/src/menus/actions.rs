@@ -33,7 +33,6 @@ impl crate::Main {
             notices: self.inbox.notices.clone(),
             reviews: self.inbox.reviews.clone(),
             settings: self.settings.clone(),
-            children: self.snapshot.as_ref().and_then(|s| s.children.clone()).unwrap_or_default(),
             busy: self.busy.clone(),
             // Only the Dispatch Hall shows requests; their text can be long.
             requests: if page == Page::Dispatch { self.hub.read(cx).pending_requests().clone() } else { Default::default() },

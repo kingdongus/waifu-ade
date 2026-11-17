@@ -454,7 +454,7 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
 # The list is one compact row for each signal: all three waifus show under All terminals.
-CASES["ui-dispatch-rows"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--steps","3.1 click menu-section-terminals"],menu_expect="section=terminals")
+CASES["ui-dispatch-rows"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--steps","3.1 click menu-section-terminals; 4.2 click signal-miso"],menu_expect='selected=Some("terminal:tH1:hearth-smoke")',stdout_expect=["rows=3"])
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")

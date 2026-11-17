@@ -95,7 +95,6 @@ pub struct Data {
     /// What each review notice (by id) asks to be decided, read from the submission itself.
     pub reviews: Rc<HashMap<String, Result<String, String>>>,
     pub settings: AppSettings,
-    pub children: Vec<companion_state::observe::ChildRow>,
     pub busy: std::collections::HashSet<String>,
     pub requests: HashMap<String, companion_state::types::AskRecord>,
     /// Requests already answered here, by id, and the answer: they wait for the hook to take it.
@@ -255,7 +254,7 @@ impl MenuView {
     }
     pub fn debug(&self) -> String {
         format!(
-            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={}",
+            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={} rows={}",
             self.page,
             self.section,
             self.query,
@@ -270,7 +269,8 @@ impl MenuView {
                 .as_ref()
                 .and_then(|id| self.signals.iter().find(|s| &s.id == id))
                 .and_then(|s| self.request_of(s))
-                .is_some_and(|ask| ask.offers().allow)
+                .is_some_and(|ask| ask.offers().allow),
+            if self.page == Page::Dispatch { self.signal_rows().len() } else { 0 }
         )
     }
     pub fn open(&mut self, cx: &mut Context<Self>) {
