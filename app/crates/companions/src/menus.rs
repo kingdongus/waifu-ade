@@ -346,6 +346,39 @@ impl MenuView {
             .child(div().relative().text_color(color("gold")).child(title))
             .children(mark)
     }
+    /// A square button that shows an icon in place of words; `label` is its tooltip and what a screen
+    /// reader says. For the actions that repeat on every waifu, never for a decision (Allow, Approve).
+    fn icon_button(
+        &self,
+        id: impl Into<SharedString>,
+        icon: &str,
+        label: impl Into<SharedString>,
+        skin: Skin,
+        action: Action,
+        cx: &Context<Self>,
+    ) -> Stateful<Div> {
+        let (id, label) = (id.into(), label.into());
+        let (mark, tip) = (crate::probe::mark(&id), label.clone());
+        self.skin
+            .control(
+                id,
+                label,
+                skin,
+                cx.listener(move |v, _, w, cx| {
+                    // The page keeps the keyboard when the button's action takes the button away.
+                    v.focus.focus(w, cx);
+                    cx.emit(action.clone());
+                }),
+            )
+            .flex_none()
+            .size(px(44.))
+            .flex()
+            .items_center()
+            .justify_center()
+            .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
+            .child(div().relative().child(self.skin.icon(icon)))
+            .children(mark)
+    }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {
             Page::Board => self.data.quests.iter().map(|q| q.project.clone()).collect(),

@@ -463,61 +463,88 @@ impl MenuView {
                 None => body.child(TextView::markdown(SharedString::from(format!("signal-body-{}", s.id)), s.body.clone())),
             },
         };
+        // What can be done about a signal's source, as one row of icons: each says what it is when pointed
+        // at. The request or report above keeps the room that five labelled buttons took.
+        let mut actions = div().relative().flex().flex_wrap().items_center().gap(px(8.));
         if let Some(m) = &s.member {
-            body = body
-                .child(self.label(format!("Terminal {}", m.terminal)))
-                .children(crate::ui::harness_badge(&m.agent))
-                .child(self.button("signal-terminal", "Open originating terminal", Action::Chat(m.clone(), true), cx))
-                .child(self.button("signal-chat", "Open chat", Action::Chat(m.clone(), false), cx))
-                .child(self.button("signal-locate", "Locate", Action::Locate(m.clone()), cx));
+            body = body.child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.))
+                    .child(self.label(format!("Terminal {}", m.terminal)))
+                    .children(crate::ui::harness_badge(&m.agent)),
+            );
+            let go = Skin::Completion(self.page.theme(), Surface::Control);
+            actions = actions
+                .child(self.icon_button(
+                    "signal-terminal",
+                    "action_terminal_16.png",
+                    "Open terminal",
+                    go,
+                    Action::Chat(m.clone(), true),
+                    cx,
+                ))
+                .child(self.icon_button("signal-chat", "action_chat_16.png", "Open chat", go, Action::Chat(m.clone(), false), cx))
+                .child(self.icon_button(
+                    "signal-locate",
+                    "action_locate_16.png",
+                    "Locate on its island",
+                    go,
+                    Action::Locate(m.clone()),
+                    cx,
+                ));
             // What can be done with the waifu itself, apart from this signal.
             if !m.terminal.contains('/') {
-                body = body.child(self.button("signal-rest", "Rest", Action::Rest(m.clone()), cx));
+                actions = actions.child(self.icon_button("signal-rest", "action_rest_16.png", "Rest", go, Action::Rest(m.clone()), cx));
                 // While it is being dismissed the button stays, in the same place and size, and does nothing.
                 let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
-                let dismiss = m.clone();
-                body = body.child(
-                    self.skin
-                        .control(
-                            "signal-dismiss-waifu",
-                            format!("Dismiss {}", self.name(&m.character)),
-                            if busy { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
-                            cx.listener(move |v, _, w, cx| {
-                                v.focus.focus(w, cx);
-                                if !busy {
-                                    cx.emit(Action::DismissMember(dismiss.clone()));
-                                }
-                            }),
-                        )
-                        .px(px(12.))
-                        .py(px(10.))
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .child(div().relative().text_color(color("gold")).child(if busy {
-                            "Dismissing…".to_string()
-                        } else {
-                            format!("Dismiss {}", self.name(&m.character))
-                        })),
-                );
+                let name = self.name(&m.character);
+                actions = actions.child(self.icon_button(
+                    "signal-dismiss-waifu",
+                    "action_dismiss_16.png",
+                    if busy { format!("Dismissing {name}…") } else { format!("Dismiss {name}") },
+                    if busy { Skin::DisabledButton } else { go },
+                    if busy { Action::Highlight(None) } else { Action::DismissMember(m.clone()) },
+                    cx,
+                ));
             }
         } else if let Some(n) = &s.notice {
-            body = body.child(self.label("This session has ended.")).child(self.button(
+            body = body.child(self.label("This session has ended."));
+            actions = actions.child(self.icon_button(
                 "signal-archive",
+                "search_16.png",
                 "Find saved conversation",
+                Skin::Completion(self.page.theme(), Surface::Control),
                 Action::Notice(n.clone()),
                 cx,
             ));
         }
         if let Some(n) = &s.notice {
+            let go = Skin::Completion(self.page.theme(), Surface::Control);
             if !n.url.is_empty() {
-                body = body.child(self.button("signal-link", "Open linked report", Action::Link(n.url.clone()), cx));
+                actions = actions.child(self.icon_button(
+                    "signal-link",
+                    "action_link_16.png",
+                    "Open linked report",
+                    go,
+                    Action::Link(n.url.clone()),
+                    cx,
+                ));
             }
             // A review is cleared by deciding it.
             if review.is_none() {
-                body = body.child(self.button("signal-dismiss", "Clear signal", Action::Dismiss(n.id.clone()), cx));
+                actions = actions.child(self.icon_button(
+                    "signal-dismiss",
+                    "close_16.png",
+                    "Clear signal",
+                    go,
+                    Action::Dismiss(n.id.clone()),
+                    cx,
+                ));
             }
         }
+        body = body.child(actions);
         if self.request_of(s).is_some() {
             body = body.child(self.label("Opening this view approves nothing: only Allow does."));
         }
