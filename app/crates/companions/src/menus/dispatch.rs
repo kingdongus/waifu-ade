@@ -71,7 +71,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
             id: format!("notice:{}", n.id),
             title: n.title.clone(),
             body: n.body.clone(),
-            kind: if n.queued() || n.review().is_some() { "queue" } else { "log" },
+            kind: if n.queued() { "queue" } else { "log" },
             member: live,
             notice: Some(n.clone()),
             project: n.project.clone(),
@@ -108,7 +108,7 @@ impl MenuView {
     pub(super) fn dispatch(&mut self, cx: &mut Context<Self>) -> AnyElement {
         let rows = self.signal_rows();
         let selected = self.selected.as_ref().and_then(|id| rows.iter().find(|s| &s.id == id));
-        // Reports are cleared together: every update this view lists, as it lists them. One that hides
+        // Reports are cleared together: every one the Log lists, as it lists them. One that hides
         // behind a filter, or changes after this, stays.
         let clearable: Vec<(String, u64)> = if self.section == "log" {
             rows.iter().filter_map(|s| s.notice.as_ref()).map(|n| (n.id.clone(), n.updated)).collect()
@@ -150,7 +150,10 @@ impl MenuView {
             return root
                 .child(self.empty(
                     "All quiet here",
-                    if self.section == "log" {
+                    // A list that a project or a search empties is not an empty list.
+                    if self.signals.iter().any(|s| s.kind == self.section) {
+                        "Nothing here matches the chosen project and search. Choose All projects or clear the search to see the rest."
+                    } else if self.section == "log" {
                         "No reports to read. What needs a decision or an answer is in the Review queue."
                     } else {
                         "Nothing waits for you. Reports that need no action are in the Log."
@@ -278,9 +281,10 @@ impl MenuView {
                         .whitespace_nowrap()
                         .text_right(),
                 );
-            // A notice is cleared from its row once it is dealt with; a request goes when it is answered and a
+            // A report, a pull request or a quest's result is cleared from its row. A blocker or a question is
+            // cleared in its detail, where it can be read first; a request goes when it is answered and a
             // review when it is decided. Every row keeps the slot, so that ages and topics end at one edge.
-            let clear = s.notice.as_ref().filter(|n| n.review().is_none()).map(|n| {
+            let clear = s.notice.as_ref().filter(|n| n.kind != "needs-you").map(|n| {
                 let (id, updated) = (n.id.clone(), n.updated);
                 let act = std::rc::Rc::new(cx.listener(move |v: &mut Self, _: &(), _, cx| {
                     if v.selected.as_deref() == Some(&format!("notice:{id}")) {
@@ -302,7 +306,7 @@ impl MenuView {
                     .focusable()
                     .tab_index(0)
                     .role(gpui::Role::Button)
-                    .aria_label(format!("Clear this report: {}", n.title))
+                    .aria_label(format!("Clear this notice: {}", n.title))
                     .focus_visible(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc226)))
                     .hover(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc214)))
                     .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Clear").build(w, cx))
@@ -497,17 +501,6 @@ impl MenuView {
             // What can be done with the waifu itself, apart from this signal.
             if !m.terminal.contains('/') {
                 actions = actions.child(self.icon_button("signal-rest", "action_rest_16.png", "Rest", go, Action::Rest(m.clone()), cx));
-                // While it is being dismissed the button stays, in the same place and size, and does nothing.
-                let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
-                let name = self.name(&m.character);
-                actions = actions.child(self.icon_button(
-                    "signal-dismiss-waifu",
-                    "action_dismiss_16.png",
-                    if busy { format!("Dismissing {name}…") } else { format!("Dismiss {name}") },
-                    if busy { Skin::DisabledButton } else { go },
-                    if busy { Action::Highlight(None) } else { Action::DismissMember(m.clone()) },
-                    cx,
-                ));
             }
         } else if let Some(n) = &s.notice {
             body = body.child(self.label("This session has ended."));
@@ -545,6 +538,38 @@ impl MenuView {
             }
         }
         body = body.child(actions);
+        // Dismissing ends the session: it keeps its words and a place of its own, away from the ✕ that only
+        // clears a signal. While it runs the button stays, in the same place and size, and does nothing.
+        if let Some(m) = s.member.as_ref().filter(|m| !m.terminal.contains('/')) {
+            let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
+            let (dismiss, name) = (m.clone(), self.name(&m.character));
+            let mark = crate::probe::mark("signal-dismiss-waifu");
+            body = body.child(
+                self.skin
+                    .control(
+                        "signal-dismiss-waifu",
+                        format!("Dismiss {name}"),
+                        if busy { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
+                        cx.listener(move |v, _, w, cx| {
+                            v.focus.focus(w, cx);
+                            cx.emit(Action::DismissMember(dismiss.clone()));
+                        }),
+                    )
+                    .px(px(12.))
+                    .py(px(8.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(8.))
+                    .child(div().relative().when(busy, |d| d.opacity(0.5)).child(self.skin.icon("action_dismiss_16.png")))
+                    .child(div().relative().text_color(color("textSecondary")).child(if busy {
+                        format!("Dismissing {name}…")
+                    } else {
+                        format!("Dismiss {name}")
+                    }))
+                    .children(mark),
+            );
+        }
         if self.request_of(s).is_some() {
             body = body.child(self.label("Opening this view approves nothing: only Allow does."));
         }

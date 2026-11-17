@@ -49,13 +49,18 @@ impl Notice {
         }
         rest.strip_prefix("memory:").map(|id| Review::Memory(id.to_string()))
     }
-    /// Whether this still needs the user: an unread request, or a review until it is decided.
     /// Whether this belongs in the review queue: something the user acts on. A blocker or a
     /// question, a submission to decide, a pull request to review, a quest's result. A plain
     /// report (`info`, `subtasks`, a `done` that is no quest's) is for the log.
     pub fn queued(&self) -> bool {
         matches!(self.kind.as_str(), "needs-you" | "pr") || (self.kind == "done" && self.key.starts_with("quest:"))
     }
+    /// Whether the queue holds this and the user has not seen it yet (a review counts until it is
+    /// decided): what the toolbar counts, so that the count falls when a notice is read.
+    pub fn waiting(&self) -> bool {
+        self.queued() && (self.unread() || self.review().is_some())
+    }
+    /// Whether this still needs the user: an unread request, or a review until it is decided.
     pub fn needs_attention(&self) -> bool {
         self.kind == "needs-you" && (self.unread() || self.review().is_some())
     }
@@ -248,6 +253,13 @@ mod tests {
         ] {
             assert_eq!(notice(kind, key).queued(), queued, "{kind} {key}");
         }
+        // Read notices stay in the queue until cleared, and no longer count as waiting; a review does until decided.
+        assert!(!notice("pr", "").waiting() && notice("needs-you", "review:key-item:1").waiting());
+        let mut unread = notice("pr", "");
+        unread.state = "unread".into();
+        assert!(unread.waiting());
+        unread.kind = "info".into();
+        assert!(!unread.waiting(), "what is not in the queue never waits");
     }
 
     #[test]

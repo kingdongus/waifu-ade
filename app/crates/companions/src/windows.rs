@@ -613,9 +613,10 @@ impl Main {
             PanelKind::Quests => None,
             PanelKind::Party | PanelKind::Broadcast => Some(members.len()),
             PanelKind::NeedsYou => Some(
-                // What the Dispatch Hall's review queue holds.
+                // What in the Dispatch Hall's review queue has not been seen to: sessions that wait or failed,
+                // and its notices until they are read (`Notice::waiting`).
                 members.iter().filter(|m| matches!(m.state.as_deref(), Some("blocked" | "error"))).count()
-                    + self.inbox.notices.iter().filter(|n| n.queued() || n.review().is_some()).count(),
+                    + self.inbox.notices.iter().filter(|n| n.waiting()).count(),
             ),
             _ => None,
         }

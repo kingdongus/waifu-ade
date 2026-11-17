@@ -169,7 +169,7 @@ impl MenuView {
     pub fn new(page: Page, skin: RpgUi, roster: Arc<Roster>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let placeholder = match page {
             Page::Board => "Available quests…",
-            Page::Dispatch => "Waifus or signals…",
+            Page::Dispatch => "Signals, by waifu, project or topic…",
             Page::Library => "Field guide…",
             Page::Workshop => "Settings…",
         };
@@ -415,7 +415,7 @@ impl MenuView {
     fn rail(&self, cx: &mut Context<Self>) -> AnyElement {
         let mut content = div().relative().flex().flex_col().gap(px(8.)).child(div().text_color(color("gold")).child(match self.page {
             Page::Board => "Quests",
-            Page::Dispatch => "Signal inbox",
+            Page::Dispatch => "Signals",
             Page::Library => "Contents",
             Page::Workshop => "Configuration",
         }));

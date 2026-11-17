@@ -454,14 +454,14 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
 # The Hall is a review queue: what the user acts on (here two quest results) is in it, plain reports are in the Log.
-CASES["ui-dispatch-rows"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","4.2 click signal-soleil"],menu_expect='selected=Some("notice:n2")',stdout_expect=["rows=2"])
+CASES["ui-dispatch-rows"] = dict(seconds=8,count=3,notices=True,args=["--panel","needs-you","--steps","4.2 click signal-soleil"],menu_expect='selected=Some("notice:n2")',stdout_expect=["rows=2"])
 # Reports show their age, and the Log is cleared in one click: only the queue's notices are left in the inbox.
-CASES["ui-dispatch-updates"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","3.1 click menu-section-log"],menu_expect="section=log",stdout_expect=["rows=2"])
-CASES["ui-dispatch-clear-all"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-log; 4.2 click signals-clear-all"],stdout_expect=["rows=0"],updates_left=2)
+CASES["ui-dispatch-log"] = dict(seconds=8,count=3,notices=True,args=["--panel","needs-you","--steps","3.1 click menu-section-log"],menu_expect="section=log",stdout_expect=["rows=2"])
+CASES["ui-dispatch-clear-all"] = dict(CASES["ui-dispatch-log"],args=["--panel","needs-you","--steps","3.1 click menu-section-log; 4.2 click signals-clear-all"],stdout_expect=["rows=0"],notices_left=2)
 # A waifu in Ubermode keeps its red frame and embers on its row.
-CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,updates=True,fx=True,args=["--panel","needs-you"],menu_expect="section=queue",stdout_expect=["rows=2"])
+CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,notices=True,fx=True,args=["--panel","needs-you"],menu_expect="section=queue",stdout_expect=["rows=2"])
 # One notice is cleared from its row: the other three stay.
-CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-rows"],args=["--panel","needs-you","--steps","4.2 click signal-clear-n2"],menu_expect="section=queue",stdout_expect=["rows=1"],updates_left=3)
+CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-rows"],args=["--panel","needs-you","--steps","4.2 click signal-clear-n2"],menu_expect="section=queue",stdout_expect=["rows=1"],notices_left=3)
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
@@ -996,7 +996,7 @@ def run(name, spec, output, binary=None):
         if spec.get("unread_card"):
             status = root / "state/status"; status.mkdir()
             (status / "tH0.json").write_text(json.dumps(dict(status="done",ts=round(time.time()*1000),spawn="hearth-smoke")))
-        if spec.get("updates"):
+        if spec.get("notices"):
             # Reports in the inbox, as `waifu notify` stores them (the table of src/inbox.ts `SCHEMA`): one from each age the rows tell apart.
             import sqlite3
             (root / "state/inbox").mkdir(parents=True, exist_ok=True)
@@ -1506,11 +1506,11 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             if spec.get("lighting_saved"):
                 saved = json.loads((home / "app-settings.json").read_text())["lighting"]
                 for key,value in spec["lighting_saved"].items(): assert saved.get(key) == value,(name,key,saved)
-            if "updates_left" in spec:
+            if "notices_left" in spec:
                 import sqlite3
                 db = sqlite3.connect(root / "state/inbox/inbox.sqlite")
                 left = db.execute("SELECT COUNT(*) FROM notices WHERE state!='dismissed'").fetchone()[0]; db.close()
-                assert left == spec["updates_left"], (name, left)
+                assert left == spec["notices_left"], (name, left)
             if spec.get("pending_input"):
                 assert json.loads((root / "state/asks/tH0.json").read_text())["id"] == "ui-request", "Opening Dispatch must not answer an approval"
                 answers = {p.stem: json.loads(p.read_text())["answer"] for p in (root / "state").glob("answers/*.json")}
