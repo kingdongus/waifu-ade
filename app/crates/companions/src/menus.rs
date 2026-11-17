@@ -329,7 +329,6 @@ impl MenuView {
     }
     fn button(&self, id: impl Into<SharedString>, title: impl Into<SharedString>, action: Action, cx: &Context<Self>) -> Stateful<Div> {
         let (id, title) = (id.into(), title.into());
-        let mark = crate::probe::mark(&id);
         self.skin
             .control(
                 id,
@@ -344,7 +343,6 @@ impl MenuView {
             .items_center()
             .justify_center()
             .child(div().relative().text_color(color("gold")).child(title))
-            .children(mark)
     }
     /// A square button that shows an icon in place of words; `label` is its tooltip and what a screen
     /// reader says. For the actions that repeat on every waifu, never for a decision (Allow, Approve).
@@ -357,11 +355,9 @@ impl MenuView {
         action: Action,
         cx: &Context<Self>,
     ) -> Stateful<Div> {
-        let id = id.into();
-        let mark = crate::probe::mark(&id);
         crate::ui::icon_only(
             self.skin.control(
-                id,
+                id.into(),
                 "",
                 skin,
                 cx.listener(move |v, _, w, cx| {
@@ -375,7 +371,6 @@ impl MenuView {
         )
         .flex_none()
         .size(px(crate::controls::DEFAULT + 8.))
-        .children(mark)
     }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {

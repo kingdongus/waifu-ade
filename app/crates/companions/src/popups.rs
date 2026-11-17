@@ -213,7 +213,8 @@ impl Main {
     /// Open chat, and ☢ to remove this companion (its worktree stays). Clicking elsewhere closes it.
     pub(crate) fn sprite_menu(&self, m: Member, x: f64, y: f64, cx: &mut Context<Self>) -> AnyElement {
         let (vw, vh) = self.viewport;
-        let (w, h) = (200.0, 6.0 * 2.0 + 4.0 * 38.0 + 3.0 * 4.0); // padding, four buttons, three gaps
+        // Padding, four buttons, four gaps, and the rule above Dismiss with its margins.
+        let (w, h) = (200.0, 6.0 * 2.0 + 4.0 * 38.0 + 4.0 * 4.0 + 1.0 + 2.0 * 4.0);
         let (uber_key, uber_on) = (m.key(), self.settings.uber.contains(&m.key()));
         let (x, y) = (x.min(vw - w - 8.0).max(0.0), y.min(vh - h - 8.0).max(0.0));
         let remote = m.terminal.contains('/');

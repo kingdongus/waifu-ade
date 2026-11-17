@@ -278,18 +278,19 @@ impl InventoryView {
                             button("key-edit".into(), "Edit".into()).on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
                         )
                         // Deleting stands apart from editing.
-                        .child(div().w(px(crate::tokens::space::L)))
-                        .child(button("key-delete".into(), "Delete".into()).text_color(hex(crate::tokens::ERROR)).on_click(cx.listener(
-                            move |v, _, _, cx| {
-                                let old = v.data.clone();
-                                let mut next = old.clone();
-                                next.items.retain(|i| i.id != remove);
-                                if v.persist(next, cx) {
-                                    v.undo = Some(old);
-                                    v.notice = Some("Item removed. Undo is available below.".into());
-                                }
-                            },
-                        ))),
+                        .child(
+                            crate::controls::danger(button("key-delete".into(), "Delete".into()))
+                                .ml(px(crate::controls::DANGER_GAP))
+                                .on_click(cx.listener(move |v, _, _, cx| {
+                                    let old = v.data.clone();
+                                    let mut next = old.clone();
+                                    next.items.retain(|i| i.id != remove);
+                                    if v.persist(next, cx) {
+                                        v.undo = Some(old);
+                                        v.notice = Some("Item removed. Undo is available below.".into());
+                                    }
+                                })),
+                        ),
                 );
         } else {
             detail = detail.child(div().text_color(hex(DIM)).child("Select a Key Item to see its contents and scopes."));

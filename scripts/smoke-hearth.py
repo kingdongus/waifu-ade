@@ -270,7 +270,7 @@ CASES["memories-actor"] = dict(CASES["memories"],args=["--panel","memories","--c
 CASES["memories-detail"] = dict(CASES["memories-actor"],args=CASES["memories-actor"]["args"]+["--click-later","600,355"])
 CASES["memories-global-search"] = dict(CASES["memories"],memories_multi=True,args=["--panel","memories","--click-at","200,145","--press-later","a n c h o r s"])
 CASES["memories-detail"]["memory_ui"] = 'selected=Some(("atlantic-ocean", "fixture-0"))'
-CASES["memories-next"] = dict(CASES["memories-detail"], args=CASES["memories-detail"]["args"]+["--click-final","1080,664"],memory_ui='selected=Some(("atlantic-ocean", "fixture-1"))')
+CASES["memories-next"] = dict(CASES["memories-detail"], args=CASES["memories-detail"]["args"]+["--steps","4.6 click memory-nav-Next*"],memory_ui='selected=Some(("atlantic-ocean", "fixture-1"))')
 CASES["memories-global-detail"] = dict(CASES["memories-global-search"],args=CASES["memories-global-search"]["args"]+["--click-final","600,380"],memory_ui='selected=Some(("boggi", "other-owner"))',memory_global=True)
 # Clicked by name: Reject stands at the row's end, apart from the others.
 for name, button in [("approve","memory-approve"),("reject","memory-delete"),("edit","memory-edit")]:
@@ -319,7 +319,7 @@ CASES["bestiary-search-hidden"] = dict(CASES["bestiary"],args=CASES["bestiary"][
 CASES["bestiary-hit"] = dict(CASES["bestiary-revealed-detail"],args=CASES["bestiary-revealed-detail"]["args"]+["--click-later","940,605"],detail_expect="hit_cached=true")
 CASES["bestiary-hit-reduced"] = dict(CASES["bestiary-hit"],reduced=True)
 CASES["bestiary-back"] = dict(CASES["bestiary-revealed-detail"],args=CASES["bestiary-revealed-detail"]["args"]+["--press-later","escape"],detail_expect="selected=None")
-CASES["bestiary-keyboard"] = dict(CASES["bestiary-revealed-detail"],args=CASES["bestiary-revealed-detail"]["args"]+["--press-later","escape tab enter"],detail_expect="thorn_rat")
+CASES["bestiary-keyboard"] = dict(CASES["bestiary-revealed-detail"],args=CASES["bestiary-revealed-detail"]["args"]+["--press-later","escape tab enter"],detail_expect="thornseed_snapper")
 CASES["bestiary-keyboard-return"] = dict(CASES["bestiary-keyboard"],args=CASES["bestiary-revealed-detail"]["args"]+["--press-later","escape"],detail_expect="selected=None")
 CASES["bestiary-keyboard-tab"] = dict(CASES["bestiary-keyboard"],args=CASES["bestiary-revealed-detail"]["args"]+["--press-later","escape tab"],detail_expect="selected=None")
 CASES["bestiary-detail-scroll"] = dict(CASES["bestiary-revealed-detail"],args=CASES["bestiary-revealed-detail"]["args"]+["--scroll-at","1000,700,-350"])
@@ -426,7 +426,8 @@ CASES["ui-board-scroll"] = dict(count=3,journal="mixed",args=["--panel","quest-b
 CASES["ui-library-search"] = dict(count=3,args=["--panel","library","--press","c o m b a t"],menu_expect='page=Library section=0 query="combat"')
 CASES["ui-library-escape"] = dict(count=3,args=["--panel","library","--press","escape"],window="windows=[]")
 CASES["ui-library-drawer"] = dict(count=3,args=["--panel","library","--window","430x620","--click-at","80,140"],window="panel:library")
-CASES["ui-workshop-toggle"] = dict(count=3,args=["--panel","settings","--click-at","330,201"],saved_settings={"lifecycle_effects":False})
+# A switch on the page that opens first: clicked by its setting's key, and the setting is saved.
+CASES["ui-workshop-toggle"] = dict(count=3,args=["--panel","settings","--steps","3.1 click setting-weather"],saved_settings={"weather":False})
 CASES["ui-workshop-accessibility"] = dict(count=3,args=["--panel","settings","--steps","3.1 click menu-section-accessibility"],menu_expect='page=Workshop section=accessibility')
 CASES["usability-particles"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","p a r t i c l e"],menu_expect='query="particle"')
 CASES["usability-lighting"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","a m b i e n t space b r i g h t n e s s"],menu_expect='query="ambient brightness"')
@@ -528,13 +529,14 @@ CASES["lighting-small"] = dict(count=3,lighting={"preset":"night"},args=["--wind
 CASES["lighting-quarter"] = dict(CASES["lighting-three-biomes"], lighting={"preset":"night","resolution":25})
 CASES["lighting-reduced"] = dict(count=2,hearth=False,combat="succeeded",reduced=True,victories=1,lighting={"preset":"night"},spires=(2,1,1,0))
 CASES["lighting-lab-panel"] = dict(count=0,args=["--panel","settings","--steps","3.1 click menu-section-lighting"],menu_expect='page=Workshop section=lighting')
-for label, point, values in (
-    ("toggle", "700,215", {"enabled":False}),
-    ("preset", "570,534", {"preset":"night"}),
-    ("steady", "700,405", {"frozen":True}),
+# Each control is clicked by name on the lighting page: the page's order and the rail's have both changed before.
+for label, control, values in (
+    ("toggle", "setting-lighting", {"enabled":False}),
+    ("preset", "lighting-night", {"preset":"night"}),
+    ("steady", "setting-animated-lighting", {"frozen":True}),
 ):
-    CASES["lighting-ui-"+label] = dict(CASES["lighting-lab-panel"],
-        args=["--panel","settings","--press","tab tab enter","--click-at",point], lighting_saved=values)
+    CASES["lighting-ui-"+label] = dict(CASES["lighting-lab-panel"],seconds=6,
+        args=["--panel","settings","--steps",f"3.1 click menu-section-lighting; 4.0 click {control}"], lighting_saved=values)
 CASES["lighting-record"] = dict(CASES["lighting-dusk"], seconds=6.5)
 
 CASES["hearth-settings"] = dict(count=3, args=["--window","1440x960","--panel","settings"], menu_expect="page=Workshop section=graphics")
@@ -702,7 +704,7 @@ CASES["reseed-settings"] = dict(count=3,args=["--panel","settings","--steps","3.
 CASES["frequency-change"] = dict(CASES["frequency-settings"],args=CASES["frequency-settings"]["args"]+["--click-later","1110,244"],saved_settings={"weather_frequency":100})
 CASES["sky-duration-change"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","s k y space c y c l e space d u r a t i o n","--click-later","1110,244"],saved_settings={"sky_cycle_minutes":58})
 CASES["weather-duration-change"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","w e a t h e r space c y c l e space d u r a t i o n","--click-later","1110,244"],saved_settings={"weather_cycle_minutes":58})
-CASES["reseed-click"] = dict(CASES["reseed-settings"],seconds=7,args=CASES["reseed-settings"]["args"]+["--click-later","1055,270"])
+CASES["reseed-click"] = dict(CASES["reseed-settings"],seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-projects; 4.0 click reseed-*project-0"])
 for biome in ["forest","crystal_cavern"]:
     CASES["lifecycle-"+biome]=dict(count=3,idle=True,expected=0,same_project=True,hearth=False,record_world=True,seconds=34,
         population_cycle=[(10,0),(14,3),(22,0)],env={"WAIFU_WORLD_RECORD_INTERVAL":"0.5"},
@@ -809,10 +811,10 @@ for suffix, overrides, harnesses in [("default",{},{}),("pinned",_character_pin,
     CASES["character-"+suffix] = dict(count=3,harness_catalog=True,character_harnesses=overrides,harnesses=harnesses,
         args=["--panel","settings","--click-at","350,140","--press-later","g i g a c h a d"],menu_expect='query="gigachad"')
 CASES["character-small"] = dict(CASES["character-disabled"],args=["--panel","settings","--window","600x620","--click-at","350,140","--press-later","g i g a c h a d"])
-CASES["character-select"] = dict(count=3,harness_catalog=True,args=["--panel","settings","--press","tab enter","--click-at","900,562","--press-later","down down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}}})
-CASES["character-reset"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}},args=["--panel","settings","--press","tab enter","--click-at","900,562","--press-later","up up enter"],saved_settings={"character_harnesses":{}})
-CASES["character-model"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}},args=["--panel","settings","--press","tab enter","--click-at","600,604","--press-later","down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":""}}}})
-CASES["character-effort"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{}}},args=["--panel","settings","--press","tab enter","--click-at","1040,604","--press-later","down down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}}})
+CASES["character-select"] = dict(count=3,harness_catalog=True,seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*harness; 4.6 press down down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}}})
+CASES["character-reset"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}},seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*harness; 4.6 press up up enter"],saved_settings={"character_harnesses":{}})
+CASES["character-model"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}},seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*model; 4.6 press down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":""}}}})
+CASES["character-effort"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{}}},seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*effort; 4.6 press down down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}}})
 
 CASES["roster-toggle"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","r o s t e r","--click-later","330,266"],saved_settings={"disabled_characters":["amor"]})
 CASES["roster-settings"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","r o s t e r"],menu_expect='query="roster"')
@@ -1624,7 +1626,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             assert "wayfinder: " in result.stdout and spec["palette"] in result.stdout, (name,result.stdout)
         if name == "waifudex-dispatch-submit":
             request = json.loads((root / "dispatch-request.json").read_text())
-            assert request["character"] == "atlantic-ocean" and request["workspace"] == "/tmp/project-one" and request["another"] is False
+            # The waifu whose preview the case opened (the first card), sent to the first worktree offered.
+            assert (request["character"], request["workspace"], request["another"]) == ("amor", "/tmp/project-one", False), request
         if spec.get("dex_dispatch"):
             assert "waifudex-dispatch: " + spec["dex_dispatch"] in result.stdout, (name, result.stdout)
         if spec.get("preview"):

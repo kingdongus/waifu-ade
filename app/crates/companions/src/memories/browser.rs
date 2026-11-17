@@ -464,17 +464,21 @@ impl MemoryView {
                     .on_click(cx.listener(move |_, _, _, cx| cx.emit(OpenSource(source.clone())))),
             );
         }
-        // Rejecting or deleting stands apart from the rest, at the row's end.
-        actions = actions.child(div().flex_1()).child(
-            button(format!("memory-delete-{}", m.id), if m.status == "proposed" { "Reject".into() } else { "Delete".into() })
-                .text_color(hex(crate::tokens::ERROR))
-                .on_click(cx.listener(move |v, _, _, cx| match memories::delete(&v.home, &remove) {
-                    Ok(()) => v.reload(cx),
-                    Err(e) => {
-                        v.error = Some(e);
-                        cx.notify();
-                    }
-                })),
+        // Rejecting or deleting stands apart from the rest. The space goes with the button, so it holds
+        // when the row wraps.
+        actions = actions.child(
+            crate::controls::danger(button(
+                format!("memory-delete-{}", m.id),
+                if m.status == "proposed" { "Reject".into() } else { "Delete".into() },
+            ))
+            .ml(px(crate::controls::DANGER_GAP))
+            .on_click(cx.listener(move |v, _, _, cx| match memories::delete(&v.home, &remove) {
+                Ok(()) => v.reload(cx),
+                Err(e) => {
+                    v.error = Some(e);
+                    cx.notify();
+                }
+            })),
         );
         actions
     }

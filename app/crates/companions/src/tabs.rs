@@ -461,10 +461,6 @@ impl Main {
                             .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, true, window, cx))),
                     )
                     .child(div().w(px(8.)))
-                    .child(
-                        seg("tab-pop-out", "Pop out", false, None)
-                            .on_click(wire.listener(move |this, _, window, cx| this.pop_out_tab(active, window, cx))),
-                    )
                     .child(seg("tab-jump-to", "Locate on its island", false, Some(crate::ui::ActionIcon::Locate)).on_click(wire.listener(
                         move |this, _, window, cx| {
                             if let Some(Tab::Chat { member, .. }) = this.tabs.get(active) {
@@ -477,7 +473,12 @@ impl Main {
                         seg("tab-uber", if on { "⚡ Ubermode on" } else { "⚡ Ubermode off" }, on, None)
                             .when(on, |d| d.border_color(hex(crate::UBER)).text_color(hex(crate::UBER)))
                             .on_click(wire.listener(move |this, _, _, cx| this.toggle_uber(&session, cx)))
-                    })),
+                    }))
+                    // The tab's own control comes after what is the waifu's.
+                    .child(
+                        seg("tab-pop-out", "Pop out", false, None)
+                            .on_click(wire.listener(move |this, _, window, cx| this.pop_out_tab(active, window, cx))),
+                    ),
             );
         }
         bar.into_any_element()

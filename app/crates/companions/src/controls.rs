@@ -79,6 +79,14 @@ fn base(id: impl Into<SharedString>, label: SharedString, tone: Tone) -> Statefu
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
 }
 
+/// Marks a button as one that ends or removes something: its words in the error red. It also
+/// stands apart from its neighbours, by `DANGER_GAP` before it or a rule above it.
+pub fn danger(button: Stateful<Div>) -> Stateful<Div> {
+    button.text_color(hex(crate::tokens::ERROR))
+}
+/// The space before a button that ends or removes something, in a row of buttons.
+pub const DANGER_GAP: f32 = crate::tokens::space::L;
+
 /// What a button with a sign for a label (×, −, ⧉) does: said to a pointer that rests on it, and to
 /// a screen reader in place of the sign.
 pub fn hint(button: Stateful<Div>, says: &'static str) -> Stateful<Div> {

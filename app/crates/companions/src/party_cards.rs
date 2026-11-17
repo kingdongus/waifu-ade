@@ -49,7 +49,13 @@ pub fn counts_spoken(row: Option<&ChildRow>) -> String {
         Some(r) if r.available || !r.children.is_empty() => {
             let running = r.children.iter().filter(|c| c.state == "running").count();
             let done = r.children.iter().filter(|c| c.state == "done").count();
-            format!("Sub-agents: {}, {}", Status::Working.count(running), Status::Finished.count(done))
+            let other = r.children.len() - running - done;
+            format!(
+                "Sub-agents: {}, {}{}",
+                Status::Working.count(running),
+                Status::Finished.count(done),
+                if other > 0 { format!(", {other} other") } else { String::new() }
+            )
         }
         _ => "Sub-agents: not reported".into(),
     }
@@ -252,13 +258,19 @@ pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str, plac
                 .line_height(px(18.))
                 .text_center()
                 .child({
-                    let said = place.clone().unwrap_or_else(|| counts_spoken(row));
-                    div()
-                        .id(SharedString::from(format!("{id}-sub-agents")))
+                    // The Beacon's card shows where she works, and still says her sub-agents' counts when asked.
+                    let said = match &place {
+                        Some(place) => format!("{place}. {}", counts_spoken(row)),
+                        None => counts_spoken(row),
+                    };
+                    let line = div()
+                        .id(SharedString::from(format!("{id}-{}", if place.is_some() { "place" } else { "sub-agents" })))
                         .aria_label(said.clone())
-                        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx))
-                        .truncate()
-                        .child(place.unwrap_or_else(|| counts(row)))
+                        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx));
+                    match place {
+                        Some(place) => line.truncate().child(place),
+                        None => line.child(counts(row)),
+                    }
                 }),
         )
 }
@@ -316,8 +328,7 @@ impl Main {
                 )
                 .flex_none()
                 .w(px(44.))
-                .min_h(px(32.))
-                .children(crate::probe::mark(&format!("{id}-rest"))),
+                .min_h(px(32.)),
             );
             let busy = self.is_busy(&format!("dismiss:{key}"));
             foot = foot.child(

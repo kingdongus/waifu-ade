@@ -127,9 +127,12 @@ impl MenuView {
             .detach();
             self.selectors.insert(key.clone(), (signature, state));
         }
+        // A check opens a selector by what it chooses (its accessibility label).
+        let mark = crate::probe::mark(&format!("select:{key}"));
         div()
             .relative()
             .w_full()
+            .children(mark)
             .child(Select::new(&self.selectors[&key].1).accessibility_label(key).w_full())
             .child(div().absolute().right(px(10.)).top(px(5.)).text_color(color("gold")).child("▾"))
             .into_any_element()
@@ -357,20 +360,26 @@ impl MenuView {
                 .label(title)
                 .checked(on)
                 .on_click(cx.listener(move |_, on: &bool, _, cx| cx.emit(Action::Toggle(key, *on))));
-            body = body.child(
-                self.accessibility_card(key, s, cx.reduce_motion()).child(
-                    div()
-                        .id(SharedString::from(format!("setting-help-{key}")))
-                        .relative()
-                        .w_full()
-                        .tooltip(move |window, cx| gpui_component::tooltip::Tooltip::new(help).build(window, cx))
-                        .flex()
-                        .items_center()
-                        .gap(px(crate::tokens::space::M))
-                        .child(div().flex_1().min_w_0().child(toggle))
-                        .child(self.accessibility_notice(key, s, cx.reduce_motion())),
-                ),
-            );
+            body =
+                body.child(
+                    self.accessibility_card(key, s, cx.reduce_motion()).child(
+                        div()
+                            .id(SharedString::from(format!("setting-help-{key}")))
+                            .relative()
+                            .w_full()
+                            .tooltip(move |window, cx| gpui_component::tooltip::Tooltip::new(help).build(window, cx))
+                            .flex()
+                            .items_center()
+                            .gap(px(crate::tokens::space::M))
+                            // The switch and its label, marked for a check to click by the setting's key.
+                            .child(
+                                div().flex_1().min_w_0().flex().child(
+                                    div().relative().flex_none().child(toggle).children(crate::probe::mark(&format!("setting-{key}"))),
+                                ),
+                            )
+                            .child(self.accessibility_notice(key, s, cx.reduce_motion())),
+                    ),
+                );
         }
         body
     }
