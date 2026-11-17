@@ -459,9 +459,9 @@ CASES["ui-dispatch-rows"] = dict(CASES["ui-dispatch-request"],args=["--panel","n
 CASES["ui-dispatch-updates"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","3.1 click menu-section-updates"],menu_expect="section=updates",stdout_expect=["rows=4"])
 CASES["ui-dispatch-clear-all"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-updates; 4.2 click signals-clear-all"],stdout_expect=["rows=0"],updates_left=0)
 # A waifu in Ubermode keeps its red frame and embers on its row.
-CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,args=["--panel","needs-you","--steps","3.1 click menu-section-terminals"],menu_expect="section=terminals",stdout_expect=["rows=3"])
+CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,fx=True,args=["--panel","needs-you","--steps","3.1 click menu-section-terminals"],menu_expect="section=terminals",stdout_expect=["rows=3"])
 # One report is cleared from its row: the other three stay.
-CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-updates; 4.2 click signal-clear-miso"],stdout_expect=["rows=3"],updates_left=3)
+CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-updates; 4.2 click signal-clear-n1"],stdout_expect=["rows=3"],updates_left=3)
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")

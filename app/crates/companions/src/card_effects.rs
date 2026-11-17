@@ -187,7 +187,11 @@ fn layer_of(id: String, state: Rc<RefCell<Motion>>, uber: bool, card: bool) -> A
                 return false;
             }
             let priority = {
-                let s = pre_state.borrow();
+                let mut s = pre_state.borrow_mut();
+                // A row takes the pointer from where it is: a row that went away under it leaves nothing behind.
+                if !card {
+                    s.pointer = b.contains(&window.mouse_position());
+                }
                 s.pointer || s.focus.contains_focused(window, cx)
             };
             REGISTRY.with(|r| {
@@ -229,7 +233,8 @@ fn layer_of(id: String, state: Rc<RefCell<Motion>>, uber: bool, card: bool) -> A
                 }
                 let i = r.visible.iter().position(|v| v.id == id);
                 let budget = i.map_or(0, |i| r.budgets[i]);
-                let mut clip = b.dilate(px(24.));
+                // A row has neighbours this registry does not know (a heading, a detail): it keeps to its own box.
+                let mut clip = if card { b.dilate(px(24.)) } else { b };
                 // Divide narrow gutters at their midpoint. Nothing crosses another card's
                 // content; existing scroll masks and higher windows retain normal occlusion.
                 for other in &r.visible {
@@ -286,7 +291,7 @@ fn layer_of(id: String, state: Rc<RefCell<Motion>>, uber: bool, card: bool) -> A
             let width = f32::from(b.size.width);
             let height = f32::from(b.size.height);
             window.with_content_mask(Some(ContentMask { bounds: clip }), |window| {
-                if uber {
+                if uber && card {
                     // Soft underlight stays outside content, clipped by the local gutter.
                     let under = Bounds::new(point(b.origin.x - px(15.), b.bottom() - px(6.)), size(b.size.width + px(30.), px(3.)));
                     window.paint_drop_shadows(
@@ -300,6 +305,8 @@ fn layer_of(id: String, state: Rc<RefCell<Motion>>, uber: bool, card: bool) -> A
                             inset: false,
                         }],
                     );
+                }
+                if uber {
                     edge(window, b, 3., 2.3, 0xd84659, 0.82 * pulse, 14.);
                     edge(window, b, 6., 1., 0xff7981, 0.38 * pulse, 4.);
                     // Sparse pale diagonal corner incisions, not another full ivory frame.
@@ -314,8 +321,12 @@ fn layer_of(id: String, state: Rc<RefCell<Motion>>, uber: bool, card: bool) -> A
                         }
                     }
                     if !reduced {
-                        for i in 0..budget {
-                            let p = model::ember(i, time, width, height, gain);
+                        for i in 0..if card { budget } else { budget.min(model::ROW_EMBERS) } {
+                            let p = if card {
+                                model::ember(i, time, width, height, gain)
+                            } else {
+                                model::row_ember(i, time, width, height, gain)
+                            };
                             if p.alpha < 0.02 {
                                 continue;
                             }

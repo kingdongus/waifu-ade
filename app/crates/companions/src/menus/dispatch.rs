@@ -299,42 +299,59 @@ impl MenuView {
                         .whitespace_nowrap()
                         .text_right(),
                 );
-            // A report is cleared from its row; a review goes when it is decided, a request when it is answered.
-            let row = row.children(s.notice.as_ref().filter(|n| n.review().is_none()).map(|n| {
-                let (clear, updated) = (n.id.clone(), n.updated);
+            // A report is cleared from its row; what still needs the user is not, and a review goes when it
+            // is decided. Every row keeps the slot, so that ages and topics end at one edge.
+            let clear = s.notice.as_ref().filter(|n| s.kind == "updates" && n.review().is_none()).map(|n| {
+                let (id, updated) = (n.id.clone(), n.updated);
+                let act = std::rc::Rc::new(cx.listener(move |v: &mut Self, _: &(), _, cx| {
+                    if v.selected.as_deref() == Some(&format!("notice:{id}")) {
+                        v.selected = None;
+                    }
+                    // The row goes from under the pointer, so nothing else would end its highlight.
+                    cx.emit(Action::Highlight(None));
+                    cx.emit(Action::DismissSeen(vec![(id.clone(), updated)]));
+                }));
+                let (click, key, a11y) = (act.clone(), act.clone(), act);
                 div()
                     .id(SharedString::from(format!("signal-clear-{}", n.id)))
-                    .relative()
-                    .flex_none()
-                    .size(px(26.))
+                    .size_full()
                     .flex()
                     .items_center()
                     .justify_center()
                     .text_color(color("textSecondary"))
                     .cursor_pointer()
+                    .focusable()
+                    .tab_index(0)
+                    .role(gpui::Role::Button)
+                    .aria_label(format!("Clear this report: {}", n.title))
+                    .focus_visible(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc226)))
                     .hover(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc214)))
-                    .aria_label("Clear this report")
                     .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Clear").build(w, cx))
                     .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                    .on_click(cx.listener(move |v, _, _, cx| {
+                    .on_click(move |_, w, cx| {
                         cx.stop_propagation();
-                        if v.selected.as_deref() == Some(&format!("notice:{clear}")) {
-                            v.selected = None;
+                        click(&(), w, cx);
+                    })
+                    .on_key_down(move |e, w, cx| {
+                        if matches!(e.keystroke.key.as_str(), "enter" | "space") {
+                            cx.stop_propagation();
+                            key(&(), w, cx);
                         }
-                        cx.emit(Action::DismissSeen(vec![(clear.clone(), updated)]));
-                    }))
+                    })
+                    .on_a11y_action(gpui::AccessibleAction::Click, move |_, w, cx| a11y(&(), w, cx))
                     .child("✕")
-                    .children(crate::probe::mark(&format!("signal-clear-{}", s.character)))
-            }));
+                    .children(crate::probe::mark(&format!("signal-clear-{}", n.id)))
+            });
+            let row = row.child(div().relative().flex_none().size(px(26.)).children(clear));
             // The frame and embers a waifu in Ubermode has on its party card, around its row.
             let effect_id = format!("signal-row-{}", s.id);
             let motion = crate::card_effects::state(&effect_id, cx);
-            let row = row.child(crate::card_effects::row_layer(effect_id, motion.clone(), uber));
+            let row = row.child(crate::card_effects::row_layer(effect_id, motion, uber));
             let hovered_member = s.member.clone();
-            list = list.child(row.on_hover(cx.listener(move |_, hovered, window, cx| {
-                motion.borrow_mut().pointer = *hovered;
-                window.refresh();
+            list = list.child(row.on_hover(cx.listener(move |_, hovered, _, cx| {
                 cx.emit(Action::Highlight(if *hovered { hovered_member.clone() } else { None }));
+                // The row's own edge follows the pointer.
+                cx.notify();
             })));
             if narrow && chosen {
                 list = list.child(self.signal_detail(s, cx));
