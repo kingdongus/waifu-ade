@@ -15,29 +15,35 @@ Install [Claude Code](https://claude.com/claude-code) or
 The Rust app also supports [OpenCode 1.x](https://opencode.ai/v1/docs/). Install it with `npm install -g opencode-ai@1` and use `/connect` to configure a provider, then `waifu spawn opencode --cwd ~/code/your-project`.
 See [tested versions and limitations](RELEASE.md). Provider usage costs are separate.
 
-Clone and install the mod (private-repository access is currently required):
+To build the app you also need a Rust toolchain (1.95 or newer, from
+[rustup](https://rustup.rs)) and [Zig 0.17](https://ziglang.org/download/), which the
+terminal emulator is built with. Put `zig` on your PATH or set `ZIG` to its path.
+
+Clone, install the CLI and build the app (private-repository access is currently required):
 
 ```sh
 git clone https://github.com/kingdongus/herdr-companions.git
 cd herdr-companions
-./install.sh
+./install.sh                          # the waifu CLI and the helpers the app calls
+cd app
+cargo build --release -p companions   # the first build takes several minutes
+./target/release/waifu-ade
 ```
 
 Keep the checkout on disk: the launcher and helper scripts refer to it. Ensure
-`~/.local/bin` is on your PATH, restart Herdr to load fonts, then run:
+`~/.local/bin` is on your PATH; `waifu doctor` checks the setup.
+`scripts/bundle-app.sh` builds an unsigned `Waifu ADE.app` and needs full Xcode.
 
-```sh
-waifu doctor
-waifu spawn claude --cwd ~/code/your-project
-# Or: waifu spawn codex --cwd ~/code/your-project
-```
+In the app, open Workshop → Projects, choose a folder and a harness, and the first waifu
+arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the same
+(`codex` and `opencode` too).
 
-Click a companion in the Hub to chat. Closing a chat leaves its agent running;
+Click a waifu in the Hub to chat. Closing a chat leaves its agent running;
 dismiss the companion to stop it. These are real agents: review permissions and
 changes as usual. Installation adds a Claude usage-status dispatcher, preserving
 your existing status-line command. See [the guide](GUIDE.md) for retained data
 and uninstall details.
 
-To update, run `git pull` and `./install.sh` from the checkout. Run `waifu doctor`
+To update, run `git pull` and `./install.sh` from the checkout, build the app again and restart it. Run `waifu doctor`
 for setup diagnostics, `waifu ls` for active companions, and `waifu roster` for
 the full cast.
