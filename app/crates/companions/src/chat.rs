@@ -185,6 +185,8 @@ pub struct ChatView {
     /// Selection includes unmounted rows, so scrolling never truncates a copy.
     selection_lines: Vec<(String, String)>,
     visible_rows: usize,
+    /// Relayed messages laid out with their sender's face beside them (self-test).
+    sender_faces: usize,
     watched: bool,
     /// Its window is minimized: this view draws only the droplets under the bar, and those only
     /// in Ubermode and while `dripping_minimized` (the Hub is in view).
@@ -321,6 +323,7 @@ impl ChatView {
             list_height: Default::default(),
             selection_lines: vec![],
             visible_rows: 0,
+            sender_faces: 0,
             watched: true,
             minimized: false,
             dripping_minimized: false,
@@ -387,6 +390,10 @@ impl ChatView {
         self.ask.as_ref().is_some_and(|a| !self.answered.contains_key(&a.id))
     }
 
+    /// The waifu who sent a message that arrived on your side of the chat, where the roster knows her.
+    fn sender_character<'a>(&'a self, it: &Item) -> Option<&'a Character> {
+        it.sender.as_ref().and_then(|s| s.character.as_deref()).and_then(|c| self.character(c))
+    }
     fn character<'a>(&'a self, id: &str) -> Option<&'a Character> {
         self.roster.characters.get(id)
     }
@@ -726,6 +733,7 @@ impl ChatView {
             r.label = Some(day);
             true
         });
+        let mut sender_faces = 0;
         for row in &mut rows {
             if row.sep {
                 row.height = 36.;
@@ -738,12 +746,18 @@ impl ChatView {
                 }
             }
             let content = row.lines.iter().map(|l| l.h).sum::<f64>();
-            let attachments =
-                items.iter().find(|i| i.item.id == row.item).is_some_and(|i| i.item.attachments.as_ref().is_some_and(|a| !a.is_empty()));
+            let item = items.iter().find(|i| i.item.id == row.item).map(|i| &i.item);
+            let attachments = item.is_some_and(|i| i.attachments.as_ref().is_some_and(|a| !a.is_empty()));
+            // A message another waifu sent has her face beside it, and is at least as tall.
+            let face = item.and_then(|i| sender_face(self.sender_character(i).is_some(), side, column_w, you_width)).unwrap_or(0.);
+            sender_faces += usize::from(face > 0.);
             row.nameplate = Some(true);
             row.height =
-                if outgoing { content + 26. + 20. + if attachments { 104. } else { 0. } } else { (content + 26.).max(side) } + 36. + 22.;
+                if outgoing { 26. + (content + 20. + if attachments { 104. } else { 0. }).max(face) } else { (content + 26.).max(side) }
+                    + 36.
+                    + 22.;
         }
+        self.sender_faces = sender_faces;
         let m = Metrics { size, small, side, small_side, small_box, box_w, column_w, you_width, cell_pad: g.cell_pad, family };
         if let Some(id) = &self.typing_id
             && self.step == 0
@@ -1915,7 +1929,27 @@ impl ChatView {
                 cx,
             )));
         }
-        let label = it.sender.as_ref().and_then(|v| v.name.clone()).unwrap_or_else(|| "You".into());
+        // Who it is from: the waifu who sent it, in her colour and with her face beside the bubble; another
+        // session by its name or terminal; otherwise you.
+        let sender = self.sender_character(&it);
+        let label = match (&it.sender, sender) {
+            (_, Some(ch)) => ch.name.clone(),
+            (Some(s), None) => s.name.clone().unwrap_or_else(|| format!("From {}", s.terminal)),
+            (None, None) => "You".into(),
+        };
+        let label_color = sender.map_or(hex(0xb4acc2), |ch| parse_hex(&ch.plate));
+        let sender_id = it.sender.as_ref().and_then(|s| s.character.clone()).unwrap_or_default();
+        let face = sender.zip(sender_face(sender.is_some(), m.side, m.column_w, m.you_width)).map(|(ch, side)| {
+            div()
+                .id(SharedString::from(format!("sender-face-{}", r.item)))
+                .flex_none()
+                .size(px(side as f32))
+                .border_1()
+                .border_color(parse_hex(&ch.plate))
+                .bg(hex(colors::WELL))
+                .overflow_hidden()
+                .child(portrait(&self.repo, &sender_id, "idle", side as f32 - 2., true))
+        });
         div()
             .id(SharedString::from(format!("row-{}", r.item)))
             .h(px(r.height as f32))
@@ -1930,8 +1964,8 @@ impl ChatView {
                     .flex_col()
                     .items_end()
                     .gap(px(0.))
-                    .child(div().h(px(26.)).text_size(px(12.)).text_color(hex(0xb4acc2)).child(label))
-                    .child(bubble)
+                    .child(div().h(px(26.)).text_size(px(12.)).text_color(label_color).child(label))
+                    .child(div().flex().flex_none().items_start().gap(px(8.)).children(face).child(bubble))
                     .children((!pending).then(|| self.message_actions(&it, cx))),
             )
             .into_any_element()
@@ -2707,7 +2741,7 @@ impl ChatView {
         let avg = self.render_times.iter().map(|d| d.as_secs_f64() * 1000.0).sum::<f64>() / n;
         let max = self.render_times.iter().map(|d| d.as_secs_f64() * 1000.0).fold(0.0, f64::max);
         format!(
-            "key_titles={:?} width={:.0} at_bottom={} renders={} avg_render_ms={avg:.2} max_render_ms={max:.2} term_open={} auto_opened={} items={} pending={} typing={:?} revealed={} face_inputs=(file={:?} linger={}) ask={:?} error={:?} rows={} visible_rows={} vitals={:?}",
+            "key_titles={:?} width={:.0} at_bottom={} renders={} avg_render_ms={avg:.2} max_render_ms={max:.2} term_open={} auto_opened={} items={} pending={} typing={:?} revealed={} face_inputs=(file={:?} linger={}) ask={:?} error={:?} rows={} visible_rows={} sender_faces={} vitals={:?}",
             self.key_titles,
             self.size.0,
             self.at_bottom(),
@@ -2724,6 +2758,7 @@ impl ChatView {
             self.error,
             self.rows.as_ref().map_or(0, |r| r.1.len()),
             self.visible_rows,
+            self.sender_faces,
             companion_state::vitals::Resources::read(self.vitals.as_ref(), now_ms())
         )
     }
@@ -2761,6 +2796,29 @@ fn pending_index(r: &Row) -> Option<usize> {
 /// A row's box: as wide as the chat, as tall as the row was laid out.
 fn column(r: &Row, inner: gpui::Div) -> gpui::Div {
     div().w_full().flex_none().flex().justify_start().h(px(r.height as f32)).child(inner)
+}
+
+/// How large the sender's face beside a relayed message is: the bubble may be as wide as `you_width`
+/// allows (plus its padding), and the face goes beside it only where the column has room for both.
+fn sender_face(known: bool, side: f64, column_w: f64, you_width: f64) -> Option<f64> {
+    let face = if side > 100. { 96. } else { 36. };
+    (known && column_w >= you_width + 28. + 8. + face).then_some(face)
+}
+
+#[cfg(test)]
+mod sender_face_tests {
+    use super::sender_face;
+
+    #[test]
+    fn a_senders_face_goes_beside_the_bubble_only_where_both_fit() {
+        // A wide chat: the column is 880 at most and the bubble 82 % of it.
+        assert_eq!(sender_face(true, 132., 880., 880. * 0.82 - 28.), Some(96.));
+        assert_eq!(sender_face(true, 132., 700., 700. * 0.82 - 28.), Some(96.));
+        // A narrow one has a small face, and none once the bubble takes the column.
+        assert_eq!(sender_face(true, 36., 560., 560. * 0.90 - 28.), Some(36.));
+        assert_eq!(sender_face(true, 36., 300., 300. * 0.90 - 28.), None);
+        assert_eq!(sender_face(false, 132., 880., 600.), None, "someone the roster does not know has no face");
+    }
 }
 
 /// A separator between days: its label between two rules.
