@@ -176,7 +176,9 @@ CASES["journal-empty"] = dict(count=0, journal="empty", args=["--panel", "quests
 CASES["journal-search"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "c r y s t a l"], journal_expect='results=1')
 CASES["journal-search-empty"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "z z z"], journal_expect='results=0')
 CASES["journal-open"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "c r y s t a l enter"], window='quest:journal-0')
-CASES["journal-tabs"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "shift-tab right"], journal_expect='tab=Completed')
+CASES["journal-tabs"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "shift-tab right right"], journal_expect='tab=Completed')
+# The tab between Active and Completed lists what someone is working on.
+CASES["journal-in-progress"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "shift-tab right"], journal_expect='tab=In progress query="" scope=All sort=Updated results=12')
 CASES["journal-sort"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--press", "tab enter down enter"], journal_expect='sort=Created')
 CASES["journal-workspace"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--window", "768x800", "--press", "tab tab enter down enter"], journal_expect='scope=Project("/hearth-smoke/project-0")')
 CASES["journal-scroll"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--window", "1440x960", "--scroll-at", "700,550,-600"], journal_scroll=True)

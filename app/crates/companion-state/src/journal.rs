@@ -5,20 +5,24 @@ use crate::{observe::ObservedQuest, types::Estimate};
 pub enum Tab {
     #[default]
     Active,
+    /// The part of Active that someone is working on: a quest that is starting or running.
+    InProgress,
     Completed,
     Failed,
 }
 impl Tab {
-    pub const ALL: [Self; 3] = [Self::Active, Self::Completed, Self::Failed];
+    pub const ALL: [Self; 4] = [Self::Active, Self::InProgress, Self::Completed, Self::Failed];
     pub fn label(self) -> &'static str {
         match self {
             Self::Active => "Active",
+            Self::InProgress => "In progress",
             Self::Completed => "Completed",
             Self::Failed => "Failed",
         }
     }
     pub fn contains(self, state: &str) -> bool {
         match self {
+            Self::InProgress => matches!(state, "starting" | "active" | "working"),
             Self::Completed => state == "completed",
             Self::Failed => state == "failed",
             // Future/unknown states stay visible rather than silently disappearing.
@@ -132,6 +136,12 @@ mod tests {
         assert_eq!(Filter::default().indices(&qs).len(), 4);
         assert_eq!(Tab::initial(&[quest("f", "failed")]), Tab::Failed);
         assert_eq!(Tab::initial(&[]), Tab::Active);
+        // In progress is the running part of Active: open quests are not in it, running ones are in both.
+        for (state, running) in [("open", false), ("starting", true), ("active", true), ("completed", false), ("failed", false)] {
+            assert_eq!(Tab::InProgress.contains(state), running, "{state}");
+            assert!(!running || Tab::Active.contains(state));
+        }
+        assert_eq!(Tab::initial(&[quest("r", "active")]), Tab::Active, "the Journal still opens on Active");
     }
     #[test]
     fn search_includes_details_and_combines_with_scope_and_state() {

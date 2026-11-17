@@ -48,7 +48,7 @@ pub struct JournalView {
     scope_input: Entity<SelectState<Vec<Choice>>>,
     sort_input: Entity<SelectState<Vec<Choice>>>,
     scopes: Vec<(Scope, String)>,
-    tabs: [FocusHandle; 3],
+    tabs: [FocusHandle; 4],
     scroll: ScrollHandle,
     width: f32,
     filters_open: bool,
@@ -429,7 +429,6 @@ impl Render for JournalView {
                     .tab_stop(selected)
                     .flex_1()
                     .h(px(44.))
-                    .pt(px(12.))
                     .px(px(6.))
                     .flex()
                     .items_center()
@@ -558,6 +557,9 @@ impl Render for JournalView {
             } else {
                 match self.filter.tab {
                     Tab::Active => ("No open quests".into(), "Ask a waifu to post a quest when they discover something worth working on."),
+                    Tab::InProgress => {
+                        ("No quests in progress".into(), "A quest shows here from when a waifu starts on it until it is reported.")
+                    }
                     Tab::Completed => ("No completed quests yet".into(), "Completed work will be recorded here."),
                     Tab::Failed => ("No failed quests".into(), "Quests that need another attempt will appear here."),
                 }
