@@ -289,6 +289,11 @@ export const codex: Adapter = {
         `developer_instructions=${toml(companionPrompt(ctx.character, ctx.project ?? ctx.cwd))}`,
         "-c",
         `notify=${toml(notify)}`,
+        // No "Update available" menu at startup: it opens before the composer, so the first prompt's Enter
+        // chooses "Update now", Codex updates itself and exits, and the prompt is lost. Codex is updated
+        // outside a session (`brew upgrade --cask codex`).
+        "-c",
+        "check_for_update_on_startup=false",
         ...ctx.extra,
         ...(ctx.initialTask ? [ctx.initialTask] : []),
       ],

@@ -486,7 +486,9 @@ test("codex adapter: -c values are valid TOML; notify reads the turn's messages 
   assert.deepEqual(l.argv.slice(0, 2), ["codex", "--no-daemon"]);
   const dev = l.argv[l.argv.indexOf("-c") + 1];
   assert.ok(JSON.parse(dev.slice("developer_instructions=".length)).includes("Mina"));
-  assert.deepEqual(JSON.parse(l.argv.at(-1)!.slice("notify=".length)), [
+  // Codex's update menu would take the first prompt's Enter as "Update now" and end the session.
+  assert.ok(l.argv.includes("check_for_update_on_startup=false"));
+  assert.deepEqual(JSON.parse(l.argv.find((a) => a.startsWith("notify="))!.slice("notify=".length)), [
     "/n",
     "/c.ts",
     "tap",

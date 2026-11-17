@@ -236,6 +236,10 @@ existing command; uninstall leaves that dispatcher in place.
 - **A character stays taken after its agent exited.** herdr-core keeps the shell open;
   `waifu release <terminal>` frees the character.
 
+A Codex session is started with `check_for_update_on_startup=false`: Codex's "Update available" menu
+opens before its composer, and the first prompt sent to the session would choose "Update now" in it,
+after which Codex updates itself and exits. Update Codex outside a session (`brew upgrade --cask codex`).
+
 ## Develop
 
 See [`AGENTS.md`](../AGENTS.md) for the layout, the commands and the rules.
