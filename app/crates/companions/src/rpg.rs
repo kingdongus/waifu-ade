@@ -507,8 +507,9 @@ impl RpgUi {
     ) -> Stateful<Div> {
         let label = label.into();
         self.control(id, label.clone(), Skin::Button, action)
-            .px(px(16.))
-            .py(px(10.))
+            .min_h(px(crate::controls::DEFAULT))
+            .px(px(crate::controls::PAD_X))
+            .py(px(crate::controls::PAD_Y))
             .flex()
             .items_center()
             .justify_center()

@@ -226,7 +226,7 @@ CASES["waifudex-small"] = dict(count=0,args=["--panel","waifudex","--window","43
 CASES["waifudex-memories"] = dict(count=0,args=CASES["waifudex-preview"]["args"]+["--click-later","650,795"],window="panel:memories")
 CASES["waifudex-dispatch"] = dict(CASES["waifudex-preview"],args=CASES["waifudex-preview"]["args"]+["--click-later","730,795"],dex_dispatch="character=amor destinations=3",fake_dispatch=True)
 CASES["waifudex-dispatch-empty"] = dict(CASES["waifudex-dispatch"],dex_dispatch="character=amor destinations=0",fake_dispatch="empty")
-CASES["waifudex-favorite"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","82,770"],saved_settings={"favorite_characters":["amor"]})
+CASES["waifudex-favorite"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","82,757"],saved_settings={"favorite_characters":["amor"]})
 CASES["waifudex-dispatch-submit"] = dict(CASES["waifudex-dispatch"],seconds=6,dex_dispatch="closed",args=CASES["waifudex-dispatch"]["args"]+["--click-final","820,670"])
 CASES["waifudex-dispatch-cancel"] = dict(CASES["waifudex-dispatch"],seconds=6,dex_dispatch="closed",args=CASES["waifudex-dispatch"]["args"]+["--steps","4.6 click dex-dispatch-cancel"])
 CASES["waifudex-random"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","91,788"],saved_settings={"disabled_characters":["amor"]})

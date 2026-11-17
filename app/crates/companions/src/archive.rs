@@ -348,20 +348,9 @@ impl ArchiveView {
         let now = epoch_ms();
         let offset = local_utc_offset_min();
         let seg = |id: &'static str, label: &'static str, on: bool| {
-            div()
-                .id(id)
-                .flex_1()
-                .h(px(24.))
-                .flex()
-                .items_center()
-                .justify_center()
-                .text_size(px(crate::tokens::text::BODY))
-                .border_1()
-                .border_color(hex(if on { GOLD } else { EDGE }))
-                .bg(hex(if on { 0x303029 } else { PANEL }))
-                .text_color(hex(if on { GOLD } else { DIM }))
-                .cursor_pointer()
-                .child(label)
+            use crate::controls::{Tone, flat_toned};
+            // The Archive is set in the fixed-width font throughout, its buttons too.
+            flat_toned(id, label, if on { Tone::Chosen } else { Tone::Plain }).flex_1().font_family(MONO)
         };
         let status = if self.indexing && self.sessions.is_empty() {
             "Loading sessions…".to_owned()
@@ -494,20 +483,7 @@ impl ArchiveView {
         } else {
             format!("{}/{}", self.current + 1, self.matches.len())
         };
-        let button = |id: &'static str, label: &'static str| {
-            div()
-                .id(id)
-                .flex_none()
-                .px(px(8.))
-                .py(px(3.))
-                .rounded(px(4.))
-                .border_1()
-                .border_color(hex(EDGE))
-                .text_color(hex(DIM))
-                .hover(|d| d.text_color(hex(TEXT)))
-                .cursor_pointer()
-                .child(label)
-        };
+        let button = |id: &'static str, label: &'static str| crate::controls::flat(id, label).font_family(MONO);
         div()
             .flex_none()
             .flex()

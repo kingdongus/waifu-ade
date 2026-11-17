@@ -491,16 +491,16 @@ impl MenuView {
             actions = actions
                 .child(self.icon_button(
                     "signal-terminal",
-                    "action_terminal_16.png",
+                    crate::ui::ActionIcon::Terminal,
                     "Open terminal",
                     go,
                     Action::Chat(m.clone(), true),
                     cx,
                 ))
-                .child(self.icon_button("signal-chat", "action_chat_16.png", "Open chat", go, Action::Chat(m.clone(), false), cx))
+                .child(self.icon_button("signal-chat", crate::ui::ActionIcon::Chat, "Open chat", go, Action::Chat(m.clone(), false), cx))
                 .child(self.icon_button(
                     "signal-locate",
-                    "action_locate_16.png",
+                    crate::ui::ActionIcon::Locate,
                     "Locate on its island",
                     go,
                     Action::Locate(m.clone()),
@@ -510,7 +510,7 @@ impl MenuView {
             body = body.child(self.label("This session has ended."));
             actions = actions.child(self.icon_button(
                 "signal-archive",
-                "search_16.png",
+                crate::ui::ActionIcon::Search,
                 "Find saved conversation",
                 Skin::Completion(self.page.theme(), Surface::Control),
                 Action::Notice(n.clone()),
@@ -522,7 +522,7 @@ impl MenuView {
             if !n.url.is_empty() {
                 actions = actions.child(self.icon_button(
                     "signal-link",
-                    "action_link_16.png",
+                    crate::ui::ActionIcon::Link,
                     "Open linked report",
                     go,
                     Action::Link(n.url.clone()),
@@ -533,7 +533,7 @@ impl MenuView {
             if review.is_none() {
                 actions = actions.child(self.icon_button(
                     "signal-dismiss",
-                    "close_16.png",
+                    crate::ui::ActionIcon::Clear,
                     "Clear signal",
                     go,
                     Action::Dismiss(n.id.clone()),

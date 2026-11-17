@@ -52,14 +52,21 @@ pub enum ActionIcon {
     Locate,
     Rest,
     Dismiss,
+    /// Open what a signal links to.
+    Link,
+    /// Clear a signal, close a thing.
+    Clear,
+    /// Look something up.
+    Search,
 }
 
 /// An action's icon at its drawn size, 16 px. The files' paths are made once.
 pub fn action_icon(icon: ActionIcon) -> AnyElement {
-    static PATHS: std::sync::OnceLock<[std::sync::Arc<Path>; 5]> = std::sync::OnceLock::new();
+    // In the order of the enum's variants.
+    static PATHS: std::sync::OnceLock<[std::sync::Arc<Path>; 8]> = std::sync::OnceLock::new();
     let paths = PATHS.get_or_init(|| {
-        ["terminal", "chat", "locate", "rest", "dismiss"]
-            .map(|name| std::sync::Arc::from(repo().join(format!("app/assets/ui/sprites/icons/action_{name}_16.png"))))
+        ["action_terminal", "action_chat", "action_locate", "action_rest", "action_dismiss", "action_link", "close", "search"]
+            .map(|name| std::sync::Arc::from(repo().join(format!("app/assets/ui/sprites/icons/{name}_16.png"))))
     });
     img(paths[icon as usize].clone()).size(px(16.)).flex_none().into_any_element()
 }

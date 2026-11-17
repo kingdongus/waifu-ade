@@ -25,6 +25,7 @@ mod bestiary;
 mod card_effects;
 mod chat;
 mod chrome;
+mod controls;
 mod core;
 mod floating;
 mod hall;

@@ -437,30 +437,13 @@ impl Main {
             // With an icon, `label` is its name (tooltip and screen reader): the three actions that every
             // waifu's controls share are icons, the tab's own keep their words.
             let seg = |id: &'static str, label: &'static str, on: bool, icon: Option<crate::ui::ActionIcon>| {
-                div()
-                    .id(id)
-                    .flex_none()
-                    .h(px(TAB_H - 10.0))
-                    .px(px(10.))
-                    .flex()
-                    .items_center()
-                    .text_size(px(crate::tokens::text::BODY))
-                    .border_1()
-                    .border_color(hex(if on { GOLD } else { EDGE }))
-                    // An icon has one colour, so the chosen mode shows in the plate behind it.
-                    .bg(hex(if on && icon.is_some() {
-                        0x4a4430
-                    } else if on {
-                        0x303029
-                    } else {
-                        PANEL
-                    }))
-                    .text_color(hex(if on { GOLD } else { DIM }))
-                    .cursor_pointer()
-                    .map(|d| match icon {
-                        Some(icon) => crate::ui::icon_only(d, icon, label),
-                        None => d.child(label),
-                    })
+                use crate::controls::{Tone, flat_toned};
+                let tone = if on { Tone::Chosen } else { Tone::Plain };
+                match icon {
+                    Some(icon) => crate::ui::icon_only(flat_toned(id, "", tone), icon, label),
+                    None => flat_toned(id, label, tone),
+                }
+                .h(px(TAB_H - 10.0))
             };
             bar = bar.child(
                 div()

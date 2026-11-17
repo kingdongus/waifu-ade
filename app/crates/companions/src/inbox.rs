@@ -3,8 +3,7 @@
 //! sender's chat (centring the Hub on it) and marks the notice read; a sender no longer running is opened
 //! in the Archive instead.
 
-use crate::ui::hex;
-use crate::{GOLD, Main, PANEL, open_link};
+use crate::{Main, open_link};
 use companion_state::inbox::{Notice, Which};
 use gpui::prelude::*;
 use gpui::{Context, SharedString, Window, div, px};
@@ -250,15 +249,6 @@ impl Main {
 }
 
 fn toast_button(id: &'static str, label: &'static str, primary: bool) -> gpui::Stateful<gpui::Div> {
-    div()
-        .id(id)
-        .px(px(10.))
-        .py(px(4.))
-        .text_size(px(crate::tokens::text::BODY))
-        .border_1()
-        .border_color(hex(if primary { GOLD } else { 0x63583d }))
-        .bg(hex(if primary { GOLD } else { PANEL }))
-        .text_color(hex(if primary { 0x171b1b } else { GOLD }))
-        .cursor_pointer()
-        .child(label)
+    use crate::controls::{Tone, flat_toned};
+    flat_toned(id, label, if primary { Tone::Primary } else { Tone::Plain })
 }

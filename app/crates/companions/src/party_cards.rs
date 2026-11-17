@@ -299,27 +299,25 @@ impl Main {
             let rest = m.clone();
             let dismiss = m.clone();
             let key = m.key();
+            // Resting is an icon, which leaves the row to Dismiss: that ends the session and keeps its word.
             foot = foot.child(
-                self.rpg
-                    .control(
+                crate::ui::icon_only(
+                    self.rpg.control(
                         format!("{id}-rest"),
-                        format!("Rest {name} at the inn"),
+                        "",
                         Skin::PartyAction,
                         cx.listener(move |this, _, window, cx| {
                             this.worktree_menu = None;
                             this.open_inn(rest.clone(), window, cx);
                         }),
-                    )
-                    // Resting is an icon, which leaves the row to Dismiss: that ends the session and keeps its word.
-                    .flex_none()
-                    .w(px(44.))
-                    .min_h(px(32.))
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Rest at the inn").build(w, cx))
-                    .child(div().relative().child(crate::ui::action_icon(crate::ui::ActionIcon::Rest)))
-                    .children(crate::probe::mark(&format!("{id}-rest"))),
+                    ),
+                    crate::ui::ActionIcon::Rest,
+                    format!("Rest {name} at the inn"),
+                )
+                .flex_none()
+                .w(px(44.))
+                .min_h(px(32.))
+                .children(crate::probe::mark(&format!("{id}-rest"))),
             );
             let busy = self.is_busy(&format!("dismiss:{key}"));
             foot = foot.child(

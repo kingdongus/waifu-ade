@@ -1,7 +1,7 @@
 //! The floating windows over the Hub: opening a chat, a panel, a quest or a worktree in one, raising, dragging and closing them, and drawing one.
 use super::{
-    Body, CHAT_BG, CharacterChoice, Content, DIM, EDGE, FloatingWin, GOLD, Main, PANEL, TEXT, TITLE_BG, TITLE_H, UBER, WinDrag, chat,
-    floating, panels, rpg, tabs, ui,
+    Body, CHAT_BG, CharacterChoice, Content, DIM, FloatingWin, GOLD, Main, TEXT, TITLE_BG, TITLE_H, UBER, WinDrag, chat, floating, panels,
+    rpg, tabs, ui,
 };
 use chat::ChatView;
 use companion_chat::colors;
@@ -338,21 +338,7 @@ impl Main {
         let window_label = title.clone();
         let (k_down, k_move, k_fold, k_close, k_resize) = (key.clone(), key.clone(), key.clone(), key.clone(), key.clone());
         let (start_move, start_resize) = (bx, bx);
-        let button = |id: String, label: &'static str| {
-            div()
-                .id(SharedString::from(id))
-                .px(px(9.))
-                .py(px(4.))
-                .text_size(px(crate::tokens::text::BODY))
-                .border_1()
-                .border_color(hex(EDGE))
-                .bg(hex(PANEL))
-                .text_color(hex(GOLD))
-                .cursor_pointer()
-                .hover(|d| d.bg(hex(0x303029)))
-                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .child(label)
-        };
+        let button = |id: String, label: &'static str| crate::controls::flat(id, label);
         let mut title_bar = div()
             .id(SharedString::from(format!("title-{key}")))
             .h(px(title_h))
@@ -446,13 +432,22 @@ impl Main {
                 );
         } else {
             title_bar = title_bar
-                .child(button(format!("fold-{key}"), if folded { "+" } else { "−" }).on_click(cx.listener(move |this, _, _, cx| {
-                    if let Some(w) = this.wins.iter_mut().find(|w| w.key == k_fold) {
-                        w.folded = !w.folded;
-                    }
-                    cx.notify();
-                })))
-                .child(button(format!("close-{key}"), "×").on_click(cx.listener(move |this, _, _, cx| this.close(&k_close, cx))));
+                .child(
+                    crate::controls::hint(
+                        button(format!("fold-{key}"), if folded { "+" } else { "−" }),
+                        if folded { "Unfold" } else { "Fold" },
+                    )
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        if let Some(w) = this.wins.iter_mut().find(|w| w.key == k_fold) {
+                            w.folded = !w.folded;
+                        }
+                        cx.notify();
+                    })),
+                )
+                .child(
+                    crate::controls::hint(button(format!("close-{key}"), "×"), "Close")
+                        .on_click(cx.listener(move |this, _, _, cx| this.close(&k_close, cx))),
+                );
         }
         let (w, h) = (bx.w as f32, if folded { folded_h as f32 } else { bx.h as f32 });
         // A minimized chat in Ubermode keeps what marks it open: the red border, and the droplets,

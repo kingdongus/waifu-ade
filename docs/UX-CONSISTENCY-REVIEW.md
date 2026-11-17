@@ -23,8 +23,14 @@ The findings below describe the app before the work; this says what has been app
   fonts and the error red are named. Left as they were: the Hub's own drawing (`hub/`), which is
   measured against the commit before; sizes computed from a window's scale; and paddings and
   control heights, which step 5 takes with the hand-made controls they belong to.
+- **Step 5, buttons:** applied (`app/crates/companions/src/controls.rs`). The app keeps two looks
+  by the owner's choice: the flat button where the user reads and types (a chat, the tab bar, a
+  floating window's title bar, the Archive, toasts), with one maker, and the stone-framed button
+  of panels, menus and cards, whose three makers share a height and a padding. An icon stands in
+  for a label through one helper on either look. The other clickable boxes are rows, tabs, links
+  and cards, and stay as they are.
 - **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and steps
-  5 to 7.
+  6 and 7.
 
 ## How this was done, and what it cannot say
 

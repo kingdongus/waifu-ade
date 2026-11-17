@@ -337,8 +337,9 @@ impl MenuView {
                 Skin::Completion(self.page.theme(), Surface::Control),
                 cx.listener(move |_, _, _, cx| cx.emit(action.clone())),
             )
-            .px(px(12.))
-            .py(px(10.))
+            .min_h(px(crate::controls::DEFAULT))
+            .px(px(crate::controls::PAD_X))
+            .py(px(crate::controls::PAD_Y))
             .flex()
             .items_center()
             .justify_center()
@@ -350,33 +351,31 @@ impl MenuView {
     fn icon_button(
         &self,
         id: impl Into<SharedString>,
-        icon: &str,
+        icon: crate::ui::ActionIcon,
         label: impl Into<SharedString>,
         skin: Skin,
         action: Action,
         cx: &Context<Self>,
     ) -> Stateful<Div> {
-        let (id, label) = (id.into(), label.into());
-        let (mark, tip) = (crate::probe::mark(&id), label.clone());
-        self.skin
-            .control(
+        let id = id.into();
+        let mark = crate::probe::mark(&id);
+        crate::ui::icon_only(
+            self.skin.control(
                 id,
-                label,
+                "",
                 skin,
                 cx.listener(move |v, _, w, cx| {
                     // The page keeps the keyboard when the button's action takes the button away.
                     v.focus.focus(w, cx);
                     cx.emit(action.clone());
                 }),
-            )
-            .flex_none()
-            .size(px(44.))
-            .flex()
-            .items_center()
-            .justify_center()
-            .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
-            .child(div().relative().child(self.skin.icon(icon)))
-            .children(mark)
+            ),
+            icon,
+            label,
+        )
+        .flex_none()
+        .size(px(crate::controls::DEFAULT + 8.))
+        .children(mark)
     }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {

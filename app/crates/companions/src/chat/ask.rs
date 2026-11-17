@@ -11,18 +11,10 @@ impl ChatView {
     pub(super) fn ask_panel(&self, cid: &str, ch: &Character, m: &Metrics, frame: Frame, cx: &mut Context<Self>) -> Option<AnyElement> {
         let ask = self.ask.as_ref().filter(|a| !self.answered.contains_key(&a.id))?.clone();
         let plate = parse_hex(&ch.plate);
+        // The answer the row leads with wears her colour.
         let btn = |id: &str, label: &str, strong: bool| {
-            div()
-                .id(SharedString::from(id.to_string()))
-                .px(px(12.))
-                .py(px(4.))
-                .border_2()
-                .border_color(if strong { plate } else { hex(colors::DARK) })
-                .bg(if strong { plate } else { hex(colors::FILL) })
-                .text_color(hex(if strong { 0xffffff } else { colors::LIGHT }))
-                .hover(|s| s.border_color(hex(colors::LIGHT)))
-                .cursor_pointer()
-                .child(label.to_string())
+            crate::controls::flat(SharedString::from(id.to_string()), label.to_string())
+                .when(strong, |d| d.border_color(plate).bg(plate).text_color(hex(0xffffff)))
         };
         let mut body = div()
             .flex()

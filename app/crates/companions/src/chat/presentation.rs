@@ -22,29 +22,9 @@ fn awake_sigil(repo: &std::path::Path) -> Option<Arc<gpui::RenderImage>> {
     .clone()
 }
 
+/// A control of the chat: the flat button.
 pub(super) fn control(id: impl Into<SharedString>, label: impl Into<SharedString>) -> Stateful<Div> {
-    let label = label.into();
-    div()
-        .id(id.into())
-        .role(Role::Button)
-        .aria_label(label.clone())
-        .tab_index(0)
-        .flex_none()
-        .min_h(px(34.))
-        .px(px(9.))
-        .py(px(5.))
-        .rounded(px(4.))
-        .border_1()
-        .border_color(hex(0x6a607b))
-        .bg(hex(0x262233))
-        .text_color(hex(0xe9e6f0))
-        .text_size(px(crate::tokens::text::BODY))
-        .font_family(UI_FONT)
-        .cursor_pointer()
-        .hover(|d| d.border_color(hex(0xeee0ad)).bg(hex(0x322d3d)))
-        .focus(|d| d.border_color(hex(0xeee0ad)))
-        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-        .child(label)
+    crate::controls::flat(id, label)
 }
 impl ChatView {
     pub(super) fn sync_local_draft(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -329,9 +309,13 @@ impl ChatView {
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Detach))),
             )
             .child(
-                control("chat-minimize", "−").aria_label("Minimize chat").on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Minimize))),
+                crate::controls::hint(control("chat-minimize", "−").aria_label("Minimize chat"), "Minimize")
+                    .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Minimize))),
             )
-            .child(control("chat-close", "×").aria_label("Close chat").on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Close))));
+            .child(
+                crate::controls::hint(control("chat-close", "×").aria_label("Close chat"), "Close")
+                    .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Close))),
+            );
         div()
             .flex_none()
             .flex()
