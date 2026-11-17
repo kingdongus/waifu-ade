@@ -553,7 +553,9 @@ impl gpui::Render for MenuView {
                         Input::new(&self.input)
                             .appearance(false)
                             .bordered(false)
-                            .prefix(div().text_color(color("textSecondary")).child("Search")),
+                            // The magnifier says what the field is for, as on the Quest Board; words here would
+                            // read as part of the placeholder beside them.
+                            .prefix(div().flex_none().pr(px(4.)).child(self.skin.icon("search_16.png"))),
                     ),
             ),
         );
