@@ -306,13 +306,18 @@ impl Flow {
         }
     }
 }
-/// The work adapter consumes live harness state, never island size or decorative actors. Every
-/// waifu more counts, by less each time, up to `FULL_STREAM` of them on one island.
+/// The work adapter consumes live harness state, never island size or decorative actors. Four
+/// workers saturate it: the pillars' stages are tuned to this.
 pub fn activity(working: usize) -> f64 {
+    (working as f64 / 4.).clamp(0., 1.)
+}
+/// How dense an island's stream to the Beacon is, 0 to 1: every waifu more counts, by less each
+/// time, up to `FULL_STREAM` of them.
+pub fn load(working: usize) -> f64 {
     ((1. + working as f64).ln() / (1. + FULL_STREAM as f64).ln()).clamp(0., 1.)
 }
-/// Packets a second from an island that busy: one every twelve seconds at the least, about one a
-/// second at the most. Four workers send one every two and a half seconds.
+/// Packets a second from an island under that load: one waifu sends one about every six seconds,
+/// four one every two and a half, the busiest island about one a second.
 pub fn release_rate(activity: f64) -> f64 {
     1. / 12. + (1.1 - 1. / 12.) * activity.clamp(0., 1.).powf(1.5)
 }
@@ -336,7 +341,7 @@ mod tests {
             biome: catalogue().keys().nth(id % 14).unwrap().clone(),
             core: Pt { x: 200. + id as f64 * 8., y: -150. },
             depth: -100.,
-            activity: activity(working),
+            activity: load(working),
             visible: true,
             opacity: 1.,
         }
@@ -381,7 +386,7 @@ mod tests {
                 assert!(flow.arrivals.len() <= 2);
                 assert!(flow.envelope(n as f64 / 60.) <= 1.);
                 for packet in &flow.packets {
-                    assert!(flow.packets.iter().filter(|p| p.source == packet.source).count() <= stream(activity(4)));
+                    assert!(flow.packets.iter().filter(|p| p.source == packet.source).count() <= stream(load(4)));
                     assert!(packet.history.len() <= 24);
                     assert!(packet.position.x.is_finite() && packet.position.y.is_finite());
                     served.insert(packet.source.clone());
@@ -456,9 +461,10 @@ mod tests {
         }
         assert!(runs[3].0 > runs[1].0 * 2, "twenty waifus are not four: {runs:?}");
         assert!(runs[0].1 <= 2 && runs[4].1 <= 5 && runs[4].1 > runs[0].1, "{runs:?}");
-        assert!(runs[0].0 >= 10, "one waifu still sends a packet every twelve seconds or so: {runs:?}");
-        assert_eq!((stream(activity(1)), stream(activity(4)), stream(activity(40))), (2, 3, 5));
-        assert_eq!(activity(0), 0.);
+        assert!(runs[0].0 >= 10, "one waifu still sends a packet every six seconds or so: {runs:?}");
+        assert_eq!((stream(load(1)), stream(load(4)), stream(load(40))), (2, 3, 5));
+        assert_eq!(load(0), 0.);
+        assert_eq!((activity(2), activity(4), activity(40)), (0.5, 1., 1.), "the pillars keep their own measure");
     }
     #[test]
     fn arc_length_routes_hit_anchors_and_retarget_without_restarting() {

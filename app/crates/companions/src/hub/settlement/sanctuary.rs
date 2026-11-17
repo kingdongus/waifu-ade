@@ -276,9 +276,7 @@ impl HubView {
                 window.paint_layer(b, |window| {
                     if let Some(beam) = &beam {
                         paint_beam(window, b.origin, beam, viewport.height, seconds, reduced);
-                        if !reduced {
-                            paint_flare(window, b.origin, beam, viewport.height, cam.zoom);
-                        }
+                        paint_flare(window, b.origin, beam, viewport.height, cam.zoom);
                     }
                     // Twelve deterministic, slow edge motes. No simulated emitters
                     // or ever-growing queues; none cross the central clearing.
@@ -336,9 +334,9 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
     const BANDS: usize = 28;
     let flare = f64::from(beam.flare);
     // Its light on the air around the Beacon: three faint discs, widest first.
-    let aura = beam.half_width * 14.;
+    let aura = beam.half_width * skybeam::AURA;
     for (size, strength) in [(1., 0.030), (0.6, 0.035), (0.32, 0.045)] {
-        let r = aura * size * (1. + 0.25 * flare);
+        let r = aura * size * (1. + (skybeam::FLARE_SPREAD - 1.) * flare);
         if beam.foot_y - r < view_height {
             patch(
                 window,
@@ -387,7 +385,7 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
 }
 
 /// A turn of work that ended well: a burst near the top of the beam, kept inside the view so it
-/// shows from wherever the camera is. Reduced motion has the brighter column alone.
+/// shows from wherever the camera is. Reduced motion has no flare (`Shape::flare` is zero).
 fn paint_flare(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, zoom: f64) {
     let flare = f64::from(beam.flare);
     let y = (beam.foot_y - (beam.foot_y - beam.top_y) * 0.8).max(28.);
@@ -399,7 +397,7 @@ fn paint_flare(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam:
     patch(window, origin, 1., [beam.x - r, y - r, r * 2., r * 2.], 0xe3d7a3, 0.55 * flare as f32, true);
     // A glint across it, and one along it.
     let thick = zoom.max(1.);
-    let reach = beam.half_width * 22. * flare;
+    let reach = beam.half_width * skybeam::GLINT * flare;
     patch(window, origin, 1., [beam.x - reach, y - thick / 2., reach * 2., thick], 0xe3d7a3, 0.7 * flare as f32, false);
     patch(window, origin, 1., [beam.x - thick / 2., y - reach * 0.6, thick, reach * 1.2], 0xe3d7a3, 0.7 * flare as f32, false);
 }

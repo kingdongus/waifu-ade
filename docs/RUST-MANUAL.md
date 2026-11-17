@@ -132,8 +132,8 @@ Working project islands send cosmetic, biome-tinted packets to the Hearth Beacon
 The Workshop toggle controls this separately from idle illumination; reduced motion
 hides gathering, travel and reception. No arrivals alter quests, rewards or progress.
 Actual working waifus drive a smoothed activity signal that keeps rising with every
-waifu more (32 on one island saturate it). A visible island sends one packet every
-twelve seconds with one waifu at work, one every two and a half with four, and about
+waifu more (32 on one island saturate it). A visible island sends one packet about every
+six seconds with one waifu at work, one every two and a half with four, and about
 one a second at its busiest; two to five of its packets fly at once, at most 18 over
 all islands. A busier island's packets are larger and brighter. Pauses discard timing debt.
 Sources gather for 0.55 seconds, follow stable world-space curves for 2–5 seconds,

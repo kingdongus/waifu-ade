@@ -145,7 +145,9 @@ impl HubView {
             // The beam over it lights the Hearth as far and as brightly as the party is busy, with no cap,
             // and more for the moment a turn of work ends well.
             let beam = self.hearth.beam.level();
-            let flare = f64::from(self.hearth.beam.flaring(now as f64 / 1000.));
+            // No flare where there is none to see: under reduced motion, or with the beam gone.
+            let flare =
+                if self.settings.reduced_motion { 0. } else { f64::from(self.hearth.beam.flaring(now as f64 / 1000.)) * beam.min(1.) };
             beacon.radius *= 1. + 0.25 * frame.intensity + 0.18 * beam;
             beacon.depth_scale = 0.5;
             beacon.intensity *= (1. + 0.46 * frame.intensity + 0.22 * beam + pulse * 0.4 + flare * 0.5) as f32;

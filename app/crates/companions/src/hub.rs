@@ -708,6 +708,7 @@ impl HubView {
             self.spires.activity.clear();
             self.combat.model.baseline(epoch_ms() as u64);
             self.hearth.energy.reset_visuals();
+            self.hearth.beam.clear_flares();
         }
         // Without the core the real members stay as they were; the debug islands still follow
         // what the Workshop set.

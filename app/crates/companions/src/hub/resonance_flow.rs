@@ -116,7 +116,7 @@ impl HubView {
                     biome: biome.clone(),
                     core,
                     depth: island.y,
-                    activity: flow::activity(working),
+                    activity: flow::load(working),
                     visible: screen.x >= 0. && screen.y >= 0. && screen.x <= self.viewport.width && screen.y <= self.viewport.height,
                     opacity: 1.,
                 });
@@ -310,7 +310,8 @@ impl HubView {
         let mut stamp = |image: &RgbaImage, at: Pt, scale: f64, tint: u32, alpha: f32, depth: f64, owner: &str| {
             let extent = image.width() as f64 * scale;
             let count = (extent / pixel).round().max(1.) as u32;
-            let near = around(at, extent, depth, owner);
+            // Its samples lie within half its extent of `at`, and a single one up to a pixel off.
+            let near = around(at, extent / 2. + pixel, depth, owner);
             for y in 0..count {
                 for x in 0..count {
                     let sx = (((x as f64 + 0.5) / count as f64) * image.width() as f64) as u32;

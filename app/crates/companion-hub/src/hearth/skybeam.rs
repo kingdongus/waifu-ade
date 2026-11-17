@@ -9,7 +9,7 @@ pub const MAX_PULSES: usize = 6;
 pub const PULSE_SECONDS: f64 = 1.6;
 /// How long the beam flares when a turn of work ends well, and how many flares it keeps.
 pub const FLARE_SECONDS: f64 = 1.1;
-pub const MAX_FLARES: usize = 4;
+pub const MAX_FLARES: usize = super::Energy::LIMIT;
 /// The beam grows faster than it fades, as the Beacon does.
 const RISE_SECONDS: f64 = 1.2;
 const FALL_SECONDS: f64 = 2.2;
@@ -85,6 +85,11 @@ impl SkyBeam {
         self.flared += 1;
     }
 
+    /// The wisps the flares wait for are gone (the core went down): so are the flares.
+    pub fn clear_flares(&mut self) {
+        self.flares.clear();
+    }
+
     /// How strongly the beam flares at `now`, 0 to 1.
     pub fn flaring(&self, now: f64) -> f32 {
         self.flares
@@ -130,9 +135,9 @@ impl SkyBeam {
         let foot = camera.world_point(core);
         let half_width = ((1.2 + 3.0 * p) * camera.zoom).max(1.0);
         let top_y = foot.y - (380.0 + 240.0 * p) * camera.zoom;
-        // As wide as its halo gets (at the top, on a pulse), and as low as the bloom at its foot.
-        let reach = half_width * HALO * TOP_SPREAD * PULSE_SPREAD;
-        if foot.y + half_width * BLOOM <= 0.0 || top_y >= view.height || foot.x + reach < 0.0 || foot.x - reach > view.width {
+        // As far as anything of it reaches: the glint of a flare sideways, the aura below the core.
+        let reach = half_width * GLINT;
+        if foot.y + half_width * AURA * FLARE_SPREAD <= 0.0 || top_y >= view.height || foot.x + reach < 0.0 || foot.x - reach > view.width {
             return None;
         }
         let pulses = if reduced {
@@ -145,7 +150,8 @@ impl SkyBeam {
                 .map(|t| (1.0 - (1.0 - t) * (1.0 - t)) as f32)
                 .collect()
         };
-        Some(Shape { x: foot.x, foot_y: foot.y, top_y, half_width, alpha: alpha as f32, pulses, flare: self.flaring(now) })
+        let flare = if reduced { 0.0 } else { self.flaring(now) };
+        Some(Shape { x: foot.x, foot_y: foot.y, top_y, half_width, alpha: alpha as f32, pulses, flare })
     }
 }
 
@@ -154,8 +160,12 @@ pub const HALO: f64 = 3.2;
 /// How much wider the beam is at its top than at the core, and where a pulse passes.
 pub const TOP_SPREAD: f64 = 1.6;
 pub const PULSE_SPREAD: f64 = 1.5;
-/// The radius of the bloom at the core, in body half-widths.
+/// The radius of the bloom at the core, in body half-widths; of the aura around it, which a flare
+/// widens by `FLARE_SPREAD`; and how far a flare's glint reaches to each side.
 pub const BLOOM: f64 = 2.6;
+pub const AURA: f64 = 14.0;
+pub const FLARE_SPREAD: f64 = 1.25;
+pub const GLINT: f64 = 22.0;
 /// The longest a flare waits for its wisp; one announced for later than that is a clock set back.
 const FLARE_WAIT: f64 = 5.0;
 /// A pause in updates longer than this is a Hub that was not shown.
@@ -238,6 +248,9 @@ mod tests {
             b.flare(f64::from(i));
         }
         assert_eq!(b.flares.len(), MAX_FLARES);
+        assert_eq!(b.shape(CORE, 9.5, CAMERA, VIEW, true).unwrap().flare, 0.0, "reduced motion has no flare");
+        b.clear_flares();
+        assert!(b.flaring(9.5) == 0.0 && !b.moving(9.5));
         let mut skewed = beam(3);
         skewed.flare(500.0);
         skewed.update(Some(3), 10.0, false);
@@ -254,10 +267,10 @@ mod tests {
         let below = Camera { x: -500.0, y: -1000.0, zoom: 1.0 };
         assert!(beam(6).shape(CORE, 0.0, below, VIEW, false).is_some());
         // Above it, or off to a side: nothing to draw.
-        assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: -500.0, y: 50.0, zoom: 1.0 }, VIEW, false), None);
+        assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: -500.0, y: 200.0, zoom: 1.0 }, VIEW, false), None);
         // Just past an edge, its bloom and its wider top are still in view.
         assert!(beam(6).shape(CORE, 0.0, Camera { x: -500.0, y: 5.0, zoom: 1.0 }, VIEW, false).is_some());
-        assert!(beam(6).shape(CORE, 0.0, Camera { x: 30.0, y: -700.0, zoom: 1.0 }, VIEW, false).is_some());
+        assert!(beam(6).shape(CORE, 0.0, Camera { x: 100.0, y: -700.0, zoom: 1.0 }, VIEW, false).is_some());
         assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: 500.0, y: -700.0, zoom: 1.0 }, VIEW, false), None);
     }
 }
