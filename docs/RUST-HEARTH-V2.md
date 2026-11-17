@@ -87,8 +87,9 @@ A column of light stands on the Beacon's core while anyone works
 (`hearth::skybeam`). Its strength is `ln(1 + busy)` of the same deduplicated
 count as the Beacon's, with no cap: nothing at zero, a thread for one or two,
 and wider, taller and brighter for each waifu more. It eases to a new count as
-the Beacon does (1.2 s up, 2.2 s down), holds while the core is down, and is
-shown at once at start. Each arrival of the resonance flow at the Beacon runs up
+the Beacon does (1.2 s up, 2.2 s down) and holds while the core is down. The
+first known count, and the count after the Hub was not shown for a while, is
+taken at once. Each arrival of the resonance flow at the Beacon runs up
 it as a pulse (1.6 s, at most six at a time).
 
 It is drawn over the field as 28 stacked bands in four widths (halo, glow, body

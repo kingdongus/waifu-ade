@@ -51,6 +51,10 @@ impl SkyBeam {
             }
             self.started = true;
         }
+        // A long gap (the Hub was hidden) is not eased across: what is true now is shown.
+        if now - self.last > GAP_SECONDS {
+            self.power = self.target;
+        }
         let dt = (now - self.last).clamp(0.0, 0.25);
         self.last = now;
         let tau = if self.target > self.power { RISE_SECONDS } else { FALL_SECONDS };
@@ -58,7 +62,8 @@ impl SkyBeam {
         if (self.target - self.power).abs() < 0.001 {
             self.power = self.target;
         }
-        self.pulses.retain(|born| now - born < PULSE_SECONDS);
+        // Also a pulse from the future, after the clock was set back.
+        self.pulses.retain(|born| (0.0..PULSE_SECONDS).contains(&(now - born)));
     }
 
     /// Something reached the Beacon at `now`: a pulse runs up the beam, if there is one.
@@ -79,7 +84,7 @@ impl SkyBeam {
 
     /// Whether the beam still changes by itself: easing to its strength, or a pulse on its way.
     pub fn moving(&self, now: f64) -> bool {
-        self.power != self.target || self.pulses.iter().any(|born| now - born < PULSE_SECONDS)
+        self.power != self.target || self.pulses.iter().any(|born| (0.0..PULSE_SECONDS).contains(&(now - born)))
     }
 
     /// The beam as the camera sees it, or nothing: nobody works, or it is out of view. It stands
@@ -94,8 +99,9 @@ impl SkyBeam {
         let foot = camera.world_point(core);
         let half_width = ((1.2 + 3.0 * p) * camera.zoom).max(1.0);
         let top_y = foot.y - (380.0 + 240.0 * p) * camera.zoom;
-        let reach = half_width * HALO;
-        if foot.y <= 0.0 || top_y >= view.height || foot.x + reach < 0.0 || foot.x - reach > view.width {
+        // As wide as its halo gets (at the top, on a pulse), and as low as the bloom at its foot.
+        let reach = half_width * HALO * TOP_SPREAD * PULSE_SPREAD;
+        if foot.y + half_width * BLOOM <= 0.0 || top_y >= view.height || foot.x + reach < 0.0 || foot.x - reach > view.width {
             return None;
         }
         let pulses = if reduced {
@@ -114,6 +120,13 @@ impl SkyBeam {
 
 /// How much wider than the body the halo around it is.
 pub const HALO: f64 = 3.2;
+/// How much wider the beam is at its top than at the core, and where a pulse passes.
+pub const TOP_SPREAD: f64 = 1.6;
+pub const PULSE_SPREAD: f64 = 1.5;
+/// The radius of the bloom at the core, in body half-widths.
+pub const BLOOM: f64 = 2.6;
+/// A pause in updates longer than this is a Hub that was not shown.
+const GAP_SECONDS: f64 = 2.0;
 
 #[cfg(test)]
 mod tests {
@@ -153,6 +166,9 @@ mod tests {
         assert!(!b.moving(30.0));
         b.update(Some(0), 30.0, true);
         assert_eq!(b.level(), 0.0, "reduced motion takes the new strength at once");
+        let mut hidden = beam(12);
+        hidden.update(Some(0), 3600.0, false);
+        assert_eq!(hidden.level(), 0.0, "a Hub shown again after an hour does not replay the fade");
     }
 
     #[test]
@@ -167,6 +183,9 @@ mod tests {
         assert!(b.shape(CORE, 1.0, CAMERA, VIEW, true).unwrap().pulses.is_empty(), "reduced motion: the column alone");
         b.update(Some(5), 0.9 + PULSE_SECONDS + 0.01, false);
         assert!(b.shape(CORE, 3.0, CAMERA, VIEW, false).unwrap().pulses.is_empty());
+        let mut early = beam(5);
+        early.pulse(100.0);
+        assert!(!early.moving(40.0), "a pulse from after a clock set back does not keep the Hub drawing");
         let mut idle = beam(0);
         idle.pulse(0.0);
         assert!(!idle.moving(0.1), "no beam, no pulse");
@@ -183,6 +202,9 @@ mod tests {
         assert!(beam(6).shape(CORE, 0.0, below, VIEW, false).is_some());
         // Above it, or off to a side: nothing to draw.
         assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: -500.0, y: 50.0, zoom: 1.0 }, VIEW, false), None);
+        // Just past an edge, its bloom and its wider top are still in view.
+        assert!(beam(6).shape(CORE, 0.0, Camera { x: -500.0, y: 5.0, zoom: 1.0 }, VIEW, false).is_some());
+        assert!(beam(6).shape(CORE, 0.0, Camera { x: 30.0, y: -700.0, zoom: 1.0 }, VIEW, false).is_some());
         assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: 500.0, y: -700.0, zoom: 1.0 }, VIEW, false), None);
     }
 }

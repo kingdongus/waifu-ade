@@ -265,10 +265,11 @@ impl HubView {
         let viewport = self.viewport;
         let now = epoch_ms() as u64;
         let reduced = self.settings.reduced_motion;
-        let wisps = self.hearth.energy.wisps(self.hearth.shaft(now), now, cam, viewport, reduced);
+        let shaft = self.hearth.shaft(now);
+        let wisps = self.hearth.energy.wisps(shaft, now, cam, viewport, reduced);
         let seconds = self.started.elapsed().as_secs_f64();
         let visible = self.hearth_visible();
-        let beam = self.hearth.beam.shape(self.hearth.shaft(now).foot, now as f64 / 1000., cam, viewport, reduced);
+        let beam = self.hearth.beam.shape(shaft.foot, now as f64 / 1000., cam, viewport, reduced);
         canvas(
             |_, _, _| (),
             move |b: Bounds<Pixels>, _, window, _| {
@@ -331,7 +332,7 @@ impl HubView {
 fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, seconds: f64, reduced: bool) {
     const BANDS: usize = 28;
     // Where it leaves the core: a small bloom, so the column reads as coming from the Beacon.
-    let bloom = beam.half_width * 2.6;
+    let bloom = beam.half_width * skybeam::BLOOM;
     if beam.foot_y - bloom < view_height {
         patch(window, origin, 1., [beam.x - bloom, beam.foot_y - bloom, bloom * 2., bloom * 2.], 0x70b7ad, beam.alpha * 0.22, true);
     }
@@ -349,16 +350,18 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
             beam.pulses.iter().map(|at| (1. - (t - f64::from(*at)).abs() / 0.09).max(0.) * (1. - f64::from(*at)).sqrt()).fold(0., f64::max);
         let fade = (1. - t).powf(1.5) * shimmer;
         let alpha = f64::from(beam.alpha);
-        let half = beam.half_width * (1. + 0.6 * t) * (1. + 0.5 * pulse);
+        // A pulse is light in the beam: no brighter than the beam it runs up.
+        let glow = pulse * alpha;
+        let half = beam.half_width * (1. + (skybeam::TOP_SPREAD - 1.) * t) * (1. + (skybeam::PULSE_SPREAD - 1.) * pulse);
         let mut layer = |half: f64, colour: u32, a: f64| {
             if a > 0.004 {
                 patch(window, origin, 1., [beam.x - half, top, half * 2., bottom - top], colour, a.min(1.) as f32, false);
             }
         };
-        layer(half * skybeam::HALO, 0x70b7ad, alpha * fade * 0.11 + pulse * 0.06);
-        layer(half * 1.8, 0x70b7ad, alpha * fade * 0.16 + pulse * 0.10);
-        layer(half, 0x70b7ad, alpha * fade * 0.38 + pulse * 0.22);
-        layer((half * 0.4).max(0.5), 0xe3d7a3, alpha * fade * 0.75 + pulse * 0.45);
+        layer(half * skybeam::HALO, 0x70b7ad, alpha * fade * 0.11 + glow * 0.06);
+        layer(half * 1.8, 0x70b7ad, alpha * fade * 0.16 + glow * 0.10);
+        layer(half, 0x70b7ad, alpha * fade * 0.38 + glow * 0.25);
+        layer((half * 0.4).max(0.5), 0xe3d7a3, alpha * fade * 0.75 + glow * 0.55);
     }
 }
 
