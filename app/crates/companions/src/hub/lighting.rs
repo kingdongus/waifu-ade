@@ -144,9 +144,13 @@ impl HubView {
             // The beam over it lights the Hearth as far and as brightly as the party is busy, with no cap,
             // and more for the moment a turn of work ends well.
             let beam = self.hearth.beam.level();
-            // In Ubermode the beam is red, and so is the Beacon's light as far as the beam makes it.
-            let uber = self.uber_fx.state.gain(self.settings.reduced_motion) * (beam / 2.).min(1.);
-            beacon.colour = model::light_tint(&format!("#{:06X}", hearth::skybeam::tint(uber).body));
+            // In Ubermode the beam is red, and so is the light it casts; with no beam the Beacon's light stays its own.
+            let uber = self.uber_gain() * (beam * 2.).min(1.);
+            beacon.colour = if uber > 0. {
+                model::light_tint(&format!("#{:06X}", hearth::skybeam::tint(uber).body))
+            } else {
+                model::light_tint("#70B7AD")
+            };
             // No flare where there is none to see: under reduced motion, or with the beam gone.
             let flare =
                 if self.settings.reduced_motion { 0. } else { f64::from(self.hearth.beam.flaring(now as f64 / 1000.)) * beam.min(1.) };

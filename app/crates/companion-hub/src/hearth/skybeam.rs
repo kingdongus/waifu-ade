@@ -166,7 +166,7 @@ pub struct Tint {
 /// Ubermode's own effects, with a pale rose core.
 pub fn tint(uber: f64) -> Tint {
     let mix = |from: u32, to: u32| {
-        let t = uber.clamp(0.0, 1.0);
+        let t = if uber.is_finite() { uber.clamp(0.0, 1.0) } else { 0.0 };
         (0..3).fold(0, |colour, i| {
             let shift = 16 - 8 * i;
             let (a, b) = (f64::from((from >> shift) & 0xff), f64::from((to >> shift) & 0xff));
@@ -283,6 +283,7 @@ mod tests {
         assert_eq!(tint(0.0), Tint { body: 0x70b7ad, core: 0xe3d7a3 });
         assert_eq!(tint(1.0), Tint { body: 0xd84659, core: 0xffcfc8 });
         assert_eq!(tint(7.0), tint(1.0));
+        assert_eq!(tint(f64::NAN), tint(0.0), "no gain to go by is no Ubermode");
         let half = tint(0.5);
         assert!((half.body >> 16) > 0x70 && (half.body >> 16) < 0xd8, "{:06x}", half.body);
     }

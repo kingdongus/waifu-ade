@@ -47,6 +47,11 @@ impl HubView {
         layer.into_any_element()
     }
 
+    /// How far Ubermode has taken hold, 0 to 1: what the beam's colour and the colour of its light go by.
+    pub(in crate::hub) fn uber_gain(&self) -> f64 {
+        self.uber_fx.state.gain(self.settings.reduced_motion)
+    }
+
     /// Where and how brightly the Beacon stands now: what its drawing and `beacon_look` both start from.
     fn beacon_pose(&self, now: u64) -> BeaconPose {
         let frame = self.hearth.growth.frame(now, &self.hearth.growth_art.growth);
@@ -269,8 +274,8 @@ impl HubView {
         let wisps = self.hearth.energy.wisps(shaft, now, cam, viewport, reduced);
         let seconds = self.started.elapsed().as_secs_f64();
         let visible = self.hearth_visible();
-        // Red while anyone is in Ubermode, as its own effects are.
-        let tint = skybeam::tint(self.uber_fx.state.gain(reduced));
+        // Red while anyone is in Ubermode, as its own effects are: the beam, and the wisps and sparks that feed it.
+        let tint = skybeam::tint(self.uber_gain());
         let beam = self.hearth.beam.shape(shaft.foot, now as f64 / 1000., cam, viewport, reduced);
         canvas(
             |_, _, _| (),
@@ -296,7 +301,7 @@ impl HubView {
                             b.origin,
                             1.,
                             [spark.at.x, spark.at.y, 2., 2.],
-                            if spark.hot { 0xe3d7a3 } else { 0x70b7ad },
+                            if spark.hot { tint.core } else { tint.body },
                             spark.alpha * 0.65,
                             false,
                         );
@@ -317,9 +322,9 @@ impl HubView {
                             b.origin,
                             1.,
                         ) {
-                            window.paint_path(p, rgba(0x70b7ad, beam.alpha * 0.7));
+                            window.paint_path(p, rgba(tint.body, beam.alpha * 0.7));
                         }
-                        patch(window, b.origin, 1., [beam.head.x - 1., beam.head.y - 1., 2., 2.], 0xe3d7a3, beam.alpha, false);
+                        patch(window, b.origin, 1., [beam.head.x - 1., beam.head.y - 1., 2., 2.], tint.core, beam.alpha, false);
                     }
                 });
             },
