@@ -209,6 +209,8 @@ CASES["wayfinder"] = dict(count=6, palette='query="mina"', args=["--press","cmd-
 CASES["wayfinder-small"] = dict(count=3, palette='query=""', args=["--press","cmd-k","--window","600x620"])
 CASES["wayfinder-open-chat"] = dict(count=3, palette="closed", args=["--press","cmd-k m i n a enter"], window="chat:tH0")
 CASES["wayfinder-arrows"] = dict(count=3, palette="closed", args=["--press","cmd-k down down enter"], window="panel:quests")
+# A prompt was sent and no reply has come: the row under it says so, with its words in a wave and an emitter round the portrait.
+CASES["chat-thinking"] = dict(count=1, idle=True, expected=0, accept_send=True, args=["--terminal","tH0","--type","What is in this folder?","--send"], window="chat:tH0", stdout_expect=["thinking=true"])
 CASES["wayfinder-escape"] = dict(count=3, palette="closed", args=["--terminal","tH0","--type","Keep my unsent draft","--press","cmd-k escape"], window="chat:tH0")
 CASES["wayfinder-tab"] = dict(count=3, palette='query=""', args=["--terminal","tH0","--tab","chat","--press","cmd-k"])
 CASES["chat-vitals-hover"] = dict(count=1,vitals="current",args=["--terminal","tH0","--click-at","120,188"],resources="health: Some(0.0), mana: Some(14.0)")
@@ -894,6 +896,9 @@ def serve(listener, spec, errors):
                         assert not params.get("argv") and not params.get("line") and not params.get("labels"), params
                         shell = dict(address="tShell",cwd=str(expected),created_ms=42,state="live",cols=80,rows=24,labels={})
                         frame(0,{"jsonrpc":"2.0","id":msg["id"],"result":shell})
+                    elif spec.get("accept_send") and msg["method"] == "terminal.send":
+                        # The prompt is taken and nothing answers: the chat waits for a reply.
+                        frame(0,{"jsonrpc":"2.0","id":msg["id"],"result":{}})
                     elif spec.get("plain_terminal") and msg["method"] == "terminal.attach":
                         assert shell and msg["params"]["terminal"] == "tShell"
                         assert msg["params"]["observe"] is False

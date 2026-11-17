@@ -298,9 +298,25 @@ impl ChatView {
                 None => el.into_any_element(),
             }
         };
+        // While a reply is due and she is working, the row moves: its words in a wave, and an emitter round
+        // her portrait. Still for a chat nobody watches and wherever motion is reduced.
+        let thinking = (temporary && face == Face::Working && self.watched && !self.reduced_motion && !cx.reduce_motion())
+            .then_some(self.tick_n as f64 * defaults::TICK_MS);
         let mut body = div().flex().flex_col().w_full();
-        for (n, l) in lines.iter().enumerate() {
-            body = body.child(self.line(l, n, &it, m, &seg, &color_of, &mut letter, cx));
+        if let Some(t) = thinking {
+            let words: String = lines.iter().flat_map(|l| l.segs.iter()).map(|sg| sg.s.as_str()).collect::<String>().replace('*', "");
+            body = body.child(
+                div().h(px(lines.first().map_or(24., |l| l.h) as f32)).flex().items_center().text_color(hex(colors::DIM)).children(
+                    words.chars().enumerate().map(|(i, c)| {
+                        let l = fx::letter("wave", i, Some(t), size);
+                        div().flex_none().relative().top(px(l.dy as f32)).whitespace_nowrap().child(c.to_string())
+                    }),
+                ),
+            );
+        } else {
+            for (n, l) in lines.iter().enumerate() {
+                body = body.child(self.line(l, n, &it, m, &seg, &color_of, &mut letter, cx));
+            }
         }
         let live = temporary || self.latest_id.as_deref() == Some(&r.item);
         let portrait = self.bordered_portrait(
@@ -335,7 +351,31 @@ impl ChatView {
                     .flex()
                     .items_start()
                     .gap(px(if self.size.0 > 720. { 18. } else { 12. }))
-                    .child(div().flex_none().size(px(m.side as f32)).child(portrait))
+                    .child(div().relative().flex_none().size(px(m.side as f32)).child(portrait).children(thinking.map(|t| {
+                        let (side, plate) = (m.side, parse_hex(&ch.plate));
+                        let light = parse_hex(&plate_light);
+                        // Painted in one canvas that reaches a little past the portrait, where the motes drift.
+                        gpui::canvas(
+                            |_, _, _| (),
+                            move |b: gpui::Bounds<gpui::Pixels>, _, window, _| {
+                                let reach = companion_chat::thinking::REACH as f32;
+                                for mote in companion_chat::thinking::motes(t, side) {
+                                    let mut color = if mote.head { light } else { plate };
+                                    color.a = mote.alpha as f32;
+                                    let half = (mote.size / 2.) as f32;
+                                    let at = gpui::point(
+                                        b.origin.x + px(reach + mote.x as f32 - half),
+                                        b.origin.y + px(reach + mote.y as f32 - half),
+                                    );
+                                    window.paint_quad(gpui::fill(gpui::Bounds::new(at, gpui::size(px(half * 2.), px(half * 2.))), color));
+                                }
+                            },
+                        )
+                        .absolute()
+                        .top(px(-companion_chat::thinking::REACH as f32))
+                        .left(px(-companion_chat::thinking::REACH as f32))
+                        .size(px((m.side + 2. * companion_chat::thinking::REACH) as f32))
+                    })))
                     .child(text),
             )
             .into_any_element()
@@ -560,16 +600,6 @@ impl ChatView {
         let mut el = div().relative().w(px(side)).h(px(side)).child(portrait(&self.repo, cid, state, side, false));
         if let Some(o) = overlay {
             el = el.child(div().absolute().top_0().left_0().child(portrait(&self.repo, cid, o, side, false)));
-        }
-        if animate && face == Face::Working {
-            let size = (side * 0.12).clamp(12.0, 22.0);
-            let t = (self.tick_n as f32) * defaults::TICK_MS as f32;
-            el = el.child(div().absolute().left(px(3.)).top(px(3.)).children((0..3).map(|i| {
-                let period = 850.0 + i as f32 * 180.0;
-                let phase = (t % period) / period;
-                let bob = (phase * std::f32::consts::TAU).sin() * 2.5;
-                div().absolute().left_0().top(px(i as f32 * size + bob)).text_size(px(size)).text_color(parse_hex(&ch.plate)).child("♥")
-            })));
         }
         el.into_any_element()
     }

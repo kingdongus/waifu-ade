@@ -192,6 +192,8 @@ pub struct ChatView {
     visible_rows: usize,
     /// Messages from other waifus laid out with their sender's face beside them, and all such messages (self-test).
     sender_faces: (usize, usize),
+    /// The row that says a reply is due is shown, and she is working on it (the self-test's report).
+    thinking_row: bool,
     watched: bool,
     /// Its window is minimized: this view draws only the droplets under the bar, and those only
     /// in Ubermode and while `dripping_minimized` (the Hub is in view).
@@ -329,6 +331,7 @@ impl ChatView {
             selection_lines: vec![],
             visible_rows: 0,
             sender_faces: (0, 0),
+            thinking_row: false,
             watched: true,
             minimized: false,
             dripping_minimized: false,
