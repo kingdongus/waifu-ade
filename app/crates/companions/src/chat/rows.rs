@@ -336,9 +336,9 @@ impl ChatView {
         let portrait = self.bordered_portrait(
             if it.character.is_empty() { cid } else { &it.character },
             ch,
-            if live { face } else { Face::Idle },
+            if newest { face } else { Face::Idle },
             m.side as f32,
-            live && !cx.reduce_motion(),
+            newest && !cx.reduce_motion(),
         );
         let text = div()
             .flex_none()

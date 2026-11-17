@@ -441,7 +441,7 @@ Everything below is committed on `rust-client`.
   spawn/add/dismiss, `src/cast.ts`, `src/workspace-admin.ts` and the observer to Rust is the
   remaining phase-6 work; the UI side is done and would not change.
 - `waifu install` must be run once for the `companion-spawn` helper; until then "Add project" uses the fallback.
-- More tab shortcuts (⌘1…9, ⌘W) and reordering by drag; ⌥←/⌥→ exist.
+- More tab shortcuts (⌘1…9, ⌘W) and reordering by drag; ⌃⇥ / ⌃⇧⇥ and ⌘⇧] / ⌘⇧[ exist.
 - Keyboard focus and tab stops in the panels (the mod's `track_focus`/`tab_stop`), the Esc that drops a
   held sprite, Enter in the rename field (the Save button works).
 - Toasts: the mod raises Herdr toasts for failed removals and spawns; here the notice stays in the panel.
