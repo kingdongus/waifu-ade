@@ -24,7 +24,7 @@ Clone, install the CLI and build the app (private-repository access is currently
 ```sh
 git clone https://github.com/kingdongus/herdr-companions.git
 cd herdr-companions
-./install.sh                          # the waifu CLI and the helpers the app calls
+./install.sh                          # the waifu CLI, the helpers the app calls, and the legacy mod into Herdr's folder
 cd app
 cargo build --release -p companions   # the first build takes several minutes
 ./target/release/waifu-ade
@@ -39,11 +39,11 @@ arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the s
 (`codex` and `opencode` too).
 
 Click a waifu in the Hub to chat. Closing a chat leaves its agent running;
-dismiss the companion to stop it. These are real agents: review permissions and
+dismiss the waifu to stop it. These are real agents: review permissions and
 changes as usual. Installation adds a Claude usage-status dispatcher, preserving
 your existing status-line command. See [the guide](GUIDE.md) for retained data
 and uninstall details.
 
 To update, run `git pull` and `./install.sh` from the checkout, build the app again and restart it. Run `waifu doctor`
-for setup diagnostics, `waifu ls` for active companions, and `waifu roster` for
+for setup diagnostics, `waifu ls` for active waifus, and `waifu roster` for
 the full cast.

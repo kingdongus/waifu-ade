@@ -26,8 +26,10 @@ A case is a dict of options. The ones most cases use:
   saved_settings  settings the run must have written
   until           end the run as soon as the report holds these
 The rest set up one fixture each (quests, memories, Key Items, combat, weather, lighting) and are
-read with `spec.get("name")` in `serve` and `run`: search for the name. An option no code reads
-is refused at start, so a misspelt one cannot quietly do nothing.
+read with `spec.get("name")` in `serve` and `run`: search for the name. When this file is run,
+an option of a case here that no code reads is refused, so a misspelt one cannot quietly do
+nothing. Several cases still click content by pixel after a named click; a case whose expected
+state is also its starting state (bestiary-reset-cancel) can pass with those clicks missing.
 """
 import argparse
 import json
@@ -1737,7 +1739,7 @@ if __name__ == "__main__":
     options = parser.parse_args()
     # Every option a case sets is one this file reads somewhere.
     source = Path(__file__).read_text()
-    read = set(re.findall(r'spec(?:\.get|\.pop)?[\[(]"(\w+)"', source))
+    read = set(re.findall(r"""spec(?:\.get|\.pop)?[\[(]["'](\w+)["']""", source)) | set(re.findall(r"""["'](\w+)["'] (?:not )?in spec\b""", source))
     unread = {(name, key) for name, spec in CASES.items() for key in spec if key not in read}
     assert not unread, f"Options no code reads: {sorted(unread)[:10]}"
     if options.list:

@@ -15,7 +15,7 @@ export ZIG=/path/to/zig        # if zig is not on PATH
 cargo build --release -p companions                      # the app: target/release/waifu-ade
 cargo build --release -p companions --features selftest  # the same, able to drive itself and take screenshots
 cargo test --release --workspace
-cargo clippy --release --workspace --all-targets         # must print no warnings
+cargo clippy --release --workspace --all-targets -- -D warnings   # also with --features selftest
 cargo fmt --all
 ```
 
@@ -40,18 +40,24 @@ a small example of the pattern, with its drawing in `companions/src/hub/settleme
 
 | File | What it is |
 |---|---|
-| `main.rs` | `Main`: the window, its tabs, floating windows, toasts, and everything views ask it to do |
-| `hub.rs`, `hub/` | `HubView`: the world. `hub/` has one file per layer or concern (see below) |
-| `chat.rs`, `chat/` | `ChatView`: one waifu's chat |
-| `menus.rs` | `MenuView`: the Quest Board, Dispatch Hall, Library and Workshop pages |
-| `panels.rs` | What `Main` does for the bottom bar's panels: Party, quests, settings, worktree editing |
+| `main.rs` | `Main`: the window's state, its construction and refreshes, and `fn main` |
+| `startup.rs`, `windows.rs`, `popups.rs`, `main_render.rs` | The rest of `Main`: command-line flags, theme and fonts; the floating windows; small anchored menus; the window as drawn |
+| `tabs.rs`, `chrome.rs`, `toolbar.rs`, `menu_dock.rs`, `floating.rs`, `palette.rs` | The tab bar, the bottom bar and its motion, a floating window's frame, the command palette |
+| `hub.rs`, `hub/` | `HubView`: the world. `hub.rs` has its state, construction and tick; `hub/` has one file per layer or concern (see below) |
+| `chat.rs`, `chat/` | `ChatView`: one waifu's chat. `chat/` has `rows`, `composer`, `selection`, `ask`, `frame`, `scroll`, `session`, `presentation`, `effects` |
+| `menus.rs`, `menus/` | `MenuView`: the pages' shared state, rail and frame; `menus/` has one file per page (`board`, `dispatch`, `library`, `workshop`) and `actions` (what `Main` does when a page asks) |
+| `panels.rs`, `panels/` | What `Main` does for the bottom bar's panels: `panels/` has `quests`, `party`, `projects`, `worktree` |
+| `awake.rs` | Keeping the Mac awake in Ubermode |
 | `journal.rs`, `hall.rs`, `waifudex.rs`, `bestiary.rs`, `archive.rs`, `inventory*.rs`, `memories.rs`, `inn.rs` | One panel each |
 | `terminal.rs` | A session's terminal |
 | `rpg.rs`, `ui.rs`, `party_cards.rs`, `card_effects.rs`, `vitals.rs` | Shared drawing: the RPG chrome, frames, cards, HP and MP |
 | `core.rs`, `helpers.rs`, `inbox.rs`, `poll.rs`, `quest_watch.rs`, `view_session.rs` | Reading from herdr-core and the state directory; the write path through helpers |
 | `selftest.rs`, `probe.rs` | The self-test: command-line flags that drive the window, and named elements a check can click |
 
-In `hub/`: `clock` (when the world steps), `shape` and `placement` (layout), `scenery`,
+In `hub/`: `render` (the frame and its input), `field` (the islands, clearings and waifus as
+drawn), `pills` (project titles and worktree pills), `camera`, `diagnostics` (the self-test's
+report), `navigation` (where a waifu may walk), `reports` (what the state directory says about
+the waifus), `clock` (when the world steps), `shape` and `placement` (layout), `scenery`,
 `landscape`, `satellite` (islands and their terrain), `sprites`, `gestures`, `following`
 (waifus and the pointer), `weather`, `sky`, `atmosphere`, `lighting`, `idle_illumination`
 (the air and the light), `combat`, `resonance`, `resonance_flow`, `lifecycle`, `ambient`, `uber`
@@ -94,9 +100,12 @@ with no real sessions, settings or helpers involved:
 
 ```sh
 cargo build --release -p companions --features selftest
-python3 scripts/smoke-hearth.py chat-relayed usability-biomes --output /tmp/shots   # Python 3.12+
-python3 scripts/smoke-hearth.py --list hearth                                        # cases by name
+python3.12 scripts/smoke-hearth.py chat-relayed usability-biomes --output /tmp/shots
+python3.12 scripts/smoke-hearth.py --list hearth                                     # cases by name
 ```
+
+It needs Python 3.12 or newer. macOS's own `python3` is 3.9 and stops with a `SyntaxError` that
+does not mention the version.
 
 - It opens real windows that take the keyboard focus for a few seconds each: run the cases a
   change touches, not the whole suite, and never while the screen is locked (screenshots and

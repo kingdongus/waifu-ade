@@ -51,7 +51,10 @@ what the code does now.
 | [FEATURE_QUEUE.md](FEATURE_QUEUE.md) | | The queue of requested features: nothing pending, and what was completed from it |
 | [`../app/PROGRESS.md`](../app/PROGRESS.md) | through November 2026 | The log of building the Rust app, newest first |
 
-## Media
+## Folders
 
-`media/` holds the README's screenshots (`media/readme/`) and the measurements some of the
-documents above cite (`*.json`).
+- `art/` holds the handoff packages as delivered, one folder for each (weather, pillars,
+  flora-readability, memories and so on), with `art/ASSET_RETENTION.md` on what is kept and
+  why. They are sources: the app reads what the import scripts made of them, not these.
+- `media/readme/` holds the README's screenshots. The other folders of `media/` and its
+  `*.json` files are the captures and measurements that the documents above cite.

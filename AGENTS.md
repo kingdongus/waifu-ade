@@ -44,7 +44,7 @@ node --test --disable-warning=ExperimentalWarning test/worktrees.test.ts   # one
 cd app
 cargo build --release -p companions
 cargo test --release --workspace
-cargo clippy --release --workspace --all-targets
+cargo clippy --release --workspace --all-targets -- -D warnings
 cargo fmt --all
 ```
 
@@ -55,9 +55,11 @@ change to anything drawn also needs a look at the result: see "Checking what is 
 ## Rules
 
 - **The app must not touch the Herdr desktop app** or its folder (`~/.config/herdr-app`). The
-  app's own state is in `~/.config/waifu` and `~/.local/state/waifu`.
-- **Never edit a user's settings or state by hand** to make something work; tests set
-  `WAIFU_HOME` and `COMPANION_STATE_DIR` to temporary folders.
+  app's own state is in `~/.config/waifu` and `~/.local/state/waifu`. The CLI is the exception:
+  `waifu install` (what `./install.sh` runs) still installs the legacy mod into Herdr's folder.
+- **Never edit a user's settings or state by hand** to make something work, and do not run
+  `waifu install` or `./install.sh` to try something out: they write to the real folders. Tests
+  set `WAIFU_HOME`, `COMPANION_STATE_DIR` and `HERDR_APP_HOME` to temporary folders.
 - **Stored formats stay readable.** Settings (`app-settings.json`), message logs, quest and Key
   Item files are read by older and newer builds alike: add fields with defaults, do not rename
   or repurpose them. Character ids are permanent.
@@ -74,9 +76,9 @@ change to anything drawn also needs a look at the result: see "Checking what is 
 |---|---|
 | How a session is started, its worktree, its hooks | `src/commands.ts`, `src/worktrees.ts`, `src/adapters/` |
 | What the app reads about sessions | `app/crates/companion-state/` (and the writer in `src/store.ts`, `src/tap.ts`) |
-| The Hub's world, islands, weather, the Hearth | `app/crates/companions/src/hub.rs` and `hub/`; the pure models in `app/crates/companion-hub/` |
-| A chat | `app/crates/companions/src/chat.rs` and `chat/`; text layout in `app/crates/companion-chat/` |
-| A panel (Party, Quest Board, Workshop, Dispatch Hall, Waifudex, Bestiary) | `app/crates/companions/src/menus.rs`, `panels.rs`, and the file named after the panel |
+| The Hub's world, islands, weather, the Hearth | `app/crates/companions/src/hub/` (and `hub.rs` for its state); the pure models in `app/crates/companion-hub/` |
+| A chat | `app/crates/companions/src/chat/` (and `chat.rs` for its state); text layout in `app/crates/companion-chat/` |
+| A panel (Party, Quest Board, Workshop, Dispatch Hall, Waifudex, Bestiary) | `app/crates/companions/src/menus/`, `panels/`, and the file named after the panel |
 | Settings | `app/crates/companion-state/src/settings.rs`; the Workshop in `menus.rs` |
 | Quests | `src/quest-runner.ts`, `src/quest-board.ts`; `app/crates/companions/src/journal.rs` |
 | Key Items and memories | `src/key-items.ts`, `src/memories.ts`; `app/crates/companion-state/src/key_items.rs`, `reviews.rs` |
