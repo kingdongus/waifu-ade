@@ -572,3 +572,21 @@ All four are inside the run-to-run noise of these cases (about ±3%). The flow w
 tested against the buildings and plants near it and no longer against every one in the Hub.
 One earlier round of this comparison gave 9 to 15 ms for both builds alike and was discarded:
 something else was using the machine.
+
+## Splitting the large files (2026-11-17)
+
+`hub.rs`, `chat.rs`, `menus.rs`, `panels.rs` and `main.rs` were split into 25 smaller files
+without editing the code moved. The compiler may still inline differently across the new
+module boundaries, so the builds before and after were compared (draw time, median of
+alternated 8-second runs, 100 working waifus):
+
+| Case | Before | After | Change |
+|---|---|---|---|
+| `hub-hundred` | 4.49 ms | 4.59 ms | +2% |
+| `hub-hundred-pan` | 4.11 ms | 4.16 ms | +1% |
+| `hub-hundred-zoom` | 4.12 ms | 4.03 ms | −2% |
+| `hub-hundred-close` | 3.51 ms | 3.27 ms | −7% |
+
+`hub-hundred` is from three rounds; the screen locked during the third round of the other
+three, so theirs are from two (the locked round read 5 to 17 ms for both builds and is not
+counted). The differences are inside the noise of these cases.
