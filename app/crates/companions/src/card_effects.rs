@@ -167,7 +167,17 @@ fn diamond(w: &mut Window, x: f32, y: f32, width: f32, height: f32, rgb: u32, a:
         w.paint_path(p, color(rgb, a));
     }
 }
+/// The effects of a party card: its hover edges and, in Ubermode, the red frame and embers.
 pub fn layer(id: String, state: Rc<RefCell<Motion>>, uber: bool) -> AnyElement {
+    layer_of(id, state, uber, true)
+}
+
+/// The same effects around a plain box (a row of a list), which has no name plate or portrait frame to edge.
+pub fn row_layer(id: String, state: Rc<RefCell<Motion>>, uber: bool) -> AnyElement {
+    layer_of(id, state, uber, false)
+}
+
+fn layer_of(id: String, state: Rc<RefCell<Motion>>, uber: bool, card: bool) -> AnyElement {
     let pre_id = id.clone();
     let pre_state = state.clone();
     canvas(
@@ -318,10 +328,12 @@ pub fn layer(id: String, state: Rc<RefCell<Motion>>, uber: bool) -> AnyElement {
                     }
                 }
                 edge(window, b, 3., 1.4, 0xf0dfc2, 0.8 * gain, 10.);
-                let name = Bounds::new(b.origin, size(b.size.width, px(54.)));
-                let portrait = Bounds::new(point(b.origin.x, b.origin.y + px(50.)), size(b.size.width, b.size.width));
-                edge(window, name, 3., 1.2, 0xe3d7a3, 0.6 * gain, 5.);
-                edge(window, portrait, 3., 1.2, 0xe3d7a3, 0.6 * gain, 5.);
+                if card {
+                    let name = Bounds::new(b.origin, size(b.size.width, px(54.)));
+                    let portrait = Bounds::new(point(b.origin.x, b.origin.y + px(50.)), size(b.size.width, b.size.width));
+                    edge(window, name, 3., 1.2, 0xe3d7a3, 0.6 * gain, 5.);
+                    edge(window, portrait, 3., 1.2, 0xe3d7a3, 0.6 * gain, 5.);
+                }
             });
         },
     )

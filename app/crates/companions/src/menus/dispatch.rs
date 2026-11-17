@@ -144,7 +144,12 @@ impl MenuView {
                         .font_family("Georgia")
                         .text_size(px(22.))
                         .text_color(color("gold"))
-                        .child(format!("Incoming signals · {}", rows.len())),
+                        // All terminals lists the live sessions themselves: nothing there was sent, and nothing can be cleared.
+                        .child(format!(
+                            "{} · {}",
+                            if self.section == "terminals" { "Live waifus" } else { "Incoming signals" },
+                            rows.len()
+                        )),
                 )
                 .children((!clearable.is_empty()).then(|| {
                     let mark = crate::probe::mark("signals-clear-all");
@@ -294,8 +299,41 @@ impl MenuView {
                         .whitespace_nowrap()
                         .text_right(),
                 );
+            // A report is cleared from its row; a review goes when it is decided, a request when it is answered.
+            let row = row.children(s.notice.as_ref().filter(|n| n.review().is_none()).map(|n| {
+                let (clear, updated) = (n.id.clone(), n.updated);
+                div()
+                    .id(SharedString::from(format!("signal-clear-{}", n.id)))
+                    .relative()
+                    .flex_none()
+                    .size(px(26.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .text_color(color("textSecondary"))
+                    .cursor_pointer()
+                    .hover(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc214)))
+                    .aria_label("Clear this report")
+                    .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Clear").build(w, cx))
+                    .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(move |v, _, _, cx| {
+                        cx.stop_propagation();
+                        if v.selected.as_deref() == Some(&format!("notice:{clear}")) {
+                            v.selected = None;
+                        }
+                        cx.emit(Action::DismissSeen(vec![(clear.clone(), updated)]));
+                    }))
+                    .child("✕")
+                    .children(crate::probe::mark(&format!("signal-clear-{}", s.character)))
+            }));
+            // The frame and embers a waifu in Ubermode has on its party card, around its row.
+            let effect_id = format!("signal-row-{}", s.id);
+            let motion = crate::card_effects::state(&effect_id, cx);
+            let row = row.child(crate::card_effects::row_layer(effect_id, motion.clone(), uber));
             let hovered_member = s.member.clone();
-            list = list.child(row.on_hover(cx.listener(move |_, hovered, _, cx| {
+            list = list.child(row.on_hover(cx.listener(move |_, hovered, window, cx| {
+                motion.borrow_mut().pointer = *hovered;
+                window.refresh();
                 cx.emit(Action::Highlight(if *hovered { hovered_member.clone() } else { None }));
             })));
             if narrow && chosen {
