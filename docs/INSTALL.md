@@ -33,6 +33,13 @@ cargo build --release -p companions   # the first build takes several minutes
 Keep the checkout on disk: the launcher and helper scripts refer to it. Ensure
 `~/.local/bin` is on your PATH; `waifu doctor` checks the setup.
 `scripts/bundle-app.sh` builds an unsigned `Waifu ADE.app` and needs full Xcode.
+To package the release binary built above without full Xcode, run these from the
+checkout root. Launching the bundle gives macOS the app's name and icon:
+
+```sh
+BUNDLE_NO_BUILD=1 scripts/bundle-app.sh
+open "app/target/bundle/Waifu ADE.app"
+```
 
 In the app, open Workshop → Projects, choose a folder and a harness, and the first waifu
 arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the same

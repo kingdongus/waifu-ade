@@ -390,7 +390,6 @@ impl HubView {
             }
             self.flow.drawn += 1;
         }
-        drop(stamp);
         // The ring is clipped to the actual supporting foundation and all foreground art.
         let foundation = self
             .hearth

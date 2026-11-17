@@ -8,6 +8,8 @@ A project becomes an island. Its Git worktrees are separate clearings. The **+**
 
 Click a waifu to open their chat. Closing a chat leaves the waifu working. **Dismiss** in Party stops that waifu; the radiation icon on a worktree offers deletion with confirmation.
 
+Press **⌘Q**, or choose **Waifu ADE → Quit Waifu ADE** in the macOS menu bar, to quit the app. Agent sessions keep running in herdr-core; reopening the app reconnects to them.
+
 The bottom toolbar remains available alongside the Hearth's buildings. Its compact stone artwork, centered layout, narrow-window scrolling, and keyboard controls are documented in [HEARTH_TOOLBAR.md](HEARTH_TOOLBAR.md). The Tavern opens Party, the Quest Board opens available work, the Archive opens saved conversations, and the Workshop opens settings. The Journal retains all quest states.
 
 The Hearth is a ruined sanctuary with a fractured arch, layered stone terraces and a Beacon that responds to working waifus. Hover or focus a building to see its action. The buildings carry no counts; the toolbar does.

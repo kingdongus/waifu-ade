@@ -87,7 +87,7 @@ use tabs::{TAB_H, Tab};
 // a handler with nothing to do propagates to the field's binding (see chat.rs).
 gpui::actions!(
     companions,
-    [ChatHistoryUp, ChatHistoryDown, ChatRecallUp, ChatRecallDown, ChatComplete, ChatStop, ChatPaste, HearthNext, HearthPrevious]
+    [Quit, ChatHistoryUp, ChatHistoryDown, ChatRecallUp, ChatRecallDown, ChatComplete, ChatStop, ChatPaste, HearthNext, HearthPrevious]
 );
 
 /// Whether open chats tell the hooks they can take permission questions
@@ -777,7 +777,9 @@ fn main() {
     gpui_platform::application().run(move |cx: &mut App| {
         gpui_component::init(cx);
         theme(cx);
+        cx.on_action(|_: &Quit, cx| cx.quit());
         cx.bind_keys([
+            gpui::KeyBinding::new("cmd-q", Quit, None),
             gpui::KeyBinding::new("up", ChatHistoryUp, Some("Input")),
             gpui::KeyBinding::new("down", ChatHistoryDown, Some("Input")),
             gpui::KeyBinding::new("alt-up", ChatRecallUp, Some("Input")),
@@ -788,6 +790,7 @@ fn main() {
             gpui::KeyBinding::new("tab", HearthNext, Some("Hearth")),
             gpui::KeyBinding::new("shift-tab", HearthPrevious, Some("Hearth")),
         ]);
+        cx.set_menus([gpui::Menu::new("Waifu ADE").items([gpui::MenuItem::action("Quit Waifu ADE", Quit)])]);
         load_fonts(cx);
         let core = cx.new(Core::new);
         let (w, h) = if args.selftest {
