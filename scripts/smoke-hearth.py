@@ -209,8 +209,6 @@ CASES["wayfinder"] = dict(count=6, palette='query="mina"', args=["--press","cmd-
 CASES["wayfinder-small"] = dict(count=3, palette='query=""', args=["--press","cmd-k","--window","600x620"])
 CASES["wayfinder-open-chat"] = dict(count=3, palette="closed", args=["--press","cmd-k m i n a enter"], window="chat:tH0")
 CASES["wayfinder-arrows"] = dict(count=3, palette="closed", args=["--press","cmd-k down down enter"], window="panel:quests")
-# A prompt was sent and no reply has come: the row under it says so, with its words in a wave and an emitter round the portrait.
-CASES["chat-thinking"] = dict(count=1, idle=True, expected=0, accept_send=True, args=["--terminal","tH0","--type","What is in this folder?","--send"], window="chat:tH0", stdout_expect=["thinking=true"])
 CASES["wayfinder-escape"] = dict(count=3, palette="closed", args=["--terminal","tH0","--type","Keep my unsent draft","--press","cmd-k escape"], window="chat:tH0")
 CASES["wayfinder-tab"] = dict(count=3, palette='query=""', args=["--terminal","tH0","--tab","chat","--press","cmd-k"])
 CASES["chat-vitals-hover"] = dict(count=1,vitals="current",args=["--terminal","tH0","--click-at","120,188"],resources="health: Some(0.0), mana: Some(14.0)")
@@ -378,6 +376,8 @@ CASES["chat-overhaul-minimum"] = dict(CASES["chat-overhaul-wide"],args=["--termi
 CASES["chat-overhaul-uber"] = dict(CASES["chat-overhaul-wide"],uber=1)
 CASES["chat-overhaul-reduced"] = dict(CASES["chat-overhaul-uber"],reduced=True)
 CASES["chat-overhaul-floating"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--window","1180x900"])
+# A prompt was sent and no reply has come: the row under it says so, with its words in a wave and an emitter round the portrait.
+CASES["chat-thinking"] = dict(count=1, idle=True, expected=0, accept_send=True, args=["--terminal","tH0","--type","What is in this folder?","--send"], window="chat:tH0", stdout_expect=["moving=true"])
 CASES["chat-overhaul-pin"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--click-at","244,688"],chat_pins=1)
 CASES["chat-overhaul-unpin"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","244,688"],chat_pins=0)
 CASES["chat-overhaul-pins-panel"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","230,165"])

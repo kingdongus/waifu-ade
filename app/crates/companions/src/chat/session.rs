@@ -74,8 +74,8 @@ impl ChatView {
         let avg = self.render_times.iter().map(|d| d.as_secs_f64() * 1000.0).sum::<f64>() / n;
         let max = self.render_times.iter().map(|d| d.as_secs_f64() * 1000.0).fold(0.0, f64::max);
         format!(
-            "thinking={} key_titles={:?} width={:.0} at_bottom={} renders={} avg_render_ms={avg:.2} max_render_ms={max:.2} term_open={} auto_opened={} items={} pending={} typing={:?} revealed={} face_inputs=(file={:?} linger={}) ask={:?} error={:?} rows={} visible_rows={} sender_faces={}/{} vitals={:?}",
-            self.thinking_row,
+            "moving={} key_titles={:?} width={:.0} at_bottom={} renders={} avg_render_ms={avg:.2} max_render_ms={max:.2} term_open={} auto_opened={} items={} pending={} typing={:?} revealed={} face_inputs=(file={:?} linger={}) ask={:?} error={:?} rows={} visible_rows={} sender_faces={}/{} vitals={:?}",
+            self.moving.get(),
             self.key_titles,
             self.size.0,
             self.at_bottom(),

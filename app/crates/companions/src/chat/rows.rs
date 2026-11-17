@@ -298,27 +298,39 @@ impl ChatView {
                 None => el.into_any_element(),
             }
         };
-        // While a reply is due and she is working, the row moves: its words in a wave, and an emitter round
-        // her portrait. Still for a chat nobody watches and wherever motion is reduced.
-        let thinking = (temporary && face == Face::Working && self.watched && !self.reduced_motion && !cx.reduce_motion())
-            .then_some(self.tick_n as f64 * defaults::TICK_MS);
+        let live = temporary || self.latest_id.as_deref() == Some(&r.item);
+        // While she works, her newest row moves: an emitter goes round its portrait, and where the row only
+        // says that a reply is due, its words rise and fall in a wave.
+        let working = (live && face == Face::Working && self.animates(cx)).then_some(self.tick_n as f64 * defaults::TICK_MS);
+        if working.is_some() {
+            self.moving.set(true);
+        }
         let mut body = div().flex().flex_col().w_full();
-        if let Some(t) = thinking {
-            let words: String = lines.iter().flat_map(|l| l.segs.iter()).map(|sg| sg.s.as_str()).collect::<String>().replace('*', "");
-            body = body.child(
-                div().h(px(lines.first().map_or(24., |l| l.h) as f32)).flex().items_center().text_color(hex(colors::DIM)).children(
-                    words.chars().enumerate().map(|(i, c)| {
-                        let l = fx::letter("wave", i, Some(t), size);
-                        div().flex_none().relative().top(px(l.dy as f32)).whitespace_nowrap().child(c.to_string())
-                    }),
-                ),
-            );
-        } else {
-            for (n, l) in lines.iter().enumerate() {
-                body = body.child(self.line(l, n, &it, m, &seg, &color_of, &mut letter, cx));
+        // One line of words can wave; a wrapped one stays as it is laid out.
+        match (working.filter(|_| temporary), lines.as_slice()) {
+            (Some(t), [only]) => {
+                let words: String = only.segs.iter().map(|sg| sg.s.as_str()).collect::<String>().replace('*', "");
+                body = body.child(
+                    div()
+                        .h(px(only.h as f32))
+                        .pl(px(only.indent as f32))
+                        .flex()
+                        .items_center()
+                        .font_family(m.family.clone())
+                        .text_size(px(m.size as f32))
+                        .text_color(hex(colors::DIM))
+                        .children(words.chars().enumerate().map(|(i, c)| {
+                            let l = fx::letter("wave", i, Some(t), size);
+                            div().flex_none().relative().top(px(l.dy as f32)).whitespace_nowrap().child(c.to_string())
+                        })),
+                );
+            }
+            _ => {
+                for (n, l) in lines.iter().enumerate() {
+                    body = body.child(self.line(l, n, &it, m, &seg, &color_of, &mut letter, cx));
+                }
             }
         }
-        let live = temporary || self.latest_id.as_deref() == Some(&r.item);
         let portrait = self.bordered_portrait(
             if it.character.is_empty() { cid } else { &it.character },
             ch,
@@ -351,15 +363,16 @@ impl ChatView {
                     .flex()
                     .items_start()
                     .gap(px(if self.size.0 > 720. { 18. } else { 12. }))
-                    .child(div().relative().flex_none().size(px(m.side as f32)).child(portrait).children(thinking.map(|t| {
-                        let (side, plate) = (m.side, parse_hex(&ch.plate));
-                        let light = parse_hex(&plate_light);
-                        // Painted in one canvas that reaches a little past the portrait, where the motes drift.
+                    .child(div().relative().flex_none().size(px(m.side as f32)).child(portrait).children(working.map(|t| {
+                        let (plate, light) = (parse_hex(&ch.plate), parse_hex(&plate_light));
+                        let reach = companion_chat::thinking::REACH as f32;
+                        // Where the motes are is decided here; the canvas only paints them. It reaches a
+                        // little past the portrait, where they drift.
+                        let motes = companion_chat::thinking::motes(t, m.side);
                         gpui::canvas(
                             |_, _, _| (),
                             move |b: gpui::Bounds<gpui::Pixels>, _, window, _| {
-                                let reach = companion_chat::thinking::REACH as f32;
-                                for mote in companion_chat::thinking::motes(t, side) {
+                                for mote in &motes {
                                     let mut color = if mote.head { light } else { plate };
                                     color.a = mote.alpha as f32;
                                     let half = (mote.size / 2.) as f32;
@@ -372,9 +385,9 @@ impl ChatView {
                             },
                         )
                         .absolute()
-                        .top(px(-companion_chat::thinking::REACH as f32))
-                        .left(px(-companion_chat::thinking::REACH as f32))
-                        .size(px((m.side + 2. * companion_chat::thinking::REACH) as f32))
+                        .top(px(-reach))
+                        .left(px(-reach))
+                        .size(px(m.side as f32 + 2. * reach))
                     })))
                     .child(text),
             )
@@ -614,6 +627,11 @@ impl ChatView {
             linger: self.done_until > now_ms(),
             asking: self.asking(),
         })
+    }
+
+    /// Whether this chat may move: it is in view, and motion is not reduced here or in the system.
+    pub(super) fn animates(&self, cx: &App) -> bool {
+        self.watched && !self.reduced_motion && !cx.reduce_motion()
     }
 
     pub(super) fn bordered_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, live: bool) -> AnyElement {

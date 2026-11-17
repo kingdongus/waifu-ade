@@ -192,8 +192,9 @@ pub struct ChatView {
     visible_rows: usize,
     /// Messages from other waifus laid out with their sender's face beside them, and all such messages (self-test).
     sender_faces: (usize, usize),
-    /// The row that says a reply is due is shown, and she is working on it (the self-test's report).
-    thinking_row: bool,
+    /// The frame last drawn showed something that moves by itself (the emitter round a working waifu's
+    /// portrait): the clock then asks for the next frame.
+    moving: std::cell::Cell<bool>,
     watched: bool,
     /// Its window is minimized: this view draws only the droplets under the bar, and those only
     /// in Ubermode and while `dripping_minimized` (the Hub is in view).
@@ -331,7 +332,7 @@ impl ChatView {
             selection_lines: vec![],
             visible_rows: 0,
             sender_faces: (0, 0),
-            thinking_row: false,
+            moving: std::cell::Cell::new(false),
             watched: true,
             minimized: false,
             dripping_minimized: false,
@@ -461,7 +462,7 @@ impl ChatView {
                 self.mouth_open = !self.mouth_open;
                 dirty = true;
             }
-            dirty |= self.current_face(cx) == Face::Working;
+            dirty |= self.moving.get();
         }
         if self.talking_until != 0 && self.talking_until <= now_ms() {
             self.talking_until = 0;

@@ -150,7 +150,7 @@ impl ChatView {
         } else {
             None
         };
-        self.thinking_row = indicator.as_ref().is_some_and(|i| i.state == companion_state::Face::Working);
+        self.moving.set(false);
         let (rows, m) = self.layout(cx, list_w.max(120.0), indicator.as_ref());
         if let Some((id, offset)) = anchor
             && let Some(index) = rows.iter().position(|r| r.item == id)
