@@ -256,8 +256,9 @@ CASES["inn-escape"] = dict(count=1, inn=True, args=["--panel","inn","--press","e
 # Each toolbar item opens its panel. Clicked by its place in the bar's order, not by position on screen.
 for toolbar_id, toolbar_index, toolbar_panel in [
     ("board",1,"quest-board"), ("journal",2,"quests"), ("hall",3,"leaderboard"), ("party",4,"party"), ("broadcast",5,"broadcast"),
-    ("dispatch",6,"needs-you"), ("keys",7,"key-items"), ("bestiary",10,"bestiary"), ("library",11,"library"), ("settings",12,"settings")]:
-    CASES["toolbar-"+toolbar_id] = dict(count=3,args=["--steps",f"3.1 click toolbar-{toolbar_index}-*"],window="panel:"+toolbar_panel)
+    ("dispatch",6,"needs-you"), ("keys",7,"key-items"), ("memories",8,"memories"), ("waifudex",9,"waifudex"), ("bestiary",10,"bestiary"),
+    ("library",11,"library"), ("settings",12,"settings")]:
+    CASES["toolbar-"+toolbar_id] = dict(count=3,args=["--steps",f"3.1 click toolbar-{toolbar_index}"],window="panel:"+toolbar_panel)
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

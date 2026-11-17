@@ -547,7 +547,10 @@ impl gpui::Render for HallView {
                         .text_color(color("textSecondary"))
                         .text_size(px(crate::tokens::text::BODY))
                         .child("All time")
-                        .child(crate::ui::info("hall-metric-description", model::METRICS)),
+                        .child(crate::ui::info(
+                            "hall-metric-description",
+                            format!("{} A dash stands for a value nobody gave.", model::METRICS),
+                        )),
                 ),
         );
         let search = div()

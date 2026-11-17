@@ -289,7 +289,9 @@ impl Main {
             .child(div().flex().items_center().text_color(hex(TEXT)).child(format!("{} · live activity", STAGES[stage])).child(
                 crate::ui::info(
                     "beacon-about",
-                    "Counts waifus that are currently working. Waiting, resting and finished waifus do not count. There is no upper limit.",
+                    "Counts waifus that are currently working. Waiting, resting and finished waifus do not count, and there is no \
+                     upper limit. This is a live indicator, not a score: the sparks of a completed quest are brief feedback and add \
+                     nothing to it.",
                 ),
             ));
         if let Some(why) = &self.core.read(cx).down {
@@ -298,7 +300,7 @@ impl Main {
         let range = if stage + 1 < BANDS.len() {
             format!("Next appearance: {} at {} working waifus.", STAGES[stage + 1], BANDS[stage + 1])
         } else {
-            "The Beacon has its fullest appearance. The count keeps growing without a cap.".into()
+            "The Beacon has its fullest appearance.".into()
         };
         body = body.child(div().text_color(hex(DIM)).child(range));
         if activity.count() == 0 {
@@ -312,7 +314,7 @@ impl Main {
             cards = cards.child(self.companion_card(m, crate::party_cards::width(264.), "beacon", false, cx));
         }
         body = body.child(cards);
-        body.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child("This is a live activity indicator, not an achievement score. Quest completion sparks are brief feedback; they do not add to this count.")).into_any_element()
+        body.into_any_element()
     }
 
     /// Text fields are set here, where the window is at hand, from flags raised by loads, sends and edits.
