@@ -146,6 +146,14 @@ struct Cached {
     image: Arc<RenderImage>,
 }
 
+/// Whether a drawing outside the cache still shows this raster: a layer keeps the quads it last
+/// painted (and GPUI replays them) long after the cache last handed the raster out, and other
+/// layers' drawings age the cache meanwhile. Freeing its texture then would leave that drawing
+/// sampling whatever the atlas puts there next.
+fn held(cached: &Cached) -> bool {
+    Arc::strong_count(&cached.image) > 1
+}
+
 pub struct Placement {
     pub offset: Pt,
     pub zoom: f64,
@@ -201,8 +209,12 @@ impl PixelImages {
         // generation plus frames still in flight, not seconds of obsolete GPU art.
         // The cache is only searched while it holds terrain of an older generation.
         if self.old_terrain > 0 {
-            let stale: Vec<_> =
-                self.scaled.iter().filter(|((s, _, _), v)| self.outdated(s) && v.used + 2 < self.frame).map(|(k, _)| k.clone()).collect();
+            let stale: Vec<_> = self
+                .scaled
+                .iter()
+                .filter(|((s, _, _), v)| self.outdated(s) && v.used + 2 < self.frame && !held(v))
+                .map(|(k, _)| k.clone())
+                .collect();
             for key in stale {
                 self.remove(&key, window);
             }
@@ -213,7 +225,7 @@ impl PixelImages {
             return;
         }
         let mut candidates: Vec<_> =
-            self.scaled.iter().filter(|(_, v)| v.used + 2 < self.frame).map(|(k, v)| (k.clone(), v.used)).collect();
+            self.scaled.iter().filter(|(_, v)| v.used + 2 < self.frame && !held(v)).map(|(k, v)| (k.clone(), v.used)).collect();
         candidates.sort_by_key(|(_, used)| *used);
         for (key, used) in candidates {
             if self.total <= 64 * 1024 * 1024 && used + 120 >= self.frame {

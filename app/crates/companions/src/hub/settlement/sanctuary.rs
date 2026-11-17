@@ -12,7 +12,7 @@ impl HubView {
         if !self.hearth_visible() {
             return div().into_any_element();
         }
-        self.hearth.images.begin(window);
+        self.hearth.ground_images.begin(window);
         let s = self.camera.zoom;
         let origin = Pt { x: -RADIUS * s - self.camera.x, y: -RADIUS * s - self.camera.y };
         let root = self.repo.join("app/assets/hearth");
@@ -25,7 +25,7 @@ impl HubView {
             } else {
                 Default::default()
             };
-            layer = layer.child(self.hearth.images.idle(
+            layer = layer.child(self.hearth.ground_images.idle(
                 &root.join(&sprite.path),
                 material,
                 Pt { x: at.x - sprite.anchor[0] * d.scale * s, y: at.y - sprite.anchor[1] * d.scale * s },
@@ -37,7 +37,7 @@ impl HubView {
         for b in self.hearth.composition.buildings.iter().filter(|b| b.target != Target::Rootmind) {
             let sprite = self.hearth.art.building(&self.hearth.composition, b, 0).0;
             let width = ((sprite.opaque_bounds[2] - sprite.opaque_bounds[0]) as f64 * b.scale * 0.6).clamp(14., 100.) * s;
-            layer = layer.child(div().absolute().size_0().opacity(0.3).child(self.hearth.images.shadow(
+            layer = layer.child(div().absolute().size_0().opacity(0.3).child(self.hearth.ground_images.shadow(
                 Pt { x: (RADIUS + b.at[0]) * s - width / 2., y: (RADIUS + b.at[1]) * s - width / 8. },
                 width,
                 origin,

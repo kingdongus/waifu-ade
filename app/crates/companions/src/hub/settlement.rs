@@ -35,6 +35,9 @@ pub(super) struct Hearth {
     pub(super) composition: Rc<Composition>,
     pub(super) art: Rc<hearth::art::Catalogue>,
     images: super::pixels::PixelImages,
+    /// The ground view's own rasters. A cache ages with each drawing of a view that uses it, so two
+    /// views sharing one would free each other's rasters while those are still shown.
+    ground_images: super::pixels::PixelImages,
     beacon_images: super::pixels::PixelImages,
     pub(super) pointer: pointer::Pointer,
     focuses: HashMap<Target, gpui::FocusHandle>,
@@ -106,10 +109,10 @@ impl Hearth {
         self.activity.count()
     }
     pub(super) fn pixel_cache_bytes(&self) -> usize {
-        self.images.bytes() + self.beacon_images.bytes()
+        self.images.bytes() + self.ground_images.bytes() + self.beacon_images.bytes()
     }
     pub(super) fn pixel_resamples(&self) -> u64 {
-        self.images.resamples + self.beacon_images.resamples
+        self.images.resamples + self.ground_images.resamples + self.beacon_images.resamples
     }
     /// A named spot on a building, in world coordinates, from the same opaque sprite bounds the
     /// renderer uses. `zoom` is the camera's: a label sits a fixed number of pixels below its building.
@@ -212,6 +215,7 @@ impl Hearth {
             composition: sanctuary.clone(),
             art,
             images: super::pixels::PixelImages::default(),
+            ground_images: super::pixels::PixelImages::default(),
             beacon_images: super::pixels::PixelImages::default(),
             pointer: Default::default(),
             focuses: Target::ALL.into_iter().map(|t| (t, cx.focus_handle())).collect(),
