@@ -613,8 +613,9 @@ impl Main {
             PanelKind::Quests => None,
             PanelKind::Party | PanelKind::Broadcast => Some(members.len()),
             PanelKind::NeedsYou => Some(
-                members.iter().filter(|m| m.state.as_deref() == Some("blocked")).count()
-                    + self.inbox.notices.iter().filter(|n| n.needs_attention()).count(),
+                // What the Dispatch Hall's review queue holds.
+                members.iter().filter(|m| matches!(m.state.as_deref(), Some("blocked" | "error"))).count()
+                    + self.inbox.notices.iter().filter(|n| n.queued() || n.review().is_some()).count(),
             ),
             _ => None,
         }

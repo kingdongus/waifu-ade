@@ -453,15 +453,15 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 
 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
-# The list is one compact row for each signal: all three waifus show under All terminals.
-CASES["ui-dispatch-rows"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--steps","3.1 click menu-section-terminals; 4.2 click signal-miso"],menu_expect='selected=Some("terminal:tH1:hearth-smoke")',stdout_expect=["rows=3"])
-# Reports show their age, and the Updates list is cleared in one click: the inbox is empty afterwards.
-CASES["ui-dispatch-updates"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","3.1 click menu-section-updates"],menu_expect="section=updates",stdout_expect=["rows=4"])
-CASES["ui-dispatch-clear-all"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-updates; 4.2 click signals-clear-all"],stdout_expect=["rows=0"],updates_left=0)
+# The Hall is a review queue: what the user acts on (here two quest results) is in it, plain reports are in the Log.
+CASES["ui-dispatch-rows"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","4.2 click signal-soleil"],menu_expect='selected=Some("notice:n2")',stdout_expect=["rows=2"])
+# Reports show their age, and the Log is cleared in one click: only the queue's notices are left in the inbox.
+CASES["ui-dispatch-updates"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","3.1 click menu-section-log"],menu_expect="section=log",stdout_expect=["rows=2"])
+CASES["ui-dispatch-clear-all"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-log; 4.2 click signals-clear-all"],stdout_expect=["rows=0"],updates_left=2)
 # A waifu in Ubermode keeps its red frame and embers on its row.
-CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,fx=True,args=["--panel","needs-you","--steps","3.1 click menu-section-terminals"],menu_expect="section=terminals",stdout_expect=["rows=3"])
-# One report is cleared from its row: the other three stay.
-CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-updates; 4.2 click signal-clear-n1"],stdout_expect=["rows=3"],updates_left=3)
+CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,updates=True,fx=True,args=["--panel","needs-you"],menu_expect="section=queue",stdout_expect=["rows=2"])
+# One notice is cleared from its row: the other three stay.
+CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-rows"],args=["--panel","needs-you","--steps","4.2 click signal-clear-n2"],menu_expect="section=queue",stdout_expect=["rows=1"],updates_left=3)
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
@@ -1003,8 +1003,10 @@ def run(name, spec, output, binary=None):
             db = sqlite3.connect(root / "state/inbox/inbox.sqlite")
             db.execute("CREATE TABLE notices (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, updated INTEGER NOT NULL, terminal TEXT NOT NULL, spawn TEXT NOT NULL, character TEXT NOT NULL, agent TEXT NOT NULL, project TEXT NOT NULL, worktree TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, url TEXT NOT NULL, key TEXT NOT NULL, state TEXT NOT NULL)")
             now = round(time.time()*1000)
-            for n,(who,minutes,title) in enumerate([("mina",0,"Quest completed: Repair search pagination"),("miso",12,"Tests pass on the import branch"),("soleil",200,"Quest completed: Tidy the settings page, with a long title that has to be cut"),("vera",3000,"Release notes drafted")]):
-                db.execute("INSERT INTO notices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(f"n{n}",now-minutes*60000,now-minutes*60000,f"gone{n}","old",who,"claude",str(root / "project-0"),str(root / f"trees/quest-{n}"),"done",title,"What changed and how it was verified.","","","unread"))
+            # Two quest results (one from the live session of tH0) and two plain reports.
+            for n,(who,minutes,title,kind,key,terminal,spawn) in enumerate([("mina",0,"Quest completed: Repair search pagination","done","quest:a","tH0","hearth-smoke"),("miso",12,"Tests pass on the import branch","done","","gone1","old"),
+                    ("soleil",200,"Quest completed: Tidy the settings page, with a long title that has to be cut","done","quest:b","gone2","old"),("vera",3000,"Release notes drafted","info","","gone3","old")]):
+                db.execute("INSERT INTO notices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(f"n{n}",now-minutes*60000,now-minutes*60000,terminal,spawn,who,"claude",str(root / "project-0"),str(root / f"trees/quest-{n}"),kind,title,"What changed and how it was verified.","",key,"unread"))
             db.commit(); db.close()
         if spec.get("pending_input"):
             asks = root / "state/asks"; asks.mkdir()

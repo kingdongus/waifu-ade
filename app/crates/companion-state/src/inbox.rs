@@ -50,6 +50,12 @@ impl Notice {
         rest.strip_prefix("memory:").map(|id| Review::Memory(id.to_string()))
     }
     /// Whether this still needs the user: an unread request, or a review until it is decided.
+    /// Whether this belongs in the review queue: something the user acts on. A blocker or a
+    /// question, a submission to decide, a pull request to review, a quest's result. A plain
+    /// report (`info`, `subtasks`, a `done` that is no quest's) is for the log.
+    pub fn queued(&self) -> bool {
+        matches!(self.kind.as_str(), "needs-you" | "pr") || (self.kind == "done" && self.key.starts_with("quest:"))
+    }
     pub fn needs_attention(&self) -> bool {
         self.kind == "needs-you" && (self.unread() || self.review().is_some())
     }
@@ -208,6 +214,40 @@ mod tests {
         )
         .unwrap();
         state
+    }
+
+    #[test]
+    fn the_queue_holds_what_the_user_acts_on() {
+        let notice = |kind: &str, key: &str| Notice {
+            id: "n".into(),
+            ts: 1,
+            updated: 1,
+            terminal: "t".into(),
+            spawn: "s".into(),
+            character: "mina".into(),
+            agent: "claude".into(),
+            project: "/p".into(),
+            worktree: "/p".into(),
+            kind: kind.into(),
+            title: "T".into(),
+            body: String::new(),
+            url: String::new(),
+            key: key.into(),
+            state: "read".into(),
+        };
+        for (kind, key, queued) in [
+            ("needs-you", "", true),
+            ("needs-you", "review:key-item:1", true),
+            ("needs-you", "quest:1", true),
+            ("pr", "", true),
+            ("done", "quest:1", true),
+            ("done", "", false),
+            ("done", "build", false),
+            ("subtasks", "", false),
+            ("info", "", false),
+        ] {
+            assert_eq!(notice(kind, key).queued(), queued, "{kind} {key}");
+        }
     }
 
     #[test]

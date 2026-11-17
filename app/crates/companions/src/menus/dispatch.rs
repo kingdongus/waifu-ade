@@ -54,7 +54,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
                 "This harness is waiting. Open its chat or terminal to inspect and answer the actual request."
             }
             .into(),
-            kind: if error { "errors" } else { "attention" },
+            kind: "queue",
             member: Some(m.clone()),
             notice: None,
             project: m.project.clone(),
@@ -71,7 +71,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
             id: format!("notice:{}", n.id),
             title: n.title.clone(),
             body: n.body.clone(),
-            kind: if n.needs_attention() { "attention" } else { "updates" },
+            kind: if n.queued() || n.review().is_some() { "queue" } else { "log" },
             member: live,
             notice: Some(n.clone()),
             project: n.project.clone(),
@@ -96,25 +96,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
 
 impl MenuView {
     pub(super) fn signal_rows(&self) -> Vec<Signal> {
-        let rows: Vec<Signal> = if self.section == "terminals" {
-            self.data
-                .members
-                .iter()
-                .map(|m| Signal {
-                    id: format!("terminal:{}", m.key()),
-                    title: companion_hub::world::state_label(m.state.as_deref(), m.news).0.to_string(),
-                    body: "Open this live waifu's session, or locate it on its island.".into(),
-                    kind: "terminals",
-                    member: Some(m.clone()),
-                    notice: None,
-                    project: m.project.clone(),
-                    character: m.character.clone(),
-                    at: None,
-                })
-                .collect()
-        } else {
-            self.signals.iter().filter(|s| s.kind == self.section).cloned().collect()
-        };
+        let rows: Vec<Signal> = self.signals.iter().filter(|s| s.kind == self.section).cloned().collect();
         rows.into_iter()
             .filter(|s| {
                 (self.project.is_empty() || s.project == self.project)
@@ -128,7 +110,7 @@ impl MenuView {
         let selected = self.selected.as_ref().and_then(|id| rows.iter().find(|s| &s.id == id));
         // Reports are cleared together: every update this view lists, as it lists them. One that hides
         // behind a filter, or changes after this, stays.
-        let clearable: Vec<(String, u64)> = if self.section == "updates" {
+        let clearable: Vec<(String, u64)> = if self.section == "log" {
             rows.iter().filter_map(|s| s.notice.as_ref()).map(|n| (n.id.clone(), n.updated)).collect()
         } else {
             vec![]
@@ -139,24 +121,17 @@ impl MenuView {
                 .items_center()
                 .justify_between()
                 .gap(px(12.))
-                .child(
-                    div()
-                        .font_family("Georgia")
-                        .text_size(px(22.))
-                        .text_color(color("gold"))
-                        // All terminals lists the live sessions themselves: nothing there was sent, and nothing can be cleared.
-                        .child(format!(
-                            "{} · {}",
-                            if self.section == "terminals" { "Live waifus" } else { "Incoming signals" },
-                            rows.len()
-                        )),
-                )
+                .child(div().font_family("Georgia").text_size(px(22.)).text_color(color("gold")).child(format!(
+                    "{} · {}",
+                    if self.section == "log" { "Log" } else { "Review queue" },
+                    rows.len()
+                )))
                 .children((!clearable.is_empty()).then(|| {
                     let mark = crate::probe::mark("signals-clear-all");
                     self.skin
                         .control(
                             "signals-clear-all",
-                            format!("Clear all {} updates", clearable.len()),
+                            format!("Clear all {} reports", clearable.len()),
                             Skin::Completion(self.page.theme(), Surface::Control),
                             cx.listener(move |v, _, _, cx| {
                                 cx.emit(Action::DismissSeen(clearable.clone()));
@@ -175,7 +150,11 @@ impl MenuView {
             return root
                 .child(self.empty(
                     "All quiet here",
-                    "No signals match this view. Select All terminals to find a live waifu, or Updates for their reports.",
+                    if self.section == "log" {
+                        "No reports to read. What needs a decision or an answer is in the Review queue."
+                    } else {
+                        "Nothing waits for you. Reports that need no action are in the Log."
+                    },
                 ))
                 .into_any_element();
         }
@@ -299,9 +278,9 @@ impl MenuView {
                         .whitespace_nowrap()
                         .text_right(),
                 );
-            // A report is cleared from its row; what still needs the user is not, and a review goes when it
-            // is decided. Every row keeps the slot, so that ages and topics end at one edge.
-            let clear = s.notice.as_ref().filter(|n| s.kind == "updates" && n.review().is_none()).map(|n| {
+            // A notice is cleared from its row once it is dealt with; a request goes when it is answered and a
+            // review when it is decided. Every row keeps the slot, so that ages and topics end at one edge.
+            let clear = s.notice.as_ref().filter(|n| n.review().is_none()).map(|n| {
                 let (id, updated) = (n.id.clone(), n.updated);
                 let act = std::rc::Rc::new(cx.listener(move |v: &mut Self, _: &(), _, cx| {
                     if v.selected.as_deref() == Some(&format!("notice:{id}")) {
@@ -539,7 +518,7 @@ impl MenuView {
                 body = body.child(self.button("signal-dismiss", "Clear signal", Action::Dismiss(n.id.clone()), cx));
             }
         }
-        if s.kind == "attention" && review.is_none() {
+        if self.request_of(s).is_some() {
             body = body.child(self.label("Opening this view approves nothing: only Allow does."));
         }
         self.card().child(body).into_any_element()

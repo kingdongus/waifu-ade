@@ -237,7 +237,7 @@ impl MenuView {
             reset_armed: false,
             section: match page {
                 Page::Board => "open",
-                Page::Dispatch => "attention",
+                Page::Dispatch => "queue",
                 Page::Library => "0",
                 Page::Workshop => "graphics",
             }
@@ -363,23 +363,9 @@ impl MenuView {
                 ("open".into(), format!("Available · {}", self.data.quests.iter().filter(|q| q.state == "open").count())),
                 ("failed".into(), format!("Retry · {}", self.data.quests.iter().filter(|q| q.state == "failed").count())),
             ],
-            Page::Dispatch => {
-                [("attention", "Needs attention"), ("updates", "Updates"), ("errors", "Errors"), ("terminals", "All terminals")]
-                    .map(|(key, label)| {
-                        (
-                            key.into(),
-                            format!(
-                                "{label} · {}",
-                                if key == "terminals" {
-                                    self.data.members.len()
-                                } else {
-                                    self.signals.iter().filter(|s| s.kind == key).count()
-                                }
-                            ),
-                        )
-                    })
-                    .to_vec()
-            }
+            Page::Dispatch => [("queue", "Review queue"), ("log", "Log")]
+                .map(|(key, label)| (key.into(), format!("{label} · {}", self.signals.iter().filter(|s| s.kind == key).count())))
+                .to_vec(),
             Page::Library => self.chapters.iter().enumerate().map(|(i, c)| (i.to_string(), c.title.to_string())).collect(),
             Page::Workshop => vec![
                 ("companions".into(), "Waifus".into()),
@@ -720,8 +706,16 @@ mod tests {
         let data = Data { members: Rc::new(vec![member("s1", "blocked")]), notices: Rc::new(vec![n.clone(), n]), ..Data::default() };
         let rows = signals(&data);
         assert_eq!(rows.len(), 2);
-        assert_eq!(rows[0].kind, "attention");
-        assert_eq!(rows[1].kind, "updates");
+        assert_eq!(rows[0].kind, "queue");
+        assert_eq!(rows[1].kind, "log", "a plain report is not something to act on");
+        let mut pr = notice("s1");
+        pr.kind = "pr".into();
+        let mut quest = notice("s1");
+        (quest.id, quest.key) = ("q".into(), "quest:1".into());
+        let mut failed = member("s2", "error");
+        failed.terminal = "t9".into();
+        let acted_on = Data { members: Rc::new(vec![failed]), notices: Rc::new(vec![pr, quest]), ..Data::default() };
+        assert!(signals(&acted_on).iter().all(|s| s.kind == "queue"), "an error, a pull request and a quest's result");
         assert!(rows.iter().all(|s| s.member.is_some()));
     }
     #[test]
