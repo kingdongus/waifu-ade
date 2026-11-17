@@ -1,6 +1,6 @@
 //! The Dispatch Hall page: the signals that need the user, by kind and project, and one signal in detail.
 use super::{Action, Data, MenuView};
-use crate::rpg::{Skin, color};
+use crate::rpg::{Skin, Surface, color};
 use companion_hub::world::{Member, basename};
 use companion_state::inbox::Notice;
 use companion_state::types::AskRecord;
@@ -17,6 +17,21 @@ pub(super) struct Signal {
     pub(super) notice: Option<Notice>,
     pub(super) project: String,
     pub(super) character: String,
+}
+
+/// The side of a signal row's portrait.
+const ROW_FACE: f32 = 48.;
+/// The width of the detail beside the list.
+const DETAIL_W: f32 = 340.;
+
+/// Where a signal comes from, as one line: the project, and its clearing when that is not the
+/// project's own folder. `name` is the clearing's display name ("" = its folder's).
+pub(super) fn place(project: &str, worktree: &str, name: &str) -> String {
+    let project_name = basename(project);
+    if worktree.is_empty() || worktree.trim_end_matches('/') == project.trim_end_matches('/') {
+        return project_name.to_string();
+    }
+    format!("{project_name} / {}", if name.is_empty() { basename(worktree) } else { name })
 }
 
 /// Live waits are authoritative. A notice is a message, never an inferred approval.
@@ -114,87 +129,70 @@ impl MenuView {
                 .into_any_element();
         }
         let narrow = self.width < 1000.;
-        let mut list = div().min_w_0().flex_1().flex().flex_wrap().items_start().gap(px(16.));
-        let card_width = crate::party_cards::width((self.width as f64 - if narrow { 80. } else { 560. }).max(180.));
+        // One line for each signal: who, where, and what it is about. What to do with it is in the detail.
+        let mut list = div().min_w_0().flex_1().flex().flex_col().gap(px(6.));
+        let repo = crate::ui::repo();
         for s in &rows {
             let id = s.id.clone();
-            let repo = crate::ui::repo();
-            let mut body = if let Some(m) = &s.member {
-                crate::party_cards::live_body(
-                    &repo,
-                    m,
-                    self.data.children.iter().find(|r| r.terminal == m.terminal && r.spawn == m.spawn),
-                    &format!("dispatch-{id}"),
-                )
-            } else {
-                div().flex().flex_col().gap(px(12.))
-            };
-            body = body.child(div().text_size(px(14.)).child(s.title.clone())).child(self.label(basename(&s.project).to_string()));
-            let mut footer = div().flex().gap(px(8.));
-            if let Some(m) = &s.member
-                && !m.terminal.contains('/')
-            {
-                let rest = m.clone();
-                footer = footer.child(
-                    self.skin
-                        .party_button(
-                            format!("dispatch-rest-{id}"),
-                            "Rest",
-                            cx.listener(move |_, _, _, cx| cx.emit(Action::Rest(rest.clone()))),
-                        )
-                        .flex_1()
-                        .min_h(px(32.))
-                        .py(px(4.))
-                        .px(px(6.))
-                        .text_size(px(14.)),
-                );
-                let dismiss = m.clone();
-                let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
-                footer = footer.child(
-                    self.skin
-                        .control(
-                            format!("dispatch-dismiss-{id}"),
-                            format!("Dismiss {}", self.name(&m.character)),
-                            if busy { Skin::PartyActionDisabled } else { Skin::PartyAction },
-                            cx.listener(move |v, _, w, cx| {
-                                v.focus.focus(w, cx);
-                                cx.emit(Action::DismissMember(dismiss.clone()));
-                            }),
-                        )
-                        .flex_1()
-                        .min_h(px(32.))
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .text_size(px(14.))
-                        .child(if busy { "…" } else { "Dismiss" }),
-                );
-            }
-            let uber = s.member.as_ref().is_some_and(|m| self.data.settings.uber.contains(&m.key()));
+            let chosen = self.selected.as_ref() == Some(&s.id);
             let face = s.member.as_ref().map_or("idle", |m| crate::party_cards::status(m).1);
-            let tile = crate::party_cards::card(
-                &self.skin,
-                &repo,
-                format!("signal-{id}"),
-                card_width,
-                self.name(&s.character),
-                self.roster.characters.get(&s.character).map_or(color("gold"), |c| crate::ui::parse_hex(&c.plate)),
-                &s.character,
-                face,
-                uber,
-                s.member.as_ref().is_some_and(|m| m.news),
-                body,
-                footer,
-                cx.listener(move |v, _, _, cx| {
-                    v.selected = Some(id.clone());
-                    v.details_scroll.set_offset(Default::default());
-                    cx.emit(Action::Highlight(v.signal_rows().iter().find(|s| s.id == id).and_then(|s| s.member.clone())));
-                    cx.notify();
-                }),
-                cx,
-            );
+            let plate = self.roster.characters.get(&s.character).map_or(color("gold"), |c| crate::ui::parse_hex(&c.plate));
+            let (worktree, name) = match (&s.member, &s.notice) {
+                (Some(m), _) => (m.worktree.as_str(), m.name.as_str()),
+                (None, Some(n)) => (n.worktree.as_str(), ""),
+                (None, None) => ("", ""),
+            };
+            let row = self
+                .skin
+                .control(
+                    format!("signal-{id}"),
+                    format!("{}: {}", self.name(&s.character), s.title),
+                    Skin::Completion(self.page.theme(), if chosen { Surface::Selected } else { Surface::Card }),
+                    cx.listener(move |v, _, _, cx| {
+                        v.selected = Some(id.clone());
+                        v.details_scroll.set_offset(Default::default());
+                        cx.emit(Action::Highlight(v.signal_rows().iter().find(|s| s.id == id).and_then(|s| s.member.clone())));
+                        cx.notify();
+                    }),
+                )
+                .w_full()
+                .min_w_0()
+                .px(px(10.))
+                .py(px(6.))
+                .flex()
+                .items_center()
+                .gap(px(12.))
+                .child(div().relative().flex_none().child(crate::ui::portrait(&repo, &s.character, face, ROW_FACE, true)))
+                .child(
+                    div()
+                        .relative()
+                        .flex_none()
+                        // A third of the row, so that the topic keeps the larger part in a small window.
+                        .w(gpui::relative(0.34))
+                        .max_w(px(220.))
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .gap(px(2.))
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(px(6.))
+                                .child(div().min_w_0().truncate().text_color(plate).child(self.name(&s.character)))
+                                // Something this waifu said has not been read yet.
+                                .children(
+                                    s.member
+                                        .as_ref()
+                                        .is_some_and(|m| m.news)
+                                        .then(|| div().flex_none().text_color(crate::ui::hex(0x86c79a)).child("●")),
+                                ),
+                        )
+                        .child(self.label(place(&s.project, worktree, name)).truncate()),
+                )
+                .child(div().relative().flex_1().min_w_0().truncate().text_size(px(15.)).child(s.title.clone()));
             let hovered_member = s.member.clone();
-            list = list.child(tile.on_hover(cx.listener(move |_, hovered, _, cx| {
+            list = list.child(row.on_hover(cx.listener(move |_, hovered, _, cx| {
                 cx.emit(Action::Highlight(if *hovered { hovered_member.clone() } else { None }));
             })));
             if narrow && self.selected.as_ref() == Some(&s.id) {
@@ -219,7 +217,7 @@ impl MenuView {
             content = content.child(
                 div()
                     .id("dispatch-detail-scroll")
-                    .w(px(300.))
+                    .w(px(DETAIL_W))
                     .flex_none()
                     .min_h_0()
                     .h_full()
@@ -328,6 +326,20 @@ impl MenuView {
                 .child(self.button("signal-terminal", "Open originating terminal", Action::Chat(m.clone(), true), cx))
                 .child(self.button("signal-chat", "Open chat", Action::Chat(m.clone(), false), cx))
                 .child(self.button("signal-locate", "Locate", Action::Locate(m.clone()), cx));
+            // What can be done with the waifu itself, apart from this signal.
+            if !m.terminal.contains('/') {
+                body = body.child(self.button("signal-rest", "Rest", Action::Rest(m.clone()), cx));
+                body = if self.data.busy.contains(&format!("dismiss:{}", m.key())) {
+                    body.child(self.label("Dismissing…"))
+                } else {
+                    body.child(self.button(
+                        "signal-dismiss-waifu",
+                        format!("Dismiss {}", self.name(&m.character)),
+                        Action::DismissMember(m.clone()),
+                        cx,
+                    ))
+                };
+            }
         } else if let Some(n) = &s.notice {
             body = body.child(self.label("This session has ended.")).child(self.button(
                 "signal-archive",
@@ -349,5 +361,19 @@ impl MenuView {
             body = body.child(self.label("Opening this view approves nothing: only Allow does."));
         }
         self.card().child(body).into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::place;
+
+    #[test]
+    fn a_signal_names_its_project_and_its_clearing() {
+        assert_eq!(place("/code/shop", "/code/shop", ""), "shop");
+        assert_eq!(place("/code/shop", "/code/shop/", "main"), "shop", "the project's own folder needs no second name");
+        assert_eq!(place("/code/shop", "", ""), "shop");
+        assert_eq!(place("/code/shop", "/trees/shop/quest-fix-1a2b", ""), "shop / quest-fix-1a2b");
+        assert_eq!(place("/code/shop", "/trees/shop/quest-fix-1a2b", "Fix search"), "shop / Fix search");
     }
 }

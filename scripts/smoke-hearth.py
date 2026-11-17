@@ -453,13 +453,15 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 
 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
+# The list is one compact row for each signal: all three waifus show under All terminals.
+CASES["ui-dispatch-rows"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--steps","3.1 click menu-section-terminals"],menu_expect="section=terminals")
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
 # A request too long to show whole offers no Allow: the click finds nothing, and no answer is written.
 CASES["ui-dispatch-partial"] = dict(CASES["ui-dispatch-request"],request_partial=True,args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-answer-terminal"],answer_expect="terminal",stdout_expect=["allow_offered=false"])
-# By keyboard, the answers come before the ways to the session: seven tabs reach "Open originating terminal" (four reach Allow), and no answer is written on the way.
-CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
+# By keyboard, the answers come before the ways to the session: five tabs reach "Open originating terminal" (two reach Allow), and no answer is written on the way.
+CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
 
 # Spires are native Rust scenery, with episode-driven, best-effort ceremonies.
 for biome in ("forest", "cave", "crystal_cavern", "desert", "ancient_ruins", "cyberpunk_city", "volcano", "crypt",
