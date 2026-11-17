@@ -1,6 +1,6 @@
 //! Hearth rendering and interaction. Composition is authored data, activity is
 //! the pure Hub model; panel dispatch remains with Main.
-use crate::hub::{BG, GOLD, HubEvent, HubView, epoch_ms, idle_illumination, lighting, rgba, size_px};
+use crate::hub::{GOLD, HubEvent, HubView, epoch_ms, idle_illumination, lighting, rgba, size_px};
 use crate::ui::hex;
 use companion_hub::hearth;
 use companion_hub::hearth::{Activity, Composition, Energy, RADIUS, Target, effects};
@@ -41,7 +41,6 @@ pub(super) struct Hearth {
     beacon_images: super::pixels::PixelImages,
     pub(super) pointer: pointer::Pointer,
     focuses: HashMap<Target, gpui::FocusHandle>,
-    badges: HashMap<Target, usize>,
     active: HashSet<Target>,
     focus_bottom: f64,
     pub(super) activity: Activity,
@@ -144,14 +143,9 @@ impl Hearth {
         })
     }
 
-    /// The toolbar's counts and open panels, shown on the buildings.
-    fn set_navigation(&mut self, mut badges: HashMap<Target, usize>, active: HashSet<Target>) {
-        // These buildings stay visually quiet; the toolbar still carries counts.
-        badges.remove(&Target::QuestBoard);
-        badges.remove(&Target::Tavern);
-        badges.remove(&Target::SignalBell);
-        if self.badges != badges || self.active != active {
-            self.badges = badges;
+    /// Which buildings' panels are open. The buildings carry no counts: the toolbar does.
+    fn set_navigation(&mut self, active: HashSet<Target>) {
+        if self.active != active {
             self.active = active;
             self.dirty = true;
         }
@@ -219,7 +213,6 @@ impl Hearth {
             beacon_images: super::pixels::PixelImages::default(),
             pointer: Default::default(),
             focuses: Target::ALL.into_iter().map(|t| (t, cx.focus_handle())).collect(),
-            badges: HashMap::new(),
             active: HashSet::new(),
             focus_bottom: 0.,
             activity: Activity::default(),
@@ -288,8 +281,8 @@ impl HubView {
         self.hearth.focus_bottom = bottom;
     }
 
-    pub fn set_hearth_navigation(&mut self, badges: HashMap<Target, usize>, active: HashSet<Target>) {
-        self.hearth.set_navigation(badges, active);
+    pub fn set_hearth_navigation(&mut self, active: HashSet<Target>) {
+        self.hearth.set_navigation(active);
     }
 
     pub(super) fn sync_hearth_activity(&mut self, cx: &App) {
@@ -501,7 +494,6 @@ impl HubView {
         } else {
             title.clone()
         };
-        let badge = self.hearth.badges.get(&target).copied().filter(|n| *n > 0);
         let regions = if target == Target::Rootmind {
             Rc::new(hearth::rootmind::hit_regions())
         } else {
@@ -611,7 +603,7 @@ impl HubView {
             }
         }
         let show_label = hovered == Some(target);
-        let label = (show_label || badge.is_some()).then(|| {
+        let label = show_label.then(|| {
             div()
                 .absolute()
                 .top(u(RADIUS + bottom))
@@ -639,9 +631,6 @@ impl HubView {
                             .child(title),
                     )
                 })
-                .children(badge.map(|n| {
-                    div().px(px(5.)).py(px(1.)).rounded_full().bg(hex(GOLD)).text_color(hex(BG)).text_size(px(11.)).child(n.to_string())
-                }))
                 .into_any_element()
         });
         BuildingDrawn { label, hit: hit.into_any_element() }

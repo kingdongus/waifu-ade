@@ -599,7 +599,7 @@ impl Main {
         cx.notify();
     }
 
-    /// One source for toolbar bubbles and building notifications.
+    /// The count a panel's toolbar item carries.
     pub(crate) fn panel_count(&self, kind: PanelKind, cx: &App) -> Option<usize> {
         let members = self.hub.read(cx).members();
         match kind {

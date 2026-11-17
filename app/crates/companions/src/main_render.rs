@@ -66,12 +66,10 @@ impl Render for Main {
         let busy = self.busy.clone();
         self.hub.update(cx, |h, _| h.set_busy(&busy));
         let targets = companion_hub::hearth::Target::ALL;
-        let badges =
-            targets.into_iter().filter_map(|t| PanelKind::from_hearth(t).and_then(|k| self.panel_count(k, cx)).map(|n| (t, n))).collect();
         let active = targets.into_iter().filter(|&t| PanelKind::from_hearth(t).is_some_and(|k| self.panel_open(k))).collect();
         let hearth_inset = f64::from(self.menu_dock.visible_height() + 52.);
         self.hub.update(cx, |h, _| {
-            h.set_hearth_navigation(badges, active);
+            h.set_hearth_navigation(active);
             h.set_hearth_inset(hearth_inset);
         });
         // Quests: who is on one (a badge over the head), and what was just completed (coins and skulls fly).
