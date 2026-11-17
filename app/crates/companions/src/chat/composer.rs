@@ -22,10 +22,17 @@ impl ChatView {
         self.input.update(cx, |s, cx| s.set_value(value.to_string(), window, cx));
     }
 
-    /// Whether a message cannot go to her right now and waits its turn: she works, or a send or a stop of
-    /// ours is under way.
-    fn busy(&self, cx: &App) -> bool {
-        self.status_word(cx).as_deref() == Some("working") || self.waiting.is_some() || self.sending || self.interrupting
+    /// Whether a message can go to her now: her session is at rest and nothing of ours is under way
+    /// (`portrait::queue_ready`, for a message sent by hand and for the queue alike).
+    fn at_rest(&self, cx: &App) -> bool {
+        let now = now_ms();
+        companion_chat::portrait::queue_ready(
+            self.status_word(cx).as_deref(),
+            self.term_info(cx).3,
+            self.asking(),
+            self.sending || self.interrupting,
+            self.last_sent.map(|(at, started)| (started, now.saturating_sub(at))),
+        )
     }
 
     /// Puts the draft in the queue: it is sent when she is at rest again, after what is queued before it.
@@ -49,22 +56,17 @@ impl ChatView {
 
     /// Sends the first queued message once she is at rest. A failed send keeps the message, first in line.
     pub(super) fn advance_queue(&mut self, cx: &mut Context<Self>) {
-        let status = self.status_word(cx);
         let now = now_ms();
-        // Her turn for what was last sent has begun, also when no frame is drawn to notice it.
-        if status.as_deref() == Some("working")
-            && let Some(w) = self.waiting.as_mut()
-        {
-            w.active = true;
+        // Her turn for what was last sent has begun.
+        if self.status_word(cx).as_deref() == Some("working") {
+            if let Some((_, started)) = self.last_sent.as_mut() {
+                *started = true;
+            }
+            if let Some(w) = self.waiting.as_mut() {
+                w.active = true;
+            }
         }
-        let ready = companion_chat::portrait::queue_ready(
-            status.as_deref(),
-            self.term_info(cx).3,
-            self.asking(),
-            self.sending || self.interrupting,
-            self.waiting.as_ref().map(|w| (w.active, now.saturating_sub(w.sent_ms))),
-        );
-        if self.queue_paused || !ready {
+        if self.queue.is_empty() || self.queue_paused || !self.at_rest(cx) {
             return;
         }
         let Some(client) = self.core.read(cx).client.clone() else { return };
@@ -73,13 +75,15 @@ impl ChatView {
         let payload = text::image_prompt(&next.text, &next.attachments);
         let known: HashSet<String> = self.items.iter().map(|m| m.id.clone()).collect();
         self.sending = true;
+        self.last_sent = Some((now, false));
         self.waiting = Some(Waiting { sent_ms: now, known_ids: known.iter().cloned().collect(), active: false });
         self.pending.push(Pending { text: shown.clone(), attachments: next.attachments.clone(), ts: now, known });
         self.stick = true;
         self.rows = None;
         cx.notify();
         let terminal = self.terminal.clone();
-        let sent_scope = (terminal.clone(), self.term_info(cx).1);
+        let spawn = self.term_info(cx).1;
+        let sent_scope = (terminal.clone(), spawn.clone());
         let task = cx
             .background_executor()
             .spawn(async move { client.call::<Value>("terminal.send", json!({"terminal": terminal, "text": payload})) });
@@ -87,12 +91,24 @@ impl ChatView {
             let result = task.await;
             let _ = this.update(cx, |v, cx| {
                 v.sending = false;
-                if v.terminal == sent_scope.0 && v.term_info(cx).1 == sent_scope.1 {
+                if v.terminal != sent_scope.0 || v.term_info(cx).1 != sent_scope.1 {
+                    // Another session sits in this chat now: the bubble was for the one before.
+                    v.pending.retain(|p| p.ts != now);
+                } else {
                     match result {
-                        Ok(_) => v.sent_history.push((shown, now)),
+                        Ok(_) => {
+                            v.sent_history.push((shown, now));
+                            // The user answered: what she said she needed from them is handled, as with a send by hand.
+                            if let Some(spawn) = spawn.clone() {
+                                let (state, terminal) = (v.state.clone(), v.terminal.clone());
+                                let which = Which::Session { terminal, spawn, kind: "needs-you".into() };
+                                cx.background_executor().spawn(async move { state.mark_notices(&which, "dismissed") }).detach();
+                            }
+                        }
                         Err(e) => {
                             v.pending.retain(|p| p.ts != now);
                             v.waiting = None;
+                            v.last_sent = None;
                             v.queue.insert(0, next);
                             // Not tried again by itself: the user sees why and resumes.
                             v.queue_paused = true;
@@ -108,12 +124,18 @@ impl ChatView {
     }
 
     pub(super) fn send(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.busy(cx) || !self.queue.is_empty() && !self.queue_paused {
+        // A second Enter while the first is on its way sends nothing: its draft is still in the field.
+        if self.sending {
+            return;
+        }
+        if !self.term_info(cx).3 {
+            self.error = Some("This session has ended.".into());
+            return cx.notify();
+        }
+        if !self.at_rest(cx) || !self.queue.is_empty() && !self.queue_paused {
             // What is written while she works, or behind messages that already wait, waits its turn.
             return self.enqueue(window, cx);
         }
-        // Sending by hand takes up a queue that a stop had paused: this message first, the queue after its turn.
-        self.queue_paused = false;
         let draft = self.draft(cx);
         let body = draft.trim().to_string();
         if self.sending || (body.is_empty() && self.attachments.is_empty()) {
@@ -151,6 +173,10 @@ impl ChatView {
         self.history = None;
         self.error = None;
         if !slash {
+            // A message sent by hand takes up a queue that a stop had paused: this one first, the queue
+            // after its turn. A command does not: it has no turn for the queue to wait for.
+            self.queue_paused = false;
+            self.last_sent = Some((sent_at, false));
             self.waiting = Some(Waiting { sent_ms: sent_at, known_ids: known.iter().cloned().collect(), active: false });
             self.pending.push(Pending { text: shown.clone(), attachments: attached.clone(), ts: sent_at, known });
         }
@@ -487,16 +513,26 @@ impl ChatView {
                             .text_color(hex(colors::TEXT))
                             .child(words),
                     )
+                    // Back into the field to change it, which needs the field free; or out of the queue for good.
+                    .child(presentation::control(format!("queue-edit-{i}"), "Edit").on_click(cx.listener(move |v, _, window, cx| {
+                        if i < v.queue.len() {
+                            if v.draft(cx).trim().is_empty() && v.attachments.is_empty() {
+                                let taken = v.queue.remove(i);
+                                v.set_draft(&taken.text, window, cx);
+                                v.attachments = taken.attachments;
+                                v.queue_paused &= !v.queue.is_empty();
+                                v.error = None;
+                            } else {
+                                v.error = Some("Send or clear what is in the field first: a queued message is edited there.".into());
+                            }
+                        }
+                        cx.notify();
+                    })))
                     .child(
-                        crate::controls::hint(presentation::control(format!("queue-remove-{i}"), "×"), "Take this message back").on_click(
-                            cx.listener(move |v, _, window, cx| {
+                        crate::controls::hint(presentation::control(format!("queue-remove-{i}"), "×"), "Remove from the queue").on_click(
+                            cx.listener(move |v, _, _, cx| {
                                 if i < v.queue.len() {
-                                    let taken = v.queue.remove(i);
-                                    // Back in the field if it is empty, so that it can be changed and sent again.
-                                    if v.draft(cx).trim().is_empty() && v.attachments.is_empty() {
-                                        v.set_draft(&taken.text, window, cx);
-                                        v.attachments = taken.attachments;
-                                    }
+                                    v.queue.remove(i);
                                     v.queue_paused &= !v.queue.is_empty();
                                 }
                                 cx.notify();

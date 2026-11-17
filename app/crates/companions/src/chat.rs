@@ -183,6 +183,10 @@ pub struct ChatView {
     queue: Vec<Queued>,
     /// The user stopped her: what is queued waits for the user to send something or to resume it.
     queue_paused: bool,
+    /// The prompt last sent to her, by hand or from the queue: when, and whether her turn for it was
+    /// seen to start. The queue's own record: `waiting` is the row's, and a reply of the turn before
+    /// can clear that one early.
+    last_sent: Option<(u64, bool)>,
     error: Option<String>,
     focus_id: Option<String>,
     notice: Option<(String, Instant)>,
@@ -332,6 +336,7 @@ impl ChatView {
             interrupting: false,
             queue: vec![],
             queue_paused: false,
+            last_sent: None,
             error: None,
             focus_id: None,
             notice: None,
@@ -374,6 +379,10 @@ impl ChatView {
         self.loaded = false;
         self.vitals = None;
         self.ask = None;
+        // What was queued was meant for the session before.
+        self.queue.clear();
+        self.queue_paused = false;
+        self.last_sent = None;
         self.stop_typing();
         self.reload(cx);
         cx.notify();
@@ -455,10 +464,9 @@ impl ChatView {
             dirty |= self.reload(cx); // every ~240 ms
             self.flush_draft(cx);
         }
-        // Queued messages go one at a time, also while the chat is out of view.
-        if !self.queue.is_empty() {
-            self.advance_queue(cx);
-        }
+        // Queued messages go one at a time, also while the chat is out of view. That her turn began is
+        // noted on every tick, with or without a queue: a later message is then not held for a turn long over.
+        self.advance_queue(cx);
         if self.tick_n % 50 == 1 && self.term_info(cx).3 && crate::HEARTBEAT.load(std::sync::atomic::Ordering::Relaxed) {
             let _ = self.state.write_heartbeat(&self.terminal, now_ms()); // every 2 s: the hooks may ask here
         }
