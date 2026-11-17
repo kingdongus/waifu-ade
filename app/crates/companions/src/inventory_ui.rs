@@ -50,6 +50,16 @@ impl InventoryView {
             div().size(px(size)).flex_none().text_size(px(size * 0.6)).text_color(hex(DIM)).child("◇").into_any_element()
         }
     }
+    /// An artifact for an item that has none: one of those the library uses least, a different one
+    /// each time, so a new item shows its picture from the start.
+    pub(super) fn fresh_artwork(&self, item: &str) -> key_items::Artwork {
+        let used = |id: &str| self.data.items.iter().filter(|i| i.id != item && i.artwork.id.as_deref() == Some(id)).count();
+        let all = key_items::artifacts();
+        let least = all.iter().map(|a| used(&a.id)).min();
+        let choices: Vec<_> = all.iter().filter(|a| Some(used(&a.id)) == least).collect();
+        let id = (!choices.is_empty()).then(|| choices[crate::chat::now_ms() as usize % choices.len()].id.clone());
+        key_items::Artwork { version: id.as_ref().map(|_| 1), assignment: id.as_ref().map(|_| "auto".into()), id }
+    }
     pub(super) fn filtered(&self, cx: &gpui::App) -> Vec<KeyItem> {
         let query = self.query.read(cx).value().trim().to_lowercase();
         self.data
@@ -113,7 +123,7 @@ impl InventoryView {
             .items_center()
             .child(div().flex_1().min_w(px(160.)).child(Input::new(&self.query).cleanable(true)))
             .child(self.filter_control(window, cx));
-        for (kind, label) in [("note", "+ Note"), ("file", "+ File reference")] {
+        for (kind, label) in [("note", "+ Key Item"), ("file", "+ File reference")] {
             toolbar = toolbar.child(button(format!("key-add-{kind}"), label.into()).on_click(cx.listener(move |v, _, w, cx| {
                 v.edit(
                     KeyItem {
@@ -229,7 +239,7 @@ impl InventoryView {
         }
         if let Some(item) = selected {
             if !key_items::artifacts().iter().any(|a| Some(a.id.as_str()) == item.artwork.id.as_deref()) {
-                detail = detail.child(div().text_color(hex(DIM)).child("Artwork unavailable. Choose Change artifact to reassign it."));
+                detail = detail.child(div().text_color(hex(DIM)).child("Artwork unavailable. Edit the item to choose another."));
             }
             let edit = item.clone();
             let remove = item.id.clone();
@@ -248,12 +258,6 @@ impl InventoryView {
                                     .text_size(px(crate::tokens::text::PANEL))
                                     .text_color(hex(GOLD))
                                     .child(title(&item)),
-                            )
-                            .child(
-                                button("change-artifact".into(), "Change artifact".into())
-                                    .min_h(px(32.))
-                                    .py(px(2.))
-                                    .on_click(cx.listener(|v, _, w, cx| v.start_picker(w, cx))),
                             )
                             .child(div().text_size(px(crate::tokens::text::EMPHASIS)).child(scope_label(&item, true)))
                             .children(item.projects.iter().filter(|p| !std::path::Path::new(p).exists()).map(|p| {
@@ -334,8 +338,7 @@ impl InventoryView {
         result.into_any_element()
     }
     pub(super) fn picker_view(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
-        let current = self.editing.clone().or_else(|| self.data.items.iter().find(|i| Some(&i.id) == self.selected.as_ref()).cloned());
-        let Some(current) = current else {
+        let Some(current) = self.editing.clone() else {
             self.picking = false;
             return div().into_any_element();
         };
@@ -380,19 +383,8 @@ impl InventoryView {
                         let art = key_items::Artwork { id: Some(id.clone()), version: Some(1), assignment: Some("manual".into()) };
                         if let Some(d) = &mut v.editing {
                             d.artwork = art;
-                            v.finish_picker();
-                        } else {
-                            let mut next = v.data.clone();
-                            if let Some(i) = next.items.iter_mut().find(|i| Some(&i.id) == v.selected.as_ref()) {
-                                i.artwork = art;
-                            }
-                            if v.persist(next, cx) {
-                                if let Some(id) = &v.selected {
-                                    v.edited.insert(id.clone());
-                                }
-                                v.finish_picker();
-                            }
                         }
+                        v.finish_picker();
                         cx.notify();
                     })),
             );

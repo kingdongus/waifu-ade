@@ -48,6 +48,10 @@ pub struct InventoryView {
     body: Entity<TextareaState>,
     undo: Option<Inventory>,
     edited: HashSet<String>,
+    /// The library was read at least once, so a later revision is a change and not the first reading.
+    loaded: bool,
+    /// The library changed while the app ran and waifus have not been told: the offer to broadcast.
+    unsent: bool,
 }
 
 impl InventoryView {
@@ -82,6 +86,8 @@ impl InventoryView {
             editing: None,
             undo: None,
             edited: HashSet::new(),
+            loaded: false,
+            unsent: false,
             title: cx.new(|cx| TextareaState::new(window, cx).auto_grow(1, 2).placeholder("A short, recognizable title")),
             body: cx.new(|cx| TextareaState::new(window, cx).auto_grow(5, 14).placeholder("A decision, plan, reference, or file path…")),
         }
@@ -117,7 +123,7 @@ impl InventoryView {
             match key_items::read(&self.home, "") {
                 Ok(data) => {
                     if data != self.data {
-                        self.data = data;
+                        self.adopt(data);
                         self.undo = None;
                         cx.emit(InventoryChanged(self.data.clone()));
                     }
@@ -184,13 +190,20 @@ impl InventoryView {
         });
         self.edit(item, w, cx);
     }
+    /// Takes the library as read from disk. A revision later than the one held was made elsewhere
+    /// (an approved submission, the command line) and is as unsent as a change made here.
+    fn adopt(&mut self, data: Inventory) {
+        self.unsent |= self.loaded && data.revision > self.data.revision;
+        self.loaded = true;
+        self.data = data;
+    }
     fn load(&mut self, project: &str, cx: &mut Context<Self>) {
         self.global_only = false;
         self.dormant_only = false;
         self.scope = if project.is_empty() { None } else { Some(key_items::canonical_project(project)) };
         match key_items::read(&self.home, project) {
             Ok(v) => {
-                self.data = v;
+                self.adopt(v);
                 self.error = None;
                 self.notice = None;
                 self.undo = None;
@@ -223,7 +236,10 @@ impl InventoryView {
         self.picking = false;
         self.restore_focus = self.picker_launcher.take();
     }
-    fn edit(&mut self, item: KeyItem, window: &mut Window, cx: &mut Context<Self>) {
+    fn edit(&mut self, mut item: KeyItem, window: &mut Window, cx: &mut Context<Self>) {
+        if item.artwork.id.is_none() {
+            item.artwork = self.fresh_artwork(&item.id);
+        }
         self.editor_launcher = window.focused(cx);
         self.title.update(cx, |s, cx| {
             s.set_value(&item.title, window, cx);
@@ -241,6 +257,8 @@ impl InventoryView {
             Ok(v) => {
                 self.undo = None;
                 self.data = v;
+                self.loaded = true;
+                self.unsent = true;
                 cx.emit(InventoryChanged(self.data.clone()));
                 self.error = None;
                 self.notice = Some("Saved to the Key Items library.".into());
@@ -261,6 +279,8 @@ impl InventoryView {
         self.broadcasting = false;
         match result {
             Ok((data, notice)) => {
+                // What changed during the delivery is still to be sent.
+                self.unsent = data.revision > data.broadcast_revision;
                 if self.editing.is_none() {
                     self.data = data;
                 }
@@ -285,13 +305,20 @@ impl Render for InventoryView {
         }
         if let Some(draft) = self.editing.clone() {
             el = el
-                .child(
-                    div().flex().items_center().gap(px(crate::tokens::space::M)).child(self.artifact(&draft, 48., window)).child(
-                        button("draft-art".into(), "Change artifact".into()).on_click(cx.listener(|v, _, w, cx| v.start_picker(w, cx))),
-                    ),
-                )
                 .child("Title")
-                .child(text_box(&self.title, false))
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(crate::tokens::space::M))
+                        .child(self.artifact(&draft, 48., window))
+                        .child(div().flex_1().min_w_0().child(text_box(&self.title, false)))
+                        .child(
+                            button("draft-art".into(), "Change artifact".into())
+                                .flex_none()
+                                .on_click(cx.listener(|v, _, w, cx| v.start_picker(w, cx))),
+                        ),
+                )
                 .child(if draft.kind == "file" { "File reference · path and notes (contents are not copied)" } else { "Content" })
                 .child(text_box(&self.body, false))
                 .child(div().text_color(hex(GOLD)).child("Applies to"))
@@ -370,33 +397,40 @@ impl Render for InventoryView {
         } else {
             el = el.child(self.browser(window, cx));
         }
-        el = el
-            .children(self.notice.clone().map(|s| div().text_color(hex(GOLD)).child(s)))
-            .children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s)))
-            .children(self.error.is_some().then(|| {
-                button("key-reload".into(), "Refresh (keeps your draft)".into()).on_click(cx.listener(|v, _, _, cx| v.load("", cx)))
-            }));
-        if self.editing.is_none() && self.data.revision > self.data.broadcast_revision {
-            el = el
-                .child(
-                    button("key-broadcast".into(), if self.broadcasting { "Broadcasting…" } else { "Broadcast update" }.into()).on_click(
-                        cx.listener(|v, _, _, cx| {
-                            if !v.broadcasting {
-                                v.broadcasting = true;
-                                v.error = None;
-                                cx.emit(InventoryBroadcast(v.data.revision));
-                                cx.notify();
-                            }
-                        }),
-                    ),
-                )
-                .child(
-                    div()
-                        .text_size(px(crate::tokens::text::BODY))
-                        .text_color(hex(DIM))
-                        .child("Notify waifus in affected projects. Global changes notify everyone. Saving alone does not interrupt them."),
-                );
+        // The offer to tell the waifus stands beside the line that says what was saved.
+        let offer = self.editing.is_none() && self.unsent && self.data.revision > self.data.broadcast_revision;
+        if self.notice.is_some() || offer {
+            let line = self.notice.clone().unwrap_or_else(|| "Key Items changed.".into());
+            let mut row =
+                div().flex().flex_wrap().items_center().gap(px(crate::tokens::space::M)).child(div().text_color(hex(GOLD)).child(line));
+            if offer {
+                row = row
+                    .child(
+                        button("key-broadcast".into(), if self.broadcasting { "Broadcasting…" } else { "Broadcast update" }.into())
+                            .flex_none()
+                            .min_h(px(32.))
+                            .py(px(2.))
+                            .on_click(cx.listener(|v, _, _, cx| {
+                                if !v.broadcasting {
+                                    v.broadcasting = true;
+                                    v.error = None;
+                                    cx.emit(InventoryBroadcast(v.data.revision));
+                                    cx.notify();
+                                }
+                            })),
+                    )
+                    .child(crate::ui::info(
+                        "key-broadcast-info",
+                        "Notifies waifus in affected projects. Global changes notify everyone. Saving alone does not interrupt them.",
+                    ));
+            }
+            el = el.child(row);
         }
+        el = el.children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s))).children(
+            self.error.is_some().then(|| {
+                button("key-reload".into(), "Refresh (keeps your draft)".into()).on_click(cx.listener(|v, _, _, cx| v.load("", cx)))
+            }),
+        );
         el.into_any_element()
     }
 }
