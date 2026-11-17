@@ -223,6 +223,37 @@ function lineageSetup() {
   }));
   return { q: questById(posted.id), a, h };
 }
+test("a completion note is stored with the quest and sent to the user as a notice, once", async () => {
+  const { listNotices } = await import("../src/inbox.ts");
+  const { questCLI } = await import("../src/quest-runner.ts");
+  const { q, a, h } = active();
+  process.env.HC_TERMINAL_ID = "t1";
+  const before = listNotices().length;
+  assert.throws(() => reportQuest(q.id, a.id, "done", true, h, "not a link"), /http/);
+  assert.throws(() => reportQuest(q.id, a.id, "x".repeat(4001), true, h), /1–4000/);
+  assert.equal(questById(q.id).state, "active", "a refused report changes nothing");
+  const note = "## What changed\nThe parser accepts tabs.\n\n## Verified\nnpm test";
+  assert.equal(reportQuest(q.id, a.id, note, true, h, "https://example.com/pull/7").reason, note);
+  const sent = listNotices().filter((n) => n.key === `quest:${q.id}`);
+  assert.equal(listNotices().length, before + 1);
+  assert.deepEqual(
+    [sent[0].kind, sent[0].title, sent[0].body, sent[0].url, sent[0].character, sent[0].terminal],
+    ["pr", `Quest completed: ${q.title}`, note, "https://example.com/pull/7", "mina", "t1"],
+  );
+  reportQuest(q.id, a.id, "again", true, h);
+  assert.equal(listNotices().length, before + 1, "a repeated report sends nothing");
+  // The command line: the note in words or from a file, never both.
+  assert.throws(() => questCLI(["complete", q.id, a.id, "words", "--note-file", "f"]), /not both/);
+  assert.throws(() => questCLI(["fail", q.id, a.id, "why", "--url", "https://example.com"]), /goes with complete/);
+});
+test("a failed quest tells the user too", async () => {
+  const { listNotices } = await import("../src/inbox.ts");
+  const { q, a, h } = active();
+  process.env.HC_TERMINAL_ID = "t1";
+  reportQuest(q.id, a.id, "The API key is missing.", false, h);
+  const sent = listNotices().find((n) => n.key === `quest:${q.id}`)!;
+  assert.deepEqual([sent.kind, sent.title, sent.body], ["needs-you", `Quest failed: ${q.title}`, "The API key is missing."]);
+});
 test("a supervisor up the lineage can complete its performer's quest, also after the performer was dismissed", () => {
   const { q, a, h } = lineageSetup();
   assert.deepEqual(
@@ -609,7 +640,7 @@ test("quest take: a companion works a quest in its own session and reports it fr
   const a = attempt(questById(q.id))!;
   assert.equal(took.state, "active");
   assert.deepEqual([a.terminal, a.spawn, a.character, a.claimed, a.worktree], ["t1", "s1", "mina", true, repo]);
-  assert.equal(took.complete, `waifu quest complete ${q.id} ${a.id} "What changed and how you verified it"`);
+  assert.equal(took.complete, `waifu quest complete ${q.id} ${a.id} --note-file FILE [--url PULL_REQUEST_URL]`);
   assert.equal(boardSnapshot(h).quests[0].state, "active", "no launch gate, and the session is live: it stays active");
   assert.equal(reportQuest(q.id, a.id, "Fixed and verified", true, h).state, "completed");
   assert.deepEqual(

@@ -23,6 +23,7 @@ import {
 } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
+import { postNotice, sessionSender } from "./inbox.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
 import { readSpawn, companionStatus } from "./store.ts";
 import { prepareWorkspace } from "./worktrees.ts";
@@ -34,8 +35,8 @@ export const QUEST_HELP = `Quest board — shared tasks for later, separate from
   waifu quest delete QUEST REVISION
   waifu quest take QUEST REVISION
   waifu quest accept QUEST REVISION [CHARACTER|random]
-  waifu quest complete QUEST ATTEMPT "What changed and how you verified it"
-  waifu quest fail QUEST ATTEMPT "Why the task cannot continue"
+  waifu quest complete QUEST ATTEMPT ["Completion note" | --note-file FILE] [--url PULL_REQUEST_URL]
+  waifu quest fail QUEST ATTEMPT ["Why the task cannot continue" | --note-file FILE]
 Both estimates are required. Effort: 1 trivial, 5 major. Impact: 1 small benefit, 5 major benefit.
 Edit amends an open or failed quest's text (the revision is in \`waifu quest list\`); a running or
 completed quest keeps its text. Only the fields given change; an empty --details clears them.
@@ -52,7 +53,10 @@ Accept/Restart in the board launches the selected companion (Random by default) 
 Complete and fail run from the assigned session, or from a supervisor above it in its lineage (the
 companion that posted the quest, or one above that). A supervisor can also complete an attempt that
 failed because its companion was dismissed after the work landed (say, its pull request merged).
-Completion is explicit: finishing a reply does not complete a quest. Dismiss removes only the
+Completion is explicit: finishing a reply does not complete a quest. The completion note is what the user
+reads to decide whether to look closer, and it is sent to them as a notice: say what changed, how you
+verified it, and what is left open or risky; give the pull request with --url. Use --note-file for more
+than a line or two (markdown, up to 4000 characters). Dismiss removes only the
 board entry; an already running companion keeps working. Failed worktrees are retained.
 `;
 
@@ -100,7 +104,8 @@ export function takeFromSession(id: string, revision: number, h = new Herdr()) {
     attempt: a.id,
     state: q.state,
     title: q.title,
-    complete: `waifu quest complete ${q.id} ${a.id} "What changed and how you verified it"`,
+    complete: `waifu quest complete ${q.id} ${a.id} --note-file FILE [--url PULL_REQUEST_URL]`,
+    note: "Write the completion note to FILE first: what changed, how you verified it, what is left open or risky. The user gets it as a notice.",
     fail: `waifu quest fail ${q.id} ${a.id} "Why the task cannot continue"`,
   };
 }
@@ -130,7 +135,7 @@ export function acceptQuest(id: string, revision: number, character = "random", 
 }
 export function questTask(q: Quest): string {
   const a = attempt(q)!;
-  return `Quest assignment: ${q.title}\n\n${q.summary}\n\n${q.details}\n\nWork in this isolated worktree. Complete the task, verify it, and commit significant work. When it is done, push your branch and open a pull request (if the repository has a remote), unless the quest says otherwise. Do not merge it, do not force-push, and do not push to the main branch. If you need clarification, ask the user and wait; do not mark the quest complete.\nAfter the work is actually complete, run:\nwaifu quest complete ${q.id} ${a.id} "Brief outcome and verification"\nIf you cannot continue, run:\nwaifu quest fail ${q.id} ${a.id} "Reason"\nThese commands must run from your assigned companion session.`;
+  return `Quest assignment: ${q.title}\n\n${q.summary}\n\n${q.details}\n\nWork in this isolated worktree. Complete the task, verify it, and commit significant work. When it is done, push your branch and open a pull request (if the repository has a remote), unless the quest says otherwise. Do not merge it, do not force-push, and do not push to the main branch. If you need clarification, ask the user and wait; do not mark the quest complete.\nAfter the work is actually complete, write a completion note for the user (what changed, how you verified it, what is left open or risky; markdown, a few short paragraphs at most) to a file and run:\nwaifu quest complete ${q.id} ${a.id} --note-file FILE [--url PULL_REQUEST_URL]\nThe note is stored with the quest and sent to the user as a notice. If you cannot continue, run:\nwaifu quest fail ${q.id} ${a.id} "Reason"\nThese commands must run from your assigned companion session.`;
 }
 export function performQuest(id: string, token: string, h = new Herdr()) {
   let ownsLaunch = false;
@@ -242,7 +247,40 @@ export function questGate(id: string, token: string, argv: string[]): number {
   return 1;
 }
 const NOT_YOURS = "Only the assigned quest session, or a supervisor above it in its lineage, can report this attempt.";
-export function reportQuest(id: string, token: string, result: string, completed: boolean, h = new Herdr()) {
+/** The longest completion note (or reason for a failure): what a notice's body holds. */
+export const NOTE_MAX = 4000;
+const noteError = `Include a note of 1–${NOTE_MAX} characters.`;
+
+/**
+ * Tells the user that a quest was reported complete or failed: a notice from the session that reported
+ * it, carrying the note. One notice for each quest, replaced by a later report. Never the reason a
+ * report fails: the quest's state is already written.
+ */
+function announce(q: Quest, completed: boolean, url: string | undefined, h: Herdr): void {
+  try {
+    const title = `Quest ${completed ? "completed" : "failed"}: ${q.title}`.replace(/\s+/g, " ").slice(0, 120);
+    postNotice(
+      sessionSender(h),
+      { kind: completed ? (url ? "pr" : "done") : "needs-you", title, body: (q.reason ?? "").slice(0, 4000), url, key: `quest:${q.id}` },
+      Date.now(),
+      false,
+    );
+  } catch {
+    /* no live session to speak for, or a note the inbox refuses: the quest still says it */
+  }
+}
+
+/** A report from the assigned session or a supervisor: the quest's state, its note, and a notice to the user. */
+export function reportQuest(id: string, token: string, result: string, completed: boolean, h = new Herdr(), url?: string) {
+  if (url && !/^https?:\/\/\S+$/.test(url)) throw new Error("--url takes a single http(s) link.");
+  const before = questById(id).state;
+  const settled = settle(id, token, result, completed, h);
+  // A repeated report of a quest already settled says nothing new.
+  if (settled.state !== before) announce(settled, completed, url, h);
+  return settled;
+}
+
+function settle(id: string, token: string, result: string, completed: boolean, h: Herdr) {
   const q = questById(id),
     a = attempt(q),
     terminal = process.env.HC_TERMINAL_ID;
@@ -250,7 +288,7 @@ export function reportQuest(id: string, token: string, result: string, completed
   if (a.terminal !== terminal || readSpawn(terminal)?.spawn !== a.spawn) return superviseQuest(q, a, terminal, result, completed, h);
   if (completed && q.state === "completed") return q; // Lost response retry.
   if (q.state !== "active" || !a.claimed) throw new Error("Quest is not active.");
-  if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
+  if (!result.trim() || result.length > NOTE_MAX) throw new Error(noteError);
   const live = h.terminal(terminal);
   if (live.state !== "live" || live.labels[LABEL.spawn] !== a.spawn || !existsSync(a.worktree))
     throw new Error("Quest session or worktree is no longer live.");
@@ -271,7 +309,7 @@ export function reportQuest(id: string, token: string, result: string, completed
 function superviseQuest(q: Quest, a: Attempt, terminal: string, result: string, completed: boolean, h: Herdr) {
   const rec = terminal.includes("/") ? null : readSpawn(terminal);
   if (!rec || !supervisorsOf(a).some((s) => s.terminal === terminal && s.spawn === rec.spawn)) throw new Error(NOT_YOURS);
-  if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
+  if (!result.trim() || result.length > NOTE_MAX) throw new Error(noteError);
   const live = h.terminal(terminal);
   if (live.state !== "live" || live.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
   return settleAttempt(q.id, a.id, completed, `${result.trim()} (reported by ${rec.character})`);
@@ -435,7 +473,19 @@ export function questCLI(args: string[]): unknown {
     process.exitCode = questGate(id, arg, rest[0] === "--" ? rest.slice(1) : rest);
     return undefined;
   }
-  if (cmd === "complete" || cmd === "fail") return reportQuest(id, arg, rest.join(" "), cmd === "complete");
+  if (cmd === "complete" || cmd === "fail") {
+    // The note in words, or from a file; a pull request's link beside it.
+    const words: string[] = [],
+      flags: Record<string, string> = {};
+    for (let i = 0; i < rest.length; i++) {
+      if (rest[i] === "--note-file" || rest[i] === "--url") flags[rest[i]] = rest[++i] ?? "";
+      else words.push(rest[i]);
+    }
+    if ("--note-file" in flags && words.length) throw new Error("Give the note in words or with --note-file, not both.");
+    if ("--url" in flags && cmd === "fail") throw new Error("--url goes with complete.");
+    const note = "--note-file" in flags ? readFileSync(flags["--note-file"], "utf8") : words.join(" ");
+    return reportQuest(id, arg, note, cmd === "complete", undefined, flags["--url"] || undefined);
+  }
   if (cmd === "post") {
     const fields = parseFlags(args.slice(1), ["--title", "--summary", "--details-file", "--effort", "--impact"]);
     const details = fields["--details-file"] ? readFileSync(fields["--details-file"], "utf8") : "";

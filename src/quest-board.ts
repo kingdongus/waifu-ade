@@ -224,7 +224,7 @@ export function failQuest(id: string, token: string, reason: string, expected?: 
   return updateAttempt(id, token, (q, a) => {
     if ((a.restUntil ?? 0) > Date.now() || (expected && (a.terminal !== expected.terminal || a.spawn !== expected.spawn))) return;
     q.state = "failed";
-    q.reason = reason.slice(0, 2000);
+    q.reason = reason.slice(0, 4100);
   });
 }
 const same = (a: SessionRef, b: SessionRef) => a.terminal === b.terminal && a.spawn === b.spawn;
@@ -264,7 +264,7 @@ export function settleAttempt(id: string, token: string, completed: boolean, rea
     if (q.state === to) return q;
     if (!(completed ? ["active", "failed"] : ["starting", "active"]).includes(q.state)) throw new Error(`Quest is ${q.state}.`);
     q.state = to;
-    q.reason = reason.slice(0, 2000);
+    q.reason = reason.slice(0, 4100);
     changed(q);
     return q;
   });
