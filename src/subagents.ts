@@ -61,6 +61,8 @@ function sessionHeader(text: string) {
     cwd: meta.cwd,
     since: Date.parse(meta.timestamp),
     child: Boolean(meta.thread_source === "subagent" || meta.source?.subagent),
+    // Codex's own reviewer of a session's commands (its "guardian"): a thread of the session, but no helper of the waifu's.
+    review: meta.thread_source === "guardian_review" || meta.source?.subagent?.other === "guardian",
     parent: meta.parent_thread_id ?? meta.source?.subagent?.thread_spawn?.parent_thread_id,
     name: String(meta.agent_path?.split("/").at(-1) || meta.agent_nickname || "Subagent").slice(0, 60),
     turns: turnIds(text),
@@ -161,7 +163,7 @@ export function subagentSnapshot() {
           return false;
         };
         children = sessions
-          .filter((s) => s.meta.child && belongs(s.meta))
+          .filter((s) => s.meta.child && !s.meta.review && belongs(s.meta))
           .slice(-20)
           .map((s) => ({ id: s.meta.id, name: s.meta.name, state: tail(s).state }));
       }

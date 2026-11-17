@@ -93,7 +93,19 @@ export function endedEpisode(text: string): import("./episodes.ts").EpisodeSigna
  * guess (the one started in its folder since the spawn); a `codex` the user runs there must not fill its chat.
  */
 function launchedAs(file: string, name: string): boolean {
-  return section(file).includes(`You are speaking as ${name}, a companion character`);
+  return section(file, false, HEAD_BYTES).includes(`You are speaking as ${name}, a companion character`);
+}
+
+/** The persona is looked for in this much of a session file's start. */
+const HEAD_BYTES = 128 * 1024;
+
+/**
+ * How long an answer of `launchedAs` holds. Codex creates the file when it starts and writes the persona
+ * with the first turn, so a "no" from a file still shorter than its head is only "not yet": it is asked
+ * again when the file has grown. Once the head is all there, the answer is final.
+ */
+function personaStamp(file: string): string {
+  return statSync(file).size >= HEAD_BYTES ? "head" : `growing:${fileStamp(file)}`;
 }
 
 /** One observer pass over the Codex companions whose session file is known. Returns what it did, per terminal. */
@@ -104,7 +116,7 @@ export function syncCodexProgress(
   const out: Record<string, string> = {};
   const codex = rows.filter((r) => r.agent === "codex" && r.session);
   if (!codex.length) return out;
-  const cache = new ObserverCache("codex-progress", 2);
+  const cache = new ObserverCache("codex-progress", 3);
   for (const row of codex) {
     try {
       const file = row.session!;
@@ -128,7 +140,7 @@ export function syncCodexProgress(
         out[row.terminal] = "unknown";
         continue;
       }
-      if (!cache.get(`persona:${file}:${name}`, "head", () => launchedAs(file, name))) {
+      if (!cache.get(`persona:${file}:${name}`, personaStamp(file), () => launchedAs(file, name))) {
         out[row.terminal] = "not its session";
         continue;
       }

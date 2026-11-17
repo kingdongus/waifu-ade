@@ -150,6 +150,21 @@ test("Codex: a session in the folder that was not launched as the companion neve
   delete process.env.CODEX_HOME;
 });
 
+test("Codex: a session file that has no persona yet is asked again once it has grown", () => {
+  const dir = setup("t2v", "/repo");
+  const file = join(dir, "rollout-x-late.jsonl");
+  // Codex creates the file at start and writes the persona with the first turn.
+  writeFileSync(file, meta("late", "/repo"));
+  assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 5_000), { t2v: "not its session" }, "not yet");
+  appendFileSync(file, persona("joseph") + started("T1", 6) + user("Are you there?", 6) + said("A", "Here.", 8));
+  assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 10_000), { t2v: "logged 2" }, "the earlier no was not final");
+  assert.deepEqual(
+    readItems("t2v").map((i) => i.kind),
+    ["you", "say"],
+  );
+  delete process.env.CODEX_HOME;
+});
+
 test("Codex: no prompt yet, or an interrupted turn: nothing to log", () => {
   const dir = setup("t2w", "/repo2");
   const file = join(dir, "rollout-x-thread2.jsonl");
