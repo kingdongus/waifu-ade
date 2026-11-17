@@ -42,7 +42,14 @@ impl Main {
         let summary = |group: &[Member]| {
             let working = group.iter().filter(|m| m.state.as_deref() == Some("working")).count();
             let blocked = group.iter().filter(|m| m.state.as_deref() == Some("blocked")).count();
-            if blocked > 0 { format!("{working} working · {blocked} need you") } else { format!("{working} working") }
+            {
+                use companion_hub::world::Status;
+                if blocked > 0 {
+                    format!("{} · {}", Status::Working.count(working), Status::NeedsYou.count(blocked))
+                } else {
+                    Status::Working.count(working)
+                }
+            }
         };
         let group_width = f64::max(1.0, list_w - 12.0);
         let card_w = crate::party_cards::width(group_width - 10.);

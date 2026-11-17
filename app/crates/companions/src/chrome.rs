@@ -144,7 +144,7 @@ impl Main {
                         Chip::Chat {
                             name: ch.map_or_else(|| live.character.clone(), |c| c.name.clone()),
                             plate: ch.map(|c| c.plate.clone()),
-                            status: world::state_label(live.state.as_deref(), live.news).1,
+                            status: world::Status::of(live.state.as_deref(), live.news).color(),
                             project: basename(&live.project).to_string(),
                             agent: live.agent,
                             character: live.character,

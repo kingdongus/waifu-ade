@@ -12,15 +12,17 @@ use std::{path::Path, rc::Rc};
 pub fn width(available: f64) -> f64 {
     available.clamp(1., 232.)
 }
+/// A member's state in words, and the portrait that shows it. An unread reply has its own mark on
+/// the card, so the words say what she is doing.
 pub fn status(m: &Member) -> (&'static str, &'static str) {
-    match m.state.as_deref() {
-        Some("working") => ("Working", "working"),
-        Some("blocked") => ("Waiting", "blocked"),
-        Some("done") => ("Finished", "done"),
-        Some("idle") => ("Resting", "idle"),
-        Some("error") => ("Error", "error"),
-        _ => ("Status unavailable", "idle"),
-    }
+    let face = match m.state.as_deref() {
+        Some("working") => "working",
+        Some("blocked") => "blocked",
+        Some("done") => "done",
+        Some("error") => "error",
+        _ => "idle",
+    };
+    (companion_hub::world::Status::of(m.state.as_deref(), false).label(), face)
 }
 pub fn counts(row: Option<&ChildRow>) -> String {
     match row {
@@ -28,9 +30,15 @@ pub fn counts(row: Option<&ChildRow>) -> String {
             let running = r.children.iter().filter(|c| c.state == "running").count();
             let done = r.children.iter().filter(|c| c.state == "done").count();
             let other = r.children.len() - running - done;
-            format!("{running} running · {done} done{}", if other > 0 { format!(" · {other} other") } else { String::new() })
+            use companion_hub::world::Status;
+            format!(
+                "{} · {}{}",
+                Status::Working.count(running),
+                Status::Finished.count(done),
+                if other > 0 { format!(" · {other} other") } else { String::new() }
+            )
         }
-        _ => "— running · — done".into(),
+        _ => "— working · — finished".into(),
     }
 }
 /// The shell is shared with historical character galleries; callers supply their

@@ -402,17 +402,94 @@ pub fn reserve_origins_with_growth(mut layout: Layout, sanctuary: f64, bounds: &
     layout
 }
 
-/// A companion's state as a word and a colour (`stateLabel`).
-pub fn state_label(state: Option<&str>, news: bool) -> (&'static str, u32) {
-    match state {
-        Some("blocked") => ("! Needs you", 0xd9bd7a),
-        _ if news => ("✦ New reply", 0x8fe3b8),
-        Some("working") => ("Working", 0xeee5d3),
-        Some("done") => ("Finished", 0xaaa999),
-        Some("idle") => ("Resting", 0xaaa999),
-        Some("error") => ("Error", 0xff8b83),
-        _ => ("Unknown", 0xaaa999),
+/// What a waifu is doing, in the one set of words, signs and colours every view uses for it: the
+/// Hub's pills, the party cards, the chat's header and the counts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Status {
+    /// She waits for the user: a permission, an answer.
+    NeedsYou,
+    /// She said something that has not been read.
+    NewReply,
+    Working,
+    /// She waits for something that is not the user (a tool, another session).
+    Waiting,
+    Finished,
+    Resting,
+    Error,
+    Unknown,
+}
+
+impl Status {
+    /// From a session's reported state (`working`, `blocked`, `done`, `idle`, `error`) and whether it
+    /// has an unread reply. Waiting for the user comes before everything, an unread reply next.
+    pub fn of(state: Option<&str>, news: bool) -> Self {
+        match state {
+            Some("blocked") => Self::NeedsYou,
+            _ if news => Self::NewReply,
+            Some("working") => Self::Working,
+            Some("done") => Self::Finished,
+            Some("idle") => Self::Resting,
+            Some("error") => Self::Error,
+            _ => Self::Unknown,
+        }
     }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::NeedsYou => "Needs you",
+            Self::NewReply => "New reply",
+            Self::Working => "Working",
+            Self::Waiting => "Waiting",
+            Self::Finished => "Finished",
+            Self::Resting => "Resting",
+            Self::Error => "Error",
+            Self::Unknown => "Unknown",
+        }
+    }
+
+    /// The one-character sign that stands for the state where there is no room for the word.
+    pub fn glyph(self) -> &'static str {
+        match self {
+            Self::NeedsYou => "!",
+            Self::NewReply => "✦",
+            Self::Working => "⚒",
+            Self::Waiting => "◷",
+            Self::Finished => "✓",
+            Self::Resting => "☾",
+            Self::Error => "×",
+            Self::Unknown => "?",
+        }
+    }
+
+    pub fn color(self) -> u32 {
+        match self {
+            Self::NeedsYou => 0xd9bd7a,
+            Self::NewReply => 0x8fe3b8,
+            Self::Working => 0xeee5d3,
+            Self::Error => 0xff8b83,
+            Self::Waiting | Self::Finished | Self::Resting | Self::Unknown => 0xaaa999,
+        }
+    }
+
+    /// How many of something are in this state, as a count reads: "3 working", "1 needs you".
+    pub fn count(self, n: usize) -> String {
+        match self {
+            Self::NeedsYou => format!("{n} {}", if n == 1 { "needs you" } else { "need you" }),
+            other => format!("{n} {}", other.label().to_lowercase()),
+        }
+    }
+}
+
+/// A waifu's state as a pill's words (the sign before the two states that call for the user) and a
+/// colour (`stateLabel`).
+pub fn state_label(state: Option<&str>, news: bool) -> (&'static str, u32) {
+    let status = Status::of(state, news);
+    let words = match status {
+        Status::NeedsYou => "! Needs you",
+        Status::NewReply => "✦ New reply",
+        other => other.label(),
+    };
+    (words, status.color())
 }
 
 /// A floating window kept on screen (`clampWindow`); `shown_h`: its folded height.
@@ -493,5 +570,40 @@ impl Camera {
         let p = self.world_point(Pt { x: t.x, y: t.y });
         let r = (t.r + 140.0) * self.zoom;
         p.x + r > 0.0 && p.y + r > 0.0 && p.x - r < v.width && p.y - r < v.height
+    }
+}
+
+#[cfg(test)]
+mod status_tests {
+    use super::Status;
+
+    #[test]
+    fn one_state_reads_the_same_everywhere() {
+        assert_eq!(Status::of(Some("blocked"), true), Status::NeedsYou, "waiting for the user comes first");
+        assert_eq!(Status::of(Some("working"), true), Status::NewReply);
+        assert_eq!(Status::of(Some("working"), false).label(), "Working");
+        assert_eq!(Status::of(Some("done"), false).label(), "Finished");
+        assert_eq!(Status::of(Some("idle"), false).label(), "Resting");
+        assert_eq!(Status::of(None, false).label(), "Unknown");
+        assert_eq!(Status::Working.count(3), "3 working");
+        assert_eq!(Status::Finished.count(0), "0 finished");
+        assert_eq!(Status::NeedsYou.count(1), "1 needs you");
+        assert_eq!(Status::NeedsYou.count(2), "2 need you");
+        let all = [
+            Status::NeedsYou,
+            Status::NewReply,
+            Status::Working,
+            Status::Waiting,
+            Status::Finished,
+            Status::Resting,
+            Status::Error,
+            Status::Unknown,
+        ];
+        for (i, a) in all.iter().enumerate() {
+            for b in &all[i + 1..] {
+                assert_ne!(a.label(), b.label());
+                assert_ne!(a.glyph(), b.glyph());
+            }
+        }
     }
 }

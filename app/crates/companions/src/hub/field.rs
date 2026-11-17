@@ -1,13 +1,12 @@
 //! The field's drawing: every island with its clearings, pills, scenery and waifus, the lines of lineage and the letters in flight.
 use super::{
-    DIM, GOLD, HubView, TitleKey, color, epoch_ms, gestures, lighting, one_line, part, pills, pixels, placement, resonance, size_px,
-    sprites,
+    HubView, TitleKey, color, epoch_ms, gestures, lighting, one_line, part, pills, pixels, placement, resonance, size_px, sprites,
 };
 use crate::ui::{hex, parse_hex};
 use companion_hub::hearth;
 use companion_hub::mail::{self};
 use companion_hub::scene::lineage_dots;
-use companion_hub::world::{self, Layout, Member, Pt, island_depth, state_label};
+use companion_hub::world::{self, Layout, Member, Pt, island_depth};
 use gpui::prelude::*;
 use gpui::{AnyElement, Bounds, Context, Div, Hsla, Pixels, StyleRefinement, Window, canvas, div, fill, img, point, px};
 use pills::{PillKey, project_title, worktree_pill};
@@ -642,11 +641,11 @@ impl HubView {
         // World anchors and labels, painted above every island.
         let Pt { x: wx, y: wy } = stance.corner(place);
         let anchor = (stance.anchor(place), ch.plate.clone());
-        let (status, scolor) = match self.combat.model.get(&key, combat_now).map(|e| e.state) {
-            Some(companion_hub::combat::State::NeedsInput) => ("! Needs you", GOLD),
-            Some(companion_hub::combat::State::Waiting) => ("Waiting", DIM),
-            Some(companion_hub::combat::State::Blocked) => ("Blocked", GOLD),
-            _ => state_label(m.state.as_deref(), m.news),
+        // What her fight says comes first: it knows a wait for the user from a wait for a tool.
+        let status = match self.combat.model.get(&key, combat_now).map(|e| e.state) {
+            Some(companion_hub::combat::State::NeedsInput | companion_hub::combat::State::Blocked) => world::Status::NeedsYou,
+            Some(companion_hub::combat::State::Waiting) => world::Status::Waiting,
+            _ => world::Status::of(m.state.as_deref(), m.news),
         };
         let label = sprites::Label {
             left: wx * s,
@@ -654,18 +653,8 @@ impl HubView {
             width: actor_width * s,
             name: one_line(&ch.name),
             name_color: parse_hex(&ch.plate).into(),
-            status: match status {
-                "! Needs you" | "Blocked" => "!",
-                "✦ New reply" => "✦",
-                "Working" => "⚒",
-                "Finished" => "✓",
-                "Resting" => "☾",
-                "Waiting" => "◷",
-                "Error" => "×",
-                _ => "?",
-            }
-            .into(),
-            status_color: hex(scolor).into(),
+            status: status.glyph().into(),
+            status_color: hex(status.color()).into(),
         };
         Some(Actor { items, hit, above, key, anchor, label })
     }
