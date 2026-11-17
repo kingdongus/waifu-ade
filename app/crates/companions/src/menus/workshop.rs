@@ -98,7 +98,11 @@ impl MenuView {
 
     pub(super) fn accessibility_notice(&self, key: &str, settings: &AppSettings, system_reduced: bool) -> Div {
         let notice = accessibility_effect(key, settings, system_reduced);
-        if notice.is_empty() { div() } else { div().relative().text_size(px(12.)).text_color(color("gold")).child(format!("⚑ {notice}")) }
+        if notice.is_empty() {
+            div()
+        } else {
+            div().relative().text_size(px(crate::tokens::text::BODY)).text_color(color("gold")).child(format!("⚑ {notice}"))
+        }
     }
 
     pub(super) fn selector(
@@ -172,7 +176,7 @@ impl MenuView {
 
     pub(super) fn workshop(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let s = self.data.settings.clone();
-        let mut body = div().flex().flex_col().gap(px(12.));
+        let mut body = div().flex().flex_col().gap(px(crate::tokens::space::M));
         // Keep each feature's switches and values together, rather than grouping by widget type.
         let groups: &[(&str, &str, &[&str])] = &[
             ("graphics", "Weather", &["weather", "weather intensity", "weather cycle duration", "weather frequency"]),
@@ -189,7 +193,7 @@ impl MenuView {
                 continue;
             }
             if !searching(&self.query) {
-                body = body.child(div().mt(px(12.)).text_size(px(18.)).text_color(color("gold")).child(title));
+                body = body.child(div().mt(px(12.)).text_size(px(crate::tokens::text::SECTION)).text_color(color("gold")).child(title));
             }
             for key in keys {
                 body = self.workshop_toggles(body, &s, key, cx);
@@ -209,7 +213,7 @@ impl MenuView {
                 .card()
                 .flex()
                 .flex_col()
-                .gap(px(12.))
+                .gap(px(crate::tokens::space::M))
                 .child(div().text_color(color("gold")).child("Metaprogression"))
                 .child(self.label("Back to zero clears all bestiary defeat counts. Waifus, quests, Key Items and settings are kept."));
             if self.reset_armed {
@@ -365,7 +369,7 @@ impl MenuView {
                         .tooltip(move |window, cx| gpui_component::tooltip::Tooltip::new(help).build(window, cx))
                         .flex()
                         .items_center()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .child(div().flex_1().min_w_0().child(toggle))
                         .child(self.accessibility_notice(key, s, cx.reduce_motion())),
                 ),
@@ -378,7 +382,7 @@ impl MenuView {
     pub(super) fn workshop_lighting(&mut self, mut body: Div, s: &AppSettings, window: &mut Window, cx: &mut Context<Self>) -> Div {
         if self.shows("lighting", "lighting atmosphere day night ambient brightness system clock local time sync") {
             let light = &s.lighting;
-            let mut presets = div().flex().flex_wrap().gap(px(8.));
+            let mut presets = div().flex().flex_wrap().gap(px(crate::tokens::space::S));
             for (id, title) in [("morning", "Morning"), ("day", "Day"), ("dusk", "Dusk"), ("night", "Night")] {
                 presets = presets.child(self.button(
                     format!("lighting-{id}"),
@@ -393,7 +397,7 @@ impl MenuView {
                         .relative()
                         .flex()
                         .flex_col()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .child(div().text_color(color("gold")).child("Time of day"))
                         .child(self.accessibility_notice("time-of-day", s, cx.reduce_motion()))
                         .child(
@@ -417,7 +421,7 @@ impl MenuView {
                     .relative()
                     .flex()
                     .flex_col()
-                    .gap(px(10.))
+                    .gap(px(crate::tokens::space::S))
                     .child(div().text_color(color("gold")).child("Lighting lab · developer tools"));
                 for (key, title, on) in
                     [("lighting-debug", "Show light bounds", light.debug), ("lighting-test", "Test light by the Tavern", light.test_light)]
@@ -439,7 +443,7 @@ impl MenuView {
                         div()
                             .flex()
                             .flex_wrap()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .child(self.label(format!("{title} · {value}")))
                             .child(self.button(format!("{key}-less"), "−", Action::LightingValue(key, value.saturating_sub(step)), cx))
                             .child(self.button(format!("{key}-more"), "+", Action::LightingValue(key, value + step), cx)),
@@ -467,7 +471,7 @@ impl MenuView {
                         .relative()
                         .flex()
                         .flex_col()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(div().text_color(color("gold")).child(format!("Particle density · {}%", s.particle_density)))
                         .child(self.accessibility_notice("Particle density", s, cx.reduce_motion()))
                         .child(self.slider("Particle density", s.particle_density, 10., 400., window, cx)),
@@ -480,7 +484,7 @@ impl MenuView {
                     div()
                         .flex()
                         .flex_col()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(div().text_color(color("gold")).child(format!("Island growth · {}%", s.island_growth.clamp(50, 300))))
                         .child(self.accessibility_notice("Island growth", s, cx.reduce_motion()))
                         .child(self.slider("Island growth", s.island_growth.clamp(50, 300), 50., 300., window, cx))
@@ -499,7 +503,7 @@ impl MenuView {
                     div()
                         .flex()
                         .flex_col()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(div().text_color(color("gold")).child(format!("Weather intensity · {}%", s.weather_intensity.min(100))))
                         .child(self.accessibility_notice("Weather intensity", s, cx.reduce_motion()))
                         .child(self.slider("Weather intensity", s.weather_intensity.min(100), 0., 100., window, cx)),
@@ -512,7 +516,7 @@ impl MenuView {
                     div()
                         .flex()
                         .flex_col()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(
                             div()
                                 .text_color(color("gold"))
@@ -535,7 +539,7 @@ impl MenuView {
                         div()
                             .flex()
                             .flex_col()
-                            .gap(px(10.))
+                            .gap(px(crate::tokens::space::S))
                             .child(
                                 div()
                                     .text_color(color("gold"))
@@ -554,7 +558,7 @@ impl MenuView {
                     div()
                         .flex()
                         .flex_col()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(div().text_color(color("gold")).child(format!("Weather frequency · {}%", s.weather_frequency.min(100))))
                         .child(self.accessibility_notice("Weather frequency", s, cx.reduce_motion()))
                         .child(self.slider("Weather frequency", s.weather_frequency.min(100), 0., 100., window, cx))
@@ -583,7 +587,7 @@ impl MenuView {
             .relative()
             .flex()
             .items_center()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .child(self.button("debug-island-add", "Add debug island", Action::Debug(DebugAction::Add), cx).flex_none());
         if !islands.is_empty() {
             bar = bar.child(self.button("debug-island-clear", "Remove all", Action::Debug(DebugAction::Clear), cx).flex_none());
@@ -598,18 +602,23 @@ impl MenuView {
                 .relative()
                 .flex()
                 .items_center()
-                .gap(px(12.))
+                .gap(px(crate::tokens::space::M))
                 .child(div().flex_1().min_w_0().text_color(color("gold")).child(island.title()))
                 .child(self.button(format!("debug-island-locate-{id}"), "Locate", Action::Debug(DebugAction::Locate(id)), cx).flex_none())
                 .child(self.button(format!("debug-island-remove-{id}"), "Remove", Action::Debug(DebugAction::Remove(id)), cx).flex_none());
-            let mut card = self.card().flex().flex_col().gap(px(12.)).child(head);
+            let mut card = self.card().flex().flex_col().gap(px(crate::tokens::space::M)).child(head);
             for (key, title, value, min, max, change) in island.counts() {
                 let step = |label: &'static str, to: u32, this: &Self, cx: &Context<Self>| {
                     this.button(format!("debug-island-{key}-{label}-{id}"), label, Action::Debug(DebugAction::Change(id, change(to))), cx)
                         .flex_none()
                         .w(px(44.))
                 };
-                let mut row = div().relative().flex().items_center().gap(px(8.)).child(div().flex_1().min_w_0().child(self.label(title)));
+                let mut row = div()
+                    .relative()
+                    .flex()
+                    .items_center()
+                    .gap(px(crate::tokens::space::S))
+                    .child(div().flex_1().min_w_0().child(self.label(title)));
                 if key == "waifus" {
                     row = row.child(step("−5", value.saturating_sub(5).max(min), self, cx));
                 }
@@ -635,7 +644,7 @@ impl MenuView {
                     .relative()
                     .flex()
                     .items_center()
-                    .gap(px(12.))
+                    .gap(px(crate::tokens::space::M))
                     .child(div().w(px(112.)).flex_none().child(self.label("Weather")))
                     .child(div().flex_1().min_w_0().child(weather)),
             );
@@ -655,7 +664,7 @@ impl MenuView {
                         .relative()
                         .flex()
                         .items_center()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .child(div().w(px(112.)).flex_none().child(self.label("Biome")))
                         .child(div().flex_1().min_w_0().child(biome)),
                 );
@@ -682,13 +691,13 @@ impl MenuView {
                 self.card()
                     .flex()
                     .flex_col()
-                    .gap(px(6.))
+                    .gap(px(crate::tokens::space::S))
                     .child(
                         div()
                             .relative()
                             .flex()
                             .items_center()
-                            .gap(px(12.))
+                            .gap(px(crate::tokens::space::M))
                             .child(div().flex_1().min_w_0().child(self.label("New worktrees start from")))
                             .child(div().flex_1().min_w_0().child(general)),
                     )
@@ -699,7 +708,7 @@ impl MenuView {
             );
             for project in self.projects() {
                 let base = self.base_row(&project, s, window, cx);
-                let mut row = div().relative().flex().items_center().w_full().gap(px(12.)).child(
+                let mut row = div().relative().flex().items_center().w_full().gap(px(crate::tokens::space::M)).child(
                     div()
                         .flex_1()
                         .min_w_0()
@@ -724,7 +733,7 @@ impl MenuView {
                 }
                 row =
                     row.child(self.button(format!("reseed-{project}"), "Re-seed island", Action::Reseed(project.clone()), cx).flex_none());
-                body = body.child(self.card().flex().flex_col().gap(px(8.)).child(row).child(base));
+                body = body.child(self.card().flex().flex_col().gap(px(crate::tokens::space::S)).child(row).child(base));
             }
         }
         body
@@ -771,7 +780,7 @@ impl MenuView {
             .flex()
             .items_center()
             .w_full()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .child(div().w(px(190.)).flex_none().child(self.label("New worktrees start from")))
             .child(div().flex_1().min_w_0().child(selector))
             .child(div().flex_1().min_w_0().child(
@@ -849,7 +858,7 @@ impl MenuView {
                         .relative()
                         .flex()
                         .items_center()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .w_full()
                         .child(div().w(px(150.)).flex_none().child(switch))
                         .child(div().flex_1().min_w_0().child(model))
@@ -859,7 +868,7 @@ impl MenuView {
                             }),
                         ))
                         .child(div().w(px(140.)).flex_none().child(effort));
-                let mut row = div().flex().flex_col().gap(px(6.)).child(line);
+                let mut row = div().flex().flex_col().gap(px(crate::tokens::space::S)).child(line);
                 if info.as_ref().is_some_and(|i| !i.installed) {
                     row = row.child(self.label("Not installed"));
                 }
@@ -908,12 +917,12 @@ impl MenuView {
                     window,
                     cx,
                 );
-                let mut row = div().flex().flex_col().gap(px(10.)).child(
+                let mut row = div().flex().flex_col().gap(px(crate::tokens::space::S)).child(
                     div()
                         .flex()
                         .flex_wrap()
                         .items_center()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .child(div().flex_1().min_w(px(180.)).child(toggle))
                         .child(div().flex_1().min_w(px(200.)).child(harness)),
                 );
@@ -996,7 +1005,7 @@ impl MenuView {
                             div()
                                 .flex()
                                 .flex_wrap()
-                                .gap(px(10.))
+                                .gap(px(crate::tokens::space::S))
                                 .child(div().flex_1().min_w(px(180.)).child(model))
                                 .child(div().w(px(150.)).child(effort)),
                         )

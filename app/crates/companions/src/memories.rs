@@ -217,9 +217,10 @@ impl Render for MemoryView {
         if let Some(f) = self.restore_focus.take() {
             w.focus(&f, cx);
         }
-        let mut root = div().id("character-memories").size_full().min_h_0().flex().flex_col().gap(px(12.)).text_color(hex(TEXT));
+        let mut root =
+            div().id("character-memories").size_full().min_h_0().flex().flex_col().gap(px(crate::tokens::space::M)).text_color(hex(TEXT));
         if let Some(e) = &self.error {
-            root = root.child(div().text_color(hex(0xff9999)).child(e.clone()));
+            root = root.child(div().text_color(hex(crate::tokens::ERROR)).child(e.clone()));
         }
         if let Some(draft) = self.editing.clone() {
             return root
@@ -234,7 +235,7 @@ impl Render for MemoryView {
                 .child(
                     div()
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .child(button("memory-save".into(), "Save approved memory".into()).on_click(cx.listener(|v, _, _, cx| {
                             let Some(mut m) = v.editing.clone() else { return };
                             m.title = v.title.read(cx).value().trim().into();

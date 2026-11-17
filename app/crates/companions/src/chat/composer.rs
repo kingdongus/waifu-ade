@@ -367,30 +367,32 @@ impl ChatView {
             self.error.clone()
         };
         let slash = self.slash_options(cx);
-        let small = |t: String| div().text_size(px(12.)).text_color(hex(colors::DIM)).child(t);
-        let mut col = div().w_full().min_w_0().flex_none().flex().flex_col().gap(px(4.)).font_family(UI_FONT);
+        let small = |t: String| div().text_size(px(crate::tokens::text::BODY)).text_color(hex(colors::DIM)).child(t);
+        let mut col = div().w_full().min_w_0().flex_none().flex().flex_col().gap(px(crate::tokens::space::XS)).font_family(UI_FONT);
         if !self.attachments.is_empty() {
-            col = col.child(div().flex().flex_wrap().gap(px(8.)).children(self.attachments.iter().enumerate().map(|(i, a)| {
-                div().flex().flex_col().gap(px(2.)).child(img(PathBuf::from(&a.path)).size(px(96.))).child(
-                    div()
-                        .id(SharedString::from(format!("rm-img-{i}")))
-                        .text_size(px(12.))
-                        .text_color(hex(colors::LIGHT))
-                        .cursor_pointer()
-                        .child(format!("Image {} · Remove", i + 1))
-                        .on_click(cx.listener(move |v, _, _, cx| {
-                            if !v.sending && i < v.attachments.len() {
-                                let removed = v.attachments.remove(i);
-                                let path = PathBuf::from(removed.path);
-                                let cache = companion_state::waifu_home().join("attachments/companion");
-                                if path.parent() == Some(cache.as_path()) {
-                                    let _ = std::fs::remove_file(path);
+            col = col.child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(self.attachments.iter().enumerate().map(
+                |(i, a)| {
+                    div().flex().flex_col().gap(px(crate::tokens::space::XS)).child(img(PathBuf::from(&a.path)).size(px(96.))).child(
+                        div()
+                            .id(SharedString::from(format!("rm-img-{i}")))
+                            .text_size(px(crate::tokens::text::BODY))
+                            .text_color(hex(colors::LIGHT))
+                            .cursor_pointer()
+                            .child(format!("Image {} · Remove", i + 1))
+                            .on_click(cx.listener(move |v, _, _, cx| {
+                                if !v.sending && i < v.attachments.len() {
+                                    let removed = v.attachments.remove(i);
+                                    let path = PathBuf::from(removed.path);
+                                    let cache = companion_state::waifu_home().join("attachments/companion");
+                                    if path.parent() == Some(cache.as_path()) {
+                                        let _ = std::fs::remove_file(path);
+                                    }
                                 }
-                            }
-                            cx.notify();
-                        })),
-                )
-            })));
+                                cx.notify();
+                            })),
+                    )
+                },
+            )));
         }
         if !slash.is_empty() {
             let sel = self.slash_index.min(slash.len() - 1);
@@ -398,10 +400,10 @@ impl ChatView {
                 slash.iter().take(8).enumerate().map(|(i, s)| {
                     div()
                         .flex()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .px(px(8.))
                         .py(px(2.))
-                        .text_size(px(13.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .when(i == sel, |d| d.bg(hex(colors::DARK)))
                         .child(div().text_color(hex(colors::TEXT)).child(s.command.clone()))
                         .child(div().text_color(hex(colors::DIM)).child(s.description.clone()))
@@ -410,19 +412,24 @@ impl ChatView {
         }
         if let Some(cmd) = self.slash_command.clone().filter(|_| alive) {
             col = col.child(
-                div().flex().gap(px(8.)).items_center().child(small(format!("{cmd} sent to the waifu's terminal above."))).child(
-                    div()
-                        .id("back-to-chat")
-                        .px(px(8.))
-                        .py(px(3.))
-                        .border_1()
-                        .border_color(parse_hex(&ch.plate))
-                        .text_size(px(12.))
-                        .text_color(hex(colors::LIGHT))
-                        .cursor_pointer()
-                        .child("Back to chat")
-                        .on_click(cx.listener(|v, _, window, cx| v.back_to_chat(window, cx))),
-                ),
+                div()
+                    .flex()
+                    .gap(px(crate::tokens::space::S))
+                    .items_center()
+                    .child(small(format!("{cmd} sent to the waifu's terminal above.")))
+                    .child(
+                        div()
+                            .id("back-to-chat")
+                            .px(px(8.))
+                            .py(px(3.))
+                            .border_1()
+                            .border_color(parse_hex(&ch.plate))
+                            .text_size(px(crate::tokens::text::BODY))
+                            .text_color(hex(colors::LIGHT))
+                            .cursor_pointer()
+                            .child("Back to chat")
+                            .on_click(cx.listener(|v, _, window, cx| v.back_to_chat(window, cx))),
+                    ),
             );
         }
         if self.interrupting {
@@ -444,7 +451,7 @@ impl ChatView {
                 .border_color(if blocked { parse_hex(&ch.plate) } else { hex(colors::DARK) })
                 .bg(hex(colors::FILL))
                 .text_color(hex(colors::TEXT))
-                .text_size(px(16.))
+                .text_size(px(crate::tokens::text::READING))
                 .on_action(cx.listener(|v, _: &crate::ChatHistoryUp, window, cx| v.on_arrow(-1, false, window, cx)))
                 .on_action(cx.listener(|v, _: &crate::ChatHistoryDown, window, cx| v.on_arrow(1, false, window, cx)))
                 .on_action(cx.listener(|v, _: &crate::ChatRecallUp, window, cx| v.on_arrow(-1, true, window, cx)))
@@ -462,7 +469,7 @@ impl ChatView {
             div()
                 .flex()
                 .flex_wrap()
-                .gap(px(8.))
+                .gap(px(crate::tokens::space::S))
                 .items_center()
                 .child(presentation::control("chat-attach", "Attach").on_click(cx.listener(|v, _, _, cx| v.pick_images(cx))))
                 .child(

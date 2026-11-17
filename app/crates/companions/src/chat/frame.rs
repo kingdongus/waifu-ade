@@ -111,7 +111,7 @@ impl ChatView {
             .overflow_hidden()
             .bg(outside)
             .p(px(14.))
-            .gap(px(8.))
+            .gap(px(crate::tokens::space::S))
             .child(crate::rpg::RpgUi::shared().chrome(if self.uber {
                 crate::rpg::Skin::ChatUberFrame
             } else {
@@ -195,7 +195,7 @@ impl ChatView {
                 .bg(hex(colors::FILL))
                 .border_1()
                 .border_color(hex(colors::LIGHT))
-                .text_size(px(12.))
+                .text_size(px(crate::tokens::text::BODY))
                 .text_color(hex(colors::LIGHT))
                 .cursor_pointer()
                 .hover(|d| d.bg(hex(colors::DARK)))
@@ -299,9 +299,9 @@ impl ChatView {
                         .px(px(8.))
                         .flex()
                         .items_center()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .bg(hex(colors::FILL))
-                        .text_size(px(12.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(colors::DIM))
                         .child(div().text_color(hex(colors::LIGHT)).child(format!("{}'s terminal", ch.name)))
                         .child(div().flex_1().overflow_hidden().whitespace_nowrap().child(title))
@@ -324,14 +324,14 @@ impl ChatView {
             .overflow_y_scroll()
             .flex()
             .flex_col()
-            .gap(px(8.))
+            .gap(px(crate::tokens::space::S))
             .child(self.header(&cid, &ch, alive, cx))
             .child(
                 div()
                     .flex()
                     .flex_wrap()
                     .items_center()
-                    .gap(px(4.))
+                    .gap(px(crate::tokens::space::XS))
                     .min_w_0()
                     .flex_none()
                     .child(
@@ -344,9 +344,9 @@ impl ChatView {
                             .aria_label(format!("{} Key Items", self.key_titles.len()))
                             .flex()
                             .items_center()
-                            .gap(px(6.))
+                            .gap(px(crate::tokens::space::S))
                             .flex_none()
-                            .text_size(px(12.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .font_family(UI_FONT)
                             .child(img(self.repo.join("app/assets/ui/key_items/assets/ui/key_items.png")).size(px(20.)))
                             .relative()
@@ -383,12 +383,17 @@ impl ChatView {
                     .children(agent.as_deref().and_then(crate::ui::harness_badge)),
             )
             .children(self.pins_panel(cx))
-            .child(crate::vitals::meters(&self.repo, vitals, self.size.0 <= 720., "chat-vitals").flex_row().flex_wrap().gap(px(12.)));
+            .child(
+                crate::vitals::meters(&self.repo, vitals, self.size.0 <= 720., "chat-vitals")
+                    .flex_row()
+                    .flex_wrap()
+                    .gap(px(crate::tokens::space::M)),
+            );
         root.child(header)
             .children(pane)
             .child(div().relative().flex_1().min_h_0().flex().flex_col().child(list).children(jump))
             .children(ask)
-            .child(div().h(px(25.)).flex_none().text_size(px(12.)).text_color(hex(0xb4acc2)).child(
+            .child(div().h(px(25.)).flex_none().text_size(px(crate::tokens::text::BODY)).text_color(hex(0xb4acc2)).child(
                 if self.status_word(cx).as_deref() == Some("working") {
                     "Working…"
                 } else if self.interrupting {
@@ -406,7 +411,7 @@ impl ChatView {
                     .bg(hex(0x11111f))
                     .flex()
                     .flex_col()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(presentation::control("chat-image-close", "Close image").on_click(cx.listener(|v, _, w, cx| {
                         v.image_preview = None;
                         v.focus_input(w, cx);

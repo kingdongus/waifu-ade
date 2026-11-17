@@ -196,7 +196,7 @@ CASES["hall-search"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "-
 CASES["hall-search-empty"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "z z z"], hall_expect="results=0")
 CASES["hall-project"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "tab enter down enter"], hall_expect='project=Some("/hearth-smoke/project-0")')
 CASES["hall-scroll"] = dict(count=3, hall=101, args=["--panel", "leaderboard", "--window", "1440x960", "--scroll-at", "700,550,-700"], hall_scroll=True)
-CASES["hall-select"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "1440x960", "--click-at", "220,400"], hall_detail=True, hall_expect='selected=Some("miso")')
+CASES["hall-select"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "1440x960", "--click-at", "425,400"], hall_detail=True, hall_expect='selected=Some("miso")')
 CASES["hall-detail-scroll"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "1440x960", "--scroll-at", "1180,650,-500"], window="panel:leaderboard")
 CASES["hall-chat"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "m i n a enter", "--press-later", "tab tab enter"], window="chat:tH0")
 CASES["hall-locate"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "m i n a enter", "--press-later", "tab enter"], window="windows=[]")

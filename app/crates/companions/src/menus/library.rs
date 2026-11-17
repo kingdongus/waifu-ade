@@ -22,7 +22,7 @@ pub(super) fn chapters() -> Vec<Chapter> {
 
 impl MenuView {
     pub(super) fn library(&self, cx: &mut Context<Self>) -> AnyElement {
-        let mut root = div().flex().flex_col().gap(px(16.));
+        let mut root = div().flex().flex_col().gap(px(crate::tokens::space::L));
         let selected = self.section.parse::<usize>().unwrap_or(0);
         let found: Vec<_> = self
             .chapters
@@ -40,14 +40,23 @@ impl MenuView {
                         .relative()
                         .flex()
                         .flex_col()
-                        .gap(px(16.))
-                        .child(div().font_family("Georgia").text_size(px(24.)).text_color(color("gold")).child(c.title))
-                        .child(TextView::markdown(SharedString::from(format!("manual-chapter-{i}")), c.body).text_size(px(15.))),
+                        .gap(px(crate::tokens::space::L))
+                        .child(
+                            div()
+                                .font_family(crate::tokens::HEADING_FONT)
+                                .text_size(px(crate::tokens::text::PANEL))
+                                .text_color(color("gold"))
+                                .child(c.title),
+                        )
+                        .child(
+                            TextView::markdown(SharedString::from(format!("manual-chapter-{i}")), c.body)
+                                .text_size(px(crate::tokens::text::EMPHASIS)),
+                        ),
                 ),
             );
         }
         if !searching(&self.query) {
-            let mut nav = div().flex().flex_wrap().gap(px(10.));
+            let mut nav = div().flex().flex_wrap().gap(px(crate::tokens::space::S));
             for (idx, label) in [
                 (selected.checked_sub(1), "← Previous chapter"),
                 ((selected + 1 < self.chapters.len()).then_some(selected + 1), "Next chapter →"),

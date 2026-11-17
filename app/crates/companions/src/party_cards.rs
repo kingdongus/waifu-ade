@@ -31,11 +31,11 @@ pub fn counts(row: Option<&ChildRow>) -> String {
             let done = r.children.iter().filter(|c| c.state == "done").count();
             let other = r.children.len() - running - done;
             use companion_hub::world::Status;
-            // Named, since the words are the ones her own state uses on the line above.
+            // Named, and counted with the states' signs: the line is as wide as the card.
             format!(
-                "Sub-agents: {} · {}{}",
-                Status::Working.count(running),
-                Status::Finished.count(done),
+                "Sub-agents: {running} {} · {done} {}{}",
+                Status::Working.glyph(),
+                Status::Finished.glyph(),
                 if other > 0 { format!(" · {other} other") } else { String::new() }
             )
         }
@@ -100,14 +100,14 @@ pub fn card(
                 .top(px(16.))
                 .flex()
                 .items_center()
-                .gap(px(5.))
+                .gap(px(crate::tokens::space::XS))
                 .px(px(8.))
                 .py(px(4.))
                 .bg(hex(0x3f1d2d))
                 .border_1()
                 .border_color(hex(0xe8767d))
                 .text_color(hex(0xf0dfc2))
-                .text_size(px(11.))
+                .text_size(px(crate::tokens::text::CAPTION))
                 .line_height(px(14.))
                 .child(skin.art("party-cards/uber_sigil.png", 12.))
                 .child("UBER"),
@@ -172,12 +172,12 @@ pub fn card(
                         .flex()
                         .items_center()
                         .justify_center()
-                        .font_family("Georgia")
-                        .text_size(px(16.))
+                        .font_family(crate::tokens::HEADING_FONT)
+                        .text_size(px(crate::tokens::text::READING))
                         .line_height(px(19.))
                         .text_color(plate)
                         .text_center()
-                        .gap(px(5.))
+                        .gap(px(crate::tokens::space::XS))
                         .child(skin.chrome(Skin::PartyName))
                         .child(div().relative().min_w_0().child(name))
                         .children(unread.then(|| {
@@ -186,7 +186,7 @@ pub fn card(
                                 .relative()
                                 .flex_none()
                                 .text_color(hex(0x69cf9a))
-                                .text_size(px(12.))
+                                .text_size(px(crate::tokens::text::BODY))
                                 .aria_label("New reply")
                                 .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
                                 .child("●")
@@ -205,7 +205,7 @@ pub fn card(
                 .pb(px(16.))
                 .flex()
                 .flex_col()
-                .gap(px(8.))
+                .gap(px(crate::tokens::space::S))
                 .child(div().id(SharedString::from(format!("{id}-details"))).flex_1().min_h_0().overflow_y_scroll().child(body))
                 .child(footer.flex_none().h(px(32.))),
         )
@@ -220,11 +220,26 @@ pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str) -> D
         .min_w_0()
         .flex()
         .flex_col()
-        .gap(px(6.))
+        .gap(px(crate::tokens::space::XS))
         .text_color(hex(0xeee9dd))
-        .child(div().mt(px(3.)).font_family("Georgia").text_size(px(17.)).line_height(px(22.)).text_center().child(label))
+        .child(
+            div()
+                .mt(px(3.))
+                .font_family(crate::tokens::HEADING_FONT)
+                .text_size(px(crate::tokens::text::SECTION))
+                .line_height(px(22.))
+                .text_center()
+                .child(label),
+        )
         .child(crate::vitals::party_meters(repo, row.and_then(|r| r.vitals.as_ref()), id))
-        .child(div().font_family("Georgia").text_size(px(14.)).line_height(px(18.)).text_center().child(counts(row)))
+        .child(
+            div()
+                .font_family(crate::tokens::HEADING_FONT)
+                .text_size(px(crate::tokens::text::EMPHASIS))
+                .line_height(px(18.))
+                .text_center()
+                .child(counts(row)),
+        )
 }
 impl Main {
     pub(crate) fn party_card(&self, m: &Member, card_w: f64, _card_h: f64, _show_children: bool, cx: &mut Context<Self>) -> Stateful<Div> {
@@ -237,7 +252,7 @@ impl Main {
         let row = self.child_row(m);
         let mut body = live_body(&self.repo, m, row, &id);
         if scope == "beacon" {
-            body = body.child(div().text_size(px(12.)).child(format!(
+            body = body.child(div().text_size(px(crate::tokens::text::BODY)).child(format!(
                 "{} · {}",
                 companion_hub::world::basename(&m.project),
                 companion_hub::world::worktree_label(companion_hub::world::basename(&m.worktree))
@@ -248,7 +263,7 @@ impl Main {
             crate::panels::button(format!("{id}-memories"), "Memories".into())
                 .flex()
                 .items_center()
-                .gap(px(6.))
+                .gap(px(crate::tokens::space::XS))
                 .child(crate::memories::icon(&self.repo, 20))
                 .on_click(cx.listener(move |v, _, w, cx| {
                     if !v.panel_open(crate::PanelKind::Memories) {
@@ -258,7 +273,7 @@ impl Main {
                     v.memories.update(cx, |m, cx| m.open_character(&memory_member.character, &memory_member.project, w, cx));
                 })),
         );
-        let mut foot = div().w_full().min_w_0().flex().gap(px(8.));
+        let mut foot = div().w_full().min_w_0().flex().gap(px(crate::tokens::space::S));
         if !m.terminal.contains('/') {
             let rest = m.clone();
             let dismiss = m.clone();
@@ -307,17 +322,17 @@ impl Main {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .font_family("Georgia")
-                    .text_size(px(14.))
+                    .font_family(crate::tokens::HEADING_FONT)
+                    .text_size(px(crate::tokens::text::EMPHASIS))
                     .text_color(hex(0xc2bccf))
-                    .gap(px(6.))
+                    .gap(px(crate::tokens::space::XS))
                     .child(div().relative().when(busy, |d| d.opacity(0.5)).child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)))
                     .child(div().relative().child(if busy { "Dismissing…" } else { "Dismiss" })),
             );
         }
         let mut body = body;
         if let Some(error) = self.notices.get(&format!("dismiss:{}", m.key())).or_else(|| self.notices.get("dismiss")) {
-            body = body.child(div().text_size(px(12.)).text_color(hex(0xff8b83)).child(error.clone()));
+            body = body.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(crate::tokens::ERROR)).child(error.clone()));
         }
         let key = m.key();
         card(

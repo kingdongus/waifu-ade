@@ -17,8 +17,13 @@ The findings below describe the app before the work; this says what has been app
 - **Step 3, state messages:** applied where views differed. `companion_hub::copy` holds the
   sentence for a list a filter emptied and those for a core that is not reachable. Loading was
   already "Loading {what}…" everywhere after step 1.
+- **Step 4, tokens:** applied to type, fonts, gaps and the error colour
+  (`app/crates/companions/src/tokens.rs`). Text has seven sizes (11, 12, 14, 16 for a chat's
+  messages, 18, 22, and 30 for one large figure) where it had fifteen; gaps are 4, 8, 12 or 16;
+  fonts and the error red are named. Paddings and control heights are left to step 5, which
+  replaces the hand-made controls they belong to.
 - **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and steps
-  4 to 7.
+  5 to 7.
 
 ## How this was done, and what it cannot say
 

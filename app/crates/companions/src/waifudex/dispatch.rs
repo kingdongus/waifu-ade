@@ -267,7 +267,7 @@ impl Render for DispatchPicker {
         let width = (f32::from(w.viewport_size().width) - 32.).clamp(220., 560.);
         let selected = self.selected.and_then(|i| self.destinations.get(i));
         let project = selected.map(|d| d.project.clone());
-        let mut choices = div().flex().flex_col().gap(px(8.));
+        let mut choices = div().flex().flex_col().gap(px(crate::tokens::space::S));
         let mut seen = BTreeSet::new();
         for (i, d) in self.destinations.iter().enumerate() {
             if seen.insert(d.project.clone()) {
@@ -280,7 +280,7 @@ impl Render for DispatchPicker {
                 );
             }
         }
-        let mut branches = div().flex().flex_col().gap(px(6.));
+        let mut branches = div().flex().flex_col().gap(px(crate::tokens::space::S));
         for (i, d) in self.destinations.iter().enumerate().filter(|(_, d)| Some(&d.project) == project.as_ref()) {
             branches = branches.child(
                 button(format!("dex-branch-{i}"), format!("{} · {}", d.branch, d.workspace))
@@ -291,7 +291,7 @@ impl Render for DispatchPicker {
             );
         }
         let matches = self.matches();
-        let mut conflicts = div().flex().flex_col().gap(px(6.));
+        let mut conflicts = div().flex().flex_col().gap(px(crate::tokens::space::S));
         for terminal in &matches {
             let id = terminal.clone();
             conflicts = conflicts.child(button(format!("dex-conflict-{terminal}"), format!("Locate {terminal}")).on_click(cx.listener(
@@ -344,12 +344,15 @@ impl Render for DispatchPicker {
                     .p(px(20.))
                     .flex()
                     .flex_col()
-                    .gap(px(12.))
+                    .gap(px(crate::tokens::space::M))
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                     .child(self.skin.chrome(Skin::Window))
-                    .child(div().relative().text_size(px(22.)).child(format!("Start a session for {}", self.name)))
+                    .child(div().relative().text_size(px(crate::tokens::text::PANEL)).child(format!("Start a session for {}", self.name)))
                     .child(
-                        div().relative().text_size(px(13.)).child("This starts a new session. It does not move or stop existing sessions."),
+                        div()
+                            .relative()
+                            .text_size(px(crate::tokens::text::BODY))
+                            .child("This starts a new session. It does not move or stop existing sessions."),
                     )
                     .when(self.loading, |d| d.child(div().relative().child("Loading projects and worktrees…")))
                     .when(!self.loading && self.destinations.is_empty(), |d| {
@@ -381,7 +384,7 @@ impl Render for DispatchPicker {
                             .relative()
                             .flex()
                             .flex_wrap()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .child(button("dex-dispatch-cancel".into(), "Cancel".into()).when(self.pending, |d| d.opacity(0.5)).on_click(
                                 cx.listener(|v, _, _, cx| {
                                     if !v.pending {

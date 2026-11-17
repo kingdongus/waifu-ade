@@ -24,7 +24,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-const UI_FONT: &str = "Helvetica Neue";
+pub(crate) use crate::tokens::UI_FONT;
 const INPUT_H: f32 = 60.0;
 mod ask;
 mod composer;

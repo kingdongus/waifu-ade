@@ -279,14 +279,14 @@ impl Render for InventoryView {
         if self.picking {
             return self.picker_view(window, cx);
         }
-        let mut el = div().id("inventory").size_full().min_h_0().flex().flex_col().gap(px(12.)).text_color(hex(TEXT));
+        let mut el = div().id("inventory").size_full().min_h_0().flex().flex_col().gap(px(crate::tokens::space::M)).text_color(hex(TEXT));
         if self.editing.is_some() {
             el = el.overflow_y_scroll();
         }
         if let Some(draft) = self.editing.clone() {
             el = el
                 .child(
-                    div().flex().items_center().gap(px(12.)).child(self.artifact(&draft, 48., window)).child(
+                    div().flex().items_center().gap(px(crate::tokens::space::M)).child(self.artifact(&draft, 48., window)).child(
                         button("draft-art".into(), "Change artifact".into()).on_click(cx.listener(|v, _, w, cx| v.start_picker(w, cx))),
                     ),
                 )
@@ -297,7 +297,7 @@ impl Render for InventoryView {
                 .child(div().text_color(hex(GOLD)).child("Applies to"))
                 .child(
                     div()
-                        .text_size(px(12.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(DIM))
                         .child("Choose global or any projects. No selection keeps this item dormant and available on demand."),
                 )
@@ -337,7 +337,7 @@ impl Render for InventoryView {
             el = el.child(
                 div()
                     .flex()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(primary_button("key-save".into(), "Save item".into()).on_click(cx.listener(|v, _, window, cx| {
                         let Some(mut item) = v.editing.clone() else { return };
                         item.title = v.title.read(cx).value().trim().to_string();
@@ -372,7 +372,7 @@ impl Render for InventoryView {
         }
         el = el
             .children(self.notice.clone().map(|s| div().text_color(hex(GOLD)).child(s)))
-            .children(self.error.clone().map(|s| div().text_color(hex(0xff8b83)).child(s)))
+            .children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s)))
             .children(self.error.is_some().then(|| {
                 button("key-reload".into(), "Refresh (keeps your draft)".into()).on_click(cx.listener(|v, _, _, cx| v.load("", cx)))
             }));
@@ -392,7 +392,7 @@ impl Render for InventoryView {
                 )
                 .child(
                     div()
-                        .text_size(px(12.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(DIM))
                         .child("Notify waifus in affected projects. Global changes notify everyone. Saving alone does not interrupt them."),
                 );

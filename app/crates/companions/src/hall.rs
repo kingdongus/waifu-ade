@@ -251,17 +251,22 @@ impl HallView {
         )
     }
     fn stat(&self, label: &str, value: String, icon: &str) -> Div {
-        div().min_w_0().flex_1().flex().items_center().gap(px(8.)).child(self.art(icon, 24.)).child(
+        div().min_w_0().flex_1().flex().items_center().gap(px(crate::tokens::space::S)).child(self.art(icon, 24.)).child(
             div()
                 .min_w_0()
                 .flex()
                 .flex_col()
-                .child(div().text_size(px(20.)).text_color(color("gold")).child(value))
-                .child(div().text_size(px(11.)).text_color(color("textSecondary")).child(label.to_string())),
+                .child(div().text_size(px(crate::tokens::text::PANEL)).text_color(color("gold")).child(value))
+                .child(div().text_size(px(crate::tokens::text::CAPTION)).text_color(color("textSecondary")).child(label.to_string())),
         )
     }
     fn heading(&self, text: &str) -> Div {
-        div().flex_none().font_family("Georgia").text_size(px(21.)).text_color(color("gold")).child(text.to_string())
+        div()
+            .flex_none()
+            .font_family(crate::tokens::HEADING_FONT)
+            .text_size(px(crate::tokens::text::PANEL))
+            .text_color(color("gold"))
+            .child(text.to_string())
     }
     fn rank_card(&self, i: usize, width: f32, cx: &mut Context<Self>) -> AnyElement {
         let row = &self.rows[i];
@@ -271,9 +276,11 @@ impl HallView {
             .w_full()
             .flex()
             .flex_col()
-            .gap(px(10.))
+            .gap(px(crate::tokens::space::S))
             .text_color(color("textPrimary"))
-            .child(div().font_family("Georgia").text_size(px(22.)).child(format!("Rank {}", i + 1)))
+            .child(
+                div().font_family(crate::tokens::HEADING_FONT).text_size(px(crate::tokens::text::SECTION)).child(format!("Rank {}", i + 1)),
+            )
             .child(format!("{} completed quest{}", row.completed, if row.completed == 1 { "" } else { "s" }))
             .child(format!("{} average impact", fmt_metric(row.impact)))
             .children((self.selected.as_ref() == Some(&id)).then(|| div().text_color(color("gold")).child("Selected")));
@@ -289,7 +296,7 @@ impl HallView {
                 .min_h(px(32.))
                 .py(px(4.))
                 .px(px(6.))
-                .text_size(px(13.)),
+                .text_size(px(crate::tokens::text::BODY)),
         );
         crate::party_cards::card(
             &self.skin,
@@ -313,7 +320,7 @@ impl HallView {
         let Some((rank, row)) = self.selected.as_ref().and_then(|id| self.rows.iter().enumerate().find(|(_, r)| &r.character == id)) else {
             return div().into_any_element();
         };
-        let mut body = div().relative().flex().flex_col().gap(px(12.));
+        let mut body = div().relative().flex().flex_col().gap(px(crate::tokens::space::M));
         if !sidebar {
             body = body.child(self.skin.button("hall-back", "← Back to honor roll", cx.listener(|v, _, w, cx| v.back(w, cx))).w_full());
         }
@@ -323,11 +330,11 @@ impl HallView {
                 .flex()
                 .flex_col()
                 .items_center()
-                .gap(px(8.))
+                .gap(px(crate::tokens::space::S))
                 .child(self.portrait(&row.character, side))
                 .child(
                     div()
-                        .text_size(px(22.))
+                        .text_size(px(crate::tokens::text::PANEL))
                         .text_center()
                         .text_color(self.plate(&row.character))
                         .child(copyable("hall-detail-name", self.name(&row.character))),
@@ -343,7 +350,7 @@ impl HallView {
             body = body.child(
                 div()
                     .flex()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .items_center()
                     .pb(px(6.))
                     .border_b_1()
@@ -367,8 +374,8 @@ impl HallView {
                 div()
                     .flex()
                     .flex_col()
-                    .gap(px(4.))
-                    .child(div().text_size(px(12.)).text_color(color("textSecondary")).child(format!(
+                    .gap(px(crate::tokens::space::XS))
+                    .child(div().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).child(format!(
                         "Live · {} · {}",
                         basename(&m.project),
                         m.terminal
@@ -376,7 +383,7 @@ impl HallView {
                     .child(
                         div()
                             .flex()
-                            .gap(px(6.))
+                            .gap(px(crate::tokens::space::S))
                             .child(
                                 crate::ui::icon_only(
                                     self.skin.button(
@@ -406,16 +413,20 @@ impl HallView {
         }
         body = body.child(div().pt(px(6.)).text_color(color("gold")).child("Contributions"));
         for p in &row.projects {
-            body =
-                body.child(div().flex().flex_col().gap(px(3.)).child(div().text_size(px(14.)).child(self.project_name(&p.project))).child(
-                    div().text_size(px(12.)).text_color(color("textSecondary")).child(format!(
+            body = body.child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(crate::tokens::space::XS))
+                    .child(div().text_size(px(crate::tokens::text::EMPHASIS)).child(self.project_name(&p.project)))
+                    .child(div().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).child(format!(
                         "{} quest{} · {} impact · {} effort",
                         p.completed,
                         if p.completed == 1 { "" } else { "s" },
                         fmt_metric(p.impact),
                         fmt_metric(p.effort)
-                    )),
-                ));
+                    ))),
+            );
         }
         let mut quests: Vec<_> = self
             .data
@@ -446,12 +457,12 @@ impl HallView {
                             .relative()
                             .flex()
                             .flex_col()
-                            .gap(px(4.))
+                            .gap(px(crate::tokens::space::XS))
                             .child(div().line_clamp(2).text_ellipsis().child(q.title.clone()))
                             .child(
                                 div()
                                     .text_color(color("textSecondary"))
-                                    .text_size(px(11.))
+                                    .text_size(px(crate::tokens::text::CAPTION))
                                     .child(format!("{} · Open quest ›", self.project_name(&q.project))),
                             ),
                     ),
@@ -469,7 +480,7 @@ impl HallView {
         }
         let missing = row.completed.saturating_sub(available as u64);
         if missing > 0 {
-            body = body.child(div().text_size(px(12.)).text_color(color("textSecondary")).child(format!(
+            body = body.child(div().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).child(format!(
                 "{missing} other completed quest{} retained in these totals. Their cards are no longer available.",
                 if missing == 1 { " is" } else { "s are" }
             )));
@@ -520,16 +531,16 @@ impl gpui::Render for HallView {
         let projects: std::collections::HashSet<_> = self.rows.iter().flat_map(|r| r.projects.iter().map(|p| &p.project)).collect();
         let count = self.rows.iter().map(|r| r.completed).sum::<u64>();
         let compact = self.width < 500.;
-        let mut top = div().flex_none().flex().flex_col().gap(px(10.));
+        let mut top = div().flex_none().flex().flex_col().gap(px(crate::tokens::space::S));
         top = top.child(
             div()
                 .flex()
-                .gap(px(12.))
+                .gap(px(crate::tokens::space::M))
                 .items_center()
                 .child(self.stat("Quests", count.to_string(), "icons/quest_scroll_16.png"))
                 .child(self.stat("Waifus", self.rows.len().to_string(), "icons/medal_gold_32.png"))
                 .when(!compact, |d| d.child(self.stat("Projects", projects.len().to_string(), "icons/renown_star_16.png")))
-                .child(div().text_color(color("textSecondary")).text_size(px(12.)).child("All time")),
+                .child(div().text_color(color("textSecondary")).text_size(px(crate::tokens::text::BODY)).child("All time")),
         );
         let search = div()
             .min_w_0()
@@ -537,7 +548,7 @@ impl gpui::Render for HallView {
             .min_h(px(32.))
             .py(px(4.))
             .px(px(6.))
-            .text_size(px(13.))
+            .text_size(px(crate::tokens::text::BODY))
             .child(Input::new(&self.input).cleanable(true).w_full().h(px(44.)));
         let filter = self
             .skin
@@ -546,12 +557,21 @@ impl gpui::Render for HallView {
             .min_h(px(32.))
             .py(px(4.))
             .px(px(6.))
-            .text_size(px(13.))
+            .text_size(px(crate::tokens::text::BODY))
             .px(px(8.))
             .child(Select::new(&self.scope).appearance(false).w_full().h(px(44.)));
-        top = top.child(div().flex().gap(px(8.)).child(search).child(filter.w(px(if compact { 140. } else { 230. })).flex_none()));
+        top = top.child(
+            div().flex().gap(px(crate::tokens::space::S)).child(search).child(filter.w(px(if compact { 140. } else { 230. })).flex_none()),
+        );
         for warning in &self.data.warnings {
-            top = top.child(div().text_color(color("starting")).text_size(px(12.)).line_clamp(2).text_ellipsis().child(warning.clone()));
+            top = top.child(
+                div()
+                    .text_color(color("starting"))
+                    .text_size(px(crate::tokens::text::BODY))
+                    .line_clamp(2)
+                    .text_ellipsis()
+                    .child(warning.clone()),
+            );
         }
         let drawer = self.detail_open && !sidebar && self.selected.is_some();
         let content = if drawer {
@@ -570,7 +590,7 @@ impl gpui::Render for HallView {
                 .vertical_scrollbar(&self.scroll)
                 .flex()
                 .flex_col()
-                .gap(px(10.));
+                .gap(px(crate::tokens::space::S));
             if indices.is_empty() {
                 let filtered = !self.query.trim().is_empty() || self.project.is_some();
                 let (title, message) = if !self.data.ready {
@@ -587,7 +607,7 @@ impl gpui::Render for HallView {
                             .flex()
                             .flex_col()
                             .items_center()
-                            .gap(px(14.))
+                            .gap(px(crate::tokens::space::M))
                             .child(self.art("decor/hall_crest_96.png", 96.))
                             .child(self.heading(title))
                             .child(div().text_color(color("textSecondary")).text_center().child(message)),
@@ -599,7 +619,7 @@ impl gpui::Render for HallView {
             if featured {
                 skip = indices.len().min(3);
                 let w = crate::party_cards::width(list_width as f64) as f32;
-                let mut cards = div().flex().flex_wrap().items_start().gap(px(16.));
+                let mut cards = div().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
                 for index in indices.iter().take(skip) {
                     cards = cards.child(self.rank_card(*index, w, cx));
                 }
@@ -608,7 +628,7 @@ impl gpui::Render for HallView {
             if indices.len() > skip {
                 list = list.child(self.heading("Honor roll"));
             }
-            let mut cards = div().flex().flex_wrap().items_start().gap(px(16.));
+            let mut cards = div().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
             for i in indices.iter().skip(skip).take(self.limit.saturating_sub(skip)) {
                 cards = cards.child(self.rank_card(*i, crate::party_cards::width(list_width as f64) as f32, cx));
             }
@@ -632,7 +652,7 @@ impl gpui::Render for HallView {
                 .min_w_0()
                 .min_h_0()
                 .flex()
-                .gap(px(16.))
+                .gap(px(crate::tokens::space::L))
                 .child(list)
                 .when(sidebar && self.selected.is_some(), |d| d.child(self.detail(true, cx)))
                 .into_any_element()
@@ -647,9 +667,9 @@ impl gpui::Render for HallView {
             .min_h_0()
             .flex()
             .flex_col()
-            .gap(px(12.))
-            .font_family("Helvetica Neue")
-            .text_size(px(13.))
+            .gap(px(crate::tokens::space::M))
+            .font_family(crate::tokens::UI_FONT)
+            .text_size(px(crate::tokens::text::BODY))
             .text_color(color("textPrimary"))
             .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
                 if ev.keystroke.key == "escape" {
@@ -667,7 +687,7 @@ impl gpui::Render for HallView {
                 div()
                     .id("hall-metric-description")
                     .flex_none()
-                    .text_size(px(11.))
+                    .text_size(px(crate::tokens::text::CAPTION))
                     .text_color(color("textSecondary"))
                     .line_clamp(2)
                     .text_ellipsis()

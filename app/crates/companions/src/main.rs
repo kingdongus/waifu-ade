@@ -50,6 +50,7 @@ mod selftest;
 mod startup;
 mod tabs;
 mod terminal;
+mod tokens;
 mod toolbar;
 mod ui;
 mod view_session;

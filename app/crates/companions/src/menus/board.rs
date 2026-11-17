@@ -18,22 +18,29 @@ impl MenuView {
             })
             .collect();
         quests.sort_by(|a, b| a.project.cmp(&b.project).then_with(|| b.updated.cmp(&a.updated)).then_with(|| a.id.cmp(&b.id)));
-        let mut root = div().flex().flex_col().gap(px(16.)).child(
+        let mut root = div().flex().flex_col().gap(px(crate::tokens::space::L)).child(
             div()
                 .flex()
                 .flex_wrap()
                 .items_center()
-                .gap(px(12.))
-                .child(div().flex_1().font_family("Georgia").text_size(px(22.)).text_color(color("gold")).child(format!(
-                    "{} {}",
-                    quests.len(),
-                    match (self.section == "failed", quests.len() == 1) {
-                        (true, true) => "quest to retry",
-                        (true, false) => "quests to retry",
-                        (false, true) => "available quest",
-                        (false, false) => "available quests",
-                    }
-                )))
+                .gap(px(crate::tokens::space::M))
+                .child(
+                    div()
+                        .flex_1()
+                        .font_family(crate::tokens::HEADING_FONT)
+                        .text_size(px(crate::tokens::text::PANEL))
+                        .text_color(color("gold"))
+                        .child(format!(
+                            "{} {}",
+                            quests.len(),
+                            match (self.section == "failed", quests.len() == 1) {
+                                (true, true) => "quest to retry",
+                                (true, false) => "quests to retry",
+                                (false, true) => "available quest",
+                                (false, false) => "available quests",
+                            }
+                        )),
+                )
                 .child(self.button("board-journal", "Full quest journal", Action::Journal, cx)),
         );
         if quests.is_empty() {
@@ -48,7 +55,7 @@ impl MenuView {
         let columns = if content_w >= 660. { 2 } else { 1 };
         let w = (content_w - 24. - 16. * (columns - 1) as f32) / columns as f32;
         for chunk in quests.chunks(columns) {
-            let mut row = div().flex().flex_none().gap(px(16.));
+            let mut row = div().flex().flex_none().gap(px(crate::tokens::space::L));
             for q in chunk {
                 let action = q.id.clone();
                 let card = self
@@ -68,28 +75,34 @@ impl MenuView {
                             .h_full()
                             .flex()
                             .flex_col()
-                            .gap(px(10.))
+                            .gap(px(crate::tokens::space::S))
                             .child(
-                                div().flex().gap(px(8.)).child(self.skin.art("completion/icons/quest_gold_16.png", 16.)).child(
-                                    div()
-                                        .min_w_0()
-                                        .flex_1()
-                                        .text_size(px(17.))
-                                        .text_color(color("gold"))
-                                        .line_clamp(2)
-                                        .text_ellipsis()
-                                        .child(q.title.clone()),
-                                ),
+                                div()
+                                    .flex()
+                                    .gap(px(crate::tokens::space::S))
+                                    .child(self.skin.art("completion/icons/quest_gold_16.png", 16.))
+                                    .child(
+                                        div()
+                                            .min_w_0()
+                                            .flex_1()
+                                            .text_size(px(crate::tokens::text::SECTION))
+                                            .text_color(color("gold"))
+                                            .line_clamp(2)
+                                            .text_ellipsis()
+                                            .child(q.title.clone()),
+                                    ),
                             )
                             .child(self.label(basename(&q.project).to_string()))
-                            .child(div().text_size(px(14.)).line_clamp(3).text_ellipsis().child(q.summary.clone()))
+                            .child(
+                                div().text_size(px(crate::tokens::text::EMPHASIS)).line_clamp(3).text_ellipsis().child(q.summary.clone()),
+                            )
                             .child(div().flex_1())
                             .child(self.estimates(q))
                             .child(
                                 div()
                                     .flex()
                                     .items_center()
-                                    .gap(px(8.))
+                                    .gap(px(crate::tokens::space::S))
                                     .child(crate::ui::portrait(&crate::ui::repo(), &q.author, "idle", 24., true))
                                     .child(self.label(format!("Posted by {}", self.name(&q.author)))),
                             ),
@@ -103,7 +116,7 @@ impl MenuView {
     }
 
     pub(super) fn estimates(&self, q: &ObservedQuest) -> Div {
-        let mut row = div().flex().flex_wrap().gap(px(12.));
+        let mut row = div().flex().flex_wrap().gap(px(crate::tokens::space::M));
         for (key, label, estimate) in [("impact", "Impact", q.impact.as_ref()), ("effort", "Effort", q.effort.as_ref())] {
             let level = companion_state::journal::estimate(estimate);
             let value = level.map_or("unknown".into(), |n| n.to_string());
@@ -111,7 +124,7 @@ impl MenuView {
                 div()
                     .flex()
                     .items_center()
-                    .gap(px(4.))
+                    .gap(px(crate::tokens::space::XS))
                     .child(gpui::img(crate::ui::repo().join(format!("app/assets/icons/quest-{key}-{value}.png"))).w(px(24.)).h(px(30.)))
                     .child(self.label(format!("{label} {}", level.map_or("?".into(), |n| format!("{n}/5"))))),
             );

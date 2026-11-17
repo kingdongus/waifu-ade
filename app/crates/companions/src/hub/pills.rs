@@ -151,7 +151,7 @@ pub(super) fn worktree_pill(key: &PillKey, wire: &retained::Wire) -> Div {
                     }
                 })
                 .child(gpui_component::input::Textarea::new(state).appearance(false))
-                .when_some(error.clone(), |d, error| d.child(div().text_color(hex(0xff8b83)).child(error)))
+                .when_some(error.clone(), |d, error| d.child(div().text_color(hex(crate::tokens::ERROR)).child(error)))
         } else {
             div()
                 .id(SharedString::from(format!("worktree-members-{}", key.path)))

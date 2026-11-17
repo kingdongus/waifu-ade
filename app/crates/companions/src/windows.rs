@@ -343,7 +343,7 @@ impl Main {
                 .id(SharedString::from(id))
                 .px(px(9.))
                 .py(px(4.))
-                .text_size(px(13.))
+                .text_size(px(crate::tokens::text::BODY))
                 .border_1()
                 .border_color(hex(EDGE))
                 .bg(hex(PANEL))
@@ -360,7 +360,7 @@ impl Main {
             .flex()
             .items_center()
             .justify_between()
-            .gap(px(6.))
+            .gap(px(crate::tokens::space::S))
             .px(px(10.))
             .bg(hex(TITLE_BG))
             .when(rpg_window, |d| d.relative().bg(rpg::color("panel")).child(journal_skin.chrome(rpg::Skin::Header)))
@@ -383,7 +383,7 @@ impl Main {
                     .whitespace_nowrap()
                     .overflow_hidden()
                     .text_size(px(if rpg_window { if bx.w < 500. { 20. } else { 26. } } else { 13. }))
-                    .when(rpg_window, |d| d.font_family("Georgia"))
+                    .when(rpg_window, |d| d.font_family(crate::tokens::HEADING_FONT))
                     .text_color(plate)
                     .child(title),
             );
@@ -549,9 +549,9 @@ impl Main {
                         .p(px(12.))
                         .flex()
                         .flex_col()
-                        .gap(px(12.))
-                        .font_family("Helvetica Neue")
-                        .text_size(px(13.))
+                        .gap(px(crate::tokens::space::M))
+                        .font_family(crate::tokens::UI_FONT)
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(TEXT))
                         .child(inner)
                         .into_any_element()
@@ -583,7 +583,7 @@ impl Main {
                             .flex()
                             .items_center()
                             .justify_center()
-                            .text_size(px(12.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(GOLD))
                             .child("◢"),
                     ),

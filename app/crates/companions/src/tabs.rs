@@ -264,7 +264,7 @@ impl Main {
             .min_w_0()
             .flex()
             .items_end()
-            .gap(px(4.))
+            .gap(px(crate::tokens::space::XS))
             .px(px(8.))
             .bg(hex(0x101313))
             .border_b_1()
@@ -272,7 +272,7 @@ impl Main {
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
         let active = key.active;
         // Chips share the room left of the controls: many tabs shrink, the controls never leave the bar.
-        let mut chips = div().flex_1().min_w_0().flex().items_end().gap(px(4.));
+        let mut chips = div().flex_1().min_w_0().flex().items_end().gap(px(crate::tokens::space::XS));
         for (i, t) in key.chips.iter().enumerate() {
             let on = i == active;
             let mut chip = div()
@@ -284,8 +284,8 @@ impl Main {
                 .px(px(10.))
                 .flex()
                 .items_center()
-                .gap(px(6.))
-                .text_size(px(12.))
+                .gap(px(crate::tokens::space::S))
+                .text_size(px(crate::tokens::text::BODY))
                 .rounded_t(px(6.))
                 .border_1()
                 .border_color(hex(if on { GOLD } else { EDGE }))
@@ -412,7 +412,7 @@ impl Main {
                 .border_1()
                 .border_color(hex(EDGE))
                 .text_color(hex(GOLD))
-                .text_size(px(12.))
+                .text_size(px(crate::tokens::text::BODY))
                 .cursor_pointer()
                 .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Wayfinder · command palette (⌘K)").build(w, cx))
                 .on_click(wire.listener(|m, _, w, cx| m.toggle_palette(w, cx)))
@@ -426,7 +426,7 @@ impl Main {
                     .flex_none()
                     .pb(px(6.))
                     .px(px(8.))
-                    .text_size(px(12.))
+                    .text_size(px(crate::tokens::text::BODY))
                     .text_color(hex(0xf0bc75))
                     .child("Run `waifu install` once: it sets up ~/.config/waifu"),
             );
@@ -444,7 +444,7 @@ impl Main {
                     .px(px(10.))
                     .flex()
                     .items_center()
-                    .text_size(px(12.))
+                    .text_size(px(crate::tokens::text::BODY))
                     .border_1()
                     .border_color(hex(if on { GOLD } else { EDGE }))
                     // An icon has one colour, so the chosen mode shows in the plate behind it.
@@ -467,7 +467,7 @@ impl Main {
                     .flex_none()
                     .flex()
                     .items_center()
-                    .gap(px(6.))
+                    .gap(px(crate::tokens::space::S))
                     .pb(px(4.))
                     .child(
                         seg("tab-mode-chat", "Show the chat", !term, Some(crate::ui::ActionIcon::Chat))
@@ -550,11 +550,11 @@ impl Main {
                             .px(px(10.))
                             .flex()
                             .items_center()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .bg(hex(PANEL))
                             .border_b_1()
                             .border_color(hex(EDGE))
-                            .text_size(px(12.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(DIM))
                             .child(div().text_color(hex(TEXT)).child(format!("{name}'s terminal · {}", live.terminal)))
                             .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().child(title)),
@@ -595,7 +595,7 @@ impl gpui::Render for TabGhost {
         div()
             .px(px(10.))
             .py(px(5.))
-            .text_size(px(12.))
+            .text_size(px(crate::tokens::text::BODY))
             .bg(hex(PANEL))
             .border_1()
             .border_color(hex(GOLD))

@@ -174,7 +174,7 @@ impl Render for StageView {
                     .h(px(sprite * self.meta.frame_height as f32 / self.meta.frame_width as f32)),
             );
         } else {
-            stage = stage.child(div().absolute().top(px(8.)).text_size(px(11.)).child("Sprite unavailable"));
+            stage = stage.child(div().absolute().top(px(8.)).text_size(px(crate::tokens::text::CAPTION)).child("Sprite unavailable"));
         }
         let painted = self.painted.clone();
         stage

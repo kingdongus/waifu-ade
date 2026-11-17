@@ -231,8 +231,8 @@ impl JournalView {
         div()
             .flex()
             .items_center()
-            .gap(px(6.))
-            .text_size(px(13.))
+            .gap(px(crate::tokens::space::S))
+            .text_size(px(crate::tokens::text::BODY))
             .text_color(color(if known { key } else { "textSecondary" }))
             .when(known, |d| d.child(self.skin.icon(&format!("status_{key}_16.png"))))
             .child(quest_state_label(state, needs_you))
@@ -247,18 +247,18 @@ impl JournalView {
             .as_ref()
             .map(|a| if a.name.is_empty() { basename(&a.worktree).to_string() } else { a.name.clone() })
             .filter(|s| !s.is_empty());
-        let mut estimates = div().flex().flex_wrap().items_center().gap(px(14.));
+        let mut estimates = div().flex().flex_wrap().items_center().gap(px(crate::tokens::space::M));
         for (kind, label, value) in [("impact", "Impact", estimate(q.impact.as_ref())), ("effort", "Effort", estimate(q.effort.as_ref()))] {
             let level = value.map_or("unknown".into(), |n| n.to_string());
             estimates = estimates.child(
                 div()
                     .flex()
                     .items_center()
-                    .gap(px(5.))
+                    .gap(px(crate::tokens::space::XS))
                     .child(gpui::img(self.repo.join(format!("app/assets/icons/quest-{kind}-{level}.png"))).w(px(24.)).h(px(30.)))
                     .child(
                         div()
-                            .text_size(px(13.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(color("textSecondary"))
                             .child(format!("{label} {}", value.map_or("Unknown".into(), |n| format!("{n}/5")))),
                     ),
@@ -270,11 +270,11 @@ impl JournalView {
                 .flex_1()
                 .flex()
                 .items_center()
-                .gap(px(6.))
+                .gap(px(crate::tokens::space::S))
                 .when(self.roster.characters.contains_key(character), |d| {
                     d.child(crate::ui::portrait(&self.repo, character, "idle", 24., true))
                 })
-                .child(div().min_w_0().text_size(px(13.)).text_color(color("textSecondary")).truncate().child(label))
+                .child(div().min_w_0().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).truncate().child(label))
         };
         self.skin
             .control(
@@ -300,14 +300,20 @@ impl JournalView {
                     .flex_col()
                     .gap(px(if compact { 6. } else { 8. }))
                     .child(
-                        div().flex().items_center().justify_between().gap(px(8.)).child(self.status(&q.state, q.needs_you)).child(
-                            div()
-                                .min_w_0()
-                                .text_size(px(13.))
-                                .text_color(color("textSecondary"))
-                                .truncate()
-                                .child(workspace.unwrap_or_else(|| "Unassigned".into())),
-                        ),
+                        div()
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .gap(px(crate::tokens::space::S))
+                            .child(self.status(&q.state, q.needs_you))
+                            .child(
+                                div()
+                                    .min_w_0()
+                                    .text_size(px(crate::tokens::text::BODY))
+                                    .text_color(color("textSecondary"))
+                                    .truncate()
+                                    .child(workspace.unwrap_or_else(|| "Unassigned".into())),
+                            ),
                     )
                     .child(
                         div()
@@ -323,7 +329,7 @@ impl JournalView {
                         div()
                             .h(px(if compact { 42. } else { 63. }))
                             .flex_none()
-                            .text_size(px(15.))
+                            .text_size(px(crate::tokens::text::EMPHASIS))
                             .line_height(px(21.))
                             .text_color(color("textSecondary"))
                             .line_clamp(if compact { 2 } else { 3 })
@@ -335,7 +341,7 @@ impl JournalView {
                     .child(
                         div()
                             .flex()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .min_w_0()
                             .when(!q.author.is_empty(), |d| d.child(who(&q.author, format!("By {}", self.name(&q.author)))))
                             .when_some(q.attempt.as_ref().filter(|a| !a.character.is_empty()), |d, a| {
@@ -370,16 +376,22 @@ impl Render for JournalView {
                     .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(format!("{label}: {count}")).build(w, cx))
                     .flex()
                     .items_center()
-                    .gap(px(6.))
-                    .text_size(px(13.))
+                    .gap(px(crate::tokens::space::S))
+                    .text_size(px(crate::tokens::text::BODY))
                     .text_color(color("textSecondary"))
                     .child(self.skin.icon(&format!("status_{key}_16.png")))
                     .child(div().text_color(color(key)).child(count.to_string()))
                     .when(!compact, |d| d.child(label)),
             );
         }
-        let mut tabs = div().id("journal-tabs").role(Role::TabList).aria_label("Quest states").flex().gap(px(4.)).w_full().on_key_down(
-            cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
+        let mut tabs = div()
+            .id("journal-tabs")
+            .role(Role::TabList)
+            .aria_label("Quest states")
+            .flex()
+            .gap(px(crate::tokens::space::XS))
+            .w_full()
+            .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
                 let at = Tab::ALL.iter().position(|t| *t == v.filter.tab).unwrap_or(0);
                 let next = match ev.keystroke.key.as_str() {
                     "left" => (at + 2) % 3,
@@ -391,8 +403,7 @@ impl Render for JournalView {
                 v.choose_tab(Tab::ALL[next], cx);
                 w.focus(&v.tabs[next], cx);
                 cx.stop_propagation();
-            }),
-        );
+            }));
         for (i, tab) in Tab::ALL.into_iter().enumerate() {
             let selected = tab == self.filter.tab;
             let count = self.quests.iter().filter(|q| tab.contains(&q.state) && self.filter.scope.contains(q)).count();
@@ -419,7 +430,7 @@ impl Render for JournalView {
                     .child(
                         div()
                             .relative()
-                            .text_size(px(13.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(color(if selected { "goldHighlight" } else { "textSecondary" }))
                             .child(format!("{} · {count}", tab.label())),
                     ),
@@ -433,7 +444,7 @@ impl Render for JournalView {
             .px(px(12.))
             .flex()
             .items_center()
-            .gap(px(6.))
+            .gap(px(crate::tokens::space::S))
             .child(self.skin.icon("search_16.png"))
             .child(
                 div()
@@ -454,10 +465,10 @@ impl Render for JournalView {
             .flex()
             .items_center()
             .child(Select::new(&self.sort_input).appearance(false).title_prefix("Sort: ").w_full().h(px(44.)));
-        let mut controls = div().flex_none().flex().flex_col().gap(px(8.)).child(summary).child(tabs);
+        let mut controls = div().flex_none().flex().flex_col().gap(px(crate::tokens::space::S)).child(summary).child(tabs);
         if compact {
             controls = controls.child(
-                div().flex().gap(px(8.)).child(search).child(
+                div().flex().gap(px(crate::tokens::space::S)).child(search).child(
                     self.skin
                         .control(
                             "journal-filters",
@@ -482,7 +493,7 @@ impl Render for JournalView {
                 controls = controls.child(sort.w_full());
             }
         } else {
-            controls = controls.child(div().flex().items_center().gap(px(8.)).child(search).child(sort));
+            controls = controls.child(div().flex().items_center().gap(px(crate::tokens::space::S)).child(search).child(sort));
         }
         if !rail && (!compact || self.filters_open) {
             controls = controls.child(
@@ -496,8 +507,14 @@ impl Render for JournalView {
             );
         }
         for warning in &self.warnings {
-            controls =
-                controls.child(div().text_color(color("starting")).text_size(px(13.)).line_clamp(2).text_ellipsis().child(warning.clone()));
+            controls = controls.child(
+                div()
+                    .text_color(color("starting"))
+                    .text_size(px(crate::tokens::text::BODY))
+                    .line_clamp(2)
+                    .text_ellipsis()
+                    .child(warning.clone()),
+            );
         }
         let list_width = self.width - if rail { 236. } else { 0. };
         let card_width = ((list_width - (columns - 1) as f32 * 12.) / columns as f32).floor();
@@ -526,7 +543,7 @@ impl Render for JournalView {
             }))
             .flex()
             .flex_col()
-            .gap(px(12.));
+            .gap(px(crate::tokens::space::M));
         if self.indices.is_empty() {
             let filtered = !self.filter.query.trim().is_empty() || self.filter.scope != Scope::All;
             let (title, message) = if filtered {
@@ -543,8 +560,8 @@ impl Render for JournalView {
                     .relative()
                     .flex()
                     .flex_col()
-                    .gap(px(10.))
-                    .child(div().text_size(px(20.)).text_color(color("gold")).child(title))
+                    .gap(px(crate::tokens::space::S))
+                    .child(div().text_size(px(crate::tokens::text::PANEL)).text_color(color("gold")).child(title))
                     .child(div().text_color(color("textSecondary")).child(message)),
             );
             if filtered {
@@ -572,20 +589,22 @@ impl Render for JournalView {
         projects.dedup();
         for project in projects {
             let indices: Vec<usize> = self.indices.iter().copied().filter(|i| self.quests[*i].project == project).collect();
-            list = list.child(div().flex_none().pt(px(4.)).text_size(px(15.)).text_color(color("gold")).child(format!(
-                "{} · {}",
-                if project.is_empty() { "Unspecified project" } else { basename(project) },
-                indices.len()
-            )));
+            list = list.child(
+                div().flex_none().pt(px(4.)).text_size(px(crate::tokens::text::EMPHASIS)).text_color(color("gold")).child(format!(
+                    "{} · {}",
+                    if project.is_empty() { "Unspecified project" } else { basename(project) },
+                    indices.len()
+                )),
+            );
             for row in indices.chunks(columns) {
-                let mut cards = div().flex_none().flex().gap(px(12.));
+                let mut cards = div().flex_none().flex().gap(px(crate::tokens::space::M));
                 for i in row {
                     cards = cards.child(self.card(&self.quests[*i], card_width, cx));
                 }
                 list = list.child(cards);
             }
         }
-        let mut content = div().flex_1().min_h_0().min_w_0().flex().gap(px(16.));
+        let mut content = div().flex_1().min_h_0().min_w_0().flex().gap(px(crate::tokens::space::L));
         if rail {
             let mut sidebar = self.skin.panel().w(px(220.)).h_full().p(px(16.)).flex_none().child(
                 div()
@@ -594,10 +613,17 @@ impl Render for JournalView {
                     .flex_col()
                     .h_full()
                     .min_h_0()
-                    .gap(px(10.))
+                    .gap(px(crate::tokens::space::S))
                     .child(div().text_color(color("gold")).child("Projects & worktrees"))
                     .child({
-                        let mut choices = div().id("journal-projects").flex_1().min_h_0().overflow_y_scroll().flex().flex_col().gap(px(4.));
+                        let mut choices = div()
+                            .id("journal-projects")
+                            .flex_1()
+                            .min_h_0()
+                            .overflow_y_scroll()
+                            .flex()
+                            .flex_col()
+                            .gap(px(crate::tokens::space::XS));
                         for (i, (scope, label)) in self.scopes.iter().enumerate() {
                             let count = self.quests.iter().filter(|q| self.filter.tab.contains(&q.state) && scope.contains(q)).count();
                             let is_on = self.filter.scope == *scope;
@@ -627,8 +653,16 @@ impl Render for JournalView {
                                             .relative()
                                             .flex()
                                             .items_center()
-                                            .gap(px(6.))
-                                            .child(div().min_w_0().flex_1().text_size(px(13.)).line_clamp(2).text_ellipsis().child(title))
+                                            .gap(px(crate::tokens::space::S))
+                                            .child(
+                                                div()
+                                                    .min_w_0()
+                                                    .flex_1()
+                                                    .text_size(px(crate::tokens::text::BODY))
+                                                    .line_clamp(2)
+                                                    .text_ellipsis()
+                                                    .child(title),
+                                            )
                                             .child(div().text_color(color("gold")).child(count.to_string())),
                                     ),
                             );
@@ -654,13 +688,13 @@ impl Render for JournalView {
             .min_h_0()
             .flex()
             .flex_col()
-            .gap(px(12.))
-            .font_family("Helvetica Neue")
-            .text_size(px(15.))
+            .gap(px(crate::tokens::space::M))
+            .font_family(crate::tokens::UI_FONT)
+            .text_size(px(crate::tokens::text::EMPHASIS))
             .text_color(color("textPrimary"))
             .child(controls)
             .child(content)
-            .child(div().flex_none().text_size(px(13.)).text_color(color("textSecondary")).child(format!(
+            .child(div().flex_none().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).child(format!(
                 "{} shown · {} quests in the journal",
                 self.indices.len(),
                 self.quests.len()

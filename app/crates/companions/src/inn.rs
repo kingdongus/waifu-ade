@@ -149,24 +149,24 @@ impl Render for InnView {
         let mut el = div()
             .flex()
             .flex_col()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .text_color(hex(TEXT))
             .child(
                 div()
                     .flex()
                     .items_center()
-                    .gap(px(14.))
+                    .gap(px(crate::tokens::space::M))
                     .child(crate::ui::portrait(&self.repo, &self.member.character, "idle", 64., true))
                     .child(
                         div()
                             .flex()
                             .flex_col()
-                            .gap(px(6.))
-                            .child(div().text_size(px(22.)).text_color(hex(GOLD)).child("☾ Rest at the inn"))
+                            .gap(px(crate::tokens::space::S))
+                            .child(div().text_size(px(crate::tokens::text::PANEL)).text_color(hex(GOLD)).child("☾ Rest at the inn"))
                             .child("Refresh the waifu. Keep this worktree."),
                     ),
             )
-            .child(div().text_size(px(12.)).text_color(hex(DIM)).child(self.member.worktree.clone()));
+            .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(self.member.worktree.clone()));
         if self.loading {
             el = el.child("Loading the conversation…");
         }
@@ -174,7 +174,7 @@ impl Render for InnView {
             el = el.child("Resting… restoring the waifu's conversation and quest assignments.");
         }
         if let Some(p) = &self.preview {
-            el = el.child("Harness").child(div().flex().flex_wrap().gap(px(8.)).children(
+            el = el.child("Harness").child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(
                 [("claude", "Claude"), ("codex", "Codex"), ("opencode", "OpenCode")].into_iter().map(|(id, name)| {
                     button(format!("inn-agent-{id}"), format!("{} {name}", if self.agent == id { "●" } else { "○" })).on_click(cx.listener(
                         move |v, _, _, cx| {
@@ -188,7 +188,7 @@ impl Render for InnView {
                 }),
             ));
             if can_resume {
-                el = el.child(div().flex().flex_wrap().gap(px(8.)).children(
+                el = el.child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(
                     [(true, "Resume conversation"), (false, "Fresh start with handoff")].into_iter().map(|(resume, label)| {
                         button(format!("inn-mode-{resume}"), format!("{} {label}", if self.resume == resume { "●" } else { "○" })).on_click(
                             cx.listener(move |v, _, _, cx| {
@@ -204,14 +204,14 @@ impl Render for InnView {
             if self.resume {
                 el = el.child("Keeps the exact conversation and refreshes hooks, persona, and project Key Items.").child(
                     div()
-                        .text_size(px(12.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(DIM))
                         .child(format!("Conversation: {}", p["session"].as_str().unwrap_or_default())),
                 );
             } else {
                 el = el.child(if same { "Fresh conversation · review the handoff below." } else { "Changing harness starts a fresh conversation. Review what it receives below." })
                     .child(text_box(&self.brief,false))
-                    .child(div().text_size(px(12.)).text_color(hex(DIM)).child("Recent excerpts are a starting point. Add the plan, decisions, and next step. Original history remains in the chat and archive."));
+                    .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child("Recent excerpts are a starting point. Add the plan, decisions, and next step. Original history remains in the chat and archive."));
             }
             if let Some(n) = p["quests"].as_u64().filter(|n| *n > 0) {
                 el = el.child(format!("{n} active quest assignment{} this waifu.", if n == 1 { " follows" } else { "s follow" }));
@@ -224,7 +224,7 @@ impl Render for InnView {
                 div()
                     .flex()
                     .flex_wrap()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(
                         primary_button(
                             "inn-rest".into(),
@@ -249,7 +249,7 @@ impl Render for InnView {
         if self.preview.is_none() && !self.loading {
             el = el.child(button("inn-retry".into(), "Retry".into()).on_click(cx.listener(|v, _, _, cx| v.refresh(cx))));
         }
-        el.children(self.error.clone().map(|s| div().text_color(hex(0xff8b83)).child(s)))
+        el.children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s)))
     }
 }
 

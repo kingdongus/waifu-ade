@@ -37,7 +37,7 @@ fn verification(m: &Memory) -> Div {
         .border_1()
         .border_color(hex(if unverified { 0xd9ad64 } else { 0x496355 }))
         .bg(hex(if unverified { 0x403226 } else { 0x25372f }))
-        .text_size(px(12.))
+        .text_size(px(crate::tokens::text::BODY))
         .text_color(hex(if unverified { 0xffd893 } else { 0xadd7bd }))
         .child(label)
 }
@@ -55,7 +55,7 @@ fn row(id: String, selected: bool) -> Stateful<Div> {
         .py(px(9.))
         .flex()
         .items_center()
-        .gap(px(12.))
+        .gap(px(crate::tokens::space::M))
         .border_1()
         .border_color(hex(if selected { 0xe3d7a3 } else { 0x484154 }))
         .bg(hex(if selected { 0x363a32 } else { 0x211f30 }))
@@ -111,7 +111,7 @@ impl MemoryView {
         div()
             .flex()
             .items_center()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .pb(px(12.))
             .border_b_1()
             .border_color(hex(0x484154))
@@ -122,12 +122,12 @@ impl MemoryView {
                     .min_w_0()
                     .child(
                         div()
-                            .font_family("Georgia")
+                            .font_family(crate::tokens::HEADING_FONT)
                             .text_size(px(if self.width < 760. { 19. } else { 23. }))
                             .text_color(hex(GOLD))
                             .child(self.actor_name(id)),
                     )
-                    .child(div().text_size(px(13.)).text_color(hex(DIM)).child(format!(
+                    .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(format!(
                         "Personal memories · {}{}",
                         count_label(count),
                         if pending > 0 { format!(" · {pending} unverified") } else { String::new() }
@@ -147,16 +147,16 @@ impl MemoryView {
             .min_h_0()
             .flex()
             .flex_col()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .text_color(hex(TEXT))
             .child(Input::new(&self.query).aria_label("Search memories across all waifus").cleanable(true));
         if let Some(error) = &self.error {
-            root = root.child(div().text_color(hex(0xff9999)).child(error.clone()));
+            root = root.child(div().text_color(hex(crate::tokens::ERROR)).child(error.clone()));
         }
         let mut roster = div()
             .flex()
             .flex_col()
-            .gap(px(10.))
+            .gap(px(crate::tokens::space::S))
             .min_h_0()
             .h_full()
             .child(div().text_color(hex(GOLD)).child(format!("Waifus · {}", actors.len())))
@@ -169,7 +169,7 @@ impl MemoryView {
             .overflow_y_scroll()
             .flex()
             .flex_col()
-            .gap(px(4.));
+            .gap(px(crate::tokens::space::XS));
         for (id, name) in actors.iter().filter(|(_, name)| name.to_lowercase().contains(&actor_query)) {
             let count = if self.loading {
                 "Loading…".into()
@@ -188,8 +188,14 @@ impl MemoryView {
                         div()
                             .flex_1()
                             .min_w_0()
-                            .child(div().font_family("Georgia").text_size(px(18.)).text_color(hex(GOLD)).child(name.clone()))
-                            .child(div().text_size(px(13.)).text_color(hex(DIM)).child(count)),
+                            .child(
+                                div()
+                                    .font_family(crate::tokens::HEADING_FONT)
+                                    .text_size(px(crate::tokens::text::SECTION))
+                                    .text_color(hex(GOLD))
+                                    .child(name.clone()),
+                            )
+                            .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(count)),
                     )
                     .on_click(cx.listener(move |v, _, _, cx| v.choose(&click, cx)))
                     .on_key_down(cx.listener(move |v, e: &gpui::KeyDownEvent, _, cx| {
@@ -202,7 +208,7 @@ impl MemoryView {
         }
         roster = roster.child(list);
         let owner = self.selected.as_ref().map(|(c, _)| c.clone()).unwrap_or_else(|| self.character.clone());
-        let mut content = div().flex().flex_col().min_h_0().h_full().gap(px(12.));
+        let mut content = div().flex().flex_col().min_h_0().h_full().gap(px(crate::tokens::space::M));
         if narrow && show_content && self.selected.is_none() {
             content = content.child(button("memory-back-actors".into(), "← Back to waifus".into()).on_click(cx.listener(|v, _, _, cx| {
                 v.narrow_roster = true;
@@ -219,7 +225,7 @@ impl MemoryView {
         if !self.failures.is_empty() && (global || self.failures.contains_key(&owner)) {
             content = content
                 .child(
-                    div().text_color(hex(0xff9999)).child(
+                    div().text_color(hex(crate::tokens::ERROR)).child(
                         self.failures
                             .get(&owner)
                             .cloned()
@@ -244,10 +250,14 @@ impl MemoryView {
                     .flex_col()
                     .gap(px(if narrow { 10. } else { 16. }))
                     .child(
-                        div().font_family("Georgia").text_size(px(if narrow { 24. } else { 28. })).text_color(hex(GOLD)).child(heading(&m)),
+                        div()
+                            .font_family(crate::tokens::HEADING_FONT)
+                            .text_size(px(if narrow { 24. } else { 28. }))
+                            .text_color(hex(GOLD))
+                            .child(heading(&m)),
                     )
-                    .child(div().flex().flex_wrap().items_center().gap(px(8.)).child(verification(&m)).child(
-                        div().text_size(px(13.)).text_color(hex(DIM)).child(format!(
+                    .child(div().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S)).child(verification(&m)).child(
+                        div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(format!(
                             "{}{}",
                             self.actor_name(&actor),
                             date(&m).map(|d| format!(" · {d}")).unwrap_or_default()
@@ -258,7 +268,7 @@ impl MemoryView {
                             .border_t_1()
                             .border_color(hex(0x484154))
                             .pt(px(16.))
-                            .text_size(px(17.))
+                            .text_size(px(crate::tokens::text::SECTION))
                             .line_height(gpui::relative(1.6))
                             .child(
                                 TextView::markdown(gpui::SharedString::from(format!("memory-body-{actor}-{id}")), m.body.clone())
@@ -273,7 +283,7 @@ impl MemoryView {
             if !self.search_detail
                 && let Some(index) = self.snapshot.iter().position(|i| i == &id)
             {
-                let mut nav = div().flex().justify_between().gap(px(12.));
+                let mut nav = div().flex().justify_between().gap(px(crate::tokens::space::M));
                 for (label, next) in
                     [("← Previous", index.checked_sub(1)), ("Next →", (index + 1 < self.snapshot.len()).then_some(index + 1))]
                 {
@@ -315,7 +325,11 @@ impl MemoryView {
             };
             if global {
                 content = content.child(
-                    div().font_family("Georgia").text_size(px(24.)).text_color(hex(GOLD)).child(format!("Search results · {}", rows.len())),
+                    div()
+                        .font_family(crate::tokens::HEADING_FONT)
+                        .text_size(px(crate::tokens::text::PANEL))
+                        .text_color(hex(GOLD))
+                        .child(format!("Search results · {}", rows.len())),
                 );
             } else if self.character.is_empty() {
                 content = content.child("Choose a waifu to explore their memories.");
@@ -325,7 +339,7 @@ impl MemoryView {
                 let mut tools = div()
                     .flex()
                     .flex_wrap()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(button("memory-new".into(), "New memory".into()).on_click(cx.listener(|v, _, w, cx| {
                         let mut m = memories::draft(&v.character);
                         m.project = v.default_project.clone();
@@ -346,8 +360,15 @@ impl MemoryView {
             }
             let scroll =
                 if global { self.search_scroll.clone() } else { self.list_scroll.entry(self.character.clone()).or_default().clone() };
-            let mut items =
-                div().id("memory-list-scroll").track_scroll(&scroll).flex_1().min_h_0().overflow_y_scroll().flex().flex_col().gap(px(4.));
+            let mut items = div()
+                .id("memory-list-scroll")
+                .track_scroll(&scroll)
+                .flex_1()
+                .min_h_0()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .gap(px(crate::tokens::space::XS));
             if rows.is_empty()
                 && !self.loading
                 && (global || self.roster.characters.contains_key(&self.character))
@@ -367,18 +388,19 @@ impl MemoryView {
                 if global {
                     r = r.child(self.portrait(&m.character, 40.));
                 }
-                let mut text = div()
-                    .flex_1()
-                    .min_w_0()
-                    .flex()
-                    .flex_col()
-                    .gap(px(4.))
-                    .child(div().font_family("Georgia").text_size(px(18.)).text_color(hex(GOLD)).child(heading(&m)));
+                let mut text = div().flex_1().min_w_0().flex().flex_col().gap(px(crate::tokens::space::XS)).child(
+                    div()
+                        .font_family(crate::tokens::HEADING_FONT)
+                        .text_size(px(crate::tokens::text::SECTION))
+                        .text_color(hex(GOLD))
+                        .child(heading(&m)),
+                );
                 if global {
-                    text = text.child(div().text_size(px(13.)).text_color(hex(DIM)).child(self.actor_name(&m.character)));
+                    text = text
+                        .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(self.actor_name(&m.character)));
                 }
                 if let Some(date) = date(&m) {
-                    text = text.child(div().text_size(px(13.)).text_color(hex(DIM)).child(date));
+                    text = text.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(date));
                 }
                 items = items.child(
                     r.child(text)
@@ -395,7 +417,7 @@ impl MemoryView {
             }
             content = content.child(items);
         }
-        let mut panes = div().flex_1().min_h_0().flex().gap(px(16.));
+        let mut panes = div().flex_1().min_h_0().flex().gap(px(crate::tokens::space::L));
         if !narrow || !show_content {
             panes = panes.child(
                 div()
@@ -413,7 +435,7 @@ impl MemoryView {
             .when(!narrow, |root| {
                 root.child(
                     div()
-                        .text_size(px(12.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(DIM))
                         .child("Memories stay with their waifu · Only verified, relevant memories enter new sessions."),
                 )
@@ -425,7 +447,7 @@ impl MemoryView {
         let remove = m.clone();
         let promote = m.clone();
         let approve = m.clone();
-        let mut actions = div().flex().flex_wrap().gap(px(8.)).child(
+        let mut actions = div().flex().flex_wrap().gap(px(crate::tokens::space::S)).child(
             button(format!("memory-edit-{}", m.id), "Edit".into()).on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
         );
         if m.status == "proposed" {

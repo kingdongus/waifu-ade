@@ -47,11 +47,11 @@ pub fn meters(repo: &Path, record: Option<&Vitals>, compact: bool, key: &str) ->
         .flex_none()
         .flex()
         .items_center()
-        .gap(px(6.))
+        .gap(px(crate::tokens::space::S))
         .aria_label(health_tip.clone())
         .tooltip(move |window, cx| gpui_component::tooltip::Tooltip::new(health_tip.clone()).build(window, cx))
         .child(label("HP".into(), 0xc9a86a));
-    let mut icons = div().flex_none().flex().items_center().gap(px(3.));
+    let mut icons = div().flex_none().flex().items_center().gap(px(crate::tokens::space::XS));
     for i in 0..count {
         let quarter =
             health.map_or("unknown".into(), |h| (((h / 100. * count as f64 - i as f64) * 4.).round().clamp(0., 4.) as u8).to_string());
@@ -63,7 +63,7 @@ pub fn meters(repo: &Path, record: Option<&Vitals>, compact: bool, key: &str) ->
         .flex_none()
         .flex()
         .items_center()
-        .gap(px(6.))
+        .gap(px(crate::tokens::space::S))
         .aria_label(mana_tip.clone())
         .tooltip(move |window, cx| gpui_component::tooltip::Tooltip::new(mana_tip.clone()).build(window, cx))
         .child(label("MP".into(), 0xc9a86a))
@@ -85,9 +85,9 @@ pub fn meters(repo: &Path, record: Option<&Vitals>, compact: bool, key: &str) ->
         .min_w_0()
         .flex_none()
         .flex()
-        .font_family("Helvetica Neue")
+        .font_family(crate::tokens::UI_FONT)
         .flex_col()
-        .gap(px(4.))
+        .gap(px(crate::tokens::space::XS))
         .child(hearts)
         .child(magic)
 }
@@ -96,7 +96,15 @@ pub fn meters(repo: &Path, record: Option<&Vitals>, compact: bool, key: &str) ->
 /// Missing/invalid telemetry is visibly unknown, not an empty resource meter.
 pub fn party_meters(repo: &Path, record: Option<&Vitals>, key: &str) -> Div {
     let Resources { health, mana, .. } = Resources::read(record, crate::chat::now_ms());
-    let mut out = div().w_full().min_w_0().flex().flex_col().gap(px(6.)).font_family("Georgia").text_size(px(14.)).line_height(px(18.));
+    let mut out = div()
+        .w_full()
+        .min_w_0()
+        .flex()
+        .flex_col()
+        .gap(px(crate::tokens::space::S))
+        .font_family(crate::tokens::HEADING_FONT)
+        .text_size(px(crate::tokens::text::EMPHASIS))
+        .line_height(px(18.));
     for (label, value) in [("HP", health), ("MP", mana)] {
         let tip = match value {
             Some(v) => format!("{label}: {v:.1}% {}", if label == "HP" { "account allowance remaining" } else { "context remaining" }),
@@ -107,13 +115,13 @@ pub fn party_meters(repo: &Path, record: Option<&Vitals>, key: &str) -> Div {
             .w_full()
             .flex()
             .items_center()
-            .gap(px(7.))
+            .gap(px(crate::tokens::space::S))
             .aria_label(tip.clone())
             .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
             .child(div().w(px(27.)).flex_none().text_color(hex(0xe3d7a3)).child(label));
         row = if let Some(value) = value {
             if label == "HP" {
-                let mut hearts = div().flex().gap(px(5.)).items_center();
+                let mut hearts = div().flex().gap(px(crate::tokens::space::XS)).items_center();
                 for i in 0..5 {
                     let fill = (value / 20. - i as f64).clamp(0., 1.) as f32;
                     hearts = hearts.child(

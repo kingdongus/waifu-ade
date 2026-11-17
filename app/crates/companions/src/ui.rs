@@ -36,8 +36,8 @@ pub fn harness_badge(agent: &str) -> Option<Div> {
             .border_1()
             .border_color(hex(crate::EDGE))
             .bg(hex(crate::PANEL))
-            .font_family("Helvetica Neue")
-            .text_size(px(10.))
+            .font_family(crate::tokens::UI_FONT)
+            .text_size(px(crate::tokens::text::CAPTION))
             .text_color(hex(crate::DIM))
             .whitespace_nowrap()
             .child(label.to_string()),

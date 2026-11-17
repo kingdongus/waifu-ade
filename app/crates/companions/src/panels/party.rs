@@ -26,10 +26,10 @@ pub fn broadcast_receivers(members: &[Member], everyone: bool) -> Vec<Member> {
 impl Main {
     pub(super) fn party_panel(&mut self, list_w: f64, cx: &mut Context<Self>) -> AnyElement {
         let members = self.hub_members.clone();
-        let mut root = div().id("party-hud").w_full().min_w_0().flex().flex_col().gap(px(10.)).child(
+        let mut root = div().id("party-hud").w_full().min_w_0().flex().flex_col().gap(px(crate::tokens::space::S)).child(
             button("party-memories".into(), "Memories".into())
                 .flex()
-                .gap(px(8.))
+                .gap(px(crate::tokens::space::S))
                 .child(crate::memories::icon(&self.repo, 20))
                 .on_click(cx.listener(|v, _, _, cx| v.toggle_panel(PanelKind::Memories, cx))),
         );
@@ -66,13 +66,14 @@ impl Main {
             let pkey = format!("project:{project}");
             let shut = self.party_collapsed.contains(&pkey);
             let eligible = group.iter().find(|m| m.can_launch()).cloned();
-            let mut header = div().w_full().min_w_0().h(px(26.)).flex().gap(px(12.)).items_center().child(self.group_toggle(
-                &pkey,
-                basename(&project).to_string(),
-                &summary(&group),
-                shut,
-                cx,
-            ));
+            let mut header = div()
+                .w_full()
+                .min_w_0()
+                .h(px(26.))
+                .flex()
+                .gap(px(crate::tokens::space::M))
+                .items_center()
+                .child(self.group_toggle(&pkey, basename(&project).to_string(), &summary(&group), shut, cx));
             if let Some(source) = eligible {
                 let busy = self.is_busy(&format!("project-add:{project}"));
                 let (p, t, s) = (project.clone(), source.terminal.clone(), source.spawn.clone());
@@ -95,7 +96,7 @@ impl Main {
                 .flex_none()
                 .flex()
                 .flex_col()
-                .gap(px(6.))
+                .gap(px(crate::tokens::space::S))
                 .child(header);
             if !shut {
                 let mut worktrees: Vec<String> = vec![];
@@ -124,9 +125,9 @@ impl Main {
             .overflow_hidden()
             .h(px(22.))
             .flex()
-            .gap(px(6.))
+            .gap(px(crate::tokens::space::S))
             .items_center()
-            .text_size(px(11.))
+            .text_size(px(crate::tokens::text::CAPTION))
             .text_color(hex(colors::LIGHT))
             .cursor_pointer()
             .on_click(cx.listener(move |this, _, _, cx| {
@@ -136,7 +137,14 @@ impl Main {
                 cx.notify();
             }))
             .child(div().flex_1().min_w_0().whitespace_nowrap().overflow_hidden().child(format!("{} {name}", if shut { "▸" } else { "▾" })))
-            .child(div().flex_none().whitespace_nowrap().text_size(px(10.)).text_color(hex(DIM)).child(summary.to_string()))
+            .child(
+                div()
+                    .flex_none()
+                    .whitespace_nowrap()
+                    .text_size(px(crate::tokens::text::CAPTION))
+                    .text_color(hex(DIM))
+                    .child(summary.to_string()),
+            )
     }
 
     /// One worktree's block in the Party HUD: `name · branch`, `+`, rename, ☢, and its companions' cards.
@@ -161,7 +169,7 @@ impl Main {
         let source = group.iter().find(|m| m.can_launch()).cloned();
         let wkey = format!("worktree:{path}");
         let shut = self.party_collapsed.contains(&wkey);
-        let mut controls = div().flex_none().h(px(22.)).flex().gap(px(8.)).items_center();
+        let mut controls = div().flex_none().h(px(22.)).flex().gap(px(crate::tokens::space::S)).items_center();
         if let Some(src) = &source {
             let add_key = format!("add:{path}");
             let busy = self.is_busy(&add_key);
@@ -185,7 +193,7 @@ impl Main {
                 button(format!("party-nuke-{path}"), "☢".into())
                     .px(px(8.))
                     .py(px(2.))
-                    .text_color(hex(if main { 0xf0bc75 } else { 0xff8b83 }))
+                    .text_color(hex(if main { 0xf0bc75 } else { crate::tokens::ERROR }))
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.edit_worktree(&m2, if main { WorktreeMode::RemoveProject } else { WorktreeMode::Delete }, cx);
                     })),
@@ -198,7 +206,7 @@ impl Main {
             .min_w_0()
             .flex()
             .flex_col()
-            .gap(px(3.))
+            .gap(px(crate::tokens::space::XS))
             .px(px(4.))
             .border_1()
             .border_color(hex(colors::DARK))
@@ -208,16 +216,16 @@ impl Main {
                     .min_w_0()
                     .h(px(26.))
                     .flex()
-                    .gap(px(12.))
+                    .gap(px(crate::tokens::space::M))
                     .items_center()
                     .child(self.group_toggle(&wkey, heading, &summary(group), shut, cx))
                     .child(controls),
             );
         if let Some(n) = self.notices.get(&format!("add:{path}")) {
-            block = block.child(div().w_full().text_size(px(10.)).text_color(hex(colors::LIGHT)).child(n.clone()));
+            block = block.child(div().w_full().text_size(px(crate::tokens::text::CAPTION)).text_color(hex(colors::LIGHT)).child(n.clone()));
         }
         if !shut {
-            let mut cards = div().w_full().min_w_0().flex().flex_wrap().items_start().gap(px(16.));
+            let mut cards = div().w_full().min_w_0().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
             for m in group {
                 cards = cards.child(self.party_card(m, card_w, card_h, show_children, cx));
             }
@@ -239,16 +247,16 @@ impl Main {
             .min_w_0()
             .flex()
             .flex_col()
-            .gap(px(8.))
+            .gap(px(crate::tokens::space::S))
             .child(text_box(&self.broadcast_text, false).w_full())
             .child(
                 div()
                     .w_full()
                     .min_w_0()
                     .flex()
-                    .gap(px(10.))
+                    .gap(px(crate::tokens::space::S))
                     .items_center()
-                    .child(div().id("broadcast-count").text_size(px(12.)).text_color(hex(DIM)).child(if n > 0 {
+                    .child(div().id("broadcast-count").text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(if n > 0 {
                         format!("Reaches {n} waifu{}", if n == 1 { "" } else { "s" })
                     } else {
                         "No waifus to reach".to_string()
@@ -256,7 +264,7 @@ impl Main {
                     .children((n > 0).then(|| {
                         div()
                             .id("broadcast-show")
-                            .text_size(px(12.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(GOLD))
                             .cursor_pointer()
                             .child(if self.broadcast_show { "▾ Hide recipients" } else { "▸ Show recipients" })
@@ -273,18 +281,23 @@ impl Main {
                     ),
             );
         if self.broadcast_show {
-            let mut list = div().id("broadcast-receivers").w_full().min_w_0().flex().flex_col().gap(px(3.)).pl(px(4.));
+            let mut list =
+                div().id("broadcast-receivers").w_full().min_w_0().flex().flex_col().gap(px(crate::tokens::space::XS)).pl(px(4.));
             for m in &receivers {
                 let (name, plate) = self.name_of(&m.character);
                 let worktree = if m.name.is_empty() { worktree_label(basename(&m.worktree)) } else { m.name.clone() };
                 list = list.child(
-                    div().flex().gap(px(8.)).items_center().text_size(px(12.)).child(div().text_color(plate).child(name)).child(
-                        div().text_color(hex(DIM)).whitespace_nowrap().overflow_hidden().child(format!(
+                    div()
+                        .flex()
+                        .gap(px(crate::tokens::space::S))
+                        .items_center()
+                        .text_size(px(crate::tokens::text::BODY))
+                        .child(div().text_color(plate).child(name))
+                        .child(div().text_color(hex(DIM)).whitespace_nowrap().overflow_hidden().child(format!(
                             "{} · {worktree} · {}",
                             basename(&m.project),
                             m.terminal
-                        )),
-                    ),
+                        ))),
                 );
             }
             panel = panel.child(list);
@@ -293,19 +306,24 @@ impl Main {
             div()
                 .id("broadcast-everyone")
                 .flex()
-                .gap(px(8.))
+                .gap(px(crate::tokens::space::S))
                 .items_center()
                 .cursor_pointer()
                 .on_click(cx.listener(|this, _, _, cx| {
                     this.broadcast_everyone = !this.broadcast_everyone;
                     cx.notify();
                 }))
-                .child(div().text_size(px(14.)).text_color(hex(if everyone { GOLD } else { DIM })).child(if everyone {
-                    "☑"
-                } else {
-                    "☐"
-                }))
-                .child(div().text_size(px(12.)).child(format!("Everyone, including the {children} spawned by other waifus"))),
+                .child(
+                    div()
+                        .text_size(px(crate::tokens::text::EMPHASIS))
+                        .text_color(hex(if everyone { GOLD } else { DIM }))
+                        .child(if everyone { "☑" } else { "☐" }),
+                )
+                .child(
+                    div()
+                        .text_size(px(crate::tokens::text::BODY))
+                        .child(format!("Everyone, including the {children} spawned by other waifus")),
+                ),
         );
         if let Some(report) = &self.broadcast_report {
             let shown = if report.text.chars().count() > 60 {
@@ -319,7 +337,7 @@ impl Main {
                 .min_w_0()
                 .flex()
                 .flex_col()
-                .gap(px(3.))
+                .gap(px(crate::tokens::space::XS))
                 .pt(px(4.))
                 .child(small(format!("Last broadcast · “{shown}”"), DIM));
             for (terminal, character, ok, note) in &report.results {
@@ -328,10 +346,14 @@ impl Main {
                     div()
                         .id(SharedString::from(format!("broadcast-result-{terminal}")))
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .items_center()
-                        .text_size(px(12.))
-                        .child(div().text_color(hex(if *ok { 0x5fcf85 } else { 0xff8b83 })).child(if *ok { "✓" } else { "✗" }))
+                        .text_size(px(crate::tokens::text::BODY))
+                        .child(div().text_color(hex(if *ok { 0x5fcf85 } else { crate::tokens::ERROR })).child(if *ok {
+                            "✓"
+                        } else {
+                            "✗"
+                        }))
                         .child(div().text_color(plate).child(name))
                         .child(div().text_color(hex(DIM)).child(format!("{terminal} · {note}"))),
                 );

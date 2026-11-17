@@ -12,8 +12,16 @@ impl Main {
         let width = (if members.len() > 1 { 506f64 } else { 258f64 }).min((vw - 16.).max(100.));
         let height = (vh - 32.).clamp(100., 800.);
         let card_w = crate::party_cards::width(width - 26.);
-        let mut portraits =
-            div().id("worktree-portraits").w_full().min_h_0().flex_1().flex().flex_wrap().items_start().gap(px(16.)).overflow_y_scroll();
+        let mut portraits = div()
+            .id("worktree-portraits")
+            .w_full()
+            .min_h_0()
+            .flex_1()
+            .flex()
+            .flex_wrap()
+            .items_start()
+            .gap(px(crate::tokens::space::L))
+            .overflow_y_scroll();
         if members.is_empty() {
             portraits = portraits.child("No waifus in this worktree.");
         }
@@ -61,7 +69,7 @@ impl Main {
                     .p(px(12.))
                     .flex()
                     .flex_col()
-                    .gap(px(12.))
+                    .gap(px(crate::tokens::space::M))
                     .bg(hex(PANEL))
                     .border_1()
                     .border_color(hex(EDGE))
@@ -99,9 +107,14 @@ impl Main {
             ))
         };
         let row = |title: &str| {
-            div().flex().items_center().gap(px(6.)).child(div().flex_1().min_w_0().text_color(hex(DIM)).child(title.to_string()))
+            div()
+                .flex()
+                .items_center()
+                .gap(px(crate::tokens::space::S))
+                .child(div().flex_1().min_w_0().text_color(hex(DIM)).child(title.to_string()))
         };
-        let mut body = div().id("debug-popup-body").min_h_0().flex_1().overflow_y_scroll().flex().flex_col().gap(px(10.));
+        let mut body =
+            div().id("debug-popup-body").min_h_0().flex_1().overflow_y_scroll().flex().flex_col().gap(px(crate::tokens::space::S));
         for (key, title, value, min, max, change) in island.counts() {
             let mut line = row(title);
             if key == "waifus" {
@@ -116,7 +129,7 @@ impl Main {
             }
             body = body.child(line);
         }
-        let mut weather = div().flex().flex_wrap().gap(px(6.));
+        let mut weather = div().flex().flex_wrap().gap(px(crate::tokens::space::S));
         for kind in Weather::ALL {
             weather = weather.child(set(
                 format!("debug-popup-weather-{}", kind.id()),
@@ -126,7 +139,9 @@ impl Main {
                 cx,
             ));
         }
-        body = body.child(div().flex().flex_col().gap(px(4.)).child(div().text_color(hex(DIM)).child("Weather")).child(weather));
+        body = body.child(
+            div().flex().flex_col().gap(px(crate::tokens::space::XS)).child(div().text_color(hex(DIM)).child("Weather")).child(weather),
+        );
         // The biomes are many: step through them.
         let at = biomes.iter().position(|(biome, _)| *biome == island.biome.clone().unwrap_or_default()).unwrap_or(0);
         let step = |to: usize| Change::Biome(Some(biomes[to % biomes.len()].0.clone()).filter(|b| !b.is_empty()));
@@ -168,12 +183,12 @@ impl Main {
                         .p(px(12.))
                         .flex()
                         .flex_col()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .bg(hex(PANEL))
                         .border_1()
                         .border_color(hex(EDGE))
                         .rounded(px(8.))
-                        .text_size(px(13.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                         .child(
                             div().flex().items_center().justify_between().child(div().text_color(hex(GOLD)).child(island.title())).child(
@@ -234,7 +249,7 @@ impl Main {
                     .p(px(6.))
                     .flex()
                     .flex_col()
-                    .gap(px(4.))
+                    .gap(px(crate::tokens::space::XS))
                     .bg(hex(PANEL))
                     .border_1()
                     .border_color(hex(EDGE))
@@ -265,7 +280,7 @@ impl Main {
                     )
                     .child(
                         panels::button("sprite-menu-remove".into(), if busy { "Dismissing…".into() } else { format!("☢ Dismiss {name}") })
-                            .text_color(hex(if remote || busy { DIM } else { 0xff8b83 }))
+                            .text_color(hex(if remote || busy { DIM } else { crate::tokens::ERROR }))
                             .tooltip(move |window, cx| {
                                 gpui_component::tooltip::Tooltip::new(if remote {
                                     "Remote waifus cannot be dismissed here"

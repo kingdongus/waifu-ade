@@ -109,7 +109,7 @@ impl InventoryView {
         let mut toolbar = div()
             .flex()
             .flex_wrap()
-            .gap(px(10.))
+            .gap(px(crate::tokens::space::S))
             .items_center()
             .child(div().flex_1().min_w(px(160.)).child(Input::new(&self.query).cleanable(true)))
             .child(self.filter_control(window, cx));
@@ -141,7 +141,7 @@ impl InventoryView {
             .p(px(6.))
             .flex()
             .flex_col()
-            .gap(px(2.));
+            .gap(px(crate::tokens::space::XS));
         for item in &items {
             let id = item.id.clone();
             let keyid = id.clone();
@@ -167,7 +167,7 @@ impl InventoryView {
                 .py(px(9.))
                 .flex()
                 .items_center()
-                .gap(px(12.))
+                .gap(px(crate::tokens::space::M))
                 .border_1()
                 .border_color(hex(if current { GOLD } else { 0x484154 }))
                 .bg(hex(if current { 0x363a32 } else { 0x211f30 }))
@@ -181,11 +181,17 @@ impl InventoryView {
                         .min_w_0()
                         .flex()
                         .flex_col()
-                        .gap(px(4.))
-                        .child(div().font_family("Georgia").text_size(px(18.)).text_color(hex(GOLD)).child(title(item)))
-                        .child(div().text_size(px(13.)).text_color(hex(DIM)).child(scope_label(item, false)))
+                        .gap(px(crate::tokens::space::XS))
+                        .child(
+                            div()
+                                .font_family(crate::tokens::HEADING_FONT)
+                                .text_size(px(crate::tokens::text::SECTION))
+                                .text_color(hex(GOLD))
+                                .child(title(item)),
+                        )
+                        .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(scope_label(item, false)))
                         .when(self.edited.contains(&item.id), |d| {
-                            d.child(div().text_size(px(12.)).text_color(hex(GOLD)).child("● Edited"))
+                            d.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(GOLD)).child("● Edited"))
                         }),
                 )
                 .on_click(cx.listener(move |v, _, _, cx| {
@@ -214,7 +220,7 @@ impl InventoryView {
                     .child(format!("{} Or add an item.", companion_hub::copy::no_match("Key Items", "search or scope"))),
             );
         }
-        let mut detail = div().flex_none().p(px(24.)).flex().flex_col().gap(px(20.));
+        let mut detail = div().flex_none().p(px(24.)).flex().flex_col().gap(px(crate::tokens::space::L));
         if narrow {
             detail = detail.child(button("key-back".into(), "← Back to items".into()).on_click(cx.listener(|v, _, _, cx| {
                 v.narrow_detail = false;
@@ -229,39 +235,45 @@ impl InventoryView {
             let remove = item.id.clone();
             detail = detail
                 .child(
-                    div().flex().items_start().gap(px(16.)).child(self.artifact(&item, 48., window)).child(
+                    div().flex().items_start().gap(px(crate::tokens::space::L)).child(self.artifact(&item, 48., window)).child(
                         div()
                             .flex_1()
                             .min_w_0()
                             .flex()
                             .flex_col()
-                            .gap(px(8.))
-                            .child(div().font_family("Georgia").text_size(px(27.)).text_color(hex(GOLD)).child(title(&item)))
+                            .gap(px(crate::tokens::space::S))
+                            .child(
+                                div()
+                                    .font_family(crate::tokens::HEADING_FONT)
+                                    .text_size(px(crate::tokens::text::PANEL))
+                                    .text_color(hex(GOLD))
+                                    .child(title(&item)),
+                            )
                             .child(
                                 button("change-artifact".into(), "Change artifact".into())
                                     .min_h(px(32.))
                                     .py(px(2.))
                                     .on_click(cx.listener(|v, _, w, cx| v.start_picker(w, cx))),
                             )
-                            .child(div().text_size(px(14.)).child(scope_label(&item, true)))
-                            .children(
-                                item.projects
-                                    .iter()
-                                    .filter(|p| !std::path::Path::new(p).exists())
-                                    .map(|p| div().text_size(px(12.)).text_color(hex(DIM)).child(format!("Unavailable project: {p}"))),
-                            ),
+                            .child(div().text_size(px(crate::tokens::text::EMPHASIS)).child(scope_label(&item, true)))
+                            .children(item.projects.iter().filter(|p| !std::path::Path::new(p).exists()).map(|p| {
+                                div()
+                                    .text_size(px(crate::tokens::text::BODY))
+                                    .text_color(hex(DIM))
+                                    .child(format!("Unavailable project: {p}"))
+                            })),
                     ),
                 )
-                .child(div().text_size(px(12.)).text_color(hex(DIM)).child(if item.kind == "file" {
+                .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(if item.kind == "file" {
                     "File reference · contents are not copied"
                 } else {
                     "Note"
                 }))
-                .child(div().text_size(px(17.)).line_height(gpui::relative(1.65)).child(item.body.clone()))
+                .child(div().text_size(px(crate::tokens::text::SECTION)).line_height(gpui::relative(1.65)).child(item.body.clone()))
                 .child(
                     div()
                         .flex()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .child(
                             button("key-edit".into(), "Edit".into()).on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
                         )
@@ -299,15 +311,13 @@ impl InventoryView {
                         div().id("key-details").track_scroll(&self.detail_scroll).h_full().min_h_0().overflow_y_scroll().child(detail),
                     ))
                 });
-        let mut result = div()
-            .flex_1()
-            .min_h_0()
-            .flex()
-            .flex_col()
-            .gap(px(12.))
-            .child(toolbar)
-            .child(panes)
-            .child(div().text_size(px(12.)).text_color(hex(DIM)).child(format!("{} of {} items", items.len(), self.data.items.len())));
+        let mut result = div().flex_1().min_h_0().flex().flex_col().gap(px(crate::tokens::space::M)).child(toolbar).child(panes).child(
+            div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(format!(
+                "{} of {} items",
+                items.len(),
+                self.data.items.len()
+            )),
+        );
         if self.undo.is_some() {
             result = result.child(button("key-undo".into(), "Undo removal".into()).on_click(cx.listener(|v, _, _, cx| {
                 if let Some(mut old) = v.undo.clone() {
@@ -333,7 +343,15 @@ impl InventoryView {
             })
             .collect();
         choices.sort_by_key(|(a, n)| (*n, a.id.clone()));
-        let mut grid = div().id("artifact-grid").flex_1().min_h_0().overflow_y_scroll().flex().flex_wrap().items_start().gap(px(8.));
+        let mut grid = div()
+            .id("artifact-grid")
+            .flex_1()
+            .min_h_0()
+            .overflow_y_scroll()
+            .flex()
+            .flex_wrap()
+            .items_start()
+            .gap(px(crate::tokens::space::S));
         let matches: Vec<_> = choices.into_iter().filter(|(a, _)| a.name.to_lowercase().contains(&query)).collect();
         if matches.is_empty() {
             grid = grid.child(div().p(px(12.)).child(companion_hub::copy::no_match("artwork", "search")));
@@ -346,9 +364,9 @@ impl InventoryView {
                 button(format!("choose-{id}"), a.name.clone())
                     .w(px(135.))
                     .flex_col()
-                    .gap(px(6.))
+                    .gap(px(crate::tokens::space::S))
                     .child(self.artifact(&preview, 40., window))
-                    .child(div().text_size(px(11.)).child(format!(
+                    .child(div().text_size(px(crate::tokens::text::CAPTION)).child(format!(
                         "{} · {}",
                         if used == 0 { "Unused".into() } else { format!("Used {used}×") },
                         if current.artwork.id.as_deref() == Some(&id) { "Current" } else { "" }
@@ -379,11 +397,17 @@ impl InventoryView {
             .min_h_0()
             .flex()
             .flex_col()
-            .gap(px(12.))
-            .child(div().font_family("Georgia").text_size(px(27.)).text_color(hex(GOLD)).child("Choose an artifact"))
+            .gap(px(crate::tokens::space::M))
+            .child(
+                div()
+                    .font_family(crate::tokens::HEADING_FONT)
+                    .text_size(px(crate::tokens::text::PANEL))
+                    .text_color(hex(GOLD))
+                    .child("Choose an artifact"),
+            )
             .child(Input::new(&self.picker_query).cleanable(true))
             .child(grid)
-            .children(self.error.clone().map(|s| div().text_color(hex(0xff8b83)).child(s)))
+            .children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s)))
             .child(button("artifact-cancel".into(), "Cancel".into()).on_click(cx.listener(|v, _, _, cx| {
                 v.finish_picker();
                 cx.notify();

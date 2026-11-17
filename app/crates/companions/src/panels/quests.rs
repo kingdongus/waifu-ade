@@ -158,29 +158,35 @@ impl Main {
 
     /// The two estimate icons with their values.
     pub(super) fn estimates(&self, q: &ObservedQuest, detail: bool) -> Div {
-        let one =
-            |kind: &str, e: Option<&Estimate>| {
-                let level = estimate_level(e);
-                let label = if kind == "impact" { "Impact" } else { "Effort" };
-                let value = level.map_or("unknown".to_string(), |n| n.to_string());
-                let color = if level.is_none() {
-                    0x9999a8
-                } else if kind == "impact" {
-                    0xf0bc54
-                } else {
-                    0xf0dcd5
-                };
-                let (iw, ih, ts, vs) = if detail { (48., 60., 14., 16.) } else { (32., 40., 11., 12.) };
-                div()
-                    .flex_none()
-                    .flex()
-                    .gap(px(5.))
-                    .items_center()
-                    .child(img(self.repo.join(format!("app/assets/icons/quest-{kind}-{value}.png"))).w(px(iw)).h(px(ih)))
-                    .child(div().flex().flex_col().gap(px(2.)).child(div().text_size(px(ts)).text_color(hex(0xc6c6da)).child(label)).child(
-                        div().text_size(px(vs)).text_color(hex(color)).child(level.map_or("Unknown".to_string(), |n| format!("{n}/5"))),
-                    ))
+        let one = |kind: &str, e: Option<&Estimate>| {
+            let level = estimate_level(e);
+            let label = if kind == "impact" { "Impact" } else { "Effort" };
+            let value = level.map_or("unknown".to_string(), |n| n.to_string());
+            let color = if level.is_none() {
+                0x9999a8
+            } else if kind == "impact" {
+                0xf0bc54
+            } else {
+                0xf0dcd5
             };
+            let (iw, ih, ts, vs) = if detail { (48., 60., 14., 16.) } else { (32., 40., 11., 12.) };
+            div()
+                .flex_none()
+                .flex()
+                .gap(px(crate::tokens::space::XS))
+                .items_center()
+                .child(img(self.repo.join(format!("app/assets/icons/quest-{kind}-{value}.png"))).w(px(iw)).h(px(ih)))
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(crate::tokens::space::XS))
+                        .child(div().text_size(px(ts)).text_color(hex(0xc6c6da)).child(label))
+                        .child(
+                            div().text_size(px(vs)).text_color(hex(color)).child(level.map_or("Unknown".to_string(), |n| format!("{n}/5"))),
+                        ),
+                )
+        };
         div()
             .w_full()
             .min_w_0()
@@ -253,9 +259,9 @@ impl Main {
             .w_full()
             .min_w_0()
             .flex()
-            .gap(px(10.))
+            .gap(px(crate::tokens::space::S))
             .items_start()
-            .child(div().flex_1().min_w_0().text_size(px(22.)).child(q.title.clone()));
+            .child(div().flex_1().min_w_0().text_size(px(crate::tokens::text::PANEL)).child(q.title.clone()));
         if startable && !busy {
             let quest = q.clone();
             title_row = title_row.child(
@@ -274,10 +280,10 @@ impl Main {
             .overflow_y_scroll()
             .flex()
             .flex_col()
-            .gap(px(16.))
+            .gap(px(crate::tokens::space::L))
             .p(px(8.))
             .child(title_row);
-        let mut head = div().w_full().flex().gap(px(12.)).items_center();
+        let mut head = div().w_full().flex().gap(px(crate::tokens::space::M)).items_center();
         if self.roster.characters.contains_key(&character) {
             head = head.child(div().flex_none().size(px(64.)).child(crate::ui::portrait(
                 &self.repo,
@@ -291,8 +297,8 @@ impl Main {
             .min_w_0()
             .flex()
             .flex_col()
-            .gap(px(6.))
-            .child(div().text_size(px(18.)).text_color(plate).child(quest_state_label(&q.state, q.needs_you)))
+            .gap(px(crate::tokens::space::S))
+            .child(div().text_size(px(crate::tokens::text::SECTION)).text_color(plate).child(quest_state_label(&q.state, q.needs_you)))
             .child(div().child(format!("Posted by {}", name_or_id(&self.roster, &q.author))));
         if let Some(a) = &q.attempt {
             who = who.child(div().child(format!("Assigned to {}", name_or_id(&self.roster, &a.character))));
@@ -312,12 +318,12 @@ impl Main {
                 div()
                     .flex()
                     .flex_col()
-                    .gap(px(6.))
-                    .child(div().text_color(hex(if q.state == "failed" { 0xff8b83 } else { 0xade076 })).child(if q.state == "completed" {
-                        "Outcome"
-                    } else {
-                        "Status details"
-                    }))
+                    .gap(px(crate::tokens::space::S))
+                    .child(
+                        div()
+                            .text_color(hex(if q.state == "failed" { crate::tokens::ERROR } else { 0xade076 }))
+                            .child(if q.state == "completed" { "Outcome" } else { "Status details" }),
+                    )
                     .child(
                         gpui_component::text::TextView::markdown(SharedString::from(format!("quest-outcome-{}", q.id)), reason.clone())
                             .selectable(true),
@@ -325,21 +331,30 @@ impl Main {
             );
         }
         if let Some(a) = &q.attempt {
-            body = body.child(div().text_size(px(13.)).text_color(hex(DIM)).child(format!("Worktree: {}", a.worktree)));
+            body =
+                body.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(format!("Worktree: {}", a.worktree)));
         }
 
-        let mut footer =
-            div().flex_none().w_full().min_w_0().flex().flex_col().gap(px(8.)).pt(px(10.)).border_t_1().border_color(hex(EDGE));
+        let mut footer = div()
+            .flex_none()
+            .w_full()
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .gap(px(crate::tokens::space::S))
+            .pt(px(10.))
+            .border_t_1()
+            .border_color(hex(EDGE));
         if let Some(e) = self.notices.get(&key) {
-            footer = footer.child(div().text_size(px(13.)).text_color(hex(0xff8b83)).child(e.clone()));
+            footer = footer.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(crate::tokens::ERROR)).child(e.clone()));
         }
-        let mut row = div().w_full().min_w_0().flex().flex_wrap().items_center().gap(px(10.));
+        let mut row = div().w_full().min_w_0().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
         if busy {
             row = row.child(div().text_color(hex(DIM)).child("Working…"));
         } else {
             let (qid, rev) = (q.id.clone(), q.revision);
-            row = row.child(button(format!("quest-dismiss-{}", q.id), "Dismiss".into()).text_color(hex(0xff8b83)).on_click(cx.listener(
-                move |this, _, _, cx| {
+            row = row.child(button(format!("quest-dismiss-{}", q.id), "Dismiss".into()).text_color(hex(crate::tokens::ERROR)).on_click(
+                cx.listener(move |this, _, _, cx| {
                     let close = qid.clone();
                     this.run_action(
                         format!("quest:{qid}"),
@@ -354,8 +369,8 @@ impl Main {
                         },
                         cx,
                     );
-                },
-            )));
+                }),
+            ));
             row = row.child(div().flex_1());
             if q.can_jump
                 && let Some(terminal) = q.attempt.as_ref().and_then(|a| a.terminal.clone())
@@ -408,7 +423,7 @@ impl Main {
             .flex()
             .flex_col()
             .text_color(hex(0xe0e0ee))
-            .text_size(px(15.))
+            .text_size(px(crate::tokens::text::EMPHASIS))
             .child(body)
             .child(footer)
             .into_any_element()
@@ -615,13 +630,18 @@ impl Main {
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(px(6.))
+                    .gap(px(crate::tokens::space::S))
                     .child(
                         div()
                             .flex()
                             .justify_between()
-                            .child(div().text_size(px(13.)).text_color(hex(DIM)).child(label))
-                            .child(div().text_size(px(12.)).text_color(hex(if bad { 0xff8b83 } else { DIM })).child(format!("{n}/{max}"))),
+                            .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(label))
+                            .child(
+                                div()
+                                    .text_size(px(crate::tokens::text::BODY))
+                                    .text_color(hex(if bad { crate::tokens::ERROR } else { DIM }))
+                                    .child(format!("{n}/{max}")),
+                            ),
                     )
                     .child(text_box(state, bad).w_full())
             };
@@ -633,21 +653,29 @@ impl Main {
             .overflow_y_scroll()
             .flex()
             .flex_col()
-            .gap(px(14.))
+            .gap(px(crate::tokens::space::M))
             .p(px(8.))
-            .child(div().text_size(px(13.)).text_color(hex(DIM)).child(format!(
+            .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(format!(
                 "Editing this {} quest. Once it runs, its text is the waifu's brief and stays as it is.",
                 if q.state == "failed" { "failed" } else { "open" }
             )))
             .child(field("Title", &edit.title, 100, true, true, cx))
             .child(field("Summary", &edit.summary, 400, true, false, cx))
             .child(field("Details", &edit.details, 16000, false, false, cx));
-        let mut footer =
-            div().flex_none().w_full().min_w_0().flex().flex_col().gap(px(8.)).pt(px(10.)).border_t_1().border_color(hex(EDGE));
+        let mut footer = div()
+            .flex_none()
+            .w_full()
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .gap(px(crate::tokens::space::S))
+            .pt(px(10.))
+            .border_t_1()
+            .border_color(hex(EDGE));
         if let Some(e) = self.notices.get(&key) {
-            footer = footer.child(div().text_size(px(13.)).text_color(hex(0xff8b83)).child(e.clone()));
+            footer = footer.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(crate::tokens::ERROR)).child(e.clone()));
         }
-        let mut row = div().w_full().min_w_0().flex().items_center().gap(px(10.));
+        let mut row = div().w_full().min_w_0().flex().items_center().gap(px(crate::tokens::space::S));
         if busy {
             row = row.child(div().text_color(hex(DIM)).child("Saving…"));
         } else {
@@ -684,7 +712,7 @@ impl Main {
             .flex()
             .flex_col()
             .text_color(hex(0xe0e0ee))
-            .text_size(px(15.))
+            .text_size(px(crate::tokens::text::EMPHASIS))
             .child(body)
             .child(footer.child(row))
             .into_any_element()

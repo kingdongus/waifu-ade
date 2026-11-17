@@ -933,7 +933,7 @@ impl Render for TerminalView {
                     .px(px(6.))
                     .py(px(1.))
                     .bg(gpui::rgba(0x000000aa))
-                    .text_size(px(11.))
+                    .text_size(px(crate::tokens::text::CAPTION))
                     .text_color(gpui::rgb(0xa7a3c2))
                     .child(n)
             }))

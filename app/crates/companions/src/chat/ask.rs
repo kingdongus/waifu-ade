@@ -24,7 +24,13 @@ impl ChatView {
                 .cursor_pointer()
                 .child(label.to_string())
         };
-        let mut body = div().flex().flex_col().gap(px(6.)).p(px(10.)).text_size(px(16.)).line_height(px(24.));
+        let mut body = div()
+            .flex()
+            .flex_col()
+            .gap(px(crate::tokens::space::S))
+            .p(px(10.))
+            .text_size(px(crate::tokens::text::READING))
+            .line_height(px(24.));
         if let Some(questions) = ask.questions.clone().filter(|q| !q.is_empty()) {
             let page = if self.choice.id == ask.id { self.choice.page.min(questions.len() - 1) } else { 0 };
             let picked = if self.choice.id == ask.id { self.choice.picked.clone() } else { vec![] };
@@ -33,7 +39,7 @@ impl ChatView {
                 .child(
                     div()
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .items_center()
                         .child(div().px(px(8.)).py(px(1.)).bg(plate).text_color(hex(0xffffff)).child(ch.name.clone()))
                         .child(div().text_color(hex(colors::TEXT)).child(if questions.len() > 1 {
@@ -80,7 +86,7 @@ impl ChatView {
             body = body.child(
                 div()
                     .flex()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .pt(px(4.))
                     .child(btn("ask-confirm", if page + 1 == questions.len() { "Answer" } else { "Next" }, true).on_click(cx.listener(
                         move |v, _, _, cx| {
@@ -120,7 +126,7 @@ impl ChatView {
                 .child(
                     div()
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .items_center()
                         .child(div().px(px(8.)).py(px(1.)).bg(plate).text_color(hex(0xffffff)).child(ch.name.clone()))
                         .child(div().text_color(hex(colors::TEXT)).child(format!("needs your OK to {verb}:"))),
@@ -130,7 +136,7 @@ impl ChatView {
                 } else {
                     ask.summary.clone()
                 }))
-                .children(ask.detail.clone().map(|d| div().text_size(px(13.)).text_color(hex(colors::DIM)).child(d)))
+                .children(ask.detail.clone().map(|d| div().text_size(px(crate::tokens::text::BODY)).text_color(hex(colors::DIM)).child(d)))
                 // The whole request, as the harness sent it: what Allow approves. All of it can be reached by scrolling.
                 .children(ask.request.clone().map(|text| {
                     div()
@@ -139,21 +145,21 @@ impl ChatView {
                         .overflow_y_scroll()
                         .p(px(8.))
                         .bg(hex(0x15131f))
-                        .font_family("Menlo")
-                        .text_size(px(12.))
+                        .font_family(crate::tokens::MONO)
+                        .text_size(px(crate::tokens::text::BODY))
                         .line_height(px(17.))
                         .text_color(hex(colors::TEXT))
                         .child(text)
                 }))
                 .children((!offers.allow).then(|| {
                     div()
-                        .text_size(px(13.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .text_color(hex(colors::DIM))
                         .child("This request cannot be shown in full here, so it cannot be allowed here. Answer it in the terminal.")
                 }))
                 .children(offers.always.then(|| {
                     div()
-                        .text_size(px(13.))
+                        .text_size(px(crate::tokens::text::BODY))
                         .line_height(px(18.))
                         .text_color(hex(colors::DIM))
                         .child(format!("Always allow would add: {}", ask.rules.join("; ")))
@@ -162,7 +168,7 @@ impl ChatView {
                     div()
                         .flex()
                         .flex_wrap()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .pt(px(4.))
                         .children(
                             offers.allow.then(|| {
@@ -192,7 +198,7 @@ impl ChatView {
                     div()
                         .w(px(m.column_w as f32))
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .items_start()
                         .child(div().flex_1().child(pixel_frame(body, Frame { light: plate, ..frame })))
                         .child(div().flex_none().w(px(m.small_box as f32)).h(px(m.small_box as f32)).child(pixel_frame(

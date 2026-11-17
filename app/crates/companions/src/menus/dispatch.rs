@@ -115,17 +115,19 @@ impl MenuView {
         } else {
             vec![]
         };
-        let mut root = div().flex().flex_col().gap(px(14.)).child(
+        let mut root = div().flex().flex_col().gap(px(crate::tokens::space::M)).child(
             div()
                 .flex()
                 .items_center()
                 .justify_between()
-                .gap(px(12.))
-                .child(div().font_family("Georgia").text_size(px(22.)).text_color(color("gold")).child(format!(
-                    "{} · {}",
-                    if self.section == "log" { "Log" } else { "Review queue" },
-                    rows.len()
-                )))
+                .gap(px(crate::tokens::space::M))
+                .child(
+                    div()
+                        .font_family(crate::tokens::HEADING_FONT)
+                        .text_size(px(crate::tokens::text::PANEL))
+                        .text_color(color("gold"))
+                        .child(format!("{} · {}", if self.section == "log" { "Log" } else { "Review queue" }, rows.len())),
+                )
                 .children((!clearable.is_empty()).then(|| {
                     let mark = crate::probe::mark("signals-clear-all");
                     self.skin
@@ -163,7 +165,7 @@ impl MenuView {
         }
         let narrow = self.width < 1000.;
         // One line for each signal: who, where, and what it is about. What to do with it is in the detail.
-        let mut list = div().min_w_0().flex_1().flex().flex_col().gap(px(6.));
+        let mut list = div().min_w_0().flex_1().flex().flex_col().gap(px(crate::tokens::space::S));
         let repo = crate::ui::repo();
         let now = crate::chat::now_ms();
         // An age moves on with nothing else changing: the list is drawn again twice a minute while it shows one.
@@ -210,7 +212,7 @@ impl MenuView {
                 .py(px(6.))
                 .flex()
                 .items_center()
-                .gap(px(12.))
+                .gap(px(crate::tokens::space::M))
                 .child(
                     div().relative().flex_none().size(px(ROW_FACE)).overflow_hidden().child(
                         gpui::img(crate::ui::portrait_path(&repo, &s.character, face, true))
@@ -222,7 +224,7 @@ impl MenuView {
                                     .flex()
                                     .items_center()
                                     .justify_center()
-                                    .text_size(px(10.))
+                                    .text_size(px(crate::tokens::text::CAPTION))
                                     .child(fallback.clone())
                                     .into_any_element()
                             }),
@@ -238,12 +240,12 @@ impl MenuView {
                         .min_w_0()
                         .flex()
                         .flex_col()
-                        .gap(px(2.))
+                        .gap(px(crate::tokens::space::XS))
                         .child(
                             div()
                                 .flex()
                                 .items_center()
-                                .gap(px(6.))
+                                .gap(px(crate::tokens::space::S))
                                 .child(div().min_w_0().truncate().text_color(plate).child(row_name))
                                 // Something this waifu said has not been read yet.
                                 .children(s.member.as_ref().is_some_and(|m| m.news).then(|| {
@@ -251,7 +253,7 @@ impl MenuView {
                                         .id(SharedString::from(format!("signal-unread-{}", s.id)))
                                         .flex_none()
                                         .text_color(crate::ui::hex(0x69cf9a))
-                                        .text_size(px(12.))
+                                        .text_size(px(crate::tokens::text::BODY))
                                         .aria_label("New reply")
                                         .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
                                         .child("●")
@@ -264,14 +266,14 @@ impl MenuView {
                                         .border_1()
                                         .border_color(crate::ui::hex(0xe8767d))
                                         .text_color(crate::ui::hex(0xf0dfc2))
-                                        .text_size(px(10.))
+                                        .text_size(px(crate::tokens::text::CAPTION))
                                         .line_height(px(13.))
                                         .child("UBER")
                                 })),
                         )
                         .child(self.label(place(&s.project, worktree, name)).truncate()),
                 )
-                .child(div().relative().flex_1().min_w_0().truncate().text_size(px(15.)).child(s.title.clone()))
+                .child(div().relative().flex_1().min_w_0().truncate().text_size(px(crate::tokens::text::EMPHASIS)).child(s.title.clone()))
                 // Every row keeps the column, so that topics end at one edge; a live session has no age to show.
                 .child(
                     self.label(s.at.filter(|at| *at > 0).map_or_else(String::new, |at| age(now, at)))
@@ -340,7 +342,7 @@ impl MenuView {
                 list = list.child(self.signal_detail(s, cx));
             }
         }
-        let mut content = div().flex().gap(px(16.)).when(!narrow, |d| d.flex_1().min_h_0()).child(if narrow {
+        let mut content = div().flex().gap(px(crate::tokens::space::L)).when(!narrow, |d| d.flex_1().min_h_0()).child(if narrow {
             list.into_any_element()
         } else {
             div()
@@ -395,8 +397,8 @@ impl MenuView {
                 .overflow_y_scroll()
                 .p(px(10.))
                 .bg(crate::ui::hex(0x15131f))
-                .font_family("Menlo")
-                .text_size(px(12.))
+                .font_family(crate::tokens::MONO)
+                .text_size(px(crate::tokens::text::BODY))
                 .line_height(px(17.))
                 .child(text),
         );
@@ -414,7 +416,7 @@ impl MenuView {
             body = body.child(self.label(format!("Always allow would add: {}", ask.rules.join("; "))));
         }
         let answer = |word: &'static str| Action::Answer(member.clone(), ask.id.clone(), word);
-        let mut row = div().relative().flex().flex_wrap().gap(px(12.));
+        let mut row = div().relative().flex().flex_wrap().gap(px(crate::tokens::space::M));
         if offers.allow {
             row = row.child(self.button("signal-allow", "Allow", answer("allow"), cx));
         }
@@ -433,8 +435,14 @@ impl MenuView {
             .relative()
             .flex()
             .flex_col()
-            .gap(px(12.))
-            .child(div().font_family("Georgia").text_size(px(20.)).text_color(color("gold")).child(s.title.clone()))
+            .gap(px(crate::tokens::space::M))
+            .child(
+                div()
+                    .font_family(crate::tokens::HEADING_FONT)
+                    .text_size(px(crate::tokens::text::PANEL))
+                    .text_color(color("gold"))
+                    .child(s.title.clone()),
+            )
             .child(self.label(format!("{} · {}", self.name(&s.character), {
                 let (worktree, name) = match (&s.member, &s.notice) {
                     (Some(m), _) => (m.worktree.as_str(), m.name.as_str()),
@@ -453,7 +461,7 @@ impl MenuView {
                     div()
                         .relative()
                         .flex()
-                        .gap(px(12.))
+                        .gap(px(crate::tokens::space::M))
                         .child(self.button("signal-approve", "Approve", Action::Review((*n).clone(), true), cx))
                         .child(self.button("signal-reject", "Reject", Action::Review((*n).clone(), false), cx)),
                 ),
@@ -469,13 +477,13 @@ impl MenuView {
         };
         // What can be done about a signal's source, as one row of icons: each says what it is when pointed
         // at. The request or report above keeps the room that a column of labelled buttons took.
-        let mut actions = div().relative().flex().flex_wrap().items_center().gap(px(8.));
+        let mut actions = div().relative().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
         if let Some(m) = &s.member {
             body = body.child(
                 div()
                     .flex()
                     .items_center()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(self.label(format!("Terminal {}", m.terminal)))
                     .children(crate::ui::harness_badge(&m.agent)),
             );
@@ -556,7 +564,7 @@ impl MenuView {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(div().relative().when(busy, |d| d.opacity(0.5)).child(self.skin.icon("action_dismiss_16.png")))
                     .child(div().relative().text_color(color("textSecondary")).child(if busy {
                         format!("Dismissing {name}…")

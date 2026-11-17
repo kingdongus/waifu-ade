@@ -32,7 +32,7 @@ fn button(id: String, label: String) -> gpui::Stateful<gpui::Div> {
 fn fitted_name_size(window: &Window, name: &str, width: f32, maximum: f32) -> f32 {
     let run = gpui::TextRun {
         len: name.len(),
-        font: gpui::font("Helvetica Neue"),
+        font: gpui::font(crate::tokens::UI_FONT),
         color: hex(0xffffff).into(),
         background_color: None,
         underline: None,
@@ -98,9 +98,9 @@ fn record(label: &str, value: &str) -> gpui::Div {
         .min_w(px(90.))
         .flex()
         .flex_col()
-        .gap(px(3.))
-        .child(div().text_size(px(12.)).text_color(hex(DIM)).child(label.to_owned()))
-        .child(div().text_size(px(15.)).child(value.to_owned()))
+        .gap(px(crate::tokens::space::XS))
+        .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(label.to_owned()))
+        .child(div().text_size(px(crate::tokens::text::EMPHASIS)).child(value.to_owned()))
 }
 impl Main {
     fn dex_record(&self, id: &str) -> Record {
@@ -238,7 +238,7 @@ impl Main {
             .flex()
             .flex_wrap()
             .items_center()
-            .gap(px(8.))
+            .gap(px(crate::tokens::space::S))
             .child(div().flex_1().min_w(px(160.)).child(Input::new(&query).cleanable(true).aria_label("Search the Waifudex")));
         for (filter, label) in [(Filter::All, "All"), (Filter::Favorites, "Favorites"), (Filter::Deployed, "Deployed")] {
             toolbar = toolbar.child(
@@ -253,7 +253,7 @@ impl Main {
         let available = (list_w - 16.).max(180.);
         let columns = ((available + 16.) / 276.).floor().max(1.);
         let width = ((available - (columns - 1.) * 16.) / columns).min(340.) as f32;
-        let mut grid = div().w_full().flex().flex_wrap().items_start().gap(px(16.));
+        let mut grid = div().w_full().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
         for id in &ids {
             let c = self.roster.characters[id].clone();
             let rec = self.dex_record(id);
@@ -375,17 +375,17 @@ impl Main {
                             .p(px(14.))
                             .flex()
                             .flex_col()
-                            .gap(px(10.))
+                            .gap(px(crate::tokens::space::S))
                             .child(
                                 div()
                                     .flex()
-                                    .gap(px(12.))
+                                    .gap(px(crate::tokens::space::M))
                                     .child(record("Recorded defeats", &rec.defeated))
                                     .child(record("Quests", &rec.quests)),
                             )
                             .child(
                                 div()
-                                    .text_size(px(12.))
+                                    .text_size(px(crate::tokens::text::BODY))
                                     .text_color(hex(DIM))
                                     .child(format!("{sessions} current session{}", if sessions == 1 { "" } else { "s" })),
                             )
@@ -420,7 +420,7 @@ impl Main {
                                 div()
                                     .flex()
                                     .items_center()
-                                    .gap(px(10.))
+                                    .gap(px(crate::tokens::space::S))
                                     .child(
                                         button(format!("dex-dispatch-{id}"), "Start session…".into())
                                             .min_h(px(44.))
@@ -446,13 +446,13 @@ impl Main {
             .w_full()
             .flex()
             .flex_col()
-            .gap(px(16.))
+            .gap(px(crate::tokens::space::L))
             .child(toolbar)
             .child(
                 div()
                     .flex()
                     .flex_wrap()
-                    .gap(px(12.))
+                    .gap(px(crate::tokens::space::M))
                     .items_center()
                     .child(div().text_color(hex(DIM)).child(format!("{} / {} waifus", ids.len(), self.roster.characters.len())))
                     .child(button("dex-refresh".into(), "Refresh".into()).on_click(cx.listener(|m, _, _, cx| {
@@ -539,7 +539,7 @@ impl Render for CharacterPreview {
         let mid = id.clone();
         let did = id.clone();
         let fallback = c.name.clone();
-        let mut sessions = div().flex().flex_col().gap(px(6.));
+        let mut sessions = div().flex().flex_col().gap(px(crate::tokens::space::S));
         for session in self.sessions.iter().filter(|s| s.character == id) {
             let terminal = session.terminal.clone();
             sessions = sessions.child(
@@ -547,7 +547,7 @@ impl Render for CharacterPreview {
                     .flex()
                     .flex_wrap()
                     .items_center()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(div().flex_1().min_w(px(140.)).child(format!("{} · {}", session.project, session.worktree)))
                     .child(
                         crate::ui::icon_only(
@@ -600,7 +600,7 @@ impl Render for CharacterPreview {
                     .p(px(20.))
                     .flex()
                     .flex_col()
-                    .gap(px(14.))
+                    .gap(px(crate::tokens::space::M))
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                     .child(self.skin.chrome(Skin::Window))
                     .child(
@@ -608,7 +608,7 @@ impl Render for CharacterPreview {
                             .relative()
                             .flex()
                             .justify_between()
-                            .gap(px(10.))
+                            .gap(px(crate::tokens::space::S))
                             .child(
                                 div()
                                     .flex_1()
@@ -630,7 +630,7 @@ impl Render for CharacterPreview {
                             .when(narrow, |d| d.flex_col())
                             .items_center()
                             .justify_center()
-                            .gap(px(16.))
+                            .gap(px(crate::tokens::space::L))
                             .child(
                                 img(crate::ui::portrait_path(&self.repo, &id, "idle", false))
                                     .size(px(side))
@@ -650,13 +650,13 @@ impl Render for CharacterPreview {
                                     .flex()
                                     .flex_col()
                                     .items_center()
-                                    .gap(px(8.))
+                                    .gap(px(crate::tokens::space::S))
                                     .child(self.stage.clone())
                                     .child(
                                         div()
                                             .flex()
                                             .flex_wrap()
-                                            .gap(px(6.))
+                                            .gap(px(crate::tokens::space::S))
                                             .child(button("dex-facing-prev".into(), "←".into()).aria_label("Rotate left").on_click(cx.listener(
                                                 |v, _, _, cx| {
                                                     v.stage.update(cx, |s, cx| {
@@ -700,7 +700,7 @@ impl Render for CharacterPreview {
                             .relative()
                             .flex()
                             .flex_wrap()
-                            .gap(px(16.))
+                            .gap(px(crate::tokens::space::L))
                             .child(record("Recorded defeats", &rec.defeated))
                             .child(record("Quests", &rec.quests))
                             .child(record("Recorded quest projects", &rec.projects))
@@ -709,7 +709,7 @@ impl Render for CharacterPreview {
                     .child(
                         div()
                             .relative()
-                            .text_size(px(12.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(DIM))
                             .child("Recorded defeats exclude older unattributed defeats. Quest history and personal memories can be refreshed in the collection."),
                     )
@@ -720,7 +720,7 @@ impl Render for CharacterPreview {
                             .flex()
                             .items_center()
                             .justify_between()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .child(
                                 button("waifudex-preview-previous".into(), if narrow { "←" } else { "← Previous" }.into())
                                     .aria_label("Previous waifu")
@@ -728,7 +728,7 @@ impl Render for CharacterPreview {
                                     .on_click(cx.listener(|v, _, _, cx| v.cycle(true, cx))),
                             )
                             .child(
-                                div().flex().flex_wrap().items_center().justify_center().gap(px(10.))
+                                div().flex().flex_wrap().items_center().justify_center().gap(px(crate::tokens::space::S))
                                     .child(
                                         button("dex-profile-memories".into(), "".into())
                                             .aria_label("Memories")

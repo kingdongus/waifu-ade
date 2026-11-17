@@ -123,7 +123,7 @@ impl Render for PaletteView {
             let icon: AnyElement = if let Some(character) = &row.portrait {
                 crate::ui::portrait(&self.repo, character, "idle", 32., true)
             } else {
-                div().text_size(px(24.)).text_color(hex(GOLD)).child(row.icon).into_any_element()
+                div().text_size(px(crate::tokens::text::PANEL)).text_color(hex(GOLD)).child(row.icon).into_any_element()
             };
             list = list.child(
                 div()
@@ -133,7 +133,7 @@ impl Render for PaletteView {
                     .flex_none()
                     .flex()
                     .items_center()
-                    .gap(px(12.))
+                    .gap(px(crate::tokens::space::M))
                     .px(px(14.))
                     .border_l_2()
                     .border_color(hex(if selected { GOLD } else { PANEL }))
@@ -148,10 +148,10 @@ impl Render for PaletteView {
                             .flex_1()
                             .flex()
                             .flex_col()
-                            .gap(px(4.))
+                            .gap(px(crate::tokens::space::XS))
                             .child(
                                 div()
-                                    .text_size(px(14.))
+                                    .text_size(px(crate::tokens::text::EMPHASIS))
                                     .text_color(hex(TEXT))
                                     .whitespace_nowrap()
                                     .overflow_hidden()
@@ -159,7 +159,7 @@ impl Render for PaletteView {
                             )
                             .child(
                                 div()
-                                    .text_size(px(11.))
+                                    .text_size(px(crate::tokens::text::CAPTION))
                                     .text_color(hex(DIM))
                                     .whitespace_nowrap()
                                     .overflow_hidden()
@@ -190,7 +190,7 @@ impl Render for PaletteView {
                     .border_2()
                     .border_color(hex(GOLD))
                     .bg(hex(PANEL))
-                    .font_family("Helvetica Neue")
+                    .font_family(crate::tokens::UI_FONT)
                     .flex()
                     .flex_col()
                     .occlude()
@@ -202,7 +202,7 @@ impl Render for PaletteView {
                             .flex()
                             .items_center()
                             .justify_between()
-                            .child(div().text_size(px(20.)).text_color(hex(GOLD)).child("✧  Wayfinder"))
+                            .child(div().text_size(px(crate::tokens::text::PANEL)).text_color(hex(GOLD)).child("✧  Wayfinder"))
                             .child(
                                 div()
                                     .id("wayfinder-close")
@@ -224,7 +224,7 @@ impl Render for PaletteView {
                             .p(px(12.))
                             .border_t_1()
                             .border_color(hex(EDGE))
-                            .text_size(px(11.))
+                            .text_size(px(crate::tokens::text::CAPTION))
                             .text_color(hex(DIM))
                             .child(format!("{} matches  ·  ↑↓ Select   ↵ Run   Esc Close", self.matches.len())),
                     ),

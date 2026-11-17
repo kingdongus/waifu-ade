@@ -208,7 +208,7 @@ impl Main {
                         return div()
                             .pt(px(8.))
                             .flex()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .child(toast_button("notice-toast-review", "Review", true).on_click(cx.listener(move |note, _, window, cx| {
                                 note.dismiss(window, cx);
                                 let _ = m1.update(cx, |m, cx| {
@@ -228,12 +228,12 @@ impl Main {
                             )
                             .into_any_element();
                     }
-                    let mut row = div().pt(px(8.)).flex().gap(px(8.)).child(toast_button("notice-toast-jump", "Locate", true).on_click(
-                        cx.listener(move |note, _, window, cx| {
+                    let mut row = div().pt(px(8.)).flex().gap(px(crate::tokens::space::S)).child(
+                        toast_button("notice-toast-jump", "Locate", true).on_click(cx.listener(move |note, _, window, cx| {
                             note.dismiss(window, cx);
                             let _ = m1.update(cx, |m, cx| m.open_notice(&open, window, cx));
-                        }),
-                    ));
+                        })),
+                    );
                     if !link.is_empty() {
                         row =
                             row.child(toast_button("notice-toast-link", "Open link", false).on_click(move |_, _, cx| open_link(&link, cx)));
@@ -254,7 +254,7 @@ fn toast_button(id: &'static str, label: &'static str, primary: bool) -> gpui::S
         .id(id)
         .px(px(10.))
         .py(px(4.))
-        .text_size(px(12.))
+        .text_size(px(crate::tokens::text::BODY))
         .border_1()
         .border_color(hex(if primary { GOLD } else { 0x63583d }))
         .bg(hex(if primary { GOLD } else { PANEL }))

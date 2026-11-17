@@ -528,8 +528,8 @@ impl RpgUi {
             .flex()
             .items_center()
             .justify_center()
-            .font_family("Georgia")
-            .text_size(px(14.))
+            .font_family(crate::tokens::HEADING_FONT)
+            .text_size(px(crate::tokens::text::EMPHASIS))
             .child(div().relative().child(label))
     }
     pub fn icon(&self, file: &str) -> AnyElement {

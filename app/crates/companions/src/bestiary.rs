@@ -198,7 +198,7 @@ fn skulls(repo: &std::path::Path, tier: u8) -> gpui::Stateful<gpui::Div> {
         .role(gpui::Role::Image)
         .aria_label(format!("Difficulty: {tier} skulls"))
         .flex()
-        .gap(px(2.))
+        .gap(px(crate::tokens::space::XS))
         .children((0..tier).map(|_| img(repo.join("app/assets/rewards/skull.png")).size(px(16.))))
 }
 impl Main {
@@ -280,25 +280,26 @@ impl Main {
         let input = self.bestiary.query.as_ref().unwrap().clone();
         let query = input.read(cx).value().to_string();
         self.bestiary.search = query.clone();
-        let mut root = div().id("bestiary-root").tab_group().size_full().min_h_0().flex().flex_col().gap(px(12.)).on_key_down(
-            |e: &gpui::KeyDownEvent, w, cx| {
-                if e.keystroke.key == "tab" {
-                    if e.keystroke.modifiers.shift {
-                        w.focus_prev(cx);
-                    } else {
-                        w.focus_next(cx);
+        let mut root =
+            div().id("bestiary-root").tab_group().size_full().min_h_0().flex().flex_col().gap(px(crate::tokens::space::M)).on_key_down(
+                |e: &gpui::KeyDownEvent, w, cx| {
+                    if e.keystroke.key == "tab" {
+                        if e.keystroke.modifiers.shift {
+                            w.focus_prev(cx);
+                        } else {
+                            w.focus_next(cx);
+                        }
+                        w.prevent_default();
+                        cx.stop_propagation();
                     }
-                    w.prevent_default();
-                    cx.stop_propagation();
-                }
-            },
-        );
+                },
+            );
         if let Some(error) = &self.bestiary_progress.error {
             root = root.child(
                 div()
                     .flex()
                     .flex_wrap()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(format!("Could not refresh progress: {error}"))
                     .child(button("bestiary-retry", "Retry").on_click(cx.listener(|m, _, _, cx| m.refresh_bestiary(true, cx)))),
             );
@@ -332,11 +333,11 @@ impl Main {
                 .flex()
                 .flex_wrap()
                 .items_center()
-                .gap(px(10.))
-                .child(div().text_size(px(20.)).child(format!("Discovered {discovered} / {}", all.len())))
+                .gap(px(crate::tokens::space::S))
+                .child(div().text_size(px(crate::tokens::text::PANEL)).child(format!("Discovered {discovered} / {}", all.len())))
                 .child(div().flex_1().min_w(px(180.)).child(Input::new(&input).cleanable(true).aria_label("Search discovered creatures"))),
         );
-        let mut filters = div().flex_none().flex().flex_wrap().items_center().gap(px(6.));
+        let mut filters = div().flex_none().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
         for tier in 0..=5 {
             filters = filters.child(
                 button(format!("bestiary-tier-{tier}"), if tier == 0 { "All" } else { "" })
@@ -371,7 +372,7 @@ impl Main {
             .overflow_y_scroll()
             .flex()
             .flex_col()
-            .gap(px(6.))
+            .gap(px(crate::tokens::space::S))
             .when(narrow, |d| d.w_full().h(px(52.)).flex_row().overflow_x_scroll())
             .when(!narrow, |d| d.w(px(180.)).h_full());
         for b in &catalogue.biomes {
@@ -383,7 +384,7 @@ impl Main {
                 button(format!("bestiary-biome-{id}"), format!("{}  {count}/{total}", b.name))
                     .flex_none()
                     .whitespace_nowrap()
-                    .text_size(px(12.))
+                    .text_size(px(crate::tokens::text::BODY))
                     .aria_selected(selected)
                     .when(selected, |d| d.border_2().border_color(hex(0xe7ddbd)))
                     .on_click(cx.listener(move |m, _, _, cx| {
@@ -415,7 +416,7 @@ impl Main {
             .flex_wrap()
             .items_start()
             .content_start()
-            .gap(px(12.));
+            .gap(px(crate::tokens::space::M));
         for key in &visible {
             let e = enemy(key);
             let p = progress(&snapshot, key);
@@ -436,7 +437,7 @@ impl Main {
                     .p(px(10.))
                     .flex()
                     .flex_col()
-                    .gap(px(7.))
+                    .gap(px(crate::tokens::space::S))
                     .border_2()
                     .border_color(if selected { hex(0xe7ddbd) } else { gpui::rgba(0) })
                     .track_focus(&focus)
@@ -456,20 +457,20 @@ impl Main {
                     }))
                     .child(self.rpg.chrome(Skin::PartyCard))
                     .child(div().relative().child(stage))
-                    .child(div().relative().min_h(px(42.)).text_size(px(14.)).child(name))
+                    .child(div().relative().min_h(px(42.)).text_size(px(crate::tokens::text::EMPHASIS)).child(name))
                     .child(
                         div()
                             .relative()
                             .flex()
                             .flex_wrap()
-                            .gap(px(6.))
+                            .gap(px(crate::tokens::space::S))
                             .child(skulls(&self.repo, e.tier))
                             .child(format!("{} defeated", p.total)),
                     )
                     .child(
                         div()
                             .relative()
-                            .text_size(px(11.))
+                            .text_size(px(crate::tokens::text::CAPTION))
                             .text_color(hex(DIM))
                             .child(format!("#{number:03}{}", if p.new { " · New" } else { "" })),
                     ),
@@ -479,7 +480,7 @@ impl Main {
             grid = grid.child(companion_hub::copy::no_match("creatures", "search or difficulty"));
         }
         let detail = self.specimen_detail(&snapshot, &all, &visible, detail_width, narrow, w, cx);
-        let mut content = div().flex_1().min_h_0().flex().gap(px(18.)).when(narrow, |d| d.flex_col());
+        let mut content = div().flex_1().min_h_0().flex().gap(px(crate::tokens::space::L)).when(narrow, |d| d.flex_col());
         if !narrow || self.bestiary.selected.is_none() {
             content = content.child(rail);
         }
@@ -512,7 +513,7 @@ impl Main {
             .overflow_hidden()
             .flex()
             .flex_col()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .p(px(12.))
             .on_key_down(cx.listener(|m, e: &gpui::KeyDownEvent, w, cx| {
                 if e.keystroke.key == "escape" {
@@ -530,7 +531,7 @@ impl Main {
             .track_scroll(&self.bestiary.detail_scroll)
             .flex()
             .flex_col()
-            .gap(px(12.));
+            .gap(px(crate::tokens::space::M));
         let Some(key) = self.bestiary.selected.clone() else {
             return pane.child(div().relative().child("Choose a specimen to inspect its habitat and defeat records.")).into_any_element();
         };
@@ -554,14 +555,14 @@ impl Main {
         let mut slayers: Vec<_> = p.slayers.iter().map(|(id, n)| (id.clone(), actor_name(id), *n)).collect();
         slayers.sort_by(|a, b| b.2.cmp(&a.2).then(a.0.cmp(&b.0)));
         detail = detail
-            .child(div().relative().text_size(px(22.)).child(if revealed { e.name.clone() } else { "???".into() }))
+            .child(div().relative().text_size(px(crate::tokens::text::PANEL)).child(if revealed { e.name.clone() } else { "???".into() }))
             .child(
                 div()
                     .relative()
                     .flex()
                     .flex_wrap()
                     .items_center()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(format!("{} · #{number:03}", key.0.replace('_', " ")))
                     .child(skulls(&self.repo, e.tier)),
             )
@@ -584,14 +585,14 @@ impl Main {
                 .child(div().relative().child(format!("Lifetime defeats: {}", p.total)))
                 .child(div().relative().child(format!("First defeated: {}", p.first_at.map(date).unwrap_or("Not recorded".into()))))
                 .child(div().relative().child(format!("First defeated by: {first_actor}")))
-                .child(div().relative().text_size(px(18.)).child("Defeated by"));
+                .child(div().relative().text_size(px(crate::tokens::text::SECTION)).child("Defeated by"));
             for (id, name, count) in slayers {
                 detail = detail.child(
                     div()
                         .relative()
                         .flex()
                         .items_center()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .child(crate::ui::portrait(&self.repo, &id, "idle", 28., true))
                         .child(div().flex_1().min_w_0().child(name))
                         .child(div().flex_none().child(count.to_string())),
@@ -602,7 +603,7 @@ impl Main {
             detail = detail.child(div().relative().child("Defeat this creature to reveal its name and records."));
         }
         let index = visible.iter().position(|k| k == &key).unwrap_or(0);
-        let mut navigation = div().relative().flex_none().w_full().flex().justify_between().gap(px(8.));
+        let mut navigation = div().relative().flex_none().w_full().flex().justify_between().gap(px(crate::tokens::space::S));
         for (label, next) in [("← Previous", index.checked_sub(1)), ("Next →", (index + 1 < visible.len()).then_some(index + 1))] {
             let target = next.map(|i| visible[i].clone());
             navigation = navigation.child(

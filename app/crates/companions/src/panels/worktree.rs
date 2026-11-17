@@ -24,9 +24,9 @@ impl Main {
             .min_w_0()
             .flex()
             .flex_col()
-            .gap(px(8.))
+            .gap(px(crate::tokens::space::S))
             .p(px(8.))
-            .text_size(px(13.))
+            .text_size(px(crate::tokens::text::BODY))
             .text_color(hex(colors::LIGHT))
             .bg(hex(colors::FILL));
         if edit.mode == WorktreeMode::Gone {
@@ -35,7 +35,7 @@ impl Main {
             let n = local.len();
             let busy = edit.busy || local.iter().any(|m| self.is_busy(&format!("dismiss:{}", m.key())));
             return root
-                .child(div().text_size(px(15.)).text_color(hex(0xf0bc75)).child(format!("{name} is already gone")))
+                .child(div().text_size(px(crate::tokens::text::EMPHASIS)).text_color(hex(0xf0bc75)).child(format!("{name} is already gone")))
                 .child(div().text_color(hex(DIM)).child(path.clone()))
                 .child(div().child(
                     "Its folder was removed outside the app (often by its own waifu, cleaning up after a merge), so there is nothing left to delete.",
@@ -45,15 +45,15 @@ impl Main {
                 } else {
                     format!("Still running in it: {}. Dismiss them to clear it from the Hub; their chats are archived.", names.join(", "))
                 }))
-                .children(edit.error.clone().map(|e| div().text_color(hex(0xff8b83)).child(e)))
+                .children(edit.error.clone().map(|e| div().text_color(hex(crate::tokens::ERROR)).child(e)))
                 .child(
                     div()
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .when(n > 0, |d| {
                             d.child(
                                 button("worktree-gone-dismiss".into(), if busy { "Dismissing…".into() } else { format!("Dismiss {n}") })
-                                    .text_color(hex(0xff8b83))
+                                    .text_color(hex(crate::tokens::ERROR))
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         // The window stays until every dismissal is done (`project_dismissed`).
                                         if busy {
@@ -86,7 +86,7 @@ impl Main {
             let busy = edit.busy || local.iter().any(|m| self.is_busy(&format!("dismiss:{}", m.key())));
             let p = project.clone();
             return root
-                .child(div().text_size(px(15.)).text_color(hex(0xf0bc75)).child(format!("Remove {} from the Hub?", basename(&project))))
+                .child(div().text_size(px(crate::tokens::text::EMPHASIS)).text_color(hex(0xf0bc75)).child(format!("Remove {} from the Hub?", basename(&project))))
                 .child(div().text_color(hex(DIM)).child(project.clone()))
                 .child(div().child(if n == 0 {
                     "No waifu runs here on this Mac, so there is nothing to dismiss.".to_string()
@@ -94,15 +94,15 @@ impl Main {
                     format!("Dismisses its {n} local waifu{}: {}. Their chats are archived.", if n == 1 { "" } else { "s" }, names.join(", "))
                 }))
                 .child(div().text_color(hex(DIM)).child("Nothing on disk changes: the checkout, its branches and its worktrees stay. Start a waifu there to bring the island back."))
-                .children(edit.error.clone().map(|e| div().text_color(hex(0xff8b83)).child(e)))
+                .children(edit.error.clone().map(|e| div().text_color(hex(crate::tokens::ERROR)).child(e)))
                 .child(
                     div()
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .when(n > 0, |d| {
                             d.child(
                                 button("project-remove-confirm".into(), if busy { "Dismissing…".into() } else { format!("Dismiss {n} and remove") })
-                                    .text_color(hex(0xff8b83))
+                                    .text_color(hex(crate::tokens::ERROR))
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         // The window stays until every dismissal is done (`project_dismissed`).
                                         if busy {
@@ -128,7 +128,12 @@ impl Main {
             let plan = edit.preview.clone();
             let ready = plan.is_some() && !busy;
             root = root
-                .child(div().text_size(px(15.)).text_color(hex(0xff8b83)).child(format!("Delete {name}?")))
+                .child(
+                    div()
+                        .text_size(px(crate::tokens::text::EMPHASIS))
+                        .text_color(hex(crate::tokens::ERROR))
+                        .child(format!("Delete {name}?")),
+                )
                 .child(div().text_color(hex(DIM)).child(path.clone()));
             if let Some(plan) = &plan {
                 let branch = plan.get("branch").and_then(Value::as_str).unwrap_or("");
@@ -162,11 +167,11 @@ impl Main {
                     )))
                     .child(div().child("Are you sure? This cannot be undone."));
             }
-            let mut controls = div().flex().flex_wrap().gap(px(8.));
+            let mut controls = div().flex().flex_wrap().gap(px(crate::tokens::space::S));
             if plan.is_some() {
                 controls = controls.child(
                     button("worktree-delete-confirm".into(), if busy { "Removing…".into() } else { "Yes, delete".into() })
-                        .text_color(hex(if ready { 0xff8b83 } else { DIM }))
+                        .text_color(hex(if ready { crate::tokens::ERROR } else { DIM }))
                         .on_click(cx.listener(move |this, _, _, cx| {
                             if ready {
                                 this.delete_worktree(cx);
@@ -188,7 +193,7 @@ impl Main {
                 root = root.child(div().child(n.clone()));
             }
             if let Some(e) = &edit.error {
-                root = root.child(div().text_color(hex(0xff8b83)).child(e.clone()));
+                root = root.child(div().text_color(hex(crate::tokens::ERROR)).child(e.clone()));
             }
             return root.into_any_element();
         }
@@ -216,37 +221,43 @@ impl Main {
         let (vw, vh) = self.viewport;
         let w = 360.0;
         let (x, y) = ((x - 24.0).min(vw - w - 8.0).max(8.0), (y + 14.0).min(vh - 90.0).max(8.0));
-        let mut line =
-            div()
-                .id("rename-overlay")
-                .absolute()
-                .left(px(x as f32))
-                .top(px(y as f32))
-                .w(px(w as f32))
-                .flex()
-                .flex_col()
-                .gap(px(4.))
-                .p(px(6.))
-                .bg(hex(PANEL))
-                .border_1()
-                .border_color(hex(GOLD))
-                .text_size(px(12.))
-                .text_color(hex(colors::LIGHT))
-                // Clicks stay here (they would start a pan on the Hub), and Esc aborts before the field sees it.
-                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .capture_key_down(cx.listener(|this, ev: &gpui::KeyDownEvent, _, cx| {
-                    if ev.keystroke.key == "escape" {
-                        cx.stop_propagation();
-                        this.close_worktree_editor(cx);
-                    }
-                }))
-                .child(div().flex().items_center().gap(px(6.)).child(text_box(&self.worktree_text, false).flex_1().min_w_0()).child(
-                    button("rename-abort".into(), "✕".into()).on_click(cx.listener(|this, _, _, cx| this.close_worktree_editor(cx))),
-                ));
+        let mut line = div()
+            .id("rename-overlay")
+            .absolute()
+            .left(px(x as f32))
+            .top(px(y as f32))
+            .w(px(w as f32))
+            .flex()
+            .flex_col()
+            .gap(px(crate::tokens::space::XS))
+            .p(px(6.))
+            .bg(hex(PANEL))
+            .border_1()
+            .border_color(hex(GOLD))
+            .text_size(px(crate::tokens::text::BODY))
+            .text_color(hex(colors::LIGHT))
+            // Clicks stay here (they would start a pan on the Hub), and Esc aborts before the field sees it.
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .capture_key_down(cx.listener(|this, ev: &gpui::KeyDownEvent, _, cx| {
+                if ev.keystroke.key == "escape" {
+                    cx.stop_propagation();
+                    this.close_worktree_editor(cx);
+                }
+            }))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(crate::tokens::space::S))
+                    .child(text_box(&self.worktree_text, false).flex_1().min_w_0())
+                    .child(
+                        button("rename-abort".into(), "✕".into()).on_click(cx.listener(|this, _, _, cx| this.close_worktree_editor(cx))),
+                    ),
+            );
         if edit.busy {
             line = line.child(div().text_color(hex(DIM)).child("Saving…"));
         } else if let Some(e) = &edit.error {
-            line = line.child(div().text_color(hex(0xff8b83)).child(e.clone()));
+            line = line.child(div().text_color(hex(crate::tokens::ERROR)).child(e.clone()));
         }
         Some(line.into_any_element())
     }

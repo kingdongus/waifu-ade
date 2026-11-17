@@ -21,13 +21,13 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 
-const MONO: &str = "Menlo";
+use crate::tokens::MONO;
 const SIDEBAR_W: f32 = 320.0;
 const BG: u32 = 0x101415;
 const SIDE_BG: u32 = 0x0d1010;
 const PROMPT_BG: u32 = 0x1f2526;
 const CODE_BG: u32 = 0x0b0e0e;
-const FAILED: u32 = 0xe08070;
+const FAILED: u32 = crate::tokens::ERROR;
 
 pub(crate) struct ArchiveView {
     roots: Roots,
@@ -356,7 +356,7 @@ impl ArchiveView {
                 .flex()
                 .items_center()
                 .justify_center()
-                .text_size(px(12.))
+                .text_size(px(crate::tokens::text::BODY))
                 .border_1()
                 .border_color(hex(if on { GOLD } else { EDGE }))
                 .bg(hex(if on { 0x303029 } else { PANEL }))
@@ -393,7 +393,7 @@ impl ArchiveView {
                     .flex_none()
                     .flex()
                     .items_center()
-                    .gap(px(10.))
+                    .gap(px(crate::tokens::space::S))
                     .px(px(10.))
                     .py(px(7.))
                     .border_l_2()
@@ -409,10 +409,10 @@ impl ArchiveView {
                             .min_w_0()
                             .flex()
                             .flex_col()
-                            .gap(px(2.))
+                            .gap(px(crate::tokens::space::XS))
                             .child(
                                 div()
-                                    .text_size(px(13.))
+                                    .text_size(px(crate::tokens::text::BODY))
                                     .text_color(hex(if on { TEXT } else { 0xd8d0bf }))
                                     .whitespace_nowrap()
                                     .overflow_hidden()
@@ -422,8 +422,8 @@ impl ArchiveView {
                             .child(
                                 div()
                                     .flex()
-                                    .gap(px(6.))
-                                    .text_size(px(11.))
+                                    .gap(px(crate::tokens::space::S))
+                                    .text_size(px(crate::tokens::text::CAPTION))
                                     .whitespace_nowrap()
                                     .overflow_hidden()
                                     .child(div().flex_none().text_color(plate).child(who))
@@ -451,7 +451,7 @@ impl ArchiveView {
                     .p(px(10.))
                     .flex()
                     .flex_col()
-                    .gap(px(8.))
+                    .gap(px(crate::tokens::space::S))
                     .child(
                         div()
                             .px(px(8.))
@@ -460,17 +460,17 @@ impl ArchiveView {
                             .bg(hex(PANEL))
                             .border_1()
                             .border_color(hex(EDGE))
-                            .text_size(px(13.))
-                            .child(Textarea::new(&self.filter).appearance(false).text_size(px(12.))),
+                            .text_size(px(crate::tokens::text::BODY))
+                            .child(Textarea::new(&self.filter).appearance(false).text_size(px(crate::tokens::text::BODY))),
                     )
                     .child(
                         div()
                             .flex()
-                            .gap(px(6.))
+                            .gap(px(crate::tokens::space::S))
                             .child(seg("archive-companions", "Waifus", !self.all).on_click(cx.listener(|v, _, _, cx| v.set_all(false, cx))))
                             .child(seg("archive-all", "All sessions", self.all).on_click(cx.listener(|v, _, _, cx| v.set_all(true, cx)))),
                     )
-                    .child(div().text_size(px(11.)).text_color(hex(DIM)).child(status)),
+                    .child(div().text_size(px(crate::tokens::text::CAPTION)).text_color(hex(DIM)).child(status)),
             )
             .child(rows)
             .into_any_element()
@@ -513,7 +513,7 @@ impl ArchiveView {
             .flex_none()
             .flex()
             .items_center()
-            .gap(px(14.))
+            .gap(px(crate::tokens::space::M))
             .px(px(18.))
             .py(px(10.))
             .border_b_1()
@@ -525,10 +525,10 @@ impl ArchiveView {
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(px(3.))
+                    .gap(px(crate::tokens::space::XS))
                     .child(
                         div()
-                            .text_size(px(15.))
+                            .text_size(px(crate::tokens::text::EMPHASIS))
                             .font_weight(FontWeight::SEMIBOLD)
                             .text_color(hex(TEXT))
                             .whitespace_nowrap()
@@ -536,15 +536,23 @@ impl ArchiveView {
                             .text_ellipsis()
                             .child(s.title.clone()),
                     )
-                    .child(div().text_size(px(11.)).text_color(hex(DIM)).whitespace_nowrap().overflow_hidden().text_ellipsis().child(meta)),
+                    .child(
+                        div()
+                            .text_size(px(crate::tokens::text::CAPTION))
+                            .text_color(hex(DIM))
+                            .whitespace_nowrap()
+                            .overflow_hidden()
+                            .text_ellipsis()
+                            .child(meta),
+                    ),
             )
             .child(
                 div()
                     .flex_none()
                     .flex()
                     .items_center()
-                    .gap(px(6.))
-                    .text_size(px(12.))
+                    .gap(px(crate::tokens::space::S))
+                    .text_size(px(crate::tokens::text::BODY))
                     .child(
                         div()
                             .w(px(280.))
@@ -554,7 +562,7 @@ impl ArchiveView {
                             .bg(hex(BG))
                             .border_1()
                             .border_color(hex(EDGE))
-                            .child(Textarea::new(&self.find).appearance(false).text_size(px(12.))),
+                            .child(Textarea::new(&self.find).appearance(false).text_size(px(crate::tokens::text::BODY))),
                     )
                     .child(div().w(px(56.)).text_color(hex(DIM)).child(count))
                     .child(button("archive-prev", "↑").on_click(cx.listener(|v, _, _, cx| v.step(-1, cx))))
@@ -608,7 +616,7 @@ impl ArchiveView {
                 .bg(hex(PANEL))
                 .border_1()
                 .border_color(hex(EDGE))
-                .text_size(px(12.))
+                .text_size(px(crate::tokens::text::BODY))
                 .text_color(hex(TEXT))
                 .cursor_pointer()
                 .hover(|d| d.border_color(hex(GOLD)))
@@ -634,14 +642,20 @@ impl ArchiveView {
                         .rounded(px(4.))
                         .bg(hex(PROMPT_BG))
                         .flex()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(div().flex_none().text_color(hex(DIM)).child("❯"))
                         .child(div().flex_1().min_w_0().text_color(hex(TEXT)).child(rich(text, &query, false)))
-                        .children(ts.map(|t| div().flex_none().text_size(px(11.)).text_color(hex(DIM)).child(turn_label(t, now, offset)))),
+                        .children(ts.map(|t| {
+                            div()
+                                .flex_none()
+                                .text_size(px(crate::tokens::text::CAPTION))
+                                .text_color(hex(DIM))
+                                .child(turn_label(t, now, offset))
+                        })),
                 ),
                 Entry::Prompt { text, context: true, .. } => row.child(
                     div()
-                        .text_size(px(11.))
+                        .text_size(px(crate::tokens::text::CAPTION))
                         .text_color(hex(0x6f6e66))
                         .whitespace_nowrap()
                         .overflow_hidden()
@@ -651,7 +665,7 @@ impl ArchiveView {
                 Entry::Reply { text, .. } => row.child(
                     div()
                         .flex()
-                        .gap(px(10.))
+                        .gap(px(crate::tokens::space::S))
                         .child(div().flex_none().text_color(plate).child("●"))
                         .child(div().flex_1().min_w_0().text_color(hex(TEXT)).child(rich(text, &query, true))),
                 ),
@@ -659,11 +673,11 @@ impl ArchiveView {
                     let open = expanded.contains(&ix);
                     let failed = calls.iter().filter(|c| c.failed).count();
                     let weak: WeakEntity<ArchiveView> = weak.clone();
-                    let mut group = div().flex().flex_col().gap(px(4.)).child(
+                    let mut group = div().flex().flex_col().gap(px(crate::tokens::space::XS)).child(
                         div()
                             .id(SharedString::from(format!("archive-tools-{ix}")))
                             .flex()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .text_color(hex(DIM))
                             .cursor_pointer()
                             .hover(|d| d.text_color(hex(TEXT)))
@@ -682,11 +696,11 @@ impl ArchiveView {
                                     .ml(px(18.))
                                     .flex()
                                     .flex_col()
-                                    .gap(px(3.))
+                                    .gap(px(crate::tokens::space::XS))
                                     .child(
                                         div()
                                             .flex()
-                                            .gap(px(8.))
+                                            .gap(px(crate::tokens::space::S))
                                             .child(
                                                 div()
                                                     .flex_none()
@@ -703,7 +717,7 @@ impl ArchiveView {
                                             .py(px(6.))
                                             .rounded(px(4.))
                                             .bg(hex(CODE_BG))
-                                            .text_size(px(12.))
+                                            .text_size(px(crate::tokens::text::BODY))
                                             .text_color(hex(0x9f9e90))
                                             .child(rich(c.output.trim_end(), &query, false))
                                     })),
@@ -730,7 +744,7 @@ impl Render for ArchiveView {
             .flex()
             .bg(hex(BG))
             .font_family(MONO)
-            .text_size(px(13.))
+            .text_size(px(crate::tokens::text::BODY))
             .child(self.sidebar(cx))
             .child(div().flex_1().min_w_0().h_full().min_h_0().flex().flex_col().child(self.header(cx)).child(self.body(cx)))
     }
@@ -749,7 +763,7 @@ fn avatar(repo: &Path, s: &Session) -> AnyElement {
             .flex()
             .items_center()
             .justify_center()
-            .text_size(px(12.))
+            .text_size(px(crate::tokens::text::BODY))
             .text_color(hex(DIM))
             .child(match s.agent {
                 Agent::Claude => "C",

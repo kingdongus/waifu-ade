@@ -38,7 +38,7 @@ pub(super) fn control(id: impl Into<SharedString>, label: impl Into<SharedString
         .border_color(hex(0x6a607b))
         .bg(hex(0x262233))
         .text_color(hex(0xe9e6f0))
-        .text_size(px(13.))
+        .text_size(px(crate::tokens::text::BODY))
         .font_family(UI_FONT)
         .cursor_pointer()
         .hover(|d| d.border_color(hex(0xeee0ad)).bg(hex(0x322d3d)))
@@ -216,7 +216,7 @@ impl ChatView {
             .flex_none()
             .flex()
             .items_center()
-            .gap(px(6.))
+            .gap(px(crate::tokens::space::S))
             .child(
                 icon(format!("copy-{}", item.id), "Copy", "app/assets/chat/assets/icons/copy_40.png")
                     .on_click(cx.listener(move |v, _, _, cx| v.copy(&copy_id, cx))),
@@ -252,7 +252,7 @@ impl ChatView {
             .flex_1()
             .min_w_0()
             .flex()
-            .gap(px(12.))
+            .gap(px(crate::tokens::space::M))
             .items_center()
             .child(self.bordered_portrait(cid, ch, self.current_face(cx), if narrow { 40. } else { 78. }, !cx.reduce_motion()))
             .child(
@@ -261,20 +261,20 @@ impl ChatView {
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(px(4.))
+                    .gap(px(crate::tokens::space::XS))
                     .child(
                         div()
                             .flex()
                             .flex_wrap()
-                            .gap(px(8.))
+                            .gap(px(crate::tokens::space::S))
                             .items_center()
                             .child(div().text_size(px(if narrow { 17. } else { 19. })).text_color(hex(0xe9e6f0)).child(ch.name.clone()))
-                            .child(div().text_size(px(12.)).text_color(hex(0x91d3af)).child(status)),
+                            .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(0x91d3af)).child(status)),
                     )
                     .child(
                         div()
                             .id("chat-context")
-                            .text_size(px(12.))
+                            .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(0xb4acc2))
                             .whitespace_nowrap()
                             .overflow_hidden()
@@ -285,7 +285,7 @@ impl ChatView {
         let actions = div()
             .flex()
             .flex_wrap()
-            .gap(px(6.))
+            .gap(px(crate::tokens::space::S))
             .items_center()
             .flex_none()
             .child(
@@ -337,7 +337,7 @@ impl ChatView {
             .flex()
             .when(stack_actions, |d| d.flex_col())
             .when(!stack_actions, |d| d.items_center())
-            .gap(px(10.))
+            .gap(px(crate::tokens::space::S))
             .pb(px(10.))
             .border_b_1()
             .border_color(hex(0x484153))
@@ -375,7 +375,7 @@ impl ChatView {
                 .border_color(hex(0x88798d))
                 .flex()
                 .flex_col()
-                .gap(px(6.))
+                .gap(px(crate::tokens::space::S))
                 .child(control("chat-pins-close", "Close pinned messages").track_focus(&self.pins_close_focus).on_click(cx.listener(
                     |v, _, w, cx| {
                         v.pins_open = false;

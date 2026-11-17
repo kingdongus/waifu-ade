@@ -216,7 +216,7 @@ pub(crate) fn text_box(state: &gpui::Entity<TextareaState>, bad: bool) -> Div {
         .panel()
         .min_w_0()
         .border_1()
-        .border_color(hex(if bad { 0xff8b83 } else { EDGE }))
+        .border_color(hex(if bad { crate::tokens::ERROR } else { EDGE }))
         .px(px(8.))
         .py(px(6.))
         .text_color(hex(TEXT))
@@ -230,7 +230,7 @@ fn js_len(text: &str, one_line: bool) -> usize {
 }
 
 fn small(text: String, color: u32) -> Div {
-    div().text_size(px(12.)).text_color(hex(color)).child(text)
+    div().text_size(px(crate::tokens::text::BODY)).text_color(hex(color)).child(text)
 }
 
 fn name_or_id(roster: &companion_chat::extras::Roster, id: &str) -> String {
@@ -274,15 +274,15 @@ impl Main {
         let mut body = div()
             .flex()
             .flex_col()
-            .gap(px(14.))
+            .gap(px(crate::tokens::space::M))
             .p(px(18.))
-            .child(div().text_size(px(30.)).text_color(hex(GOLD)).child(format!("{} working", activity.count())))
+            .child(div().text_size(px(crate::tokens::text::DISPLAY)).text_color(hex(GOLD)).child(format!("{} working", activity.count())))
             .child(div().text_color(hex(TEXT)).child(format!("{} · live activity", STAGES[stage])))
             .child(div().text_color(hex(DIM)).child(
                 "Counts waifus that are currently working. Waiting, resting and finished waifus do not count. There is no upper limit.",
             ));
         if let Some(why) = &self.core.read(cx).down {
-            body = body.child(div().text_color(hex(0xff8b83)).child(companion_hub::copy::reconnecting(why)));
+            body = body.child(div().text_color(hex(crate::tokens::ERROR)).child(companion_hub::copy::reconnecting(why)));
         }
         let range = if stage + 1 < BANDS.len() {
             format!("Next appearance: {} at {} working waifus.", STAGES[stage + 1], BANDS[stage + 1])
@@ -293,7 +293,7 @@ impl Main {
         if activity.count() == 0 {
             body = body.child(div().text_color(hex(TEXT)).child("The Hearth is quiet. The Beacon lights up when a waifu starts working."));
         }
-        let mut cards = div().w_full().min_w_0().flex().flex_wrap().items_start().gap(px(16.));
+        let mut cards = div().w_full().min_w_0().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
         for key in &activity.sessions {
             let Some(m) = self.hub_members.iter().find(|m| &m.key() == key) else {
                 continue;
@@ -301,7 +301,7 @@ impl Main {
             cards = cards.child(self.companion_card(m, crate::party_cards::width(264.), "beacon", false, cx));
         }
         body = body.child(cards);
-        body.child(div().text_size(px(12.)).text_color(hex(DIM)).child("This is a live activity indicator, not an achievement score. Quest completion sparks are brief feedback; they do not add to this count.")).into_any_element()
+        body.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child("This is a live activity indicator, not an achievement score. Quest completion sparks are brief feedback; they do not add to this count.")).into_any_element()
     }
 
     /// Text fields are set here, where the window is at hand, from flags raised by loads, sends and edits.

@@ -325,7 +325,7 @@ impl MenuView {
         div().relative().min_w_0().p(px(16.)).child(self.skin.chrome(Skin::Completion(self.page.theme(), Surface::Card)))
     }
     fn label(&self, text: impl Into<SharedString>) -> Div {
-        div().text_size(px(13.)).text_color(color("textSecondary")).child(text.into())
+        div().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).child(text.into())
     }
     fn button(&self, id: impl Into<SharedString>, title: impl Into<SharedString>, action: Action, cx: &Context<Self>) -> Stateful<Div> {
         let (id, title) = (id.into(), title.into());
@@ -412,12 +412,14 @@ impl MenuView {
         }
     }
     fn rail(&self, cx: &mut Context<Self>) -> AnyElement {
-        let mut content = div().relative().flex().flex_col().gap(px(8.)).child(div().text_color(color("gold")).child(match self.page {
-            Page::Board => "Quests",
-            Page::Dispatch => "Signals",
-            Page::Library => "Contents",
-            Page::Workshop => "Configuration",
-        }));
+        let mut content = div().relative().flex().flex_col().gap(px(crate::tokens::space::S)).child(div().text_color(color("gold")).child(
+            match self.page {
+                Page::Board => "Quests",
+                Page::Dispatch => "Signals",
+                Page::Library => "Contents",
+                Page::Workshop => "Configuration",
+            },
+        ));
         for (key, title) in self.choices() {
             let selected = self.section == key;
             let mark = crate::probe::mark(&format!("menu-section-{key}"));
@@ -442,7 +444,7 @@ impl MenuView {
                     )
                     .p(px(12.))
                     .pl(px(28.))
-                    .child(div().relative().text_size(px(14.)).child(title))
+                    .child(div().relative().text_size(px(crate::tokens::text::EMPHASIS)).child(title))
                     .children(mark),
             );
         }
@@ -486,8 +488,14 @@ impl MenuView {
                     .relative()
                     .flex()
                     .flex_col()
-                    .gap(px(12.))
-                    .child(div().font_family("Georgia").text_size(px(24.)).text_color(color("gold")).child(title.to_string()))
+                    .gap(px(crate::tokens::space::M))
+                    .child(
+                        div()
+                            .font_family(crate::tokens::HEADING_FONT)
+                            .text_size(px(crate::tokens::text::PANEL))
+                            .text_color(color("gold"))
+                            .child(title.to_string()),
+                    )
                     .child(self.label(body.to_string())),
             )
             .into_any_element()
@@ -520,7 +528,7 @@ impl gpui::Render for MenuView {
             }
         }
         let wide = self.width >= 900.;
-        let mut header = div().flex_none().flex().gap(px(10.)).items_center();
+        let mut header = div().flex_none().flex().gap(px(crate::tokens::space::S)).items_center();
         if !wide {
             header = header.child(self.skin.button(
                 "menu-filters",
@@ -559,7 +567,7 @@ impl gpui::Render for MenuView {
                     ),
             ),
         );
-        let mut right = div().flex_1().min_w_0().min_h_0().flex().flex_col().gap(px(12.)).child(header);
+        let mut right = div().flex_1().min_w_0().min_h_0().flex().flex_col().gap(px(crate::tokens::space::M)).child(header);
         for warning in &self.data.warnings {
             right = right.child(div().text_color(color("failed")).child(warning.clone()));
         }
@@ -586,7 +594,7 @@ impl gpui::Render for MenuView {
                 .child(content)
                 .into_any_element()
         });
-        let mut body = div().flex_1().min_h_0().min_w_0().flex().gap(px(16.));
+        let mut body = div().flex_1().min_h_0().min_w_0().flex().gap(px(crate::tokens::space::L));
         if wide {
             body = body.child(div().w(px(224.)).h_full().flex_none().child(self.rail(cx)));
         }
@@ -597,7 +605,7 @@ impl gpui::Render for MenuView {
                 .min_h_0()
                 .flex()
                 .flex_col()
-                .gap(px(10.))
+                .gap(px(crate::tokens::space::S))
                 .child(self.skin.button(
                     "menu-browse-close",
                     "Back to content",
@@ -617,7 +625,7 @@ impl gpui::Render for MenuView {
             .flex()
             .flex_col()
             .text_color(color("textPrimary"))
-            .text_size(px(14.))
+            .text_size(px(crate::tokens::text::EMPHASIS))
             .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
                 if ev.keystroke.key == "escape" {
                     if v.rail_open {

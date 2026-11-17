@@ -44,9 +44,9 @@ pub(super) fn row_separator(r: &Row, m: &Metrics) -> AnyElement {
             .w(px(m.column_w as f32))
             .flex()
             .items_center()
-            .gap(px(10.))
+            .gap(px(crate::tokens::space::S))
             .justify_center()
-            .text_size(px(12.))
+            .text_size(px(crate::tokens::text::BODY))
             .text_color(hex(colors::OFF))
             .font_family(UI_FONT)
             .child(r.label.clone().unwrap_or_default()),
@@ -121,12 +121,12 @@ impl ChatView {
             .py(px(10.))
             .rounded(px(5.))
             .bg(hex(0x30283f))
-            .text_size(px(16.))
+            .text_size(px(crate::tokens::text::READING))
             .line_height(px(24.))
             .font_family(UI_FONT)
             .text_color(hex(0xe9e6f0));
         if !attachments.is_empty() {
-            bubble = bubble.child(div().h(px(104.)).flex().gap(px(4.)).children(attachments.iter().map(|a| {
+            bubble = bubble.child(div().h(px(104.)).flex().gap(px(crate::tokens::space::XS)).children(attachments.iter().map(|a| {
                 div()
                     .id(SharedString::from(format!("image-{}-{}", r.item, a.path)))
                     .tab_index(0)
@@ -186,9 +186,9 @@ impl ChatView {
                     .flex_col()
                     .items_end()
                     .gap(px(0.))
-                    .child(div().h(px(26.)).text_size(px(12.)).text_color(label_color).child(label))
+                    .child(div().h(px(26.)).text_size(px(crate::tokens::text::BODY)).text_color(label_color).child(label))
                     // The buttons stay under the bubble they belong to, however tall the face beside it.
-                    .child(div().flex().flex_none().items_start().gap(px(8.)).children(face).child(
+                    .child(div().flex().flex_none().items_start().gap(px(crate::tokens::space::S)).children(face).child(
                         div().flex().flex_col().items_end().child(bubble).children((!pending).then(|| self.message_actions(&it, cx))),
                     )),
             )
@@ -346,10 +346,10 @@ impl ChatView {
             .min_w_0()
             .flex()
             .flex_col()
-            .text_size(px(16.))
+            .text_size(px(crate::tokens::text::READING))
             .line_height(px(24.))
             .font_family(UI_FONT)
-            .child(div().h(px(26.)).text_size(px(13.)).text_color(parse_hex(&ch.plate)).child(ch.name.clone()))
+            .child(div().h(px(26.)).text_size(px(crate::tokens::text::BODY)).text_color(parse_hex(&ch.plate)).child(ch.name.clone()))
             .child(body)
             .children((!temporary).then(|| self.message_actions(&it, cx)));
         div()
@@ -427,8 +427,8 @@ impl ChatView {
                         .border_color(hex(colors::DARK))
                         .p(px(8.))
                         .overflow_hidden()
-                        .font_family("Menlo")
-                        .text_size(px(14.))
+                        .font_family(crate::tokens::MONO)
+                        .text_size(px(crate::tokens::text::EMPHASIS))
                         .line_height(px(22.))
                         .text_color(hex(colors::CODE))
                         .child(
@@ -483,7 +483,7 @@ impl ChatView {
                 .flex()
                 .flex_col()
                 .font_family(UI_FONT)
-                .text_size(px(12.))
+                .text_size(px(crate::tokens::text::BODY))
                 // The layout gives the list 24 px a line, the heading included (not the reply's line height).
                 .line_height(px(24.))
                 .text_color(hex(colors::LINK))
@@ -496,7 +496,7 @@ impl ChatView {
                     } else {
                         std::path::Path::new(&cwd).join(&r.path)
                     };
-                    let row = div().h(px(24.)).flex().items_center().gap(px(10.));
+                    let row = div().h(px(24.)).flex().items_center().gap(px(crate::tokens::space::S));
                     // Only a path known in full is checked here; otherwise the helper, which knows the
                     // session's folder, decides when it is clicked.
                     if path.is_absolute() && !path.exists() {

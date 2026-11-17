@@ -187,7 +187,7 @@ impl Main {
                     .rounded_full()
                     .bg(hex(GOLD))
                     .text_color(hex(0x11121f))
-                    .text_size(px(10.))
+                    .text_size(px(crate::tokens::text::CAPTION))
                     .child(if n > 99 { "99+".to_string() } else { n.to_string() })
             }))
             .into_any_element()
@@ -208,7 +208,7 @@ impl Main {
                         .pt(px(10.))
                         .pb(px(6.))
                         .flex()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .overflow_x_scroll()
                         .track_scroll(&self.menu_dock.scroll)
                         .children((0..ICONS.len()).map(|i| self.toolbar_item(i, true, window, cx))),
@@ -218,14 +218,21 @@ impl Main {
             base.flex()
                 .justify_between()
                 .child(div().w(px(224.)).flex_none().child(self.toolbar_item(0, false, window, cx)))
-                .child(div().w(px(440.)).flex_none().flex().gap(px(8.)).children((1..9).map(|i| self.toolbar_item(i, false, window, cx))))
+                .child(
+                    div()
+                        .w(px(440.))
+                        .flex_none()
+                        .flex()
+                        .gap(px(crate::tokens::space::S))
+                        .children((1..9).map(|i| self.toolbar_item(i, false, window, cx))),
+                )
                 .child(
                     div()
                         .w(px(224.))
                         .flex_none()
                         .flex()
                         .justify_end()
-                        .gap(px(8.))
+                        .gap(px(crate::tokens::space::S))
                         .children((9..ICONS.len()).map(|i| self.toolbar_item(i, false, window, cx))),
                 )
                 .into_any_element()
