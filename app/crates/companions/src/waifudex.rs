@@ -550,8 +550,12 @@ impl Render for CharacterPreview {
                     .gap(px(8.))
                     .child(div().flex_1().min_w(px(140.)).child(format!("{} · {}", session.project, session.worktree)))
                     .child(
-                        button(format!("dex-jump-{}", session.key()), "Locate".into())
-                            .on_click(cx.listener(move |_, _, _, cx| cx.emit(PreviewEvent::Jump(terminal.clone())))),
+                        crate::ui::icon_only(
+                            button(format!("dex-jump-{}", session.key()), String::new()),
+                            crate::ui::ActionIcon::Locate,
+                            "Locate on its island",
+                        )
+                        .on_click(cx.listener(move |_, _, _, cx| cx.emit(PreviewEvent::Jump(terminal.clone())))),
                     ),
             );
         }

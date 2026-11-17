@@ -465,10 +465,17 @@ impl ChatView {
                 .gap(px(8.))
                 .items_center()
                 .child(presentation::control("chat-attach", "Attach").on_click(cx.listener(|v, _, _, cx| v.pick_images(cx))))
-                .child(presentation::control("term-toggle", "Terminal").on_click(cx.listener(|v, _, _, cx| {
-                    v.auto_opened = false;
-                    v.set_terminal(!v.term_open, cx);
-                })))
+                .child(
+                    crate::ui::icon_only(
+                        presentation::control("term-toggle", ""),
+                        crate::ui::ActionIcon::Terminal,
+                        "Show or hide the terminal",
+                    )
+                    .on_click(cx.listener(|v, _, _, cx| {
+                        v.auto_opened = false;
+                        v.set_terminal(!v.term_open, cx);
+                    })),
+                )
                 .child(div().flex_1())
                 .child(
                     if self.status_word(cx).as_deref() == Some("working") || (self.waiting.is_some() && !self.sending) || self.interrupting

@@ -498,10 +498,6 @@ impl MenuView {
                     Action::Locate(m.clone()),
                     cx,
                 ));
-            // What can be done with the waifu itself, apart from this signal.
-            if !m.terminal.contains('/') {
-                actions = actions.child(self.icon_button("signal-rest", "action_rest_16.png", "Rest", go, Action::Rest(m.clone()), cx));
-            }
         } else if let Some(n) = &s.notice {
             body = body.child(self.label("This session has ended."));
             actions = actions.child(self.icon_button(

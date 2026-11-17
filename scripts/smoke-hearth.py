@@ -249,7 +249,7 @@ CASES["party-cards-scroll"] = dict(CASES["party-cards-small"],args=["--panel","p
 CASES["party-cards-chat"] = dict(CASES["party-long-names"],args=["--panel","party","--click-at","200,350"],window="chat:tH0")
 CASES["party-cards-beacon"] = dict(count=3,args=["--panel","beacon"],window="panel:beacon")
 CASES["party-cards-partial"] = dict(CASES["party-cards-gallery"],vitals="partial")
-CASES["party-cards-rest"] = dict(count=1,inn=True,args=["--panel","party","--window","1440x960","--click-at","150,685"],window="panel:inn")
+CASES["party-cards-rest"] = dict(count=1,inn=True,args=["--panel","party","--window","1440x960","--steps","3.1 click *-rest"],window="panel:inn")
 CASES["inn"] = dict(count=1, inn=True, args=["--panel","inn"], window="panel:inn")
 CASES["inn-handoff"] = dict(count=1, inn="handoff", args=["--panel","inn","--window","600x620"], window="panel:inn")
 CASES["inn-escape"] = dict(count=1, inn=True, args=["--panel","inn","--press","escape"], window="windows=[]")

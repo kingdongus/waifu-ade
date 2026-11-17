@@ -81,11 +81,6 @@ impl crate::Main {
                     ));
                 }
             }
-            Action::Rest(member) => {
-                if valid(member, self, cx) {
-                    self.open_inn(member.clone(), window, cx);
-                }
-            }
             Action::DismissMember(member) => {
                 if valid(member, self, cx) {
                     self.dismiss(member, cx);

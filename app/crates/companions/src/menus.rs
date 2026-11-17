@@ -47,7 +47,6 @@ pub enum Action {
     Journal,
     Projects,
     Chat(Member, bool),
-    Rest(Member),
     DismissMember(Member),
     Notice(Notice),
     Dismiss(String),

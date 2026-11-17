@@ -600,7 +600,14 @@ impl MenuView {
                 .items_center()
                 .gap(px(12.))
                 .child(div().flex_1().min_w_0().text_color(color("gold")).child(island.title()))
-                .child(self.button(format!("debug-island-locate-{id}"), "Locate", Action::Debug(DebugAction::Locate(id)), cx).flex_none())
+                .child(self.icon_button(
+                    format!("debug-island-locate-{id}"),
+                    "action_locate_16.png",
+                    "Locate",
+                    crate::rpg::Skin::Completion(self.page.theme(), crate::rpg::Surface::Control),
+                    Action::Debug(DebugAction::Locate(id)),
+                    cx,
+                ))
                 .child(self.button(format!("debug-island-remove-{id}"), "Remove", Action::Debug(DebugAction::Remove(id)), cx).flex_none());
             let mut card = self.card().flex().flex_col().gap(px(12.)).child(head);
             for (key, title, value, min, max, change) in island.counts() {

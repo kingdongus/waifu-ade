@@ -408,8 +408,7 @@ impl Main {
                 );
             }
             title_bar = title_bar.child(
-                button(format!("jump-{key}"), "Locate")
-                    .tooltip(|window, cx| gpui_component::tooltip::Tooltip::new("Center the Hub on this waifu").build(window, cx))
+                crate::ui::icon_only(button(format!("jump-{key}"), ""), crate::ui::ActionIcon::Locate, "Center the Hub on this waifu")
                     .on_click(cx.listener(move |this, _, window, cx| this.jump_to_member(&terminal, window, cx))),
             );
             title_bar = title_bar.child(

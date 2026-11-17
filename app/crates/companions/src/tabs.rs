@@ -440,6 +440,13 @@ impl Main {
             let term = *terminal;
             let uber = key.uber.clone();
             let seg = |id: &'static str, label: &'static str, on: bool| {
+                // The three that every waifu's controls share are icons; the tab's own actions keep their words.
+                let icon = match id {
+                    "tab-mode-chat" => Some(crate::ui::ActionIcon::Chat),
+                    "tab-mode-terminal" => Some(crate::ui::ActionIcon::Terminal),
+                    "tab-jump-to" => Some(crate::ui::ActionIcon::Locate),
+                    _ => None,
+                };
                 div()
                     .id(id)
                     .flex_none()
@@ -453,7 +460,10 @@ impl Main {
                     .bg(hex(if on { 0x303029 } else { PANEL }))
                     .text_color(hex(if on { GOLD } else { DIM }))
                     .cursor_pointer()
-                    .child(label)
+                    .map(|d| match icon {
+                        Some(icon) => crate::ui::icon_only(d, icon, label),
+                        None => d.child(label),
+                    })
             };
             bar = bar.child(
                 div()
@@ -463,11 +473,11 @@ impl Main {
                     .gap(px(6.))
                     .pb(px(4.))
                     .child(
-                        seg("tab-mode-chat", "Chat", !term)
+                        seg("tab-mode-chat", "Show the chat", !term)
                             .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, false, window, cx))),
                     )
                     .child(
-                        seg("tab-mode-terminal", "Terminal", term)
+                        seg("tab-mode-terminal", "Show the terminal", term)
                             .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, true, window, cx))),
                     )
                     .child(div().w(px(8.)))
@@ -475,7 +485,7 @@ impl Main {
                         seg("tab-pop-out", "Pop out", false)
                             .on_click(wire.listener(move |this, _, window, cx| this.pop_out_tab(active, window, cx))),
                     )
-                    .child(seg("tab-jump-to", "Locate", false).on_click(wire.listener(move |this, _, window, cx| {
+                    .child(seg("tab-jump-to", "Locate on its island", false).on_click(wire.listener(move |this, _, window, cx| {
                         if let Some(Tab::Chat { member, .. }) = this.tabs.get(active) {
                             let terminal = member.terminal.clone();
                             this.jump_to_member(&terminal, window, cx);

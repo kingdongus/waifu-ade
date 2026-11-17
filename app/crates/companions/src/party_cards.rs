@@ -265,14 +265,16 @@ impl Main {
                             this.open_inn(rest.clone(), window, cx);
                         }),
                     )
-                    .flex_1()
+                    // Resting is an icon, which leaves the row to Dismiss: that ends the session and keeps its word.
+                    .flex_none()
+                    .w(px(44.))
                     .min_h(px(32.))
                     .flex()
                     .items_center()
                     .justify_center()
-                    .font_family("Georgia")
-                    .text_size(px(14.))
-                    .child("Rest"),
+                    .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Rest at the inn").build(w, cx))
+                    .child(div().relative().child(crate::ui::action_icon(crate::ui::ActionIcon::Rest)))
+                    .children(crate::probe::mark(&format!("{id}-rest"))),
             );
             let busy = self.is_busy(&format!("dismiss:{key}"));
             foot = foot.child(
@@ -299,7 +301,9 @@ impl Main {
                     .font_family("Georgia")
                     .text_size(px(14.))
                     .text_color(hex(0xc2bccf))
-                    .child(if busy { "Dismissing…" } else { "Dismiss" }),
+                    .gap(px(6.))
+                    .child(div().relative().when(busy, |d| d.opacity(0.5)).child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)))
+                    .child(div().relative().child(if busy { "Dismissing…" } else { "Dismiss" })),
             );
         }
         let mut body = body;

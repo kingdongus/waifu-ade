@@ -1,6 +1,8 @@
 //! Shared drawing helpers: colours, the pixel-art window frame, portraits.
 
-use gpui::{AnyElement, Div, Hsla, IntoElement, ParentElement, Rgba, Styled, div, img, px};
+use gpui::{
+    AnyElement, Div, Hsla, IntoElement, ParentElement, Rgba, SharedString, Stateful, StatefulInteractiveElement, Styled, div, img, px,
+};
 use std::path::{Path, PathBuf};
 
 pub fn hex(rgb: u32) -> Rgba {
@@ -40,6 +42,42 @@ pub fn harness_badge(agent: &str) -> Option<Div> {
             .whitespace_nowrap()
             .child(label.to_string()),
     )
+}
+
+/// The actions a waifu's controls offer everywhere, each with one icon (`scripts/build-action-icons.ts`).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum ActionIcon {
+    Terminal,
+    Chat,
+    Locate,
+    Rest,
+    Dismiss,
+}
+
+/// An action's icon at its drawn size, 16 px. The files' paths are made once.
+pub fn action_icon(icon: ActionIcon) -> AnyElement {
+    static PATHS: std::sync::OnceLock<[std::sync::Arc<Path>; 5]> = std::sync::OnceLock::new();
+    let paths = PATHS.get_or_init(|| {
+        ["terminal", "chat", "locate", "rest", "dismiss"]
+            .map(|name| std::sync::Arc::from(repo().join(format!("app/assets/ui/sprites/icons/action_{name}_16.png"))))
+    });
+    img(paths[icon as usize].clone()).size(px(16.)).flex_none().into_any_element()
+}
+
+/// Turns a button made with an empty label into an icon button: `name` is what a screen reader says
+/// and what shows when the pointer rests on it. For the actions that repeat on every waifu; a
+/// decision, and anything that ends a session, keeps its words.
+pub fn icon_only(button: Stateful<Div>, icon: ActionIcon, name: impl Into<SharedString>) -> Stateful<Div> {
+    let name = name.into();
+    let tip = name.clone();
+    // The empty label and the icon share one centred line, whatever the button's own layout is.
+    button
+        .flex()
+        .items_center()
+        .justify_center()
+        .aria_label(name)
+        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
+        .child(div().relative().flex().items_center().justify_center().child(action_icon(icon)))
 }
 
 /// The frame's colours.

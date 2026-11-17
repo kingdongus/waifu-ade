@@ -324,7 +324,10 @@ impl ChatView {
                     }))
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Uber))),
             )
-            .child(control("chat-jump", "Locate").on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Jump))))
+            .child(
+                crate::ui::icon_only(control("chat-jump", ""), crate::ui::ActionIcon::Locate, "Locate on its island")
+                    .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Jump))),
+            )
             .child(
                 control("chat-detach", "⧉")
                     .aria_label(if self.in_tab { "Detach to Hub" } else { "Open in a tab" })

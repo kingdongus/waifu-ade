@@ -333,9 +333,7 @@ impl ChatView {
                     .min_w_0()
                     .flex_none()
                     .child(
-                        presentation::control("chat-rest", "☾ Rest")
-                            .text_size(px(12.))
-                            .font_family(UI_FONT)
+                        crate::ui::icon_only(presentation::control("chat-rest", ""), crate::ui::ActionIcon::Rest, "Rest at the inn")
                             .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Rest))),
                     )
                     .child(
