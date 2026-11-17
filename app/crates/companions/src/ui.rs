@@ -1,7 +1,8 @@
 //! Shared drawing helpers: colours, the pixel-art window frame, portraits.
 
 use gpui::{
-    AnyElement, Div, Hsla, IntoElement, ParentElement, Rgba, SharedString, Stateful, StatefulInteractiveElement, Styled, div, img, px,
+    AnyElement, Div, Hsla, InteractiveElement, IntoElement, ParentElement, Rgba, SharedString, Stateful, StatefulInteractiveElement,
+    Styled, div, img, px,
 };
 use std::path::{Path, PathBuf};
 
@@ -101,6 +102,21 @@ pub fn icon_only(button: Stateful<Div>, icon: ActionIcon, name: impl Into<Shared
         .aria_label(name)
         .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
         .child(div().relative().flex().items_center().justify_center().child(action_icon(icon)))
+}
+
+/// What is always true about a view (how a figure is counted, what a list leaves out) is said when
+/// asked for, not on every visit: a small sign that shows the words to a pointer and reads them to a
+/// screen reader.
+pub fn info(id: impl Into<SharedString>, words: &'static str) -> Stateful<Div> {
+    div()
+        .id(id.into())
+        .flex_none()
+        .px(px(4.))
+        .text_size(px(crate::tokens::text::BODY))
+        .text_color(hex(crate::DIM))
+        .aria_label(words)
+        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(words).build(w, cx))
+        .child("ⓘ")
 }
 
 /// The frame's colours.

@@ -144,6 +144,8 @@ impl Main {
                 div()
                     .id(format!("toolbar-glyph-{index}"))
                     .relative()
+                    // A check clicks an item by its place in the order and its art's name (two items share one art).
+                    .children(crate::probe::mark(&format!("toolbar-{index}-{}", ICONS[index])))
                     .group_active(group.clone(), |d| d.opacity(0.9))
                     .child(if kind == Some(PanelKind::Memories) {
                         crate::memories::icon(&self.repo, size as u32)

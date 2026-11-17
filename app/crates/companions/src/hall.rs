@@ -540,7 +540,15 @@ impl gpui::Render for HallView {
                 .child(self.stat("Quests", count.to_string(), "icons/quest_scroll_16.png"))
                 .child(self.stat("Waifus", self.rows.len().to_string(), "icons/medal_gold_32.png"))
                 .when(!compact, |d| d.child(self.stat("Projects", projects.len().to_string(), "icons/renown_star_16.png")))
-                .child(div().text_color(color("textSecondary")).text_size(px(crate::tokens::text::BODY)).child("All time")),
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .text_color(color("textSecondary"))
+                        .text_size(px(crate::tokens::text::BODY))
+                        .child("All time")
+                        .child(crate::ui::info("hall-metric-description", model::METRICS)),
+                ),
         );
         let search = div()
             .min_w_0()
@@ -683,17 +691,6 @@ impl gpui::Render for HallView {
             }))
             .child(top)
             .child(content)
-            .child(
-                div()
-                    .id("hall-metric-description")
-                    .flex_none()
-                    .text_size(px(crate::tokens::text::CAPTION))
-                    .text_color(color("textSecondary"))
-                    .line_clamp(2)
-                    .text_ellipsis()
-                    .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new(model::METRICS).build(w, cx))
-                    .child("All-time quests · Average impact & effort / 5 · — unknown"),
-            )
     }
 }
 

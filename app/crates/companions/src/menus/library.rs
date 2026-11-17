@@ -75,6 +75,6 @@ impl MenuView {
             }
             root = root.child(nav);
         }
-        root.child(self.label("Source: docs/RUST-MANUAL.md · Included with this version of the app.")).into_any_element()
+        root.into_any_element()
     }
 }

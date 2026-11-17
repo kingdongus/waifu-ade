@@ -286,9 +286,11 @@ impl Main {
             .gap(px(crate::tokens::space::M))
             .p(px(18.))
             .child(div().text_size(px(crate::tokens::text::DISPLAY)).text_color(hex(GOLD)).child(format!("{} working", activity.count())))
-            .child(div().text_color(hex(TEXT)).child(format!("{} · live activity", STAGES[stage])))
-            .child(div().text_color(hex(DIM)).child(
-                "Counts waifus that are currently working. Waiting, resting and finished waifus do not count. There is no upper limit.",
+            .child(div().flex().items_center().text_color(hex(TEXT)).child(format!("{} · live activity", STAGES[stage])).child(
+                crate::ui::info(
+                    "beacon-about",
+                    "Counts waifus that are currently working. Waiting, resting and finished waifus do not count. There is no upper limit.",
+                ),
             ));
         if let Some(why) = &self.core.read(cx).down {
             body = body.child(div().text_color(hex(crate::tokens::ERROR)).child(companion_hub::copy::reconnecting(why)));

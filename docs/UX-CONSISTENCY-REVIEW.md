@@ -29,8 +29,13 @@ The findings below describe the app before the work; this says what has been app
   of panels, menus and cards, whose three makers share a height and a padding. An icon stands in
   for a label through one helper on either look. The other clickable boxes are rows, tabs, links
   and cards, and stay as they are.
-- **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and steps
-  6 and 7.
+- **Step 6, space:** applied where the findings still held. The Journal's and the Hall's filters
+  were already on one row, the Workshop's toggles already kept their help for the pointer, and
+  the nested padding was gone, all from work done between this review and the step. What was
+  left: explanations shown on every visit. Those are behind a small sign now (`ui::info`: the
+  Hall's legend, what the Memories and the Beacon count), or gone where they said nothing needed
+  (that settings are kept, where the Library's text comes from, the Quest Board's reminder).
+- **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and step 7.
 
 ## How this was done, and what it cannot say
 

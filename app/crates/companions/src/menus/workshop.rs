@@ -239,18 +239,14 @@ impl MenuView {
             }
             body = body.child(card);
         }
-        body.child(self.label(if self.section == "debug" {
-            "Debug islands are simulations: no sessions behind their waifus, nothing saved, gone when the app restarts."
-        } else if self.section == "metaprogression" {
-            "Defeat counts are saved across restarts."
-        } else if self.section == "memories" {
-            "New proposals use this setting immediately. Existing memories keep their verification state."
-        } else if self.section == "companions" {
-            "Launch preferences are saved across restarts and apply only to new sessions."
-        } else {
-            "Settings are saved across restarts. Launch preferences apply only to new sessions."
-        }))
-        .into_any_element()
+        // A page says what is not obvious about its settings. That a setting is kept is expected, and not said.
+        let note = match self.section.as_str() {
+            "debug" => Some("Debug islands are simulations: no sessions behind their waifus, nothing saved, gone when the app restarts."),
+            "memories" => Some("New proposals use this setting immediately. Existing memories keep their verification state."),
+            "companions" => Some("Launch preferences apply only to new sessions."),
+            _ => None,
+        };
+        body.children(note.map(|words| self.label(words))).into_any_element()
     }
 
     /// Render a switch at its position within a feature group.

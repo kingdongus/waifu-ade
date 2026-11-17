@@ -111,8 +111,7 @@ impl MenuView {
             }
             root = root.child(row);
         }
-        root.child(self.label("Accept or assign from the quest details. Running and completed work stays in the full journal."))
-            .into_any_element()
+        root.into_any_element()
     }
 
     pub(super) fn estimates(&self, q: &ObservedQuest) -> Div {

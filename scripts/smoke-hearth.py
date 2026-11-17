@@ -227,7 +227,7 @@ CASES["waifudex-memories"] = dict(count=0,args=CASES["waifudex-preview"]["args"]
 CASES["waifudex-dispatch"] = dict(CASES["waifudex-preview"],args=CASES["waifudex-preview"]["args"]+["--click-later","730,795"],dex_dispatch="character=amor destinations=3",fake_dispatch=True)
 CASES["waifudex-dispatch-empty"] = dict(CASES["waifudex-dispatch"],dex_dispatch="character=amor destinations=0",fake_dispatch="empty")
 CASES["waifudex-favorite"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","82,757"],saved_settings={"favorite_characters":["amor"]})
-CASES["waifudex-dispatch-submit"] = dict(CASES["waifudex-dispatch"],seconds=6,dex_dispatch="closed",args=CASES["waifudex-dispatch"]["args"]+["--click-final","820,670"])
+CASES["waifudex-dispatch-submit"] = dict(CASES["waifudex-dispatch"],seconds=6,dex_dispatch="closed",args=CASES["waifudex-dispatch"]["args"]+["--steps","4.6 click dex-dispatch-submit"])
 CASES["waifudex-dispatch-cancel"] = dict(CASES["waifudex-dispatch"],seconds=6,dex_dispatch="closed",args=CASES["waifudex-dispatch"]["args"]+["--steps","4.6 click dex-dispatch-cancel"])
 CASES["waifudex-random"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","91,788"],saved_settings={"disabled_characters":["amor"]})
 CASES["waifudex-reduced"] = dict(CASES["waifudex-preview"],reduced=True,args=CASES["waifudex-preview"]["args"]+["--click-later","980,550"])
@@ -253,12 +253,11 @@ CASES["party-cards-rest"] = dict(count=1,inn=True,args=["--panel","party","--win
 CASES["inn"] = dict(count=1, inn=True, args=["--panel","inn"], window="panel:inn")
 CASES["inn-handoff"] = dict(count=1, inn="handoff", args=["--panel","inn","--window","600x620"], window="panel:inn")
 CASES["inn-escape"] = dict(count=1, inn=True, args=["--panel","inn","--press","escape"], window="windows=[]")
-# Toolbar targets stay 48px, with the center group centered on the entire viewport.
-for toolbar_id, toolbar_x, toolbar_panel in [
-    ("board",422,"quest-board"), ("journal",478,"quests"), ("hall",534,"leaderboard"),
-    ("party",590,"party"), ("broadcast",646,"broadcast"), ("dispatch",702,"needs-you"),
-    ("keys",758,"key-items"), ("bestiary",1028,"bestiary"), ("library",1084,"library"), ("settings",1140,"settings")]:
-    CASES["toolbar-"+toolbar_id] = dict(count=3,args=["--click-at",f"{toolbar_x},830"],window="panel:"+toolbar_panel)
+# Each toolbar item opens its panel. Clicked by its place in the bar's order, not by position on screen.
+for toolbar_id, toolbar_index, toolbar_panel in [
+    ("board",1,"quest-board"), ("journal",2,"quests"), ("hall",3,"leaderboard"), ("party",4,"party"), ("broadcast",5,"broadcast"),
+    ("dispatch",6,"needs-you"), ("keys",7,"key-items"), ("bestiary",10,"bestiary"), ("library",11,"library"), ("settings",12,"settings")]:
+    CASES["toolbar-"+toolbar_id] = dict(count=3,args=["--steps",f"3.1 click toolbar-{toolbar_index}-*"],window="panel:"+toolbar_panel)
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

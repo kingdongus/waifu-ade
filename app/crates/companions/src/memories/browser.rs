@@ -159,7 +159,10 @@ impl MemoryView {
             .gap(px(crate::tokens::space::S))
             .min_h_0()
             .h_full()
-            .child(div().text_color(hex(GOLD)).child(format!("Waifus · {}", actors.len())))
+            .child(div().flex().items_center().text_color(hex(GOLD)).child(format!("Waifus · {}", actors.len())).child(crate::ui::info(
+                "memories-about",
+                "Memories stay with their waifu. Only verified, relevant memories enter new sessions.",
+            )))
             .child(Input::new(&self.actor_query).aria_label("Search waifus").cleanable(true));
         let mut list = div()
             .id("memory-actors")
@@ -431,16 +434,7 @@ impl MemoryView {
             panes = panes
                 .child(div().flex_1().min_w_0().h_full().child(crate::rpg::RpgUi::shared().panel().size_full().p(px(16.)).child(content)));
         }
-        root.child(panes)
-            .when(!narrow, |root| {
-                root.child(
-                    div()
-                        .text_size(px(crate::tokens::text::BODY))
-                        .text_color(hex(DIM))
-                        .child("Memories stay with their waifu · Only verified, relevant memories enter new sessions."),
-                )
-            })
-            .into_any_element()
+        root.child(panes).into_any_element()
     }
     fn actions(&self, m: &Memory, cx: &Context<Self>) -> Div {
         let edit = m.clone();
