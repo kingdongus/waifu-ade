@@ -82,10 +82,24 @@ meet them.
 random draw, and give each one a preferred harness, model and effort. Some are original
 characters, some you will recognise from the internet. Here are twelve:
 
-| | | | | | |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| <img src="app/assets/portraits/soleil/idle.sm.png" width="96" alt="Soleil"><br>**Soleil**<br>Stylish, teasing, perceptive | <img src="app/assets/portraits/mina/idle.sm.png" width="96" alt="Mina"><br>**Mina**<br>Warm, observant, quietly playful | <img src="app/assets/portraits/miso/idle.sm.png" width="96" alt="Miso"><br>**Miso**<br>A curious, mischievous catgirl | <img src="app/assets/portraits/vera/idle.sm.png" width="96" alt="Vera"><br>**Vera**<br>Analytical, guarded, quietly funny | <img src="app/assets/portraits/the-archivist/idle.sm.png" width="96" alt="The Archivist"><br>**The Archivist**<br>An ancient, patient scholar | <img src="app/assets/portraits/maurice/idle.sm.png" width="96" alt="Maurice"><br>**Maurice**<br>An ordinary ladybug. Utterly unfazed |
-| <img src="app/assets/portraits/shrenka/idle.sm.png" width="96" alt="Shrenka"><br>**Shrenka**<br>A confident ogre with a gentle side | <img src="app/assets/portraits/ugandan-knuckles/idle.sm.png" width="96" alt="Ugandan Knuckles"><br>**Ugandan Knuckles**<br>Tiny warrior. Very important dancing | <img src="app/assets/portraits/biscuit/idle.sm.png" width="96" alt="Cheems"><br>**Cheems**<br>An anxious shiba who always tries again | <img src="app/assets/portraits/gigachad/idle.sm.png" width="96" alt="Gigachad"><br>**Gigachad**<br>Calm strength, sincere encouragement | <img src="app/assets/portraits/pepe/idle.sm.png" width="96" alt="Pepe"><br>**Pepe**<br>The internet veteran, drily hopeful | <img src="app/assets/portraits/stonksworth/idle.sm.png" width="96" alt="Stonksworth"><br>**Stonksworth**<br>Boardroom composure, modest optimism |
+<table>
+  <tr>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/soleil/idle.sm.png" width="96" height="96" alt="Soleil"><br><b>Soleil</b><br>Stylish, teasing, perceptive</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/gigachad/idle.sm.png" width="96" height="96" alt="Gigachad"><br><b>Gigachad</b><br>Calm strength, kind words</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/mina/idle.sm.png" width="96" height="96" alt="Mina"><br><b>Mina</b><br>Warm, observant, playful</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/gold-pepe/idle.sm.png" width="96" height="96" alt="Gold Pepe"><br><b>Gold Pepe</b><br>Exquisite taste, generous praise</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/miso/idle.sm.png" width="96" height="96" alt="Miso"><br><b>Miso</b><br>Curious, mischievous catgirl</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/harambe/idle.sm.png" width="96" height="96" alt="Harambe"><br><b>Harambe</b><br>Immense presence, patient warmth</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/shrenka/idle.sm.png" width="96" height="96" alt="Shrenka"><br><b>Shrenka</b><br>Earthy confidence and mischief</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/vera/idle.sm.png" width="96" height="96" alt="Vera"><br><b>Vera</b><br>Analytical, guarded, funny</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/biscuit/idle.sm.png" width="96" height="96" alt="Cheems"><br><b>Cheems</b><br>Anxious, kind, tries again</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/mimi/idle.sm.png" width="96" height="96" alt="Mimi"><br><b>Mimi</b><br>Sweet, energetic, mischievous</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/knowing-moon/idle.sm.png" width="96" height="96" alt="Knowing Moon"><br><b>Knowing Moon</b><br>Always asks the next question</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/kadane/idle.sm.png" width="96" height="96" alt="Kadane"><br><b>Kadane</b><br>Curious, quietly determined</td>
+  </tr>
+</table>
 
 `waifu roster` lists the full cast.
 
