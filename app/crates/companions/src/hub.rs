@@ -2327,10 +2327,11 @@ impl HubView {
                 self.particle_us
             )
             + &format!(
-                " hearth_ground_renders={} beacon_visual_stage={} sky_beam={:.2}",
+                " hearth_ground_renders={} beacon_visual_stage={} sky_beam={:.2} sky_flares={}",
                 self.hearth.ground_renders,
                 self.hearth.stage(),
-                self.hearth.beam.level()
+                self.hearth.beam.level(),
+                self.hearth.beam.flared
             )
             + &format!(
                 " terrain_generated={} terrain_cached={} terrain_kib={} pixel_cache_kib={} pixel_resamples={}",

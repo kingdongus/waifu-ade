@@ -439,7 +439,7 @@ for mode in ("succeeded", "failed", "cancelled", "historical", "waiting"):
     CASES["spire-"+mode] = dict(count=1, combat=mode, victories=success, hearth=False,
         spires=(1,success,success,success), args=["--focus-project","project-0","--zoom","1"])
 CASES["spire-idle"] = dict(count=1,idle=True,expected=0,hearth=False,spires=(1,0,0,0),args=["--focus-project","project-0","--zoom","1"])
-CASES["spire-transfer"] = dict(count=1,combat="succeeded",victories=1,hearth=False,seconds=3.85,spires=(1,1,1,1))
+CASES["spire-transfer"] = dict(count=1,combat="succeeded",victories=1,hearth=False,seconds=3.85,spires=(1,1,1,1),stdout_expect=["sky_flares=1"])
 CASES["spire-reduced"] = dict(count=1,combat="succeeded",victories=1,hearth=False,reduced=True,seconds=3.7,
     spires=(1,1,1,0),args=["--focus-project","project-0","--zoom","1.5"])
 CASES["spire-combat-off"] = dict(count=1,combat="succeeded",combat_visuals=False,victories=1,hearth=False,

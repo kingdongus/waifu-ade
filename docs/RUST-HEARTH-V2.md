@@ -92,12 +92,20 @@ first known count, and the count after the Hub was not shown for a while, is
 taken at once. Each arrival of the resonance flow at the Beacon runs up
 it as a pulse (1.6 s, at most six at a time).
 
+The Beacon's light source grows with the beam, in reach and in brightness, so a
+busy party lights more of the Hearth's ground and buildings; three faint discs
+around the core tint the air there. A turn of work that ends well makes the
+beam flare when its wisp lands (1.1 s): the column brightens, most at its top,
+and a burst with a glint appears near the top, kept inside the view so it shows
+wherever the camera is. Reduced motion has no flare.
+
 It is drawn over the field as 28 stacked bands in four widths (halo, glow, body
 and a hot thread) with a bloom at the core, in the Beacon's teal and the
 emission's warm white. It is anchored to the core at every zoom and is drawn
 when only its upper part is in view. Reduced motion shows the column at its
 strength without shimmer or pulses. With 100 working waifus the frame time is
-unchanged within the noise of the benchmark (`hub-hundred`, 4.81 → 4.88 ms).
+unchanged within the noise of the benchmark (`hub-hundred`); see
+`docs/PERFORMANCE.md`.
 
 ## Rendering and verification
 

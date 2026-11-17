@@ -313,6 +313,8 @@ impl HubView {
             }
             let from = self.spires.core(&release.project, &self.biome_of(&t.project).id, Pt { x: t.x, y: t.y });
             if self.hearth.energy.send(&release.id, from, release.at) {
+                // The beam flares when the wisp lands.
+                self.hearth.beam.flare((release.at + companion_hub::hearth::Energy::FLIGHT_MS) as f64 / 1000.);
                 self.spires.departures.insert(release.project.clone(), release.at);
                 self.spires.flights += 1;
             }

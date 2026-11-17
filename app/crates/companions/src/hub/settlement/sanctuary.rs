@@ -276,6 +276,9 @@ impl HubView {
                 window.paint_layer(b, |window| {
                     if let Some(beam) = &beam {
                         paint_beam(window, b.origin, beam, viewport.height, seconds, reduced);
+                        if !reduced {
+                            paint_flare(window, b.origin, beam, viewport.height, cam.zoom);
+                        }
                     }
                     // Twelve deterministic, slow edge motes. No simulated emitters
                     // or ever-growing queues; none cross the central clearing.
@@ -331,6 +334,23 @@ impl HubView {
 /// below, as a halo, a body and a hot thread. Bands outside the view are not painted.
 fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, seconds: f64, reduced: bool) {
     const BANDS: usize = 28;
+    let flare = f64::from(beam.flare);
+    // Its light on the air around the Beacon: three faint discs, widest first.
+    let aura = beam.half_width * 14.;
+    for (size, strength) in [(1., 0.030), (0.6, 0.035), (0.32, 0.045)] {
+        let r = aura * size * (1. + 0.25 * flare);
+        if beam.foot_y - r < view_height {
+            patch(
+                window,
+                origin,
+                1.,
+                [beam.x - r, beam.foot_y - r, r * 2., r * 2.],
+                0x70b7ad,
+                beam.alpha * strength as f32 * (1. + flare as f32),
+                true,
+            );
+        }
+    }
     // Where it leaves the core: a small bloom, so the column reads as coming from the Beacon.
     let bloom = beam.half_width * skybeam::BLOOM;
     if beam.foot_y - bloom < view_height {
@@ -348,8 +368,9 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
         let shimmer = if reduced { 1. } else { 0.92 + 0.08 * (seconds * 2.1 - t * 10.).sin() };
         let pulse =
             beam.pulses.iter().map(|at| (1. - (t - f64::from(*at)).abs() / 0.09).max(0.) * (1. - f64::from(*at)).sqrt()).fold(0., f64::max);
-        let fade = (1. - t).powf(1.5) * shimmer;
-        let alpha = f64::from(beam.alpha);
+        // A flare brightens the whole column, and its upper part most.
+        let fade = (1. - t).powf(1.5 - 0.9 * flare) * shimmer;
+        let alpha = f64::from(beam.alpha) * (1. + 0.6 * flare);
         // A pulse is light in the beam: no brighter than the beam it runs up.
         let glow = pulse * alpha;
         let half = beam.half_width * (1. + (skybeam::TOP_SPREAD - 1.) * t) * (1. + (skybeam::PULSE_SPREAD - 1.) * pulse);
@@ -363,6 +384,24 @@ fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::
         layer(half, 0x70b7ad, alpha * fade * 0.38 + glow * 0.25);
         layer((half * 0.4).max(0.5), 0xe3d7a3, alpha * fade * 0.75 + glow * 0.55);
     }
+}
+
+/// A turn of work that ended well: a burst near the top of the beam, kept inside the view so it
+/// shows from wherever the camera is. Reduced motion has the brighter column alone.
+fn paint_flare(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, zoom: f64) {
+    let flare = f64::from(beam.flare);
+    let y = (beam.foot_y - (beam.foot_y - beam.top_y) * 0.8).max(28.);
+    if flare <= 0.01 || y >= view_height || y >= beam.foot_y {
+        return;
+    }
+    let r = beam.half_width * 5. * flare;
+    patch(window, origin, 1., [beam.x - r * 1.8, y - r * 1.8, r * 3.6, r * 3.6], 0x70b7ad, 0.22 * flare as f32, true);
+    patch(window, origin, 1., [beam.x - r, y - r, r * 2., r * 2.], 0xe3d7a3, 0.55 * flare as f32, true);
+    // A glint across it, and one along it.
+    let thick = zoom.max(1.);
+    let reach = beam.half_width * 22. * flare;
+    patch(window, origin, 1., [beam.x - reach, y - thick / 2., reach * 2., thick], 0xe3d7a3, 0.7 * flare as f32, false);
+    patch(window, origin, 1., [beam.x - thick / 2., y - reach * 0.6, thick, reach * 1.2], 0xe3d7a3, 0.7 * flare as f32, false);
 }
 
 /// The Beacon's place on screen and its glow at one moment.

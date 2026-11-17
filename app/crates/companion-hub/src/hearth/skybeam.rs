@@ -7,6 +7,9 @@ use crate::world::{Camera, Pt, Viewport};
 pub const MAX_PULSES: usize = 6;
 /// How long a pulse takes from the core to the top.
 pub const PULSE_SECONDS: f64 = 1.6;
+/// How long the beam flares when a turn of work ends well, and how many flares it keeps.
+pub const FLARE_SECONDS: f64 = 1.1;
+pub const MAX_FLARES: usize = 4;
 /// The beam grows faster than it fades, as the Beacon does.
 const RISE_SECONDS: f64 = 1.2;
 const FALL_SECONDS: f64 = 2.2;
@@ -28,6 +31,8 @@ pub struct Shape {
     pub alpha: f32,
     /// Where each pulse is, from the core (0) to the top (1).
     pub pulses: Vec<f32>,
+    /// A turn of work just ended well: 0 to 1 and back over `FLARE_SECONDS`.
+    pub flare: f32,
 }
 
 #[derive(Debug, Default)]
@@ -37,6 +42,10 @@ pub struct SkyBeam {
     target: f64,
     last: f64,
     pulses: Vec<f64>,
+    /// When each flare starts; a success is announced while its wisp is still on its way.
+    flares: Vec<f64>,
+    /// Flares announced since the start (self-test).
+    pub flared: u64,
 }
 
 impl SkyBeam {
@@ -64,6 +73,26 @@ impl SkyBeam {
         }
         // Also a pulse from the future, after the clock was set back.
         self.pulses.retain(|born| (0.0..PULSE_SECONDS).contains(&(now - born)));
+        self.flares.retain(|start| (-FLARE_WAIT..FLARE_SECONDS).contains(&(now - start)));
+    }
+
+    /// A turn of work ended well, and its wisp reaches the Beacon at `at`: the beam flares then.
+    pub fn flare(&mut self, at: f64) {
+        if self.flares.len() == MAX_FLARES {
+            self.flares.remove(0);
+        }
+        self.flares.push(at);
+        self.flared += 1;
+    }
+
+    /// How strongly the beam flares at `now`, 0 to 1.
+    pub fn flaring(&self, now: f64) -> f32 {
+        self.flares
+            .iter()
+            .map(|start| (now - start) / FLARE_SECONDS)
+            .filter(|t| (0.0..1.0).contains(t))
+            .map(|t| (std::f64::consts::PI * t).sin() as f32)
+            .fold(0.0, f32::max)
     }
 
     /// Something reached the Beacon at `now`: a pulse runs up the beam, if there is one.
@@ -84,7 +113,9 @@ impl SkyBeam {
 
     /// Whether the beam still changes by itself: easing to its strength, or a pulse on its way.
     pub fn moving(&self, now: f64) -> bool {
-        self.power != self.target || self.pulses.iter().any(|born| (0.0..PULSE_SECONDS).contains(&(now - born)))
+        self.power != self.target
+            || self.pulses.iter().any(|born| (0.0..PULSE_SECONDS).contains(&(now - born)))
+            || self.flares.iter().any(|start| (-FLARE_WAIT..FLARE_SECONDS).contains(&(now - start)))
     }
 
     /// The beam as the camera sees it, or nothing: nobody works, or it is out of view. It stands
@@ -114,7 +145,7 @@ impl SkyBeam {
                 .map(|t| (1.0 - (1.0 - t) * (1.0 - t)) as f32)
                 .collect()
         };
-        Some(Shape { x: foot.x, foot_y: foot.y, top_y, half_width, alpha: alpha as f32, pulses })
+        Some(Shape { x: foot.x, foot_y: foot.y, top_y, half_width, alpha: alpha as f32, pulses, flare: self.flaring(now) })
     }
 }
 
@@ -125,6 +156,8 @@ pub const TOP_SPREAD: f64 = 1.6;
 pub const PULSE_SPREAD: f64 = 1.5;
 /// The radius of the bloom at the core, in body half-widths.
 pub const BLOOM: f64 = 2.6;
+/// The longest a flare waits for its wisp; one announced for later than that is a clock set back.
+const FLARE_WAIT: f64 = 5.0;
 /// A pause in updates longer than this is a Hub that was not shown.
 const GAP_SECONDS: f64 = 2.0;
 
@@ -189,6 +222,26 @@ mod tests {
         let mut idle = beam(0);
         idle.pulse(0.0);
         assert!(!idle.moving(0.1), "no beam, no pulse");
+    }
+
+    #[test]
+    fn a_success_flares_when_its_wisp_lands_and_no_longer() {
+        let mut b = beam(3);
+        b.flare(1.25);
+        assert_eq!(b.flaring(1.0), 0.0, "not before the wisp is there");
+        assert!(b.moving(1.0), "but the Hub keeps drawing until it is");
+        assert!(b.flaring(1.25 + FLARE_SECONDS / 2.0) > 0.99);
+        assert_eq!(b.shape(CORE, 1.25 + FLARE_SECONDS / 2.0, CAMERA, VIEW, false).unwrap().flare, b.flaring(1.25 + FLARE_SECONDS / 2.0));
+        b.update(Some(3), 1.25 + FLARE_SECONDS + 0.01, false);
+        assert!(!b.moving(3.0) && b.flaring(3.0) == 0.0);
+        for i in 0..10 {
+            b.flare(f64::from(i));
+        }
+        assert_eq!(b.flares.len(), MAX_FLARES);
+        let mut skewed = beam(3);
+        skewed.flare(500.0);
+        skewed.update(Some(3), 10.0, false);
+        assert!(!skewed.moving(10.0), "a flare announced for minutes ahead is dropped");
     }
 
     #[test]

@@ -142,9 +142,13 @@ impl HubView {
             let mut beacon = config.source("beacon", "beacon".into(), Pt { x: base.at[0], y: base.at[1] }, now, true, 3);
             let frame = self.hearth.growth_frame(now);
             beacon.colour = model::light_tint("#70B7AD");
-            beacon.radius *= 1. + 0.25 * frame.intensity;
+            // The beam over it lights the Hearth as far and as brightly as the party is busy, with no cap,
+            // and more for the moment a turn of work ends well.
+            let beam = self.hearth.beam.level();
+            let flare = f64::from(self.hearth.beam.flaring(now as f64 / 1000.));
+            beacon.radius *= 1. + 0.25 * frame.intensity + 0.18 * beam;
             beacon.depth_scale = 0.5;
-            beacon.intensity *= (1. + 0.46 * frame.intensity + pulse * 0.4) as f32;
+            beacon.intensity *= (1. + 0.46 * frame.intensity + 0.22 * beam + pulse * 0.4 + flare * 0.5) as f32;
             sources.push(beacon);
             if !self.settings.reduced_motion {
                 for (id, at, alpha) in self.hearth.energy.lights(shaft, now) {

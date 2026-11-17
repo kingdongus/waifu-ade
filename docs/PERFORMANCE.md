@@ -552,3 +552,23 @@ the pillar layer joins its file paths once.
 forced and few fights. The suspicions in `docs/PERFORMANCE-SUGGESTIONS.md` about a forced
 weather event at full particle budget, thirty fighters and an island materialising are untested
 by these cases and still open.
+
+## The sky beam and the denser flow (2026-11-17)
+
+The Hearth now shows how busy the party is with a beam over the Beacon, a flow of packets that
+grows with the work, a wider Beacon light and a flare on success (`docs/RUST-HEARTH-V2.md`,
+"Sky beam"). Draw time, median of three alternated 8-second runs with 100 working waifus on
+twelve islands:
+
+| Case | Before | After | Change |
+|---|---|---|---|
+| `hub-hundred` (beam alone, against `7b0fb63f`) | 4.81 ms | 4.88 ms | +1% |
+| `hub-hundred` (flow, light and flare, against the beam alone) | 4.89 ms | 4.82 ms | −1% |
+| `hub-hundred-pan` (same) | 3.96 ms | 3.97 ms | 0% |
+| `hub-hundred-close` (same) | 3.76 ms | 3.65 ms | −3% |
+
+All four are inside the run-to-run noise of these cases (about ±3%). The flow went from at most
+6 packets in flight to at most 18 without costing frame time because a packet's pixels are now
+tested against the buildings and plants near it and no longer against every one in the Hub.
+One earlier round of this comparison gave 9 to 15 ms for both builds alike and was discarded:
+something else was using the machine.
