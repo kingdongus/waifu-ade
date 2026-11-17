@@ -75,6 +75,7 @@ pub fn icon_only(button: Stateful<Div>, icon: ActionIcon, name: impl Into<Shared
         .flex()
         .items_center()
         .justify_center()
+        .role(gpui::Role::Button)
         .aria_label(name)
         .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
         .child(div().relative().flex().items_center().justify_center().child(action_icon(icon)))

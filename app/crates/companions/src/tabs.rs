@@ -439,14 +439,9 @@ impl Main {
         if let Some(Chip::Chat { terminal: terminal @ true, .. }) = key.chips.get(active) {
             let term = *terminal;
             let uber = key.uber.clone();
-            let seg = |id: &'static str, label: &'static str, on: bool| {
-                // The three that every waifu's controls share are icons; the tab's own actions keep their words.
-                let icon = match id {
-                    "tab-mode-chat" => Some(crate::ui::ActionIcon::Chat),
-                    "tab-mode-terminal" => Some(crate::ui::ActionIcon::Terminal),
-                    "tab-jump-to" => Some(crate::ui::ActionIcon::Locate),
-                    _ => None,
-                };
+            // With an icon, `label` is its name (tooltip and screen reader): the three actions that every
+            // waifu's controls share are icons, the tab's own keep their words.
+            let seg = |id: &'static str, label: &'static str, on: bool, icon: Option<crate::ui::ActionIcon>| {
                 div()
                     .id(id)
                     .flex_none()
@@ -457,7 +452,14 @@ impl Main {
                     .text_size(px(12.))
                     .border_1()
                     .border_color(hex(if on { GOLD } else { EDGE }))
-                    .bg(hex(if on { 0x303029 } else { PANEL }))
+                    // An icon has one colour, so the chosen mode shows in the plate behind it.
+                    .bg(hex(if on && icon.is_some() {
+                        0x4a4430
+                    } else if on {
+                        0x303029
+                    } else {
+                        PANEL
+                    }))
                     .text_color(hex(if on { GOLD } else { DIM }))
                     .cursor_pointer()
                     .map(|d| match icon {
@@ -473,26 +475,28 @@ impl Main {
                     .gap(px(6.))
                     .pb(px(4.))
                     .child(
-                        seg("tab-mode-chat", "Show the chat", !term)
+                        seg("tab-mode-chat", "Show the chat", !term, Some(crate::ui::ActionIcon::Chat))
                             .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, false, window, cx))),
                     )
                     .child(
-                        seg("tab-mode-terminal", "Show the terminal", term)
+                        seg("tab-mode-terminal", "Show the terminal", term, Some(crate::ui::ActionIcon::Terminal))
                             .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, true, window, cx))),
                     )
                     .child(div().w(px(8.)))
                     .child(
-                        seg("tab-pop-out", "Pop out", false)
+                        seg("tab-pop-out", "Pop out", false, None)
                             .on_click(wire.listener(move |this, _, window, cx| this.pop_out_tab(active, window, cx))),
                     )
-                    .child(seg("tab-jump-to", "Locate on its island", false).on_click(wire.listener(move |this, _, window, cx| {
-                        if let Some(Tab::Chat { member, .. }) = this.tabs.get(active) {
-                            let terminal = member.terminal.clone();
-                            this.jump_to_member(&terminal, window, cx);
-                        }
-                    })))
+                    .child(seg("tab-jump-to", "Locate on its island", false, Some(crate::ui::ActionIcon::Locate)).on_click(wire.listener(
+                        move |this, _, window, cx| {
+                            if let Some(Tab::Chat { member, .. }) = this.tabs.get(active) {
+                                let terminal = member.terminal.clone();
+                                this.jump_to_member(&terminal, window, cx);
+                            }
+                        },
+                    )))
                     .children(uber.map(|(session, on)| {
-                        seg("tab-uber", if on { "⚡ Ubermode on" } else { "⚡ Ubermode off" }, on)
+                        seg("tab-uber", if on { "⚡ Ubermode on" } else { "⚡ Ubermode off" }, on, None)
                             .when(on, |d| d.border_color(hex(crate::UBER)).text_color(hex(crate::UBER)))
                             .on_click(wire.listener(move |this, _, _, cx| this.toggle_uber(&session, cx)))
                     })),

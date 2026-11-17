@@ -347,6 +347,8 @@ impl ChatView {
                             .text_size(px(12.))
                             .font_family(UI_FONT)
                             .child(img(self.repo.join("app/assets/ui/key_items/assets/ui/key_items.png")).size(px(20.)))
+                            .relative()
+                            .children(crate::probe::mark("chat-key-items"))
                             .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Key Items").build(w, cx))
                             .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::KeyItems(None)))),
                     )

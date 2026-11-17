@@ -468,7 +468,7 @@ impl MenuView {
             },
         };
         // What can be done about a signal's source, as one row of icons: each says what it is when pointed
-        // at. The request or report above keeps the room that five labelled buttons took.
+        // at. The request or report above keeps the room that a column of labelled buttons took.
         let mut actions = div().relative().flex().flex_wrap().items_center().gap(px(8.));
         if let Some(m) = &s.member {
             body = body.child(
