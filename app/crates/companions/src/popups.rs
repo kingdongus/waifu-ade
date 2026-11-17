@@ -278,6 +278,8 @@ impl Main {
                                 this.toggle_uber(&uber_key, cx);
                             })),
                     )
+                    // Dismissing ends the session: a rule sets it apart from what comes before.
+                    .child(div().h(px(1.)).my(px(crate::tokens::space::XS)).bg(hex(EDGE)))
                     .child(
                         panels::button("sprite-menu-remove".into(), if busy { "Dismissing…".into() } else { format!("☢ Dismiss {name}") })
                             .text_color(hex(if remote || busy { DIM } else { crate::tokens::ERROR }))

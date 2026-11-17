@@ -450,6 +450,7 @@ impl RpgUi {
             .id(id.clone())
             .group(id.clone())
             .relative()
+            .children(crate::probe::mark(&id))
             .min_w_0()
             .min_h(px(44.))
             .flex_none()

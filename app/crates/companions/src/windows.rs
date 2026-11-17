@@ -376,6 +376,10 @@ impl Main {
         if let Content::Chat { member, .. } = &self.wins[i].content {
             let (k_tab, terminal) = (key.clone(), member.terminal.clone());
             let live = self.hub.read(cx).member_by_terminal(&member.terminal).map(Member::key);
+            title_bar = title_bar.child(
+                crate::ui::icon_only(button(format!("jump-{key}"), ""), crate::ui::ActionIcon::Locate, "Center the Hub on this waifu")
+                    .on_click(cx.listener(move |this, _, window, cx| this.jump_to_member(&terminal, window, cx))),
+            );
             if let Some(session) = live {
                 let on = self.settings.uber.contains(&session);
                 title_bar = title_bar.child(
@@ -393,10 +397,6 @@ impl Main {
                         .on_click(cx.listener(move |this, _, _, cx| this.toggle_uber(&session, cx))),
                 );
             }
-            title_bar = title_bar.child(
-                crate::ui::icon_only(button(format!("jump-{key}"), ""), crate::ui::ActionIcon::Locate, "Center the Hub on this waifu")
-                    .on_click(cx.listener(move |this, _, window, cx| this.jump_to_member(&terminal, window, cx))),
-            );
             title_bar = title_bar.child(
                 button(format!("tab-{key}"), "⧉")
                     .tooltip(|window, cx| gpui_component::tooltip::Tooltip::new("Open in a tab").build(window, cx))

@@ -387,24 +387,24 @@ impl HallView {
                             .child(
                                 crate::ui::icon_only(
                                     self.skin.button(
-                                        format!("hall-locate-{terminal}"),
-                                        "",
-                                        cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Locate(terminal.clone()))),
-                                    ),
-                                    crate::ui::ActionIcon::Locate,
-                                    "Locate on its island",
-                                )
-                                .flex_1(),
-                            )
-                            .child(
-                                crate::ui::icon_only(
-                                    self.skin.button(
                                         format!("hall-chat-{chat}"),
                                         "",
                                         cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Chat(chat.clone()))),
                                     ),
                                     crate::ui::ActionIcon::Chat,
                                     "Open chat",
+                                )
+                                .flex_1(),
+                            )
+                            .child(
+                                crate::ui::icon_only(
+                                    self.skin.button(
+                                        format!("hall-locate-{terminal}"),
+                                        "",
+                                        cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Locate(terminal.clone()))),
+                                    ),
+                                    crate::ui::ActionIcon::Locate,
+                                    "Locate on its island",
                                 )
                                 .flex_1(),
                             ),

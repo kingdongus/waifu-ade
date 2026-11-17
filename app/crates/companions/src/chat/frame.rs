@@ -335,10 +335,6 @@ impl ChatView {
                     .min_w_0()
                     .flex_none()
                     .child(
-                        crate::ui::icon_only(presentation::control("chat-rest", ""), crate::ui::ActionIcon::Rest, "Rest at the inn")
-                            .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Rest))),
-                    )
-                    .child(
                         presentation::control("chat-key-items", self.key_titles.len().to_string())
                             .role(gpui::Role::Button)
                             .aria_label(format!("{} Key Items", self.key_titles.len()))
@@ -378,6 +374,10 @@ impl ChatView {
                                 cx.notify();
                             }),
                         ),
+                    )
+                    .child(
+                        crate::ui::icon_only(presentation::control("chat-rest", ""), crate::ui::ActionIcon::Rest, "Rest at the inn")
+                            .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Rest))),
                     )
                     .child(div().flex_1())
                     .children(agent.as_deref().and_then(crate::ui::harness_badge)),

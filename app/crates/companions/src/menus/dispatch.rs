@@ -489,6 +489,7 @@ impl MenuView {
             );
             let go = Skin::Completion(self.page.theme(), Surface::Control);
             actions = actions
+                .child(self.icon_button("signal-chat", crate::ui::ActionIcon::Chat, "Open chat", go, Action::Chat(m.clone(), false), cx))
                 .child(self.icon_button(
                     "signal-terminal",
                     crate::ui::ActionIcon::Terminal,
@@ -497,7 +498,6 @@ impl MenuView {
                     Action::Chat(m.clone(), true),
                     cx,
                 ))
-                .child(self.icon_button("signal-chat", crate::ui::ActionIcon::Chat, "Open chat", go, Action::Chat(m.clone(), false), cx))
                 .child(self.icon_button(
                     "signal-locate",
                     crate::ui::ActionIcon::Locate,

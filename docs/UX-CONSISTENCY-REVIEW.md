@@ -35,7 +35,12 @@ The findings below describe the app before the work; this says what has been app
   left: explanations shown on every visit. Those are behind a small sign now (`ui::info`: the
   Hall's legend, what the Memories and the Beacon count), or gone where they said nothing needed
   (that settings are kept, where the Library's text comes from, the Quest Board's reminder).
-- **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and step 7.
+- **Step 7, a waifu's actions:** applied. One order in every view, each view showing what applies
+  there: Chat, Terminal, Locate; Key Items, Memories, Pinned; Rest, Ubermode; a window's own
+  controls; and Dismiss last and apart. What ends or removes something stands apart from its
+  neighbours (Delete on a Key Item, Reject or Delete on a memory, Dismiss in a waifu's menu). The
+  permission prompt keeps "Always allow" second, by the owner's choice.
+- **Not applied:** the short "UBER" and "AWAKE" badges and subtitles for place names.
 
 ## How this was done, and what it cannot say
 

@@ -198,8 +198,8 @@ CASES["hall-project"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "
 CASES["hall-scroll"] = dict(count=3, hall=101, args=["--panel", "leaderboard", "--window", "1440x960", "--scroll-at", "700,550,-700"], hall_scroll=True)
 CASES["hall-select"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "1440x960", "--steps", "3.1 click hall-rank-miso-open"], hall_detail=True, hall_expect='selected=Some("miso")')
 CASES["hall-detail-scroll"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "1440x960", "--scroll-at", "1180,650,-500"], window="panel:leaderboard")
-CASES["hall-chat"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "m i n a enter", "--press-later", "tab tab enter"], window="chat:tH0")
-CASES["hall-locate"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "m i n a enter", "--press-later", "tab enter"], window="windows=[]")
+CASES["hall-chat"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "m i n a enter", "--press-later", "tab enter"], window="chat:tH0")
+CASES["hall-locate"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "m i n a enter", "--press-later", "tab tab enter"], window="windows=[]")
 CASES["hall-quest"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--press", "j o s e p h enter", "--press-later", "tab enter"], window="quest:hall-3-0")
 CASES["hall-pages"] = dict(count=3, hall=101, args=["--panel", "leaderboard", "--press", "tab "*32+"enter"], hall_expect="shown=60")
 CASES["hall-live"] = dict(count=3, hall=10, hall_live=True, args=["--panel", "leaderboard", "--press", "m i s o enter"], seconds=8, hall_expect='selected=Some("miso")')
@@ -272,8 +272,9 @@ CASES["memories-global-search"] = dict(CASES["memories"],memories_multi=True,arg
 CASES["memories-detail"]["memory_ui"] = 'selected=Some(("atlantic-ocean", "fixture-0"))'
 CASES["memories-next"] = dict(CASES["memories-detail"], args=CASES["memories-detail"]["args"]+["--click-final","1080,664"],memory_ui='selected=Some(("atlantic-ocean", "fixture-1"))')
 CASES["memories-global-detail"] = dict(CASES["memories-global-search"],args=CASES["memories-global-search"]["args"]+["--click-final","600,380"],memory_ui='selected=Some(("boggi", "other-owner"))',memory_global=True)
-for name, x in [("approve",502),("reject",697),("edit",439)]:
-    CASES["memories-"+name] = dict(CASES["memories-detail"],args=CASES["memories-detail"]["args"]+["--click-final",f"{x},607"])
+# Clicked by name: Reject stands at the row's end, apart from the others.
+for name, button in [("approve","memory-approve"),("reject","memory-delete"),("edit","memory-edit")]:
+    CASES["memories-"+name] = dict(CASES["memories-detail"],args=CASES["memories-detail"]["args"]+["--steps",f"4.6 click {button}-*"])
     if name != "edit": CASES["memories-"+name]["memory_expect"] = "approved" if name=="approve" else "removed"
 CASES["memories-edit-save"] = dict(CASES["memories-edit"], args=CASES["memories-edit"]["args"]+["--click-tail", "140,530"], memory_expect="approved")
 CASES["memories-promote"] = dict(CASES["memories-actor"],args=CASES["memories-actor"]["args"]+["--click-later","600,430","--steps","4.6 click memory-promote-*"],memory_expect="draft",window="panel:key-items")
@@ -472,8 +473,8 @@ CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
 # A request too long to show whole offers no Allow: the click finds nothing, and no answer is written.
 CASES["ui-dispatch-partial"] = dict(CASES["ui-dispatch-request"],request_partial=True,args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-answer-terminal"],answer_expect="terminal",stdout_expect=["allow_offered=false"])
-# By keyboard, the answers come before the ways to the session: five tabs reach "Open originating terminal" (two reach Allow), and no answer is written on the way.
-CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
+# By keyboard, the answers come before the ways to the session: six tabs reach "Open terminal" (two reach Allow; Chat comes before it), and no answer is written on the way.
+CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
 
 # Spires are native Rust scenery, with episode-driven, best-effort ceremonies.
 for biome in ("forest", "cave", "crystal_cavern", "desert", "ancient_ruins", "cyberpunk_city", "volcano", "crypt",

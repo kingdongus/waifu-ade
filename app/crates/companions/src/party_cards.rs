@@ -225,7 +225,8 @@ pub fn card(
     div().id(SharedString::from(id)).relative().flex_none().w(px(width as f32)).h(px(448.)).child(content)
 }
 
-pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str) -> Div {
+/// `place`: where she works, shown in place of her sub-agents' counts (the card has room for one line).
+pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str, place: Option<String>) -> Div {
     let (label, _) = status(m);
     div()
         .w_full()
@@ -250,16 +251,15 @@ pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str) -> D
                 .text_size(px(crate::tokens::text::EMPHASIS))
                 .line_height(px(18.))
                 .text_center()
-                .child(
+                .child({
+                    let said = place.clone().unwrap_or_else(|| counts_spoken(row));
                     div()
                         .id(SharedString::from(format!("{id}-sub-agents")))
-                        .aria_label(counts_spoken(row))
-                        .tooltip({
-                            let said = counts_spoken(row);
-                            move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx)
-                        })
-                        .child(counts(row)),
-                ),
+                        .aria_label(said.clone())
+                        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx))
+                        .truncate()
+                        .child(place.unwrap_or_else(|| counts(row)))
+                }),
         )
 }
 impl Main {
@@ -271,14 +271,14 @@ impl Main {
         let plate = self.roster.characters.get(&m.character).map_or(hex(0xe3d7a3), |c| crate::ui::parse_hex(&c.plate));
         let id = format!("{scope}-{}", m.key());
         let row = self.child_row(m);
-        let mut body = live_body(&self.repo, m, row, &id);
-        if scope == "beacon" {
-            body = body.child(div().text_size(px(crate::tokens::text::BODY)).child(format!(
+        let place = (scope == "beacon").then(|| {
+            format!(
                 "{} · {}",
                 companion_hub::world::basename(&m.project),
                 companion_hub::world::worktree_label(companion_hub::world::basename(&m.worktree))
-            )));
-        }
+            )
+        });
+        let mut body = live_body(&self.repo, m, row, &id, place);
         let memory_member = m.clone();
         body = body.child(
             crate::panels::button(format!("{id}-memories"), "Memories".into())

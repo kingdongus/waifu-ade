@@ -464,16 +464,17 @@ impl MemoryView {
                     .on_click(cx.listener(move |_, _, _, cx| cx.emit(OpenSource(source.clone())))),
             );
         }
-        actions = actions.child(
-            button(format!("memory-delete-{}", m.id), if m.status == "proposed" { "Reject".into() } else { "Delete".into() }).on_click(
-                cx.listener(move |v, _, _, cx| match memories::delete(&v.home, &remove) {
+        // Rejecting or deleting stands apart from the rest, at the row's end.
+        actions = actions.child(div().flex_1()).child(
+            button(format!("memory-delete-{}", m.id), if m.status == "proposed" { "Reject".into() } else { "Delete".into() })
+                .text_color(hex(crate::tokens::ERROR))
+                .on_click(cx.listener(move |v, _, _, cx| match memories::delete(&v.home, &remove) {
                     Ok(()) => v.reload(cx),
                     Err(e) => {
                         v.error = Some(e);
                         cx.notify();
                     }
-                }),
-            ),
+                })),
         );
         actions
     }

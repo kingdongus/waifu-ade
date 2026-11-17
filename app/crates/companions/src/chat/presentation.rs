@@ -270,6 +270,10 @@ impl ChatView {
             .items_center()
             .flex_none()
             .child(
+                crate::ui::icon_only(control("chat-jump", ""), crate::ui::ActionIcon::Locate, "Locate on its island")
+                    .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Jump))),
+            )
+            .child(
                 control("chat-uber", "")
                     .aria_label(if self.uber { "Ubermode on · click to turn off" } else { "Ubermode off · click to turn on" })
                     .size(px(34.))
@@ -299,10 +303,6 @@ impl ChatView {
                         }
                     }))
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Uber))),
-            )
-            .child(
-                crate::ui::icon_only(control("chat-jump", ""), crate::ui::ActionIcon::Locate, "Locate on its island")
-                    .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Jump))),
             )
             .child(
                 control("chat-detach", "⧉")
