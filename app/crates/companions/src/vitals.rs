@@ -38,8 +38,9 @@ pub fn meters(repo: &Path, record: Option<&Vitals>, compact: bool, key: &str) ->
     } else {
         "Mana: context capacity not yet reported.".into()
     };
-    let (count, side, text) = if compact { (5, 13., 11.) } else { (10, 18., 11.) };
-    let bar = count as f32 * side + (count - 1) as f32 * 3.;
+    let (count, side, text) = if compact { (5, 13., crate::tokens::text::CAPTION) } else { (10, 18., crate::tokens::text::CAPTION) };
+    // As wide as the row of hearts above it.
+    let bar = count as f32 * side + (count - 1) as f32 * crate::tokens::space::XS;
     let label_width = if compact { 20. } else { 24. };
     let label = |s: String, color| div().flex_none().w(px(label_width)).text_size(px(text)).text_color(hex(color)).child(s);
     let mut hearts = div()

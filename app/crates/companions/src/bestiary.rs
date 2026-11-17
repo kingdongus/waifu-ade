@@ -396,15 +396,15 @@ impl Main {
                     })),
             );
         }
-        let grid_space = if narrow { width } else { width - 180. - detail_width - 36. };
+        let grid_space = if narrow { width } else { width - 180. - detail_width - 2. * crate::tokens::space::L };
         let columns = if narrow {
-            ((grid_space + 12.) / 172.).floor().max(1.)
+            ((grid_space + crate::tokens::space::M) / 172.).floor().max(1.)
         } else if grid_space >= 504. {
             3.
         } else {
             2.
         };
-        let card_w = ((grid_space - (columns - 1.) * 12.) / columns).clamp(120., 210.);
+        let card_w = ((grid_space - (columns - 1.) * crate::tokens::space::M) / columns).clamp(120., 210.);
         let mut grid = div()
             .id("bestiary-grid")
             .track_scroll(&self.bestiary.scroll)

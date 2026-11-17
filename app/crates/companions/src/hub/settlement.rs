@@ -621,7 +621,7 @@ impl HubView {
                 .flex()
                 .justify_center()
                 .items_center()
-                .gap(px(crate::tokens::space::XS))
+                .gap(px(4.))
                 .when(show_label, |d| {
                     d.child(
                         div()
@@ -634,20 +634,13 @@ impl HubView {
                             .text_size(px((13.0 * s).clamp(11.0, 16.0) as f32))
                             .text_color(hex(GOLD))
                             .when(target == Target::Rootmind, |d| {
-                                d.flex().items_center().gap(px(crate::tokens::space::S)).child(crate::memories::icon(&self.repo, 20))
+                                d.flex().items_center().gap(px(6.)).child(crate::memories::icon(&self.repo, 20))
                             })
                             .child(title),
                     )
                 })
                 .children(badge.map(|n| {
-                    div()
-                        .px(px(5.))
-                        .py(px(1.))
-                        .rounded_full()
-                        .bg(hex(GOLD))
-                        .text_color(hex(BG))
-                        .text_size(px(crate::tokens::text::CAPTION))
-                        .child(n.to_string())
+                    div().px(px(5.)).py(px(1.)).rounded_full().bg(hex(GOLD)).text_color(hex(BG)).text_size(px(11.)).child(n.to_string())
                 }))
                 .into_any_element()
         });

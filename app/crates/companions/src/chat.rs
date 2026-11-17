@@ -638,7 +638,7 @@ impl ChatView {
     fn layout(&mut self, cx: &App, list_w: f64, indicator: Option<&Indicator>) -> (Rc<Vec<Row>>, Metrics) {
         let (character, ..) = self.term_info(cx);
         let _ = character;
-        let (family, size, ligatures) = (UI_FONT.to_string(), 16.0_f64, true);
+        let (family, size, ligatures) = (UI_FONT.to_string(), crate::tokens::text::READING as f64, true);
         let key = format!(
             "{}|{}|{}|{}|{list_w:.0}|{family}|{size}|{}|{:?}",
             self.items.len(),

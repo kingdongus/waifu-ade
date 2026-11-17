@@ -1,6 +1,10 @@
 //! The few values the interface is built from: its fonts, its type sizes, its spaces and the colours
 //! that carry a meaning. A view names one of these; a number or a family name written at a call
 //! site is a value nobody chose.
+//!
+//! The Hub's own drawing (`hub/`) keeps its values: it is measured, not themed. The type and spacing
+//! entries of `assets/ui/design_tokens.json` belong to the art it came with and are not read; its
+//! colours are (`rpg::color`).
 
 /// The font of running text and controls.
 pub const UI_FONT: &str = "Helvetica Neue";
@@ -9,8 +13,8 @@ pub const HEADING_FONT: &str = "Georgia";
 /// The font of code, paths and anything read character by character.
 pub const MONO: &str = "Menlo";
 
-/// Something failed or cannot be done.
-pub const ERROR: u32 = 0xff8b83;
+/// Something failed or cannot be done: the red of the status "Error".
+pub const ERROR: u32 = companion_hub::world::ERROR_COLOR;
 
 /// Type sizes, in px.
 pub mod text {

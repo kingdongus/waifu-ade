@@ -268,7 +268,7 @@ impl ChatView {
                             .flex_wrap()
                             .gap(px(crate::tokens::space::S))
                             .items_center()
-                            .child(div().text_size(px(if narrow { 17. } else { 19. })).text_color(hex(0xe9e6f0)).child(ch.name.clone()))
+                            .child(div().text_size(px(crate::tokens::text::SECTION)).text_color(hex(0xe9e6f0)).child(ch.name.clone()))
                             .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(0x91d3af)).child(status)),
                     )
                     .child(

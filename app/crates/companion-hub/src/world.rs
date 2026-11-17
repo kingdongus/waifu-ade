@@ -402,6 +402,9 @@ pub fn reserve_origins_with_growth(mut layout: Layout, sanctuary: f64, bounds: &
     layout
 }
 
+/// The red of an error, for a status and for anything else that failed.
+pub const ERROR_COLOR: u32 = 0xff8b83;
+
 /// What a waifu is doing, in the one set of words, signs and colours every view uses for it: the
 /// Hub's pills, the party cards, the chat's header and the counts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -467,7 +470,7 @@ impl Status {
             Self::NeedsYou => 0xd9bd7a,
             Self::NewReply => 0x8fe3b8,
             Self::Working => 0xeee5d3,
-            Self::Error => 0xff8b83,
+            Self::Error => ERROR_COLOR,
             Self::Waiting | Self::Finished | Self::Resting | Self::Unknown => 0xaaa999,
         }
     }

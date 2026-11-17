@@ -369,7 +369,7 @@ impl HubView {
                     .p(px(14.))
                     .flex()
                     .items_center()
-                    .gap(px(crate::tokens::space::S))
+                    .gap(px(10.))
                     .child(div().relative().w(px(40.)).h(px(40.)).flex_shrink_0().child(icon))
                     .child(
                         div()
@@ -378,9 +378,9 @@ impl HubView {
                             .flex()
                             .flex_col()
                             .text_color(hex(0xf0dfc2))
-                            .child(div().text_size(px(crate::tokens::text::EMPHASIS)).child("UBER"))
-                            .child(div().text_size(px(crate::tokens::text::CAPTION)).child(status))
-                            .child(div().text_size(px(crate::tokens::text::BODY)).child(label)),
+                            .child(div().text_size(px(15.)).child("UBER"))
+                            .child(div().text_size(px(11.)).child(status))
+                            .child(div().text_size(px(12.)).child(label)),
                     ),
             )
             .on_click(cx.listener(|h, _, window, cx| {

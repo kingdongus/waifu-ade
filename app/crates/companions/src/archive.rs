@@ -27,7 +27,6 @@ const BG: u32 = 0x101415;
 const SIDE_BG: u32 = 0x0d1010;
 const PROMPT_BG: u32 = 0x1f2526;
 const CODE_BG: u32 = 0x0b0e0e;
-const FAILED: u32 = crate::tokens::ERROR;
 
 pub(crate) struct ArchiveView {
     roots: Roots,
@@ -687,7 +686,9 @@ impl ArchiveView {
                             })
                             .child(div().flex_none().child(if open { "▾" } else { "▸" }))
                             .child(transcripts::tools_summary(calls))
-                            .children((failed > 0).then(|| div().text_color(hex(FAILED)).child(format!("· {failed} failed")))),
+                            .children(
+                                (failed > 0).then(|| div().text_color(hex(crate::tokens::ERROR)).child(format!("· {failed} failed"))),
+                            ),
                     );
                     if open {
                         for c in calls {
@@ -704,7 +705,7 @@ impl ArchiveView {
                                             .child(
                                                 div()
                                                     .flex_none()
-                                                    .text_color(hex(if c.failed { FAILED } else { GOLD }))
+                                                    .text_color(hex(if c.failed { crate::tokens::ERROR } else { GOLD }))
                                                     .child(c.name.clone()),
                                             )
                                             .child(

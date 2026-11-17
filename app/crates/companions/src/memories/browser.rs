@@ -123,7 +123,7 @@ impl MemoryView {
                     .child(
                         div()
                             .font_family(crate::tokens::HEADING_FONT)
-                            .text_size(px(if self.width < 760. { 19. } else { 23. }))
+                            .text_size(px(if self.width < 760. { crate::tokens::text::SECTION } else { crate::tokens::text::PANEL }))
                             .text_color(hex(GOLD))
                             .child(self.actor_name(id)),
                     )
@@ -248,11 +248,11 @@ impl MemoryView {
                     .p(px(if narrow { 12. } else { 24. }))
                     .flex()
                     .flex_col()
-                    .gap(px(if narrow { 10. } else { 16. }))
+                    .gap(px(if narrow { crate::tokens::space::S } else { crate::tokens::space::L }))
                     .child(
                         div()
                             .font_family(crate::tokens::HEADING_FONT)
-                            .text_size(px(if narrow { 24. } else { 28. }))
+                            .text_size(px(crate::tokens::text::PANEL))
                             .text_color(hex(GOLD))
                             .child(heading(&m)),
                     )

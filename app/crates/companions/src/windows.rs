@@ -382,7 +382,7 @@ impl Main {
                     .min_w_0()
                     .whitespace_nowrap()
                     .overflow_hidden()
-                    .text_size(px(if rpg_window { if bx.w < 500. { 20. } else { 26. } } else { 13. }))
+                    .text_size(px(if rpg_window { crate::tokens::text::PANEL } else { crate::tokens::text::EMPHASIS }))
                     .when(rpg_window, |d| d.font_family(crate::tokens::HEADING_FONT))
                     .text_color(plate)
                     .child(title),

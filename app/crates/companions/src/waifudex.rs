@@ -250,9 +250,10 @@ impl Main {
                 ),
             );
         }
+        let gap = crate::tokens::space::L as f64;
         let available = (list_w - 16.).max(180.);
-        let columns = ((available + 16.) / 276.).floor().max(1.);
-        let width = ((available - (columns - 1.) * 16.) / columns).min(340.) as f32;
+        let columns = ((available + gap) / 276.).floor().max(1.);
+        let width = ((available - (columns - 1.) * gap) / columns).min(340.) as f32;
         let mut grid = div().w_full().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
         for id in &ids {
             let c = self.roster.characters[id].clone();

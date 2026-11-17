@@ -179,10 +179,13 @@ pub(crate) fn primary_button(id: String, label: String) -> Stateful<Div> {
 fn button_styled(id: String, label: String, primary: bool) -> Stateful<Div> {
     let skin = crate::rpg::RpgUi::shared();
     let group = SharedString::from(id.clone());
+    // A check clicks a button by its id, wherever the layout has put it.
+    let mark = crate::probe::mark(&id);
     div()
         .id(SharedString::from(id))
         .group(group.clone())
         .relative()
+        .children(mark)
         .flex_none()
         .px(px(12.))
         .py(px(9.))

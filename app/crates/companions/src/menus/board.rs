@@ -53,7 +53,7 @@ impl MenuView {
         }
         let content_w = self.width - if self.width >= 900. { 240. } else { 0. };
         let columns = if content_w >= 660. { 2 } else { 1 };
-        let w = (content_w - 24. - 16. * (columns - 1) as f32) / columns as f32;
+        let w = (content_w - 24. - crate::tokens::space::L * (columns - 1) as f32) / columns as f32;
         for chunk in quests.chunks(columns) {
             let mut row = div().flex().flex_none().gap(px(crate::tokens::space::L));
             for q in chunk {

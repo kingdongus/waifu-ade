@@ -20,8 +20,9 @@ The findings below describe the app before the work; this says what has been app
 - **Step 4, tokens:** applied to type, fonts, gaps and the error colour
   (`app/crates/companions/src/tokens.rs`). Text has seven sizes (11, 12, 14, 16 for a chat's
   messages, 18, 22, and 30 for one large figure) where it had fifteen; gaps are 4, 8, 12 or 16;
-  fonts and the error red are named. Paddings and control heights are left to step 5, which
-  replaces the hand-made controls they belong to.
+  fonts and the error red are named. Left as they were: the Hub's own drawing (`hub/`), which is
+  measured against the commit before; sizes computed from a window's scale; and paddings and
+  control heights, which step 5 takes with the hand-made controls they belong to.
 - **Not applied yet:** the short "UBER" and "AWAKE" badges, subtitles for place names, and steps
   5 to 7.
 

@@ -193,7 +193,7 @@ impl Main {
             .flex_none()
             .flex()
             .flex_wrap()
-            .gap(px(if detail { 24. } else { 10. }))
+            .gap(px(if detail { crate::tokens::space::L } else { crate::tokens::space::S }))
             .child(one("impact", q.impact.as_ref()))
             .child(one("effort", q.effort.as_ref()))
     }

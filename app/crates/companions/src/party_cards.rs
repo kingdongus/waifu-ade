@@ -42,6 +42,18 @@ pub fn counts(row: Option<&ChildRow>) -> String {
         _ => "Sub-agents: —".into(),
     }
 }
+/// The same in words, for a pointer that rests on the line and for a screen reader.
+pub fn counts_spoken(row: Option<&ChildRow>) -> String {
+    use companion_hub::world::Status;
+    match row {
+        Some(r) if r.available || !r.children.is_empty() => {
+            let running = r.children.iter().filter(|c| c.state == "running").count();
+            let done = r.children.iter().filter(|c| c.state == "done").count();
+            format!("Sub-agents: {}, {}", Status::Working.count(running), Status::Finished.count(done))
+        }
+        _ => "Sub-agents: not reported".into(),
+    }
+}
 /// The shell is shared with historical character galleries; callers supply their
 /// actual stats/actions, never invented session state for a historical character.
 #[allow(clippy::too_many_arguments)]
@@ -238,7 +250,16 @@ pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str) -> D
                 .text_size(px(crate::tokens::text::EMPHASIS))
                 .line_height(px(18.))
                 .text_center()
-                .child(counts(row)),
+                .child(
+                    div()
+                        .id(SharedString::from(format!("{id}-sub-agents")))
+                        .aria_label(counts_spoken(row))
+                        .tooltip({
+                            let said = counts_spoken(row);
+                            move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx)
+                        })
+                        .child(counts(row)),
+                ),
         )
 }
 impl Main {

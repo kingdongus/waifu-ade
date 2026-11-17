@@ -298,7 +298,7 @@ impl JournalView {
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(px(if compact { 6. } else { 8. }))
+                    .gap(px(crate::tokens::space::S))
                     .child(
                         div()
                             .flex()
@@ -362,8 +362,15 @@ impl Render for JournalView {
         }
         let (rail, columns) = companion_hub::rpg_ui::layout(self.width);
         let compact = self.width < 420.;
-        let mut summary =
-            div().flex_none().flex().flex_wrap().gap_x(px(16.)).gap_y(px(6.)).pb(px(10.)).border_b_1().border_color(color("goldShadow"));
+        let mut summary = div()
+            .flex_none()
+            .flex()
+            .flex_wrap()
+            .gap_x(px(crate::tokens::space::L))
+            .gap_y(px(crate::tokens::space::S))
+            .pb(px(10.))
+            .border_b_1()
+            .border_color(color("goldShadow"));
         for (state, label) in QUEST_STATES {
             let count = self.quests.iter().filter(|q| q.state == state).count();
             let key = if state == "active" { "working" } else { state };
@@ -517,7 +524,7 @@ impl Render for JournalView {
             );
         }
         let list_width = self.width - if rail { 236. } else { 0. };
-        let card_width = ((list_width - (columns - 1) as f32 * 12.) / columns as f32).floor();
+        let card_width = ((list_width - (columns - 1) as f32 * crate::tokens::space::M) / columns as f32).floor();
         let mut list = div()
             .id("journal-quest-list")
             .role(Role::List)
