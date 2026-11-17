@@ -1,0 +1,293 @@
+//! What Main does when a menu page asks for something, and how it hands a page its data.
+use super::{Action, Data, DebugAction, Page, workshop};
+use companion_hub::world::{Member, basename};
+use gpui::{AnyElement, Context, Window, prelude::*};
+use std::rc::Rc;
+use workshop::{apply_additive_toggle, set_worktree_base};
+
+impl crate::Main {
+    pub(crate) fn completion_panel(&mut self, kind: crate::panels::PanelKind, width: f64, cx: &mut Context<Self>) -> AnyElement {
+        let page = kind.menu().expect("completion route");
+        let mut warnings = Vec::new();
+        if let Some(why) = &self.core.read(cx).down {
+            warnings.push(format!("Reconnecting. Saved information may be out of date. {why}"));
+        }
+        if page == Page::Dispatch {
+            warnings
+                .extend(self.inbox.error.as_ref().map(|e| format!("Could not refresh signals; showing the last available entries. {e}")));
+        }
+        if page == Page::Board {
+            warnings.extend([self.board_error.clone(), self.observe_error.clone()].into_iter().flatten());
+        }
+        if page == Page::Workshop {
+            warnings.extend(self.settings_error.as_ref().map(|e| format!("Settings could not be read; changes will not be saved: {e}")));
+        }
+        if page == Page::Workshop {
+            warnings.extend(self.notices.get("settings-save").cloned());
+            warnings.extend(self.notices.get("worktree-base").cloned());
+        }
+        let data = Data {
+            quests: self.quests(),
+            members: Rc::new(self.hub_members.clone()),
+            notices: self.inbox.notices.clone(),
+            reviews: self.inbox.reviews.clone(),
+            settings: self.settings.clone(),
+            children: self.snapshot.as_ref().and_then(|s| s.children.clone()).unwrap_or_default(),
+            busy: self.busy.clone(),
+            requests: self.hub.read(cx).pending_requests().clone(),
+            biomes: self.hub.read(cx).catalogue().biomes.iter().map(|b| (b.id.clone(), b.name.clone())).collect(),
+            debug_islands: if page == Page::Workshop { self.hub.read(cx).debug_islands().to_vec() } else { vec![] },
+            warnings,
+            ready: self.core.read(cx).down.is_none() && (page != Page::Board || self.board.is_some() || self.snapshot.is_some()),
+        };
+        let view = self.menus[&page].clone();
+        view.update(cx, |v, cx| v.set_data(data, width as f32, cx));
+        view.cached(gpui::StyleRefinement::default().size_full()).into_any_element()
+    }
+    pub(crate) fn menu_action(&mut self, page: Page, action: &Action, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::panels::PanelKind;
+        let kind = match page {
+            Page::Board => PanelKind::QuestBoard,
+            Page::Dispatch => PanelKind::NeedsYou,
+            Page::Library => PanelKind::Library,
+            Page::Workshop => PanelKind::Settings,
+        };
+        let valid = |m: &Member, this: &Self, cx: &Context<Self>| {
+            this.hub.read(cx).member_by_terminal(&m.terminal).is_some_and(|live| live.spawn == m.spawn)
+        };
+        match action {
+            Action::Close => self.close(&format!("panel-{}", kind.id()), cx),
+            Action::Quest(id) => self.open_quest(id, window, cx),
+            Action::Journal | Action::Projects => {
+                let target = if matches!(action, Action::Journal) { PanelKind::Quests } else { PanelKind::Projects };
+                if self.panel_open(target) {
+                    self.raise(&format!("panel-{}", target.id()));
+                } else {
+                    self.toggle_panel(target, cx);
+                }
+            }
+            Action::Chat(member, terminal) => {
+                if valid(member, self, cx) {
+                    self.open_member(member.clone(), window, cx);
+                    if *terminal && let Some(chat) = self.chat(&member.terminal) {
+                        chat.update(cx, |v, cx| v.set_terminal(true, cx));
+                    }
+                } else {
+                    self.toasts.push((
+                        "Session ended".into(),
+                        "This waifu is no longer running. Refresh the inbox to choose another session.".into(),
+                    ));
+                }
+            }
+            Action::Rest(member) => {
+                if valid(member, self, cx) {
+                    self.open_inn(member.clone(), window, cx);
+                }
+            }
+            Action::DismissMember(member) => {
+                if valid(member, self, cx) {
+                    self.dismiss(member, cx);
+                }
+            }
+            Action::Notice(n) => self.open_notice(n, window, cx),
+            Action::Dismiss(id) => self.mark_notices(companion_state::inbox::Which::Id(id.clone()), "dismissed", cx),
+            Action::Review(notice, approve) => {
+                match companion_state::reviews::decide(&self.app_home, notice, *approve) {
+                    Ok(done) => {
+                        self.toasts.push((if *approve { "Approved" } else { "Rejected" }.into(), done));
+                        // Decided: every notice about it goes, and the panels that show it read again.
+                        self.mark_notices(companion_state::inbox::Which::Key(notice.key.clone()), "dismissed", cx);
+                        self.memories.update(cx, |v, cx| v.reload(cx));
+                    }
+                    Err(why) => {
+                        self.toasts.push(("Could not decide".into(), why));
+                        self.refresh_inbox(true, cx);
+                    }
+                }
+                cx.notify();
+            }
+            Action::Link(url) => crate::open_link(url, cx),
+            Action::Locate(member) => {
+                if valid(member, self, cx) {
+                    self.close(&format!("panel-{}", kind.id()), cx);
+                    self.jump_to_member(&member.terminal, window, cx);
+                }
+            }
+            Action::Highlight(member) => {
+                let key = member.as_ref().filter(|m| valid(m, self, cx)).map(Member::key);
+                self.hub.update(cx, |h, cx| h.highlight_member(key, cx));
+            }
+            Action::Toggle(key, on) => {
+                if apply_additive_toggle(&mut self.settings, key, *on) {
+                    self.apply_settings(cx);
+                    return;
+                }
+                match *key {
+                    "lighting" => self.settings.lighting.enabled = *on,
+                    "ambient-only" => self.settings.lighting.ambient_only = *on,
+                    "lighting-frozen" => self.settings.lighting.frozen = *on,
+                    "lighting-debug" => self.settings.lighting.debug = *on,
+                    "lighting-test" => self.settings.lighting.test_light = *on,
+                    "reduced-motion" => self.settings.reduced_motion = *on,
+                    "particles" => self.settings.particles = *on,
+                    "pause-unfocused" => self.settings.pause_unfocused = *on,
+                    "ambient-life" => self.settings.ambient_life = *on,
+                    "idle-illumination" => self.settings.idle_illumination = *on,
+                    "resonance-flow" => self.settings.resonance_flow = *on,
+                    "sky-cycles" => self.settings.sky_cycles = *on,
+                    "weather" => self.settings.weather = *on,
+                    "lifecycle-effects" => self.settings.lifecycle_effects = *on,
+                    "background-depth" => self.settings.background_depth = *on,
+                    "atmospheric-veils" => self.settings.atmospheric_veils = *on,
+                    "static-background" => self.settings.static_background = *on,
+                    "combat-visuals" => self.settings.combat_visuals = *on,
+                    "auto-verify-memories" => self.settings.auto_verify_memories = *on,
+                    _ => return,
+                }
+                self.apply_settings(cx);
+            }
+            Action::RosterEnabled(id, enabled) => {
+                if !self.roster.characters.contains_key(id) {
+                    return;
+                }
+                if *enabled {
+                    self.settings.disabled_characters.remove(id);
+                } else {
+                    self.settings.disabled_characters.insert(id.clone());
+                }
+                self.apply_settings(cx);
+            }
+            Action::CharacterHarness(id, key, value) => {
+                if !self.roster.characters.contains_key(id) {
+                    return;
+                }
+                if key == "harness" {
+                    if value.is_empty() {
+                        self.settings.character_harnesses.remove(id);
+                    } else if ["claude", "codex", "opencode"].contains(&value.as_str()) {
+                        let pref = self.settings.character_harnesses.entry(id.clone()).or_default();
+                        if pref.harness != *value {
+                            pref.harness = value.clone();
+                            pref.model.clear();
+                            pref.efforts.clear();
+                        }
+                    } else {
+                        return;
+                    }
+                } else if let Some(pref) = self.settings.character_harnesses.get_mut(id) {
+                    if key == "model" {
+                        pref.model = value.clone();
+                        pref.efforts.entry(value.clone()).or_default();
+                    } else if let Some(model) = key.strip_prefix("effort:") {
+                        pref.efforts.insert(model.into(), value.clone());
+                    }
+                }
+                self.apply_settings(cx);
+            }
+            Action::Harness(id, key, value) => {
+                if !["claude", "codex", "opencode"].contains(&id.as_str()) {
+                    return;
+                }
+                let pref = self.settings.harnesses.entry(id.clone()).or_default();
+                if key == "enabled" {
+                    pref.enabled = value == "true";
+                } else if key == "model" {
+                    pref.model = value.clone();
+                    pref.efforts.entry(value.clone()).or_default();
+                } else if let Some(model) = key.strip_prefix("effort:") {
+                    pref.efforts.insert(model.into(), value.clone());
+                }
+                self.apply_settings(cx);
+            }
+            Action::IslandGrowth(value) => {
+                self.settings.island_growth = (*value).clamp(50, 300);
+                self.apply_settings(cx);
+            }
+            Action::WeatherDuration(value) => {
+                self.settings.weather_cycle_minutes = (*value).clamp(3, 60);
+                self.apply_settings(cx);
+            }
+            Action::SkyDuration(value) => {
+                self.settings.sky_cycle_minutes = (*value).clamp(3, 60);
+                self.apply_settings(cx);
+            }
+            Action::WeatherFrequency(value) => {
+                self.settings.weather_frequency = (*value).min(100);
+                self.apply_settings(cx);
+            }
+            Action::ResetProgress => {
+                match companion_state::metaprogression::reset(&self.app_home, crate::chat::now_ms()) {
+                    Ok(()) => self.toasts.push(("Back to zero".into(), "Bestiary defeat counts have been reset.".into())),
+                    Err(e) => self.toasts.push(("Could not reset metaprogression".into(), e)),
+                }
+                cx.notify();
+            }
+            Action::Reseed(project) => {
+                let result = self.hub.update(cx, |hub, cx| hub.reseed_island(project, cx));
+                match result {
+                    Ok(()) => self.toasts.push((
+                        "Island re-seeded".into(),
+                        format!("{} has a new landscape. Waifus and sessions are unchanged.", basename(project)),
+                    )),
+                    Err(e) => self.toasts.push(("Could not re-seed island".into(), e.to_string())),
+                }
+            }
+            Action::WeatherIntensity(value) => {
+                self.settings.weather_intensity = (*value).min(100);
+                self.apply_settings(cx);
+            }
+            Action::Density(density) => {
+                self.settings.particle_density = (*density).clamp(10, 400);
+                self.apply_settings(cx);
+            }
+            Action::LightingPreset(preset) => {
+                self.settings.lighting.preset = preset.clone();
+                self.settings.lighting.system_clock = false;
+                self.settings.lighting.normalize();
+                self.apply_settings(cx);
+            }
+            Action::LightingValue(key, value) => {
+                let light = &mut self.settings.lighting;
+                match *key {
+                    "brightness" => light.brightness = *value,
+                    "resolution" => light.resolution = *value,
+                    "max_lights" => light.max_lights = *value,
+                    "test_intensity" => light.test_intensity = *value,
+                    "test_radius" => light.test_radius = *value,
+                    _ => {}
+                }
+                light.normalize();
+                self.apply_settings(cx);
+            }
+            Action::Debug(action) => {
+                let action = action.clone();
+                self.hub.update(cx, |hub, cx| match action {
+                    DebugAction::Add => {
+                        hub.add_debug_island(cx);
+                    }
+                    DebugAction::Clear => hub.clear_debug_islands(cx),
+                    DebugAction::Remove(id) => hub.remove_debug_island(id, cx),
+                    DebugAction::Locate(id) => hub.locate_debug_island(id, cx),
+                    DebugAction::Change(id, change) => hub.change_debug_island(id, change, cx),
+                });
+                cx.notify();
+            }
+            Action::WorktreeBase(project, base) => match set_worktree_base(&mut self.settings, project.as_deref(), base) {
+                Ok(()) => {
+                    self.notices.remove("worktree-base");
+                    self.apply_settings(cx);
+                }
+                Err(e) => {
+                    self.notices.insert("worktree-base".into(), e);
+                }
+            },
+            Action::Biome(project, biome) => {
+                if self.hub.read(cx).catalogue().biomes.iter().any(|b| &b.id == biome) {
+                    self.settings.biomes.insert(project.clone(), biome.clone());
+                    self.apply_settings(cx);
+                }
+            }
+        }
+        cx.notify();
+    }
+}
