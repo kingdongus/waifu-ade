@@ -53,6 +53,8 @@ pub enum Action {
     Dismiss(String),
     /// The user's decision on what a notice submits for review: approve it, or reject it.
     Review(Notice, bool),
+    /// Clears several reports at once, each as it was listed (its id and `updated`).
+    DismissSeen(Vec<(String, u64)>),
     /// An answer to a session's permission request, given in the Dispatch Hall: the request's id and
     /// `allow`, `always`, `deny` or `terminal`.
     Answer(Member, String, &'static str),
@@ -154,6 +156,8 @@ pub struct MenuView {
     width: f32,
     scroll: ScrollHandle,
     details_scroll: ScrollHandle,
+    /// The pending redraw that moves the signals' ages on.
+    age_tick: Option<gpui::Task<()>>,
     focus: FocusHandle,
     launcher: Option<FocusHandle>,
     focus_on_open: bool,
@@ -245,6 +249,7 @@ impl MenuView {
             width: 900.,
             scroll: ScrollHandle::new(),
             details_scroll: ScrollHandle::new(),
+            age_tick: None,
             focus: cx.focus_handle(),
             launcher: None,
             focus_on_open: false,

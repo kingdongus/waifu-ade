@@ -127,6 +127,11 @@ impl Main {
                 n.state = state.into();
             }
             self.inbox.notices = Rc::new(list);
+        } else if let Which::Seen(seen) = &which {
+            let cleared = |n: &Notice| n.review().is_none() && seen.iter().any(|(id, updated)| id == &n.id && n.updated <= *updated);
+            let (gone, kept): (Vec<_>, Vec<_>) = self.inbox.notices.iter().cloned().partition(cleared);
+            self.inbox.gone.extend(gone.into_iter().map(|n| n.id));
+            self.inbox.notices = Rc::new(kept);
         } else if let Which::Key(key) = &which {
             let mut list = (*self.inbox.notices).clone();
             self.inbox.gone.extend(list.iter().filter(|n| &n.key == key).map(|n| n.id.clone()));

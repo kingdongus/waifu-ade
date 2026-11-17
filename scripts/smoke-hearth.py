@@ -993,7 +993,7 @@ def run(name, spec, output, binary=None):
             status = root / "state/status"; status.mkdir()
             (status / "tH0.json").write_text(json.dumps(dict(status="done",ts=round(time.time()*1000),spawn="hearth-smoke")))
         if spec.get("updates"):
-            # Reports in the inbox, as `waifu notify` stores them: one from each age the rows tell apart.
+            # Reports in the inbox, as `waifu notify` stores them (the table of src/inbox.ts `SCHEMA`): one from each age the rows tell apart.
             import sqlite3
             (root / "state/inbox").mkdir(parents=True, exist_ok=True)
             db = sqlite3.connect(root / "state/inbox/inbox.sqlite")
@@ -1502,7 +1502,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 for key,value in spec["lighting_saved"].items(): assert saved.get(key) == value,(name,key,saved)
             if "updates_left" in spec:
                 import sqlite3
-                left = sqlite3.connect(root / "state/inbox/inbox.sqlite").execute("SELECT COUNT(*) FROM notices WHERE state!='dismissed'").fetchone()[0]
+                db = sqlite3.connect(root / "state/inbox/inbox.sqlite")
+                left = db.execute("SELECT COUNT(*) FROM notices WHERE state!='dismissed'").fetchone()[0]; db.close()
                 assert left == spec["updates_left"], (name, left)
             if spec.get("pending_input"):
                 assert json.loads((root / "state/asks/tH0.json").read_text())["id"] == "ui-request", "Opening Dispatch must not answer an approval"

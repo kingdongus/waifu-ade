@@ -92,6 +92,7 @@ impl crate::Main {
                 }
             }
             Action::Notice(n) => self.open_notice(n, window, cx),
+            Action::DismissSeen(seen) => self.mark_notices(companion_state::inbox::Which::Seen(seen.clone()), "dismissed", cx),
             Action::Dismiss(id) => self.mark_notices(companion_state::inbox::Which::Id(id.clone()), "dismissed", cx),
             Action::Answer(member, id, word) => {
                 // Only a request that still waits, of the session it was shown for.

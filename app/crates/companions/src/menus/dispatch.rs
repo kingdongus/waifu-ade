@@ -2,7 +2,7 @@
 use super::{Action, Data, MenuView};
 use crate::rpg::{Skin, Surface, color};
 use companion_hub::world::{Member, basename};
-use companion_state::inbox::Notice;
+use companion_state::inbox::{Notice, age};
 use companion_state::types::AskRecord;
 use gpui::{AnyElement, Context, SharedString, div, prelude::*, px};
 use gpui_component::{scroll::ScrollableElement, text::TextView};
@@ -25,17 +25,6 @@ pub(super) struct Signal {
 const ROW_FACE: f32 = 48.;
 /// The width of the detail beside the list.
 const DETAIL_W: f32 = 340.;
-
-/// How long ago, in the shortest form that still tells signals apart: "now", "5m", "3h", "2d".
-pub(super) fn age(now_ms: u64, at_ms: u64) -> String {
-    let minutes = now_ms.saturating_sub(at_ms) / 60_000;
-    match minutes {
-        0 => "now".into(),
-        1..=59 => format!("{minutes}m"),
-        60..=1439 => format!("{}h", minutes / 60),
-        _ => format!("{}d", minutes / 1440),
-    }
-}
 
 /// Where a signal comes from, as one line: the project, and its clearing when that is not the
 /// project's own folder. `name` is the clearing's display name ("" = its folder's).
@@ -134,12 +123,16 @@ impl MenuView {
             .collect()
     }
 
-    pub(super) fn dispatch(&self, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn dispatch(&mut self, cx: &mut Context<Self>) -> AnyElement {
         let rows = self.signal_rows();
         let selected = self.selected.as_ref().and_then(|id| rows.iter().find(|s| &s.id == id));
-        // Reports that were read are cleared together: every update this view shows, and nothing it hides.
-        let clearable: Vec<String> =
-            if self.section == "updates" { rows.iter().filter_map(|s| s.notice.as_ref()).map(|n| n.id.clone()).collect() } else { vec![] };
+        // Reports are cleared together: every update this view lists, as it lists them. One that hides
+        // behind a filter, or changes after this, stays.
+        let clearable: Vec<(String, u64)> = if self.section == "updates" {
+            rows.iter().filter_map(|s| s.notice.as_ref()).map(|n| (n.id.clone(), n.updated)).collect()
+        } else {
+            vec![]
+        };
         let mut root = div().flex().flex_col().gap(px(14.)).child(
             div()
                 .flex()
@@ -161,9 +154,7 @@ impl MenuView {
                             format!("Clear all {} updates", clearable.len()),
                             Skin::Completion(self.page.theme(), Surface::Control),
                             cx.listener(move |v, _, _, cx| {
-                                for id in &clearable {
-                                    cx.emit(Action::Dismiss(id.clone()));
-                                }
+                                cx.emit(Action::DismissSeen(clearable.clone()));
                                 v.selected = None;
                                 cx.emit(Action::Highlight(None));
                             }),
@@ -187,7 +178,17 @@ impl MenuView {
         // One line for each signal: who, where, and what it is about. What to do with it is in the detail.
         let mut list = div().min_w_0().flex_1().flex().flex_col().gap(px(6.));
         let repo = crate::ui::repo();
-        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
+        let now = crate::chat::now_ms();
+        // An age moves on with nothing else changing: the list is drawn again twice a minute while it shows one.
+        if self.age_tick.is_none() && rows.iter().any(|s| s.at.is_some()) {
+            self.age_tick = Some(cx.spawn(async move |this, cx| {
+                cx.background_executor().timer(std::time::Duration::from_secs(30)).await;
+                let _ = this.update(cx, |v, cx| {
+                    v.age_tick = None;
+                    cx.notify();
+                });
+            }));
+        }
         for s in &rows {
             let id = s.id.clone();
             let chosen = self.selected.as_ref() == Some(&s.id);
@@ -284,7 +285,15 @@ impl MenuView {
                         .child(self.label(place(&s.project, worktree, name)).truncate()),
                 )
                 .child(div().relative().flex_1().min_w_0().truncate().text_size(px(15.)).child(s.title.clone()))
-                .children(s.at.map(|at| self.label(age(now, at)).relative().flex_none().w(px(34.)).text_right()));
+                // Every row keeps the column, so that topics end at one edge; a live session has no age to show.
+                .child(
+                    self.label(s.at.filter(|at| *at > 0).map_or_else(String::new, |at| age(now, at)))
+                        .relative()
+                        .flex_none()
+                        .min_w(px(34.))
+                        .whitespace_nowrap()
+                        .text_right(),
+                );
             let hovered_member = s.member.clone();
             list = list.child(row.on_hover(cx.listener(move |_, hovered, _, cx| {
                 cx.emit(Action::Highlight(if *hovered { hovered_member.clone() } else { None }));
@@ -484,18 +493,7 @@ impl MenuView {
 
 #[cfg(test)]
 mod tests {
-    use super::{age, place};
-
-    #[test]
-    fn an_age_is_short_and_never_negative() {
-        let now = 10 * 86_400_000;
-        assert_eq!(age(now, now + 5_000), "now", "a clock that runs ahead");
-        assert_eq!(age(now, now - 59_000), "now");
-        assert_eq!(age(now, now - 5 * 60_000), "5m");
-        assert_eq!(age(now, now - 59 * 60_000 - 59_000), "59m");
-        assert_eq!(age(now, now - 3 * 3_600_000), "3h");
-        assert_eq!(age(now, now - 49 * 3_600_000), "2d");
-    }
+    use super::place;
 
     #[test]
     fn a_signal_names_its_project_and_its_clearing() {

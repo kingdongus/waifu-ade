@@ -140,6 +140,16 @@ impl StateDir {
                 ),
                 params![state, terminal, spawn, kind],
             ),
+            Which::Seen(seen) => (|| {
+                let tx = db.unchecked_transaction()?;
+                let mut changed = 0;
+                for (id, updated) in seen {
+                    changed += tx
+                        .execute(&format!("UPDATE notices SET state=?1 WHERE id=?2 AND updated<=?3 AND {keep}"), params![state, id, *updated as i64])?;
+                }
+                tx.commit()?;
+                Ok(changed)
+            })(),
             Which::Key(key) => db.execute(&format!("UPDATE notices SET state=?1 WHERE key=?2 AND {keep}"), params![state, key]),
             Which::All => db.execute(&format!("UPDATE notices SET state=?1 WHERE {keep}"), params![state]),
         };
@@ -151,10 +161,23 @@ impl StateDir {
     }
 }
 
+/// How long ago, in the shortest form that still tells signals apart: "now", "5m", "3h", "2d".
+pub fn age(now_ms: u64, at_ms: u64) -> String {
+    let minutes = now_ms.saturating_sub(at_ms) / 60_000;
+    match minutes {
+        0 => "now".into(),
+        1..=59 => format!("{minutes}m"),
+        60..=1439 => format!("{}h", minutes / 60),
+        _ => format!("{}d", minutes / 1440),
+    }
+}
+
 /// Which notices `mark_notices` changes.
 #[derive(Debug, Clone)]
 pub enum Which {
     Id(String),
+    /// Several notices as they were seen: each id with its `updated` then. One that changed since is left alone.
+    Seen(Vec<(String, u64)>),
     /// A sender's notices; of one kind, or every kind when `kind` is empty.
     Session {
         terminal: String,
@@ -185,6 +208,31 @@ mod tests {
         )
         .unwrap();
         state
+    }
+
+    #[test]
+    fn an_age_is_short_and_never_negative() {
+        let now = 10 * 86_400_000;
+        assert_eq!(age(now, now + 5_000), "now", "a clock that runs ahead");
+        assert_eq!(age(now, now - 59_000), "now");
+        assert_eq!(age(now, now - 5 * 60_000), "5m");
+        assert_eq!(age(now, now - 59 * 60_000 - 59_000), "59m");
+        assert_eq!(age(now, now - 3 * 3_600_000), "3h");
+        assert_eq!(age(now, now - 49 * 3_600_000), "2d");
+    }
+
+    #[test]
+    fn several_notices_are_cleared_as_they_were_seen() {
+        let dir = std::env::temp_dir().join(format!("inbox-seen-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let state = inbox(&dir);
+        // "b" was listed when its `updated` was 2, and has changed since (3): it stays.
+        let seen = Which::Seen(vec![("a".into(), 1), ("b".into(), 2), ("gone".into(), 9)]);
+        assert_eq!(state.mark_notices(&seen, "dismissed").unwrap(), 1);
+        assert_eq!(state.read_inbox().unwrap().iter().map(|n| n.id.as_str()).collect::<Vec<_>>(), ["b"]);
+        assert_eq!(state.mark_notices(&Which::Seen(vec![("b".into(), 3)]), "dismissed").unwrap(), 1);
+        assert!(state.read_inbox().unwrap().is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
