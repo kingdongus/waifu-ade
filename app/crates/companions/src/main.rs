@@ -817,10 +817,9 @@ fn main() {
             )
             .expect("open window");
         cx.activate(true);
-        // ⌥← / ⌥→ and ⌘⇧[ / ⌘⇧] switch tabs. A keystroke interceptor runs before key bindings and element
-        // handlers. The key is consumed only when a switch happened, and ⌥←/⌥→ pass through in a terminal
-        // tab (the shell's word jumps); ⌘⇧[ / ⌘⇧] work there and everywhere else. In a chat field, ⌥←/⌥→
-        // switch tabs rather than move by word: the owner's choice.
+        // ⌃⇥ / ⌃⇧⇥ and ⌘⇧[ / ⌘⇧] switch tabs, in every tab and field: neither pair means anything to a text
+        // field or a shell. (⌥← / ⌥→ are left to them: they move by word.) A keystroke interceptor runs
+        // before key bindings and element handlers; the key is consumed only when a switch happened.
         cx.intercept_keystrokes(move |ev, window, cx| {
             let (k, m) = (&ev.keystroke, &ev.keystroke.modifiers);
             if let Some(Some(root)) = window.root::<gpui_component::Root>()
@@ -905,18 +904,17 @@ fn main() {
                 cx.stop_propagation();
                 return;
             }
-            let alt_arrows = m.alt && !m.platform && !m.control && !m.shift;
+            let ctrl_tab = m.control && !m.platform && !m.alt;
             let cmd_brackets = m.platform && m.shift && !m.alt && !m.control;
             let delta = match k.key.as_str() {
-                "left" if alt_arrows => -1,
-                "right" if alt_arrows => 1,
+                "tab" if ctrl_tab && m.shift => -1,
+                "tab" if ctrl_tab => 1,
                 "[" if cmd_brackets => -1,
                 "]" if cmd_brackets => 1,
                 _ => return,
             };
             if let Some(Some(root)) = window.root::<gpui_component::Root>()
                 && let Ok(main) = root.read(cx).view().clone().downcast::<Main>()
-                && !(alt_arrows && main.read(cx).in_terminal_tab())
                 && main.update(cx, |m, cx| m.cycle_tab(delta, window, cx))
             {
                 cx.stop_propagation();

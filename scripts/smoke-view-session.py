@@ -109,7 +109,7 @@ def main():
         assert third["party_collapsed"] == mixed["party_collapsed"]
 
         # Panels fit a smaller display; switching to Hub shows the restored view.
-        run("smaller-display", ["--window", "600x620", "--press", "alt-left"])
+        run("smaller-display", ["--window", "600x620", "--press", "ctrl-shift-tab"])
         small = load()
         assert small["active_tab"] == 0, small
         for w in small["windows"]:

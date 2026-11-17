@@ -24,7 +24,7 @@ Workshop → **Waifus** chooses which installed harnesses participate in random 
 
 The chat header identifies the harness: **Claude**, **Codex**, or **OpenCode**. Each harness keeps its own authentication, model, commands and permission rules.
 
-Type a message and press **Enter** to send it. **Shift+Enter** inserts a line break. **Escape** dismisses slash suggestions first, then interrupts a working waifu. In an empty input, **Up/Down** browse your previous prompts; **Option+Up/Down** also work while editing a draft.
+**Control+Tab** and **Control+Shift+Tab** (or **⌘⇧]** and **⌘⇧[**) go to the next and the previous tab. Type a message and press **Enter** to send it. **Shift+Enter** inserts a line break. **Escape** dismisses slash suggestions first, then interrupts a working waifu. In an empty input, **Up/Down** browse your previous prompts; **Option+Up/Down** also work while editing a draft.
 
 Type `/` for harness-specific suggestions. **Up/Down** choose, **Tab** completes, and **Enter** sends. Terminal commands such as `/usage` open the actual terminal. **Terminal ↗** also opens it directly.
 

@@ -37,11 +37,6 @@ pub(crate) enum Tab {
 }
 
 impl Main {
-    /// The tab in front shows an agent's terminal (its keys belong to the shell).
-    pub(crate) fn in_terminal_tab(&self) -> bool {
-        matches!(self.tabs.get(self.active_tab), Some(Tab::Chat { terminal: true, .. } | Tab::Terminal { .. }))
-    }
-
     pub(crate) fn tab_of(&self, terminal: &str) -> Option<usize> {
         self.tabs.iter().position(|t| matches!(t, Tab::Chat { member, .. } if member.terminal == terminal))
     }
@@ -172,7 +167,7 @@ impl Main {
         Some(tab)
     }
 
-    /// ⌥← / ⌥→: the previous or next tab, around the ends. False with a single tab (the key stays free).
+    /// ⌃⇥ / ⌃⇧⇥ (and ⌘⇧] / ⌘⇧[): the next or previous tab, around the ends. False with a single tab (the key stays free).
     pub(crate) fn cycle_tab(&mut self, delta: isize, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let n = self.tabs.len() as isize;
         if n <= 1 {

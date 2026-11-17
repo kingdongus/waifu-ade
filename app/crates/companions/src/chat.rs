@@ -195,6 +195,8 @@ pub struct ChatView {
     /// The frame last drawn showed something that moves by itself (the emitter round a working waifu's
     /// portrait): the clock then asks for the next frame.
     moving: std::cell::Cell<bool>,
+    /// The row that says a reply is due is in the list: it is the newest row then.
+    indicator_shown: bool,
     watched: bool,
     /// Its window is minimized: this view draws only the droplets under the bar, and those only
     /// in Ubermode and while `dripping_minimized` (the Hub is in view).
@@ -333,6 +335,7 @@ impl ChatView {
             visible_rows: 0,
             sender_faces: (0, 0),
             moving: std::cell::Cell::new(false),
+            indicator_shown: false,
             watched: true,
             minimized: false,
             dripping_minimized: false,

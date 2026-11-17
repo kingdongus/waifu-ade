@@ -299,9 +299,11 @@ impl ChatView {
             }
         };
         let live = temporary || self.latest_id.as_deref() == Some(&r.item);
-        // While she works, her newest row moves: an emitter goes round its portrait, and where the row only
-        // says that a reply is due, its words rise and fall in a wave.
-        let working = (live && face == Face::Working && self.animates(cx)).then_some(self.tick_n as f64 * defaults::TICK_MS);
+        // While she works, her newest row moves, and only that one: an emitter goes round its portrait, and
+        // where the row only says that a reply is due, its words rise and fall in a wave. With that row
+        // shown, her last reply above it is an older row.
+        let newest = if self.indicator_shown { temporary } else { live };
+        let working = (newest && face == Face::Working && self.animates(cx)).then_some(self.tick_n as f64 * defaults::TICK_MS);
         if working.is_some() {
             self.moving.set(true);
         }

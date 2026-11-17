@@ -151,6 +151,7 @@ impl ChatView {
             None
         };
         self.moving.set(false);
+        self.indicator_shown = indicator.is_some();
         let (rows, m) = self.layout(cx, list_w.max(120.0), indicator.as_ref());
         if let Some((id, offset)) = anchor
             && let Some(index) = rows.iter().position(|r| r.item == id)
