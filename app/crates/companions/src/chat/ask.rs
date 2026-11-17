@@ -13,8 +13,10 @@ impl ChatView {
         let plate = parse_hex(&ch.plate);
         // The answer the row leads with wears her colour.
         let btn = |id: &str, label: &str, strong: bool| {
-            crate::controls::flat(SharedString::from(id.to_string()), label.to_string())
-                .when(strong, |d| d.border_color(plate).bg(plate).text_color(hex(0xffffff)))
+            use crate::controls::{Tone, flat_block};
+            // An answer may come with its explanation: the words wrap.
+            flat_block(SharedString::from(id.to_string()), label.to_string(), if strong { Tone::Fill(plate) } else { Tone::Plain })
+                .tab_index(0)
         };
         let mut body = div()
             .flex()

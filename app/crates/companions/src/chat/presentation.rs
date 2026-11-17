@@ -24,7 +24,8 @@ fn awake_sigil(repo: &std::path::Path) -> Option<Arc<gpui::RenderImage>> {
 
 /// A control of the chat: the flat button.
 pub(super) fn control(id: impl Into<SharedString>, label: impl Into<SharedString>) -> Stateful<Div> {
-    crate::controls::flat(id, label)
+    // The keyboard reaches a chat's controls.
+    crate::controls::flat(id, label).tab_index(0)
 }
 impl ChatView {
     pub(super) fn sync_local_draft(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -370,23 +371,27 @@ impl ChatView {
                 .when(entries.is_empty(), |d| d.child("No pinned messages in the loaded history."))
                 .children(entries.into_iter().map(|item| {
                     let id = item.id.clone();
-                    control(format!("pinned-{}", id), item.text.chars().take(100).collect::<String>().replace('\n', " ")).on_click(
-                        cx.listener(move |v, _, w, cx| {
-                            if !v.items.iter().any(|i| i.id == id)
-                                && let Some(item) = v.pin_items.get(&id).cloned()
-                            {
-                                v.items.push(item);
-                                v.items.sort_by_key(|i| i.ts);
-                                v.rows = None;
-                            }
-                            v.jump_message = Some(id.clone());
-                            v.focus_message = Some(id.clone());
-                            v.stick = false;
-                            v.pins_open = false;
-                            w.focus(&v.pin_focus, cx);
-                            cx.notify();
-                        }),
+                    crate::controls::flat_block(
+                        format!("pinned-{}", id),
+                        item.text.chars().take(100).collect::<String>().replace('\n', " "),
+                        crate::controls::Tone::Plain,
                     )
+                    .tab_index(0)
+                    .on_click(cx.listener(move |v, _, w, cx| {
+                        if !v.items.iter().any(|i| i.id == id)
+                            && let Some(item) = v.pin_items.get(&id).cloned()
+                        {
+                            v.items.push(item);
+                            v.items.sort_by_key(|i| i.ts);
+                            v.rows = None;
+                        }
+                        v.jump_message = Some(id.clone());
+                        v.focus_message = Some(id.clone());
+                        v.stick = false;
+                        v.pins_open = false;
+                        w.focus(&v.pin_focus, cx);
+                        cx.notify();
+                    }))
                 }))
                 .into_any_element(),
         )

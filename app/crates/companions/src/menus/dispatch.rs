@@ -565,7 +565,7 @@ impl MenuView {
                     .items_center()
                     .justify_center()
                     .gap(px(crate::tokens::space::S))
-                    .child(div().relative().when(busy, |d| d.opacity(0.5)).child(self.skin.icon("action_dismiss_16.png")))
+                    .child(div().relative().when(busy, |d| d.opacity(0.5)).child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)))
                     .child(div().relative().text_color(color("textSecondary")).child(if busy {
                         format!("Dismissing {name}…")
                     } else {
