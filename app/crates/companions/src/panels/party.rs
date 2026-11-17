@@ -1,0 +1,484 @@
+//! The Party panel: waifus by project and worktree, a message to several at once, adding one and dismissing one.
+use super::{PanelKind, button, small, text_box};
+use crate::ui::hex;
+use crate::{Content, DIM, GOLD, Main, WorktreeMode, helpers};
+use companion_chat::colors;
+use companion_hub::world::{Member, basename, worktree_label};
+use gpui::prelude::*;
+use gpui::{AnyElement, Context, Div, SharedString, Stateful, div, px};
+use serde_json::{Value, json};
+
+/// What the last broadcast did, per recipient.
+pub struct BroadcastReport {
+    pub text: String,
+    pub results: Vec<(String, String, bool, String)>, // terminal, character, ok, note
+}
+
+/// battlefield.js `broadcastReceivers`: top-level companions, those nobody on the field spawned, unless `everyone`.
+pub fn broadcast_receivers(members: &[Member], everyone: bool) -> Vec<Member> {
+    if everyone {
+        return members.to_vec();
+    }
+    let on_field: std::collections::HashSet<String> = members.iter().map(Member::key).collect();
+    members.iter().filter(|m| m.parent.is_empty() || m.parent == m.key() || !on_field.contains(&m.parent)).cloned().collect()
+}
+
+impl Main {
+    pub(super) fn party_panel(&mut self, list_w: f64, cx: &mut Context<Self>) -> AnyElement {
+        let members = self.hub_members.clone();
+        let mut root = div().id("party-hud").w_full().min_w_0().flex().flex_col().gap(px(10.)).child(
+            button("party-memories".into(), "Memories".into())
+                .flex()
+                .gap(px(8.))
+                .child(crate::memories::icon(&self.repo, 20))
+                .on_click(cx.listener(|v, _, _, cx| v.toggle_panel(PanelKind::Memories, cx))),
+        );
+        if members.is_empty() {
+            return root.child(small("No waifus".into(), DIM)).into_any_element();
+        }
+        if let Some(n) = self.notices.get("dismiss") {
+            root = root.child(small(n.clone(), 0xeee5d3));
+        }
+        let summary = |group: &[Member]| {
+            let working = group.iter().filter(|m| m.state.as_deref() == Some("working")).count();
+            let blocked = group.iter().filter(|m| m.state.as_deref() == Some("blocked")).count();
+            if blocked > 0 { format!("{working} working · {blocked} need you") } else { format!("{working} working") }
+        };
+        let group_width = f64::max(1.0, list_w - 12.0);
+        let card_w = crate::party_cards::width(group_width - 10.);
+        let show_children = members.iter().any(|m| self.child_row(m).is_some_and(|r| !r.children.is_empty()));
+        let card_h = if show_children { 176.0 } else { 156.0 };
+        let mut by_project: Vec<(String, Vec<Member>)> = vec![];
+        for m in &members {
+            match by_project.iter_mut().find(|(p, _)| *p == m.project) {
+                Some((_, l)) => l.push(m.clone()),
+                None => by_project.push((m.project.clone(), vec![m.clone()])),
+            }
+        }
+        for (project, group) in by_project {
+            let pkey = format!("project:{project}");
+            let shut = self.party_collapsed.contains(&pkey);
+            let eligible = group.iter().find(|m| m.can_launch()).cloned();
+            let mut header = div().w_full().min_w_0().h(px(26.)).flex().gap(px(12.)).items_center().child(self.group_toggle(
+                &pkey,
+                basename(&project).to_string(),
+                &summary(&group),
+                shut,
+                cx,
+            ));
+            if let Some(source) = eligible {
+                let busy = self.is_busy(&format!("project-add:{project}"));
+                let (p, t, s) = (project.clone(), source.terminal.clone(), source.spawn.clone());
+                header = header.child(
+                    button(format!("party-project-add-{project}"), if busy { "…".into() } else { "+".into() })
+                        .px(px(8.))
+                        .py(px(2.))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.project_add(&p, &t, &s, cx);
+                        })),
+                );
+            }
+            if let Some(n) = self.notices.get(&format!("project-add:{project}")) {
+                header = header.child(small(n.clone(), 0xeee5d3));
+            }
+            let mut block = div()
+                .id(SharedString::from(format!("party-project-{project}")))
+                .w_full()
+                .min_w_0()
+                .flex_none()
+                .flex()
+                .flex_col()
+                .gap(px(6.))
+                .child(header);
+            if !shut {
+                let mut worktrees: Vec<String> = vec![];
+                for m in &group {
+                    if !worktrees.contains(&m.worktree) {
+                        worktrees.push(m.worktree.clone());
+                    }
+                }
+                for path in worktrees {
+                    let wt: Vec<Member> = group.iter().filter(|m| m.worktree == path).cloned().collect();
+                    block =
+                        block.child(self.worktree_group(&path, &wt, &project, (group_width, card_w, card_h), show_children, &summary, cx));
+                }
+            }
+            root = root.child(block);
+        }
+        root.into_any_element()
+    }
+
+    pub(super) fn group_toggle(&self, key: &str, name: String, summary: &str, shut: bool, cx: &mut Context<Self>) -> Stateful<Div> {
+        let k = key.to_string();
+        div()
+            .id(SharedString::from(format!("party-toggle-{key}")))
+            .flex_1()
+            .min_w_0()
+            .overflow_hidden()
+            .h(px(22.))
+            .flex()
+            .gap(px(6.))
+            .items_center()
+            .text_size(px(11.))
+            .text_color(hex(colors::LIGHT))
+            .cursor_pointer()
+            .on_click(cx.listener(move |this, _, _, cx| {
+                if !this.party_collapsed.remove(&k) {
+                    this.party_collapsed.insert(k.clone());
+                }
+                cx.notify();
+            }))
+            .child(div().flex_1().min_w_0().whitespace_nowrap().overflow_hidden().child(format!("{} {name}", if shut { "▸" } else { "▾" })))
+            .child(div().flex_none().whitespace_nowrap().text_size(px(10.)).text_color(hex(DIM)).child(summary.to_string()))
+    }
+
+    /// One worktree's block in the Party HUD: `name · branch`, `+`, rename, ☢, and its companions' cards.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn worktree_group(
+        &self,
+        path: &str,
+        group: &[Member],
+        project: &str,
+        (group_width, card_w, card_h): (f64, f64, f64),
+        show_children: bool,
+        summary: &dyn Fn(&[Member]) -> String,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let row = self.workspace_row(path);
+        let name = Some(group[0].name.clone())
+            .filter(|n| !n.is_empty())
+            .or_else(|| row.map(|r| r.name.clone()).filter(|n| !n.is_empty()))
+            .unwrap_or_else(|| worktree_label(basename(path)));
+        let branch = row.map(|r| r.branch.clone()).unwrap_or_default();
+        let heading = if branch.is_empty() { name.clone() } else { format!("{name} · {branch}") };
+        let source = group.iter().find(|m| m.can_launch()).cloned();
+        let wkey = format!("worktree:{path}");
+        let shut = self.party_collapsed.contains(&wkey);
+        let mut controls = div().flex_none().h(px(22.)).flex().gap(px(8.)).items_center();
+        if let Some(src) = &source {
+            let add_key = format!("add:{path}");
+            let busy = self.is_busy(&add_key);
+            let (p, t) = (path.to_string(), src.terminal.clone());
+            controls = controls.child(
+                button(format!("party-add-{path}"), if busy { "…".into() } else { "+".into() })
+                    .px(px(8.))
+                    .py(px(2.))
+                    .on_click(cx.listener(move |this, _, _, cx| this.add_companion(&p, &t, cx))),
+            );
+            let (m1, m2) = (src.clone(), src.clone());
+            controls = controls.child(button(format!("party-rename-{path}"), "✎".into()).px(px(8.)).py(px(2.)).on_click(cx.listener(
+                move |this, ev: &gpui::ClickEvent, _, cx| {
+                    let (ox, oy, _, _) = this.page_box.get();
+                    this.rename_at = Some((f64::from(ev.position().x) - ox, f64::from(ev.position().y) - oy));
+                    this.edit_worktree(&m1, WorktreeMode::Rename, cx);
+                },
+            )));
+            let main = path == project;
+            controls = controls.child(
+                button(format!("party-nuke-{path}"), "☢".into())
+                    .px(px(8.))
+                    .py(px(2.))
+                    .text_color(hex(if main { 0xf0bc75 } else { 0xff8b83 }))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.edit_worktree(&m2, if main { WorktreeMode::RemoveProject } else { WorktreeMode::Delete }, cx);
+                    })),
+            );
+        }
+        let mut block = div()
+            .id(SharedString::from(format!("party-worktree-{path}")))
+            .flex_none()
+            .w(px(group_width as f32))
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .gap(px(3.))
+            .px(px(4.))
+            .border_1()
+            .border_color(hex(colors::DARK))
+            .child(
+                div()
+                    .w_full()
+                    .min_w_0()
+                    .h(px(26.))
+                    .flex()
+                    .gap(px(12.))
+                    .items_center()
+                    .child(self.group_toggle(&wkey, heading, &summary(group), shut, cx))
+                    .child(controls),
+            );
+        if let Some(n) = self.notices.get(&format!("add:{path}")) {
+            block = block.child(div().w_full().text_size(px(10.)).text_color(hex(colors::LIGHT)).child(n.clone()));
+        }
+        if !shut {
+            let mut cards = div().w_full().min_w_0().flex().flex_wrap().items_start().gap(px(16.));
+            for m in group {
+                cards = cards.child(self.party_card(m, card_w, card_h, show_children, cx));
+            }
+            block = block.child(cards);
+        }
+        block
+    }
+
+    pub(super) fn broadcast_panel(&mut self, cx: &mut Context<Self>) -> AnyElement {
+        let members = self.hub_members.clone();
+        let everyone = self.broadcast_everyone;
+        let top = broadcast_receivers(&members, false);
+        let receivers = if everyone { members.clone() } else { top.clone() };
+        let (n, children) = (receivers.len(), members.len() - top.len());
+        let busy = self.broadcast_busy;
+        let mut panel = div()
+            .id("broadcast-panel")
+            .w_full()
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .gap(px(8.))
+            .child(text_box(&self.broadcast_text, false).w_full())
+            .child(
+                div()
+                    .w_full()
+                    .min_w_0()
+                    .flex()
+                    .gap(px(10.))
+                    .items_center()
+                    .child(div().id("broadcast-count").text_size(px(12.)).text_color(hex(DIM)).child(if n > 0 {
+                        format!("Reaches {n} waifu{}", if n == 1 { "" } else { "s" })
+                    } else {
+                        "No waifus to reach".to_string()
+                    }))
+                    .children((n > 0).then(|| {
+                        div()
+                            .id("broadcast-show")
+                            .text_size(px(12.))
+                            .text_color(hex(GOLD))
+                            .cursor_pointer()
+                            .child(if self.broadcast_show { "▾ Hide recipients" } else { "▸ Show recipients" })
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.broadcast_show = !this.broadcast_show;
+                                cx.notify();
+                            }))
+                    }))
+                    .child(div().flex_1())
+                    .child(
+                        button("broadcast-send".into(), if busy { "Sending…".into() } else { "Send".into() })
+                            .when(n == 0 || busy, |d| d.text_color(hex(DIM)))
+                            .on_click(cx.listener(|this, _, _, cx| this.send_broadcast(cx))),
+                    ),
+            );
+        if self.broadcast_show {
+            let mut list = div().id("broadcast-receivers").w_full().min_w_0().flex().flex_col().gap(px(3.)).pl(px(4.));
+            for m in &receivers {
+                let (name, plate) = self.name_of(&m.character);
+                let worktree = if m.name.is_empty() { worktree_label(basename(&m.worktree)) } else { m.name.clone() };
+                list = list.child(
+                    div().flex().gap(px(8.)).items_center().text_size(px(12.)).child(div().text_color(plate).child(name)).child(
+                        div().text_color(hex(DIM)).whitespace_nowrap().overflow_hidden().child(format!(
+                            "{} · {worktree} · {}",
+                            basename(&m.project),
+                            m.terminal
+                        )),
+                    ),
+                );
+            }
+            panel = panel.child(list);
+        }
+        panel = panel.child(
+            div()
+                .id("broadcast-everyone")
+                .flex()
+                .gap(px(8.))
+                .items_center()
+                .cursor_pointer()
+                .on_click(cx.listener(|this, _, _, cx| {
+                    this.broadcast_everyone = !this.broadcast_everyone;
+                    cx.notify();
+                }))
+                .child(div().text_size(px(14.)).text_color(hex(if everyone { GOLD } else { DIM })).child(if everyone {
+                    "☑"
+                } else {
+                    "☐"
+                }))
+                .child(div().text_size(px(12.)).child(format!("Everyone, including the {children} spawned by other waifus"))),
+        );
+        if let Some(report) = &self.broadcast_report {
+            let shown = if report.text.chars().count() > 60 {
+                format!("{}…", report.text.chars().take(59).collect::<String>())
+            } else {
+                report.text.clone()
+            };
+            let mut list = div()
+                .id("broadcast-results")
+                .w_full()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .gap(px(3.))
+                .pt(px(4.))
+                .child(small(format!("Last broadcast · “{shown}”"), DIM));
+            for (terminal, character, ok, note) in &report.results {
+                let (name, plate) = self.name_of(character);
+                list = list.child(
+                    div()
+                        .id(SharedString::from(format!("broadcast-result-{terminal}")))
+                        .flex()
+                        .gap(px(8.))
+                        .items_center()
+                        .text_size(px(12.))
+                        .child(div().text_color(hex(if *ok { 0x5fcf85 } else { 0xff8b83 })).child(if *ok { "✓" } else { "✗" }))
+                        .child(div().text_color(plate).child(name))
+                        .child(div().text_color(hex(DIM)).child(format!("{terminal} · {note}"))),
+                );
+            }
+            panel = panel.child(list);
+        }
+        panel.into_any_element()
+    }
+
+    /// One `terminal.send` per receiver, all at once; the field as it is now decides who.
+    pub(crate) fn send_broadcast(&mut self, cx: &mut Context<Self>) {
+        let text = self.broadcast_text.read(cx).value().trim().to_string();
+        let receivers = broadcast_receivers(&self.hub_members, self.broadcast_everyone);
+        if text.is_empty() || self.broadcast_busy || receivers.is_empty() {
+            return;
+        }
+        let Some(client) = self.core.read(cx).client.clone() else {
+            self.broadcast_report =
+                Some(BroadcastReport { text, results: vec![("—".into(), String::new(), false, "The core is not connected".into())] });
+            cx.notify();
+            return;
+        };
+        self.broadcast_busy = true;
+        self.broadcast_report = None;
+        self.broadcast_show = false; // the outcome list takes the room
+        cx.notify();
+        let sends: Vec<(String, String)> = receivers.iter().map(|m| (m.terminal.clone(), m.character.clone())).collect();
+        let message = text.clone();
+        let task = cx.background_executor().spawn(async move {
+            sends
+                .into_iter()
+                .map(|(terminal, character)| {
+                    let r = client.call::<Value>("terminal.send", json!({"terminal": terminal, "text": message}));
+                    match r {
+                        Ok(_) => (terminal, character, true, "sent".to_string()),
+                        Err(e) => (
+                            terminal,
+                            character,
+                            false,
+                            if e.kind() == Some("blocked") { "waiting on you in their terminal".to_string() } else { e.to_string() },
+                        ),
+                    }
+                })
+                .collect::<Vec<_>>()
+        });
+        cx.spawn(async move |this, cx| {
+            let results = task.await;
+            let _ = this.update(cx, |m, cx| {
+                m.broadcast_busy = false;
+                let all_ok = results.iter().all(|r| r.2);
+                m.broadcast_report = Some(BroadcastReport { text: text.clone(), results });
+                // The field clears only when it still holds the message that went out, never a newer draft.
+                if all_ok && m.broadcast_text.read(cx).value().trim() == text {
+                    m.clear_broadcast_text = true;
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// party.js `addCompanion`: a random companion in the worktree of this companion.
+    pub(crate) fn add_companion(&mut self, worktree: &str, terminal: &str, cx: &mut Context<Self>) {
+        let key = format!("add:{worktree}");
+        let k = key.clone();
+        self.run_action(
+            key,
+            "companion-add",
+            vec![terminal.to_string()],
+            true,
+            move |this, result, cx| {
+                if let Ok(v) = result {
+                    let w = helpers::warnings(&v);
+                    if !w.is_empty() {
+                        this.notices.insert(k, w);
+                    }
+                }
+                cx.notify();
+            },
+            cx,
+        );
+    }
+
+    /// party.js `addProjectWorktree`: a new worktree off the main checkout with a random companion.
+    pub(crate) fn project_add(&mut self, project: &str, terminal: &str, spawn: &str, cx: &mut Context<Self>) {
+        let key = format!("project-add:{project}");
+        let (k, pkey) = (key.clone(), format!("project:{project}"));
+        self.run_action(
+            key,
+            "companion-project-add",
+            vec![terminal.to_string(), spawn.to_string()],
+            true,
+            move |this, result, cx| {
+                if let Ok(v) = result {
+                    this.party_collapsed.remove(&pkey);
+                    let w = helpers::warnings(&v);
+                    if !w.is_empty() {
+                        this.notices.insert(k, w);
+                    }
+                }
+                cx.notify();
+            },
+            cx,
+        );
+    }
+
+    /// Companions gone (dismissed, or removed with their worktree): each waves goodbye in a toast, and its
+    /// chats close, floating or in a tab.
+    pub(crate) fn farewell(&mut self, leaving: &[(String, String)], cx: &mut Context<Self>) {
+        for (terminal, name) in leaving {
+            self.toasts.push((String::new(), format!("{name} waves goodbye…")));
+            self.wins.retain(|w| !matches!(&w.content, Content::Chat { member, .. } if &member.terminal == terminal));
+            while let Some(i) = self.tab_of(terminal) {
+                if self.remove_tab(i).is_none() {
+                    break;
+                }
+            }
+        }
+        cx.notify();
+    }
+
+    /// party.js `dismissCompanion`: stop one companion, keep its worktree, archive its chat.
+    pub(crate) fn dismiss(&mut self, member: &Member, cx: &mut Context<Self>) {
+        if member.terminal.contains('/') {
+            return;
+        }
+        let key = format!("dismiss:{}", member.key());
+        let (name, _) = self.name_of(&member.character);
+        let terminal = member.terminal.clone();
+        let gone = member.clone();
+        self.run_action(
+            key,
+            "companion-dismiss",
+            vec![member.terminal.clone(), member.spawn.clone()],
+            true,
+            move |this, result, cx| {
+                match result {
+                    Ok(v) => {
+                        let w = helpers::warnings(&v);
+                        if w.is_empty() {
+                            this.notices.remove("dismiss");
+                        } else {
+                            this.notices.insert("dismiss".into(), w);
+                        }
+                        this.farewell(&[(terminal.clone(), name.clone())], cx);
+                    }
+                    Err(e) => {
+                        this.notices.insert("dismiss".into(), format!("Dismiss {name}: {e}"));
+                    }
+                }
+                this.project_dismissed(&gone, cx);
+                cx.notify();
+            },
+            cx,
+        );
+    }
+}
