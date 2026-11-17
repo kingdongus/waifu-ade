@@ -114,7 +114,7 @@ impl Render for PaletteView {
         let height = (f32::from(viewport.height) - 80.).clamp(200., 600.);
         let mut list = div().id("wayfinder-results").min_h_0().flex_1().overflow_y_scroll().track_scroll(&self.scroll);
         if self.matches.is_empty() {
-            list = list.child(div().p(px(24.)).text_color(hex(DIM)).child("Nothing found. Try a waifu, project, quest title, or action."));
+            list = list.child(div().p(px(24.)).text_color(hex(DIM)).child("No matches. Try a waifu, project, quest title, or action."));
         }
         for (index, i) in self.matches.iter().enumerate() {
             let row = &self.rows[*i];

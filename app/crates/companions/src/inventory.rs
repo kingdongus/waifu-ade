@@ -420,8 +420,9 @@ impl Main {
             self.hub_members.iter().filter(|m| pending.applies_to(&m.project, snapshot.broadcast_revision)).cloned().collect();
         let client = self.core.read(cx).client.clone();
         if client.is_none() && !pending.is_empty_since(snapshot.broadcast_revision) {
-            self.inventory
-                .update(cx, |v, cx| v.broadcast_finished(Err("The core is not connected. The update is still pending.".into()), cx));
+            self.inventory.update(cx, |v, cx| {
+                v.broadcast_finished(Err(format!("{} The update is still pending.", companion_hub::copy::NOT_CONNECTED)), cx)
+            });
             return;
         }
         let home = self.app_home.clone();

@@ -33,7 +33,7 @@ impl ChatView {
             return;
         }
         let Some(client) = self.core.read(cx).client.clone() else {
-            self.error = Some("Not connected to the core.".into());
+            self.error = Some(companion_hub::copy::NOT_CONNECTED.into());
             return cx.notify();
         };
         if !self.term_info(cx).3 {

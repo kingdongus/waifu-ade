@@ -353,7 +353,8 @@ impl MemoryView {
                 && (global || self.roster.characters.contains_key(&self.character))
                 && !self.failures.contains_key(&owner)
             {
-                items = items.child(if global { "No matching memories." } else { "No memories yet." });
+                items =
+                    items.child(if global { companion_hub::copy::no_match("memories", "search") } else { "No memories yet.".to_string() });
             }
             for m in rows.drain(..) {
                 let click = m.clone();

@@ -461,7 +461,7 @@ impl Main {
                         cx.notify();
                     }))),
             )
-            .when(ids.is_empty(), |d| d.child("No waifus match these filters."))
+            .when(ids.is_empty(), |d| d.child(companion_hub::copy::no_match("waifus", "search or filter")))
             .children(self.notices.get("settings-save").cloned().map(|s| div().child(s)))
             .child(grid)
             .into_any_element()

@@ -308,7 +308,11 @@ impl Main {
         }
         let Some(snapshot) = self.bestiary_progress.snapshot.clone() else {
             return root
-                .child(if self.bestiary_progress.loading { "Loading bestiary…" } else { "Progress is unavailable. Retry to load it." })
+                .child(if self.bestiary_progress.loading {
+                    "Loading the bestiary…"
+                } else {
+                    "Progress is unavailable. Retry to load it."
+                })
                 .into_any_element();
         };
         let all = keys();
@@ -472,7 +476,7 @@ impl Main {
             );
         }
         if visible.is_empty() {
-            grid = grid.child("No creatures match these filters. Try another search or difficulty.");
+            grid = grid.child(companion_hub::copy::no_match("creatures", "search or difficulty"));
         }
         let detail = self.specimen_detail(&snapshot, &all, &visible, detail_width, narrow, w, cx);
         let mut content = div().flex_1().min_h_0().flex().gap(px(18.)).when(narrow, |d| d.flex_col());

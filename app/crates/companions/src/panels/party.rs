@@ -349,8 +349,10 @@ impl Main {
             return;
         }
         let Some(client) = self.core.read(cx).client.clone() else {
-            self.broadcast_report =
-                Some(BroadcastReport { text, results: vec![("—".into(), String::new(), false, "The core is not connected".into())] });
+            self.broadcast_report = Some(BroadcastReport {
+                text,
+                results: vec![("—".into(), String::new(), false, companion_hub::copy::NOT_CONNECTED.into())],
+            });
             cx.notify();
             return;
         };

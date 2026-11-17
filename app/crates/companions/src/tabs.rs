@@ -54,7 +54,7 @@ impl Main {
             return;
         }
         let Some(client) = self.core.read(cx).client.clone() else {
-            self.toasts.push(("Terminal".into(), "Waiting for the terminal service to reconnect.".into()));
+            self.toasts.push(("Terminal".into(), format!("{} Try again once it is back.", companion_hub::copy::NOT_CONNECTED)));
             cx.notify();
             return;
         };

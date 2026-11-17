@@ -207,8 +207,12 @@ impl InventoryView {
             list = list.child(row);
         }
         if items.is_empty() {
-            list = list
-                .child(div().p(px(16.)).text_color(hex(DIM)).child("No matching Key Items. Try another search or scope, or add an item."));
+            list = list.child(
+                div()
+                    .p(px(16.))
+                    .text_color(hex(DIM))
+                    .child(format!("{} Or add an item.", companion_hub::copy::no_match("Key Items", "search or scope"))),
+            );
         }
         let mut detail = div().flex_none().p(px(24.)).flex().flex_col().gap(px(20.));
         if narrow {
@@ -332,7 +336,7 @@ impl InventoryView {
         let mut grid = div().id("artifact-grid").flex_1().min_h_0().overflow_y_scroll().flex().flex_wrap().items_start().gap(px(8.));
         let matches: Vec<_> = choices.into_iter().filter(|(a, _)| a.name.to_lowercase().contains(&query)).collect();
         if matches.is_empty() {
-            grid = grid.child(div().p(px(12.)).child("No matching artwork. Try another search."));
+            grid = grid.child(div().p(px(12.)).child(companion_hub::copy::no_match("artwork", "search")));
         }
         for (a, used) in matches {
             let id = a.id.clone();

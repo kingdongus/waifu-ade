@@ -282,7 +282,7 @@ impl Main {
                 "Counts waifus that are currently working. Waiting, resting and finished waifus do not count. There is no upper limit.",
             ));
         if let Some(why) = &self.core.read(cx).down {
-            body = body.child(div().text_color(hex(0xff8b83)).child(format!("Reconnecting. Activity may be stale. {why}")));
+            body = body.child(div().text_color(hex(0xff8b83)).child(companion_hub::copy::reconnecting(why)));
         }
         let range = if stage + 1 < BANDS.len() {
             format!("Next appearance: {} at {} working waifus.", STAGES[stage + 1], BANDS[stage + 1])

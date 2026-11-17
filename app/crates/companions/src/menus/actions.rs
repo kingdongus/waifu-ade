@@ -11,7 +11,7 @@ impl crate::Main {
         let page = kind.menu().expect("completion route");
         let mut warnings = Vec::new();
         if let Some(why) = &self.core.read(cx).down {
-            warnings.push(format!("Reconnecting. Saved information may be out of date. {why}"));
+            warnings.push(companion_hub::copy::reconnecting(why));
         }
         if page == Page::Dispatch {
             warnings

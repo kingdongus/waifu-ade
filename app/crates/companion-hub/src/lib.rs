@@ -10,6 +10,7 @@
 pub mod ambient;
 pub mod card_effects;
 pub mod combat;
+pub mod copy;
 pub mod ecology;
 pub mod ecosystem;
 pub mod hall;

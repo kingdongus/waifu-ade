@@ -269,7 +269,7 @@ impl TerminalView {
     /// (Re)attaches: observe first, active once you interact.
     fn connect(&mut self, active: bool, cx: &mut Context<Self>) {
         let Some(client) = self.client.clone() else {
-            self.phase = Phase::Ended("Not connected to the core.".into());
+            self.phase = Phase::Ended(companion_hub::copy::NOT_CONNECTED.into());
             return;
         };
         self.attach = None; // detaches the old stream (CLOSE)
