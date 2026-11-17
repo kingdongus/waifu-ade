@@ -75,10 +75,28 @@ and stops under reduced motion.
 
 Stage-specific core coordinates drive both the local light and completion wisp
 destination. Confirmed completion IDs still pass through the existing bounded,
-deduplicated Energy model. The V2 scene has no permanent beam, no orange window
-wash and no light-filled aperture. It uses small teal emissions, three quiet
-building lights and at most twelve analytic edge motes. Reduced motion disables
+deduplicated Energy model. The V2 scene has no orange window wash and no
+light-filled aperture. It uses small teal emissions, three quiet building lights
+and at most twelve analytic edge motes; what shows how busy the party is from
+afar is the sky beam (below). Reduced motion disables
 travel/bobbing and retains brief static success feedback.
+
+## Sky beam
+
+A column of light stands on the Beacon's core while anyone works
+(`hearth::skybeam`). Its strength is `ln(1 + busy)` of the same deduplicated
+count as the Beacon's, with no cap: nothing at zero, a thread for one or two,
+and wider, taller and brighter for each waifu more. It eases to a new count as
+the Beacon does (1.2 s up, 2.2 s down), holds while the core is down, and is
+shown at once at start. Each arrival of the resonance flow at the Beacon runs up
+it as a pulse (1.6 s, at most six at a time).
+
+It is drawn over the field as 28 stacked bands in four widths (halo, glow, body
+and a hot thread) with a bloom at the core, in the Beacon's teal and the
+emission's warm white. It is anchored to the core at every zoom and is drawn
+when only its upper part is in view. Reduced motion shows the column at its
+strength without shimmer or pulses. With 100 working waifus the frame time is
+unchanged within the noise of the benchmark (`hub-hundred`, 4.81 → 4.88 ms).
 
 ## Rendering and verification
 

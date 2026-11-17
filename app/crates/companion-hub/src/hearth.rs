@@ -14,6 +14,7 @@ pub mod effects;
 pub mod growth;
 pub mod rootmind;
 pub mod sanctuary;
+pub mod skybeam;
 
 pub const RADIUS: f64 = 430.0;
 pub const CENTRE: Pt = Pt { x: 0.0, y: 0.0 };

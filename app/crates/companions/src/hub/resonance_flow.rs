@@ -127,6 +127,11 @@ impl HubView {
             }
         }
         self.flow.model.step(now, &sources, self.flow.target, &avoid, enabled);
+        // What reached the Beacon runs up the beam over it.
+        if self.flow.model.receptions != self.hearth.beam_receptions {
+            self.hearth.beam_receptions = self.flow.model.receptions;
+            self.hearth.beam.pulse(epoch_ms() as f64 / 1000.);
+        }
     }
     pub(super) fn draw_flow(&mut self, window: &gpui::Window) -> AnyElement {
         self.flow.drawn = 0;

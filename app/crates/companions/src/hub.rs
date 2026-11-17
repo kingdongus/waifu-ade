@@ -2326,7 +2326,12 @@ impl HubView {
                 self.sprites.borrow().len(),
                 self.particle_us
             )
-            + &format!(" hearth_ground_renders={} beacon_visual_stage={}", self.hearth.ground_renders, self.hearth.stage())
+            + &format!(
+                " hearth_ground_renders={} beacon_visual_stage={} sky_beam={:.2}",
+                self.hearth.ground_renders,
+                self.hearth.stage(),
+                self.hearth.beam.level()
+            )
             + &format!(
                 " terrain_generated={} terrain_cached={} terrain_kib={} pixel_cache_kib={} pixel_resamples={}",
                 self.landscape.generated,

@@ -43,6 +43,10 @@ pub(super) struct Hearth {
     focus_bottom: f64,
     pub(super) activity: Activity,
     pub energy: Energy,
+    /// The column of light over the Beacon, as strong as the party is busy.
+    pub(super) beam: hearth::skybeam::SkyBeam,
+    /// How many of the flow's arrivals at the Beacon have run up the beam as a pulse.
+    pub(super) beam_receptions: u64,
 }
 
 /// The settlement is cached independently of walking sprites and energy flights.
@@ -153,6 +157,7 @@ impl Hearth {
     fn sync_activity(&mut self, activity: Activity, busy: Option<usize>, now: u64, reduced_motion: bool) {
         let before = self.stage();
         self.growth.update(busy, now, reduced_motion, &self.growth_art.growth);
+        self.beam.update(busy, now as f64 / 1000., reduced_motion);
         let changed = self.activity != activity;
         if changed || before != self.stage() {
             if before != self.stage() || self.activity.stage() != activity.stage() {
@@ -168,6 +173,7 @@ impl Hearth {
     fn animating(&self, now: u64, reduced_motion: bool, visible: bool) -> bool {
         self.energy.live(now)
             || self.growth.settling(now, &self.growth_art.growth)
+            || self.beam.moving(now as f64 / 1000.)
             || (!reduced_motion && (self.activity.count() > 0 || visible))
     }
 
@@ -212,6 +218,8 @@ impl Hearth {
             focus_bottom: 0.,
             activity: Activity::default(),
             energy: Energy::default(),
+            beam: hearth::skybeam::SkyBeam::default(),
+            beam_receptions: 0,
         }
     }
 }

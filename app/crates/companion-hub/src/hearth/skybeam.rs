@@ -1,0 +1,188 @@
+//! The sky beam: a column of light from the Beacon's core, as strong as the party is busy.
+//! Nothing with nobody working, a thread for one or two, and wider, taller and brighter for
+//! every waifu more, without a ceiling. What reaches the Beacon runs up it as a pulse.
+use crate::world::{Camera, Pt, Viewport};
+
+/// Pulses on their way up at once; a busier party's arrivals share them.
+pub const MAX_PULSES: usize = 6;
+/// How long a pulse takes from the core to the top.
+pub const PULSE_SECONDS: f64 = 1.6;
+/// The beam grows faster than it fades, as the Beacon does.
+const RISE_SECONDS: f64 = 1.2;
+const FALL_SECONDS: f64 = 2.2;
+
+/// How much of a beam `count` working waifus make: nothing for none, more for each one more.
+pub fn power(count: usize) -> f64 {
+    (1.0 + count as f64).ln()
+}
+
+/// The beam at one moment, in view pixels. `foot_y` is the core, `top_y` where it has faded out.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Shape {
+    pub x: f64,
+    pub foot_y: f64,
+    pub top_y: f64,
+    /// Half the width of the body at the core; the halo is wider, the core thread narrower.
+    pub half_width: f64,
+    /// The body's opacity at the core.
+    pub alpha: f32,
+    /// Where each pulse is, from the core (0) to the top (1).
+    pub pulses: Vec<f32>,
+}
+
+#[derive(Debug, Default)]
+pub struct SkyBeam {
+    started: bool,
+    power: f64,
+    target: f64,
+    last: f64,
+    pulses: Vec<f64>,
+}
+
+impl SkyBeam {
+    /// Take in how many are working at `now` (seconds). `None` while the count is unknown (the
+    /// core is down): the beam holds. The first count is shown at once; later ones are eased to,
+    /// or taken at once where motion is reduced.
+    pub fn update(&mut self, count: Option<usize>, now: f64, reduced: bool) {
+        if let Some(count) = count {
+            self.target = power(count);
+            if !self.started || reduced {
+                self.power = self.target;
+            }
+            self.started = true;
+        }
+        let dt = (now - self.last).clamp(0.0, 0.25);
+        self.last = now;
+        let tau = if self.target > self.power { RISE_SECONDS } else { FALL_SECONDS };
+        self.power += (self.target - self.power) * (1.0 - (-dt / tau).exp());
+        if (self.target - self.power).abs() < 0.001 {
+            self.power = self.target;
+        }
+        self.pulses.retain(|born| now - born < PULSE_SECONDS);
+    }
+
+    /// Something reached the Beacon at `now`: a pulse runs up the beam, if there is one.
+    pub fn pulse(&mut self, now: f64) {
+        if self.power <= 0.01 {
+            return;
+        }
+        if self.pulses.len() == MAX_PULSES {
+            self.pulses.remove(0);
+        }
+        self.pulses.push(now);
+    }
+
+    /// How strong the beam is now, as `power` counts it.
+    pub fn level(&self) -> f64 {
+        self.power
+    }
+
+    /// Whether the beam still changes by itself: easing to its strength, or a pulse on its way.
+    pub fn moving(&self, now: f64) -> bool {
+        self.power != self.target || self.pulses.iter().any(|born| now - born < PULSE_SECONDS)
+    }
+
+    /// The beam as the camera sees it, or nothing: nobody works, or it is out of view. It stands
+    /// on the core however far the camera is zoomed out, and is drawn when only its upper part
+    /// is in view. Reduced motion shows the column without pulses.
+    pub fn shape(&self, core: Pt, now: f64, camera: Camera, view: Viewport, reduced: bool) -> Option<Shape> {
+        let p = self.power;
+        let alpha = 1.0 - (-p / 1.4).exp();
+        if alpha < 0.02 {
+            return None;
+        }
+        let foot = camera.world_point(core);
+        let half_width = ((1.2 + 3.0 * p) * camera.zoom).max(1.0);
+        let top_y = foot.y - (380.0 + 240.0 * p) * camera.zoom;
+        let reach = half_width * HALO;
+        if foot.y <= 0.0 || top_y >= view.height || foot.x + reach < 0.0 || foot.x - reach > view.width {
+            return None;
+        }
+        let pulses = if reduced {
+            vec![]
+        } else {
+            // Quick off the core, slowing as it thins out.
+            self.pulses
+                .iter()
+                .map(|born| ((now - born) / PULSE_SECONDS).clamp(0.0, 1.0))
+                .map(|t| (1.0 - (1.0 - t) * (1.0 - t)) as f32)
+                .collect()
+        };
+        Some(Shape { x: foot.x, foot_y: foot.y, top_y, half_width, alpha: alpha as f32, pulses })
+    }
+}
+
+/// How much wider than the body the halo around it is.
+pub const HALO: f64 = 3.2;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const CAMERA: Camera = Camera { x: -500.0, y: -700.0, zoom: 1.0 };
+    const VIEW: Viewport = Viewport { width: 1000.0, height: 800.0 };
+    const CORE: Pt = Pt { x: 0.0, y: 0.0 };
+
+    fn beam(count: usize) -> SkyBeam {
+        let mut b = SkyBeam::default();
+        b.update(Some(count), 0.0, false);
+        b
+    }
+
+    #[test]
+    fn nobody_working_is_no_beam_and_every_waifu_more_is_more_of_one() {
+        assert_eq!(beam(0).shape(CORE, 0.0, CAMERA, VIEW, false), None);
+        let shapes: Vec<Shape> = [1, 3, 10, 30, 100].iter().map(|n| beam(*n).shape(CORE, 0.0, CAMERA, VIEW, false).unwrap()).collect();
+        for pair in shapes.windows(2) {
+            assert!(pair[1].half_width > pair[0].half_width && pair[1].alpha > pair[0].alpha && pair[1].top_y < pair[0].top_y, "{pair:?}");
+        }
+        assert!(shapes[0].alpha < 0.45 && shapes[0].half_width < 4.0, "one waifu is a thread: {:?}", shapes[0]);
+        assert!(shapes[4].alpha <= 1.0);
+    }
+
+    #[test]
+    fn it_eases_to_a_new_count_holds_while_the_count_is_unknown_and_snaps_under_reduced_motion() {
+        let mut b = beam(2);
+        b.update(Some(12), 0.1, false);
+        assert!(b.level() > power(2) && b.level() < power(12) && b.moving(0.1));
+        b.update(None, 0.2, false);
+        assert!(b.level() < power(12), "an unknown count is not a count of zero");
+        for i in 0..400 {
+            b.update(Some(12), 0.2 + f64::from(i) * 0.05, false);
+        }
+        assert_eq!(b.level(), power(12));
+        assert!(!b.moving(30.0));
+        b.update(Some(0), 30.0, true);
+        assert_eq!(b.level(), 0.0, "reduced motion takes the new strength at once");
+    }
+
+    #[test]
+    fn arrivals_run_up_as_pulses_which_are_few_and_gone_when_they_reach_the_top() {
+        let mut b = beam(5);
+        for i in 0..10 {
+            b.pulse(f64::from(i) * 0.1);
+        }
+        let shape = b.shape(CORE, 1.0, CAMERA, VIEW, false).unwrap();
+        assert_eq!(shape.pulses.len(), MAX_PULSES);
+        assert!(shape.pulses.windows(2).all(|p| p[0] > p[1]), "older pulses are higher: {:?}", shape.pulses);
+        assert!(b.shape(CORE, 1.0, CAMERA, VIEW, true).unwrap().pulses.is_empty(), "reduced motion: the column alone");
+        b.update(Some(5), 0.9 + PULSE_SECONDS + 0.01, false);
+        assert!(b.shape(CORE, 3.0, CAMERA, VIEW, false).unwrap().pulses.is_empty());
+        let mut idle = beam(0);
+        idle.pulse(0.0);
+        assert!(!idle.moving(0.1), "no beam, no pulse");
+    }
+
+    #[test]
+    fn it_stands_on_the_core_at_any_zoom_and_shows_when_only_its_upper_part_is_in_view() {
+        let near = beam(6).shape(CORE, 0.0, CAMERA, VIEW, false).unwrap();
+        assert_eq!((near.x, near.foot_y), (500.0, 700.0));
+        let far = beam(6).shape(CORE, 0.0, Camera { zoom: 0.2, ..CAMERA }, VIEW, false).unwrap();
+        assert!(far.half_width >= 1.0 && far.foot_y - far.top_y > 100.0, "still a visible column zoomed out: {far:?}");
+        // The Beacon below the view: the beam still crosses it.
+        let below = Camera { x: -500.0, y: -1000.0, zoom: 1.0 };
+        assert!(beam(6).shape(CORE, 0.0, below, VIEW, false).is_some());
+        // Above it, or off to a side: nothing to draw.
+        assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: -500.0, y: 50.0, zoom: 1.0 }, VIEW, false), None);
+        assert_eq!(beam(6).shape(CORE, 0.0, Camera { x: 500.0, y: -700.0, zoom: 1.0 }, VIEW, false), None);
+    }
+}

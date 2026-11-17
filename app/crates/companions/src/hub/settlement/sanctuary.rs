@@ -2,7 +2,7 @@
 //! No terrain regeneration, whole-settlement redraw, or per-frame asset decoding.
 use crate::hub::settlement::patch;
 use crate::hub::{HubView, epoch_ms, idle_illumination, lighting, poly, rgba};
-use companion_hub::hearth::{RADIUS, Target, growth, sanctuary};
+use companion_hub::hearth::{RADIUS, Target, growth, sanctuary, skybeam};
 use companion_hub::world::Pt;
 use gpui::prelude::*;
 use gpui::{AnyElement, Bounds, Pixels, Window, canvas, div};
@@ -268,10 +268,14 @@ impl HubView {
         let wisps = self.hearth.energy.wisps(self.hearth.shaft(now), now, cam, viewport, reduced);
         let seconds = self.started.elapsed().as_secs_f64();
         let visible = self.hearth_visible();
+        let beam = self.hearth.beam.shape(self.hearth.shaft(now).foot, now as f64 / 1000., cam, viewport, reduced);
         canvas(
             |_, _, _| (),
             move |b: Bounds<Pixels>, _, window, _| {
                 window.paint_layer(b, |window| {
+                    if let Some(beam) = &beam {
+                        paint_beam(window, b.origin, beam, viewport.height, seconds, reduced);
+                    }
                     // Twelve deterministic, slow edge motes. No simulated emitters
                     // or ever-growing queues; none cross the central clearing.
                     if visible && !reduced {
@@ -319,6 +323,42 @@ impl HubView {
         .absolute()
         .size_full()
         .into_any_element()
+    }
+}
+
+/// The sky beam: stacked bands from the core upward, each fainter and a little wider than the one
+/// below, as a halo, a body and a hot thread. Bands outside the view are not painted.
+fn paint_beam(window: &mut Window, origin: gpui::Point<Pixels>, beam: &skybeam::Shape, view_height: f64, seconds: f64, reduced: bool) {
+    const BANDS: usize = 28;
+    // Where it leaves the core: a small bloom, so the column reads as coming from the Beacon.
+    let bloom = beam.half_width * 2.6;
+    if beam.foot_y - bloom < view_height {
+        patch(window, origin, 1., [beam.x - bloom, beam.foot_y - bloom, bloom * 2., bloom * 2.], 0x70b7ad, beam.alpha * 0.22, true);
+    }
+    let length = beam.foot_y - beam.top_y;
+    let band = length / BANDS as f64;
+    for i in 0..BANDS {
+        let (bottom, top) = (beam.foot_y - band * i as f64, beam.foot_y - band * (i + 1) as f64);
+        if bottom <= 0. || top >= view_height {
+            continue;
+        }
+        let t = (i as f64 + 0.5) / BANDS as f64;
+        // Light running upward: a slow shimmer, and a brighter stretch where a pulse is.
+        let shimmer = if reduced { 1. } else { 0.92 + 0.08 * (seconds * 2.1 - t * 10.).sin() };
+        let pulse =
+            beam.pulses.iter().map(|at| (1. - (t - f64::from(*at)).abs() / 0.09).max(0.) * (1. - f64::from(*at)).sqrt()).fold(0., f64::max);
+        let fade = (1. - t).powf(1.5) * shimmer;
+        let alpha = f64::from(beam.alpha);
+        let half = beam.half_width * (1. + 0.6 * t) * (1. + 0.5 * pulse);
+        let mut layer = |half: f64, colour: u32, a: f64| {
+            if a > 0.004 {
+                patch(window, origin, 1., [beam.x - half, top, half * 2., bottom - top], colour, a.min(1.) as f32, false);
+            }
+        };
+        layer(half * skybeam::HALO, 0x70b7ad, alpha * fade * 0.11 + pulse * 0.06);
+        layer(half * 1.8, 0x70b7ad, alpha * fade * 0.16 + pulse * 0.10);
+        layer(half, 0x70b7ad, alpha * fade * 0.38 + pulse * 0.22);
+        layer((half * 0.4).max(0.5), 0xe3d7a3, alpha * fade * 0.75 + pulse * 0.45);
     }
 }
 
