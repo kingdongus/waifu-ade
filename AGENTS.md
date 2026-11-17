@@ -36,6 +36,7 @@ Code, Codex or OpenCode). `docs/UX-CONSISTENCY-REVIEW.md` has the full glossary.
 ```sh
 # TypeScript: needs Node 24+ and `npm ci` once
 npm run typecheck
+npm run format                # Prettier over src/, test/, scripts/ and art/; `npm run check` fails on unformatted code
 npm test                      # all of test/*.test.ts, about a minute
 node --test --disable-warning=ExperimentalWarning test/worktrees.test.ts   # one file
 

@@ -16,8 +16,22 @@ function img(w: number, h: number, px: (x: number, y: number) => [number, number
   return { width: w, height: h, data };
 }
 /** A tiny pixel-art face: a few flat colours. */
-const pixelArt = (n: number) => img(n, n, (x, y) => ((x - n / 2) ** 2 + (y - n / 2) ** 2 < (n / 3) ** 2 ? (x % 7 === 0 ? [40, 30, 60, 255] : [240, 200, 170, 255]) : [0, 0, 0, 0]));
-const upscale = (src: Image, k: number) => img(src.width * k, src.height * k, (x, y) => [...src.data.subarray(((Math.floor(y / k) * src.width) + Math.floor(x / k)) * 4, ((Math.floor(y / k) * src.width) + Math.floor(x / k)) * 4 + 4)] as any);
+const pixelArt = (n: number) =>
+  img(n, n, (x, y) =>
+    (x - n / 2) ** 2 + (y - n / 2) ** 2 < (n / 3) ** 2 ? (x % 7 === 0 ? [40, 30, 60, 255] : [240, 200, 170, 255]) : [0, 0, 0, 0],
+  );
+const upscale = (src: Image, k: number) =>
+  img(
+    src.width * k,
+    src.height * k,
+    (x, y) =>
+      [
+        ...src.data.subarray(
+          (Math.floor(y / k) * src.width + Math.floor(x / k)) * 4,
+          (Math.floor(y / k) * src.width + Math.floor(x / k)) * 4 + 4,
+        ),
+      ] as any,
+  );
 
 test("mod/companion/portraits and sprites.js are built from the current roster and art", () => {
   assert.deepEqual(writeBuild(build(), true), [], "run npm run sprites");
@@ -39,8 +53,13 @@ test("pixel art saved upscaled is detected and rebuilt with hard edges at 384 px
   assert.equal(p.factor, 6, "64 × 6 = 384");
   // every 6×6 block is one colour
   const o = (x: number, y: number) => Buffer.from(p.image.data.subarray((y * 384 + x) * 4, (y * 384 + x) * 4 + 4)).toString("hex");
-  for (const [x, y] of [[100, 100], [200, 150], [190, 260]]) {
-    const bx = x - (x % 6), by = y - (y % 6);
+  for (const [x, y] of [
+    [100, 100],
+    [200, 150],
+    [190, 260],
+  ]) {
+    const bx = x - (x % 6),
+      by = y - (y % 6);
     assert.equal(o(x, y), o(bx, by));
   }
   // 40×40 doesn't divide 384: ×9 = 360, centred with a 12 px transparent border
@@ -84,8 +103,14 @@ test("imported art builds all characters; replacement art and extra frames are p
   cpSync(ART_DIR, artDir, { recursive: true });
   for (const s of [...STATES, "talk", "blink"]) writeFileSync(join(artDir, "mina", `${s}.png`), encodePng(pixelArt(96)));
   const b = build(artDir);
-  assert.match(b.report.find((l) => l.startsWith("mina"))!, /pixel art 96×96 ×4; frames idle, working, blocked, done, error, talk, blink/);
-  assert.match(b.report.find((l) => l.startsWith("soleil"))!, /illustration/);
+  assert.match(
+    b.report.find((l) => l.startsWith("mina"))!,
+    /pixel art 96×96 ×4; frames idle, working, blocked, done, error, talk, blink/,
+  );
+  assert.match(
+    b.report.find((l) => l.startsWith("soleil"))!,
+    /illustration/,
+  );
   assert.ok(b.files.has("mina/blink.png"));
   assert.match(b.js, /"mina":\{[^}]*"frames":\["idle","working","blocked","done","error","talk","blink"\]/);
 });
@@ -99,7 +124,13 @@ test("procedural template has five distinct expressions", () => {
 });
 
 test("mergeRects merges runs vertically (kept for the art tools)", () => {
-  assert.deepEqual(mergeRects([[true, true], [true, true]]), [0, 0, 2, 2]);
+  assert.deepEqual(
+    mergeRects([
+      [true, true],
+      [true, true],
+    ]),
+    [0, 0, 2, 2],
+  );
   assert.ok(encode(portrait(LOOKS.example, "idle"), LOOKS.example.colors).length > 5);
 });
 

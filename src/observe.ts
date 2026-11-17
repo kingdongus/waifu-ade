@@ -9,12 +9,22 @@ import { syncCodexProgress } from "./codex-progress.ts";
 
 export function observe(h = new Herdr()) {
   const errors: Record<string, string> = {};
-  const part = <T>(name: string, fn: () => T): T | null => { try { return fn(); } catch (e: any) { errors[name] = String(e?.message ?? e); return null; } };
+  const part = <T>(name: string, fn: () => T): T | null => {
+    try {
+      return fn();
+    } catch (e: any) {
+      errors[name] = String(e?.message ?? e);
+      return null;
+    }
+  };
   // One listing for all three; when it fails, the parts hear that rather than listing again or seeing an empty world.
   const terminals = part("terminals", () => h.terminals()) as HcTerminal[] | null;
   const result = {
     quests: part("quests", () => boardSnapshot(h, terminals)),
-    workspaces: part("workspaces", () => { if (!terminals) throw new Error(errors.terminals ?? "Terminal listing unavailable."); return workspaceRows(h, terminals); }),
+    workspaces: part("workspaces", () => {
+      if (!terminals) throw new Error(errors.terminals ?? "Terminal listing unavailable.");
+      return workspaceRows(h, terminals);
+    }),
     children: part("children", () => subagentSnapshot()),
     errors,
   };

@@ -14,18 +14,31 @@ beforeEach(() => {
 });
 const mina: Sender = { terminal: "t1", spawn: "s1", character: "mina", agent: "claude", project: "/repo", worktree: "/repo-wt" };
 const herdr = (spawn: string, state = "live") =>
-  new Herdr((_cmd, args) => ({ code: 0, stderr: "", stdout: JSON.stringify({ address: args[1], state, labels: { [LABEL.spawn]: spawn, [LABEL.project]: "/repo" } }) }));
+  new Herdr((_cmd, args) => ({
+    code: 0,
+    stderr: "",
+    stdout: JSON.stringify({ address: args[1], state, labels: { [LABEL.spawn]: spawn, [LABEL.project]: "/repo" } }),
+  }));
 
 test("a notice is stored unread, newest first; read and dismiss change it in place", () => {
   const a = postNotice(mina, { kind: "done", title: "Research  done:\nDrive markers", body: "25 applied." }, 1000);
   const b = postNotice(mina, { kind: "needs-you", title: "Which statuses qualify?" }, 2000);
   assert.equal(a.title, "Research done: Drive markers", "a title is one line");
-  assert.deepEqual(listNotices().map(n => [n.id, n.state]), [[b.id, "unread"], [a.id, "unread"]]);
+  assert.deepEqual(
+    listNotices().map((n) => [n.id, n.state]),
+    [
+      [b.id, "unread"],
+      [a.id, "unread"],
+    ],
+  );
   assert.equal(setNoticeState(a.id, "read"), 1);
   assert.equal(setNoticeState(a.id, "read"), 0, "already read");
   assert.equal(setNoticeState(b.id, "dismissed"), 1);
   assert.equal(setNoticeState(b.id, "read"), 0, "a dismissed notice stays dismissed");
-  assert.deepEqual(listNotices().map(n => [n.id, n.state]), [[a.id, "read"]]);
+  assert.deepEqual(
+    listNotices().map((n) => [n.id, n.state]),
+    [[a.id, "read"]],
+  );
   assert.equal(listNotices(true).length, 2);
   assert.equal(setNoticeState("all", "dismissed"), 1);
   assert.equal(listNotices().length, 0);
@@ -56,7 +69,11 @@ test("notices are validated and rate-limited per session", () => {
 test("waifu notify sends as the live session of its terminal, never as someone else", () => {
   assert.throws(() => notifyFromSession({ kind: "done", title: "x" }, herdr("s1")), /live companion/, "no spawn record");
   writeSpawn({ terminal: "t1", spawn: "s1", character: "mina", agent: "codex", cwd: "/repo-wt", worktree: "/repo-wt", ts: 1 });
-  assert.throws(() => notifyFromSession({ kind: "done", title: "x" }, herdr("other")), /live companion/, "the terminal holds another session");
+  assert.throws(
+    () => notifyFromSession({ kind: "done", title: "x" }, herdr("other")),
+    /live companion/,
+    "the terminal holds another session",
+  );
   assert.throws(() => notifyFromSession({ kind: "done", title: "x" }, herdr("s1", "finished")), /live companion/);
   const n = notifyFromSession({ kind: "done", title: "Research done" }, herdr("s1"));
   assert.deepEqual([n.terminal, n.spawn, n.character, n.agent, n.project, n.worktree], ["t1", "s1", "mina", "codex", "/repo", "/repo-wt"]);

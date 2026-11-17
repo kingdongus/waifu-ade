@@ -21,6 +21,9 @@ export function randomAdapter(
 ): Adapter {
   const preferences = harnessPreferences();
   const choices = Object.values(ADAPTERS).filter((a) => preferences[a.id]?.enabled !== false && available(a.program));
-  if (!choices.length) throw new Error("No enabled harness is installed. Enable an installed harness in Settings → Companions, or install Claude Code, Codex, or OpenCode.");
+  if (!choices.length)
+    throw new Error(
+      "No enabled harness is installed. Enable an installed harness in Settings → Companions, or install Claude Code, Codex, or OpenCode.",
+    );
   return choices[random(choices.length)];
 }

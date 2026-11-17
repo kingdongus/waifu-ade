@@ -23,9 +23,15 @@ export interface NormalizeOptions {
 export function blocksToParts(blocks: Block[]): Part[] {
   const parts: Part[] = [];
   let list: string[] = [];
-  const endList = () => { if (list.length) parts.push({ t: "say", s: list.join("\n") }); list = []; };
+  const endList = () => {
+    if (list.length) parts.push({ t: "say", s: list.join("\n") });
+    list = [];
+  };
   for (const b of blocks) {
-    if (b.t === "li") { list.push(`${"  ".repeat(b.depth)}${b.marker} ${spanText(b.spans)}`); continue; }
+    if (b.t === "li") {
+      list.push(`${"  ".repeat(b.depth)}${b.marker} ${spanText(b.spans)}`);
+      continue;
+    }
     endList();
     if (b.t === "code") parts.push({ t: "say", s: b.text });
     else if (b.t === "stage") parts.push({ t: "stage", s: b.s });
@@ -44,7 +50,11 @@ export function normalize(markdown: string, opts: NormalizeOptions): Part[] {
     const kept: Block[] = [];
     let run = 0;
     for (const b of blocks) {
-      if (b.t !== "li") { run = 0; kept.push(b); continue; }
+      if (b.t !== "li") {
+        run = 0;
+        kept.push(b);
+        continue;
+      }
       run += 1;
       if (run <= maxItems) kept.push(b);
       else if (run === maxItems + 1) kept.push({ t: "li", marker: "", depth: 0, spans: [{ s: "…" }] });
@@ -59,8 +69,14 @@ function cap(parts: Part[], max: number): Part[] {
   const out: Part[] = [];
   let used = 0;
   for (const p of parts) {
-    if (p.t === "stage") { out.push(p); continue; }
-    if (used >= max) { out.push({ t: "say", s: "…" }); break; }
+    if (p.t === "stage") {
+      out.push(p);
+      continue;
+    }
+    if (used >= max) {
+      out.push({ t: "say", s: "…" });
+      break;
+    }
     if (used + p.s.length > max) {
       const room = max - used;
       const cut = p.s.slice(0, room);

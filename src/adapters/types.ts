@@ -24,7 +24,13 @@ export interface Launch {
 
 /** One message the agent wrote, raw markdown. */
 /** `ts`: when the agent wrote it, from its own record (Codex's session file); the item is placed by it. */
-export interface Said { id: string; turn?: string; text: string; face: Face; ts?: number }
+export interface Said {
+  id: string;
+  turn?: string;
+  text: string;
+  face: Face;
+  ts?: number;
+}
 
 /** What a hook invocation told us. Every field is optional. */
 export interface TapResult {

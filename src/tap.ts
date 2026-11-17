@@ -14,15 +14,34 @@ import { blocksToParts, plainText } from "./normalize.ts";
 import { toBlocks } from "./rich.ts";
 import { paths } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
-import { ensureStateDirs, recordSession, writeQuestSource, writeVitals, recordSubagent, recordRelayEvent, promptContent, readSpawn, updateItems, writeStatus, type Item } from "./store.ts";
+import {
+  ensureStateDirs,
+  recordSession,
+  writeQuestSource,
+  writeVitals,
+  recordSubagent,
+  recordRelayEvent,
+  promptContent,
+  readSpawn,
+  updateItems,
+  writeStatus,
+  type Item,
+} from "./store.ts";
 import { askInChat, writeJson } from "./ask.ts";
 
-export interface TapArgs { agent: string; event: string; character: string; spawn: string; rest: string[] }
+export interface TapArgs {
+  agent: string;
+  event: string;
+  character: string;
+  spawn: string;
+  rest: string[];
+}
 
 export function parseTapArgs(argv: string[]): TapArgs {
   const [agent = "", event = "", ...more] = argv;
   const rest: string[] = [];
-  let character = "", spawn = "";
+  let character = "",
+    spawn = "";
   for (let i = 0; i < more.length; i++) {
     if (more[i] === "--character") character = more[++i] ?? "";
     else if (more[i] === "--spawn") spawn = more[++i] ?? "";
@@ -33,7 +52,11 @@ export function parseTapArgs(argv: string[]): TapArgs {
 
 function readStdin(): string {
   if (process.stdin.isTTY) return "";
-  try { return readFileSync(0, "utf8"); } catch { return ""; }
+  try {
+    return readFileSync(0, "utf8");
+  } catch {
+    return "";
+  }
 }
 
 /**
@@ -63,10 +86,28 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
   if (r.sessionId) recordSession(ctx.terminal, ctx.spawn, r.sessionId);
   const c = findCharacter(ctx.character);
   const base = { v: 2 as const, ts: ctx.now, terminal: ctx.terminal, character: ctx.character, agent: ctx.agent, spawn: ctx.spawn };
-  const render = (md: string) => { const blocks = toBlocks(md, c?.stageDirections ?? []); return { blocks, parts: blocksToParts(blocks) }; };
+  const render = (md: string) => {
+    const blocks = toBlocks(md, c?.stageDirections ?? []);
+    return { blocks, parts: blocksToParts(blocks) };
+  };
   const says: Item[] = (r.says ?? []).flatMap((s) => {
     const { blocks, parts } = render(s.text);
-    return parts.length ? [{ ...base, ...(s.ts !== undefined ? { ts: s.ts } : {}), kind: "say" as const, id: s.id, turn: s.turn, parts, blocks, text: plainText(parts), raw: s.text, face: s.face }] : [];
+    return parts.length
+      ? [
+          {
+            ...base,
+            ...(s.ts !== undefined ? { ts: s.ts } : {}),
+            kind: "say" as const,
+            id: s.id,
+            turn: s.turn,
+            parts,
+            blocks,
+            text: plainText(parts),
+            raw: s.text,
+            face: s.face,
+          },
+        ]
+      : [];
   });
   let you: Item | null = null;
   if (r.you) {
@@ -76,18 +117,30 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
   // Queued during a turn: dated when the user sent it, never from before this spawn.
   const steered: Item[] = (r.steered ?? [])
     .filter((s) => s.ts >= (currentSpawn?.ts ?? 0))
-    .map((s) => ({ ...base, ts: s.ts, kind: "you" as const, queued: true as const, id: s.id, ...promptContent(s.text, ctx.agent, s.sender, { at: s.ts }) }));
+    .map((s) => ({
+      ...base,
+      ts: s.ts,
+      kind: "you" as const,
+      queued: true as const,
+      id: s.id,
+      ...promptContent(s.text, ctx.agent, s.sender, { at: s.ts }),
+    }));
 
   if (you || steered.length || says.length || r.end) {
     const received: Item[] = [];
     updateItems(ctx.terminal, ctx.spawn, (items) => {
       const ids = new Set(items.map((m) => m.id));
       const out = [...items];
-      if (you && !ids.has(you.id)) { out.push(you); ids.add(you.id); received.push(you); }
+      if (you && !ids.has(you.id)) {
+        out.push(you);
+        ids.add(you.id);
+        received.push(you);
+      }
       for (const s of steered) {
         if (ids.has(s.id)) continue;
         const at = out.findIndex((m) => m.ts > s.ts); // by send time: hooks and Claude share the clock
-        if (at < 0) out.push(s); else out.splice(at, 0, s);
+        if (at < 0) out.push(s);
+        else out.splice(at, 0, s);
         ids.add(s.id);
         received.push(s);
       }
@@ -97,11 +150,13 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
         // with the same text in this turn) becomes the real message, in place.
         const since = turnStart(out);
         const standIn = out.findIndex((m, i) => i > since && m.kind === "say" && m.id.startsWith("end-") && m.text === s.text);
-        if (standIn >= 0) out[standIn] = { ...s, face: out[standIn].face, ...(out[standIn].activity ? { activity: out[standIn].activity } : {}) };
+        if (standIn >= 0)
+          out[standIn] = { ...s, face: out[standIn].face, ...(out[standIn].activity ? { activity: out[standIn].activity } : {}) };
         else if (r.says?.find((x) => x.id === s.id)?.ts !== undefined) {
           // Dated by the agent's own record: in time order with what is already there (a queued relay, the prompt).
           const at = out.findIndex((m) => m.ts > s.ts);
-          if (at < 0) out.push(s); else out.splice(at, 0, s);
+          if (at < 0) out.push(s);
+          else out.splice(at, 0, s);
         } else out.push(s);
       }
       const lastYou = turnStart(out);
@@ -110,7 +165,17 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
         const endParts = end.parts;
         const lastSay = out.findLastIndex((m, i) => i > lastYou && m.kind === "say");
         if (lastYou >= 0) out[lastYou] = { ...out[lastYou], ended: true };
-        if (endParts.length && (lastSay < 0 || out[lastSay].text !== plainText(endParts))) out.push({ ...base, kind: "say", id: r.end.id ?? `end-${ctx.now}`, parts: endParts, blocks: end.blocks, text: plainText(endParts), raw: r.end.text, face: "done" });
+        if (endParts.length && (lastSay < 0 || out[lastSay].text !== plainText(endParts)))
+          out.push({
+            ...base,
+            kind: "say",
+            id: r.end.id ?? `end-${ctx.now}`,
+            parts: endParts,
+            blocks: end.blocks,
+            text: plainText(endParts),
+            raw: r.end.text,
+            face: "done",
+          });
         else if (lastYou < 0) {
           // no prompt seen (e.g. the first turn before hooks loaded): mark the newest message
           const last = out.findLastIndex((m) => m.kind === "say");
@@ -124,7 +189,12 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
       return settleFaces(out);
     });
     // Cosmetic delivery events must never break a chat hook or delay its status.
-    for(const item of received)try{recordRelayEvent(item);}catch{/* the message itself is already saved */}
+    for (const item of received)
+      try {
+        recordRelayEvent(item);
+      } catch {
+        /* the message itself is already saved */
+      }
   }
   if (r.status) writeStatus(ctx.terminal, { status: r.status, ts: ctx.now, spawn: ctx.spawn });
   // Cosmetic state must never break a chat hook. No generic `end`/`done` inference:
@@ -132,13 +202,19 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
   try {
     if (r.you) recordEpisode(ctx.terminal, ctx.spawn, { id: r.you.id, state: "working" }, ctx.now, r.you.ts);
     if (r.episode) recordEpisode(ctx.terminal, ctx.spawn, r.episode, ctx.now, r.you?.ts);
-  } catch { /* the chat and status are already saved */ }
+  } catch {
+    /* the chat and status are already saved */
+  }
 }
 
 function forwardStatusLine(key: string, input: string) {
   try {
     const forward = JSON.parse(readFileSync(paths.statusForward(key), "utf8"));
-    if (typeof forward?.command === "string" && !/ claude (vitals|statusline)(?: |$)/.test(forward.command) && !forward.command.includes("companion-statusline")) {
+    if (
+      typeof forward?.command === "string" &&
+      !/ claude (vitals|statusline)(?: |$)/.test(forward.command) &&
+      !forward.command.includes("companion-statusline")
+    ) {
       const r = spawnSync("/bin/sh", ["-c", forward.command], { input, encoding: "utf8", timeout: 3000, maxBuffer: 1024 * 1024 });
       if (r.stdout) process.stdout.write(r.stdout);
     }
@@ -154,7 +230,10 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
     const input = stdin();
     const spawn = terminal ? readSpawn(terminal) : null;
     if (spawn?.agent === "claude") {
-      try { writeQuestSource(terminal!, spawn.spawn, JSON.parse(input)); writeVitals(terminal!, spawn.spawn, claudeVitals(JSON.parse(input), now())); } catch {}
+      try {
+        writeQuestSource(terminal!, spawn.spawn, JSON.parse(input));
+        writeVitals(terminal!, spawn.spawn, claudeVitals(JSON.parse(input), now()));
+      } catch {}
     }
     forwardStatusLine("global", input);
     return;
@@ -164,44 +243,80 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
   if (currentSpawn && currentSpawn.spawn !== a.spawn) return;
   if (a.agent === "opencode" && (currentSpawn?.spawn !== a.spawn || currentSpawn.agent !== "opencode")) return;
   const input = stdin();
-  if (a.agent === "claude") { try { const p = JSON.parse(input); if (!p.agent_id) recordSession(terminal,a.spawn,p.session_id); } catch {} }
+  if (a.agent === "claude") {
+    try {
+      const p = JSON.parse(input);
+      if (!p.agent_id) recordSession(terminal, a.spawn, p.session_id);
+    } catch {}
+  }
   if (a.agent === "opencode" && a.event !== "sync") {
-    if (a.event === "context") { process.stdout.write(peerContext(terminal, a.spawn)); return; }
-    let p: any; try { p = JSON.parse(input); } catch { return; }
-    if (a.event === "session") recordSession(terminal,a.spawn,p.id);
-    if (a.event === "child" && typeof p.id === "string") recordSubagent(terminal, a.spawn, p.id, String(p.name || "Subagent"), p.running === true);
-    if (a.event === "vitals" && Number.isFinite(p.mana?.remaining) && p.mana.remaining >= 0 && p.mana.remaining <= 100) writeVitals(terminal, a.spawn, { ts: now(), health: null, mana: p.mana });
-    if (a.event === "todos" && Array.isArray(p)) writeJson(paths.quests(terminal), { spawn: a.spawn, quests: p.slice(0, 200)
-      .filter(t => typeof t.content === "string" && ["pending", "in_progress", "completed"].includes(t.status))
-      .map((t, i) => ({ id: String(t.id ?? i), text: t.content.slice(0, 1000), status: t.status })) });
+    if (a.event === "context") {
+      process.stdout.write(peerContext(terminal, a.spawn));
+      return;
+    }
+    let p: any;
+    try {
+      p = JSON.parse(input);
+    } catch {
+      return;
+    }
+    if (a.event === "session") recordSession(terminal, a.spawn, p.id);
+    if (a.event === "child" && typeof p.id === "string")
+      recordSubagent(terminal, a.spawn, p.id, String(p.name || "Subagent"), p.running === true);
+    if (a.event === "vitals" && Number.isFinite(p.mana?.remaining) && p.mana.remaining >= 0 && p.mana.remaining <= 100)
+      writeVitals(terminal, a.spawn, { ts: now(), health: null, mana: p.mana });
+    if (a.event === "todos" && Array.isArray(p))
+      writeJson(paths.quests(terminal), {
+        spawn: a.spawn,
+        quests: p
+          .slice(0, 200)
+          .filter((t) => typeof t.content === "string" && ["pending", "in_progress", "completed"].includes(t.status))
+          .map((t, i) => ({ id: String(t.id ?? i), text: t.content.slice(0, 1000), status: t.status })),
+      });
     return;
   }
   if (a.agent === "claude" && a.event === "vitals") {
-    try { writeQuestSource(terminal, a.spawn, JSON.parse(input)); writeVitals(terminal, a.spawn, claudeVitals(JSON.parse(input), now())); } catch {}
+    try {
+      writeQuestSource(terminal, a.spawn, JSON.parse(input));
+      writeVitals(terminal, a.spawn, claudeVitals(JSON.parse(input), now()));
+    } catch {}
     forwardStatusLine(a.spawn, input);
     return;
   }
   if (a.agent === "claude" && ["child-start", "child-stop"].includes(a.event)) {
-    try { const p = JSON.parse(input); if (typeof p.agent_id === "string") recordSubagent(terminal, a.spawn, p.agent_id, String(p.agent_type || "Subagent"), a.event === "child-start"); } catch {}
+    try {
+      const p = JSON.parse(input);
+      if (typeof p.agent_id === "string")
+        recordSubagent(terminal, a.spawn, p.agent_id, String(p.agent_type || "Subagent"), a.event === "child-start");
+    } catch {}
     return;
   }
   if (a.agent === "claude" && a.event === "ask") {
     // Permission output is a decision, separate from prompt context.
     let req: unknown = {};
-    try { req = JSON.parse(input || "{}"); } catch { return; }
+    try {
+      req = JSON.parse(input || "{}");
+    } catch {
+      return;
+    }
     ensureStateDirs();
     const out = askInChat(req, { terminal, spawn: a.spawn });
     if (out) process.stdout.write(out);
     return;
   }
-  if (a.agent === "claude") { try { writeQuestSource(terminal, a.spawn, JSON.parse(input)); } catch {} }
+  if (a.agent === "claude") {
+    try {
+      writeQuestSource(terminal, a.spawn, JSON.parse(input));
+    } catch {}
+  }
   const result = adapter(a.agent).tap({ event: a.event, stdin: input, args: a.rest, terminal });
   if (!result.status && !result.you && !result.steered?.length && !result.says?.length && !result.end && !result.episode) return;
   ensureStateDirs();
   applyTap(result, { terminal, character: a.character, agent: a.agent, spawn: a.spawn, now: now() });
-  if(a.agent === "claude" && a.event === "prompt" && currentSpawn?.spawn === a.spawn){
-    const context=peerContext(terminal,a.spawn);
-    if(context)process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:"UserPromptSubmit",additionalContext:context}}));
+  if (a.agent === "claude" && a.event === "prompt" && currentSpawn?.spawn === a.spawn) {
+    const context = peerContext(terminal, a.spawn);
+    if (context)
+      process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: context } }));
   }
 }
 
@@ -209,7 +324,13 @@ export function tapMain(argv: string[]): number {
   try {
     runTap(argv);
   } catch (e) {
-    try { appendFileSync(paths.log(), `${new Date().toISOString()} tap ${argv.slice(0, 2).join(" ")}: ${(e as Error).stack ?? e}\n`, { mode: 0o600 }); } catch { /* nowhere to log */ }
+    try {
+      appendFileSync(paths.log(), `${new Date().toISOString()} tap ${argv.slice(0, 2).join(" ")}: ${(e as Error).stack ?? e}\n`, {
+        mode: 0o600,
+      });
+    } catch {
+      /* nowhere to log */
+    }
   }
   return 0;
 }

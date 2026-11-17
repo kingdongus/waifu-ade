@@ -1,0 +1,10 @@
+# Only the TypeScript that is written by hand is formatted.
+/*
+!/src
+!/test
+!/scripts
+!/art
+/art/*
+!/art/*.ts
+/scripts/*
+!/scripts/*.ts

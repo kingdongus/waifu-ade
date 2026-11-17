@@ -22,7 +22,8 @@ const mirror = (x: number) => SIZE - 1 - x;
 function ellipse(g: Grid, cx: number, cy: number, rx: number, ry: number, k: Key, keep = (_x: number, _y: number) => true) {
   for (let y = 0; y < SIZE; y++)
     for (let x = 0; x < SIZE; x++) {
-      const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry;
+      const dx = (x + 0.5 - cx) / rx,
+        dy = (y + 0.5 - cy) / ry;
       if (dx * dx + dy * dy <= 1 && keep(x, y)) set(g, x, y, k);
     }
 }
@@ -37,9 +38,23 @@ function both(g: Grid, x: number, y: number, k: Key) {
 
 // Stamp letters → colour keys. "." leaves the pixel alone.
 const LETTERS: Record<string, string> = {
-  o: "outline", w: "eyeWhite", e: "iris", E: "irisDark", m: "mouth", M: "tongue",
-  b: "blush", x: "sweat", y: "sparkle", t: "tear", a: "accent", h: "hair", s: "skinShadow",
-  r: "ribbon", c: "collar", H: "hairShadow", l: "hairHi",
+  o: "outline",
+  w: "eyeWhite",
+  e: "iris",
+  E: "irisDark",
+  m: "mouth",
+  M: "tongue",
+  b: "blush",
+  x: "sweat",
+  y: "sparkle",
+  t: "tear",
+  a: "accent",
+  h: "hair",
+  s: "skinShadow",
+  r: "ribbon",
+  c: "collar",
+  H: "hairShadow",
+  l: "hairHi",
 };
 function stamp(g: Grid, x0: number, y0: number, rows: string[], flip = false) {
   rows.forEach((row, dy) => {
@@ -101,36 +116,54 @@ export function portrait(look: Look, state: PortraitState): Grid {
 
   // 2. Body and neck.
   ellipse(g, 20, 43.5, 15.6, 9.4, "cloth");
-  for (let y = 33; y < SIZE; y++) for (let x = 0; x < SIZE; x++) if (get(g, x, y) === "cloth" && (x < 11 || x > 28)) set(g, x, y, "clothShadow");
+  for (let y = 33; y < SIZE; y++)
+    for (let x = 0; x < SIZE; x++) if (get(g, x, y) === "cloth" && (x < 11 || x > 28)) set(g, x, y, "clothShadow");
   rect(g, 17, 29, 6, 6, "skin");
   rect(g, 17, 31, 6, 1, "skinShadow");
-  both(g, 16, 34, "collar"); both(g, 17, 35, "collar"); both(g, 18, 36, "collar");
+  both(g, 16, 34, "collar");
+  both(g, 17, 35, "collar");
+  both(g, 18, 36, "collar");
   rect(g, 19, 35, 2, 1, "skin");
 
   // 3. Face: an ellipse that narrows towards the chin.
   for (let y = 0; y < SIZE; y++)
     for (let x = 0; x < SIZE; x++) {
-      const cy = 21.5, ry = 9.4;
+      const cy = 21.5,
+        ry = 9.4;
       const t = Math.max(0, (y + 0.5 - cy) / ry);
       const rx = 8.2 * (1 - 0.32 * t * t);
-      const dx = (x + 0.5 - 20) / rx, dy = (y + 0.5 - cy) / ry;
+      const dx = (x + 0.5 - 20) / rx,
+        dy = (y + 0.5 - cy) / ry;
       if (dx * dx + dy * dy <= 1) set(g, x, y, "skin");
     }
 
   // 4. Side locks framing the face.
   if (st === "twintails") {
-    for (let y = 15; y <= 27; y++) { both(g, 10, y, "hair"); if (y <= 23) both(g, 11, y, "hair"); }
+    for (let y = 15; y <= 27; y++) {
+      both(g, 10, y, "hair");
+      if (y <= 23) both(g, 11, y, "hair");
+    }
   } else if (st === "hime") {
-    for (let y = 15; y <= 29; y++) { both(g, 10, y, "hair"); both(g, 11, y, "hair"); if (y <= 25) both(g, 12, y, "hair"); }
+    for (let y = 15; y <= 29; y++) {
+      both(g, 10, y, "hair");
+      both(g, 11, y, "hair");
+      if (y <= 25) both(g, 12, y, "hair");
+    }
   } else {
-    for (let y = 15; y <= 26; y++) { both(g, 10, y, "hair"); if (y <= 24) both(g, 11, y, "hair"); }
+    for (let y = 15; y <= 26; y++) {
+      both(g, 10, y, "hair");
+      if (y <= 24) both(g, 11, y, "hair");
+    }
   }
 
   // 5. Crown and bangs. Bottom edge per column 11..19 (mirrored).
   ellipse(g, 20, 17.5, 12, 13.2, "hair", (_x, y) => y <= 15);
-  const bangs = st === "twintails" ? [16, 15, 17, 16, 15, 17, 16, 15, 16]
-    : st === "hime" ? [16, 16, 16, 16, 16, 16, 16, 16, 16]
-    : [15, 16, 17, 16, 16, 15, 15, 16, 15];
+  const bangs =
+    st === "twintails"
+      ? [16, 15, 17, 16, 15, 17, 16, 15, 16]
+      : st === "hime"
+        ? [16, 16, 16, 16, 16, 16, 16, 16, 16]
+        : [15, 16, 17, 16, 16, 15, 15, 16, 15];
   bangs.forEach((bottom, i) => {
     for (let y = 11; y <= bottom; y++) both(g, 11 + i, y, "hair");
   });
@@ -138,8 +171,7 @@ export function portrait(look: Look, state: PortraitState): Grid {
 
   // 6. Shading: under the fringe, hair edges, a highlight on the crown.
   for (let y = 1; y < SIZE; y++)
-    for (let x = 0; x < SIZE; x++)
-      if (get(g, x, y) === "skin" && get(g, x, y - 1) === "hair") set(g, x, y, "skinShadow");
+    for (let x = 0; x < SIZE; x++) if (get(g, x, y) === "skin" && get(g, x, y - 1) === "hair") set(g, x, y, "skinShadow");
   for (let y = 0; y < SIZE; y++)
     for (let x = 0; x < SIZE; x++)
       if (get(g, x, y) === "hair" && get(g, x, y + 1) !== "hair" && get(g, x, y + 1) !== "hairShadow") set(g, x, y, "hairShadow");
@@ -150,11 +182,22 @@ export function portrait(look: Look, state: PortraitState): Grid {
   // a highlight down each twin tail, shade on the bob's sides.
   for (const x of [13, 17]) {
     const bottom = bangs[x - 11];
-    for (let y = 12; y < bottom; y++) { if (get(g, x, y) === "hair") set(g, x, y, "hairShadow"); if (get(g, mirror(x), y) === "hair") set(g, mirror(x), y, "hairShadow"); }
+    for (let y = 12; y < bottom; y++) {
+      if (get(g, x, y) === "hair") set(g, x, y, "hairShadow");
+      if (get(g, mirror(x), y) === "hair") set(g, mirror(x), y, "hairShadow");
+    }
   }
   if (st === "hime") for (let y = 5; y <= 11; y++) set(g, 16 - Math.floor((y - 5) / 3), y, "hairShadow");
-  if (st === "twintails") for (let y = 19; y <= 30; y++) { if (get(g, 4, y) === "hair") set(g, 4, y, "hairHi"); if (get(g, 35, y) === "hair") set(g, 35, y, "hairHi"); }
-  if (st === "bob") for (let y = 17; y <= 25; y++) { if (get(g, 9, y) === "hair") set(g, 9, y, "hairShadow"); if (get(g, 30, y) === "hair") set(g, 30, y, "hairShadow"); }
+  if (st === "twintails")
+    for (let y = 19; y <= 30; y++) {
+      if (get(g, 4, y) === "hair") set(g, 4, y, "hairHi");
+      if (get(g, 35, y) === "hair") set(g, 35, y, "hairHi");
+    }
+  if (st === "bob")
+    for (let y = 17; y <= 25; y++) {
+      if (get(g, 9, y) === "hair") set(g, 9, y, "hairShadow");
+      if (get(g, 30, y) === "hair") set(g, 30, y, "hairShadow");
+    }
 
   // 6c. Outfit.
   if (look.outfit === "sailor") {
@@ -163,7 +206,10 @@ export function portrait(look: Look, state: PortraitState): Grid {
   } else if (look.outfit === "cardigan") {
     stamp(g, 19, 37, ["r"]);
     stamp(g, 19, 39, ["r"]);
-    for (let y = 36; y < SIZE; y++) { set(g, 15, y, "clothShadow"); set(g, 24, y, "clothShadow"); }
+    for (let y = 36; y < SIZE; y++) {
+      set(g, 15, y, "clothShadow");
+      set(g, 24, y, "clothShadow");
+    }
   } else {
     pair(g, 16, 36, ["r", "r", "r"]);
     for (let x = 10; x <= 29; x++) if (get(g, x, 34) === "cloth") set(g, x, 34, "clothShadow");
@@ -174,13 +220,18 @@ export function portrait(look: Look, state: PortraitState): Grid {
   pair(g, 13, 17, brows);
   pair(g, 13, 19, EYES[state]);
   set(g, 19, 25, "skinShadow"); // nose
-  const mouth = { idle: MOUTHS[look.idleMouth], working: MOUTHS.focus, blocked: MOUTHS.gasp, done: MOUTHS.grin, error: MOUTHS.wobble }[state];
+  const mouth = { idle: MOUTHS[look.idleMouth], working: MOUTHS.focus, blocked: MOUTHS.gasp, done: MOUTHS.grin, error: MOUTHS.wobble }[
+    state
+  ];
   stamp(g, 17, 27, mouth);
 
   // 8. State extras.
   if (state === "done" || (state === "blocked" && look.style === "twintails") || (look.rosy && state === "idle")) pair(g, 12, 26, ["bbb"]);
   if (state === "blocked") stamp(g, 29, 11, [".x.", "xxx", "xxx", "xxx", ".x."]);
-  if (state === "done") { stamp(g, 31, 3, ["..y..", "..y..", "yyyyy", "..y..", "..y.."]); set(g, 6, 6, "sparkle"); }
+  if (state === "done") {
+    stamp(g, 31, 3, ["..y..", "..y..", "yyyyy", "..y..", "..y.."]);
+    set(g, 6, 6, "sparkle");
+  }
   if (state === "error") stamp(g, 14, 25, ["t", "t", "t", "t"]);
   if (state === "working") stamp(g, 29, 8, ["y.y.y"]); // "..." thinking dots
 
@@ -199,7 +250,12 @@ export function portrait(look: Look, state: PortraitState): Grid {
   for (let y = 0; y < SIZE; y++)
     for (let x = 0; x < SIZE; x++) {
       if (g[y][x] !== null) continue;
-      const touches = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+      const touches = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ].some(([dx, dy]) => {
         const k = get(g, x + dx, y + dy);
         return k !== null && k !== "sparkle" && k !== "outline";
       });
@@ -236,12 +292,19 @@ export function mergeRects(mask: boolean[][]): number[] {
     const next = new Map<string, number[]>();
     let x = 0;
     while (x < mask[y].length) {
-      if (!mask[y][x]) { x++; continue; }
+      if (!mask[y][x]) {
+        x++;
+        continue;
+      }
       const x0 = x;
       while (x < mask[y].length && mask[y][x]) x++;
       const key = `${x0}:${x - x0}`;
       const r = open.get(key);
-      if (r) { r[3]++; next.set(key, r); open.delete(key); } else next.set(key, [x0, y, x - x0, 1]);
+      if (r) {
+        r[3]++;
+        next.set(key, r);
+        open.delete(key);
+      } else next.set(key, [x0, y, x - x0, 1]);
     }
     for (const r of open.values()) done.push(r);
     open = next;

@@ -9,24 +9,51 @@ import { readSpawn } from "./store.ts";
 
 export type QuestEstimate = 1 | 2 | 3 | 4 | 5 | "unknown";
 export type QuestState = "open" | "starting" | "active" | "completed" | "failed";
-export interface SessionRef { terminal: string; spawn: string }
+export interface SessionRef {
+  terminal: string;
+  spawn: string;
+}
 export interface Attempt {
   /** A deliberate inn restart: retain the attempt while its terminal is replaced. */
   restUntil?: number;
-  id: string; spawn: string; character: string; worktree: string; name: string;
-  ts: number; terminal?: string; gatePid?: number; ready?: boolean; claimed?: boolean; pid?: number;
+  id: string;
+  spawn: string;
+  character: string;
+  worktree: string;
+  name: string;
+  ts: number;
+  terminal?: string;
+  gatePid?: number;
+  ready?: boolean;
+  claimed?: boolean;
+  pid?: number;
   /** The sessions above the performer in its lineage when the attempt began, nearest first: they may report it too. */
   supervisors?: SessionRef[];
 }
 export interface Quest {
-  id: string; revision: number; title: string; summary: string; details: string;
-  project: string; agent: string; author: string; state: QuestState; ts: number;
-  effort: QuestEstimate; impact: QuestEstimate;
-  updated: number; attempts: Attempt[]; reason?: string; dismissed?: boolean;
+  id: string;
+  revision: number;
+  title: string;
+  summary: string;
+  details: string;
+  project: string;
+  agent: string;
+  author: string;
+  state: QuestState;
+  ts: number;
+  effort: QuestEstimate;
+  impact: QuestEstimate;
+  updated: number;
+  attempts: Attempt[];
+  reason?: string;
+  dismissed?: boolean;
   /** The companion session that posted it: its performer is drawn as that companion's child. */
   parent?: SessionRef;
 }
-interface Board { quests: Quest[]; preferences: Record<string, boolean> }
+interface Board {
+  quests: Quest[];
+  preferences: Record<string, boolean>;
+}
 const directory = () => join(stateDir(), "quest-board");
 const file = () => join(directory(), "board.sqlite");
 const empty = (): Board => ({ quests: [], preferences: {} });
@@ -41,7 +68,9 @@ export function readBoard(): Board {
     // Another process may have opened the new database but not initialized it yet.
     if (String(e.message).includes("no such table: board")) return empty();
     throw e;
-  } finally { db.close(); }
+  } finally {
+    db.close();
+  }
 }
 /** SQLite's process-safe transaction releases its lock even after a killed writer. */
 export function editBoard<T>(fn: (board: Board) => T): T {
@@ -50,17 +79,23 @@ export function editBoard<T>(fn: (board: Board) => T): T {
   try {
     db.exec("PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS board (id INTEGER PRIMARY KEY, data TEXT NOT NULL); BEGIN IMMEDIATE");
     const row = db.prepare("SELECT data FROM board WHERE id=1").get() as { data: string } | undefined;
-    const board: Board = row ? JSON.parse(row.data) : empty(), result = fn(board);
+    const board: Board = row ? JSON.parse(row.data) : empty(),
+      result = fn(board);
     db.prepare("INSERT INTO board(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data").run(JSON.stringify(board));
     db.exec("COMMIT");
     return result;
-  } finally { db.close(); }
+  } finally {
+    db.close();
+  }
 }
 export const attempt = (q: Quest) => q.attempts.at(-1);
 export const unfinished = (q: Quest) => !q.dismissed && (q.state === "starting" || q.state === "active");
-function changed(q: Quest) { q.revision++; q.updated = Date.now(); }
+function changed(q: Quest) {
+  q.revision++;
+  q.updated = Date.now();
+}
 export function questById(id: string): Quest {
-  const q = readBoard().quests.find(q => q.id === id && !q.dismissed);
+  const q = readBoard().quests.find((q) => q.id === id && !q.dismissed);
   if (!q) throw new Error("Quest no longer on the board.");
   return q;
 }
@@ -68,62 +103,129 @@ export function questById(id: string): Quest {
 const titleField = (value: string) => field(value.replace(/\s+/g, " "), 100, "Title");
 function field(value: string, max: number, name: string): string {
   value = value.trim();
-  if (!value || value.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value)) throw new Error(`${name} must contain 1–${max} characters of plain text.`);
+  if (!value || value.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value))
+    throw new Error(`${name} must contain 1–${max} characters of plain text.`);
   return value;
 }
 export function parseEstimate(value: unknown, label: string): QuestEstimate {
   if (value === "unknown") return "unknown";
-  if ((typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5) || (typeof value === "string" && /^[1-5]$/.test(value))) return Number(value) as QuestEstimate;
+  if (
+    (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5) ||
+    (typeof value === "string" && /^[1-5]$/.test(value))
+  )
+    return Number(value) as QuestEstimate;
   throw new Error(`${label} is required: use 1–5 or "unknown" (--${label.toLowerCase()}).`);
 }
-export function postQuest(input: Pick<Quest, "title" | "summary" | "details" | "project" | "agent" | "author" | "effort" | "impact" | "parent">): Quest {
-  const effort = parseEstimate(input.effort,"Effort"), impact = parseEstimate(input.impact,"Impact");
-  const title = titleField(input.title), summary = field(input.summary, 400, "Summary");
+export function postQuest(
+  input: Pick<Quest, "title" | "summary" | "details" | "project" | "agent" | "author" | "effort" | "impact" | "parent">,
+): Quest {
+  const effort = parseEstimate(input.effort, "Effort"),
+    impact = parseEstimate(input.impact, "Impact");
+  const title = titleField(input.title),
+    summary = field(input.summary, 400, "Summary");
   const details = input.details ? field(input.details, 16000, "Details") : "";
-  return editBoard(b => {
-    if (b.quests.filter(q => !q.dismissed).length >= 200) throw new Error("Board full (200 quests). Dismiss old entries first.");
-    const q: Quest = { ...input, title, summary, details, effort, impact, id: randomUUID(), revision: 1, state: "open", ts: Date.now(), updated: Date.now(), attempts: [] };
-    b.quests.push(q); return q;
+  return editBoard((b) => {
+    if (b.quests.filter((q) => !q.dismissed).length >= 200) throw new Error("Board full (200 quests). Dismiss old entries first.");
+    const q: Quest = {
+      ...input,
+      title,
+      summary,
+      details,
+      effort,
+      impact,
+      id: randomUUID(),
+      revision: 1,
+      state: "open",
+      ts: Date.now(),
+      updated: Date.now(),
+      attempts: [],
+    };
+    b.quests.push(q);
+    return q;
   });
 }
 /** `character` is a roster id; "random" is resolved by the caller (quest-runner's questCharacter), so the policy lives in cast.ts alone. */
 export function reserveQuest(id: string, revision: number, character: string): Quest {
-  return editBoard(b => {
-    const q = b.quests.find(q => q.id === id && !q.dismissed);
-    if (!q || q.revision !== revision || !["open", "failed"].includes(q.state)) throw new Error("Quest changed or already accepted. Refresh the board.");
+  return editBoard((b) => {
+    const q = b.quests.find((q) => q.id === id && !q.dismissed);
+    if (!q || q.revision !== revision || !["open", "failed"].includes(q.state))
+      throw new Error("Quest changed or already accepted. Refresh the board.");
     const selected = findCharacter(character);
     if (!selected) throw new Error(`Unknown quest character: ${character}`);
     const spawn = randomBytes(4).toString("hex");
-    const slug = q.title.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-").slice(0, 48).replace(/^-+|-+$/g, "") || "task";
+    const slug =
+      q.title
+        .normalize("NFKD")
+        .replace(/\p{M}/gu, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .slice(0, 48)
+        .replace(/^-+|-+$/g, "") || "task";
     const name = `quest-${slug}-${spawn}`;
     // The performer is launched as the poster's child: its supervisors are the poster and those above it.
-    q.attempts.push({ id: randomUUID(), spawn, character: selected.id, name, ts: Date.now(), worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name), supervisors: lineage(q.parent, b) });
-    q.state = "starting"; q.reason = undefined; changed(q); return q;
+    q.attempts.push({
+      id: randomUUID(),
+      spawn,
+      character: selected.id,
+      name,
+      ts: Date.now(),
+      worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name),
+      supervisors: lineage(q.parent, b),
+    });
+    q.state = "starting";
+    q.reason = undefined;
+    changed(q);
+    return q;
   });
 }
 /**
  * A companion takes a quest itself, in the session and worktree it already has: an attempt bound to that
  * session from the start (no launch, no gate), so `waifu quest complete|fail` work from it at once.
  */
-export function takeQuest(id: string, revision: number, session: { terminal: string; spawn: string; character: string; worktree: string }): Quest {
-  return editBoard(b => {
-    const q = b.quests.find(q => q.id === id && !q.dismissed);
-    if (!q || q.revision !== revision || !["open", "failed"].includes(q.state)) throw new Error("Quest changed or already accepted. Refresh the board.");
-    q.attempts.push({ id: randomUUID(), spawn: session.spawn, character: session.character, name: basename(session.worktree), ts: Date.now(), worktree: session.worktree, terminal: session.terminal, ready: true, claimed: true, supervisors: lineage(parentOf(session, b), b) });
-    q.state = "active"; q.reason = undefined; changed(q); return q;
+export function takeQuest(
+  id: string,
+  revision: number,
+  session: { terminal: string; spawn: string; character: string; worktree: string },
+): Quest {
+  return editBoard((b) => {
+    const q = b.quests.find((q) => q.id === id && !q.dismissed);
+    if (!q || q.revision !== revision || !["open", "failed"].includes(q.state))
+      throw new Error("Quest changed or already accepted. Refresh the board.");
+    q.attempts.push({
+      id: randomUUID(),
+      spawn: session.spawn,
+      character: session.character,
+      name: basename(session.worktree),
+      ts: Date.now(),
+      worktree: session.worktree,
+      terminal: session.terminal,
+      ready: true,
+      claimed: true,
+      supervisors: lineage(parentOf(session, b), b),
+    });
+    q.state = "active";
+    q.reason = undefined;
+    changed(q);
+    return q;
   });
 }
 /** All callbacks are fenced against replacement and dismissal. */
 export function updateAttempt(id: string, token: string, fn: (q: Quest, a: Attempt) => void): boolean {
-  return editBoard(b => {
-    const q = b.quests.find(q => q.id === id), a = q && attempt(q);
+  return editBoard((b) => {
+    const q = b.quests.find((q) => q.id === id),
+      a = q && attempt(q);
     if (!q || !a || a.id !== token || !unfinished(q)) return false;
-    fn(q, a); changed(q); return true;
+    fn(q, a);
+    changed(q);
+    return true;
   });
 }
 export function failQuest(id: string, token: string, reason: string, expected?: SessionRef): boolean {
-  return updateAttempt(id, token, (q, a) => { if ((a.restUntil ?? 0) > Date.now() || (expected && (a.terminal !== expected.terminal || a.spawn !== expected.spawn))) return; q.state = "failed"; q.reason = reason.slice(0, 2000); });
+  return updateAttempt(id, token, (q, a) => {
+    if ((a.restUntil ?? 0) > Date.now() || (expected && (a.terminal !== expected.terminal || a.spawn !== expected.spawn))) return;
+    q.state = "failed";
+    q.reason = reason.slice(0, 2000);
+  });
 }
 const same = (a: SessionRef, b: SessionRef) => a.terminal === b.terminal && a.spawn === b.spawn;
 /**
@@ -135,12 +237,13 @@ const same = (a: SessionRef, b: SessionRef) => a.terminal === b.terminal && a.sp
 export function parentOf(s: SessionRef, board: Board = readBoard()): SessionRef | undefined {
   const rec = readSpawn(s.terminal);
   if (rec?.spawn === s.spawn && rec.parent) return rec.parent;
-  return board.quests.find(q => q.attempts.some(a => a.pid !== undefined && a.terminal === s.terminal && a.spawn === s.spawn))?.parent;
+  return board.quests.find((q) => q.attempts.some((a) => a.pid !== undefined && a.terminal === s.terminal && a.spawn === s.spawn))?.parent;
 }
 /** `from` and the sessions above it, nearest first. */
 export function lineage(from: SessionRef | undefined, board: Board = readBoard()): SessionRef[] {
   const out: SessionRef[] = [];
-  for (let at = from; at && out.length < 32 && !out.some(s => same(s, at!)); at = parentOf(at, board)) out.push({ terminal: at.terminal, spawn: at.spawn });
+  for (let at = from; at && out.length < 32 && !out.some((s) => same(s, at!)); at = parentOf(at, board))
+    out.push({ terminal: at.terminal, spawn: at.spawn });
   return out;
 }
 /** Who may report an attempt besides its performer: as recorded when it began, else (an older attempt) resolved now. */
@@ -154,13 +257,16 @@ export function supervisorsOf(a: Attempt, board: Board = readBoard()): SessionRe
  * fails one still running. A repeated report returns the quest unchanged.
  */
 export function settleAttempt(id: string, token: string, completed: boolean, reason: string): Quest {
-  return editBoard(b => {
-    const q = b.quests.find(q => q.id === id && !q.dismissed);
+  return editBoard((b) => {
+    const q = b.quests.find((q) => q.id === id && !q.dismissed);
     if (!q || attempt(q)?.id !== token) throw new Error("Quest attempt is no longer current.");
     const to: QuestState = completed ? "completed" : "failed";
     if (q.state === to) return q;
     if (!(completed ? ["active", "failed"] : ["starting", "active"]).includes(q.state)) throw new Error(`Quest is ${q.state}.`);
-    q.state = to; q.reason = reason.slice(0, 2000); changed(q); return q;
+    q.state = to;
+    q.reason = reason.slice(0, 2000);
+    changed(q);
+    return q;
   });
 }
 /**
@@ -169,15 +275,17 @@ export function settleAttempt(id: string, token: string, completed: boolean, rea
  * the revision it was made against, so a concurrent change is refused rather than overwritten.
  */
 export function editQuest(id: string, revision: number, changes: { title?: string; summary?: string; details?: string }) {
-  if (changes.title === undefined && changes.summary === undefined && changes.details === undefined) throw new Error("Nothing to change: give --title, --summary or --details.");
+  if (changes.title === undefined && changes.summary === undefined && changes.details === undefined)
+    throw new Error("Nothing to change: give --title, --summary or --details.");
   const title = changes.title !== undefined ? titleField(changes.title) : undefined;
   const summary = changes.summary !== undefined ? field(changes.summary, 400, "Summary") : undefined;
   const details = changes.details !== undefined ? (changes.details.trim() ? field(changes.details, 16000, "Details") : "") : undefined;
-  return editBoard(b => {
-    const q = b.quests.find(q => q.id === id && !q.dismissed);
+  return editBoard((b) => {
+    const q = b.quests.find((q) => q.id === id && !q.dismissed);
     if (!q) throw new Error("Quest no longer on the board.");
     if (q.revision !== revision) throw new Error("Quest changed. Refresh the board.");
-    if (!["open", "failed"].includes(q.state)) throw new Error(`A ${q.state === "completed" ? "completed" : "running"} quest cannot be edited.`);
+    if (!["open", "failed"].includes(q.state))
+      throw new Error(`A ${q.state === "completed" ? "completed" : "running"} quest cannot be edited.`);
     if (title !== undefined) q.title = title;
     if (summary !== undefined) q.summary = summary;
     if (details !== undefined) q.details = details;
@@ -186,23 +294,45 @@ export function editQuest(id: string, revision: number, changes: { title?: strin
   });
 }
 export function dismissQuest(id: string, revision: number) {
-  return editBoard(b => {
-    const q = b.quests.find(q => q.id === id && !q.dismissed);
+  return editBoard((b) => {
+    const q = b.quests.find((q) => q.id === id && !q.dismissed);
     if (!q || q.revision !== revision) throw new Error("Quest changed. Refresh the board.");
-    q.dismissed = true; q.details = ""; changed(q);
+    q.dismissed = true;
+    q.details = "";
+    changed(q);
     // Tombstone retains provenance, preventing delayed launch jobs/callbacks reviving it.
     return { dismissed: true };
   });
 }
 export function failSessionQuests(terminal: string, spawn: string, reason: string) {
   if (!existsSync(file())) return;
-  editBoard(b => { for (const q of b.quests) { const a = attempt(q); if (unfinished(q) && a?.terminal === terminal && a.spawn === spawn) { q.state = "failed"; q.reason = reason; changed(q); } } });
+  editBoard((b) => {
+    for (const q of b.quests) {
+      const a = attempt(q);
+      if (unfinished(q) && a?.terminal === terminal && a.spawn === spawn) {
+        q.state = "failed";
+        q.reason = reason;
+        changed(q);
+      }
+    }
+  });
 }
 export function failWorktreeQuests(worktree: string) {
   if (!existsSync(file())) return;
-  editBoard(b => { for (const q of b.quests) if (unfinished(q) && attempt(q)?.worktree === worktree) { q.state = "failed"; q.reason = "Worktree was deleted before completion."; changed(q); } });
+  editBoard((b) => {
+    for (const q of b.quests)
+      if (unfinished(q) && attempt(q)?.worktree === worktree) {
+        q.state = "failed";
+        q.reason = "Worktree was deleted before completion.";
+        changed(q);
+      }
+  });
 }
 export function preference(key: string, collapsed: boolean) {
-  if (!/^(board|completed|help|state-(?:open|starting|active|failed|completed)|[a-f0-9-]{36})$/.test(key)) throw new Error("Invalid quest preference.");
-  return editBoard(b => { b.preferences[key] = collapsed; return b.preferences; });
+  if (!/^(board|completed|help|state-(?:open|starting|active|failed|completed)|[a-f0-9-]{36})$/.test(key))
+    throw new Error("Invalid quest preference.");
+  return editBoard((b) => {
+    b.preferences[key] = collapsed;
+    return b.preferences;
+  });
 }

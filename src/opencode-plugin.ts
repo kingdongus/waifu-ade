@@ -6,8 +6,23 @@ import { appendFile, mkdir, readFile, rename, rm, stat, writeFile } from "node:f
 import { join, dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 
-interface Options { tap: string[]; spawn: string; character: string; stateDir: string; imagesDir?: string; prompt: string }
-interface Request { id: string; sessionID: string; permission?: string; patterns?: string[]; always?: string[]; metadata?: any; questions?: any[] }
+interface Options {
+  tap: string[];
+  spawn: string;
+  character: string;
+  stateDir: string;
+  imagesDir?: string;
+  prompt: string;
+}
+interface Request {
+  id: string;
+  sessionID: string;
+  permission?: string;
+  patterns?: string[];
+  always?: string[];
+  metadata?: any;
+  questions?: any[];
+}
 const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
 const safe = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, "_");
 
@@ -16,7 +31,13 @@ export default async function companionPlugin({ client }: { client: any }, optio
   if (!terminal || !/^[A-Za-z0-9_-]+$/.test(terminal) || !options?.spawn) return {};
   const { spawn, character, stateDir } = options;
   const file = (dir: string, id = terminal) => join(stateDir, dir, `${safe(id)}.json`);
-  const read = async (path: string) => { try { return JSON.parse(await readFile(path, "utf8")); } catch { return null; } };
+  const read = async (path: string) => {
+    try {
+      return JSON.parse(await readFile(path, "utf8"));
+    } catch {
+      return null;
+    }
+  };
   const live = async () => (await read(file("spawns")))?.spawn === spawn;
   const write = async (path: string, value: unknown) => {
     await mkdir(dirname(path), { recursive: true, mode: 0o700 });
@@ -24,20 +45,36 @@ export default async function companionPlugin({ client }: { client: any }, optio
     await writeFile(tmp, JSON.stringify(value), { mode: 0o600 });
     await rename(tmp, path);
   };
-  const log = async (e: unknown) => { try { await appendFile(join(stateDir, "tap.log"), `${new Date().toISOString()} opencode: ${String(e)}\n`, { mode: 0o600 }); } catch {} };
+  const log = async (e: unknown) => {
+    try {
+      await appendFile(join(stateDir, "tap.log"), `${new Date().toISOString()} opencode: ${String(e)}\n`, { mode: 0o600 });
+    } catch {}
+  };
   const tap = async (event: string, data: unknown = {}) => {
     const [program, ...prefix] = options.tap;
     // execFile has no stdin option; write it explicitly. Never interpolate into a shell.
     return await new Promise<string>((resolve, reject) => {
-      const child = execFile(program, [...prefix, "opencode", event, "--character", character, "--spawn", spawn],
-        { timeout: 10_000, maxBuffer: 1024 * 1024, env: { ...process.env, COMPANION_STATE_DIR: stateDir } }, (error, stdout) => error ? reject(error) : resolve(stdout));
+      const child = execFile(
+        program,
+        [...prefix, "opencode", event, "--character", character, "--spawn", spawn],
+        { timeout: 10_000, maxBuffer: 1024 * 1024, env: { ...process.env, COMPANION_STATE_DIR: stateDir } },
+        (error, stdout) => (error ? reject(error) : resolve(stdout)),
+      );
       child.stdin?.on("error", () => {});
       child.stdin?.end(JSON.stringify(data));
     });
   };
   let queue = Promise.resolve();
-  const serial = (job: () => Promise<void>) => { queue = queue.then(job).catch(log); return queue; };
-  let root = "", turn = "", failed = false, stopped = false, capacity = 0, disposed = false;
+  const serial = (job: () => Promise<void>) => {
+    queue = queue.then(job).catch(log);
+    return queue;
+  };
+  let root = "",
+    turn = "",
+    failed = false,
+    stopped = false,
+    capacity = 0,
+    disposed = false;
   const archive = async (row: unknown) => {
     const folder = join(stateDir, "transcripts", "opencode");
     await mkdir(folder, { recursive: true, mode: 0o700 });
@@ -57,15 +94,28 @@ export default async function companionPlugin({ client }: { client: any }, optio
     if (current?.spawn === spawn && (!id || current.id === askId(id))) await rm(file("asks"), { force: true });
   };
   const present = async () => {
-    if (!await live()) return;
-    const req = [...requests.values()].find(r => !handedOff.has(r.id));
-    if (!req) { await clearAsk(); return; }
-    const questions = req.questions?.map(q => ({ question: q.question, header: q.header, options: q.options, multiSelect: !!q.multiple }));
+    if (!(await live())) return;
+    const req = [...requests.values()].find((r) => !handedOff.has(r.id));
+    if (!req) {
+      await clearAsk();
+      return;
+    }
+    const questions = req.questions?.map((q) => ({
+      question: q.question,
+      header: q.header,
+      options: q.options,
+      multiSelect: !!q.multiple,
+    }));
     await write(file("asks"), {
-      id: askId(req.id), ts: Date.now(), spawn,
+      id: askId(req.id),
+      ts: Date.now(),
+      spawn,
       tool: questions ? "Question" : req.permission,
-      summary: questions ? questions.map(q => q.question).join("\n") : clip(req.metadata?.command ?? req.patterns?.join("\n") ?? req.permission, 1000),
-      canAlways: !questions && !!req.always?.length, ...(questions ? { questions } : {}),
+      summary: questions
+        ? questions.map((q) => q.question).join("\n")
+        : clip(req.metadata?.command ?? req.patterns?.join("\n") ?? req.permission, 1000),
+      canAlways: !questions && !!req.always?.length,
+      ...(questions ? { questions } : {}),
     });
     schedule();
   };
@@ -73,41 +123,71 @@ export default async function companionPlugin({ client }: { client: any }, optio
   // authenticated HTTP in the TUI. Reuse it, never invent a localhost server or
   // drop its auth/directory headers. 1.x's legacy SDK omits the question methods.
   const questionReply = async (req: Request, answers?: string[][]) => {
-    if (client.question) return answers ? client.question.reply({ path: { requestID: req.id }, body: { answers }, throwOnError: true })
-      : client.question.reject({ path: { requestID: req.id }, throwOnError: true });
-    return client._client.post({ url: `/question/${encodeURIComponent(req.id)}/${answers ? "reply" : "reject"}`,
-      ...(answers ? { body: { answers }, bodySerializer: JSON.stringify, headers: { "Content-Type": "application/json" } } : {}), throwOnError: true });
+    if (client.question)
+      return answers
+        ? client.question.reply({ path: { requestID: req.id }, body: { answers }, throwOnError: true })
+        : client.question.reject({ path: { requestID: req.id }, throwOnError: true });
+    return client._client.post({
+      url: `/question/${encodeURIComponent(req.id)}/${answers ? "reply" : "reject"}`,
+      ...(answers ? { body: { answers }, bodySerializer: JSON.stringify, headers: { "Content-Type": "application/json" } } : {}),
+      throwOnError: true,
+    });
   };
   const poll = async () => {
-    if (disposed || !await live()) { requests.clear(); await clearAsk(); return; }
+    if (disposed || !(await live())) {
+      requests.clear();
+      await clearAsk();
+      return;
+    }
     for (const req of requests.values()) {
       const path = file("answers", askId(req.id));
       const record = await read(path);
       if (!record) continue;
       const answer = record.answer;
-      if (answer === "terminal") { handedOff.add(req.id); await rm(path, { force: true }); await clearAsk(req.id); await present(); continue; }
+      if (answer === "terminal") {
+        handedOff.add(req.id);
+        await rm(path, { force: true });
+        await clearAsk(req.id);
+        await present();
+        continue;
+      }
       if (req.questions) {
         if (answer === "deny") await questionReply(req);
-        else if (answer?.answers && req.questions.every(q => typeof answer.answers[q.question] === "string" && answer.answers[q.question].trim())) {
-          await questionReply(req, req.questions.map(q => {
-            const value = answer.answers[q.question];
-            // The chat encodes multi-choice labels as comma-separated text.
-            const selected = q.multiple ? q.options.filter((o: any) => value.split(", ").includes(o.label)).map((o: any) => o.label) : [];
-            return selected.length ? selected : [value];
-          }));
+        else if (
+          answer?.answers &&
+          req.questions.every((q) => typeof answer.answers[q.question] === "string" && answer.answers[q.question].trim())
+        ) {
+          await questionReply(
+            req,
+            req.questions.map((q) => {
+              const value = answer.answers[q.question];
+              // The chat encodes multi-choice labels as comma-separated text.
+              const selected = q.multiple ? q.options.filter((o: any) => value.split(", ").includes(o.label)).map((o: any) => o.label) : [];
+              return selected.length ? selected : [value];
+            }),
+          );
         } else continue; // Never turn an unanswered question into approval.
       } else if (["allow", "always", "deny"].includes(answer) && (answer !== "always" || req.always?.length)) {
-        await client.postSessionIdPermissionsPermissionId({ path: { id: req.sessionID, permissionID: req.id },
-          body: { response: answer === "allow" ? "once" : answer === "deny" ? "reject" : "always" }, throwOnError: true });
+        await client.postSessionIdPermissionsPermissionId({
+          path: { id: req.sessionID, permissionID: req.id },
+          body: { response: answer === "allow" ? "once" : answer === "deny" ? "reject" : "always" },
+          throwOnError: true,
+        });
       } else continue;
       await rm(path, { force: true });
-      requests.delete(req.id); handedOff.delete(req.id); await clearAsk(req.id);
-      await sync({ status: requests.size ? "blocked" : "working" }); await present();
+      requests.delete(req.id);
+      handedOff.delete(req.id);
+      await clearAsk(req.id);
+      await sync({ status: requests.size ? "blocked" : "working" });
+      await present();
     }
   };
   function schedule() {
     if (timer || disposed || !requests.size) return;
-    timer = setTimeout(() => { timer = undefined; void serial(poll).finally(schedule); }, 250);
+    timer = setTimeout(() => {
+      timer = undefined;
+      void serial(poll).finally(schedule);
+    }, 250);
     timer.unref?.();
   }
   const say = async (id: string, text: string, ts?: number) => {
@@ -120,43 +200,77 @@ export default async function companionPlugin({ client }: { client: any }, optio
   };
   return {
     async dispose() {
-      disposed = true; if (timer) clearTimeout(timer);
-      await queue; await clearAsk();
+      disposed = true;
+      if (timer) clearTimeout(timer);
+      await queue;
+      await clearAsk();
     },
     async "chat.message"(input: any, output: any) {
       await serial(async () => {
         const session = (await client.session.get({ path: { id: input.sessionID } }))?.data;
         if (session?.parentID) return;
-        root = input.sessionID; turn = output.message.id; failed = false; stopped = false; activity.clear();
+        root = input.sessionID;
+        turn = output.message.id;
+        failed = false;
+        stopped = false;
+        activity.clear();
         // Keep known children across turns: OpenCode can resume a task session
         // without publishing another session.created event.
-        requests.clear(); handedOff.clear(); await clearAsk();
+        requests.clear();
+        handedOff.clear();
+        await clearAsk();
         // TUI paste expansion appends a space after pasted content. Strip only
         // trailing whitespace so attachment markers and pending-chat matching
         // survive, while the user's internal line breaks remain intact.
-        const text = output.parts.filter((p: any) => p.type === "text" && !p.synthetic && !p.ignored).map((p: any) => p.text).join("\n").replace(/\r\n?/g, "\n").trimEnd();
+        const text = output.parts
+          .filter((p: any) => p.type === "text" && !p.synthetic && !p.ignored)
+          .map((p: any) => p.text)
+          .join("\n")
+          .replace(/\r\n?/g, "\n")
+          .trimEnd();
         await tap("session", { id: root });
-        await archive({ type: "session", id: root, cwd: session?.directory ?? "", companion: { terminal, spawn, character }, ts: output.message.time.created });
+        await archive({
+          type: "session",
+          id: root,
+          cwd: session?.directory ?? "",
+          companion: { terminal, spawn, character },
+          ts: output.message.time.created,
+        });
         await archive({ type: "prompt", id: turn, text, ts: output.message.time.created });
         await sync({ status: "working", you: { id: turn, text, ts: output.message.time.created } });
         // Give vision models the actual pasted PNG, not just its Markdown path.
         // Only the application's explicit UUID attachment links are eligible.
-        if (options.imagesDir) for (const match of text.matchAll(/^!\[Attached image\]\(<([^<>\r\n]+\/([a-f0-9-]{36}\.png))>\)$/gm)) {
-          if (resolve(match[1]) !== join(resolve(options.imagesDir), match[2])) continue;
-          try {
-            if ((await stat(match[1])).size > 20 * 1024 * 1024) continue;
-            const bytes = await readFile(match[1]);
-            output.parts.push({ type: "file", id: `prt_${randomUUID().replaceAll("-", "")}`, sessionID: root, messageID: turn,
-              mime: "image/png", filename: match[2], url: `data:image/png;base64,${bytes.toString("base64")}` });
-          } catch (e) { await log(e); }
-        }
+        if (options.imagesDir)
+          for (const match of text.matchAll(/^!\[Attached image\]\(<([^<>\r\n]+\/([a-f0-9-]{36}\.png))>\)$/gm)) {
+            if (resolve(match[1]) !== join(resolve(options.imagesDir), match[2])) continue;
+            try {
+              if ((await stat(match[1])).size > 20 * 1024 * 1024) continue;
+              const bytes = await readFile(match[1]);
+              output.parts.push({
+                type: "file",
+                id: `prt_${randomUUID().replaceAll("-", "")}`,
+                sessionID: root,
+                messageID: turn,
+                mime: "image/png",
+                filename: match[2],
+                url: `data:image/png;base64,${bytes.toString("base64")}`,
+              });
+            } catch (e) {
+              await log(e);
+            }
+          }
       });
     },
     async "experimental.chat.system.transform"(input: any, output: any) {
       if (!belongs(input.sessionID)) return;
       if (input.sessionID === root) capacity = input.model?.limit?.context ?? 0;
       output.system.push(options.prompt);
-      try { const peers = await tap("context"); if (peers) output.system.push(peers); } catch (e) { await log(e); }
+      try {
+        const peers = await tap("context");
+        if (peers) output.system.push(peers);
+      } catch (e) {
+        await log(e);
+      }
     },
     async "experimental.text.complete"(input: any, output: any) {
       if (input.sessionID !== root) return;
@@ -172,32 +286,63 @@ export default async function companionPlugin({ client }: { client: any }, optio
       // Filter before queueing: a token stream must not enqueue thousands of jobs.
       if (event.type === "message.part.updated" && p.part?.type !== "tool") return;
       if (event.type === "message.updated" && (p.info?.role !== "assistant" || !p.info?.time?.completed || p.info.summary)) return;
-      if (!["session.created", "session.status", "session.error", "message.updated", "message.part.updated", "permission.asked", "permission.replied", "question.asked", "question.replied", "question.rejected", "todo.updated"].includes(event.type)) return;
+      if (
+        ![
+          "session.created",
+          "session.status",
+          "session.error",
+          "message.updated",
+          "message.part.updated",
+          "permission.asked",
+          "permission.replied",
+          "question.asked",
+          "question.replied",
+          "question.rejected",
+          "todo.updated",
+        ].includes(event.type)
+      )
+        return;
       await serial(async () => {
         if (event.type === "session.created") {
           const s = p.info;
-          if (s?.parentID && belongs(s.parentID)) { children.set(s.id, clip(s.title || "Subagent", 60)); await tap("child", { id: s.id, name: children.get(s.id), running: true }); }
+          if (s?.parentID && belongs(s.parentID)) {
+            children.set(s.id, clip(s.title || "Subagent", 60));
+            await tap("child", { id: s.id, name: children.get(s.id), running: true });
+          }
           return;
         }
         const sid = p.sessionID ?? p.info?.sessionID ?? p.part?.sessionID;
         if (!belongs(sid)) return;
         if (event.type === "permission.asked" || event.type === "question.asked") {
-          requests.set(p.id, p); await sync({ status: "blocked" }); await present(); return;
+          requests.set(p.id, p);
+          await sync({ status: "blocked" });
+          await present();
+          return;
         }
         if (["permission.replied", "question.replied", "question.rejected"].includes(event.type)) {
-          requests.delete(p.requestID); handedOff.delete(p.requestID); await clearAsk(p.requestID);
+          requests.delete(p.requestID);
+          handedOff.delete(p.requestID);
+          await clearAsk(p.requestID);
           await rm(file("answers", askId(p.requestID)), { force: true });
-          await sync({ status: requests.size ? "blocked" : "working" }); await present(); return;
+          await sync({ status: requests.size ? "blocked" : "working" });
+          await present();
+          return;
         }
         if (sid !== root) {
           if (event.type === "session.status") await tap("child", { id: sid, name: children.get(sid), running: p.status?.type !== "idle" });
           return; // Child text belongs to its own session, not the parent chat.
         }
         if (event.type === "message.part.updated") {
-          const part = p.part, s = part.state;
+          const part = p.part,
+            s = part.state;
           if (!s || !["completed", "error"].includes(s.status)) return;
-          const call = { id: part.callID, tool: clip(part.tool, 80), summary: clip(s.input?.command ?? s.input?.filePath ?? s.input?.pattern ?? s.title, 240),
-            outcome: s.status === "error" ? "failed" : "returned", result: clip(s.error ?? s.output, 1200) };
+          const call = {
+            id: part.callID,
+            tool: clip(part.tool, 80),
+            summary: clip(s.input?.command ?? s.input?.filePath ?? s.input?.pattern ?? s.title, 240),
+            outcome: s.status === "error" ? "failed" : "returned",
+            result: clip(s.error ?? s.output, 1200),
+          };
           if (!activity.has(part.callID)) {
             await archive({ type: "tool", ...call, ts: Date.now() });
             if (s.status === "error") await sync({ episode: { state: "working", cue: { id: part.callID, kind: "tool_error" } } });
@@ -207,27 +352,47 @@ export default async function companionPlugin({ client }: { client: any }, optio
         } else if (event.type === "message.updated") {
           const msg = p.info;
           const full = (await client.session.message({ path: { id: root, messageID: msg.id } }))?.data;
-          for (const part of full?.parts ?? []) if (part.type === "text" && !part.synthetic && !part.ignored) await say(part.id, part.text, msg.time.created);
+          for (const part of full?.parts ?? [])
+            if (part.type === "text" && !part.synthetic && !part.ignored) await say(part.id, part.text, msg.time.created);
           const tokens = msg.tokens;
-          const used = tokens && [tokens.input, tokens.output, tokens.cache?.read, tokens.cache?.write].reduce((n, v) => n + (Number.isFinite(v) ? v : 0), 0);
-          if (capacity > 0 && Number.isFinite(used)) await tap("vitals", { ts: Date.now(), health: null, mana: { capacity, used, remaining: Math.max(0, Math.min(100, 100 * (1 - used / capacity))) } });
+          const used =
+            tokens &&
+            [tokens.input, tokens.output, tokens.cache?.read, tokens.cache?.write].reduce((n, v) => n + (Number.isFinite(v) ? v : 0), 0);
+          if (capacity > 0 && Number.isFinite(used))
+            await tap("vitals", {
+              ts: Date.now(),
+              health: null,
+              mana: { capacity, used, remaining: Math.max(0, Math.min(100, 100 * (1 - used / capacity))) },
+            });
           if (msg.error) {
-            stopped = msg.error.name === "MessageAbortedError"; failed = !stopped;
+            stopped = msg.error.name === "MessageAbortedError";
+            failed = !stopped;
             await say(`error-${msg.id}`, stopped ? "Interrupted." : msg.error.data?.message || msg.error.name);
           }
           const tools = full?.parts?.some((part: any) => part.type === "tool" && !part.metadata?.providerExecuted);
-          if (msg.error || (!tools && ["stop", "length", "content-filter"].includes(msg.finish))) await sync({ status: stopped ? "idle" : failed ? "error" : "done", end: {}, activity: [...activity.values()].slice(-60),
-            episode: { state: stopped ? "cancelled" : failed ? "failed" : msg.finish === "stop" ? "succeeded" : "unknown" } });
+          if (msg.error || (!tools && ["stop", "length", "content-filter"].includes(msg.finish)))
+            await sync({
+              status: stopped ? "idle" : failed ? "error" : "done",
+              end: {},
+              activity: [...activity.values()].slice(-60),
+              episode: { state: stopped ? "cancelled" : failed ? "failed" : msg.finish === "stop" ? "succeeded" : "unknown" },
+            });
         } else if (event.type === "todo.updated") {
           await tap("todos", p.todos);
         } else if (event.type === "session.error") {
-          stopped = p.error?.name === "MessageAbortedError"; failed = !stopped;
-          await say(`error-${event.id ?? Date.now()}`, stopped ? "Interrupted." : p.error?.data?.message || p.error?.name || "OpenCode encountered an error.");
+          stopped = p.error?.name === "MessageAbortedError";
+          failed = !stopped;
+          await say(
+            `error-${event.id ?? Date.now()}`,
+            stopped ? "Interrupted." : p.error?.data?.message || p.error?.name || "OpenCode encountered an error.",
+          );
           await sync({ status: stopped ? "idle" : "error", end: {}, episode: { state: stopped ? "cancelled" : "failed" } });
         } else if (event.type === "session.status") {
           const idle = p.status?.type === "idle";
-          await sync({ status: requests.size ? "blocked" : idle ? (stopped ? "idle" : failed ? "error" : "done") : "working",
-            ...(idle ? { end: {}, activity: [...activity.values()].slice(-60) } : {}) });
+          await sync({
+            status: requests.size ? "blocked" : idle ? (stopped ? "idle" : failed ? "error" : "done") : "working",
+            ...(idle ? { end: {}, activity: [...activity.values()].slice(-60) } : {}),
+          });
         }
       });
     },

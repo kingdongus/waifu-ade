@@ -21,7 +21,15 @@ import { relayMessage } from "../rich.ts";
 import { createHash } from "node:crypto";
 
 /** A prompt's words: Claude Code stores one with pasted images as content blocks. */
-const promptText = (p: unknown): string => typeof p === "string" ? p : Array.isArray(p) ? p.filter((c: any) => c?.type === "text" && typeof c.text === "string").map((c: any) => c.text).join("\n") : "";
+const promptText = (p: unknown): string =>
+  typeof p === "string"
+    ? p
+    : Array.isArray(p)
+      ? p
+          .filter((c: any) => c?.type === "text" && typeof c.text === "string")
+          .map((c: any) => c.text)
+          .join("\n")
+      : "";
 import { ASK_TIMEOUT_S } from "../ask.ts";
 
 /** POSIX single-quote a word for a shell command line. */
@@ -49,13 +57,17 @@ export function hookSettings(ctx: LaunchContext): object {
 }
 
 /** One of our status-line commands: the shell fast path, or the older Node collectors. */
-const ourStatusLine = (command: unknown) => typeof command === "string" && (command.includes(STATUS_HOOK) || command.includes(" claude statusline") || / claude vitals /.test(command));
+const ourStatusLine = (command: unknown) =>
+  typeof command === "string" &&
+  (command.includes(STATUS_HOOK) || command.includes(" claude statusline") || / claude vitals /.test(command));
 
 /** The previous status line, for Node (JSON) and for the shell fast path (its command, or nothing). */
 function writeForward(key: string, forward: any) {
   mkdirSync(dirname(paths.statusForward(key)), { recursive: true, mode: 0o700 });
   writeFileSync(paths.statusForward(key), JSON.stringify(forward ?? null), { mode: 0o600 });
-  writeFileSync(paths.statusCommand(key), typeof forward?.command === "string" && !ourStatusLine(forward.command) ? forward.command : "", { mode: 0o600 });
+  writeFileSync(paths.statusCommand(key), typeof forward?.command === "string" && !ourStatusLine(forward.command) ? forward.command : "", {
+    mode: 0o600,
+  });
 }
 
 /** A watched user-setting dispatcher also reaches companions launched before vitals existed. */
@@ -75,15 +87,27 @@ export function installStatusDispatcher() {
 
 /** Preserve the previous terminal status line while our wrapper records usage. */
 export function preserveStatusLine(saved: any, generated: any, spawn: string, cwd = process.cwd()) {
-  if (saved.statusLine?.command === generated.statusLine.command) { saved.statusLine.refreshInterval ??= 30; return; }
+  if (saved.statusLine?.command === generated.statusLine.command) {
+    saved.statusLine.refreshInterval ??= 30;
+    return;
+  }
   let previous = saved.statusLine;
   if (!previous) {
-    for (const file of [join(home(), ".claude/settings.json"), join(cwd, ".claude/settings.json"), join(cwd, ".claude/settings.local.json")]) {
-      try { previous = JSON.parse(readFileSync(file, "utf8")).statusLine ?? previous; } catch {}
+    for (const file of [
+      join(home(), ".claude/settings.json"),
+      join(cwd, ".claude/settings.json"),
+      join(cwd, ".claude/settings.local.json"),
+    ]) {
+      try {
+        previous = JSON.parse(readFileSync(file, "utf8")).statusLine ?? previous;
+      } catch {}
     }
   }
   // The global dispatcher as "previous" means the status line it forwards to.
-  if (typeof previous?.command === "string" && previous.command.includes(STATUS_HOOK) && !previous.command.includes(" --spawn ") || previous?.command?.includes(" claude statusline")) {
+  if (
+    (typeof previous?.command === "string" && previous.command.includes(STATUS_HOOK) && !previous.command.includes(" --spawn ")) ||
+    previous?.command?.includes(" claude statusline")
+  ) {
     previous = JSON.parse(readFileSync(paths.statusForward("global"), "utf8"));
   }
   const forward = typeof previous?.command === "string" && !ourStatusLine(previous.command) ? previous : null;
@@ -100,8 +124,13 @@ export function lastAssistantText(transcript: string | any[]): string | null {
     if (e?.type !== "assistant") continue;
     const content = e?.message?.content;
     const text = Array.isArray(content)
-      ? content.filter((c: any) => c?.type === "text" && typeof c.text === "string").map((c: any) => c.text).join("\n")
-      : typeof content === "string" ? content : "";
+      ? content
+          .filter((c: any) => c?.type === "text" && typeof c.text === "string")
+          .map((c: any) => c.text)
+          .join("\n")
+      : typeof content === "string"
+        ? content
+        : "";
     if (text.trim()) return text;
   }
   return null;
@@ -118,21 +147,33 @@ export function assembleMessage(final: any, spoolText: string): { text: string; 
     if (!line.trim()) continue;
     try {
       const e = JSON.parse(line);
-      if (e?.message_id === final.message_id) { mine.push(e); continue; }
-    } catch { continue; }
+      if (e?.message_id === final.message_id) {
+        mine.push(e);
+        continue;
+      }
+    } catch {
+      continue;
+    }
     rest.push(line);
   }
   mine.push(final);
   mine.sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
   const seen = new Set<number>();
-  const text = mine.filter((e) => (seen.has(e.index) ? false : (seen.add(e.index), true))).map((e) => String(e.delta ?? "")).join("");
+  const text = mine
+    .filter((e) => (seen.has(e.index) ? false : (seen.add(e.index), true)))
+    .map((e) => String(e.delta ?? ""))
+    .join("");
   return { text, rest: rest.length ? rest.join("\n") + "\n" : "" };
 }
 
 function takeFromSpool(terminal: string, final: any): string {
   const path = paths.spool(terminal);
   let spool = "";
-  try { spool = readFileSync(path, "utf8"); } catch { /* nothing spooled */ }
+  try {
+    spool = readFileSync(path, "utf8");
+  } catch {
+    /* nothing spooled */
+  }
   const { text, rest } = assembleMessage(final, spool);
   if (spool) {
     mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
@@ -148,12 +189,19 @@ function takeFromSpool(terminal: string, final: any): string {
  * `hint` carries what the transcript knows about a queued one (its name, the
  * clean report text). Quoted or partial tags stay literal.
  */
-export function harnessPrompt(text: string, terminal: string, hint: { name?: string; report?: string } = {}): { text: string; sender: NonNullable<Item["sender"]> } | null {
+export function harnessPrompt(
+  text: string,
+  terminal: string,
+  hint: { name?: string; report?: string } = {},
+): { text: string; sender: NonNullable<Item["sender"]> } | null {
   const task = text.match(/^\s*<task-notification>([\s\S]*?)<\/task-notification>\s*$/);
   if (task && !task[1].includes("</task-notification>")) {
     const field = (name: string) => task[1].match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1].trim();
     const summary = field("summary");
-    return { text: summary || ["Task", field("task-id"), field("status")].filter(Boolean).join(" "), sender: { terminal, name: "Background task" } };
+    return {
+      text: summary || ["Task", field("task-id"), field("status")].filter(Boolean).join(" "),
+      sender: { terminal, name: "Background task" },
+    };
   }
   // <agent-message from="id">\n[Subagent hand-back] <harness note>:\n  <report, every line indented>\n</agent-message>
   const agent = text.match(/^\s*<agent-message from="([^"<>\n]+)">\n?([\s\S]*?)\n?<\/agent-message>\s*$/);
@@ -180,7 +228,10 @@ export function harnessPrompt(text: string, terminal: string, hint: { name?: str
 export function queuedPrompts(transcript: string | any[], terminal: string, now = Date.now()): NonNullable<TapResult["steered"]> {
   let out: NonNullable<TapResult["steered"]> = [];
   for (const e of transcriptEntries(transcript)) {
-    if (startsTurn(e)) { out = []; continue; }
+    if (startsTurn(e)) {
+      out = [];
+      continue;
+    }
     const a = e?.attachment;
     if (e?.type !== "attachment" || a?.type !== "queued_command" || a.commandMode !== "prompt") continue;
     const prompt = promptText(a.prompt);
@@ -193,11 +244,18 @@ export function queuedPrompts(transcript: string | any[], terminal: string, now 
     // The user's own words carry origin "human" (or none); a subagent or another session is a "peer".
     const origin = a.origin && typeof a.origin === "object" ? a.origin : {};
     const name = typeof origin.name === "string" && origin.name ? origin.name : undefined;
-    const harness = harnessPrompt(prompt, terminal, { name, ...(typeof origin.handbackReportText === "string" ? { report: origin.handbackReportText } : {}) });
+    const harness = harnessPrompt(prompt, terminal, {
+      name,
+      ...(typeof origin.handbackReportText === "string" ? { report: origin.handbackReportText } : {}),
+    });
     // A peer's message with no wrapper of its own gets a plate here; an envelope (hc relay, cross-session) names its sender itself.
     const envelope = relayMessage(prompt);
     const plate = origin.kind !== undefined && origin.kind !== "human" && !envelope.terminal && !envelope.source;
-    out.push({ id, ts, ...(harness ?? (plate ? { text: prompt, sender: { terminal, name: name ?? "Another session" } } : { text: prompt })) });
+    out.push({
+      id,
+      ts,
+      ...(harness ?? (plate ? { text: prompt, sender: { terminal, name: name ?? "Another session" } } : { text: prompt })),
+    });
   }
   return out;
 }
@@ -226,18 +284,31 @@ export const claude: Adapter = {
     preserveStatusLine(configured, settings, ctx.spawn, ctx.cwd);
     writeFileSync(settingsFile, JSON.stringify(configured, null, 2) + "\n", { mode: 0o600 });
     return {
-      argv: ["claude", "--append-system-prompt", companionPrompt(ctx.character, ctx.project ?? ctx.cwd), "--settings", settingsFile, ...ctx.extra, ...(ctx.initialTask ? [ctx.initialTask] : [])],
+      argv: [
+        "claude",
+        "--append-system-prompt",
+        companionPrompt(ctx.character, ctx.project ?? ctx.cwd),
+        "--settings",
+        settingsFile,
+        ...ctx.extra,
+        ...(ctx.initialTask ? [ctx.initialTask] : []),
+      ],
       settingsFile,
     };
   },
 
   tap({ event, stdin, terminal }: TapInput): TapResult {
     let input: any = {};
-    try { input = JSON.parse(stdin || "{}"); } catch { return {}; }
+    try {
+      input = JSON.parse(stdin || "{}");
+    } catch {
+      return {};
+    }
     if (event === "failure" && !input.agent_id) return { status: "error", episode: { state: "failed" }, end: {} };
-    if (event === "tool-failure" && !input.agent_id && input.tool_use_id) return {
-      episode: { state: "working", cue: { id: String(input.tool_use_id), kind: "tool_error" } },
-    };
+    if (event === "tool-failure" && !input.agent_id && input.tool_use_id)
+      return {
+        episode: { state: "working", cue: { id: String(input.tool_use_id), kind: "tool_error" } },
+      };
     if (event === "prompt") {
       const text = typeof input.prompt === "string" ? input.prompt : "";
       if (!text.trim()) return { status: "working" };
@@ -255,7 +326,9 @@ export const claude: Adapter = {
           const tail = section(input.transcript_path, true, 2 * 1024 * 1024);
           const turn = tail.includes('"queued_command"') ? lastTurnEntries(tail) : [];
           if (turn.some(startsTurn)) steered = queuedPrompts(turn, terminal); // a turn longer than the window waits for its end
-        } catch { /* unreadable */ }
+        } catch {
+          /* unreadable */
+        }
       }
       return {
         ...(text.trim() ? { says: [{ id: String(input.message_id), turn: input.turn_id, text, face: "working" as const }] } : {}),
@@ -265,7 +338,11 @@ export const claude: Adapter = {
     if (event === "stop") {
       let entries: any[] = [];
       if (typeof input.transcript_path === "string") {
-        try { entries = lastTurnFromFile(input.transcript_path); } catch { /* unreadable: nothing to recover */ }
+        try {
+          entries = lastTurnFromFile(input.transcript_path);
+        } catch {
+          /* unreadable: nothing to recover */
+        }
       }
       const activity = claudeActivity(entries);
       const steered = queuedPrompts(entries, terminal);
@@ -273,7 +350,13 @@ export const claude: Adapter = {
       if (!text && entries.length) text = lastAssistantText(entries);
       // Stop attests a completed response; API errors use StopFailure and
       // interrupts do not fire Stop. Neither idle nor tool results imply this.
-      return { status: "done", episode: { state: "succeeded" }, end: { text: text ?? undefined }, ...(activity.length ? { activity } : {}), ...(steered.length ? { steered } : {}) };
+      return {
+        status: "done",
+        episode: { state: "succeeded" },
+        end: { text: text ?? undefined },
+        ...(activity.length ? { activity } : {}),
+        ...(steered.length ? { steered } : {}),
+      };
     }
     return {};
   },

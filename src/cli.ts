@@ -5,7 +5,11 @@ import { enableCompileCache } from "node:module";
 import { join } from "node:path";
 import { stateDir } from "./paths.ts";
 
-try { enableCompileCache(process.env.NODE_COMPILE_CACHE || join(stateDir(), "compile-cache")); } catch { /* an unwritable cache only costs startup time */ }
+try {
+  enableCompileCache(process.env.NODE_COMPILE_CACHE || join(stateDir(), "compile-cache"));
+} catch {
+  /* an unwritable cache only costs startup time */
+}
 const { main } = await import("./cli-main.ts");
 export { main };
 

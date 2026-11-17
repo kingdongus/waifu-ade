@@ -17,10 +17,20 @@ test("Stop preserves a missed final message after commentary and transfers activ
   applyTap({ says: [{ id: "commentary", text: "Investigating.", face: "working" }] }, ctx);
   const activity = [{ id: "call", tool: "Bash", summary: "npm test", outcome: "returned" as const }];
   applyTap({ end: { text: "Fixed." }, activity }, ctx);
-  assert.deepEqual(readItems(ctx.terminal).map(m => m.text), ["Fix it", "Investigating.", "Fixed."]);
+  assert.deepEqual(
+    readItems(ctx.terminal).map((m) => m.text),
+    ["Fix it", "Investigating.", "Fixed."],
+  );
   assert.deepEqual(readItems(ctx.terminal).at(-1)?.activity, activity);
   applyTap({ says: [{ id: "final", text: "Fixed.", face: "working" }] }, ctx);
-  assert.deepEqual(readItems(ctx.terminal).map(m => [m.id, m.face]), [["prompt", undefined], ["commentary", "working"], ["final", "done"]]);
+  assert.deepEqual(
+    readItems(ctx.terminal).map((m) => [m.id, m.face]),
+    [
+      ["prompt", undefined],
+      ["commentary", "working"],
+      ["final", "done"],
+    ],
+  );
   assert.deepEqual(readItems(ctx.terminal).at(-1)?.activity, activity);
 });
 
@@ -28,20 +38,69 @@ test("a message queued during a turn joins the chat at its send time, once, and 
   applyTap({ you: { id: "prompt", text: "Fix it" } }, { ...ctx, now: 100 });
   applyTap({ says: [{ id: "a", text: "Looking.", face: "working" }] }, { ...ctx, now: 200 });
   applyTap({ says: [{ id: "b", text: "Asked Boggi.", face: "working" }] }, { ...ctx, now: 400 });
-  const steered = [{ id: "queued-d1", text: "ask boggi for feedback", ts: 300 }, { id: "queued-d2", text: '<hc from="t1b">Will do.</hc>', ts: 350 }, { id: "queued-d3", text: "Report.", ts: 360, sender: { terminal: ctx.terminal, name: "Explore (subagent)" } }];
+  const steered = [
+    { id: "queued-d1", text: "ask boggi for feedback", ts: 300 },
+    { id: "queued-d2", text: '<hc from="t1b">Will do.</hc>', ts: 350 },
+    { id: "queued-d3", text: "Report.", ts: 360, sender: { terminal: ctx.terminal, name: "Explore (subagent)" } },
+  ];
   applyTap({ steered }, { ...ctx, now: 450 }); // from a final message flush
-  assert.deepEqual(readItems(ctx.terminal).map(m => [m.id, m.kind, m.ts]), [["prompt", "you", 100], ["a", "say", 200], ["queued-d1", "you", 300], ["queued-d2", "you", 350], ["queued-d3", "you", 360], ["b", "say", 400]]);
+  assert.deepEqual(
+    readItems(ctx.terminal).map((m) => [m.id, m.kind, m.ts]),
+    [
+      ["prompt", "you", 100],
+      ["a", "say", 200],
+      ["queued-d1", "you", 300],
+      ["queued-d2", "you", 350],
+      ["queued-d3", "you", 360],
+      ["b", "say", 400],
+    ],
+  );
   assert.deepEqual(readItems(ctx.terminal)[3].sender, { terminal: "t1b" }, "a relayed message keeps its sender");
-  assert.deepEqual(readItems(ctx.terminal)[4].sender, { terminal: ctx.terminal, name: "Explore (subagent)" }, "a subagent's report keeps its plate");
+  assert.deepEqual(
+    readItems(ctx.terminal)[4].sender,
+    { terminal: ctx.terminal, name: "Explore (subagent)" },
+    "a subagent's report keeps its plate",
+  );
   applyTap({ status: "done", end: { text: "Asked Boggi." }, steered }, { ...ctx, now: 500 });
   const items = readItems(ctx.terminal);
-  assert.deepEqual(items.map(m => m.id), ["prompt", "a", "queued-d1", "queued-d2", "queued-d3", "b"], "the turn's end adds nothing twice");
+  assert.deepEqual(
+    items.map((m) => m.id),
+    ["prompt", "a", "queued-d1", "queued-d2", "queued-d3", "b"],
+    "the turn's end adds nothing twice",
+  );
   assert.equal(items[2].sender, undefined);
-  assert.deepEqual(items.map(m => [m.queued, m.ended]), [[undefined, true], [undefined, undefined], [true, undefined], [true, undefined], [true, undefined], [undefined, undefined]], "the typed prompt owns the turn; queued messages do not start one");
-  assert.deepEqual(items.map(m => m.face), [undefined, "working", undefined, undefined, undefined, "done"]);
+  assert.deepEqual(
+    items.map((m) => [m.queued, m.ended]),
+    [
+      [undefined, true],
+      [undefined, undefined],
+      [true, undefined],
+      [true, undefined],
+      [true, undefined],
+      [undefined, undefined],
+    ],
+    "the typed prompt owns the turn; queued messages do not start one",
+  );
+  assert.deepEqual(
+    items.map((m) => m.face),
+    [undefined, "working", undefined, undefined, undefined, "done"],
+  );
   writeSpawn({ ...ctx, cwd: "/", ts: 50 });
-  applyTap({ steered: [{ id: "queued-old", text: "from before this spawn", ts: 10 }, { id: "queued-early", text: "before the first logged item", ts: 60 }, { id: "queued-late", text: "after everything", ts: 700 }] }, { ...ctx, now: 800 });
-  assert.deepEqual(readItems(ctx.terminal).map(m => m.id), ["queued-early", "prompt", "a", "queued-d1", "queued-d2", "queued-d3", "b", "queued-late"], "placed by send time");
+  applyTap(
+    {
+      steered: [
+        { id: "queued-old", text: "from before this spawn", ts: 10 },
+        { id: "queued-early", text: "before the first logged item", ts: 60 },
+        { id: "queued-late", text: "after everything", ts: 700 },
+      ],
+    },
+    { ...ctx, now: 800 },
+  );
+  assert.deepEqual(
+    readItems(ctx.terminal).map((m) => m.id),
+    ["queued-early", "prompt", "a", "queued-d1", "queued-d2", "queued-d3", "b", "queued-late"],
+    "placed by send time",
+  );
 });
 
 test("a message queued after the turn's last reply does not duplicate that reply or lose its tool activity at the turn's end", () => {
@@ -51,15 +110,31 @@ test("a message queued after the turn's last reply does not duplicate that reply
   const steered = [{ id: "queued-d1", text: "also run lint", ts: 500 }];
   applyTap({ status: "done", end: { text: "Running the tests." }, activity, steered }, { ...ctx, now: 600 });
   const items = readItems(ctx.terminal);
-  assert.deepEqual(items.map(m => [m.id, m.face, m.ended]), [["prompt", undefined, true], ["b", "done", undefined], ["queued-d1", undefined, undefined]]);
+  assert.deepEqual(
+    items.map((m) => [m.id, m.face, m.ended]),
+    [
+      ["prompt", undefined, true],
+      ["b", "done", undefined],
+      ["queued-d1", undefined, undefined],
+    ],
+  );
   assert.deepEqual(items[1].activity, activity);
 });
 
 test("a background task's wake-up is logged under its own plate, not as the user's prompt", () => {
-  applyTap({ status: "working", you: { id: "n1", text: "Background command finished (exit code 0)", sender: { terminal: ctx.terminal, name: "Background task" } } }, ctx);
+  applyTap(
+    {
+      status: "working",
+      you: { id: "n1", text: "Background command finished (exit code 0)", sender: { terminal: ctx.terminal, name: "Background task" } },
+    },
+    ctx,
+  );
   applyTap({ says: [{ id: "a", text: "Reading the result.", face: "working" }] }, ctx);
   const [you, say] = readItems(ctx.terminal);
-  assert.deepEqual([you.kind, you.text, you.sender], ["you", "Background command finished (exit code 0)", { terminal: ctx.terminal, name: "Background task" }]);
+  assert.deepEqual(
+    [you.kind, you.text, you.sender],
+    ["you", "Background command finished (exit code 0)", { terminal: ctx.terminal, name: "Background task" }],
+  );
   assert.equal(say.text, "Reading the result.");
 });
 
@@ -73,7 +148,9 @@ test("late hooks from a replaced spawn cannot erase its messages, status, or spo
   mkdirSync(join(process.env.COMPANION_STATE_DIR!, "spool"), { recursive: true });
   const delta = JSON.stringify({ message_id: "old-message", index: 0, delta: "current spool" }) + "\n";
   writeFileSync(paths.spool(ctx.terminal), delta);
-  runTap(["claude", "say", "--character", "vera", "--spawn", "old"], { HC_TERMINAL_ID: ctx.terminal }, () => JSON.stringify({ message_id: "old-message", index: 1, final: true, delta: "old" }));
+  runTap(["claude", "say", "--character", "vera", "--spawn", "old"], { HC_TERMINAL_ID: ctx.terminal }, () =>
+    JSON.stringify({ message_id: "old-message", index: 1, final: true, delta: "old" }),
+  );
   assert.equal(readFileSync(paths.spool(ctx.terminal), "utf8"), delta);
 });
 

@@ -3,7 +3,25 @@ import { openChatTab } from "./views.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname } from "node:path";
-import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, preference, questById, readBoard, reserveQuest, settleAttempt, supervisorsOf, takeQuest, unfinished, updateAttempt, type Attempt, type Quest } from "./quest-board.ts";
+import {
+  attempt,
+  parseEstimate,
+  dismissQuest,
+  editQuest,
+  failQuest,
+  postQuest,
+  preference,
+  questById,
+  readBoard,
+  reserveQuest,
+  settleAttempt,
+  supervisorsOf,
+  takeQuest,
+  unfinished,
+  updateAttempt,
+  type Attempt,
+  type Quest,
+} from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
@@ -46,42 +64,69 @@ function sameAttempt(id: string, token: string) {
   return q;
 }
 export function postFromSession(title: string, summary: string, details: string, effort: unknown, impact: unknown, h = new Herdr()) {
-  const estimates = {effort:parseEstimate(effort,"Effort"),impact:parseEstimate(impact,"Impact")};
+  const estimates = { effort: parseEstimate(effort, "Effort"), impact: parseEstimate(impact, "Impact") };
   const terminal = process.env.HC_TERMINAL_ID || "";
   if (!terminal || terminal.includes("/")) throw new Error("Post quests from a local companion terminal.");
-  const t = h.terminal(terminal), rec = readSpawn(terminal);
+  const t = h.terminal(terminal),
+    rec = readSpawn(terminal);
   if (!rec || t.state !== "live" || t.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
   const workspace = prepareWorkspace(rec.worktree || rec.cwd || "", "", "", false);
   if (!workspace.project || !workspace.worktree) throw new Error("Quest worktrees require a Git project.");
-  return postQuest({ title, summary, details, ...estimates, project: workspace.project, agent: rec.agent, author: rec.character, parent: { terminal, spawn: rec.spawn } });
+  return postQuest({
+    title,
+    summary,
+    details,
+    ...estimates,
+    project: workspace.project,
+    agent: rec.agent,
+    author: rec.character,
+    parent: { terminal, spawn: rec.spawn },
+  });
 }
 /** `waifu quest take`: the calling companion takes the quest in its own live session and worktree. */
 export function takeFromSession(id: string, revision: number, h = new Herdr()) {
   const terminal = process.env.HC_TERMINAL_ID || "";
-  if (!terminal || terminal.includes("/")) throw new Error("Take quests from a local companion terminal; to start someone on it, use waifu quest accept.");
-  const t = h.terminal(terminal), rec = readSpawn(terminal);
+  if (!terminal || terminal.includes("/"))
+    throw new Error("Take quests from a local companion terminal; to start someone on it, use waifu quest accept.");
+  const t = h.terminal(terminal),
+    rec = readSpawn(terminal);
   if (!rec || t.state !== "live" || t.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
   guardProject(id);
   const worktree = rec.worktree || rec.cwd || "";
   if (!worktree || !existsSync(worktree)) throw new Error("This session has no folder to work in.");
-  const q = takeQuest(id, revision, { terminal, spawn: rec.spawn, character: rec.character, worktree }), a = attempt(q)!;
-  return { quest: q.id, attempt: a.id, state: q.state, title: q.title,
+  const q = takeQuest(id, revision, { terminal, spawn: rec.spawn, character: rec.character, worktree }),
+    a = attempt(q)!;
+  return {
+    quest: q.id,
+    attempt: a.id,
+    state: q.state,
+    title: q.title,
     complete: `waifu quest complete ${q.id} ${a.id} "What changed and how you verified it"`,
-    fail: `waifu quest fail ${q.id} ${a.id} "Why the task cannot continue"` };
+    fail: `waifu quest fail ${q.id} ${a.id} "Why the task cannot continue"`,
+  };
 }
 /** "random" means semi-random: a character free everywhere, else free in the quest's project (see cast.ts). */
 export function questCharacter(id: string, requested = "random", h = new Herdr()): string {
   if (requested !== "random") return requested;
   let cast: CastMember[] = [];
-  try { cast = castOf(h.terminals()); } catch { /* no listing: anyone free everywhere is still a fair pick */ }
+  try {
+    cast = castOf(h.terminals());
+  } catch {
+    /* no listing: anyone free everywhere is still a fair pick */
+  }
   return chooseCharacter(cast, { project: questById(id).project }).id;
 }
 export function acceptQuest(id: string, revision: number, character = "random", h = new Herdr()) {
-  const q = reserveQuest(id, revision, questCharacter(id, character, h)), a = attempt(q)!;
+  const q = reserveQuest(id, revision, questCharacter(id, character, h)),
+    a = attempt(q)!;
   try {
     const child = spawnProcess(prefix()[0], [...prefix().slice(1), "perform", id, a.id], { detached: true, stdio: "ignore" });
-    child.on("error", e => failQuest(id, a.id, `Could not start quest launcher: ${e.message}`)); child.unref();
-  } catch (e) { failQuest(id, a.id, String(e)); throw e; }
+    child.on("error", (e) => failQuest(id, a.id, `Could not start quest launcher: ${e.message}`));
+    child.unref();
+  } catch (e) {
+    failQuest(id, a.id, String(e));
+    throw e;
+  }
   return q;
 }
 export function questTask(q: Quest): string {
@@ -91,63 +136,105 @@ export function questTask(q: Quest): string {
 export function performQuest(id: string, token: string, h = new Herdr()) {
   let ownsLaunch = false;
   try {
-    const q = sameAttempt(id, token), a = attempt(q)!;
-    if (!updateAttempt(id, token, (_q, a) => {
-      if (a.pid) throw new Error("This attempt already has a launcher; it will not be launched twice.");
-      a.pid = process.pid;
-    })) return;
+    const q = sameAttempt(id, token),
+      a = attempt(q)!;
+    if (
+      !updateAttempt(id, token, (_q, a) => {
+        if (a.pid) throw new Error("This attempt already has a launcher; it will not be launched twice.");
+        a.pid = process.pid;
+      })
+    )
+      return;
     ownsLaunch = true;
-    spawn({ agent: q.agent, cwd: q.project, character: a.character, plannedSpawn: a.spawn, worktreeName: a.name, parent: q.parent ?? null, // a quest nobody posted has no parent, whoever accepted it
-      initialTask: questTask(q), gate: {
-        argv: [...prefix(), "gate", id, token, "--"],
-        beforeLaunch: () => { sameAttempt(id, token); },
-        receipt: () => {
-          // A lost IPC response can still leave a gate waiting. Never create a second terminal.
-          const deadline = Date.now() + 2000;
-          do {
-            const receipt = attempt(sameAttempt(id, token))?.terminal;
-            if (receipt) return receipt;
-            Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
-          } while (Date.now() < deadline);
-          return undefined;
+    spawn(
+      {
+        agent: q.agent,
+        cwd: q.project,
+        character: a.character,
+        plannedSpawn: a.spawn,
+        worktreeName: a.name,
+        parent: q.parent ?? null, // a quest nobody posted has no parent, whoever accepted it
+        initialTask: questTask(q),
+        gate: {
+          argv: [...prefix(), "gate", id, token, "--"],
+          beforeLaunch: () => {
+            sameAttempt(id, token);
+          },
+          receipt: () => {
+            // A lost IPC response can still leave a gate waiting. Never create a second terminal.
+            const deadline = Date.now() + 2000;
+            do {
+              const receipt = attempt(sameAttempt(id, token))?.terminal;
+              if (receipt) return receipt;
+              Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+            } while (Date.now() < deadline);
+            return undefined;
+          },
+          ready: (terminal) => {
+            const ok = updateAttempt(id, token, (_q, current) => {
+              if (current.terminal && current.terminal !== terminal) throw new Error("Quest gate terminal does not match launch result.");
+              current.terminal = terminal;
+              current.ready = true;
+            });
+            if (!ok) throw new Error("Quest was dismissed or restarted during launch.");
+          },
         },
-        ready: terminal => {
-          const ok = updateAttempt(id, token, (_q, current) => {
-            if (current.terminal && current.terminal !== terminal) throw new Error("Quest gate terminal does not match launch result.");
-            current.terminal = terminal; current.ready = true;
-          });
-          if (!ok) throw new Error("Quest was dismissed or restarted during launch.");
-        },
-      } }, h);
-  } catch (e) { if (ownsLaunch) failQuest(id, token, `${(e as Error).message}. Any created worktree was retained.`); }
+      },
+      h,
+    );
+  } catch (e) {
+    if (ownsLaunch) failQuest(id, token, `${(e as Error).message}. Any created worktree was retained.`);
+  }
 }
 /** Runs inside Herdr, before the agent. Keeps stdin/stdout attached to its terminal. */
 export function questGate(id: string, token: string, argv: string[]): number {
   const terminal = process.env.HC_TERMINAL_ID || "";
   if (!terminal || !argv.length) throw new Error("Quest gate requires a terminal and agent argv.");
-  if (!updateAttempt(id, token, (_q, a) => {
-    if (a.terminal && a.terminal !== terminal) throw new Error("Another terminal already owns this attempt.");
-    a.terminal = terminal; a.gatePid = process.pid;
-  })) return 1;
+  if (
+    !updateAttempt(id, token, (_q, a) => {
+      if (a.terminal && a.terminal !== terminal) throw new Error("Another terminal already owns this attempt.");
+      a.terminal = terminal;
+      a.gatePid = process.pid;
+    })
+  )
+    return 1;
   const deadline = Date.now() + 120000;
   while (Date.now() < deadline) {
     let q: Quest;
-    try { q = sameAttempt(id, token); } catch { return 1; }
+    try {
+      q = sameAttempt(id, token);
+    } catch {
+      return 1;
+    }
     const a = attempt(q)!;
     if (a.ready) {
-      if (readSpawn(terminal)?.spawn !== a.spawn) { failQuest(id, token, "Quest session binding was lost before startup."); return 1; }
+      if (readSpawn(terminal)?.spawn !== a.spawn) {
+        failQuest(id, token, "Quest session binding was lost before startup.");
+        return 1;
+      }
       const claimed = updateAttempt(id, token, (q, a) => {
         if (a.claimed || a.terminal !== terminal) throw new Error("Quest task was already delivered.");
-        a.claimed = true; q.state = "active";
+        a.claimed = true;
+        q.state = "active";
       });
       if (!claimed) return 1;
       // Terminal signals also reach the child. Keep its supervisor alive to record exit.
       const ignore = () => {};
-      process.on("SIGINT", ignore); process.on("SIGTERM", ignore);
+      process.on("SIGINT", ignore);
+      process.on("SIGTERM", ignore);
       const result = spawnSync(findBin(argv[0]) || argv[0], argv.slice(1), { stdio: "inherit" });
-      process.off("SIGINT", ignore); process.off("SIGTERM", ignore);
+      process.off("SIGINT", ignore);
+      process.off("SIGTERM", ignore);
       const current = attempt(questById(id));
-      if (current?.terminal === terminal && current.spawn === a.spawn) failQuest(id, token, result.error ? `Agent launch failed: ${result.error.message}` : `Agent exited (${result.status ?? result.signal}) before reporting quest completion.`, { terminal, spawn: a.spawn });
+      if (current?.terminal === terminal && current.spawn === a.spawn)
+        failQuest(
+          id,
+          token,
+          result.error
+            ? `Agent launch failed: ${result.error.message}`
+            : `Agent exited (${result.status ?? result.signal}) before reporting quest completion.`,
+          { terminal, spawn: a.spawn },
+        );
       return result.status ?? 1;
     }
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
@@ -157,15 +244,24 @@ export function questGate(id: string, token: string, argv: string[]): number {
 }
 const NOT_YOURS = "Only the assigned quest session, or a supervisor above it in its lineage, can report this attempt.";
 export function reportQuest(id: string, token: string, result: string, completed: boolean, h = new Herdr()) {
-  const q = questById(id), a = attempt(q), terminal = process.env.HC_TERMINAL_ID;
+  const q = questById(id),
+    a = attempt(q),
+    terminal = process.env.HC_TERMINAL_ID;
   if (!a || a.id !== token || !terminal) throw new Error(NOT_YOURS);
   if (a.terminal !== terminal || readSpawn(terminal)?.spawn !== a.spawn) return superviseQuest(q, a, terminal, result, completed, h);
   if (completed && q.state === "completed") return q; // Lost response retry.
   if (q.state !== "active" || !a.claimed) throw new Error("Quest is not active.");
   if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
   const live = h.terminal(terminal);
-  if (live.state !== "live" || live.labels[LABEL.spawn] !== a.spawn || !existsSync(a.worktree)) throw new Error("Quest session or worktree is no longer live.");
-  if (!updateAttempt(id, token, q => { q.state = completed ? "completed" : "failed"; q.reason = result.trim(); })) throw new Error("Quest changed while reporting.");
+  if (live.state !== "live" || live.labels[LABEL.spawn] !== a.spawn || !existsSync(a.worktree))
+    throw new Error("Quest session or worktree is no longer live.");
+  if (
+    !updateAttempt(id, token, (q) => {
+      q.state = completed ? "completed" : "failed";
+      q.reason = result.trim();
+    })
+  )
+    throw new Error("Quest changed while reporting.");
   return questById(id);
 }
 /**
@@ -175,7 +271,7 @@ export function reportQuest(id: string, token: string, result: string, completed
  */
 function superviseQuest(q: Quest, a: Attempt, terminal: string, result: string, completed: boolean, h: Herdr) {
   const rec = terminal.includes("/") ? null : readSpawn(terminal);
-  if (!rec || !supervisorsOf(a).some(s => s.terminal === terminal && s.spawn === rec.spawn)) throw new Error(NOT_YOURS);
+  if (!rec || !supervisorsOf(a).some((s) => s.terminal === terminal && s.spawn === rec.spawn)) throw new Error(NOT_YOURS);
   if (!result.trim() || result.length > 2000) throw new Error("Include a result of 1–2000 characters.");
   const live = h.terminal(terminal);
   if (live.state !== "live" || live.labels[LABEL.spawn] !== rec.spawn) throw new Error("No matching live companion session.");
@@ -183,21 +279,43 @@ function superviseQuest(q: Quest, a: Attempt, terminal: string, result: string, 
 }
 /** `listed`: a terminal listing to reuse; null when listing failed (quests keep their states), undefined to list here. */
 export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
-  let live: ReturnType<Herdr["terminals"]> | undefined, warning = "";
+  let live: ReturnType<Herdr["terminals"]> | undefined,
+    warning = "";
   const before = readBoard();
-  if (before.quests.some(q => !q.dismissed && attempt(q))) {
+  if (before.quests.some((q) => !q.dismissed && attempt(q))) {
     if (listed === null) warning = "Herdr unavailable; keeping last quest states.";
-    else try { live = listed ?? h.terminals(); } catch { warning = "Herdr unavailable; keeping last quest states."; }
+    else
+      try {
+        live = listed ?? h.terminals();
+      } catch {
+        warning = "Herdr unavailable; keeping last quest states.";
+      }
   }
   for (const q of before.quests) {
     const a = attempt(q);
     if (!unfinished(q) || !a || (a.restUntil ?? 0) > Date.now()) continue;
     if (q.state === "active") {
       let gateGone = false;
-      if (a.gatePid) { try { process.kill(a.gatePid, 0); } catch (e: any) { gateGone = e.code === "ESRCH"; } }
-      if (gateGone) failQuest(q.id, a.id, "Quest worker supervisor exited before completion.", {terminal:a.terminal ?? "",spawn:a.spawn});
-      else if (!existsSync(a.worktree)) failQuest(q.id, a.id, "Worktree was deleted before completion.", {terminal:a.terminal ?? "",spawn:a.spawn});
-      else if (live && (!live.some(t => t.address === a.terminal && t.state === "live") || live.some(t => t.address === a.terminal && LABEL.spawn in t.labels && t.labels[LABEL.spawn] !== a.spawn))) failQuest(q.id, a.id, "Assigned companion stopped or was replaced before completion.", {terminal:a.terminal ?? "",spawn:a.spawn});
+      if (a.gatePid) {
+        try {
+          process.kill(a.gatePid, 0);
+        } catch (e: any) {
+          gateGone = e.code === "ESRCH";
+        }
+      }
+      if (gateGone)
+        failQuest(q.id, a.id, "Quest worker supervisor exited before completion.", { terminal: a.terminal ?? "", spawn: a.spawn });
+      else if (!existsSync(a.worktree))
+        failQuest(q.id, a.id, "Worktree was deleted before completion.", { terminal: a.terminal ?? "", spawn: a.spawn });
+      else if (
+        live &&
+        (!live.some((t) => t.address === a.terminal && t.state === "live") ||
+          live.some((t) => t.address === a.terminal && LABEL.spawn in t.labels && t.labels[LABEL.spawn] !== a.spawn))
+      )
+        failQuest(q.id, a.id, "Assigned companion stopped or was replaced before completion.", {
+          terminal: a.terminal ?? "",
+          spawn: a.spawn,
+        });
     } else if (Date.now() - a.ts > 180000) {
       // Invalidating the attempt also prevents a delayed gate from ever starting its agent.
       failQuest(q.id, a.id, "Quest startup did not finish. Any created worktree was retained; Restart uses a new attempt.");
@@ -210,23 +328,51 @@ export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
   for (const q of b.quests) {
     const character = q.state === "completed" ? attempt(q)?.character : undefined;
     if (!character) continue;
-    const g = completed[`${character}\n${q.project}`] ??= { character, project: q.project, count: 0, effort: [0, 0], impact: [0, 0] };
+    const g = (completed[`${character}\n${q.project}`] ??= { character, project: q.project, count: 0, effort: [0, 0], impact: [0, 0] });
     g.count++;
-    for (const k of ["effort", "impact"] as const) { const v = q[k]; if (typeof v === "number") { g[k][0] += v; g[k][1]++; } }
+    for (const k of ["effort", "impact"] as const) {
+      const v = q[k];
+      if (typeof v === "number") {
+        g[k][0] += v;
+        g[k][1]++;
+      }
+    }
   }
-  return { preferences: b.preferences, warning, completed: Object.values(completed), quests: b.quests.filter(q => !q.dismissed).map(q => {
-    const a = attempt(q), session = a && live?.find(t => t.address === a.terminal && t.state === "live" && t.labels[LABEL.spawn] === a.spawn);
-    return { ...q, effort:q.effort ?? "unknown", impact:q.impact ?? "unknown", attempts: undefined, attempt: a, canJump: Boolean(session), needsYou: !!session && companionStatus(session) === "blocked" };
-  }) };
+  return {
+    preferences: b.preferences,
+    warning,
+    completed: Object.values(completed),
+    quests: b.quests
+      .filter((q) => !q.dismissed)
+      .map((q) => {
+        const a = attempt(q),
+          session = a && live?.find((t) => t.address === a.terminal && t.state === "live" && t.labels[LABEL.spawn] === a.spawn);
+        return {
+          ...q,
+          effort: q.effort ?? "unknown",
+          impact: q.impact ?? "unknown",
+          attempts: undefined,
+          attempt: a,
+          canJump: Boolean(session),
+          needsYou: !!session && companionStatus(session) === "blocked",
+        };
+      }),
+  };
 }
 /** Completed quests of one companion in one project: how many, and the sum and number of their estimates. */
-export interface Completion { character: string; project: string; count: number; effort: [number, number]; impact: [number, number] }
+export interface Completion {
+  character: string;
+  project: string;
+  count: number;
+  effort: [number, number];
+  impact: [number, number];
+}
 export function jumpQuest(id: string, h = new Herdr()) {
   const a = attempt(questById(id));
   if (!a?.terminal) throw new Error("Quest has no assigned session yet.");
   const t = h.terminal(a.terminal);
   if (t.state !== "live" || t.labels[LABEL.spawn] !== a.spawn) throw new Error("The quest session is no longer available.");
-  openChatTab(a.terminal,a.spawn,h);
+  openChatTab(a.terminal, a.spawn, h);
   return { focused: a.terminal };
 }
 /** `--flag value` pairs, only the allowed flags; anything else shows the help. */
@@ -250,9 +396,17 @@ function guardProject(id: string) {
   if (terminal.includes("/")) throw new Error("Change quests from a local companion terminal.");
   const rec = terminal ? readSpawn(terminal) : null;
   if (!rec) return;
-  const real = (p: string) => { try { return realpathSync(p); } catch { return p; } };
+  const real = (p: string) => {
+    try {
+      return realpathSync(p);
+    } catch {
+      return p;
+    }
+  };
   // The project is the main checkout: the parent of the repository's common Git directory (one git call).
-  const common = spawnSync("git", ["-C", rec.worktree || rec.cwd || ".", "rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" });
+  const common = spawnSync("git", ["-C", rec.worktree || rec.cwd || ".", "rev-parse", "--path-format=absolute", "--git-common-dir"], {
+    encoding: "utf8",
+  });
   // As prepareWorkspace derives a quest's project: the resolved common directory's parent.
   const project = common.status === 0 ? dirname(real(common.stdout.trim())) : "";
   if (!project || real(questById(id).project) !== project) throw new Error("A companion can change only its own project's quests.");
@@ -283,8 +437,14 @@ export function questCLI(args: string[]): unknown {
   }
   if (cmd === "preference") return preference(id, arg === "true");
   if (cmd === "jump") return jumpQuest(id);
-  if (cmd === "perform") { performQuest(id, arg); return { done: true }; }
-  if (cmd === "gate") { process.exitCode = questGate(id, arg, rest[0] === "--" ? rest.slice(1) : rest); return undefined; }
+  if (cmd === "perform") {
+    performQuest(id, arg);
+    return { done: true };
+  }
+  if (cmd === "gate") {
+    process.exitCode = questGate(id, arg, rest[0] === "--" ? rest.slice(1) : rest);
+    return undefined;
+  }
   if (cmd === "complete" || cmd === "fail") return reportQuest(id, arg, rest.join(" "), cmd === "complete");
   if (cmd === "post") {
     const fields = parseFlags(args.slice(1), ["--title", "--summary", "--details-file", "--effort", "--impact"]);

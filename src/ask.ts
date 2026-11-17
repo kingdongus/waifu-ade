@@ -16,13 +16,31 @@ export const ASK_TIMEOUT_S = 300;
 export const ALIVE_MS = 6000;
 
 export type Answer = "allow" | "always" | "deny" | "terminal" | { answers: Record<string, string> };
-export interface Question { question: string; header?: string; options: { label: string; description?: string }[]; multiSelect?: boolean }
+export interface Question {
+  question: string;
+  header?: string;
+  options: { label: string; description?: string }[];
+  multiSelect?: boolean;
+}
 
 export function questionsFrom(input: any): Question[] | undefined {
   const qs = input?.questions;
   if (!Array.isArray(qs) || !qs.length || qs.length > 4) return;
-  if (!qs.every(q => typeof q?.question === "string" && q.question.trim() && Array.isArray(q.options) && q.options.length >= 2 && q.options.length <= 9 && q.options.every((o: any) => typeof o?.label === "string" && o.label.trim() && (o.description === undefined || typeof o.description === "string")))) return;
-  if (new Set(qs.map(q => q.question)).size !== qs.length) return;
+  if (
+    !qs.every(
+      (q) =>
+        typeof q?.question === "string" &&
+        q.question.trim() &&
+        Array.isArray(q.options) &&
+        q.options.length >= 2 &&
+        q.options.length <= 9 &&
+        q.options.every(
+          (o: any) => typeof o?.label === "string" && o.label.trim() && (o.description === undefined || typeof o.description === "string"),
+        ),
+    )
+  )
+    return;
+  if (new Set(qs.map((q) => q.question)).size !== qs.length) return;
   return qs;
 }
 
@@ -48,7 +66,8 @@ const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…"
 export function describe(tool: string, input: any): { summary: string; detail?: string } {
   const i = input && typeof input === "object" ? input : {};
   if (tool === "Bash") return { summary: clip(String(i.command ?? ""), 600), detail: i.description ? String(i.description) : undefined };
-  if (tool === "Edit" || tool === "MultiEdit") return { summary: String(i.file_path ?? ""), detail: i.new_string ? clip(String(i.new_string), 800) : undefined };
+  if (tool === "Edit" || tool === "MultiEdit")
+    return { summary: String(i.file_path ?? ""), detail: i.new_string ? clip(String(i.new_string), 800) : undefined };
   if (tool === "Write") return { summary: String(i.file_path ?? ""), detail: i.content ? clip(String(i.content), 800) : undefined };
   if (tool === "Read" || tool === "NotebookEdit") return { summary: String(i.file_path ?? i.notebook_path ?? "") };
   if (tool === "WebFetch") return { summary: String(i.url ?? ""), detail: i.prompt ? clip(String(i.prompt), 300) : undefined };
@@ -64,7 +83,11 @@ export function writeJson(path: string, value: unknown) {
 }
 
 export function boxIsOpen(terminal: string, now = Date.now()): boolean {
-  try { return now - Number(readFileSync(paths.alive(terminal), "utf8").trim()) < ALIVE_MS; } catch { return false; }
+  try {
+    return now - Number(readFileSync(paths.alive(terminal), "utf8").trim()) < ALIVE_MS;
+  } catch {
+    return false;
+  }
 }
 
 export const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -73,15 +96,19 @@ export const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArray
 export function decisionJson(answer: Answer, suggestions: unknown, input?: any): string {
   if (typeof answer === "object") {
     const qs = questionsFrom(input);
-    if (!qs || !qs.every(q => typeof answer.answers?.[q.question] === "string" && answer.answers[q.question].trim())) return "";
-    const answers = Object.fromEntries(qs.map(q => [q.question, answer.answers[q.question]]));
-    return JSON.stringify({ hookSpecificOutput: { hookEventName: "PermissionRequest", decision: { behavior: "allow", updatedInput: { ...input, answers } } } });
+    if (!qs || !qs.every((q) => typeof answer.answers?.[q.question] === "string" && answer.answers[q.question].trim())) return "";
+    const answers = Object.fromEntries(qs.map((q) => [q.question, answer.answers[q.question]]));
+    return JSON.stringify({
+      hookSpecificOutput: { hookEventName: "PermissionRequest", decision: { behavior: "allow", updatedInput: { ...input, answers } } },
+    });
   }
   if (answer === "terminal") return "";
   const decision =
-    answer === "deny" ? { behavior: "deny", message: "The user declined this in the companion chat." }
-    : answer === "always" && Array.isArray(suggestions) && suggestions.length ? { behavior: "allow", updatedPermissions: suggestions }
-    : { behavior: "allow" };
+    answer === "deny"
+      ? { behavior: "deny", message: "The user declined this in the companion chat." }
+      : answer === "always" && Array.isArray(suggestions) && suggestions.length
+        ? { behavior: "allow", updatedPermissions: suggestions }
+        : { behavior: "allow" };
   return JSON.stringify({ hookSpecificOutput: { hookEventName: "PermissionRequest", decision } });
 }
 
@@ -104,7 +131,16 @@ export function askInChat(
   // Unsupported question shapes and plan-mode transitions stay in the terminal.
   if ((tool === "AskUserQuestion" && !questions) || tool === "ExitPlanMode") return "";
   const suggestions = input?.permission_suggestions;
-  const rec: AskRecord = { id, ts: now(), spawn: ctx.spawn, tool, summary, detail, questions, canAlways: Array.isArray(suggestions) && suggestions.length > 0 };
+  const rec: AskRecord = {
+    id,
+    ts: now(),
+    spawn: ctx.spawn,
+    tool,
+    summary,
+    detail,
+    questions,
+    canAlways: Array.isArray(suggestions) && suggestions.length > 0,
+  };
   writeJson(paths.ask(ctx.terminal), rec);
   writeStatus(ctx.terminal, { status: "blocked", ts: now(), spawn: ctx.spawn });
   const deadline = now() + (opts.timeoutMs ?? ASK_TIMEOUT_S * 1000);
@@ -113,8 +149,13 @@ export function askInChat(
     while (now() < deadline) {
       const file = paths.answer(id);
       if (existsSync(file)) {
-        try { const a = JSON.parse(readFileSync(file, "utf8"))?.answer; if (["deny", "terminal"].includes(a) || (!questions && ["allow", "always"].includes(a))) answer = a;
-          else if (questions && a && typeof a === "object" && decisionJson(a, null, input?.tool_input)) answer = a; } catch { /* half-written: read again */ continue; }
+        try {
+          const a = JSON.parse(readFileSync(file, "utf8"))?.answer;
+          if (["deny", "terminal"].includes(a) || (!questions && ["allow", "always"].includes(a))) answer = a;
+          else if (questions && a && typeof a === "object" && decisionJson(a, null, input?.tool_input)) answer = a;
+        } catch {
+          /* half-written: read again */ continue;
+        }
         rmSync(file, { force: true });
         break;
       }
@@ -123,7 +164,11 @@ export function askInChat(
     }
   } finally {
     // only remove our own request (a newer one may have replaced it)
-    try { if (JSON.parse(readFileSync(paths.ask(ctx.terminal), "utf8"))?.id === id) rmSync(paths.ask(ctx.terminal), { force: true }); } catch { /* gone */ }
+    try {
+      if (JSON.parse(readFileSync(paths.ask(ctx.terminal), "utf8"))?.id === id) rmSync(paths.ask(ctx.terminal), { force: true });
+    } catch {
+      /* gone */
+    }
     writeStatus(ctx.terminal, { status: answer === "deny" ? "idle" : "working", ts: now(), spawn: ctx.spawn });
   }
   return decisionJson(answer, suggestions, input?.tool_input);
@@ -131,5 +176,9 @@ export function askInChat(
 
 /** Answers older than this are leftovers (their hook gave up): gc removes them. */
 export function staleAnswer(path: string, now = Date.now()): boolean {
-  try { return now - statSync(path).mtimeMs > (ASK_TIMEOUT_S + 60) * 1000; } catch { return false; }
+  try {
+    return now - statSync(path).mtimeMs > (ASK_TIMEOUT_S + 60) * 1000;
+  } catch {
+    return false;
+  }
 }

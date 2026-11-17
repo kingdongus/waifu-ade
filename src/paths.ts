@@ -51,9 +51,19 @@ export const imagesDir = () => join(waifuHome(), "attachments", "companion");
  * recorded in chats and agent sessions keep resolving.
  */
 function moveFromHerdr(dir: string) {
-  try { mkdirSync(dirname(dir), { recursive: true }); mkdirSync(dir, { mode: 0o700 }); } catch { return; }
+  try {
+    mkdirSync(dirname(dir), { recursive: true });
+    mkdirSync(dir, { mode: 0o700 });
+  } catch {
+    return;
+  }
   const old = join(herdrHome(), "companion");
-  try { for (const name of readdirSync(old)) renameSync(join(old, name), join(dir, name)); rmdirSync(old); } catch { /* nothing there */ }
+  try {
+    for (const name of readdirSync(old)) renameSync(join(old, name), join(dir, name));
+    rmdirSync(old);
+  } catch {
+    /* nothing there */
+  }
   const oldImages = join(herdrHome(), "attachments", "companion");
   try {
     if (lstatSync(oldImages).isDirectory()) {
@@ -61,7 +71,9 @@ function moveFromHerdr(dir: string) {
       renameSync(oldImages, join(dir, "attachments", "companion"));
       symlinkSync(join(dir, "attachments", "companion"), oldImages);
     }
-  } catch { /* no images yet */ }
+  } catch {
+    /* no images yet */
+  }
 }
 
 /**
@@ -76,10 +88,17 @@ export function stateDir(): string {
   const dir = join(xdg, "waifu");
   if (!existsSync(dir)) {
     const old = join(xdg, "herdr-companion");
-    try { renameSync(old, dir); symlinkSync(dir, old); }
-    catch (e: any) {
+    try {
+      renameSync(old, dir);
+      symlinkSync(dir, old);
+    } catch (e: any) {
       // Another disk: the new name points at the old folder instead. Nothing to move: the folder is made on demand.
-      if (e?.code === "EXDEV") try { symlinkSync(old, dir); } catch { /* another process did */ }
+      if (e?.code === "EXDEV")
+        try {
+          symlinkSync(old, dir);
+        } catch {
+          /* another process did */
+        }
     }
   }
   return dir;
@@ -87,7 +106,8 @@ export function stateDir(): string {
 
 /** A terminal address as a file name ("vps/t7" → "vps__t7"). */
 export function fileKey(terminal: string): string {
-  if (!/^[A-Za-z0-9_./-]{1,64}$/.test(terminal) || terminal.includes("..")) throw new Error(`bad terminal address ${JSON.stringify(terminal)}`);
+  if (!/^[A-Za-z0-9_./-]{1,64}$/.test(terminal) || terminal.includes(".."))
+    throw new Error(`bad terminal address ${JSON.stringify(terminal)}`);
   return terminal.replaceAll("/", "__");
 }
 

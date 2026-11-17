@@ -9,6 +9,19 @@ import { keyItemsPrompt, KEY_ITEM_INSTRUCTIONS } from "./key-items.ts";
 /** Read on each launch, never cached: saved edits apply to the next companion. */
 export function companionPrompt(character: Character, project?: string): string {
   let memories = "";
-  try { memories = memoryPrompt(character.id, project); } catch { memories = "\nCharacter memory is unavailable. Ask the user to inspect Memories; do not invent remembered context."; }
-  return personaPrompt(character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS + NOTIFY_INSTRUCTIONS + KEY_ITEM_INSTRUCTIONS + keyItemsPrompt(project) + MEMORY_INSTRUCTIONS + memories;
+  try {
+    memories = memoryPrompt(character.id, project);
+  } catch {
+    memories = "\nCharacter memory is unavailable. Ask the user to inspect Memories; do not invent remembered context.";
+  }
+  return (
+    personaPrompt(character) +
+    QUEST_INSTRUCTIONS +
+    PEER_INSTRUCTIONS +
+    NOTIFY_INSTRUCTIONS +
+    KEY_ITEM_INSTRUCTIONS +
+    keyItemsPrompt(project) +
+    MEMORY_INSTRUCTIONS +
+    memories
+  );
 }

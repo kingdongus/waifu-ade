@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { waifudexDispatchCLI } from './waifudex-dispatch.ts';
+import { waifudexDispatchCLI } from "./waifudex-dispatch.ts";
 import { harnessCatalog } from "./harness-settings.ts";
 import { memoryCLI } from "./memories.ts";
 import { inventoryCLI, type Submitter } from "./key-items.ts";
@@ -13,7 +13,21 @@ import { readFileSync as readText } from "node:fs";
 
 import { renameWorktree, nukePreview, startNuke, readNukeJob, performNuke } from "./workspace-admin.ts";
 import { examine } from "./examine.ts";
-import { workspaceRows, addProjectWorktree, addToWorktree, dismiss, doctor, install, listRows, release, say, spawn, uninstall, DEFAULT_BOX_PX, broadcast } from "./commands.ts";
+import {
+  workspaceRows,
+  addProjectWorktree,
+  addToWorktree,
+  dismiss,
+  doctor,
+  install,
+  listRows,
+  release,
+  say,
+  spawn,
+  uninstall,
+  DEFAULT_BOX_PX,
+  broadcast,
+} from "./commands.ts";
 import { ROSTER, findCharacter } from "./roster/characters.ts";
 import { personaPrompt } from "./roster/persona.ts";
 import { tapMain } from "./tap.ts";
@@ -56,7 +70,8 @@ const HELP = `waifu — anime companions for coding agents in Herdr
 `;
 
 function flags(args: string[]): { pos: string[]; opt: Record<string, string | true>; extra: string[] } {
-  const pos: string[] = [], opt: Record<string, string | true> = {};
+  const pos: string[] = [],
+    opt: Record<string, string | true> = {};
   const dd = args.indexOf("--");
   const extra = dd >= 0 ? args.slice(dd + 1) : [];
   const main = dd >= 0 ? args.slice(0, dd) : args;
@@ -75,53 +90,90 @@ function flags(args: string[]): { pos: string[]; opt: Record<string, string | tr
 function table(rows: string[][], head: string[]): string {
   const all = [head, ...rows];
   const w = head.map((_, i) => Math.max(...all.map((r) => (r[i] ?? "").length)));
-  return all.map((r) => r.map((c, i) => (c ?? "").padEnd(w[i])).join("  ").trimEnd()).join("\n");
+  return all
+    .map((r) =>
+      r
+        .map((c, i) => (c ?? "").padEnd(w[i]))
+        .join("  ")
+        .trimEnd(),
+    )
+    .join("\n");
 }
 
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
-  if(cmd === "views") {
-    if(rest[0]==="hub")console.log(JSON.stringify(ensureHub(undefined,true)));
-    else if(rest[0]==="badge")console.log(JSON.stringify(hubBadge(Number(rest[1]))));
-    else if(rest[0]==="chat"&&rest.length===3)console.log(JSON.stringify(openChatTab(rest[1],rest[2])));
-    else if(rest[0]==="migrate"&&rest.length===2)console.log(JSON.stringify(migrateViews(JSON.parse(rest[1]))));
+  if (cmd === "views") {
+    if (rest[0] === "hub") console.log(JSON.stringify(ensureHub(undefined, true)));
+    else if (rest[0] === "badge") console.log(JSON.stringify(hubBadge(Number(rest[1]))));
+    else if (rest[0] === "chat" && rest.length === 3) console.log(JSON.stringify(openChatTab(rest[1], rest[2])));
+    else if (rest[0] === "migrate" && rest.length === 2) console.log(JSON.stringify(migrateViews(JSON.parse(rest[1]))));
     else throw new Error("Usage: waifu views hub | chat TERMINAL SPAWN | migrate PANES_JSON");
     return 0;
   }
-  if (cmd === "harnesses") { console.log(JSON.stringify(harnessCatalog())); return 0; }
+  if (cmd === "harnesses") {
+    console.log(JSON.stringify(harnessCatalog()));
+    return 0;
+  }
   if (cmd === "memory") {
     // An unverified proposal is announced from the session that made it; one that cannot be placed is still listed in Memories.
-    const review = (key: string, title: string, body: string) => { postNotice(sessionSender(), { kind: "needs-you", title, body, key }, Date.now(), false); };
-    console.log(JSON.stringify(memoryCLI(rest, !rest.length || rest[0] === "help" || rest[0] === "policy" ? undefined : peerDirectory().self, review))); return 0;
+    const review = (key: string, title: string, body: string) => {
+      postNotice(sessionSender(), { kind: "needs-you", title, body, key }, Date.now(), false);
+    };
+    console.log(
+      JSON.stringify(
+        memoryCLI(rest, !rest.length || rest[0] === "help" || rest[0] === "policy" ? undefined : peerDirectory().self, review),
+      ),
+    );
+    return 0;
   }
   if (cmd === "inventory") {
-    const explicit = rest.includes("--project"), help = !rest.length || rest[0] === "help";
+    const explicit = rest.includes("--project"),
+      help = !rest.length || rest[0] === "help";
     let project: string | undefined;
-    if (!explicit && !help) { try { project = peerDirectory().self.project; } catch { /* Library is also available outside companion terminals. */ } }
+    if (!explicit && !help) {
+      try {
+        project = peerDirectory().self.project;
+      } catch {
+        /* Library is also available outside companion terminals. */
+      }
+    }
     // Inside a companion's terminal the caller is that companion, whose changes wait for the user's review.
     // Looked up only when a change is asked for; the notice comes from the same session.
     const from = (): Submitter | undefined => {
       const terminal = process.env.HC_TERMINAL_ID || "";
       if (!terminal) return undefined;
       let sender: ReturnType<typeof sessionSender> | undefined;
-      try { sender = sessionSender(); } catch { /* Not a live local session: still a companion's terminal, with nobody to announce it. */ }
+      try {
+        sender = sessionSender();
+      } catch {
+        /* Not a live local session: still a companion's terminal, with nobody to announce it. */
+      }
       return {
         by: { terminal, spawn: sender?.spawn ?? "", character: sender?.character ?? "", project: project ?? (sender?.project || null) },
-        notify: (key, title, body) => { postNotice(sender ?? sessionSender(), { kind: "needs-you", title, body, key }, Date.now(), false); },
+        notify: (key, title, body) => {
+          postNotice(sender ?? sessionSender(), { kind: "needs-you", title, body, key }, Date.now(), false);
+        },
       };
     };
-    console.log(JSON.stringify(inventoryCLI(rest, project, from, dismissNoticeKey))); return 0;
+    console.log(JSON.stringify(inventoryCLI(rest, project, from, dismissNoticeKey)));
+    return 0;
   }
-  if (cmd === "quest") { const result = questCLI(rest); if (result !== undefined) console.log(JSON.stringify(result)); return process.exitCode ? Number(process.exitCode) : 0; }
+  if (cmd === "quest") {
+    const result = questCLI(rest);
+    if (result !== undefined) console.log(JSON.stringify(result));
+    return process.exitCode ? Number(process.exitCode) : 0;
+  }
   if (cmd === "worktree-admin") {
     const [action, ...args] = rest;
     let result: unknown;
-    if (action === "rename" && args.length === 3) result = renameWorktree(args[0],args[1],args[2]);
-    else if (action === "inspect" && args.length === 2) result = nukePreview(args[0],args[1]);
-    else if (action === "delete" && args.length === 4) result = startNuke(args[0],args[1],args[2],args[3]);
+    if (action === "rename" && args.length === 3) result = renameWorktree(args[0], args[1], args[2]);
+    else if (action === "inspect" && args.length === 2) result = nukePreview(args[0], args[1]);
+    else if (action === "delete" && args.length === 4) result = startNuke(args[0], args[1], args[2], args[3]);
     else if (action === "status" && args.length === 1) result = readNukeJob(args[0]);
-    else if (action === "perform" && args.length === 1) { performNuke(args[0]); return 0; }
-    else throw new Error("Invalid worktree-admin action or arguments.");
+    else if (action === "perform" && args.length === 1) {
+      performNuke(args[0]);
+      return 0;
+    } else throw new Error("Invalid worktree-admin action or arguments.");
     console.log(JSON.stringify(result));
     return 0;
   }
@@ -133,10 +185,15 @@ export function main(argv: string[]): number {
   if (cmd === "tap") return tapMain(rest);
   const { pos, opt, extra } = flags(rest);
   switch (cmd) {
-    case "waifudex-dispatch": console.log(JSON.stringify(waifudexDispatchCLI(pos))); return 0;
+    case "waifudex-dispatch":
+      console.log(JSON.stringify(waifudexDispatchCLI(pos)));
+      return 0;
     case "spawn": {
       const agent = pos[0];
-      if (!agent) { console.error("usage: waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID]"); return 2; }
+      if (!agent) {
+        console.error("usage: waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID]");
+        return 2;
+      }
       const r = spawn({
         agent,
         cwd: typeof opt.cwd === "string" ? opt.cwd : undefined,
@@ -149,7 +206,22 @@ export function main(argv: string[]): number {
         terminal: opt.terminal === "open" ? "open" : "collapsed",
         extra,
       });
-      if (opt.json) console.log(JSON.stringify({ agent: r.agent, terminal: r.terminal, character: r.character.id, tab: r.tab, space: r.space, pane: r.modPane, warnings: r.warnings, cwd: r.cwd, worktree: r.worktree, branch: r.branch, base: r.base }));
+      if (opt.json)
+        console.log(
+          JSON.stringify({
+            agent: r.agent,
+            terminal: r.terminal,
+            character: r.character.id,
+            tab: r.tab,
+            space: r.space,
+            pane: r.modPane,
+            warnings: r.warnings,
+            cwd: r.cwd,
+            worktree: r.worktree,
+            branch: r.branch,
+            base: r.base,
+          }),
+        );
       else {
         console.log(`${r.character.name} is on ${r.agent} in ${r.terminal}.`);
         console.log(`${r.cwd}${r.branch ? ` (${r.branch})` : ""}`);
@@ -159,8 +231,17 @@ export function main(argv: string[]): number {
     }
     case "project-add": {
       if (pos.length !== 2) throw new Error("usage: waifu project-add <terminal> <spawn>");
-      const result = addProjectWorktree(pos[0],pos[1]);
-      console.log(JSON.stringify({terminal:result.terminal,character:result.character.id,worktree:result.worktree,branch:result.branch,base:result.base,warnings:result.warnings}));
+      const result = addProjectWorktree(pos[0], pos[1]);
+      console.log(
+        JSON.stringify({
+          terminal: result.terminal,
+          character: result.character.id,
+          worktree: result.worktree,
+          branch: result.branch,
+          base: result.base,
+          warnings: result.warnings,
+        }),
+      );
       return 0;
     }
     case "add": {
@@ -170,31 +251,49 @@ export function main(argv: string[]): number {
       return 0;
     }
     case "rest": {
-      if (pos.length !== 3 || !["preview","apply"].includes(pos[0])) throw new Error("Usage: waifu rest preview|apply <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]");
-      const result = pos[0] === "preview" ? restPreview(pos[1],pos[2]) : restCompanion(pos[1],pos[2], {
-        agent: String(opt.agent ?? ""), mode: String(opt.mode ?? ""), token: String(opt.token ?? ""),
-        brief: typeof opt["brief-file"] === "string" ? readText(opt["brief-file"],"utf8") : undefined,
-      });
-      console.log(JSON.stringify(result)); return 0;
+      if (pos.length !== 3 || !["preview", "apply"].includes(pos[0]))
+        throw new Error(
+          "Usage: waifu rest preview|apply <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]",
+        );
+      const result =
+        pos[0] === "preview"
+          ? restPreview(pos[1], pos[2])
+          : restCompanion(pos[1], pos[2], {
+              agent: String(opt.agent ?? ""),
+              mode: String(opt.mode ?? ""),
+              token: String(opt.token ?? ""),
+              brief: typeof opt["brief-file"] === "string" ? readText(opt["brief-file"], "utf8") : undefined,
+            });
+      console.log(JSON.stringify(result));
+      return 0;
     }
     case "dismiss": {
       if (pos.length !== 2) throw new Error("usage: waifu dismiss <terminal> <spawn>");
-      console.log(JSON.stringify(dismiss(pos[0],pos[1])));
+      console.log(JSON.stringify(dismiss(pos[0], pos[1])));
       return 0;
     }
     case "release": {
-      if (!pos[0]) { console.error("usage: waifu release <terminal>"); return 2; }
+      if (!pos[0]) {
+        console.error("usage: waifu release <terminal>");
+        return 2;
+      }
       for (const n of release(pos[0])) console.log(n);
       return 0;
     }
     case "peers": {
-      if(pos.length)throw new Error("Usage: waifu peers [--project] [--terminal ADDRESS]");
-      console.log(JSON.stringify(peerDirectory(typeof opt.terminal === "string" ? opt.terminal : undefined,Boolean(opt.project))));return 0;
+      if (pos.length) throw new Error("Usage: waifu peers [--project] [--terminal ADDRESS]");
+      console.log(JSON.stringify(peerDirectory(typeof opt.terminal === "string" ? opt.terminal : undefined, Boolean(opt.project))));
+      return 0;
     }
     case "ls": {
       const rows = listRows();
       if (opt.json) console.log(JSON.stringify(rows));
-      else console.log(rows.length ? table(rows, ["TERMINAL", "CHARACTER", "AGENT", "STATUS", "FOLDER"]) : "No companions running. Start one: waifu spawn claude");
+      else
+        console.log(
+          rows.length
+            ? table(rows, ["TERMINAL", "CHARACTER", "AGENT", "STATUS", "FOLDER"])
+            : "No companions running. Start one: waifu spawn claude",
+        );
       return 0;
     }
     case "observe":
@@ -207,58 +306,112 @@ export function main(argv: string[]): number {
       console.log(JSON.stringify(subagentSnapshot()));
       return 0;
     case "roster":
-      console.log(table(ROSTER.map((c) => [c.id, c.name, c.tagline]), ["ID", "NAME", ""]));
+      console.log(
+        table(
+          ROSTER.map((c) => [c.id, c.name, c.tagline]),
+          ["ID", "NAME", ""],
+        ),
+      );
       return 0;
     case "persona": {
       const c = findCharacter(pos[0] ?? "");
-      if (!c) { console.error(`usage: waifu persona <${ROSTER.map((r) => r.id).join("|")}>`); return 2; }
+      if (!c) {
+        console.error(`usage: waifu persona <${ROSTER.map((r) => r.id).join("|")}>`);
+        return 2;
+      }
       console.log(personaPrompt(c));
       return 0;
     }
     case "broadcast": {
-      if (!pos.length) { console.error("usage: waifu broadcast <text> [--all] [--json]"); return 2; }
+      if (!pos.length) {
+        console.error("usage: waifu broadcast <text> [--all] [--json]");
+        return 2;
+      }
       const results = broadcast(pos.join(" "), undefined, { everyone: Boolean(opt.all) });
       if (opt.json) console.log(JSON.stringify(results));
       else if (!results.length) console.log("No companions running.");
-      else console.log(table(results.map((r) => [r.terminal, r.character, r.ok ? (r.started === false ? "queued" : "sent") : `failed: ${r.error}`]), ["TERMINAL", "CHARACTER", "RESULT"]));
+      else
+        console.log(
+          table(
+            results.map((r) => [r.terminal, r.character, r.ok ? (r.started === false ? "queued" : "sent") : `failed: ${r.error}`]),
+            ["TERMINAL", "CHARACTER", "RESULT"],
+          ),
+        );
       return results.every((r) => r.ok) ? 0 : 1;
     }
     case "notify": {
-      if (!pos.length || opt.help) { console.error(NOTIFY_HELP); return pos.length ? 0 : 2; }
-      if (typeof opt.body === "string" && typeof opt["body-file"] === "string") { console.error("Give --body or --body-file, not both."); return 2; }
-      const body = typeof opt["body-file"] === "string" ? readText(opt["body-file"], "utf8") : typeof opt.body === "string" ? opt.body : undefined;
-      const notice = notifyFromSession({ kind: pos[0], title: pos.slice(1).join(" "), body, url: typeof opt.url === "string" ? opt.url : undefined, key: typeof opt.key === "string" ? opt.key : undefined });
+      if (!pos.length || opt.help) {
+        console.error(NOTIFY_HELP);
+        return pos.length ? 0 : 2;
+      }
+      if (typeof opt.body === "string" && typeof opt["body-file"] === "string") {
+        console.error("Give --body or --body-file, not both.");
+        return 2;
+      }
+      const body =
+        typeof opt["body-file"] === "string" ? readText(opt["body-file"], "utf8") : typeof opt.body === "string" ? opt.body : undefined;
+      const notice = notifyFromSession({
+        kind: pos[0],
+        title: pos.slice(1).join(" "),
+        body,
+        url: typeof opt.url === "string" ? opt.url : undefined,
+        key: typeof opt.key === "string" ? opt.key : undefined,
+      });
       console.log(JSON.stringify({ id: notice.id, kind: notice.kind, state: notice.state }));
       return 0;
     }
     case "inbox": {
       if (pos[0] === "read" || pos[0] === "dismiss") {
-        if (!pos[1]) { console.error("usage: waifu inbox read|dismiss <id|all>"); return 2; }
+        if (!pos[1]) {
+          console.error("usage: waifu inbox read|dismiss <id|all>");
+          return 2;
+        }
         console.log(JSON.stringify({ changed: setNoticeState(pos[1], pos[0] === "read" ? "read" : "dismissed") }));
         return 0;
       }
       const notices = listNotices(Boolean(opt.all));
       if (opt.json) console.log(JSON.stringify(notices));
       else if (!notices.length) console.log("No notices.");
-      else console.log(table(notices.map(n => [n.id, n.state, n.kind, `${n.character} (${n.terminal})`, n.title]), ["ID", "STATE", "KIND", "FROM", "TITLE"]));
+      else
+        console.log(
+          table(
+            notices.map((n) => [n.id, n.state, n.kind, `${n.character} (${n.terminal})`, n.title]),
+            ["ID", "STATE", "KIND", "FROM", "TITLE"],
+          ),
+        );
       return 0;
     }
     case "say": {
-      if (pos.length < 2) { console.error("usage: waifu say <terminal> <text> [--character ID]"); return 2; }
+      if (pos.length < 2) {
+        console.error("usage: waifu say <terminal> <text> [--character ID]");
+        return 2;
+      }
       say(pos[0], pos.slice(1).join(" "), typeof opt.character === "string" ? opt.character : undefined);
       return 0;
     }
     case "art": {
-      if (pos[0] === "status") { for (const l of artStatus()) console.log(l); return 0; }
-      if (pos[0] !== "import" || !pos[1]) { console.error("usage: waifu art import <dir> [--dry-run] | waifu art status"); return 2; }
+      if (pos[0] === "status") {
+        for (const l of artStatus()) console.log(l);
+        return 0;
+      }
+      if (pos[0] !== "import" || !pos[1]) {
+        console.error("usage: waifu art import <dir> [--dry-run] | waifu art status");
+        return 2;
+      }
       const { checks, written } = importArt(pos[1], { dryRun: opt["dry-run"] === true });
       for (const c of checks) {
         console.log(`${c.id}: ${c.files.length} file(s), ${c.size} ${c.kind ? `(${c.kind})` : ""}`);
         for (const p of c.problems) console.log(`  problem: ${p}`);
         for (const w of c.warnings) console.log(`  note: ${w}`);
       }
-      if (checks.some((c) => c.problems.length)) { console.error("Nothing imported: fix the problems above."); return 1; }
-      if (opt["dry-run"] === true) { console.log("Dry run: nothing written."); return 0; }
+      if (checks.some((c) => c.problems.length)) {
+        console.error("Nothing imported: fix the problems above.");
+        return 1;
+      }
+      if (opt["dry-run"] === true) {
+        console.log("Dry run: nothing written.");
+        return 0;
+      }
       console.log(`Imported. ${written.length} portrait file(s) rebuilt. Run \`waifu install\` to update the Herdr mod.`);
       return 0;
     }
@@ -270,7 +423,8 @@ export function main(argv: string[]): number {
       return 0;
     case "doctor": {
       const checks = doctor();
-      for (const c of checks) console.log(`${c.ok === true ? "ok  " : c.ok === "warn" ? "warn" : "FAIL"}  ${c.what.padEnd(16)} ${c.detail}`);
+      for (const c of checks)
+        console.log(`${c.ok === true ? "ok  " : c.ok === "warn" ? "warn" : "FAIL"}  ${c.what.padEnd(16)} ${c.detail}`);
       return checks.some((c) => c.ok === false) ? 1 : 0;
     }
     case undefined:
@@ -284,4 +438,3 @@ export function main(argv: string[]): number {
       return 2;
   }
 }
-

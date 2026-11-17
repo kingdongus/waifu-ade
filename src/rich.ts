@@ -7,7 +7,11 @@ export const EFFECTS = ["rainbow", "wave", "shake", "pulse"] as const;
 export type Effect = (typeof EFFECTS)[number];
 
 /** Inline style: plain (no k), inline code, bold, a link, or an effect (k "fx"). */
-export interface Span { s: string; k?: "code" | "bold" | "link" | "fx"; fx?: Effect }
+export interface Span {
+  s: string;
+  k?: "code" | "bold" | "link" | "fx";
+  fx?: Effect;
+}
 
 export type Block =
   | { t: "p"; spans: Span[] }
@@ -114,7 +118,12 @@ function spansOf(src: string): Span[] {
 export const spanText = (spans: Span[]) => spans.map((sp) => sp.s).join("");
 
 function tableCells(line: string): string[] | null {
-  const cells = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+  const cells = line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
   if (cells.every((c) => /^:?-{2,}:?$/.test(c) || c === "")) return null; // |---|---|
   return cells;
 }
@@ -149,7 +158,10 @@ export function toBlocks(markdown: string, _stageDirections: readonly string[] =
       let header = false;
       for (; i < lines.length && /^\s*\|/.test(lines[i]); i++) {
         const cells = tableCells(lines[i]);
-        if (cells === null) { if (rows.length === 1) header = true; continue; }
+        if (cells === null) {
+          if (rows.length === 1) header = true;
+          continue;
+        }
         rows.push(cells.map(inlineSpans));
       }
       i--;
@@ -163,15 +175,26 @@ export function toBlocks(markdown: string, _stageDirections: readonly string[] =
       const marker = /^\d/.test(item[2]) ? item[2].replace(")", ".") : "•";
       let text = item[3];
       // continuation lines (indented, not a new item or fence) belong to this item
-      while (i + 1 < lines.length && /^\s{2,}\S/.test(lines[i + 1]) && !LIST_ITEM.test(lines[i + 1]) && !/^\s*(```|~~~|\|)/.test(lines[i + 1])) {
+      while (
+        i + 1 < lines.length &&
+        /^\s{2,}\S/.test(lines[i + 1]) &&
+        !LIST_ITEM.test(lines[i + 1]) &&
+        !/^\s*(```|~~~|\|)/.test(lines[i + 1])
+      ) {
         text += " " + lines[++i].trim();
       }
       const spans = inlineSpans(text);
       if (spans.length) blocks.push({ t: "li", marker, depth, spans });
       continue;
     }
-    if (/^\s*$/.test(line)) { flush(); continue; }
-    if (/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) { flush(); continue; } // horizontal rule
+    if (/^\s*$/.test(line)) {
+      flush();
+      continue;
+    }
+    if (/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) {
+      flush();
+      continue;
+    } // horizontal rule
     const heading = line.match(/^\s*#{1,6}\s+(.*?)\s*#*\s*$/);
     if (heading) {
       flush();
@@ -184,7 +207,6 @@ export function toBlocks(markdown: string, _stageDirections: readonly string[] =
   flush();
   return blocks;
 }
-
 
 /** Remove Claude's matched, line-delimited paste envelopes, never arbitrary tags. */
 export function cleanUserText(text: string): string {
@@ -201,7 +223,7 @@ export function relayMessage(text: string): { text: string; terminal?: string; s
   // Herdr IDs are base-36 (t1h, tzz), optionally qualified by a machine.
   const envelope = /^\s*<hc from="((?:[A-Za-z0-9][A-Za-z0-9_.-]*\/)?t[0-9a-z]+)">([\s\S]*)<\/hc>\s*$/;
   const hc = text.match(envelope);
-  if (hc && hc[1].length <= 64 && !hc[1].includes('..')) {
+  if (hc && hc[1].length <= 64 && !hc[1].includes("..")) {
     let body = hc[2];
     // Some agents add a wrapper themselves before hc adds the transport wrapper.
     // Collapse identical nesting; leave quoted examples and adjacent messages literal.
@@ -210,7 +232,7 @@ export function relayMessage(text: string): { text: string; terminal?: string; s
       if (!inner || inner[1] !== hc[1]) break;
       body = inner[2];
     }
-    if (!body.includes('</hc>')) return { text: body, terminal: hc[1] };
+    if (!body.includes("</hc>")) return { text: body, terminal: hc[1] };
   }
   const cross = text.match(/^\s*<cross-session-message\s+([^<>]+)>([\s\S]*)<\/cross-session-message>\s*$/);
   if (!cross || cross[2].includes("</cross-session-message>")) return { text };
@@ -230,11 +252,18 @@ export function relayMessage(text: string): { text: string; terminal?: string; s
   };
 }
 
-export interface ImageAttachment { path: string; preview: string; width?: number; height?: number }
+export interface ImageAttachment {
+  path: string;
+  preview: string;
+  width?: number;
+  height?: number;
+}
 const IMAGE_NOTE = "Attached images — open these files to inspect their visual contents:";
 /** Plain markdown transport. Only our UUID-named attachment files become image cards. */
 export function imagePrompt(text: string, images: ImageAttachment[]): string {
-  return images.length ? `${text || "What does this image show?"}\n\n${IMAGE_NOTE}\n${images.map((a) => `![Attached image](<${a.path}>)`).join("\n")}` : text;
+  return images.length
+    ? `${text || "What does this image show?"}\n\n${IMAGE_NOTE}\n${images.map((a) => `![Attached image](<${a.path}>)`).join("\n")}`
+    : text;
 }
 export function splitImagePrompt(raw: string): { text: string; attachments?: ImageAttachment[] } {
   const at = raw.lastIndexOf(`\n\n${IMAGE_NOTE}\n`);

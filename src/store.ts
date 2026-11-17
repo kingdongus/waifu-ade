@@ -54,10 +54,20 @@ export interface Item {
 export type MessageRecord = Item;
 
 export type AgentStatus = "idle" | "working" | "blocked" | "done" | "error";
-export interface StatusRecord { status: AgentStatus; ts: number; spawn: string }
+export interface StatusRecord {
+  status: AgentStatus;
+  ts: number;
+  spawn: string;
+}
 
 /** Independent of the presentation status: only explicit outcomes feed combat. */
-export function recordEpisode(terminal: string, spawn: string, signal: import("./episodes.ts").EpisodeSignal, now: number, started?: number): void {
+export function recordEpisode(
+  terminal: string,
+  spawn: string,
+  signal: import("./episodes.ts").EpisodeSignal,
+  now: number,
+  started?: number,
+): void {
   const path = paths.episodes(terminal);
   withLock(path, () => {
     if (readSpawn(terminal)?.spawn !== spawn) return;
@@ -65,8 +75,10 @@ export function recordEpisode(terminal: string, spawn: string, signal: import(".
     const previous = readJson<import("./episodes.ts").EpisodeFeed>(path);
     // Upgrade an already-running session at its first explicit outcome. This
     // is the same prompt ID the Rust client's conservative fallback displays.
-    const prompt = !signal.id && !(previous?.spawn === spawn && previous.episodes.length)
-      ? readItems(terminal).findLast(i => i.spawn === spawn && i.kind === "you" && !i.queued) : undefined;
+    const prompt =
+      !signal.id && !(previous?.spawn === spawn && previous.episodes.length)
+        ? readItems(terminal).findLast((i) => i.spawn === spawn && i.kind === "you" && !i.queued)
+        : undefined;
     const next = reduceEpisode(previous, spawn, { ...signal, ...(prompt ? { id: prompt.id } : {}) }, at, started ?? prompt?.ts ?? at);
     writeAtomic(path, JSON.stringify(next) + "\n");
   });
@@ -93,7 +105,22 @@ export interface SpawnRecord {
 }
 
 export function ensureStateDirs(): void {
-  for (const sub of ["", "messages", "status", "spawns", "settings", "spool", "asks", "answers", "alive", "subagents", "vitals", "vitals-raw", "quests", "relays"]) {
+  for (const sub of [
+    "",
+    "messages",
+    "status",
+    "spawns",
+    "settings",
+    "spool",
+    "asks",
+    "answers",
+    "alive",
+    "subagents",
+    "vitals",
+    "vitals-raw",
+    "quests",
+    "relays",
+  ]) {
     const d = join(stateDir(), sub);
     mkdirSync(d, { recursive: true, mode: 0o700 });
     chmodSync(d, 0o700);
@@ -108,7 +135,11 @@ function writeAtomic(path: string, text: string): void {
 }
 
 function readJson<T>(path: string): T | null {
-  try { return JSON.parse(readFileSync(path, "utf8")) as T; } catch { return null; }
+  try {
+    return JSON.parse(readFileSync(path, "utf8")) as T;
+  } catch {
+    return null;
+  }
 }
 
 /** Parses JSONL, skipping blank or broken lines. v1 lines (one message per turn) read as `say` items. */
@@ -120,14 +151,20 @@ export function parseItems(text: string): Item[] {
       const r = JSON.parse(line);
       if (r?.v === 2 && typeof r.text === "string") out.push(r);
       else if (r?.v === 1 && typeof r.text === "string") out.push({ ...r, v: 2, kind: "say", id: `v1-${r.ts}`, face: "done" });
-    } catch { /* a broken line is skipped, never fatal */ }
+    } catch {
+      /* a broken line is skipped, never fatal */
+    }
   }
   return out;
 }
 export const parseMessages = parseItems;
 
 export function readItems(terminal: string): Item[] {
-  try { return parseItems(readFileSync(paths.messages(terminal), "utf8")); } catch { return []; }
+  try {
+    return parseItems(readFileSync(paths.messages(terminal), "utf8"));
+  } catch {
+    return [];
+  }
 }
 export const readMessages = readItems;
 
@@ -141,14 +178,28 @@ function withLock<T>(path: string, fn: () => T): T {
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   const deadline = Date.now() + 3000;
   for (;;) {
-    try { mkdirSync(lock); break; } catch (e) {
+    try {
+      mkdirSync(lock);
+      break;
+    } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-      try { if (Date.now() - statSync(lock).mtimeMs > 5000) { rmSync(lock, { recursive: true, force: true }); continue; } } catch { continue; }
+      try {
+        if (Date.now() - statSync(lock).mtimeMs > 5000) {
+          rmSync(lock, { recursive: true, force: true });
+          continue;
+        }
+      } catch {
+        continue;
+      }
       if (Date.now() > deadline) throw new Error(`Timed out waiting for chat log lock: ${lock}`);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15);
     }
   }
-  try { return fn(); } finally { rmSync(lock, { recursive: true, force: true }); }
+  try {
+    return fn();
+  } finally {
+    rmSync(lock, { recursive: true, force: true });
+  }
 }
 
 /** Applies `change` to the terminal's log (current spawn only) and writes it back atomically. */
@@ -159,7 +210,11 @@ export function updateItems(terminal: string, spawn: string, change: (items: Ite
     const next = change(current).slice(-KEEP_ITEMS);
     const lines = next.map((m) => JSON.stringify(m));
     let bytes = lines.reduce((n, l) => n + Buffer.byteLength(l) + 1, 0);
-    while (lines.length > 1 && bytes > MAX_LOG_BYTES) { bytes -= Buffer.byteLength(lines[0]) + 1; lines.shift(); next.shift(); }
+    while (lines.length > 1 && bytes > MAX_LOG_BYTES) {
+      bytes -= Buffer.byteLength(lines[0]) + 1;
+      lines.shift();
+      next.shift();
+    }
     writeAtomic(path, lines.join("\n") + (lines.length ? "\n" : ""));
     return next;
   });
@@ -171,7 +226,11 @@ export function rewriteLog(terminal: string, change: (item: Item) => Item): numb
   if (!existsSync(path)) return 0;
   return withLock(path, () => {
     let n = 0;
-    const items = readItems(terminal).map((m) => { const c = change(m); if (c !== m) n++; return c; });
+    const items = readItems(terminal).map((m) => {
+      const c = change(m);
+      if (c !== m) n++;
+      return c;
+    });
     if (n) writeAtomic(path, items.map((m) => JSON.stringify(m)).join("\n") + (items.length ? "\n" : ""));
     return n;
   });
@@ -181,7 +240,9 @@ export function rewriteLog(terminal: string, change: (item: Item) => Item): numb
 export function loggedTerminals(): string[] {
   const dir = join(stateDir(), "messages");
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f) => f.endsWith(".jsonl")).map((f) => f.slice(0, -6).replaceAll("__", "/"));
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".jsonl"))
+    .map((f) => f.slice(0, -6).replaceAll("__", "/"));
 }
 
 /** Appends items whose id isn't in the log yet. */
@@ -194,7 +255,15 @@ export function appendItems(terminal: string, spawn: string, items: Item[]): Ite
 
 /** v1-style single append (tests and `waifu say`). */
 export function appendMessage(rec: Omit<Item, "v" | "kind" | "id"> & Partial<Pick<Item, "kind" | "id" | "face">> & { v?: number }): void {
-  appendItems(rec.terminal, rec.spawn, [{ ...rec, v: 2, kind: rec.kind ?? "say", id: rec.id ?? `m-${rec.ts}-${Math.random().toString(36).slice(2, 8)}`, face: rec.face ?? "done" } as Item]);
+  appendItems(rec.terminal, rec.spawn, [
+    {
+      ...rec,
+      v: 2,
+      kind: rec.kind ?? "say",
+      id: rec.id ?? `m-${rec.ts}-${Math.random().toString(36).slice(2, 8)}`,
+      face: rec.face ?? "done",
+    } as Item,
+  ]);
 }
 
 export function clearMessages(terminal: string): void {
@@ -237,7 +306,18 @@ export function forgetTerminal(terminal: string): void {
   const s = readSpawn(terminal);
   if (s?.settingsFile) rmSync(s.settingsFile, { force: true });
   if (s?.spawn) for (const p of [paths.statusForward(s.spawn), paths.statusCommand(s.spawn)]) rmSync(p, { force: true });
-  for (const p of [paths.episodes(terminal), paths.quests(terminal), paths.vitals(terminal), paths.vitalsRaw(terminal), paths.subagents(terminal), paths.messages(terminal), paths.status(terminal), paths.spawn(terminal), paths.spool(terminal)]) rmSync(p, { force: true });
+  for (const p of [
+    paths.episodes(terminal),
+    paths.quests(terminal),
+    paths.vitals(terminal),
+    paths.vitalsRaw(terminal),
+    paths.subagents(terminal),
+    paths.messages(terminal),
+    paths.status(terminal),
+    paths.spawn(terminal),
+    paths.spool(terminal),
+  ])
+    rmSync(p, { force: true });
 }
 
 /**
@@ -264,10 +344,18 @@ export function gc(live: Set<string>, graceMs = 60_000, now = Date.now()): strin
     }
   }
   const answers = join(stateDir(), "answers");
-  if (existsSync(answers)) for (const f of readdirSync(answers)) { const p = join(answers, f); if (now - statSync(p).mtimeMs > 10 * 60_000) rmSync(p, { force: true }); }
+  if (existsSync(answers))
+    for (const f of readdirSync(answers)) {
+      const p = join(answers, f);
+      if (now - statSync(p).mtimeMs > 10 * 60_000) rmSync(p, { force: true });
+    }
   const settingsDir = join(stateDir(), "settings");
   if (existsSync(settingsDir)) {
-    const used = new Set([paths.statusForward("global"), paths.statusCommand("global"), ...listSpawns().flatMap((s) => [s.settingsFile, paths.statusForward(s.spawn), paths.statusCommand(s.spawn)])]);
+    const used = new Set([
+      paths.statusForward("global"),
+      paths.statusCommand("global"),
+      ...listSpawns().flatMap((s) => [s.settingsFile, paths.statusForward(s.spawn), paths.statusCommand(s.spawn)]),
+    ]);
     for (const f of readdirSync(settingsDir)) {
       const p = join(settingsDir, f);
       if (!used.has(p) && now - statSync(p).mtimeMs >= graceMs) rmSync(p, { force: true });
@@ -283,25 +371,46 @@ export function resolveCrossSession(source: string, at = Date.now(), herdr = new
   const match = source.match(/^uds:\/(?:private\/)?tmp\/cc-socks\/([1-9][0-9]*)\.sock$/);
   if (!match) return;
   try {
-    const candidates = herdr.terminals().filter(t => !t.address.includes("/") && t.state === "live" && t.foreground?.pid === Number(match[1]));
+    const candidates = herdr
+      .terminals()
+      .filter((t) => !t.address.includes("/") && t.state === "live" && t.foreground?.pid === Number(match[1]));
     if (candidates.length !== 1) return;
     const terminal = candidates[0];
     const spawn = readSpawn(terminal.address);
     // A recycled PID / terminal must not adopt an older message.
-    if (!spawn || spawn.ts > at || terminal.labels["companion.spawn"] !== spawn.spawn || terminal.labels["companion.character"] !== spawn.character) return;
+    if (
+      !spawn ||
+      spawn.ts > at ||
+      terminal.labels["companion.spawn"] !== spawn.spawn ||
+      terminal.labels["companion.character"] !== spawn.character
+    )
+      return;
     return { terminal: terminal.address, character: spawn.character, spawn: spawn.spawn, source };
-  } catch { /* a foreign/ended session stays explicitly unattributed */ }
+  } catch {
+    /* a foreign/ended session stays explicitly unattributed */
+  }
 }
 
 /** Resolve once at receipt, so old messages keep their sender after a terminal closes. */
-export function promptContent(raw: string, agent: string, sender?: Item["sender"], options: { at?: number; resolve?: typeof resolveCrossSession } = {}) {
+export function promptContent(
+  raw: string,
+  agent: string,
+  sender?: Item["sender"],
+  options: { at?: number; resolve?: typeof resolveCrossSession } = {},
+) {
   const input = agent === "claude" ? cleanUserText(raw) : raw.replace(/\r\n?/g, "\n");
   const relay = relayMessage(input);
   const source = relay.terminal ? readSpawn(relay.terminal) : null;
   const endpoint = relay.source ?? sender?.source;
-  const identity = sender?.character ? sender
-    : endpoint ? ((options.resolve ?? resolveCrossSession)(endpoint, options.at) ?? sender ?? { terminal: endpoint, source: endpoint, name: relay.sourceName ?? "Another session" })
-    : sender ?? (relay.terminal ? { terminal: relay.terminal, ...(source ? { character: source.character, spawn: source.spawn } : {}) } : undefined);
+  const identity = sender?.character
+    ? sender
+    : endpoint
+      ? ((options.resolve ?? resolveCrossSession)(endpoint, options.at) ??
+        sender ?? { terminal: endpoint, source: endpoint, name: relay.sourceName ?? "Another session" })
+      : (sender ??
+        (relay.terminal
+          ? { terminal: relay.terminal, ...(source ? { character: source.character, spawn: source.spawn } : {}) }
+          : undefined));
   const text = agent === "claude" ? cleanUserText(relay.text) : relay.text;
   const display = splitImagePrompt(text);
   return { raw: text, ...display, parts: [{ t: "say" as const, s: display.text }], ...(identity ? { sender: identity } : {}) };
@@ -310,41 +419,51 @@ export function promptContent(raw: string, agent: string, sender?: Item["sender"
 export interface RelayEvent {
   id: string;
   ts: number;
-  from: {terminal: string; spawn: string; character: string};
-  to: {terminal: string; spawn: string; character: string};
+  from: { terminal: string; spawn: string; character: string };
+  to: { terminal: string; spawn: string; character: string };
 }
 
 /** A small, content-free delivery feed for the Hub. Never re-scan chat logs to animate mail. */
 export function recordRelayEvent(item: Item): void {
-  const sender=item.sender;
-  if(item.kind!=="you"||!sender?.spawn||!sender.character||sender.terminal===item.terminal)return;
-  const source=readSpawn(sender.terminal),target=readSpawn(item.terminal);
-  if(source?.spawn!==sender.spawn||source.character!==sender.character||source.ts>item.ts
-    ||target?.spawn!==item.spawn||target.character!==item.character||target.ts>item.ts)return;
-  const event: RelayEvent={id:JSON.stringify([item.terminal,item.spawn,item.id]),ts:item.ts,
-    from:{terminal:sender.terminal,spawn:sender.spawn,character:sender.character},
-    to:{terminal:item.terminal,spawn:item.spawn,character:item.character}};
-  const path=paths.relayEvents();
-  withLock(path,()=>{
-    const saved=readJson<RelayEvent[]>(path);
-    const recent=Array.isArray(saved)?saved.filter(e=>e&&Number.isFinite(e.ts)&&e.ts>=item.ts-60000):[];
-    if(recent.some(e=>e.id===event.id))return;
-    writeAtomic(path,JSON.stringify([...recent,event].slice(-128)));
+  const sender = item.sender;
+  if (item.kind !== "you" || !sender?.spawn || !sender.character || sender.terminal === item.terminal) return;
+  const source = readSpawn(sender.terminal),
+    target = readSpawn(item.terminal);
+  if (
+    source?.spawn !== sender.spawn ||
+    source.character !== sender.character ||
+    source.ts > item.ts ||
+    target?.spawn !== item.spawn ||
+    target.character !== item.character ||
+    target.ts > item.ts
+  )
+    return;
+  const event: RelayEvent = {
+    id: JSON.stringify([item.terminal, item.spawn, item.id]),
+    ts: item.ts,
+    from: { terminal: sender.terminal, spawn: sender.spawn, character: sender.character },
+    to: { terminal: item.terminal, spawn: item.spawn, character: item.character },
+  };
+  const path = paths.relayEvents();
+  withLock(path, () => {
+    const saved = readJson<RelayEvent[]>(path);
+    const recent = Array.isArray(saved) ? saved.filter((e) => e && Number.isFinite(e.ts) && e.ts >= item.ts - 60000) : [];
+    if (recent.some((e) => e.id === event.id)) return;
+    writeAtomic(path, JSON.stringify([...recent, event].slice(-128)));
   });
 }
-
 
 export function recordSubagent(terminal: string, spawn: string, id: string, name: string, running: boolean) {
   if (readSpawn(terminal)?.spawn !== spawn || !id) return;
   const path = paths.subagents(terminal);
   withLock(path, () => {
-    const old = readJson<{spawn:string; children: import("./subagents.ts").ChildState[]}>(path);
+    const old = readJson<{ spawn: string; children: import("./subagents.ts").ChildState[] }>(path);
     const children = old?.spawn === spawn ? old.children : [];
-    const found = children.find(c => c.id === id);
+    const found = children.find((c) => c.id === id);
     // Internal Claude side tasks can stop without a corresponding start.
     if (!running && !found) return;
-    const next = {id, name: name.slice(0,60) || found?.name || "Subagent", state: running ? "running" : "done"};
-    writeAtomic(path, JSON.stringify({spawn,children:[...children.filter(c => c.id !== id),next].slice(-20)}));
+    const next = { id, name: name.slice(0, 60) || found?.name || "Subagent", state: running ? "running" : "done" };
+    writeAtomic(path, JSON.stringify({ spawn, children: [...children.filter((c) => c.id !== id), next].slice(-20) }));
   });
 }
 
@@ -357,7 +476,7 @@ export function writeVitals(terminal: string, spawn: string, vitals: import("./v
 export function writeQuestSource(terminal: string, spawn: string, input: any) {
   if (readSpawn(terminal)?.spawn !== spawn || typeof input.transcript_path !== "string") return;
   ensureStateDirs();
-  writeAtomic(paths.quests(terminal), JSON.stringify({spawn, file:input.transcript_path}));
+  writeAtomic(paths.quests(terminal), JSON.stringify({ spawn, file: input.transcript_path }));
 }
 
 export function recordSession(terminal: string, spawn: string, id: unknown) {

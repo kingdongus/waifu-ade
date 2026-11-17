@@ -65,11 +65,16 @@ export function build(artDir = ART_DIR): Built {
       const file = join(dir, `${state}.png`);
       let img: Image | null = null;
       if (own && existsSync(file)) img = decodePng(readFileSync(file));
-      else if (own && (STATES as readonly string[]).includes(state)) throw new Error(`art/portraits/${c.id}/ has no ${state}.png (needs ${STATES.join(", ")})`);
+      else if (own && (STATES as readonly string[]).includes(state))
+        throw new Error(`art/portraits/${c.id}/ has no ${state}.png (needs ${STATES.join(", ")})`);
       else if (!own && (STATES as readonly string[]).includes(state)) img = proceduralImage(c.id, state as (typeof STATES)[number]);
       if (!img) continue;
       const p = preparePortrait(img, PORTRAIT_PX);
-      if (own) source = p.kind === "pixel" ? `pixel art ${p.native.width}×${p.native.height} ×${p.factor}` : `illustration ${p.native.width}×${p.native.height}`;
+      if (own)
+        source =
+          p.kind === "pixel"
+            ? `pixel art ${p.native.width}×${p.native.height} ×${p.factor}`
+            : `illustration ${p.native.width}×${p.native.height}`;
       files.set(`${c.id}/${state}.png`, encodePng(p.image));
       files.set(`${c.id}/${state}.sm.png`, encodePng(preparePortrait(img, SMALL_PX).image));
       frames.push(state);
@@ -78,7 +83,12 @@ export function build(artDir = ART_DIR): Built {
     const walkManifest = join(root, "art/walks", c.id, "manifest.json");
     const walkSize = existsSync(walkManifest) ? walkCanvasSize(JSON.parse(readFileSync(walkManifest, "utf8"))) / 2 : 72;
     chars[c.id] = {
-      name: c.name, plate: c.plate, stage: c.stageDirections, frames, font: font.family, fontSize: font.size,
+      name: c.name,
+      plate: c.plate,
+      stage: c.stageDirections,
+      frames,
+      font: font.family,
+      fontSize: font.size,
       ...("step" in font && font.step ? { fontStep: font.step } : {}),
       ...("ligatures" in font && font.ligatures === false ? { ligatures: false } : {}),
       ...(walkSize !== 72 ? { walkSize } : {}),
@@ -97,9 +107,11 @@ export function build(artDir = ART_DIR): Built {
 }
 
 function sheet(b: Built): Buffer {
-  const cell = PORTRAIT_PX / 2, pad = 6;
+  const cell = PORTRAIT_PX / 2,
+    pad = 6;
   const cols = STATES.length + EXTRA_FRAMES.length;
-  const w = cols * (cell + pad) + pad, h = ROSTER.length * (cell + pad) + pad;
+  const w = cols * (cell + pad) + pad,
+    h = ROSTER.length * (cell + pad) + pad;
   const data = new Uint8Array(w * h * 4);
   for (let i = 0; i < w * h; i++) data.set([40, 40, 52, 255], i * 4);
   ROSTER.forEach((c, row) => {
@@ -109,9 +121,10 @@ function sheet(b: Built): Buffer {
       const img = decodePng(png);
       for (let y = 0; y < cell; y++)
         for (let x = 0; x < cell; x++) {
-          const o = ((y * 2) * img.width + x * 2) * 4;
+          const o = (y * 2 * img.width + x * 2) * 4;
           if (img.data[o + 3] === 0) continue;
-          const X = pad + col * (cell + pad) + x, Y = pad + row * (cell + pad) + y;
+          const X = pad + col * (cell + pad) + x,
+            Y = pad + row * (cell + pad) + y;
           data.set(img.data.subarray(o, o + 4), (Y * w + X) * 4);
         }
     });
@@ -124,14 +137,31 @@ export function writeBuild(b: Built, check = false): string[] {
   const stale: string[] = [];
   const jsPath = join(root, "mod/companion/sprites.js");
   const want = new Map([...b.files].map(([k, v]) => [join(OUT_DIR, k), v]));
-  const have = existsSync(OUT_DIR) ? readdirSync(OUT_DIR, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name)) : [];
+  const have = existsSync(OUT_DIR)
+    ? readdirSync(OUT_DIR, { recursive: true, withFileTypes: true })
+        .filter((e) => e.isFile())
+        .map((e) => join(e.parentPath, e.name))
+    : [];
   for (const [path, bytes] of want) {
     const cur = existsSync(path) ? readFileSync(path) : null;
-    if (!cur || !cur.equals(bytes)) { stale.push(path); if (!check) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, bytes); } }
+    if (!cur || !cur.equals(bytes)) {
+      stale.push(path);
+      if (!check) {
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, bytes);
+      }
+    }
   }
-  for (const path of have) if (!want.has(path)) { stale.push(path); if (!check) rmSync(path); }
+  for (const path of have)
+    if (!want.has(path)) {
+      stale.push(path);
+      if (!check) rmSync(path);
+    }
   const curJs = existsSync(jsPath) ? readFileSync(jsPath, "utf8") : null;
-  if (curJs !== b.js) { stale.push(jsPath); if (!check) writeFileSync(jsPath, b.js); }
+  if (curJs !== b.js) {
+    stale.push(jsPath);
+    if (!check) writeFileSync(jsPath, b.js);
+  }
   return stale;
 }
 
@@ -140,7 +170,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const check = process.argv.includes("--check");
   const stale = writeBuild(b, check);
   if (check) {
-    if (stale.length) { console.error(`stale (run npm run sprites):\n  ${stale.map((p) => p.replace(root + "/", "")).join("\n  ")}`); process.exit(1); }
+    if (stale.length) {
+      console.error(`stale (run npm run sprites):\n  ${stale.map((p) => p.replace(root + "/", "")).join("\n  ")}`);
+      process.exit(1);
+    }
     console.log("portraits and sprites.js are current");
   } else {
     mkdirSync(join(root, "previews"), { recursive: true });

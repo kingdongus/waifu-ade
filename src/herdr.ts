@@ -5,11 +5,21 @@ import { existsSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { home } from "./paths.ts";
 
-export interface RunResult { code: number; stdout: string; stderr: string }
+export interface RunResult {
+  code: number;
+  stdout: string;
+  stderr: string;
+}
 export type Runner = (cmd: string, args: string[]) => RunResult;
 
 export function findBin(name: string): string | null {
-  const dirs = [...(process.env.PATH ?? "").split(delimiter), join(home(), ".local/bin"), ...(name === "opencode" ? [join(home(), ".opencode/bin")] : []), "/opt/homebrew/bin", "/usr/local/bin"];
+  const dirs = [
+    ...(process.env.PATH ?? "").split(delimiter),
+    join(home(), ".local/bin"),
+    ...(name === "opencode" ? [join(home(), ".opencode/bin")] : []),
+    "/opt/homebrew/bin",
+    "/usr/local/bin",
+  ];
   for (const d of dirs) {
     const p = join(d, name);
     if (d && existsSync(p)) return p;
@@ -83,22 +93,46 @@ export interface HcTerminal {
   status?: { state: string; app?: string } | null;
 }
 
-export interface WorldTerminal { terminal: string; pane: string; status?: string | null; app?: string | null }
-export interface WorldTab { id: string; name: string; active: boolean; terminals: WorldTerminal[] }
-export interface WorldSpace { id: string; name: string; folder: string; machine: string | null; active: boolean; tabs: WorldTab[] }
+export interface WorldTerminal {
+  terminal: string;
+  pane: string;
+  status?: string | null;
+  app?: string | null;
+}
+export interface WorldTab {
+  id: string;
+  name: string;
+  active: boolean;
+  terminals: WorldTerminal[];
+}
+export interface WorldSpace {
+  id: string;
+  name: string;
+  folder: string;
+  machine: string | null;
+  active: boolean;
+  tabs: WorldTab[];
+}
 
 export class Herdr {
   private run: Runner;
-  constructor(run: Runner = defaultRunner) { this.run = run; }
+  constructor(run: Runner = defaultRunner) {
+    this.run = run;
+  }
 
   private json(cmd: string, args: string[]): any {
-    if (cmd === "herdr-app" && standalone()) throw new HerdrError(`herdr-app ${args.slice(0, 2).join(" ")}: no Herdr window: the standalone client draws the companions`);
+    if (cmd === "herdr-app" && standalone())
+      throw new HerdrError(`herdr-app ${args.slice(0, 2).join(" ")}: no Herdr window: the standalone client draws the companions`);
     const r = this.run(cmd, args);
     let out: any = null;
-    try { out = JSON.parse(r.stdout); } catch { /* not JSON */ }
+    try {
+      out = JSON.parse(r.stdout);
+    } catch {
+      /* not JSON */
+    }
     if (r.code !== 0 || out?.error) {
       const e = out?.error;
-      const msg = typeof e === "string" ? e : e?.message ?? (r.stderr.trim() || r.stdout.trim() || `exit ${r.code}`);
+      const msg = typeof e === "string" ? e : (e?.message ?? (r.stderr.trim() || r.stdout.trim() || `exit ${r.code}`));
       throw new HerdrError(`${cmd} ${args.slice(0, 2).join(" ")}: ${msg}`);
     }
     return out;
@@ -121,26 +155,38 @@ export class Herdr {
    */
   terminals(): HcTerminal[] {
     let list: any[] | null = null;
-    try { const snap = this.json("hc", ["events", "--json"]); if (Array.isArray(snap?.terminals)) list = snap.terminals.filter((t: any) => t?.state !== "finished"); } catch { /* unavailable or older: the slow way */ }
-    const rows: any[] = list ?? (() => { const out = this.json("hc", ["ls", "--json"]); return Array.isArray(out) ? out : out?.terminals ?? []; })();
+    try {
+      const snap = this.json("hc", ["events", "--json"]);
+      if (Array.isArray(snap?.terminals)) list = snap.terminals.filter((t: any) => t?.state !== "finished");
+    } catch {
+      /* unavailable or older: the slow way */
+    }
+    const rows: any[] =
+      list ??
+      (() => {
+        const out = this.json("hc", ["ls", "--json"]);
+        return Array.isArray(out) ? out : (out?.terminals ?? []);
+      })();
     return rows.map((t) => {
       let full = t;
       if (!("labels" in t)) {
         try {
           const g = this.json("hc", ["get", t.address, "--json"]);
           full = { ...t, ...(g?.terminal ?? g) };
-        } catch { /* gone since ls: keep the compact record */ }
+        } catch {
+          /* gone since ls: keep the compact record */
+        }
       }
-      const status = typeof full.status === "string" ? { state: full.status } : full.status ?? null;
+      const status = typeof full.status === "string" ? { state: full.status } : (full.status ?? null);
       return { ...full, status, labels: normalizeLabels(full.labels) };
     });
   }
 
   /** Fetch one session, including finished terminals omitted by hc ls. */
   terminal(address: string): HcTerminal {
-    const out = this.json("hc",["get",address,"--json"]);
+    const out = this.json("hc", ["get", address, "--json"]);
     const t = out?.terminal ?? out;
-    return {...t,labels:normalizeLabels(t?.labels)};
+    return { ...t, labels: normalizeLabels(t?.labels) };
   }
 
   /** `hc keys <t> <keys…>`: named keys (enter, esc, shift+left, 2, …). */
@@ -164,21 +210,21 @@ export class Herdr {
     this.json("hc", ["label", terminal, ...kv, "--json"]);
   }
 
-  start(argv:string[],cwd:string): {terminal:string} {
-    const result=this.json("hc",["run","--bg","--no-parent","--no-notify","--cwd",cwd,"--json","--",...argv]);
-    if(!result?.address)throw new HerdrError("Core did not return a terminal address.");
-    return {terminal:result.address};
+  start(argv: string[], cwd: string): { terminal: string } {
+    const result = this.json("hc", ["run", "--bg", "--no-parent", "--no-notify", "--cwd", cwd, "--json", "--", ...argv]);
+    if (!result?.address) throw new HerdrError("Core did not return a terminal address.");
+    return { terminal: result.address };
   }
 
   /** Disable shell recovery before ending the program. Verify before deleting files. */
   stop(terminal: string): void {
-    this.json("hc",["keep",terminal,"--off","--json"]);
-    this.json("hc",["kill",terminal,"--json"]);
+    this.json("hc", ["keep", terminal, "--off", "--json"]);
+    this.json("hc", ["kill", terminal, "--json"]);
     const deadline = Date.now() + 10000;
     while (Date.now() < deadline) {
-      const result = this.json("hc",["get",terminal,"--json"]);
+      const result = this.json("hc", ["get", terminal, "--json"]);
       if ((result?.terminal ?? result)?.state === "finished") return;
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,100);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
     }
     throw new HerdrError(`Terminal ${terminal} has not stopped. Worktree files were kept.`);
   }
@@ -193,9 +239,10 @@ export class Herdr {
 }
 
 /** Pane cleanup is idempotent: Herdr may remove it on process exit first. */
-export function closePane(h: Pick<Herdr,"do">, pane: string): void {
-  try { h.do("pane.close",{pane}); }
-  catch (e) {
+export function closePane(h: Pick<Herdr, "do">, pane: string): void {
+  try {
+    h.do("pane.close", { pane });
+  } catch (e) {
     // Match the verified host response exactly; never swallow transport errors.
     if (e instanceof HerdrError && e.message === `herdr-app do pane.close: no pane ${JSON.stringify(pane)}`) return;
     throw e;
@@ -208,8 +255,10 @@ export function normalizeLabels(raw: unknown): Record<string, string> {
   if (Array.isArray(raw)) {
     const out: Record<string, string> = {};
     for (const l of raw) {
-      if (typeof l === "string") { const i = l.indexOf("="); if (i > 0) out[l.slice(0, i)] = l.slice(i + 1); }
-      else if (Array.isArray(l) && l.length === 2) out[String(l[0])] = String(l[1]);
+      if (typeof l === "string") {
+        const i = l.indexOf("=");
+        if (i > 0) out[l.slice(0, i)] = l.slice(i + 1);
+      } else if (Array.isArray(l) && l.length === 2) out[String(l[0])] = String(l[1]);
     }
     return out;
   }

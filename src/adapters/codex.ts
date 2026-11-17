@@ -12,7 +12,18 @@
 // When it goes, switch to a Stop hook in ~/.codex/hooks.json (same payload
 // field, last_assistant_message), which the user trusts once via /hooks.
 
-import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, statSync, unlinkSync } from "node:fs";
+import {
+  appendFileSync,
+  closeSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  unlinkSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { codexActivity, type ToolActivity } from "../activity.ts";
 import { home } from "../paths.ts";
@@ -32,7 +43,13 @@ export function isInternalTurn(text: string): boolean {
   if (!s.startsWith("{") || !s.endsWith("}")) return false;
   try {
     const o = JSON.parse(s);
-    return o !== null && typeof o === "object" && !Array.isArray(o) && Object.keys(o).length > 0 && Object.keys(o).every((k) => ["title", "summary", "name"].includes(k));
+    return (
+      o !== null &&
+      typeof o === "object" &&
+      !Array.isArray(o) &&
+      Object.keys(o).length > 0 &&
+      Object.keys(o).every((k) => ["title", "summary", "name"].includes(k))
+    );
   } catch {
     return false;
   }
@@ -40,23 +57,29 @@ export function isInternalTurn(text: string): boolean {
 
 /** Recognize the observed background title request, not arbitrary JSON replies. */
 export function isTitleGeneration(prompt: string, reply: string): boolean {
-  if (!prompt.startsWith("Generate a concise, single-line task title of at most 36 characters and under five words where possible.") ||
-      !prompt.includes("Do not answer the request.\n\nUser prompt:\n")) return false;
+  if (
+    !prompt.startsWith("Generate a concise, single-line task title of at most 36 characters and under five words where possible.") ||
+    !prompt.includes("Do not answer the request.\n\nUser prompt:\n")
+  )
+    return false;
   try {
     const value = JSON.parse(reply);
     return value !== null && typeof value === "object" && Object.keys(value).length === 1 && typeof value.title === "string";
-  } catch { return false; }
+  } catch {
+    return false;
+  }
 }
 
 export const codexHome = () => process.env.CODEX_HOME || join(home(), ".codex");
 
 /** The TOML quoted-key spelling Codex uses for a project path. */
 const trustKey = (folder: string) => folder.replaceAll("\\", "\\\\").replaceAll('"', '\\"');
-const unquote = (k: string) => k.startsWith("'") ? k.slice(1, -1) : JSON.parse(k.replaceAll("\\'", "'"));
+const unquote = (k: string) => (k.startsWith("'") ? k.slice(1, -1) : JSON.parse(k.replaceAll("\\'", "'")));
 
 /** Project paths that have a trust entry: `[projects."/p"]` headers, `projects."/p".trust_level` lines and `"/p" = {…}` rows under `[projects]`. */
 export function trustedEntries(toml: string): string[] {
-  const keys: string[] = [], quoted = String.raw`("(?:[^"\\]|\\.)*"|'[^']*')`;
+  const keys: string[] = [],
+    quoted = String.raw`("(?:[^"\\]|\\.)*"|'[^']*')`;
   let table = "";
   for (const raw of toml.split("\n")) {
     const line = raw.trim();
@@ -65,13 +88,19 @@ export function trustedEntries(toml: string): string[] {
     if (header) {
       table = header[1];
       const key = table.match(new RegExp(`^projects\\s*\\.\\s*${quoted}$`));
-      if (key) try { keys.push(unquote(key[1])); } catch {}
+      if (key)
+        try {
+          keys.push(unquote(key[1]));
+        } catch {}
       continue;
     }
     const dotted = line.match(new RegExp(`^projects\\s*\\.\\s*${quoted}\\s*\\.`));
     const row = table === "projects" ? line.match(new RegExp(`^${quoted}\\s*=`)) : null;
     const m = dotted ?? row;
-    if (m) try { keys.push(unquote(m[1])); } catch {}
+    if (m)
+      try {
+        keys.push(unquote(m[1]));
+      } catch {}
   }
   return keys;
 }
@@ -85,32 +114,58 @@ export function trustedEntries(toml: string): string[] {
  * A lock serialises concurrent spawns: a table defined twice breaks the file.
  */
 export function trustFolder(folder: string, root = codexHome()): "trusted" | "present" {
-  let key: string; try { key = realpathSync(folder); } catch { key = folder; }
-  const file = join(root, "config.toml"), lock = `${file}.companion-lock`;
+  let key: string;
+  try {
+    key = realpathSync(folder);
+  } catch {
+    key = folder;
+  }
+  const file = join(root, "config.toml"),
+    lock = `${file}.companion-lock`;
   mkdirSync(root, { recursive: true });
   let fd = -1;
   for (let tries = 0; fd < 0; tries++) {
-    try { fd = openSync(lock, "wx"); }
-    catch (e) {
+    try {
+      fd = openSync(lock, "wx");
+    } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-      try { if (Date.now() - statSync(lock).mtimeMs > 10000) unlinkSync(lock); } catch {}
+      try {
+        if (Date.now() - statSync(lock).mtimeMs > 10000) unlinkSync(lock);
+      } catch {}
       if (tries > 200) throw new Error(`${lock} is held`);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
     }
   }
   try {
-    let text = ""; try { text = readFileSync(file, "utf8"); } catch {}
+    let text = "";
+    try {
+      text = readFileSync(file, "utf8");
+    } catch {}
     if (trustedEntries(text).some((k) => k === key || k === folder)) return "present";
-    appendFileSync(file, `${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}[projects."${trustKey(key)}"]\ntrust_level = "trusted"\n`);
+    appendFileSync(
+      file,
+      `${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}[projects."${trustKey(key)}"]\ntrust_level = "trusted"\n`,
+    );
     return "trusted";
-  } finally { closeSync(fd); try { unlinkSync(lock); } catch {} }
+  } finally {
+    closeSync(fd);
+    try {
+      unlinkSync(lock);
+    } catch {}
+  }
 }
 
 /** The session file for a thread: newest date folders first. */
 export function findRollout(threadId: string, home = codexHome()): string | null {
   const root = join(home, "sessions");
   if (!threadId || !existsSync(root)) return null;
-  const desc = (dir: string) => { try { return readdirSync(dir).sort().reverse(); } catch { return []; } };
+  const desc = (dir: string) => {
+    try {
+      return readdirSync(dir).sort().reverse();
+    } catch {
+      return [];
+    }
+  };
   for (const y of desc(root))
     for (const m of desc(join(root, y)))
       for (const d of desc(join(root, y, m))) {
@@ -140,10 +195,17 @@ export function turnContent(rollout: string, turnId: string, now = Date.now()): 
   const prompts: { text: string; ts?: number }[] = [];
   const seen = new Set<string>();
   let activeTurn = "";
-  const time = (e: any) => { const t = Date.parse(e?.timestamp ?? ""); return Number.isFinite(t) ? t : undefined; };
+  const time = (e: any) => {
+    const t = Date.parse(e?.timestamp ?? "");
+    return Number.isFinite(t) ? t : undefined;
+  };
   for (const line of rollout.split("\n")) {
     let e: any;
-    try { e = JSON.parse(line); } catch { continue; }
+    try {
+      e = JSON.parse(line);
+    } catch {
+      continue;
+    }
     const p = e?.payload;
     if (e?.type === "event_msg" && p?.type === "task_started") activeTurn = p.turn_id ?? "";
     if (e?.type === "turn_context") activeTurn = p?.turn_id ?? "";
@@ -154,19 +216,30 @@ export function turnContent(rollout: string, turnId: string, now = Date.now()): 
       if (p.phase && !["commentary", "final", "final_answer"].includes(p.phase)) continue;
       const text = (Array.isArray(p.content) ? p.content : [])
         .filter((c: any) => ["output_text", "text"].includes(c?.type) && typeof c.text === "string")
-        .map((c: any) => c.text).join("\n");
+        .map((c: any) => c.text)
+        .join("\n");
       const id = String(p.id ?? `${turnId}-${messages.length}`);
       const ts = time(e);
-      if (text.trim() && !seen.has(id)) { seen.add(id); messages.push({ id, text, ...(ts !== undefined ? { ts } : {}) }); }
+      if (text.trim() && !seen.has(id)) {
+        seen.add(id);
+        messages.push({ id, text, ...(ts !== undefined ? { ts } : {}) });
+      }
     } else if (p.role === "user" && Array.isArray(meta?.content_item_kinds) && meta.content_item_kinds.includes("user.text")) {
-      const text = (p.content ?? []).filter((c: any, i: number) => meta.content_item_kinds[i] === "user.text" && typeof c.text === "string").map((c: any) => c.text).join("\n");
+      const text = (p.content ?? [])
+        .filter((c: any, i: number) => meta.content_item_kinds[i] === "user.text" && typeof c.text === "string")
+        .map((c: any) => c.text)
+        .join("\n");
       if (text.trim()) prompts.push({ text, ts: time(e) });
     }
   }
   // A queued message without a time of its own is dated with the turn's prompt (never 0: the log drops what predates the spawn).
   const fallback = prompts[0]?.ts ?? now;
   const queued = prompts.slice(1).map((q, i) => ({ id: `queued-${turnId}-${i + 1}`, text: q.text, ts: q.ts ?? fallback }));
-  return { messages, ...(prompts.length ? { prompt: prompts[0].text, ...(prompts[0].ts !== undefined ? { promptTs: prompts[0].ts } : {}) } : {}), queued };
+  return {
+    messages,
+    ...(prompts.length ? { prompt: prompts[0].text, ...(prompts[0].ts !== undefined ? { promptTs: prompts[0].ts } : {}) } : {}),
+    queued,
+  };
 }
 
 /**
@@ -198,8 +271,12 @@ export const codex: Adapter = {
   prepare(ctx: LaunchContext): string[] {
     const folder = ctx.project ?? ctx.cwd;
     if (!folder) return [];
-    try { trustFolder(folder); return []; }
-    catch (e) { return [`Codex may ask to trust the folder in its terminal; its config could not be updated: ${(e as Error).message}`]; }
+    try {
+      trustFolder(folder);
+      return [];
+    } catch (e) {
+      return [`Codex may ask to trust the folder in its terminal; its config could not be updated: ${(e as Error).message}`];
+    }
   },
 
   launch(ctx: LaunchContext): Launch {
@@ -208,8 +285,10 @@ export const codex: Adapter = {
       argv: [
         "codex",
         "--no-daemon",
-        "-c", `developer_instructions=${toml(companionPrompt(ctx.character, ctx.project ?? ctx.cwd))}`,
-        "-c", `notify=${toml(notify)}`,
+        "-c",
+        `developer_instructions=${toml(companionPrompt(ctx.character, ctx.project ?? ctx.cwd))}`,
+        "-c",
+        `notify=${toml(notify)}`,
         ...ctx.extra,
         ...(ctx.initialTask ? [ctx.initialTask] : []),
       ],
@@ -220,37 +299,50 @@ export const codex: Adapter = {
     // notify: the payload is the last argument. A hooks.json Stop hook (the
     // fallback) sends {"last_assistant_message": ...} on stdin instead.
     if (!["prompt", "notify", "stop"].includes(event)) return {};
-    const raw = event === "notify" ? args.at(-1) ?? "" : stdin;
+    const raw = event === "notify" ? (args.at(-1) ?? "") : stdin;
     let p: any;
-    try { p = JSON.parse(raw || "{}"); } catch { return {}; }
+    try {
+      p = JSON.parse(raw || "{}");
+    } catch {
+      return {};
+    }
     if (event === "notify" && p?.type && p.type !== "agent-turn-complete") return {};
-    if (event === "prompt") return {
-      status: "working",
-      ...(typeof p.prompt === "string" && p.prompt.trim() ? { you: { id: `you-${p.turn_id || Date.now()}`, text: p.prompt } } : {}),
-    };
+    if (event === "prompt")
+      return {
+        status: "working",
+        ...(typeof p.prompt === "string" && p.prompt.trim() ? { you: { id: `you-${p.turn_id || Date.now()}`, text: p.prompt } } : {}),
+      };
     const last = p?.["last-assistant-message"] ?? p?.last_assistant_message;
 
     const turn = String(p?.["turn-id"] ?? p?.turn_id ?? "");
     const thread = String(p?.["thread-id"] ?? p?.session_id ?? "");
     // Legacy notify contains the session's accumulated inputs, not just this turn.
-    let prompt = Array.isArray(p?.["input-messages"]) ? p["input-messages"].filter((m: unknown) => typeof m === "string").at(-1) ?? "" : "";
+    let prompt = Array.isArray(p?.["input-messages"])
+      ? (p["input-messages"].filter((m: unknown) => typeof m === "string").at(-1) ?? "")
+      : "";
     if (!prompt && !turn && typeof last === "string" && isInternalTurn(last)) return {};
 
     let activity: ToolActivity[] = [];
     let content: TurnContent = { messages: [], queued: [] };
     const file = turn ? findRollout(thread) : null;
     if (file) {
-      try { const rollout = readFileSync(file, "utf8");
+      try {
+        const rollout = readFileSync(file, "utf8");
         const meta = JSON.parse(rollout.split("\n", 1)[0])?.payload;
         if (meta?.thread_source === "subagent" || meta?.source?.subagent) return {};
-        activity = codexActivity(rollout, turn); content = turnContent(rollout, turn); } catch { /* unreadable: fall back to the last message */ }
+        activity = codexActivity(rollout, turn);
+        content = turnContent(rollout, turn);
+      } catch {
+        /* unreadable: fall back to the last message */
+      }
     }
     if (!content.prompt && prompt.trim()) content = { ...content, prompt };
     // Title generation also sends a turn id and synthetic input-messages, but
     // has no public conversation turn in the rollout. Do not render or update
     // status for this side task while the real reply is still running.
     if (!content.messages.length && typeof last === "string" && isTitleGeneration(content.prompt ?? "", last)) return {};
-    if (!content.messages.length && typeof last === "string" && last.trim()) content = { ...content, messages: [{ id: `${turn || Date.now()}-last`, text: last }] };
+    if (!content.messages.length && typeof last === "string" && last.trim())
+      content = { ...content, messages: [{ id: `${turn || Date.now()}-last`, text: last }] };
     return {
       status: "done",
       episode: { ...(turn ? { id: `you-${turn}` } : {}), state: "succeeded" },
