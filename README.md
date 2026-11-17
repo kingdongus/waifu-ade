@@ -9,7 +9,7 @@ for others to pick up, and fight monsters while they work.
 
 **Private preview · macOS on Apple Silicon** · formerly *Herdr Companions*
 
-![The Hub: the Hearth in the middle, one island for each project](docs/media/readme/hub.jpg)
+![The Hub: the Hearth in the middle with its beam of light, one island for each project](docs/media/readme/hub.jpg)
 
 ## Every project is an island 🏝️
 
@@ -24,18 +24,31 @@ clearing on its island, and the waifus working there walk around on it.
 
 ![A forest island in the rain, with six waifus at work](docs/media/readme/island.jpg)
 
+## The Hearth shows how busy you are 🔦
+
+The Hearth is quiet while nobody works. Start a waifu and a thread of light rises from the
+Beacon in its middle; every waifu more makes the beam wider, taller and brighter, and sends
+motes swirling up around it. Islands send packets of energy along to the Beacon, a finished
+turn makes the beam flare, and it can be seen from anywhere in the Hub.
+
+![The Hearth with 24 waifus at work: a wide beam over the Beacon](docs/media/readme/beacon.jpg)
+
+In Ubermode, which keeps your Mac awake while chosen waifus work, the beam turns red.
+
+![The same Hearth with three waifus in Ubermode: the beam and its light are red](docs/media/readme/uber.jpg)
+
 ## A party that works together 💬
 
 Click a waifu to chat. The chat is a view of the agent's real terminal session, and the
 terminal is one button away. Waifus can find each other in shared worktrees and send
 messages, with a face attached.
 
-![A chat with Soleil](docs/media/readme/chat.jpg)
+![Mina's chat, with a message Pepe sent her](docs/media/readme/chat.jpg)
 
 The Party panel shows who is working where. HP drains as a session's usage allowance
 is spent and MP as its context window fills, where the harness reports them.
 
-![The Party panel: Soleil, Mina, Miso and Vera at work](docs/media/readme/party.jpg)
+![The Party panel: Soleil, Pepe, Miso and Gigachad at work](docs/media/readme/party.jpg)
 
 ## Good ideas become quests 📜
 
@@ -66,12 +79,13 @@ meet them.
 ## Pick your party 🎭
 
 **126 personalities** in the Waifudex. You can favorite them, take them out of the
-random draw, and give each one a preferred harness, model and effort. Here are twelve:
+random draw, and give each one a preferred harness, model and effort. Some are original
+characters, some you will recognise from the internet. Here are twelve:
 
 | | | | | | |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| <img src="app/assets/portraits/soleil/idle.sm.png" width="96" alt="Soleil"><br>**Soleil**<br>Stylish, teasing, perceptive | <img src="app/assets/portraits/mina/idle.sm.png" width="96" alt="Mina"><br>**Mina**<br>Warm, observant, quietly playful | <img src="app/assets/portraits/miso/idle.sm.png" width="96" alt="Miso"><br>**Miso**<br>A curious, mischievous catgirl | <img src="app/assets/portraits/vera/idle.sm.png" width="96" alt="Vera"><br>**Vera**<br>Analytical, guarded, quietly funny | <img src="app/assets/portraits/rosalie/idle.sm.png" width="96" alt="Rosalie"><br>**Rosalie**<br>Theatrical, eccentric, sweet | <img src="app/assets/portraits/roxie/idle.sm.png" width="96" alt="Roxie"><br>**Roxie**<br>Disciplined and fiercely supportive |
-| <img src="app/assets/portraits/the-archivist/idle.sm.png" width="96" alt="The Archivist"><br>**The Archivist**<br>An ancient, patient scholar | <img src="app/assets/portraits/mimi/idle.sm.png" width="96" alt="Mimi"><br>**Mimi**<br>Sweet, energetic, a little mischievous | <img src="app/assets/portraits/marina/idle.sm.png" width="96" alt="Marina"><br>**Marina**<br>Relaxed, intuitive, quietly witty | <img src="app/assets/portraits/maurice/idle.sm.png" width="96" alt="Maurice"><br>**Maurice**<br>An ordinary ladybug. Utterly unfazed | <img src="app/assets/portraits/phrongo/idle.sm.png" width="96" alt="Phrongo"><br>**Phrongo**<br>A very round pond philosopher | <img src="app/assets/portraits/sir-wilt/idle.sm.png" width="96" alt="Sir Wilt"><br>**Sir Wilt**<br>A cat of aristocratic standards |
+| <img src="app/assets/portraits/soleil/idle.sm.png" width="96" alt="Soleil"><br>**Soleil**<br>Stylish, teasing, perceptive | <img src="app/assets/portraits/mina/idle.sm.png" width="96" alt="Mina"><br>**Mina**<br>Warm, observant, quietly playful | <img src="app/assets/portraits/miso/idle.sm.png" width="96" alt="Miso"><br>**Miso**<br>A curious, mischievous catgirl | <img src="app/assets/portraits/vera/idle.sm.png" width="96" alt="Vera"><br>**Vera**<br>Analytical, guarded, quietly funny | <img src="app/assets/portraits/the-archivist/idle.sm.png" width="96" alt="The Archivist"><br>**The Archivist**<br>An ancient, patient scholar | <img src="app/assets/portraits/maurice/idle.sm.png" width="96" alt="Maurice"><br>**Maurice**<br>An ordinary ladybug. Utterly unfazed |
+| <img src="app/assets/portraits/shrenka/idle.sm.png" width="96" alt="Shrenka"><br>**Shrenka**<br>A confident ogre with a gentle side | <img src="app/assets/portraits/ugandan-knuckles/idle.sm.png" width="96" alt="Ugandan Knuckles"><br>**Ugandan Knuckles**<br>Tiny warrior. Very important dancing | <img src="app/assets/portraits/biscuit/idle.sm.png" width="96" alt="Cheems"><br>**Cheems**<br>An anxious shiba who always tries again | <img src="app/assets/portraits/gigachad/idle.sm.png" width="96" alt="Gigachad"><br>**Gigachad**<br>Calm strength, sincere encouragement | <img src="app/assets/portraits/pepe/idle.sm.png" width="96" alt="Pepe"><br>**Pepe**<br>The internet veteran, drily hopeful | <img src="app/assets/portraits/stonksworth/idle.sm.png" width="96" alt="Stonksworth"><br>**Stonksworth**<br>Boardroom composure, modest optimism |
 
 `waifu roster` lists the full cast.
 
