@@ -1,0 +1,1038 @@
+{
+  "version": "2.0",
+  "biome": "crypt",
+  "sprite_count": 20,
+  "size_rule": "width and height divisible by 16",
+  "geometry": "No rescaling; source artwork translated vertically to its intended attachment edge",
+  "atlas_file": "ATLAS_5x4_TRANSPARENT.png",
+  "atlas_size": [
+    720,
+    448
+  ],
+  "atlas_cell": [
+    144,
+    112
+  ],
+  "assets": [
+    {
+      "biome": "crypt",
+      "name": "01_dead_graveyard_tree.png",
+      "source": "crypt/01_dead_graveyard_tree.png",
+      "path": "sprites/01_dead_graveyard_tree.png",
+      "sha256": "24551143c1ed4b3d2999002fb92a2da329961a30db01fd8ed7acb9253af2cd28",
+      "original_size": [
+        128,
+        96
+      ],
+      "bbox_original": [
+        6,
+        6,
+        113,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        53,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 53,
+        "y": 95,
+        "ellipse_width": 104,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        10,
+        113,
+        96
+      ],
+      "atlas_rect": [
+        8,
+        15,
+        128,
+        96
+      ],
+      "atlas_cell": [
+        0,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "02_ghostly_undergrowth.png",
+      "source": "crypt/02_ghostly_undergrowth.png",
+      "path": "sprites/02_ghostly_undergrowth.png",
+      "sha256": "c2d171b3d33d4318f63464d62b19a0661bf6b35a75a066446326f7da045900bf",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        4,
+        29,
+        59,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        32,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 32,
+        "y": 79,
+        "ellipse_width": 52,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        4,
+        33,
+        59,
+        80
+      ],
+      "atlas_rect": [
+        184,
+        31,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        144,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "03_weeping_mourning_willow.png",
+      "source": "crypt/03_weeping_mourning_willow.png",
+      "path": "sprites/03_weeping_mourning_willow.png",
+      "sha256": "538acaa2f6cdfafb76f143b8f3cb61f4cebde54452fa7f1a36064503d2524aa9",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        10,
+        14,
+        69,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        35,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 35,
+        "y": 95,
+        "ellipse_width": 50,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        18,
+        69,
+        96
+      ],
+      "atlas_rect": [
+        320,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        288,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "04_blood_rose_thorns.png",
+      "source": "crypt/04_blood_rose_thorns.png",
+      "path": "sprites/04_blood_rose_thorns.png",
+      "sha256": "86ce9e5c7cfbe3d5436828653931ca13e454b4e82437cdf580aaaf4654a53cdc",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        11,
+        15,
+        68,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 95,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        19,
+        68,
+        96
+      ],
+      "atlas_rect": [
+        464,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        432,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "05_spectral_toadstools.png",
+      "source": "crypt/05_spectral_toadstools.png",
+      "path": "sprites/05_spectral_toadstools.png",
+      "sha256": "a5da0bbbf937fc4a1dd5f6dc8da8667cf129e9694ca9bc6e65ca8b762333ba27",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        10,
+        27,
+        56,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        33,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 33,
+        "y": 79,
+        "ellipse_width": 50,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        31,
+        56,
+        80
+      ],
+      "atlas_rect": [
+        616,
+        31,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "06_lichen_tombstone.png",
+      "source": "crypt/06_lichen_tombstone.png",
+      "path": "sprites/06_lichen_tombstone.png",
+      "sha256": "b5bb8cab3721c20e113f4017425ca0853a87adf73209efbc839cae67e5475454",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        14,
+        24,
+        69,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        41,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 41,
+        "y": 79,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        28,
+        69,
+        80
+      ],
+      "atlas_rect": [
+        32,
+        143,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "07_violet_ghost_thorns.png",
+      "source": "crypt/07_violet_ghost_thorns.png",
+      "path": "sprites/07_violet_ghost_thorns.png",
+      "sha256": "4ebe8ca0623e421674e71d45386d58fa2e9418f1a460c4691a7f60c0c67376d3",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        15,
+        34,
+        68,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        42,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 42,
+        "y": 79,
+        "ellipse_width": 54,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        38,
+        68,
+        80
+      ],
+      "atlas_rect": [
+        176,
+        143,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        144,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "08_white_funeral_lilies.png",
+      "source": "crypt/08_white_funeral_lilies.png",
+      "path": "sprites/08_white_funeral_lilies.png",
+      "sha256": "ebe19a3478296bf1f1608499854abc66a585faefb9f17866c9c9815e7d388a91",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        10,
+        32,
+        57,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        31,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 31,
+        "y": 79,
+        "ellipse_width": 48,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        36,
+        57,
+        80
+      ],
+      "atlas_rect": [
+        328,
+        143,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "09_bone_white_mushrooms.png",
+      "source": "crypt/09_bone_white_mushrooms.png",
+      "path": "sprites/09_bone_white_mushrooms.png",
+      "sha256": "cbdad9adbde263ed28da643ac8a1eb8c56eb7142980c899c1bf38d027fda9190",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        9,
+        25,
+        40,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        26,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 26,
+        "y": 63,
+        "ellipse_width": 34,
+        "ellipse_height": 7,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        9,
+        28,
+        40,
+        64
+      ],
+      "atlas_rect": [
+        480,
+        159,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        432,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "10_thorny_dead_twigs.png",
+      "source": "crypt/10_thorny_dead_twigs.png",
+      "path": "sprites/10_thorny_dead_twigs.png",
+      "sha256": "37fbba53aa30b2dc2db599ff8585082cbc936d1d180a588bb1cad3da788a40f9",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        11,
+        25,
+        45,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        32,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 32,
+        "y": 63,
+        "ellipse_width": 28,
+        "ellipse_height": 6,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        28,
+        45,
+        64
+      ],
+      "atlas_rect": [
+        624,
+        159,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        576,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "11_old_grave_arch.png",
+      "source": "crypt/11_old_grave_arch.png",
+      "path": "sprites/11_old_grave_arch.png",
+      "sha256": "23fe3fd2cd48e17d7c520ae20ce2ad39f1d2860b12abb32e409e1375222f022c",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        13,
+        31,
+        45,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        28,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 28,
+        "y": 63,
+        "ellipse_width": 36,
+        "ellipse_height": 7,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        34,
+        45,
+        64
+      ],
+      "atlas_rect": [
+        48,
+        271,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        0,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "12_stone_cross.png",
+      "source": "crypt/12_stone_cross.png",
+      "path": "sprites/12_stone_cross.png",
+      "sha256": "cb0a5a77affb1b2766497210f2d736579e8f508abbd6fde78df3a09dafcf4f90",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        7,
+        18,
+        41,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        24,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 24,
+        "y": 63,
+        "ellipse_width": 40,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        7,
+        21,
+        41,
+        64
+      ],
+      "atlas_rect": [
+        192,
+        271,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        144,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "13_graveyard_columns.png",
+      "source": "crypt/13_graveyard_columns.png",
+      "path": "sprites/13_graveyard_columns.png",
+      "sha256": "91a7d7a6a40731e93682e6b5f593dd4efbecb14d4f7dde1ba89bd7d734f6be68",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        10,
+        14,
+        57,
+        63
+      ],
+      "original_bottom_padding": 17,
+      "shift_y": 17,
+      "attachment": "ground",
+      "anchor": [
+        36,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 36,
+        "y": 79,
+        "ellipse_width": 50,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        31,
+        57,
+        80
+      ],
+      "atlas_rect": [
+        328,
+        255,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "14_fallen_tombstones.png",
+      "source": "crypt/14_fallen_tombstones.png",
+      "path": "sprites/14_fallen_tombstones.png",
+      "sha256": "6978d8d5e36f36265493fdd33f179cd9ec106ea66bfbf810cede3cbf93a3e413",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        17,
+        27,
+        71,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        45,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 45,
+        "y": 79,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        17,
+        31,
+        71,
+        80
+      ],
+      "atlas_rect": [
+        464,
+        255,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        432,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "15_votive_candles.png",
+      "source": "crypt/15_votive_candles.png",
+      "path": "sprites/15_votive_candles.png",
+      "sha256": "e505d00e8f7fba7dcbc52d15fc0f2642b6621f059bb04a05433fa3bec5fea006",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        19,
+        25,
+        69,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        42,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 42,
+        "y": 79,
+        "ellipse_width": 54,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        19,
+        29,
+        69,
+        80
+      ],
+      "atlas_rect": [
+        608,
+        255,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "16_broken_masonry.png",
+      "source": "crypt/16_broken_masonry.png",
+      "path": "sprites/16_broken_masonry.png",
+      "sha256": "e3eacb55c17106a1d5caca971e7057192fe66bdac9a10929048646ce6dacca19",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        8,
+        27,
+        54,
+        62
+      ],
+      "original_bottom_padding": 18,
+      "shift_y": 18,
+      "attachment": "ground",
+      "anchor": [
+        29,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 29,
+        "y": 79,
+        "ellipse_width": 40,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        8,
+        45,
+        54,
+        80
+      ],
+      "atlas_rect": [
+        40,
+        367,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "17_spectral_lantern_flowers.png",
+      "source": "crypt/17_spectral_lantern_flowers.png",
+      "path": "sprites/17_spectral_lantern_flowers.png",
+      "sha256": "0b6aa10d3a6c94ac3ccd27a45c827e84747fca130e849793d0fadc75f8f328ed",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        16,
+        28,
+        74,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        45,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 45,
+        "y": 95,
+        "ellipse_width": 42,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        16,
+        32,
+        74,
+        96
+      ],
+      "atlas_rect": [
+        176,
+        351,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        144,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "18_ruined_sarcophagus.png",
+      "source": "crypt/18_ruined_sarcophagus.png",
+      "path": "sprites/18_ruined_sarcophagus.png",
+      "sha256": "f17e368e07bff4050050f7f29133e4715a95b35ee4de27e85298cf31a696d34d",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        5,
+        27,
+        74,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 79,
+        "ellipse_width": 72,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        5,
+        31,
+        74,
+        80
+      ],
+      "atlas_rect": [
+        320,
+        367,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "19_stone_cross.png",
+      "source": "crypt/19_stone_cross.png",
+      "path": "sprites/19_stone_cross.png",
+      "sha256": "bffb4d25210a4a2cd6ae1887b0d68bf6a16ca41e7cb0186507a59e68fa74e8b1",
+      "original_size": [
+        64,
+        64
+      ],
+      "bbox_original": [
+        13,
+        14,
+        52,
+        60
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        32,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 32,
+        "y": 63,
+        "ellipse_width": 16,
+        "ellipse_height": 3,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        18,
+        52,
+        64
+      ],
+      "atlas_rect": [
+        472,
+        383,
+        64,
+        64
+      ],
+      "atlas_cell": [
+        432,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "crypt",
+      "name": "20_votive_candles.png",
+      "source": "crypt/20_votive_candles.png",
+      "path": "sprites/20_votive_candles.png",
+      "sha256": "7e6d557422ffbbf0b55dc7af075689ae5d8a51a9c6f0ed8b58e01ae95a2dfbe2",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        9,
+        25,
+        70,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 79,
+        "ellipse_width": 52,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        9,
+        29,
+        70,
+        80
+      ],
+      "atlas_rect": [
+        608,
+        367,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        336,
+        144,
+        112
+      ]
+    }
+  ]
+}

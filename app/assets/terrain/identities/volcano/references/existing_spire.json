@@ -1,0 +1,24 @@
+{
+  "library_root": "resonance_spires",
+  "asset": {
+    "id": "volcano",
+    "description": "Obsidian and magma seams",
+    "colour": "#F69A4D",
+    "base": "sprites/base/volcano_spire_48x64.png",
+    "emission_mask": "sprites/emission_masks/volcano_emission_48x64.png",
+    "size": [
+      48,
+      64
+    ],
+    "ground_anchor": [
+      24,
+      63
+    ],
+    "wisp_origin": [
+      25,
+      34
+    ],
+    "collision": false,
+    "interactive": false
+  }
+}

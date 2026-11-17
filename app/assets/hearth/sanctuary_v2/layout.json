@@ -1,0 +1,251 @@
+{
+  "canvas_size_px": [
+    1280,
+    900
+  ],
+  "coordinate_system": "Projected logical screen pixels, x right, y down. Ground anchors already incorporate decorative terrace elevation. Do not subtract elevation again.",
+  "island_source": "sanctuary_island_foundation",
+  "placements": [
+    {
+      "instance_id": "sanctuary_island_foundation_00",
+      "asset_id": "sanctuary_island_foundation",
+      "ground_anchor_px": [
+        640,
+        550
+      ],
+      "layer": 0,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "fractured_processional_paving_01",
+      "asset_id": "fractured_processional_paving",
+      "ground_anchor_px": [
+        650,
+        555
+      ],
+      "layer": 10,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "fractured_processional_paving_02",
+      "asset_id": "fractured_processional_paving",
+      "ground_anchor_px": [
+        566,
+        581
+      ],
+      "layer": 10,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "fractured_processional_paving_03",
+      "asset_id": "fractured_processional_paving",
+      "ground_anchor_px": [
+        480,
+        605
+      ],
+      "layer": 10,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "fractured_processional_paving_04",
+      "asset_id": "fractured_processional_paving",
+      "ground_anchor_px": [
+        738,
+        582
+      ],
+      "layer": 10,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "fractured_processional_paving_05",
+      "asset_id": "fractured_processional_paving",
+      "ground_anchor_px": [
+        820,
+        605
+      ],
+      "layer": 10,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "fractured_processional_paving_06",
+      "asset_id": "fractured_processional_paving",
+      "ground_anchor_px": [
+        650,
+        625
+      ],
+      "layer": 10,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "broken_aperture_crown_07",
+      "asset_id": "broken_aperture_crown",
+      "ground_anchor_px": [
+        650,
+        415
+      ],
+      "layer": 20,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "roofless_hall_of_remembrance_08",
+      "asset_id": "roofless_hall_of_remembrance",
+      "ground_anchor_px": [
+        425,
+        435
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "progress"
+    },
+    {
+      "instance_id": "archive_of_echoes_09",
+      "asset_id": "archive_of_echoes",
+      "ground_anchor_px": [
+        910,
+        445
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "archive"
+    },
+    {
+      "instance_id": "signal_belfry_dispatch_10",
+      "asset_id": "signal_belfry_dispatch",
+      "ground_anchor_px": [
+        1050,
+        490
+      ],
+      "layer": 30,
+      "scale": 0.85,
+      "action_key": "dispatch"
+    },
+    {
+      "instance_id": "ashen_sage_canopy_tree_11",
+      "asset_id": "ashen_sage_canopy_tree",
+      "ground_anchor_px": [
+        245,
+        480
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "refectory_of_returning_workers_12",
+      "asset_id": "refectory_of_returning_workers",
+      "ground_anchor_px": [
+        335,
+        550
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "agents"
+    },
+    {
+      "instance_id": "cloister_library_13",
+      "asset_id": "cloister_library",
+      "ground_anchor_px": [
+        960,
+        550
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "guide"
+    },
+    {
+      "instance_id": "fractured_resonance_beacon_14",
+      "asset_id": "fractured_resonance_beacon",
+      "ground_anchor_px": [
+        650,
+        565
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": null
+    },
+    {
+      "instance_id": "oath_tablet_quest_board_15",
+      "asset_id": "oath_tablet_quest_board",
+      "ground_anchor_px": [
+        390,
+        600
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "quests"
+    },
+    {
+      "instance_id": "resonance_workshop_16",
+      "asset_id": "resonance_workshop",
+      "ground_anchor_px": [
+        845,
+        600
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "settings"
+    },
+    {
+      "instance_id": "waystone_home_17",
+      "asset_id": "waystone_home",
+      "ground_anchor_px": [
+        510,
+        600
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "home"
+    },
+    {
+      "instance_id": "awakening_plinth_work_18",
+      "asset_id": "awakening_plinth_work",
+      "ground_anchor_px": [
+        570,
+        615
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "work"
+    },
+    {
+      "instance_id": "inscribed_slate_codex_19",
+      "asset_id": "inscribed_slate_codex",
+      "ground_anchor_px": [
+        650,
+        630
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "codex"
+    },
+    {
+      "instance_id": "sealed_reliquary_unlocks_20",
+      "asset_id": "sealed_reliquary_unlocks",
+      "ground_anchor_px": [
+        985,
+        610
+      ],
+      "layer": 30,
+      "scale": 1,
+      "action_key": "unlocks"
+    }
+  ],
+  "beacon_growth_system": "beacon_growth/manifest.json",
+  "beacon_preview_stage": 2,
+  "beacon_clear_zone": {
+    "center": [
+      650,
+      565
+    ],
+    "radius_px": 65
+  },
+  "terraces": "Decorative in supplied foundation. See developer guide for walkable geometry alternative."
+}

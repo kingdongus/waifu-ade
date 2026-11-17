@@ -1,0 +1,17 @@
+{
+  "sky-event-moon": {
+    "atmosphere_cpu_p95_us": 156,
+    "cached_texture_bytes": 5858816,
+    "peak_atmosphere_draws": 42
+  },
+  "sky-event-silver": {
+    "atmosphere_cpu_p95_us": 527,
+    "cached_texture_bytes": 5089792,
+    "peak_atmosphere_draws": 52
+  },
+  "sky-event-aurora": {
+    "atmosphere_cpu_p95_us": 272,
+    "cached_texture_bytes": 5731840,
+    "peak_atmosphere_draws": 42
+  }
+}

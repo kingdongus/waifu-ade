@@ -1,0 +1,180 @@
+{
+  "canvas": [
+    960,
+    600
+  ],
+  "hearth_top_left": [
+    330,
+    90
+  ],
+  "receive_core": [
+    642.0,
+    336.864
+  ],
+  "receive_ground": [
+    642,
+    361.2
+  ],
+  "travel_seconds": 3.2,
+  "gather_seconds": 0.55,
+  "receive_seconds": 0.8,
+  "loop_seconds": 12,
+  "max_packets_global": 6,
+  "max_packets_per_route": 2,
+  "scenarios": {
+    "idle": 0,
+    "low": 1,
+    "high": 4
+  },
+  "hearth_color": "#70B7AD",
+  "sources": [
+    {
+      "biome": "cave",
+      "tint": "#76D8EC",
+      "anchor": [
+        155,
+        300
+      ],
+      "start": [
+        154.8,
+        268.4
+      ],
+      "controls": [
+        [
+          315,
+          240
+        ],
+        [
+          480,
+          295
+        ]
+      ],
+      "phase_seconds": 0,
+      "style": "cave",
+      "drift_amplitude_px": 0.6,
+      "drift_cycles": 3,
+      "motif_svg": "<path d=\"M0 -3L2 0L1 2H-1L-2 0Z\"/><rect x=\"-1\" y=\"-6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\"/>",
+      "trail_spacing_parameter": 0.018
+    }
+  ],
+  "growth_bindings": [
+    {
+      "stage": "dormant",
+      "size": [
+        128,
+        256
+      ],
+      "anchor": [
+        64,
+        244
+      ],
+      "core_px": [
+        66,
+        196
+      ],
+      "emission_mask": "assets/hearth_00_dormant_emission.png",
+      "source_stage": "references/beacon_00_dormant.png"
+    },
+    {
+      "stage": "stirring",
+      "size": [
+        128,
+        256
+      ],
+      "anchor": [
+        64,
+        244
+      ],
+      "core_px": [
+        64,
+        166
+      ],
+      "emission_mask": "assets/hearth_01_stirring_emission.png",
+      "source_stage": "references/beacon_01_stirring.png"
+    },
+    {
+      "stage": "gathering",
+      "size": [
+        128,
+        256
+      ],
+      "anchor": [
+        64,
+        244
+      ],
+      "core_px": [
+        66,
+        148
+      ],
+      "emission_mask": "assets/hearth_02_gathering_emission.png",
+      "source_stage": "references/beacon_02_gathering.png"
+    },
+    {
+      "stage": "resonant",
+      "size": [
+        128,
+        256
+      ],
+      "anchor": [
+        64,
+        244
+      ],
+      "core_px": [
+        64,
+        98
+      ],
+      "emission_mask": "assets/hearth_03_resonant_emission.png",
+      "source_stage": "references/beacon_03_resonant.png"
+    },
+    {
+      "stage": "ascendant",
+      "size": [
+        128,
+        256
+      ],
+      "anchor": [
+        64,
+        244
+      ],
+      "core_px": [
+        63,
+        72
+      ],
+      "emission_mask": "assets/hearth_04_ascendant_emission.png",
+      "source_stage": "references/beacon_04_ascendant.png"
+    }
+  ],
+  "production_tuning": {
+    "status": "starting values; engine calibration required",
+    "core_size_logical_px": [
+      3,
+      5
+    ],
+    "trail_count_per_packet": 3,
+    "trail_history_seconds": 0.18,
+    "max_traveling_global": 6,
+    "max_traveling_per_route": 2,
+    "max_trail_motes": 18,
+    "minimum_release_gap_seconds": 0.6,
+    "queue_expiry_seconds": 2,
+    "max_pending_sources": 64,
+    "receiving_coalesce_seconds": 0.45,
+    "receiving_max_rings": 2,
+    "receiving_emission_gain": 0.12,
+    "receiving_surface_gain": 0.08,
+    "receiving_surface_radius": 18,
+    "receiving_ring_opacity": 0.16,
+    "production_nominal_speed_world_art_px_s": 120,
+    "production_travel_clamp_seconds": [
+      2,
+      5
+    ],
+    "production_arc_length_samples": 64,
+    "reduced_motion": "hide gather, travel and reception pulses; preserve idle lights",
+    "work_mapping": "cosmetic only; adapter required; never credit work on arrival"
+  },
+  "biome_title": "Cave",
+  "identity_title": "Mineral droplets",
+  "ground_color": "#20313b",
+  "scenario_note": "Single biome: low 1 contribution/12s, high 4/12s. Cosmetic study, not work units."
+}

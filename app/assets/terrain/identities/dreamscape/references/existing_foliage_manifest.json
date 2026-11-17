@@ -1,0 +1,1038 @@
+{
+  "version": "2.0",
+  "biome": "dreamscape",
+  "sprite_count": 20,
+  "size_rule": "width and height divisible by 16",
+  "geometry": "No rescaling; source artwork translated vertically to its intended attachment edge",
+  "atlas_file": "ATLAS_5x4_TRANSPARENT.png",
+  "atlas_size": [
+    880,
+    704
+  ],
+  "atlas_cell": [
+    176,
+    176
+  ],
+  "assets": [
+    {
+      "biome": "dreamscape",
+      "name": "01_cloud_blossom_tree.png",
+      "source": "Dreamscape/sprites/01_cloud_blossom_tree.png",
+      "path": "sprites/01_cloud_blossom_tree.png",
+      "sha256": "9b5583d2d70c28ff80db4d41b4b053df0c8ad69dcda5dab091422980b9b3dd75",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        17,
+        151,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        72,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 72,
+        "y": 159,
+        "ellipse_width": 46,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        27,
+        151,
+        160
+      ],
+      "atlas_rect": [
+        8,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        0,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "02_orbiting_lotus.png",
+      "source": "Dreamscape/sprites/02_orbiting_lotus.png",
+      "path": "sprites/02_orbiting_lotus.png",
+      "sha256": "40b3662dcccde3aa4ee36238ada2761a2684e8ac47418ddd1a67dd9f53ff3ab4",
+      "original_size": [
+        160,
+        144
+      ],
+      "bbox_original": [
+        9,
+        15,
+        149,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        69,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 69,
+        "y": 143,
+        "ellipse_width": 18,
+        "ellipse_height": 4,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        9,
+        25,
+        149,
+        144
+      ],
+      "atlas_rect": [
+        184,
+        31,
+        160,
+        144
+      ],
+      "atlas_cell": [
+        176,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "03_cloudcap_mushrooms.png",
+      "source": "Dreamscape/sprites/03_cloudcap_mushrooms.png",
+      "path": "sprites/03_cloudcap_mushrooms.png",
+      "sha256": "85ff8ddbf815f305d89ed42c08bb7d942ff2f0b045438638cc2c34591ff6e21e",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        12,
+        149,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        72,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 72,
+        "y": 159,
+        "ellipse_width": 118,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        22,
+        149,
+        160
+      ],
+      "atlas_rect": [
+        360,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        352,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "04_prism_bloom.png",
+      "source": "Dreamscape/sprites/04_prism_bloom.png",
+      "path": "sprites/04_prism_bloom.png",
+      "sha256": "6edb354cadc588317381d11d1bee718a73ee8a58e7ff0cf1501b8fb71f0244f1",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        16,
+        149,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        85,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 85,
+        "y": 159,
+        "ellipse_width": 76,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        26,
+        149,
+        160
+      ],
+      "atlas_rect": [
+        536,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        528,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "05_pendant_canopy.png",
+      "source": "Dreamscape/sprites/05_pendant_canopy.png",
+      "path": "sprites/05_pendant_canopy.png",
+      "sha256": "ac86845176f02af0ddd7c87bbf03cd2609c14d0840e869be5af040870cf6ebb0",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        22,
+        149,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        99,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 99,
+        "y": 159,
+        "ellipse_width": 22,
+        "ellipse_height": 4,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        32,
+        149,
+        160
+      ],
+      "atlas_rect": [
+        712,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        704,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "06_hanging_orbs.png",
+      "source": "Dreamscape/sprites/06_hanging_orbs.png",
+      "path": "sprites/06_hanging_orbs.png",
+      "sha256": "630271ee639aeb38e59e903f143ba8b29bd974ba3075ccd8d26b2552d1ff9ac2",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        16,
+        18,
+        129,
+        135
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": -18,
+      "attachment": "ceiling",
+      "anchor": [
+        76,
+        0
+      ],
+      "shadow": {
+        "enabled": false,
+        "x": 76,
+        "y": 143,
+        "ellipse_width": 0,
+        "ellipse_height": 0,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        16,
+        0,
+        129,
+        117
+      ],
+      "atlas_rect": [
+        16,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        0,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "07_mirror_lotus.png",
+      "source": "Dreamscape/sprites/07_mirror_lotus.png",
+      "path": "sprites/07_mirror_lotus.png",
+      "sha256": "c2324d5924256ace61568730c8956344b7c47f022221bfbf11d7279b865c5e12",
+      "original_size": [
+        128,
+        144
+      ],
+      "bbox_original": [
+        9,
+        16,
+        117,
+        135
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        63,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 63,
+        "y": 143,
+        "ellipse_width": 14,
+        "ellipse_height": 3,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        9,
+        25,
+        117,
+        144
+      ],
+      "atlas_rect": [
+        200,
+        207,
+        128,
+        144
+      ],
+      "atlas_cell": [
+        176,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "08_spiral_stair.png",
+      "source": "Dreamscape/sprites/08_spiral_stair.png",
+      "path": "sprites/08_spiral_stair.png",
+      "sha256": "5c0391c01c84865394dea8762064bb5fc87f801d5bd1bfeee4c335554da1bfb3",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        15,
+        16,
+        129,
+        135
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        56,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 56,
+        "y": 143,
+        "ellipse_width": 78,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        25,
+        129,
+        144
+      ],
+      "atlas_rect": [
+        368,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        352,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "09_moonlit_grasses.png",
+      "source": "Dreamscape/sprites/09_moonlit_grasses.png",
+      "path": "sprites/09_moonlit_grasses.png",
+      "sha256": "a5792dda17784fb338994c37b924c5e6471d793424406acf4c31010fe338f02e",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        15,
+        16,
+        129,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        68,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 68,
+        "y": 143,
+        "ellipse_width": 116,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        26,
+        129,
+        144
+      ],
+      "atlas_rect": [
+        544,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        528,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "10_orbiting_islands.png",
+      "source": "Dreamscape/sprites/10_orbiting_islands.png",
+      "path": "sprites/10_orbiting_islands.png",
+      "sha256": "7bee224d706d9fd779db1b318522ebed9ab84f028f6de5d3c7b8300adfe718a8",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        15,
+        17,
+        129,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        49,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 49,
+        "y": 143,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        27,
+        129,
+        144
+      ],
+      "atlas_rect": [
+        720,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        704,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "11_dream_seeds.png",
+      "source": "Dreamscape/sprites/11_dream_seeds.png",
+      "path": "sprites/11_dream_seeds.png",
+      "sha256": "470ad8f3308aab25afd3e0c3d66d8c05be87cf2b0714c5cf7f0291ed45ceddef",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        15,
+        17,
+        112,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        74,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 74,
+        "y": 127,
+        "ellipse_width": 50,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        25,
+        112,
+        128
+      ],
+      "atlas_rect": [
+        24,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        0,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "12_crystal_leaves.png",
+      "source": "Dreamscape/sprites/12_crystal_leaves.png",
+      "path": "sprites/12_crystal_leaves.png",
+      "sha256": "125cf5b20a5d0b029e006f347b723dd2a0b967a53d3c436f265c30b754dc3602",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        14,
+        23,
+        115,
+        118
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        57,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 57,
+        "y": 127,
+        "ellipse_width": 82,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        33,
+        115,
+        128
+      ],
+      "atlas_rect": [
+        200,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        176,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "13_drifting_lotus.png",
+      "source": "Dreamscape/sprites/13_drifting_lotus.png",
+      "path": "sprites/13_drifting_lotus.png",
+      "sha256": "4218659ca8de6684456e721a001e38bd5d5a8f2b32de085e190fd6d8338348c5",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        15,
+        17,
+        113,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        60,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 60,
+        "y": 127,
+        "ellipse_width": 10,
+        "ellipse_height": 3,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        25,
+        113,
+        128
+      ],
+      "atlas_rect": [
+        376,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        352,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "14_ribbon_arch.png",
+      "source": "Dreamscape/sprites/14_ribbon_arch.png",
+      "path": "sprites/14_ribbon_arch.png",
+      "sha256": "427c5c0a92d48d3d71e038c874ee778ea6a731f16b34d104df48510868ea7ad0",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        12,
+        18,
+        109,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        62,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 62,
+        "y": 127,
+        "ellipse_width": 12,
+        "ellipse_height": 3,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        26,
+        109,
+        128
+      ],
+      "atlas_rect": [
+        552,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        528,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "15_cloud_tree.png",
+      "source": "Dreamscape/sprites/15_cloud_tree.png",
+      "path": "sprites/15_cloud_tree.png",
+      "sha256": "fe616fe64633d2c0586619f28d45f9d7b05a87ab455612312ef5e5a81b7c384a",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        12,
+        17,
+        114,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        68,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 68,
+        "y": 127,
+        "ellipse_width": 40,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        25,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        728,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        704,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "16_prism_sprigs.png",
+      "source": "Dreamscape/sprites/16_prism_sprigs.png",
+      "path": "sprites/16_prism_sprigs.png",
+      "sha256": "d5c6e8c877b4c1906e8e86d72e3f90d75f0ccb33f9c2fe7d00a7b0f1d6483f31",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        13,
+        21,
+        114,
+        118
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        61,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 61,
+        "y": 127,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        31,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        24,
+        575,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        0,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "17_moon_cloud.png",
+      "source": "Dreamscape/sprites/17_moon_cloud.png",
+      "path": "sprites/17_moon_cloud.png",
+      "sha256": "a206ad1053ba7cceff562d83069c9e0544f5a188d9580cf580fdcad81b5768bf",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        13,
+        25,
+        114,
+        118
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        59,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 59,
+        "y": 127,
+        "ellipse_width": 54,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        35,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        200,
+        575,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        176,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "18_floating_lotus_river.png",
+      "source": "Dreamscape/sprites/18_floating_lotus_river.png",
+      "path": "sprites/18_floating_lotus_river.png",
+      "sha256": "c8a49ecd3bbf98537f9a908fc36491202d0a5e5cb8e82db231ffaf486467298f",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        14,
+        20,
+        115,
+        118
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        67,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 67,
+        "y": 127,
+        "ellipse_width": 82,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        30,
+        115,
+        128
+      ],
+      "atlas_rect": [
+        376,
+        575,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        352,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "19_dream_bell_flower.png",
+      "source": "Dreamscape/sprites/19_dream_bell_flower.png",
+      "path": "sprites/19_dream_bell_flower.png",
+      "sha256": "809a651fbb76d996560b40a1788d74e34c6c27ddfa1eb6a731096ae6ac0cad06",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        14,
+        18,
+        114,
+        119
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        64,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 64,
+        "y": 127,
+        "ellipse_width": 74,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        27,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        552,
+        575,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        528,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "dreamscape",
+      "name": "20_hanging_light_arches.png",
+      "source": "Dreamscape/sprites/20_hanging_light_arches.png",
+      "path": "sprites/20_hanging_light_arches.png",
+      "sha256": "e1ecdef4c4e9ed8aafdd8040730b1ad2293047a7417ce2b206bec5b1bb7b00f8",
+      "original_size": [
+        128,
+        112
+      ],
+      "bbox_original": [
+        12,
+        8,
+        114,
+        102
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": -8,
+      "attachment": "ceiling",
+      "anchor": [
+        70,
+        0
+      ],
+      "shadow": {
+        "enabled": false,
+        "x": 70,
+        "y": 111,
+        "ellipse_width": 0,
+        "ellipse_height": 0,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        0,
+        114,
+        94
+      ],
+      "atlas_rect": [
+        728,
+        591,
+        128,
+        112
+      ],
+      "atlas_cell": [
+        704,
+        528,
+        176,
+        176
+      ]
+    }
+  ]
+}

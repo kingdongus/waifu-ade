@@ -1,0 +1,603 @@
+{
+  "rows": [
+    {
+      "item": "sep-p1",
+      "sep": true,
+      "label": "Nov 6, 21:20",
+      "height": 29
+    },
+    {
+      "item": "p1",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "Look at this"
+            }
+          ],
+          "indent": 0,
+          "h": 18
+        }
+      ],
+      "nameplate": false,
+      "height": 142
+    },
+    {
+      "item": "m1",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "On it"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "*stretches*",
+              "k": "stage"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": true,
+      "big": false,
+      "height": 145
+    },
+    {
+      "item": "m2",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "Done",
+              "k": "head"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "Run "
+            },
+            {
+              "s": "npm",
+              "k": "code"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "test",
+              "k": "code"
+            },
+            {
+              "s": " — "
+            },
+            {
+              "s": "all",
+              "k": "bold"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "green",
+              "k": "bold"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "docs",
+              "k": "link"
+            },
+            {
+              "s": "yay",
+              "k": "fx",
+              "fx": "rainbow"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "• ",
+              "k": "marker"
+            },
+            {
+              "s": "one"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "1. ",
+              "k": "marker"
+            },
+            {
+              "s": "nested"
+            }
+          ],
+          "indent": 16,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "indent": 0,
+          "h": 23,
+          "header": true,
+          "cells": [
+            {
+              "w": 22,
+              "segs": [
+                {
+                  "s": "a",
+                  "k": "head"
+                }
+              ]
+            },
+            {
+              "w": 23,
+              "segs": [
+                {
+                  "s": "b",
+                  "k": "code"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indent": 0,
+          "h": 23,
+          "header": false,
+          "cells": [
+            {
+              "w": 22,
+              "segs": [
+                {
+                  "s": "1"
+                }
+              ]
+            },
+            {
+              "w": 23,
+              "segs": [
+                {
+                  "s": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "code": {
+            "t": "code",
+            "language": "ts",
+            "text": "const x = 1;\n"
+          },
+          "segs": [],
+          "indent": 0,
+          "h": 124
+        }
+      ],
+      "nameplate": false,
+      "big": true,
+      "height": 342
+    },
+    {
+      "item": "sep-p2",
+      "sep": true,
+      "label": "Nov 6, 21:20",
+      "height": 29
+    },
+    {
+      "item": "p2",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "also check y"
+            }
+          ],
+          "indent": 0,
+          "h": 18
+        }
+      ],
+      "nameplate": false,
+      "height": 116
+    },
+    {
+      "item": "long",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "aaaaaaaaaaa tail"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": true,
+      "big": false,
+      "height": 153
+    },
+    {
+      "item": "cjk",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "漢字かな交じり文 with fifty-five office"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "affairs"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": false,
+      "big": false,
+      "height": 116
+    },
+    {
+      "item": "wide-table",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "a very long header cell "
+            },
+            {
+              "s": "│",
+              "k": "marker"
+            },
+            {
+              "s": " another long"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "header cell "
+            },
+            {
+              "s": "│",
+              "k": "marker"
+            },
+            {
+              "s": " third"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "1 "
+            },
+            {
+              "s": "│",
+              "k": "marker"
+            },
+            {
+              "s": " 2 "
+            },
+            {
+              "s": "│",
+              "k": "marker"
+            },
+            {
+              "s": " 3"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": false,
+      "big": false,
+      "height": 116
+    },
+    {
+      "item": "fx-wrap",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "so "
+            },
+            {
+              "s": "very very happy to help you today",
+              "k": "fx",
+              "fx": "wave"
+            },
+            {
+              "s": " ok"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": false,
+      "big": false,
+      "height": 116
+    },
+    {
+      "item": "parts-only",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "first line"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "second line"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "*nods*",
+              "k": "stage"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": false,
+      "big": false,
+      "height": 125
+    },
+    {
+      "item": "sep-multi",
+      "sep": true,
+      "label": "18:30",
+      "height": 29
+    },
+    {
+      "item": "multi",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "line one"
+            }
+          ],
+          "indent": 0,
+          "h": 18
+        },
+        {
+          "segs": [
+            {
+              "s": "indented line that goes on and on past"
+            }
+          ],
+          "indent": 13,
+          "h": 18
+        },
+        {
+          "segs": [
+            {
+              "s": "the edge"
+            }
+          ],
+          "indent": 13,
+          "h": 18
+        },
+        {
+          "segs": [
+            {
+              "s": "and a tab"
+            }
+          ],
+          "indent": 13,
+          "h": 18
+        }
+      ],
+      "nameplate": false,
+      "height": 92
+    },
+    {
+      "item": "pending",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "on its way"
+            }
+          ],
+          "indent": 0,
+          "h": 18
+        }
+      ],
+      "nameplate": false,
+      "height": 142
+    },
+    {
+      "item": "with-activity",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "x"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": true,
+      "big": false,
+      "height": 142
+    }
+  ],
+  "noStage": [
+    {
+      "item": "parts-only",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "first line"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "second line"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": true,
+      "big": false,
+      "height": 119
+    }
+  ],
+  "ligatures": [
+    {
+      "item": "cjk",
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "漢字かな交じり文 with f‌ifty-f‌ive of‌f‌ice"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "af‌fairs"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        }
+      ],
+      "nameplate": true,
+      "big": false,
+      "height": 116
+    }
+  ]
+}

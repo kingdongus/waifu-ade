@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "biome": "crypt",
+  "status": "art_and_import_prototypes_not_app_validated",
+  "assets": [
+    {
+      "id": "grave_soil",
+      "path": "assets/grave_soil_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "quiet cold dark burial earth with sparse clods",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "worn_funeral_stone",
+      "path": "assets/worn_funeral_stone_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "muted gray funerary slabs with irregular broken joints",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "pale_lichen",
+      "path": "assets/pale_lichen_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark stone with sparse broad pale sage lichen patches",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "sunken_silt",
+      "path": "assets/sunken_silt_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "desaturated violet gray settled silt, low contrast",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "grave_earth_edge",
+      "path": "assets/grave_earth_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark earth bank over broken stone",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        71
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "funerary_course_edge",
+      "path": "assets/funerary_course_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "worn gray stone course with unequal gaps",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        70
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "lichen_slab_edge",
+      "path": "assets/lichen_slab_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "chipped lichen covered low slab",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        63
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "subsided_bank_edge",
+      "path": "assets/subsided_bank_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "uneven settled earth lip with small exposed roots",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        61
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    }
+  ]
+}

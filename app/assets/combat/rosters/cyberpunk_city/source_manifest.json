@@ -1,0 +1,3428 @@
+{
+  "schema_version": 1,
+  "roster_version": "cyberpunk_city_revision_2",
+  "biome": "cyberpunk_city",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#131B29",
+    "#273342",
+    "#475564",
+    "#6C777F",
+    "#304E52",
+    "#467C83",
+    "#A85A88",
+    "#71C8CC",
+    "#4BD5F5",
+    "#B58AC5",
+    "#B4AB9E",
+    "#D4B49C",
+    "#9A6B57",
+    "#614538",
+    "#BD6B42",
+    "#D1AE58",
+    "#E7DFD2"
+  ],
+  "enemies": [
+    {
+      "id": "alley_runner",
+      "name": "Alley Runner",
+      "biome": "cyberpunk_city",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_alley_runner_normal.png",
+          "size_px": [
+            64,
+            144
+          ],
+          "anchor_px": [
+            32,
+            143
+          ],
+          "crop_origin_px": [
+            31,
+            1
+          ],
+          "logical_canvas_px": [
+            134,
+            147
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            63,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "56aa7e4b88c19c3d4cdc06eb697aac6c007697d605a5504580c166870b2618e0",
+          "source_file": "art/alley_runner_normal_source.png",
+          "source_sha256": "a07b925f2f430f67cb9f685bd7ab1001ac6eb3ac1011ba2c08aefd164996d48f",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_alley_runner_hit.png",
+          "size_px": [
+            72,
+            143
+          ],
+          "anchor_px": [
+            34,
+            142
+          ],
+          "crop_origin_px": [
+            29,
+            2
+          ],
+          "logical_canvas_px": [
+            134,
+            147
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            63,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ab8aafaf704f0075ea23ce7fd26b83f7354891f2b6ac67748c225e189a734e65",
+          "source_file": "art/alley_runner_hit_source.png",
+          "source_sha256": "d3ff3b46090981d5f8be5158ca4fb0d2af64564e15fff8da093cef8f42b812dd",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        63,
+        144
+      ],
+      "source_to_logical_scale": 0.11188811188811189,
+      "facing": "oblique",
+      "family": "alley runner",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -34,
+        -143,
+        38,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          17,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "scrap_brawler",
+      "name": "Scrap Brawler",
+      "biome": "cyberpunk_city",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_scrap_brawler_normal.png",
+          "size_px": [
+            101,
+            144
+          ],
+          "anchor_px": [
+            53,
+            143
+          ],
+          "crop_origin_px": [
+            12,
+            3
+          ],
+          "logical_canvas_px": [
+            142,
+            150
+          ],
+          "source_canvas_px": [
+            1219,
+            1290
+          ],
+          "ground_in_logical_canvas_px": [
+            65,
+            146
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "13e497c358c504c6afc4163cadc664346661552cbd2e4f4e42aff3e94c783620",
+          "source_file": "art/scrap_brawler_normal_source.png",
+          "source_sha256": "b545698b1c3b468b25cfb19c582647adaa0422533265f14beffb49d9abc31e0d",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t1_scrap_brawler_hit.png",
+          "size_px": [
+            101,
+            143
+          ],
+          "anchor_px": [
+            53,
+            142
+          ],
+          "crop_origin_px": [
+            12,
+            4
+          ],
+          "logical_canvas_px": [
+            142,
+            150
+          ],
+          "source_canvas_px": [
+            1219,
+            1290
+          ],
+          "ground_in_logical_canvas_px": [
+            65,
+            146
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6c5790626594311872fa23cc4171be6910eeb0fc1411520595bef2b581c32eef",
+          "source_file": "art/scrap_brawler_hit_source.png",
+          "source_sha256": "8904457dbbd43bae7e25a671cc608ca1217ba604b8b238e2d873b643a55d98bf",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        65,
+        146
+      ],
+      "source_to_logical_scale": 0.1162227602905569,
+      "facing": "oblique",
+      "family": "scrap brawler",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -53,
+        -143,
+        48,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          26,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "courier_dog",
+      "name": "Courier Dog",
+      "biome": "cyberpunk_city",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_courier_dog_normal.png",
+          "size_px": [
+            75,
+            76
+          ],
+          "anchor_px": [
+            41,
+            75
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            84,
+            84
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            45,
+            77
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a66afa23ad1020e5baeae8ec81eae4623b9960e21e012663880101c8e12e228f",
+          "source_file": "art/courier_dog_normal_source.png",
+          "source_sha256": "3901dfac2d99c08c00786ef14e7bf90713bbe8f8a4ef7ca7c0ec6cb325f34d6e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_courier_dog_hit.png",
+          "size_px": [
+            80,
+            74
+          ],
+          "anchor_px": [
+            43,
+            73
+          ],
+          "crop_origin_px": [
+            2,
+            4
+          ],
+          "logical_canvas_px": [
+            84,
+            84
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            45,
+            77
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "96cd42129b47a35a765fa7a58870546a697cebfbab57475132d70c7e22d70b7d",
+          "source_file": "art/courier_dog_hit_source.png",
+          "source_sha256": "7f2010d2b96494759a46d36e3a8ba0766c2d6eafb0b75fadeb5bb92d0911b12d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        45,
+        77
+      ],
+      "source_to_logical_scale": 0.06672519754170325,
+      "facing": "oblique",
+      "family": "courier dog",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -43,
+        -75,
+        37,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -83
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -42
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          20,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "signal_thief",
+      "name": "Signal Thief",
+      "biome": "cyberpunk_city",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_signal_thief_normal.png",
+          "size_px": [
+            79,
+            144
+          ],
+          "anchor_px": [
+            28,
+            143
+          ],
+          "crop_origin_px": [
+            30,
+            1
+          ],
+          "logical_canvas_px": [
+            146,
+            146
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            58,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ebcae862d4c81c1f284983be5e977fec602baf358160d5c7e528aec2795d0350",
+          "source_file": "art/signal_thief_normal_source.png",
+          "source_sha256": "e39fe634c6eb3aac9bedc79466404f9764eb9c0dd826a5437b833732d19b90b5",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t1_signal_thief_hit.png",
+          "size_px": [
+            80,
+            143
+          ],
+          "anchor_px": [
+            29,
+            142
+          ],
+          "crop_origin_px": [
+            29,
+            2
+          ],
+          "logical_canvas_px": [
+            146,
+            146
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            58,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4beb911ad77e060e91f9f35e04e7a2e864ab1a5403c67343a90d078c8a747d96",
+          "source_file": "art/signal_thief_hit_source.png",
+          "source_sha256": "719addc28f5a2ace40e30d30fd13c3ac3ac1dbf98a2601bd364c62df7f795e61",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        58,
+        144
+      ],
+      "source_to_logical_scale": 0.11631663974151858,
+      "facing": "oblique",
+      "family": "signal thief",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -29,
+        -143,
+        51,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          21,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "rail_punk",
+      "name": "Rail Punk",
+      "biome": "cyberpunk_city",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_rail_punk_normal.png",
+          "size_px": [
+            82,
+            157
+          ],
+          "anchor_px": [
+            60,
+            156
+          ],
+          "crop_origin_px": [
+            29,
+            3
+          ],
+          "logical_canvas_px": [
+            148,
+            162
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            89,
+            159
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "889f92e4e7a3febeabde1f61c5b68e52a4d16fe421134917067627c9b363053e",
+          "source_file": "art/rail_punk_normal_source.png",
+          "source_sha256": "9362cce2344e207ec984b5c890c129823ac2da983a5b28f804fe9f548001c611",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t1_rail_punk_hit.png",
+          "size_px": [
+            84,
+            156
+          ],
+          "anchor_px": [
+            61,
+            155
+          ],
+          "crop_origin_px": [
+            28,
+            4
+          ],
+          "logical_canvas_px": [
+            148,
+            162
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            89,
+            159
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f1caa0a222c1937a49d63397784d0553910d7f3980914055804c1b97ee3963fd",
+          "source_file": "art/rail_punk_hit_source.png",
+          "source_sha256": "c549aee5075081113f3cdb326bb104733107d20bb3307fe7ee6f7c40fa91c93e",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        89,
+        159
+      ],
+      "source_to_logical_scale": 0.12323390894819466,
+      "facing": "oblique",
+      "family": "rail punk",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -61,
+        -156,
+        23,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -164
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -86
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          21,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "battery_trike",
+      "name": "Battery Trike",
+      "biome": "cyberpunk_city",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_battery_trike_normal.png",
+          "size_px": [
+            134,
+            127
+          ],
+          "anchor_px": [
+            101,
+            126
+          ],
+          "crop_origin_px": [
+            5,
+            9
+          ],
+          "logical_canvas_px": [
+            143,
+            143
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            106,
+            135
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2be139c72150672da99e99f485b819963f68743d4a4137a3fcbfddc33923ab40",
+          "source_file": "art/battery_trike_normal_source.png",
+          "source_sha256": "bbad2043e166480e7574f3f921d9ed172d8633f6d0c6133d349fa79699c18388",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_battery_trike_hit.png",
+          "size_px": [
+            135,
+            121
+          ],
+          "anchor_px": [
+            102,
+            120
+          ],
+          "crop_origin_px": [
+            4,
+            13
+          ],
+          "logical_canvas_px": [
+            143,
+            143
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            106,
+            133
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a53f3736cb67cb8d4e433a9c325bf2ff9485b4bc3ffe1177956b027c9e022ce7",
+          "source_file": "art/battery_trike_hit_source.png",
+          "source_sha256": "7816980552a914e3fc2bab3cbd3adc22924f884dced897b188c26c49fc688237",
+          "removed_isolated_pixels": 2
+        }
+      },
+      "reference_ground_px": [
+        106,
+        135
+      ],
+      "source_to_logical_scale": 0.11428571428571428,
+      "facing": "oblique",
+      "family": "battery trike",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -102,
+        -126,
+        33,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -134
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -70
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          35,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "street_enforcer",
+      "name": "Street Enforcer",
+      "biome": "cyberpunk_city",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_street_enforcer_normal.png",
+          "size_px": [
+            92,
+            144
+          ],
+          "anchor_px": [
+            40,
+            143
+          ],
+          "crop_origin_px": [
+            20,
+            1
+          ],
+          "logical_canvas_px": [
+            146,
+            146
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            60,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "53a9ef8e6a3627490355fbab38fcafe3af37c7dcf900e875d12c6e7ed45f31bd",
+          "source_file": "art/street_enforcer_normal_source.png",
+          "source_sha256": "fe2949937ad56479e56e584b9780daca1b65d4b3607c25fc35bd24f72178e693",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_street_enforcer_hit.png",
+          "size_px": [
+            87,
+            141
+          ],
+          "anchor_px": [
+            41,
+            140
+          ],
+          "crop_origin_px": [
+            19,
+            3
+          ],
+          "logical_canvas_px": [
+            146,
+            146
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            60,
+            143
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d91d02dcace04f1eb5e0b7decc3d6df500901f8d1bebacdbd680fc5055923f62",
+          "source_file": "art/street_enforcer_hit_source.png",
+          "source_sha256": "d65b1c6340f64d329a0f265bf4016f0baddf5f45e30ee92dc4013a85420f4884",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        60,
+        144
+      ],
+      "source_to_logical_scale": 0.11678832116788321,
+      "facing": "oblique",
+      "family": "street enforcer",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -41,
+        -143,
+        52,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "wire_duelist",
+      "name": "Wire Duelist",
+      "biome": "cyberpunk_city",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_wire_duelist_normal.png",
+          "size_px": [
+            125,
+            144
+          ],
+          "anchor_px": [
+            8,
+            143
+          ],
+          "crop_origin_px": [
+            12,
+            2
+          ],
+          "logical_canvas_px": [
+            148,
+            148
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            20,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4421119bbf4e45fedb3ccede40d2ec1263816b479cd6f545e60459704a465bba",
+          "source_file": "art/wire_duelist_normal_source.png",
+          "source_sha256": "37479068f04e6568c88161a355514bdb43c063277d057bcf223fa82bda819b9c",
+          "removed_isolated_pixels": 4
+        },
+        "hit": {
+          "path": "assets/t2_wire_duelist_hit.png",
+          "size_px": [
+            129,
+            143
+          ],
+          "anchor_px": [
+            9,
+            142
+          ],
+          "crop_origin_px": [
+            11,
+            3
+          ],
+          "logical_canvas_px": [
+            148,
+            148
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            20,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "fb0fa4d48ae286340230a6533f1bf706385ecbdebd48a99536a6a8f378c60fba",
+          "source_file": "art/wire_duelist_hit_source.png",
+          "source_sha256": "42bd2fd811096d5e686a7197cfb56403c6d55823aa1e063dd8329475268eea85",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        20,
+        145
+      ],
+      "source_to_logical_scale": 0.11812961443806398,
+      "facing": "oblique",
+      "family": "wire duelist",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -9,
+        -143,
+        120,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          32,
+          12
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "sentry_hound",
+      "name": "Sentry Hound",
+      "biome": "cyberpunk_city",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_sentry_hound_normal.png",
+          "size_px": [
+            75,
+            76
+          ],
+          "anchor_px": [
+            40,
+            75
+          ],
+          "crop_origin_px": [
+            4,
+            1
+          ],
+          "logical_canvas_px": [
+            84,
+            84
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            44,
+            76
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "01a1c572eb262a6750d832a610b35184f20f8d3cadb687782b88e58ade2d0bce",
+          "source_file": "art/sentry_hound_normal_source.png",
+          "source_sha256": "53337cbcc796cdc3f7e5b8bbfa2f0a40eaf4444ab9e01cda87138f63202be490",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_sentry_hound_hit.png",
+          "size_px": [
+            72,
+            71
+          ],
+          "anchor_px": [
+            41,
+            70
+          ],
+          "crop_origin_px": [
+            3,
+            6
+          ],
+          "logical_canvas_px": [
+            84,
+            84
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            44,
+            76
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "30544affe1c2a4bf0a99e05e71d1dd5fc65481b30cbd31031fa46498c04223ea",
+          "source_file": "art/sentry_hound_hit_source.png",
+          "source_sha256": "234aa5d45a808bb72fc16363a50fbeac8b1c524ca93aa522ed563c4511313e1d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        44,
+        76
+      ],
+      "source_to_logical_scale": 0.06684256816182937,
+      "facing": "oblique",
+      "family": "sentry hound",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -41,
+        -75,
+        35,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -83
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -42
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          20,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "chem_brute",
+      "name": "Chem Brute",
+      "biome": "cyberpunk_city",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_chem_brute_normal.png",
+          "size_px": [
+            69,
+            144
+          ],
+          "anchor_px": [
+            11,
+            143
+          ],
+          "crop_origin_px": [
+            40,
+            3
+          ],
+          "logical_canvas_px": [
+            150,
+            150
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            51,
+            146
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "131f48ae0f4ecc674d3c0a71edf13174afd4d90d4f4b8f155cad4bd367fa3aa1",
+          "source_file": "art/chem_brute_normal_source.png",
+          "source_sha256": "9253eeb708d6a82bae1babae6a556b84550e3cf3f087dde31bc2e36a70464cde",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_chem_brute_hit.png",
+          "size_px": [
+            77,
+            141
+          ],
+          "anchor_px": [
+            13,
+            140
+          ],
+          "crop_origin_px": [
+            38,
+            6
+          ],
+          "logical_canvas_px": [
+            150,
+            150
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            51,
+            146
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a9968650ca7c76d3a8e194b09335eecdd3b9cd7802b6e98491c5b7e745202170",
+          "source_file": "art/chem_brute_hit_source.png",
+          "source_sha256": "7764256e49bf98d10023c8b4930c1f7ea92384008442b216f7dd06c5fbeed7b0",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        51,
+        146
+      ],
+      "source_to_logical_scale": 0.11980033277870217,
+      "facing": "oblique",
+      "family": "chem brute",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -13,
+        -143,
+        64,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          18,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "rooftop_marksman",
+      "name": "Rooftop Marksman",
+      "biome": "cyberpunk_city",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_rooftop_marksman_normal.png",
+          "size_px": [
+            98,
+            144
+          ],
+          "anchor_px": [
+            45,
+            143
+          ],
+          "crop_origin_px": [
+            24,
+            1
+          ],
+          "logical_canvas_px": [
+            147,
+            147
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            69,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3cd02e80d3b1b7b5297fc46575cab6feeccee92deb8cc622c6a9b5c6802b4d80",
+          "source_file": "art/rooftop_marksman_normal_source.png",
+          "source_sha256": "0c21bbf9df9aad870542d672a4965e22862c20cecabcecd71d548466367719f0",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_rooftop_marksman_hit.png",
+          "size_px": [
+            99,
+            140
+          ],
+          "anchor_px": [
+            45,
+            139
+          ],
+          "crop_origin_px": [
+            24,
+            4
+          ],
+          "logical_canvas_px": [
+            147,
+            147
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            69,
+            143
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5b77b92deb655c328bec8bc27a7ff427da205eb96a725bf79a31dd913d77bd69",
+          "source_file": "art/rooftop_marksman_hit_source.png",
+          "source_sha256": "03c7d675b8e8cd4e5012e3ddfaa48ab01eae1142babca5ec5c7239771ceb67ad",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        69,
+        144
+      ],
+      "source_to_logical_scale": 0.11697806661251016,
+      "facing": "oblique",
+      "family": "rooftop marksman",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -45,
+        -143,
+        54,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          25,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "outrigger_bike",
+      "name": "Outrigger Bike",
+      "biome": "cyberpunk_city",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_outrigger_bike_normal.png",
+          "size_px": [
+            143,
+            135
+          ],
+          "anchor_px": [
+            123,
+            134
+          ],
+          "crop_origin_px": [
+            5,
+            10
+          ],
+          "logical_canvas_px": [
+            152,
+            152
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            128,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "06449e6afccd9f77af7b36c80a53a8203c5b018d586c9a0ec14185080357bf64",
+          "source_file": "art/outrigger_bike_normal_source.png",
+          "source_sha256": "d1bb11122a85e314e2b193c7ae96d861a672727991aaaed7253bbfaf2586075e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_outrigger_bike_hit.png",
+          "size_px": [
+            145,
+            127
+          ],
+          "anchor_px": [
+            124,
+            126
+          ],
+          "crop_origin_px": [
+            4,
+            14
+          ],
+          "logical_canvas_px": [
+            152,
+            152
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            128,
+            140
+          ],
+          "baseline_registration_px": 4,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a2a8aa85c6c02c65eafefc1a2cd82f4fd3d38ab93be651ff3a98fc6153678fb4",
+          "source_file": "art/outrigger_bike_hit_source.png",
+          "source_sha256": "0bf2a53550389535b7392fb9d48296e12a6edea5c33dab25ee50969e315c9175",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        128,
+        144
+      ],
+      "source_to_logical_scale": 0.12147887323943662,
+      "facing": "oblique",
+      "family": "outrigger bike",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -124,
+        -134,
+        21,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -142
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -74
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          37,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "breach_worker",
+      "name": "Breach Worker",
+      "biome": "cyberpunk_city",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_breach_worker_normal.png",
+          "size_px": [
+            94,
+            143
+          ],
+          "anchor_px": [
+            31,
+            142
+          ],
+          "crop_origin_px": [
+            30,
+            1
+          ],
+          "logical_canvas_px": [
+            145,
+            145
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9ccae281fee4c953aabaf9e4aeabc8d63a59aa95f12f92c2e810ba67e5107134",
+          "source_file": "art/breach_worker_normal_source.png",
+          "source_sha256": "28610a6fa953a2e2ce798b9abd198487c394f7079072f2d8831830e706daa16c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_breach_worker_hit.png",
+          "size_px": [
+            99,
+            142
+          ],
+          "anchor_px": [
+            34,
+            141
+          ],
+          "crop_origin_px": [
+            27,
+            2
+          ],
+          "logical_canvas_px": [
+            145,
+            145
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d0b8e535c15d5092353e5f4a09e0ae077251a81848f03dc631bebb321565dd1f",
+          "source_file": "art/breach_worker_hit_source.png",
+          "source_sha256": "7cd5d5f31a08967b774b16c28c92e905da377eefb1a7f0e7df48152c69dc7ab8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        61,
+        143
+      ],
+      "source_to_logical_scale": 0.1157556270096463,
+      "facing": "oblique",
+      "family": "breach worker",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -34,
+        -142,
+        65,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -150
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "coil_gunner",
+      "name": "Coil Gunner",
+      "biome": "cyberpunk_city",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_coil_gunner_normal.png",
+          "size_px": [
+            94,
+            144
+          ],
+          "anchor_px": [
+            53,
+            143
+          ],
+          "crop_origin_px": [
+            25,
+            1
+          ],
+          "logical_canvas_px": [
+            145,
+            145
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            78,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "48613a465e3c07cca78777a59a6d16986d31195bd15cd029335ba32cfc121429",
+          "source_file": "art/coil_gunner_normal_source.png",
+          "source_sha256": "f8eb2aeeaef0fc0aa5818d2d4bfe52ecb3fafeef337afc072e7480d804bfcaee",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_coil_gunner_hit.png",
+          "size_px": [
+            96,
+            142
+          ],
+          "anchor_px": [
+            56,
+            141
+          ],
+          "crop_origin_px": [
+            22,
+            2
+          ],
+          "logical_canvas_px": [
+            145,
+            145
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            78,
+            143
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1d4b9acaf74630c3c3df3e012a676cb61311745349f9a6b6831be5d58b18d3db",
+          "source_file": "art/coil_gunner_hit_source.png",
+          "source_sha256": "347c7976961675ce1e2027f1cacaf330533e4d92864777cc70b917c4defbad32",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        78,
+        144
+      ],
+      "source_to_logical_scale": 0.11566265060240964,
+      "facing": "oblique",
+      "family": "coil gunner",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -56,
+        -143,
+        41,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "haul_mastiff",
+      "name": "Haul Mastiff",
+      "biome": "cyberpunk_city",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_haul_mastiff_normal.png",
+          "size_px": [
+            99,
+            76
+          ],
+          "anchor_px": [
+            51,
+            75
+          ],
+          "crop_origin_px": [
+            1,
+            15
+          ],
+          "logical_canvas_px": [
+            101,
+            101
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            52,
+            90
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a6ff898f290c41bb233013f9d112bb4c18950a070f09d290cdd1f002a78e0365",
+          "source_file": "art/haul_mastiff_normal_source.png",
+          "source_sha256": "cab5d2ece487b21c3aef377fcdc7db5af95809637e0e240f6d0f068206efe8ab",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_haul_mastiff_hit.png",
+          "size_px": [
+            96,
+            76
+          ],
+          "anchor_px": [
+            50,
+            75
+          ],
+          "crop_origin_px": [
+            2,
+            14
+          ],
+          "logical_canvas_px": [
+            101,
+            101
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            52,
+            89
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a4a213cf887dcc83a6a5a2551deacf5f1ad90c83ef74b4eff1b831e54566cd21",
+          "source_file": "art/haul_mastiff_hit_source.png",
+          "source_sha256": "f5ac833e11b871f898da036c8000f5cb87f7e19e9fa580c47ba22e48f92007c4",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        52,
+        90
+      ],
+      "source_to_logical_scale": 0.08050847457627118,
+      "facing": "oblique",
+      "family": "haul mastiff",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -51,
+        -75,
+        48,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -83
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -42
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          26,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "spliced_stalker",
+      "name": "Spliced Stalker",
+      "biome": "cyberpunk_city",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_spliced_stalker_normal.png",
+          "size_px": [
+            103,
+            125
+          ],
+          "anchor_px": [
+            31,
+            124
+          ],
+          "crop_origin_px": [
+            12,
+            1
+          ],
+          "logical_canvas_px": [
+            127,
+            127
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            43,
+            125
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "33063a47c3005272389a26b2722251b2208a22bb5fd8a56c0db02d793b965c30",
+          "source_file": "art/spliced_stalker_normal_source.png",
+          "source_sha256": "c8933533b923dffbdba7d49ce2bdb1a67f411ac448bdaca98f963ba4e80f3f8a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_spliced_stalker_hit.png",
+          "size_px": [
+            103,
+            124
+          ],
+          "anchor_px": [
+            31,
+            123
+          ],
+          "crop_origin_px": [
+            12,
+            2
+          ],
+          "logical_canvas_px": [
+            127,
+            127
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            43,
+            125
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "39011e5a6ef11267187c1cbf81af1dc968c5e7113764c5f555f1863dea4351eb",
+          "source_file": "art/spliced_stalker_hit_source.png",
+          "source_sha256": "7c49d0cb44840069889ac93ee7ae73d4776a8e42490d11c89f9e96bf48e1e94d",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        43,
+        125
+      ],
+      "source_to_logical_scale": 0.1016260162601626,
+      "facing": "oblique",
+      "family": "spliced stalker",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -31,
+        -124,
+        72,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -132
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -69
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          27,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "scrap_buggy",
+      "name": "Scrap Buggy",
+      "biome": "cyberpunk_city",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_scrap_buggy_normal.png",
+          "size_px": [
+            194,
+            182
+          ],
+          "anchor_px": [
+            71,
+            181
+          ],
+          "crop_origin_px": [
+            3,
+            6
+          ],
+          "logical_canvas_px": [
+            201,
+            201
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            74,
+            187
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6bb846e610806f594988eb380c1d3f56747426150e477179471cd1e325059a90",
+          "source_file": "art/scrap_buggy_normal_source.png",
+          "source_sha256": "d2aaf02784f7521a85225d1e5f301c56572d408d4781f97628c87880bdf8575e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_scrap_buggy_hit.png",
+          "size_px": [
+            196,
+            172
+          ],
+          "anchor_px": [
+            71,
+            171
+          ],
+          "crop_origin_px": [
+            3,
+            12
+          ],
+          "logical_canvas_px": [
+            201,
+            201
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            74,
+            183
+          ],
+          "baseline_registration_px": 4,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5616eb683c9c8bec1266d69455766ec50bb5caa31a14acd605270356089e2853",
+          "source_file": "art/scrap_buggy_hit_source.png",
+          "source_sha256": "f03c5f97b6856bcfba27d8a6845c486dda7082a3134d0d7d7a2dd8613616e575",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        74,
+        187
+      ],
+      "source_to_logical_scale": 0.160352422907489,
+      "facing": "oblique",
+      "family": "scrap buggy",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -71,
+        -181,
+        125,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -189
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -100
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          50,
+          19
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "block_captain",
+      "name": "Block Captain",
+      "biome": "cyberpunk_city",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_block_captain_normal.png",
+          "size_px": [
+            79,
+            143
+          ],
+          "anchor_px": [
+            37,
+            142
+          ],
+          "crop_origin_px": [
+            31,
+            1
+          ],
+          "logical_canvas_px": [
+            145,
+            145
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "09f40f3e22d1d05285f89e2dcd9b3d09b40d4dba10c9a87a7caccadda836d604",
+          "source_file": "art/block_captain_normal_source.png",
+          "source_sha256": "042b07c464476367a5ce42fd3dcc95a720163d193d1e6a92e87ed3af9eb8c51c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_block_captain_hit.png",
+          "size_px": [
+            90,
+            141
+          ],
+          "anchor_px": [
+            40,
+            140
+          ],
+          "crop_origin_px": [
+            28,
+            3
+          ],
+          "logical_canvas_px": [
+            145,
+            145
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6afc4095d996dc5693ac0adfccab3fccec19456a5ae8a3f33d36bca11c197473",
+          "source_file": "art/block_captain_hit_source.png",
+          "source_sha256": "43ae0d740bf37b480ebca3acb2b046d3e264dfdc2e9b869fc9564982bff3c901",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        68,
+        143
+      ],
+      "source_to_logical_scale": 0.11566265060240964,
+      "facing": "oblique",
+      "family": "block captain",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -40,
+        -142,
+        50,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -150
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          21,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "riot_anchor",
+      "name": "Riot Anchor",
+      "biome": "cyberpunk_city",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_riot_anchor_normal.png",
+          "size_px": [
+            120,
+            150
+          ],
+          "anchor_px": [
+            37,
+            149
+          ],
+          "crop_origin_px": [
+            15,
+            1
+          ],
+          "logical_canvas_px": [
+            152,
+            152
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            52,
+            150
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4d6648dc095a756c662c08f8dd5f5410aa4a140fd49b5755c2afce1d6b13f5ac",
+          "source_file": "art/riot_anchor_normal_source.png",
+          "source_sha256": "478d32501374944ea82e6ca754ec8b14fb4ad324b76fc7608ea704a2407c831c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_riot_anchor_hit.png",
+          "size_px": [
+            122,
+            146
+          ],
+          "anchor_px": [
+            42,
+            145
+          ],
+          "crop_origin_px": [
+            10,
+            4
+          ],
+          "logical_canvas_px": [
+            152,
+            152
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            52,
+            149
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7ff692274c5a8d4ac325cd25208a1d65a6623b687dc455309acd71ca8fd55dfd",
+          "source_file": "art/riot_anchor_hit_source.png",
+          "source_sha256": "02045e74bce9c18e75347eaf92f01313a4ca0d054d1946204d0cf0a2c2d5f6c6",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        52,
+        150
+      ],
+      "source_to_logical_scale": 0.12126111560226355,
+      "facing": "oblique",
+      "family": "riot anchor",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -42,
+        -149,
+        83,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -157
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -82
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          31,
+          12
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "antenna_broker",
+      "name": "Antenna Broker",
+      "biome": "cyberpunk_city",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_antenna_broker_normal.png",
+          "size_px": [
+            95,
+            164
+          ],
+          "anchor_px": [
+            18,
+            163
+          ],
+          "crop_origin_px": [
+            35,
+            1
+          ],
+          "logical_canvas_px": [
+            166,
+            166
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            53,
+            164
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8c1453964f61cacc4e8f40be38b4a6b9c4847f1b7dd513482e701d9778adb31f",
+          "source_file": "art/antenna_broker_normal_source.png",
+          "source_sha256": "fbdc526010dcb28b80655b2eb13d832b935af19f12a93aae74be50c733b8626d",
+          "removed_isolated_pixels": 6
+        },
+        "hit": {
+          "path": "assets/t4_antenna_broker_hit.png",
+          "size_px": [
+            97,
+            164
+          ],
+          "anchor_px": [
+            25,
+            163
+          ],
+          "crop_origin_px": [
+            28,
+            1
+          ],
+          "logical_canvas_px": [
+            166,
+            166
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            53,
+            164
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dd86218739bdf3771720652bb0c8aced444c0a5f1ca1cd74222c3c48b8962b4a",
+          "source_file": "art/antenna_broker_hit_source.png",
+          "source_sha256": "16ae2e42d790279c973ba01be4a62b8891e51b6100e323dce05f930e2468ad1a",
+          "removed_isolated_pixels": 5
+        }
+      },
+      "reference_ground_px": [
+        53,
+        164
+      ],
+      "source_to_logical_scale": 0.13247172859450726,
+      "facing": "oblique",
+      "family": "antenna broker",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -25,
+        -163,
+        77,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -171
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -90
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          25,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "scarred_colossus",
+      "name": "Scarred Colossus",
+      "biome": "cyberpunk_city",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_scarred_colossus_normal.png",
+          "size_px": [
+            93,
+            143
+          ],
+          "anchor_px": [
+            45,
+            142
+          ],
+          "crop_origin_px": [
+            27,
+            2
+          ],
+          "logical_canvas_px": [
+            146,
+            146
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            72,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b97d578b2bf7aaaa6d28496338db936d762ebad8b21ab3bf9f7576d1c71e86b9",
+          "source_file": "art/scarred_colossus_normal_source.png",
+          "source_sha256": "f357ba8cb64d46802dc108aa0af1f4e2cb8c8df4cafa0c2422c717e3a6c8aedb",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_scarred_colossus_hit.png",
+          "size_px": [
+            93,
+            141
+          ],
+          "anchor_px": [
+            42,
+            140
+          ],
+          "crop_origin_px": [
+            30,
+            4
+          ],
+          "logical_canvas_px": [
+            146,
+            146
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            72,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0a16dfe7a1216c8db4f07bb13c7d8f2287d749b2a758cf731b64ad05ca56bb99",
+          "source_file": "art/scarred_colossus_hit_source.png",
+          "source_sha256": "f486e1fe8372f3227f4ca91ba6c164427b19bee333b6ea0fccabd70cbdd8bdcc",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        72,
+        144
+      ],
+      "source_to_logical_scale": 0.11650485436893204,
+      "facing": "oblique",
+      "family": "scarred colossus",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -45,
+        -142,
+        51,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -150
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "barricade_truck",
+      "name": "Barricade Truck",
+      "biome": "cyberpunk_city",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_barricade_truck_normal.png",
+          "size_px": [
+            351,
+            350
+          ],
+          "anchor_px": [
+            160,
+            349
+          ],
+          "crop_origin_px": [
+            7,
+            6
+          ],
+          "logical_canvas_px": [
+            362,
+            362
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            167,
+            355
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "33b565f5d6d8a566e6b42d19522c0001aa535db83aff1347adb372f190153504",
+          "source_file": "art/barricade_truck_normal_source.png",
+          "source_sha256": "29fe50489308625a9931aac2e1a51c674c8bfe2bdc0a0cc7896d15a9455ad10a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_barricade_truck_hit.png",
+          "size_px": [
+            356,
+            341
+          ],
+          "anchor_px": [
+            163,
+            340
+          ],
+          "crop_origin_px": [
+            4,
+            8
+          ],
+          "logical_canvas_px": [
+            362,
+            362
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            167,
+            348
+          ],
+          "baseline_registration_px": 7,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8d2605bb6ec816c7739eaf18fda8a3488f8892fdc65b26ae691a5dd4da6b4816",
+          "source_file": "art/barricade_truck_hit_source.png",
+          "source_sha256": "6b208d5a5c950389e8ddb53bbde6d4c41b6b8201c83a08bce36e4dfe60344aad",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        167,
+        355
+      ],
+      "source_to_logical_scale": 0.2883031301482702,
+      "facing": "oblique",
+      "family": "barricade truck",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -163,
+        -349,
+        193,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -357
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -193
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          91,
+          35
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "tow_raider",
+      "name": "Tow Raider",
+      "biome": "cyberpunk_city",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_tow_raider_normal.png",
+          "size_px": [
+            320,
+            320
+          ],
+          "anchor_px": [
+            163,
+            319
+          ],
+          "crop_origin_px": [
+            5,
+            4
+          ],
+          "logical_canvas_px": [
+            327,
+            327
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            168,
+            323
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3f6b2c0d527fc9f925886863d50b9ca272ac8fa8c346b793b0146e24af9f2ebe",
+          "source_file": "art/tow_raider_normal_source.png",
+          "source_sha256": "b63d018cf1a7bcb24fc8e30a5ea65c9b975d723b49d420482b215e37281bb57c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_tow_raider_hit.png",
+          "size_px": [
+            308,
+            309
+          ],
+          "anchor_px": [
+            162,
+            308
+          ],
+          "crop_origin_px": [
+            6,
+            10
+          ],
+          "logical_canvas_px": [
+            327,
+            327
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            168,
+            318
+          ],
+          "baseline_registration_px": 5,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "be0e38bbb95f5ef730b7b4a2387587e052837e1362106869fcb5c8bb32e8973a",
+          "source_file": "art/tow_raider_hit_source.png",
+          "source_sha256": "56d3aa32d954ba0cb039465d9b6c6dc3f4a98a4e2a43be63bb7d7c650700764c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        168,
+        323
+      ],
+      "source_to_logical_scale": 0.26101141924959215,
+      "facing": "oblique",
+      "family": "tow raider",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -163,
+        -319,
+        157,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -327
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -176
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          83,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "kennel_handler",
+      "name": "Kennel Handler",
+      "biome": "cyberpunk_city",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_kennel_handler_normal.png",
+          "size_px": [
+            127,
+            144
+          ],
+          "anchor_px": [
+            39,
+            143
+          ],
+          "crop_origin_px": [
+            10,
+            2
+          ],
+          "logical_canvas_px": [
+            147,
+            147
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            49,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9e8fa5580babca8563be69edff932f6be875c4199b74c9e3fd23c73ddbf6eef7",
+          "source_file": "art/kennel_handler_normal_source.png",
+          "source_sha256": "9f7466b0ff2e6f2e236164a619795967dae1405f09182bfcb4c079614e781318",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t4_kennel_handler_hit.png",
+          "size_px": [
+            131,
+            141
+          ],
+          "anchor_px": [
+            43,
+            140
+          ],
+          "crop_origin_px": [
+            6,
+            4
+          ],
+          "logical_canvas_px": [
+            147,
+            147
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            49,
+            144
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "814c53ab06be316a1f7ff3f1574fc9b9a2b68e57e8046edff5e500d198853c1e",
+          "source_file": "art/kennel_handler_hit_source.png",
+          "source_sha256": "4d296a1b3203880cdef4a0157ba5975f286dfeee7c88c0996c0d4e9e0f0cfd96",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        49,
+        145
+      ],
+      "source_to_logical_scale": 0.11726384364820847,
+      "facing": "oblique",
+      "family": "kennel handler",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -43,
+        -143,
+        88,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          33,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "district_warlord",
+      "name": "District Warlord",
+      "biome": "cyberpunk_city",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_district_warlord_normal.png",
+          "size_px": [
+            87,
+            144
+          ],
+          "anchor_px": [
+            46,
+            143
+          ],
+          "crop_origin_px": [
+            19,
+            1
+          ],
+          "logical_canvas_px": [
+            135,
+            147
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            65,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "871a5b884904a55541e79fb787793c33b97c153b58ddcb2ad4e0c28f512ee5b8",
+          "source_file": "art/district_warlord_normal_source.png",
+          "source_sha256": "875c4361fefda4deef80145a8183aad4de5576d69a1dd0ff924c5c445075038b",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t5_district_warlord_hit.png",
+          "size_px": [
+            93,
+            139
+          ],
+          "anchor_px": [
+            47,
+            138
+          ],
+          "crop_origin_px": [
+            18,
+            4
+          ],
+          "logical_canvas_px": [
+            135,
+            147
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            65,
+            142
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "af9fd49eacc55f3606229e6349c7cdd2585f9b22365f6c4206f887f1ab546670",
+          "source_file": "art/district_warlord_hit_source.png",
+          "source_sha256": "12b08d7aebe4d9345f4d48b0240b13dd5752b43ff9c23dca5bd2996dd37f55e9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        65,
+        144
+      ],
+      "source_to_logical_scale": 0.11241217798594848,
+      "facing": "oblique",
+      "family": "district warlord",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -47,
+        -143,
+        46,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "siege_mutant",
+      "name": "Siege Mutant",
+      "biome": "cyberpunk_city",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_siege_mutant_normal.png",
+          "size_px": [
+            75,
+            144
+          ],
+          "anchor_px": [
+            24,
+            143
+          ],
+          "crop_origin_px": [
+            30,
+            1
+          ],
+          "logical_canvas_px": [
+            147,
+            147
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "24ce93dbf97d7fb7ed5b509da2cec2f914104359d916409e09d82250052659a6",
+          "source_file": "art/siege_mutant_normal_source.png",
+          "source_sha256": "6424375bdbeb48021c06d2e3cc7a352816e398c3167094d7c9b0c655c1aa5884",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_siege_mutant_hit.png",
+          "size_px": [
+            98,
+            142
+          ],
+          "anchor_px": [
+            30,
+            141
+          ],
+          "crop_origin_px": [
+            24,
+            3
+          ],
+          "logical_canvas_px": [
+            147,
+            147
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5b6a402ab8816adacc43cd6e0d6aa3a7ae1edb69350b686359eb37cdf0cb138b",
+          "source_file": "art/siege_mutant_hit_source.png",
+          "source_sha256": "7ba5104962954a44add631aff6fd2da7e5ba737bead7b841fff803c4302521f8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        54,
+        144
+      ],
+      "source_to_logical_scale": 0.11745513866231648,
+      "facing": "oblique",
+      "family": "siege mutant",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -30,
+        -143,
+        68,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          20,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "convoy_fortress",
+      "name": "Convoy Fortress",
+      "biome": "cyberpunk_city",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_convoy_fortress_normal.png",
+          "size_px": [
+            481,
+            400
+          ],
+          "anchor_px": [
+            197,
+            399
+          ],
+          "crop_origin_px": [
+            5,
+            43
+          ],
+          "logical_canvas_px": [
+            490,
+            490
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            202,
+            442
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9caac9405b2fbd71677f8d6ecaff1357b3c7c709e510a79fd6aac0a2b1e4789e",
+          "source_file": "art/convoy_fortress_normal_source.png",
+          "source_sha256": "bd12dc28ec02f75100f20769b1c7df2a15bde8f5c28ef7f8036332f1d9f802dd",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_convoy_fortress_hit.png",
+          "size_px": [
+            472,
+            353
+          ],
+          "anchor_px": [
+            193,
+            352
+          ],
+          "crop_origin_px": [
+            9,
+            72
+          ],
+          "logical_canvas_px": [
+            490,
+            490
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            202,
+            424
+          ],
+          "baseline_registration_px": 18,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a5aaed15814b694940eb195fe0a53572a76a2d41aa236a80c421b96831bdfd2a",
+          "source_file": "art/convoy_fortress_hit_source.png",
+          "source_sha256": "063d5bb889b1e71f91ae5151341e9c9a47c9f6ec5f7cd6527e3775c755d94c46",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        202,
+        442
+      ],
+      "source_to_logical_scale": 0.390625,
+      "facing": "oblique",
+      "family": "convoy fortress",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -197,
+        -399,
+        284,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -407
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -220
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          125,
+          48
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "crane_executioner",
+      "name": "Crane Executioner",
+      "biome": "cyberpunk_city",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_crane_executioner_normal.png",
+          "size_px": [
+            338,
+            329
+          ],
+          "anchor_px": [
+            192,
+            328
+          ],
+          "crop_origin_px": [
+            4,
+            9
+          ],
+          "logical_canvas_px": [
+            346,
+            346
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            196,
+            337
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e4455a86927d3f2c11e1da5d9bc256f3c6c9930f9b48c86de8691cb27f07f6fb",
+          "source_file": "art/crane_executioner_normal_source.png",
+          "source_sha256": "2d4955da3be7974e0fe77772895b9f2286c3a54b06a9c1d002acc3abeb6f270f",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t5_crane_executioner_hit.png",
+          "size_px": [
+            334,
+            296
+          ],
+          "anchor_px": [
+            185,
+            295
+          ],
+          "crop_origin_px": [
+            11,
+            30
+          ],
+          "logical_canvas_px": [
+            346,
+            346
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            196,
+            325
+          ],
+          "baseline_registration_px": 12,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f21f9e1533d2c660ad449da32b39d83606b20de5576c1bb3de2c29b4ebf7e515",
+          "source_file": "art/crane_executioner_hit_source.png",
+          "source_sha256": "5c87d57b54cdba9bbc571a756f1a2f6044bc321161ef79d4339cfc338869f5a9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        196,
+        337
+      ],
+      "source_to_logical_scale": 0.27615062761506276,
+      "facing": "oblique",
+      "family": "crane executioner",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -192,
+        -328,
+        149,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -336
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -181
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          88,
+          34
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "last_responder",
+      "name": "Last Responder",
+      "biome": "cyberpunk_city",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_last_responder_normal.png",
+          "size_px": [
+            184,
+            190
+          ],
+          "anchor_px": [
+            122,
+            189
+          ],
+          "crop_origin_px": [
+            4,
+            1
+          ],
+          "logical_canvas_px": [
+            192,
+            192
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            126,
+            190
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "529b12b6369c2fde8d15328c1503b34385432741483781e7d34b0a7f40aaa1f2",
+          "source_file": "art/last_responder_normal_source.png",
+          "source_sha256": "1d2cd2308cf224c26c14d1366b3f813c63a9c6d27a6f6f0c535d4cd9a6dd639c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_last_responder_hit.png",
+          "size_px": [
+            186,
+            189
+          ],
+          "anchor_px": [
+            122,
+            188
+          ],
+          "crop_origin_px": [
+            4,
+            1
+          ],
+          "logical_canvas_px": [
+            192,
+            192
+          ],
+          "source_canvas_px": [
+            1254,
+            1254
+          ],
+          "ground_in_logical_canvas_px": [
+            126,
+            189
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4f2985e85da4c9124a961b705ea992ea3e57ca6eca14018beeaf0858df2f5a41",
+          "source_file": "art/last_responder_hit_source.png",
+          "source_sha256": "598ed98ae8c024d0682d2ef05f7431e79f98f6959e378de4a08072183d2b4176",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        126,
+        190
+      ],
+      "source_to_logical_scale": 0.15310233682514102,
+      "facing": "oblique",
+      "family": "last responder",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -122,
+        -189,
+        64,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -197
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -105
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          48,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "street_dreadnought",
+      "name": "Street Dreadnought",
+      "biome": "cyberpunk_city",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_street_dreadnought_normal.png",
+          "size_px": [
+            561,
+            340
+          ],
+          "anchor_px": [
+            354,
+            339
+          ],
+          "crop_origin_px": [
+            5,
+            20
+          ],
+          "logical_canvas_px": [
+            573,
+            382
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            359,
+            359
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5b2e908d5cce3c890b160ffebeab9c115fd09bd56a1a6d2812a12c5f10884117",
+          "source_file": "art/street_dreadnought_normal_source.png",
+          "source_sha256": "9c2a3396475bd91aa1b3398c33d21ed442203ee9dcf5b42f16e91fec8f691fd0",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_street_dreadnought_hit.png",
+          "size_px": [
+            562,
+            326
+          ],
+          "anchor_px": [
+            351,
+            325
+          ],
+          "crop_origin_px": [
+            8,
+            26
+          ],
+          "logical_canvas_px": [
+            573,
+            382
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            359,
+            351
+          ],
+          "baseline_registration_px": 8,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1ca6d62c0223e722012a2fd0bf4628809801f95fb662d6211f936dce464972ee",
+          "source_file": "art/street_dreadnought_hit_source.png",
+          "source_sha256": "49a42e085160f4755cff262e5afc5891dd5d0c0b8532768a76328d257c31afe6",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        359,
+        359
+      ],
+      "source_to_logical_scale": 0.37280701754385964,
+      "facing": "oblique",
+      "family": "street dreadnought",
+      "strain": "street survivors",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -354,
+        -339,
+        211,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -347
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -187
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          146,
+          56
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

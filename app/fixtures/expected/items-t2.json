@@ -1,0 +1,20 @@
+[
+  {
+    "v": 2,
+    "ts": 1794000000005,
+    "terminal": "t2",
+    "character": "mina",
+    "agent": "codex",
+    "spawn": "s-mina",
+    "parts": [
+      {
+        "t": "say",
+        "s": "old"
+      }
+    ],
+    "text": "old",
+    "kind": "say",
+    "id": "v1-1794000000005",
+    "face": "done"
+  }
+]

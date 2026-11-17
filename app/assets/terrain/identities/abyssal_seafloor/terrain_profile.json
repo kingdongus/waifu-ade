@@ -1,0 +1,65 @@
+{
+  "id": "abyssal_seafloor_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A lifted deep-sea shelf of dark sediment, chalky reef ledges and sparse cold bioluminescence.",
+  "shape": "broad scalloped reef shelf with one long sediment tongue and a sheltered vent recess",
+  "underside": "layered dark basalt and porous pale reef buttresses with unequal blunt overhangs",
+  "palette_targets": [
+    "#111F2D",
+    "#233B4C",
+    "#3D5964",
+    "#71868A",
+    "#A4B8AC",
+    "#46527B",
+    "#6C759B",
+    "#65AFBC"
+  ],
+  "feature_sequence": [
+    "Use broad reef-support lobes and one persistent sediment/current axis; maintain a connected solid floor despite the underwater visual theme.",
+    "Select a few basalt vent pockets at fixed fault intersections, excluding core and routes.",
+    "Classify reef, shell grit and sediment by substrate hardness and current shelter. Bioluminescence belongs mainly to existing fauna/flora."
+  ],
+  "navigation_policy": "This is solid gameplay ground with an underwater art identity, not a global water shader or new swimming system. Existing actor locomotion remains unchanged. Void beyond the shelf remains void.",
+  "growth_policy": "Reveal sediment tongue and peripheral reef buttresses; current direction and vent IDs stay fixed. No tide may cover workers.",
+  "tuning_probes": {
+    "current_axes": 1,
+    "vent_pocket_count": [
+      1,
+      2
+    ],
+    "reef_material_fraction": [
+      0.2,
+      0.35
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

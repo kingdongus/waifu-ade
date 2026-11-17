@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "forest",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/forest_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        23.99,
+        30.62
+      ],
+      "tint": "#71C49A",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "7d584a6aa8135b33beb15022a3cef5c7e058a17f8027f48498bc1fccb71a844e",
+      "mask_sha256": "951c51cd6249d4521343aab2f1050e76ff36f2f1de1a1bca4542186d1f22a358",
+      "mask_nonzero_pixels": 128,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "17_glowing_blue_mushrooms.png",
+      "albedo": "assets/17_glowing_blue_mushrooms.png",
+      "emission_mask": "assets/17_glowing_blue_mushrooms_emission.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        23,
+        47
+      ],
+      "light_origin_px": [
+        20.33,
+        23.81
+      ],
+      "tint": "#71C49A",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "ee169e5de4c09961a9a03f1f8678d721de6a9292c6633cf0182b0d34f6afd8ac",
+      "mask_sha256": "ffab299a6543344fdfdfabef1ee864e504d90a5de985fc86afc4680471dbab3a",
+      "mask_nonzero_pixels": 36,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "19_mossy_fallen_log.png",
+      "albedo": "assets/19_mossy_fallen_log.png",
+      "emission_mask": "assets/19_mossy_fallen_log_emission.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        28,
+        47
+      ],
+      "light_origin_px": [
+        34.33,
+        27.2
+      ],
+      "tint": "#709F94",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "38147e5221715db7f9dc4164908433f4da93cf9a04dbae7bd648cff327740064",
+      "mask_sha256": "776f7944adced4f996d9bab2c4e66ede1e3e7dc2ed41abea402a6845b19adeda",
+      "mask_nonzero_pixels": 30,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

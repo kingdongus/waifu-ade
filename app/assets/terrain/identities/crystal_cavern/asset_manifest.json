@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "biome": "crystal_cavern",
+  "status": "art_and_import_prototypes_not_app_validated",
+  "assets": [
+    {
+      "id": "indigo_host_rock",
+      "path": "assets/indigo_host_rock_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "quiet indigo host rock in broad planes",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "amethyst_plate",
+      "path": "assets/amethyst_plate_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "muted violet mineral plates with few angular boundaries",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "mineral_seam",
+      "path": "assets/mineral_seam_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark rock containing narrow dull cyan mineral seams, mostly rock",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "crystal_silt",
+      "path": "assets/crystal_silt_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "desaturated lavender mineral dust with sparse flat grains",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "amethyst_facet_edge",
+      "path": "assets/amethyst_facet_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "blunt angular amethyst shelf face",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        61
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "indigo_fault_edge",
+      "path": "assets/indigo_fault_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "offset indigo rock ledge with deep narrow fault",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "mineral_seam_edge",
+      "path": "assets/mineral_seam_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "stone lip crossed by one restrained pale cyan seam",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        56
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "small_prism_edge",
+      "path": "assets/small_prism_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "low rock ledge with two short embedded mineral facets",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        62
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    }
+  ]
+}

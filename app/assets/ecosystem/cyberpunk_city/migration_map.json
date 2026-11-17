@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_neon_pink_sakura.png",
+      "new_asset_id": "neon_pink_sakura_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_cyber_glow_bush.png",
+      "new_asset_id": "city_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_cyan_holo_willow.png",
+      "new_asset_id": "neon_bamboo_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_crimson_planter_tree.png",
+      "new_asset_id": "neon_pink_sakura_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_techno_bonsai.png",
+      "new_asset_id": "neon_pink_sakura_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_neon_bamboo.png",
+      "new_asset_id": "neon_bamboo_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_rooftop_magenta_plant.png",
+      "new_asset_id": "concrete_planter",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_electric_fern.png",
+      "new_asset_id": "electric_fern",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_pink_light_reeds.png",
+      "new_asset_id": "circuit_grass",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_violet_hydroponic_flower.png",
+      "new_asset_id": "neon_mushrooms",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_cyan_circuit_grass.png",
+      "new_asset_id": "circuit_grass",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_magenta_nightshade.png",
+      "new_asset_id": "city_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_neon_pink_shrub.png",
+      "new_asset_id": "city_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_hanging_city_planter.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "15_glowing_street_bollard.png",
+      "new_asset_id": "street_bollard",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_blue_city_brambles.png",
+      "new_asset_id": "city_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_cyan_neon_topiary.png",
+      "new_asset_id": "neon_bamboo_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_magenta_plant.png",
+      "new_asset_id": "city_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_neon_mushrooms.png",
+      "new_asset_id": "neon_mushrooms",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_concrete_planter.png",
+      "new_asset_id": "concrete_planter",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

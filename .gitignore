@@ -11,3 +11,9 @@ mod/companion/jsconfig.json
 .env
 .env.*
 !.env.example
+# Rust client (app/): build output
+app/target/
+
+# Python import/smoke-tool bytecode caches
+__pycache__/
+*.py[cod]

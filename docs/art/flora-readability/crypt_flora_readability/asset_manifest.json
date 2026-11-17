@@ -1,0 +1,430 @@
+{
+  "biome": "crypt",
+  "assets": [
+    {
+      "id": "weeping_mourning_willow_young",
+      "path": "assets/weeping_mourning_willow_young.png",
+      "size_px": [
+        47,
+        53
+      ],
+      "anchor_px": [
+        16,
+        52
+      ],
+      "old_anchor_px": [
+        22,
+        52
+      ],
+      "old_size_px": [
+        42,
+        53
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          13,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "10ec5c311a7b9213274b6e5b267e113060180eb700c23dd11fb09ace3f0234b4",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "weeping_mourning_willow_developing",
+      "path": "assets/weeping_mourning_willow_developing.png",
+      "size_px": [
+        108,
+        108
+      ],
+      "anchor_px": [
+        32,
+        107
+      ],
+      "old_anchor_px": [
+        35,
+        108
+      ],
+      "old_size_px": [
+        94,
+        109
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          30,
+          10
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "ae7c8ab58a759d965a97c8ab1df72a48e42c1bf5f74fed2502ca7f50ac61558b",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "weeping_mourning_willow_mature",
+      "path": "assets/weeping_mourning_willow_mature.png",
+      "size_px": [
+        194,
+        176
+      ],
+      "anchor_px": [
+        105,
+        175
+      ],
+      "old_anchor_px": [
+        97,
+        175
+      ],
+      "old_size_px": [
+        190,
+        176
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          54,
+          17
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "d7e77006357e18833a1742ffe61f1c316b1287a4ea58e573468bf8f179a60bae",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "spectral_toadstools_young",
+      "path": "assets/spectral_toadstools_young.png",
+      "size_px": [
+        21,
+        23
+      ],
+      "anchor_px": [
+        8,
+        22
+      ],
+      "old_anchor_px": [
+        8,
+        22
+      ],
+      "old_size_px": [
+        17,
+        23
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          6,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "8422e42b98e1d7b5c1b0f493bbdbeee99e09c16de476daa7fa6317acdc406019",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "spectral_toadstools_developing",
+      "path": "assets/spectral_toadstools_developing.png",
+      "size_px": [
+        39,
+        35
+      ],
+      "anchor_px": [
+        17,
+        34
+      ],
+      "old_anchor_px": [
+        13,
+        34
+      ],
+      "old_size_px": [
+        29,
+        35
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          11,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "2a221ec96cbd6965e6c91e3f5e6fabd5ee785df5c42362a3b345bf189d2d8a94",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "spectral_toadstools_mature",
+      "path": "assets/spectral_toadstools_mature.png",
+      "size_px": [
+        62,
+        56
+      ],
+      "anchor_px": [
+        32,
+        55
+      ],
+      "old_anchor_px": [
+        25,
+        55
+      ],
+      "old_size_px": [
+        50,
+        56
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          17,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "89d6dadf621c9c1ea7ce2f9b9e21982c1479df83f3a15f4df105f723b8625d17",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "spectral_lantern_flowers",
+      "path": "assets/spectral_lantern_flowers.png",
+      "size_px": [
+        39,
+        48
+      ],
+      "anchor_px": [
+        17,
+        47
+      ],
+      "old_anchor_px": [
+        17,
+        47
+      ],
+      "old_size_px": [
+        41,
+        48
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          11,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "a2750ea9020c1dd19c9be3f3f699e69d9fdc2f3748922c97c5e787608476339e",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "thorn_brush",
+      "path": "assets/thorn_brush.png",
+      "size_px": [
+        78,
+        64
+      ],
+      "anchor_px": [
+        30,
+        63
+      ],
+      "old_anchor_px": [
+        35,
+        63
+      ],
+      "old_size_px": [
+        71,
+        64
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          22,
+          7
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "c1a68b2f655dd569dcd9af81f714fc38548a5236c59b27f55407317ebb329fab",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "bone_white_caps",
+      "path": "assets/bone_white_caps.png",
+      "size_px": [
+        28,
+        32
+      ],
+      "anchor_px": [
+        15,
+        31
+      ],
+      "old_anchor_px": [
+        10,
+        31
+      ],
+      "old_size_px": [
+        24,
+        32
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#171D28",
+        "#303643",
+        "#53575C",
+        "#7B817A",
+        "#A9B3A3",
+        "#504451",
+        "#6D5A75",
+        "#608C8C",
+        "#95D9D9",
+        "#D8D1AF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          8,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "675feb6c338c23a030d9451e40063d95fabdcc022c08faec7a5a00232ee5fd60",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

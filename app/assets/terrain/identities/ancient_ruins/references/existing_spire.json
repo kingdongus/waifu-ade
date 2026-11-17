@@ -1,0 +1,24 @@
+{
+  "library_root": "resonance_spires",
+  "asset": {
+    "id": "ancient_ruins",
+    "description": "Weathered classical stone",
+    "colour": "#7FC9BC",
+    "base": "sprites/base/ancient_ruins_spire_48x64.png",
+    "emission_mask": "sprites/emission_masks/ancient_ruins_emission_48x64.png",
+    "size": [
+      48,
+      64
+    ],
+    "ground_anchor": [
+      24,
+      63
+    ],
+    "wisp_origin": [
+      24,
+      34
+    ],
+    "collision": false,
+    "interactive": false
+  }
+}

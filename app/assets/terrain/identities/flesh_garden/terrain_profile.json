@@ -1,0 +1,65 @@
+{
+  "id": "flesh_garden_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A surreal living substrate: leathery membranes stretched between pale cartilage shelves, with branching vascular traces.",
+  "shape": "lobed asymmetrical organic shelf with broad folds and one pinched recess; clear stable central membrane",
+  "underside": "blunt cartilage ribs and dark fibrous tissue layers, no graphic wounds or detached body parts",
+  "palette_targets": [
+    "#291E2C",
+    "#51313F",
+    "#7D4656",
+    "#A56873",
+    "#C69C97",
+    "#D5BDA8",
+    "#685260",
+    "#9F657B"
+  ],
+  "feature_sequence": [
+    "Use a persistent branching support graph with broad membrane lobes between branches. Avoid radial symmetry or heartbeat-driven geometry.",
+    "Define cartilage near load-bearing graph branches and fibrous membrane between them; vascular traces are a thinner separate graph.",
+    "Reserve broad stable worker pads before adding peripheral folds; keep deep creases cosmetic unless explicitly cut out."
+  ],
+  "navigation_policy": "Living ground is stable and walkable. No collision deformation, damage, swallowing or new mechanics. Keep anatomy abstract and botanical; no graphic gore.",
+  "growth_policy": "Reveal peripheral membrane lobes and cartilage buttresses without stretching settled props. Ambient pulse is color-only, optional and disabled with reduced motion.",
+  "tuning_probes": {
+    "support_graph_branches": [
+      3,
+      5
+    ],
+    "primary_membrane_lobes": [
+      2,
+      4
+    ],
+    "geometry_pulse_enabled": false
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

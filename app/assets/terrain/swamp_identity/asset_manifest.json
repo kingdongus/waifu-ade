@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "biome": "poison_swamp",
+  "status": "art_and_integration_prototypes_not_app_validated",
+  "assets": [
+    {
+      "id": "dry_fibrous_peat",
+      "path": "assets/dry_fibrous_peat_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/ground_material_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque",
+      "usage": "finite material patch, clipped to region; not a 16px autotile"
+    },
+    {
+      "id": "wet_olive_silt",
+      "path": "assets/wet_olive_silt_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/ground_material_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque",
+      "usage": "finite material patch, clipped to region; not a 16px autotile"
+    },
+    {
+      "id": "still_dark_water",
+      "path": "assets/still_dark_water_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/ground_material_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque",
+      "usage": "finite material patch, clipped to region; not a 16px autotile"
+    },
+    {
+      "id": "fractured_violet_shale",
+      "path": "assets/fractured_violet_shale_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/ground_material_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque",
+      "usage": "finite material patch, clipped to region; not a 16px autotile"
+    },
+    {
+      "id": "moss_capped_peat_bank",
+      "path": "assets/moss_capped_peat_bank_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "bank_detail_sprite",
+      "status": "integration_prototype",
+      "source": "art/bank_fragment_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "anchor_type": "upper_lip_attachment",
+      "projection": "already_projected_upright_detail",
+      "orientation": "front_facing_only",
+      "alpha": "straight; generated edge coverage preserved",
+      "collision": false
+    },
+    {
+      "id": "moss_capped_shale_bank",
+      "path": "assets/moss_capped_shale_bank_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "bank_detail_sprite",
+      "status": "integration_prototype",
+      "source": "art/bank_fragment_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "anchor_type": "upper_lip_attachment",
+      "projection": "already_projected_upright_detail",
+      "orientation": "front_facing_only",
+      "alpha": "straight; generated edge coverage preserved",
+      "collision": false
+    },
+    {
+      "id": "hanging_root_bank",
+      "path": "assets/hanging_root_bank_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "bank_detail_sprite",
+      "status": "integration_prototype",
+      "source": "art/bank_fragment_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        64,
+        44
+      ],
+      "anchor_type": "upper_lip_attachment",
+      "projection": "already_projected_upright_detail",
+      "orientation": "front_facing_only",
+      "alpha": "straight; generated edge coverage preserved",
+      "collision": false
+    },
+    {
+      "id": "eroded_silt_bank",
+      "path": "assets/eroded_silt_bank_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "kind": "bank_detail_sprite",
+      "status": "integration_prototype",
+      "source": "art/bank_fragment_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "anchor": [
+        64,
+        44
+      ],
+      "anchor_type": "upper_lip_attachment",
+      "projection": "already_projected_upright_detail",
+      "orientation": "front_facing_only",
+      "alpha": "straight; generated edge coverage preserved",
+      "collision": false
+    }
+  ]
+}

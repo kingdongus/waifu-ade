@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "biome": "cyberpunk_city",
+  "status": "art_and_import_prototypes_not_app_validated",
+  "assets": [
+    {
+      "id": "weathered_deck",
+      "path": "assets/weathered_deck_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark desaturated concrete deck with broad wear patches",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "service_plate",
+      "path": "assets/service_plate_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "quiet charcoal metal panels with sparse recessed joints",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "reclaimed_bed",
+      "path": "assets/reclaimed_bed_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark teal planting substrate and restrained moss",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "circuit_inlay",
+      "path": "assets/circuit_inlay_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark deck containing very sparse dull cyan service inlays",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "broken_concrete_edge",
+      "path": "assets/broken_concrete_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "chipped concrete slab edge exposing aggregate",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        57
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "service_plate_edge",
+      "path": "assets/service_plate_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark structural plate lip with few bolts",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        58
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "cable_recess_edge",
+      "path": "assets/cable_recess_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "broken deck lip with short hanging cables",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        51
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "planter_substrate_edge",
+      "path": "assets/planter_substrate_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "low deck edge with a restrained planted substrate cap",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        54
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    }
+  ]
+}

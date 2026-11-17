@@ -1,0 +1,3422 @@
+{
+  "schema_version": 1,
+  "roster_version": "ashen_cathedral_revision_2",
+  "biome": "ashen_cathedral",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#20212D",
+    "#3D3D49",
+    "#62616A",
+    "#99958F",
+    "#C3BDB0",
+    "#807477",
+    "#644853",
+    "#9C7278",
+    "#B7D5EA",
+    "#D2B9BF",
+    "#B4AB9E"
+  ],
+  "enemies": [
+    {
+      "id": "votive_watcher",
+      "name": "Votive Watcher",
+      "biome": "ashen_cathedral",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_votive_watcher_normal.png",
+          "size_px": [
+            22,
+            38
+          ],
+          "anchor_px": [
+            10,
+            37
+          ],
+          "crop_origin_px": [
+            8,
+            4
+          ],
+          "logical_canvas_px": [
+            40,
+            44
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            18,
+            41
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2d2a78c3e9192172c7963af89cf54b42a10cf42ec4cedcef5a068f8d85fd483a",
+          "source_file": "art/votive_watcher_normal_source.png",
+          "source_sha256": "39c6a6ca7fd2317453d16857ed1cadef278439105b5204e817e21d2835313904",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t1_votive_watcher_hit.png",
+          "size_px": [
+            21,
+            38
+          ],
+          "anchor_px": [
+            9,
+            37
+          ],
+          "crop_origin_px": [
+            9,
+            3
+          ],
+          "logical_canvas_px": [
+            40,
+            44
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            18,
+            40
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "12d8c520681e93f53476574cd1a44d78ea7231285b11f5c38195f073e719a9f1",
+          "source_file": "art/votive_watcher_hit_source.png",
+          "source_sha256": "74c068c08ca408db5e79e24954f20b472ececa675f1d8847e0ca27011189a28d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        18,
+        41
+      ],
+      "source_to_logical_scale": 0.03367003367003367,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -10,
+        -37,
+        12,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -45
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -21
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          6,
+          3
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "crawling_veil",
+      "name": "Crawling Veil",
+      "biome": "ashen_cathedral",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_crawling_veil_normal.png",
+          "size_px": [
+            69,
+            44
+          ],
+          "anchor_px": [
+            28,
+            43
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            77,
+            51
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            47
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "804c4e8c53645f4fdde2db43e38f5fa0374e737473f31cf1a56cc34f4c6c4c7b",
+          "source_file": "art/crawling_veil_normal_source.png",
+          "source_sha256": "ae51f1bab52d45c388e3feb13d15cf40f805878dfddc54e6890a2b4cbfcdb916",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_crawling_veil_hit.png",
+          "size_px": [
+            61,
+            43
+          ],
+          "anchor_px": [
+            21,
+            42
+          ],
+          "crop_origin_px": [
+            11,
+            5
+          ],
+          "logical_canvas_px": [
+            77,
+            51
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            47
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "10f70a8232fc15fa2f773b13a1aa0fb91b5fa03784ad37ed35958c0e5bccb44e",
+          "source_file": "art/crawling_veil_hit_source.png",
+          "source_sha256": "24e6d5b2c2bc132c57959a7a296ff53658db0be1a7b67912c015ab06a03272ab",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        32,
+        47
+      ],
+      "source_to_logical_scale": 0.05005688282138794,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -28,
+        -43,
+        41,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          18,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "thurible_larva",
+      "name": "Thurible Larva",
+      "biome": "ashen_cathedral",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_thurible_larva_normal.png",
+          "size_px": [
+            43,
+            49
+          ],
+          "anchor_px": [
+            22,
+            48
+          ],
+          "crop_origin_px": [
+            7,
+            1
+          ],
+          "logical_canvas_px": [
+            57,
+            52
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            29,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dae899bdcd7f4916519bdfaf3e0b3f146141e1d2f7d87f40b86be059b2172d52",
+          "source_file": "art/thurible_larva_normal_source.png",
+          "source_sha256": "89a637ba4d7f9aa696e073e6554946e02b4bf871038fc3eefdb782ad689ae016",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_thurible_larva_hit.png",
+          "size_px": [
+            40,
+            47
+          ],
+          "anchor_px": [
+            20,
+            46
+          ],
+          "crop_origin_px": [
+            9,
+            1
+          ],
+          "logical_canvas_px": [
+            57,
+            52
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            29,
+            47
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8f2ea980a65c326e652fa0733f52f9ffe31012c15a38bd9cb63ca75537ffaf60",
+          "source_file": "art/thurible_larva_hit_source.png",
+          "source_sha256": "c3f795b4490487f71b393609384f11978daf54cf5b0c591d272f8eba028a7ceb",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        29,
+        49
+      ],
+      "source_to_logical_scale": 0.043243243243243246,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -22,
+        -48,
+        21,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -56
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -27
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          11,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "folded_supplicant",
+      "name": "Folded Supplicant",
+      "biome": "ashen_cathedral",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_folded_supplicant_normal.png",
+          "size_px": [
+            41,
+            52
+          ],
+          "anchor_px": [
+            14,
+            51
+          ],
+          "crop_origin_px": [
+            10,
+            2
+          ],
+          "logical_canvas_px": [
+            61,
+            57
+          ],
+          "source_canvas_px": [
+            1293,
+            1217
+          ],
+          "ground_in_logical_canvas_px": [
+            24,
+            53
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a81fc18daaf7f6e6f50bb5cea687a10e11338c3dbd78b5916758276b3e46e494",
+          "source_file": "art/folded_supplicant_normal_source.png",
+          "source_sha256": "0b492597d34de64875e2f6e23abd6feccc0d790305e32aedb389e670f37124b8",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_folded_supplicant_hit.png",
+          "size_px": [
+            41,
+            49
+          ],
+          "anchor_px": [
+            14,
+            48
+          ],
+          "crop_origin_px": [
+            10,
+            4
+          ],
+          "logical_canvas_px": [
+            61,
+            57
+          ],
+          "source_canvas_px": [
+            1293,
+            1216
+          ],
+          "ground_in_logical_canvas_px": [
+            24,
+            52
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "692f76ca5a31e08da87c1b39517eff0f6edf02bdf7054f4b0f0bc34686dbdc27",
+          "source_file": "art/folded_supplicant_hit_source.png",
+          "source_sha256": "e223d8a8ca8340d0aeec66fe72ef7f93746e92439486cea6bace9ff8b4e68078",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        24,
+        53
+      ],
+      "source_to_logical_scale": 0.0471441523118767,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "angelic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -14,
+        -51,
+        27,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -59
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -29
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          11,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "halo_polyp",
+      "name": "Halo Polyp",
+      "biome": "ashen_cathedral",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_halo_polyp_normal.png",
+          "size_px": [
+            38,
+            43
+          ],
+          "anchor_px": [
+            18,
+            54
+          ],
+          "crop_origin_px": [
+            6,
+            1
+          ],
+          "logical_canvas_px": [
+            48,
+            45
+          ],
+          "source_canvas_px": [
+            1286,
+            1223
+          ],
+          "ground_in_logical_canvas_px": [
+            24,
+            55
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8c27bfc1fcd5df10dd342e76ea2d1767296bfb4e7a50fc324322f0ec26001eb0",
+          "source_file": "art/halo_polyp_normal_source.png",
+          "source_sha256": "5114abfb0755e8a588f8dbf2aed85dd21e22181ca5498c667cc991e13c013d23",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_halo_polyp_hit.png",
+          "size_px": [
+            37,
+            42
+          ],
+          "anchor_px": [
+            18,
+            54
+          ],
+          "crop_origin_px": [
+            6,
+            1
+          ],
+          "logical_canvas_px": [
+            48,
+            45
+          ],
+          "source_canvas_px": [
+            1286,
+            1223
+          ],
+          "ground_in_logical_canvas_px": [
+            24,
+            55
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "24a235cdcda8eaea1c231abff5fd8019212f4a15b9932bf5297f61ac337038c7",
+          "source_file": "art/halo_polyp_hit_source.png",
+          "source_sha256": "ed0b86f1af64fb5bbd6fb961713313a320828f85e6dc1846ab8ca1f45448dbe2",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        24,
+        55
+      ],
+      "source_to_logical_scale": 0.03697478991596639,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -18,
+        -54,
+        20,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -62
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          10,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "pale_cantor",
+      "name": "Pale Cantor",
+      "biome": "ashen_cathedral",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_pale_cantor_normal.png",
+          "size_px": [
+            54,
+            48
+          ],
+          "anchor_px": [
+            27,
+            59
+          ],
+          "crop_origin_px": [
+            1,
+            1
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            28,
+            60
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b909d79cabec2fe84ba710ece73e30dfd3c3de1768c8c5a27cff3a01fe158d41",
+          "source_file": "art/pale_cantor_normal_source.png",
+          "source_sha256": "d9bb3c77a0bf152c6bd21a306dc9f3a39435d2124f062ea3ec22ab8137a58f6a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_pale_cantor_hit.png",
+          "size_px": [
+            41,
+            45
+          ],
+          "anchor_px": [
+            20,
+            57
+          ],
+          "crop_origin_px": [
+            8,
+            3
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            28,
+            60
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f89e32e7849f9c503868e629cfe23a66a856db4a1ffa3faa14b22ece63a5b786",
+          "source_file": "art/pale_cantor_hit_source.png",
+          "source_sha256": "7980733bc3b5e1636578f87910714c2933036f46df3ce376c4ed7e14bbbb3926",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        28,
+        60
+      ],
+      "source_to_logical_scale": 0.042328042328042326,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -59,
+        27,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -67
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          14,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "vigil_bearer",
+      "name": "Vigil Bearer",
+      "biome": "ashen_cathedral",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_vigil_bearer_normal.png",
+          "size_px": [
+            72,
+            86
+          ],
+          "anchor_px": [
+            35,
+            85
+          ],
+          "crop_origin_px": [
+            13,
+            3
+          ],
+          "logical_canvas_px": [
+            99,
+            90
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            48,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b08ebbc397b7a5764d65a5f18386ca88074cbc8d6ee0d7e31456ad076183c6ca",
+          "source_file": "art/vigil_bearer_normal_source.png",
+          "source_sha256": "b7fdeb7f8aa4329a8d0bc8d098f1d3ab285e6cee9776a456f792a729c43aa3b5",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_vigil_bearer_hit.png",
+          "size_px": [
+            62,
+            86
+          ],
+          "anchor_px": [
+            28,
+            85
+          ],
+          "crop_origin_px": [
+            20,
+            2
+          ],
+          "logical_canvas_px": [
+            99,
+            90
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            48,
+            87
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "faacc272e7fa81a678f4afd3b2869506932256d1e87b84e37505ea84a6d47532",
+          "source_file": "art/vigil_bearer_hit_source.png",
+          "source_sha256": "d09d8a3121679513f1a5da6a52a9fa96dd3d81517c08d6bec8748a60dbd94dc4",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        48,
+        88
+      ],
+      "source_to_logical_scale": 0.07540702656383891,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -35,
+        -85,
+        37,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -93
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -47
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          19,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "veiled_penitent",
+      "name": "Veiled Penitent",
+      "biome": "ashen_cathedral",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_veiled_penitent_normal.png",
+          "size_px": [
+            69,
+            96
+          ],
+          "anchor_px": [
+            27,
+            95
+          ],
+          "crop_origin_px": [
+            4,
+            1
+          ],
+          "logical_canvas_px": [
+            78,
+            98
+          ],
+          "source_canvas_px": [
+            1122,
+            1402
+          ],
+          "ground_in_logical_canvas_px": [
+            31,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b1b1ac0f4d89bb5f2658799c2282b36e920842991b3e86afb42205c70c77388f",
+          "source_file": "art/veiled_penitent_normal_source.png",
+          "source_sha256": "fdf23b278e78ba6ede8935dc0e7249a54d96f4dd4128b17e2e960e0470e35e96",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_veiled_penitent_hit.png",
+          "size_px": [
+            62,
+            94
+          ],
+          "anchor_px": [
+            22,
+            93
+          ],
+          "crop_origin_px": [
+            9,
+            3
+          ],
+          "logical_canvas_px": [
+            78,
+            98
+          ],
+          "source_canvas_px": [
+            1122,
+            1402
+          ],
+          "ground_in_logical_canvas_px": [
+            31,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "005e6ab53c3bef8ae695dcbf4a15fa48a03e20f650e7fc43589ebfbf042a6b12",
+          "source_file": "art/veiled_penitent_hit_source.png",
+          "source_sha256": "493df0f096d35bc8c2f70c6278d8e0e77bd2df2b528900c87148808b24f1b599",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        31,
+        96
+      ],
+      "source_to_logical_scale": 0.06971677559912855,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -95,
+        42,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -103
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          18,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "incense_officiant",
+      "name": "Incense Officiant",
+      "biome": "ashen_cathedral",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_incense_officiant_normal.png",
+          "size_px": [
+            94,
+            88
+          ],
+          "anchor_px": [
+            78,
+            87
+          ],
+          "crop_origin_px": [
+            2,
+            0
+          ],
+          "logical_canvas_px": [
+            100,
+            91
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            80,
+            87
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c3c75c4cc845ef16ca0d0d3282d926c01e3a1fd9339ee92639499770b2f3ac8c",
+          "source_file": "art/incense_officiant_normal_source.png",
+          "source_sha256": "be0d961232cc2014ce39acb9b3bf48466182419c1ed279a5e7fab2751d726768",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_incense_officiant_hit.png",
+          "size_px": [
+            93,
+            86
+          ],
+          "anchor_px": [
+            77,
+            85
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            100,
+            91
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            80,
+            87
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "85a0e6378d01c7beeb53df9d2dd93873c8dfb8d34bd80170d789c8cbe4851c68",
+          "source_file": "art/incense_officiant_hit_source.png",
+          "source_sha256": "778fca9689258dbc5ba9584adfacef27d5cf23f957cd1e872cc4a655ca634357",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        80,
+        87
+      ],
+      "source_to_logical_scale": 0.07592752372735116,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -78,
+        -87,
+        16,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "blessing_acolyte",
+      "name": "Blessing Acolyte",
+      "biome": "ashen_cathedral",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_blessing_acolyte_normal.png",
+          "size_px": [
+            64,
+            96
+          ],
+          "anchor_px": [
+            20,
+            95
+          ],
+          "crop_origin_px": [
+            15,
+            1
+          ],
+          "logical_canvas_px": [
+            90,
+            98
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            35,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3ac2363a3f47370a0677f09d432f63702788dc1472e7a805a10d79e32f08fe44",
+          "source_file": "art/blessing_acolyte_normal_source.png",
+          "source_sha256": "1f2528faf95bd30d0233e1286392723a58c69c584de979e0ac9c54b5cec6c5b2",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_blessing_acolyte_hit.png",
+          "size_px": [
+            62,
+            92
+          ],
+          "anchor_px": [
+            22,
+            91
+          ],
+          "crop_origin_px": [
+            13,
+            2
+          ],
+          "logical_canvas_px": [
+            90,
+            98
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            35,
+            93
+          ],
+          "baseline_registration_px": 3,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4302de358abe8e3ad321f9b4db07c43681a5d6d8e74c2e79f18708f2d924a77a",
+          "source_file": "art/blessing_acolyte_hit_source.png",
+          "source_sha256": "63d58144edd6d481d7f48c0f3bc7f91643542b1476a26798fc347008a37accb7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        35,
+        96
+      ],
+      "source_to_logical_scale": 0.07476635514018691,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "angelic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -22,
+        -95,
+        44,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -103
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          17,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mantled_herald",
+      "name": "Mantled Herald",
+      "biome": "ashen_cathedral",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_mantled_herald_normal.png",
+          "size_px": [
+            131,
+            87
+          ],
+          "anchor_px": [
+            65,
+            98
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            137,
+            91
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            101
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "90dfac1f1cd4216d53ccb15c70d3c4db007179bfdbb97cf004e218c6c6dff827",
+          "source_file": "art/mantled_herald_normal_source.png",
+          "source_sha256": "3485804ad98009b9e87537ff6bf0a2763d071c8d4e9a0122ff9c3b00b789fabb",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_mantled_herald_hit.png",
+          "size_px": [
+            125,
+            85
+          ],
+          "anchor_px": [
+            61,
+            97
+          ],
+          "crop_origin_px": [
+            7,
+            4
+          ],
+          "logical_canvas_px": [
+            137,
+            91
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            101
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cccc24a84b4b2fb88ea53c11c870ba553f75a9b5d779f26c1c3ac3d9390602c0",
+          "source_file": "art/mantled_herald_hit_source.png",
+          "source_sha256": "1607d70654cd8740bacfe8df56a1eb87a1fff704b5250c06ba41f1680c3f0264",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        68,
+        101
+      ],
+      "source_to_logical_scale": 0.08915906788247213,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -65,
+        -98,
+        66,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          34,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "hollow_deacon",
+      "name": "Hollow Deacon",
+      "biome": "ashen_cathedral",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_hollow_deacon_normal.png",
+          "size_px": [
+            87,
+            96
+          ],
+          "anchor_px": [
+            43,
+            107
+          ],
+          "crop_origin_px": [
+            1,
+            1
+          ],
+          "logical_canvas_px": [
+            90,
+            99
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            44,
+            108
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9bf613fe637262c09b606c7378619462d8ecc97a5f41b947784f1ed1e48bbd5c",
+          "source_file": "art/hollow_deacon_normal_source.png",
+          "source_sha256": "8864ca7ee4b6f517dae80af08e3736ff22cb2e78d03d11444c388f2d1de82bf5",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t2_hollow_deacon_hit.png",
+          "size_px": [
+            70,
+            95
+          ],
+          "anchor_px": [
+            28,
+            107
+          ],
+          "crop_origin_px": [
+            16,
+            1
+          ],
+          "logical_canvas_px": [
+            90,
+            99
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            44,
+            108
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "932c2dd5f88c102a52d7dd95a3625e21292fc2f33ae82e59c5f891063d10e1ce",
+          "source_file": "art/hollow_deacon_hit_source.png",
+          "source_sha256": "c7588d78424f2acc7cb1bdb17038a670f23f5bb78aa21a2722d9b3dfa9e325c3",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        44,
+        108
+      ],
+      "source_to_logical_scale": 0.07511737089201878,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -43,
+        -107,
+        44,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -115
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "witness_confessor",
+      "name": "Witness Confessor",
+      "biome": "ashen_cathedral",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_witness_confessor_normal.png",
+          "size_px": [
+            150,
+            144
+          ],
+          "anchor_px": [
+            30,
+            143
+          ],
+          "crop_origin_px": [
+            6,
+            2
+          ],
+          "logical_canvas_px": [
+            161,
+            147
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            36,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "62fde0074e85de84fd84ad77062d3feb625989e1d52acb9718802399d1bb616a",
+          "source_file": "art/witness_confessor_normal_source.png",
+          "source_sha256": "aa3036a58c781321d1a10556bb0ec756d4d5e21c29a5cfa545bd116b478e6679",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_witness_confessor_hit.png",
+          "size_px": [
+            149,
+            134
+          ],
+          "anchor_px": [
+            30,
+            133
+          ],
+          "crop_origin_px": [
+            6,
+            2
+          ],
+          "logical_canvas_px": [
+            161,
+            147
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            36,
+            135
+          ],
+          "baseline_registration_px": 10,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cc990c9c2b798bf27f69b6f111f8219192b5b8fdbd71f464ca890a4deba6c7ef",
+          "source_file": "art/witness_confessor_hit_source.png",
+          "source_sha256": "1da47e648fe9895fdc6a1a9358ef7ac08f153df2d6a64c633d993e03e94c935b",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        36,
+        145
+      ],
+      "source_to_logical_scale": 0.12265758091993186,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -30,
+        -143,
+        120,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          39,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "processional_knot",
+      "name": "Processional Knot",
+      "biome": "ashen_cathedral",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_processional_knot_normal.png",
+          "size_px": [
+            198,
+            135
+          ],
+          "anchor_px": [
+            87,
+            134
+          ],
+          "crop_origin_px": [
+            9,
+            3
+          ],
+          "logical_canvas_px": [
+            210,
+            140
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            137
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a2f7bff38d70204fcd291a6c8a87cc6c92d7f8b3399271df5f9f0fce36043db4",
+          "source_file": "art/processional_knot_normal_source.png",
+          "source_sha256": "b953e7967d056b69f34016c9911898da86c454afa517af9547229d6dbd5f6f85",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t3_processional_knot_hit.png",
+          "size_px": [
+            198,
+            134
+          ],
+          "anchor_px": [
+            88,
+            133
+          ],
+          "crop_origin_px": [
+            8,
+            3
+          ],
+          "logical_canvas_px": [
+            210,
+            140
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            136
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "11376bd97c05879b96ba0f806a0f3f67276d62d82e964153c72e16a93aaa6021",
+          "source_file": "art/processional_knot_hit_source.png",
+          "source_sha256": "60f3719a9178cfafb7b81895de81dda63fcee0f85a5ebb46aea854c4c80d3210",
+          "removed_isolated_pixels": 2
+        }
+      },
+      "reference_ground_px": [
+        96,
+        137
+      ],
+      "source_to_logical_scale": 0.13695871097683787,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -88,
+        -134,
+        111,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -142
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -74
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          51,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "chalice_keeper",
+      "name": "Chalice Keeper",
+      "biome": "ashen_cathedral",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_chalice_keeper_normal.png",
+          "size_px": [
+            107,
+            143
+          ],
+          "anchor_px": [
+            48,
+            142
+          ],
+          "crop_origin_px": [
+            14,
+            1
+          ],
+          "logical_canvas_px": [
+            136,
+            148
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            62,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7924898ccab2f9f933d2e1a744ec2e9352dea30e33b564d072f18da141ba9991",
+          "source_file": "art/chalice_keeper_normal_source.png",
+          "source_sha256": "0ab629e2d2f4079ba27f6c85838fd8d4ea34b4dacc284d7c16d59386b61c7647",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t3_chalice_keeper_hit.png",
+          "size_px": [
+            104,
+            144
+          ],
+          "anchor_px": [
+            45,
+            143
+          ],
+          "crop_origin_px": [
+            17,
+            1
+          ],
+          "logical_canvas_px": [
+            136,
+            148
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            62,
+            144
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1a7b6e174a523a5987cffdfb18c99e17992303191c4f5bb698d4721a8a379feb",
+          "source_file": "art/chalice_keeper_hit_source.png",
+          "source_sha256": "dbf74de67fe3be192ba46edd9667e9cb2405e5d302fc76d7204bbdcd6bc3bb6c",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        62,
+        143
+      ],
+      "source_to_logical_scale": 0.11311861743912019,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -48,
+        -143,
+        59,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          28,
+          11
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "unfurling_seraph",
+      "name": "Unfurling Seraph",
+      "biome": "ashen_cathedral",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_unfurling_seraph_normal.png",
+          "size_px": [
+            173,
+            143
+          ],
+          "anchor_px": [
+            86,
+            161
+          ],
+          "crop_origin_px": [
+            2,
+            2
+          ],
+          "logical_canvas_px": [
+            177,
+            148
+          ],
+          "source_canvas_px": [
+            1374,
+            1145
+          ],
+          "ground_in_logical_canvas_px": [
+            88,
+            163
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6c4d8a25cdd81f3d2ed876d54a0e23add8923c48dedb917908fda2d55db0b4b0",
+          "source_file": "art/unfurling_seraph_normal_source.png",
+          "source_sha256": "047c451ca99dd264ad937a43e61c72d26069944043cfcf85a1ee52d70200bc3d",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_unfurling_seraph_hit.png",
+          "size_px": [
+            174,
+            145
+          ],
+          "anchor_px": [
+            86,
+            162
+          ],
+          "crop_origin_px": [
+            2,
+            1
+          ],
+          "logical_canvas_px": [
+            177,
+            148
+          ],
+          "source_canvas_px": [
+            1374,
+            1145
+          ],
+          "ground_in_logical_canvas_px": [
+            88,
+            163
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "55e45c9958d957b5666b56179adad62743645f4e01f371be6bb97dec39381380",
+          "source_file": "art/unfurling_seraph_hit_source.png",
+          "source_sha256": "f0d2fb73e762040eb7dee1093ee56802cf05ca8a3627d3b1de465071205e15e5",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        88,
+        163
+      ],
+      "source_to_logical_scale": 0.12891674127126232,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 19,
+      "stable_visual_bounds_from_ground_px": [
+        -86,
+        -162,
+        88,
+        -17
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -170
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          45,
+          17
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "inverted_saint",
+      "name": "Inverted Saint",
+      "biome": "ashen_cathedral",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_inverted_saint_normal.png",
+          "size_px": [
+            135,
+            143
+          ],
+          "anchor_px": [
+            67,
+            161
+          ],
+          "crop_origin_px": [
+            1,
+            1
+          ],
+          "logical_canvas_px": [
+            137,
+            146
+          ],
+          "source_canvas_px": [
+            1216,
+            1293
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            162
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "edbf21cfacea21f33e1bf9f0b8be019cecc5aef17d4073d4f60f5f49cb617b3c",
+          "source_file": "art/inverted_saint_normal_source.png",
+          "source_sha256": "b361fcbc293863625164257763c1a91d746f870311a797a7fed478f5ca19451e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_inverted_saint_hit.png",
+          "size_px": [
+            134,
+            140
+          ],
+          "anchor_px": [
+            66,
+            161
+          ],
+          "crop_origin_px": [
+            2,
+            1
+          ],
+          "logical_canvas_px": [
+            137,
+            146
+          ],
+          "source_canvas_px": [
+            1216,
+            1294
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            162
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "fdf94804ba272f10373c169c1f81e5d6d542e671fcdda92c493336fcba5d694b",
+          "source_file": "art/inverted_saint_hit_source.png",
+          "source_sha256": "484241f823309529074b32d0435cdbd49d67a6c1ea1fcfa3e44776e2f83e00dd",
+          "removed_isolated_pixels": 5
+        }
+      },
+      "reference_ground_px": [
+        68,
+        162
+      ],
+      "source_to_logical_scale": 0.1130298273155416,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 19,
+      "stable_visual_bounds_from_ground_px": [
+        -67,
+        -161,
+        68,
+        -18
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -169
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          35,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "choir_vessel",
+      "name": "Choir Vessel",
+      "biome": "ashen_cathedral",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_choir_vessel_normal.png",
+          "size_px": [
+            204,
+            136
+          ],
+          "anchor_px": [
+            101,
+            153
+          ],
+          "crop_origin_px": [
+            1,
+            1
+          ],
+          "logical_canvas_px": [
+            206,
+            138
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            102,
+            154
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "01ee57e5f22624016046563c648d11e47f18d2825d9d3aaa07ddfdd0a09ddec7",
+          "source_file": "art/choir_vessel_normal_source.png",
+          "source_sha256": "45e08959931e7895e8fddb8c3944dcc5160aa92dd2c442a2c2a327c90cd39729",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_choir_vessel_hit.png",
+          "size_px": [
+            195,
+            133
+          ],
+          "anchor_px": [
+            94,
+            151
+          ],
+          "crop_origin_px": [
+            8,
+            3
+          ],
+          "logical_canvas_px": [
+            206,
+            138
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            102,
+            154
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "79589e1c8dfe3162e0d878471c57efb842065e973817cbc6268daa94ee317c78",
+          "source_file": "art/choir_vessel_hit_source.png",
+          "source_sha256": "2efde5a00679ed82b748a4b7041604a277c805f49e2f187f78aafca735e46e18",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        102,
+        154
+      ],
+      "source_to_logical_scale": 0.13438735177865613,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 18,
+      "stable_visual_bounds_from_ground_px": [
+        -101,
+        -153,
+        103,
+        -17
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -161
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          53,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "many_eyed_prelate",
+      "name": "Many Eyed Prelate",
+      "biome": "ashen_cathedral",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_many_eyed_prelate_normal.png",
+          "size_px": [
+            224,
+            199
+          ],
+          "anchor_px": [
+            152,
+            198
+          ],
+          "crop_origin_px": [
+            2,
+            2
+          ],
+          "logical_canvas_px": [
+            229,
+            209
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            154,
+            200
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8eb8b93d4324b19d741519a31b1a4ab33aa1570823e65d2f1c616db3f07aaa33",
+          "source_file": "art/many_eyed_prelate_normal_source.png",
+          "source_sha256": "29fbc7499c54b11030e5669a6e3bb1614563ac776fe8fd66d6570b04c17e56fe",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_many_eyed_prelate_hit.png",
+          "size_px": [
+            223,
+            198
+          ],
+          "anchor_px": [
+            151,
+            197
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            229,
+            209
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            154,
+            200
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7f2829a2603b7428c3af4562f7a7360db26c1aa8cf22f4fe4187b808759b03a7",
+          "source_file": "art/many_eyed_prelate_hit_source.png",
+          "source_sha256": "90ae5ec82a0c628adeea803360c2f38d0428bb16fdc766560fcfac0db0dde180",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        154,
+        200
+      ],
+      "source_to_logical_scale": 0.17467248908296942,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -152,
+        -198,
+        72,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -206
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -109
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          58,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mourning_confluence",
+      "name": "Mourning Confluence",
+      "biome": "ashen_cathedral",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_mourning_confluence_normal.png",
+          "size_px": [
+            274,
+            190
+          ],
+          "anchor_px": [
+            128,
+            189
+          ],
+          "crop_origin_px": [
+            2,
+            4
+          ],
+          "logical_canvas_px": [
+            278,
+            196
+          ],
+          "source_canvas_px": [
+            1492,
+            1054
+          ],
+          "ground_in_logical_canvas_px": [
+            130,
+            193
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "487917c092fee2f691d2fc910cf37f6672121886e4be32ad91861315e19e3d48",
+          "source_file": "art/mourning_confluence_normal_source.png",
+          "source_sha256": "bbf15238f6d480012aa351dfe4e31ea4abfff3883adc64496a89f3a4a4c21215",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_mourning_confluence_hit.png",
+          "size_px": [
+            272,
+            191
+          ],
+          "anchor_px": [
+            127,
+            190
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            278,
+            196
+          ],
+          "source_canvas_px": [
+            1492,
+            1054
+          ],
+          "ground_in_logical_canvas_px": [
+            130,
+            193
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dda8219065821798fc8731d04cc0952ea6ef7e0fc9b729eb5e42547a65ebbbba",
+          "source_file": "art/mourning_confluence_hit_source.png",
+          "source_sha256": "834726b7aa73867ce00e7c6f8c46efe4a892fc7ef56dfc68f620cdf2fb8c4f03",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        130,
+        193
+      ],
+      "source_to_logical_scale": 0.18604651162790697,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -128,
+        -190,
+        146,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -198
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -105
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          71,
+          27
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "communion_host",
+      "name": "Communion Host",
+      "biome": "ashen_cathedral",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_communion_host_normal.png",
+          "size_px": [
+            181,
+            199
+          ],
+          "anchor_px": [
+            76,
+            198
+          ],
+          "crop_origin_px": [
+            20,
+            1
+          ],
+          "logical_canvas_px": [
+            220,
+            201
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            199
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "02e8e8b381727e377a0746e5f669b0b209424e8aaa8f1c476f3b92b8e76a6bb1",
+          "source_file": "art/communion_host_normal_source.png",
+          "source_sha256": "d392581f5774c71bc5a7f037e15ac8e8fbb581ed520a49fd34c1da9656f8c72e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_communion_host_hit.png",
+          "size_px": [
+            186,
+            189
+          ],
+          "anchor_px": [
+            76,
+            188
+          ],
+          "crop_origin_px": [
+            20,
+            6
+          ],
+          "logical_canvas_px": [
+            220,
+            201
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            194
+          ],
+          "baseline_registration_px": 5,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b65bba5dec6836915f7a223857e93146b0a3545c6c1f0407d2456fa5f59dd757",
+          "source_file": "art/communion_host_hit_source.png",
+          "source_sha256": "06dd2bf3af1d4d187a4dd2c03d3ef385888004fe1f18cfbbbdfa7941bbae60a4",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        96,
+        199
+      ],
+      "source_to_logical_scale": 0.16792611251049538,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -76,
+        -198,
+        110,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -206
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -109
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          47,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "eclipsed_seraph",
+      "name": "Eclipsed Seraph",
+      "biome": "ashen_cathedral",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_eclipsed_seraph_normal.png",
+          "size_px": [
+            184,
+            206
+          ],
+          "anchor_px": [
+            91,
+            232
+          ],
+          "crop_origin_px": [
+            5,
+            5
+          ],
+          "logical_canvas_px": [
+            194,
+            212
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            237
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5ba1809c782d5b730031fec0a016c1603fd178e69e05773392f768eebcbb15f3",
+          "source_file": "art/eclipsed_seraph_normal_source.png",
+          "source_sha256": "4a473581c54a0fcb2f0fa361ad7695d186fb20b0f0a34c8dbf56a345fdc68563",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t4_eclipsed_seraph_hit.png",
+          "size_px": [
+            180,
+            203
+          ],
+          "anchor_px": [
+            89,
+            232
+          ],
+          "crop_origin_px": [
+            7,
+            5
+          ],
+          "logical_canvas_px": [
+            194,
+            212
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            237
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f19a04f6c74baaa16ef8d8f01cb3d0a5030c984d29a5b5aa77d1799f9b237b6b",
+          "source_file": "art/eclipsed_seraph_hit_source.png",
+          "source_sha256": "c654e8f587faae99b08eb6a0f2aac71091fa8f500e899c6ade503e55cda6b49d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        96,
+        237
+      ],
+      "source_to_logical_scale": 0.16161616161616163,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 27,
+      "stable_visual_bounds_from_ground_px": [
+        -91,
+        -232,
+        93,
+        -26
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -240
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -113
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          48,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "descending_revelation",
+      "name": "Descending Revelation",
+      "biome": "ashen_cathedral",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_descending_revelation_normal.png",
+          "size_px": [
+            225,
+            197
+          ],
+          "anchor_px": [
+            112,
+            222
+          ],
+          "crop_origin_px": [
+            1,
+            2
+          ],
+          "logical_canvas_px": [
+            227,
+            207
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            113,
+            224
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c7e179e93235c9680609b84b83119b498f05aaec0f483d7bfc2fcf09c206a0dd",
+          "source_file": "art/descending_revelation_normal_source.png",
+          "source_sha256": "ffde659311d2e5f57cfd5980b84150f149325ed4629531857bb5c8511558ccbf",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t4_descending_revelation_hit.png",
+          "size_px": [
+            221,
+            187
+          ],
+          "anchor_px": [
+            110,
+            221
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            227,
+            207
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            113,
+            224
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c22ad1500ad2cb7bbd7c81aec0a92e8c4cfc2276bcebb51e56b508d4ce0fdb93",
+          "source_file": "art/descending_revelation_hit_source.png",
+          "source_sha256": "5465159c5a76219068e6440efce68900582de1e8afc28fba3f1e58b623420977",
+          "removed_isolated_pixels": 6
+        }
+      },
+      "reference_ground_px": [
+        113,
+        224
+      ],
+      "source_to_logical_scale": 0.17271157167530224,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 26,
+      "stable_visual_bounds_from_ground_px": [
+        -112,
+        -222,
+        113,
+        -25
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -230
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -108
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          58,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "canticle_devourer",
+      "name": "Canticle Devourer",
+      "biome": "ashen_cathedral",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_canticle_devourer_normal.png",
+          "size_px": [
+            293,
+            190
+          ],
+          "anchor_px": [
+            111,
+            189
+          ],
+          "crop_origin_px": [
+            4,
+            5
+          ],
+          "logical_canvas_px": [
+            301,
+            200
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            115,
+            194
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ecd36650ca86c712964f9fc2aa50f5864f5e20bfd30ac54ad8e921420c3762fd",
+          "source_file": "art/canticle_devourer_normal_source.png",
+          "source_sha256": "0ae8d55c10fae8e12c245949d8d869f46ee45b26df2f77e6f62583268b1950d3",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_canticle_devourer_hit.png",
+          "size_px": [
+            275,
+            191
+          ],
+          "anchor_px": [
+            94,
+            190
+          ],
+          "crop_origin_px": [
+            21,
+            4
+          ],
+          "logical_canvas_px": [
+            301,
+            200
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            115,
+            194
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "116868593e0a060dc772405e140c8dfb4f6b052ee73d73ae514cf54fed45b17a",
+          "source_file": "art/canticle_devourer_hit_source.png",
+          "source_sha256": "e7b32691cf25700aeb985659b787e7df12f2e29e04af394d74dc65e65d44f03a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        115,
+        194
+      ],
+      "source_to_logical_scale": 0.19571865443425077,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "angelic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -111,
+        -190,
+        182,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -198
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -105
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          76,
+          29
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "first_witness",
+      "name": "First Witness",
+      "biome": "ashen_cathedral",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_first_witness_normal.png",
+          "size_px": [
+            358,
+            301
+          ],
+          "anchor_px": [
+            214,
+            300
+          ],
+          "crop_origin_px": [
+            7,
+            4
+          ],
+          "logical_canvas_px": [
+            371,
+            309
+          ],
+          "source_canvas_px": [
+            1374,
+            1145
+          ],
+          "ground_in_logical_canvas_px": [
+            221,
+            304
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2d1df2fb20d6070175667f7c421ca60a1bf6fda46c1c9929394962d177545437",
+          "source_file": "art/first_witness_normal_source.png",
+          "source_sha256": "3624fbf2da420be2b0ebba4683c9a47919c59d4bca5a3302ad4dbaae8af78fd0",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t5_first_witness_hit.png",
+          "size_px": [
+            350,
+            302
+          ],
+          "anchor_px": [
+            206,
+            301
+          ],
+          "crop_origin_px": [
+            15,
+            3
+          ],
+          "logical_canvas_px": [
+            371,
+            309
+          ],
+          "source_canvas_px": [
+            1374,
+            1145
+          ],
+          "ground_in_logical_canvas_px": [
+            221,
+            304
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a46b4d0b55b6e7174f0d02d23a64e1a74336180337ca7c7ce3a4bd6ce2629f21",
+          "source_file": "art/first_witness_hit_source.png",
+          "source_sha256": "9073ec0d8418075c11a4a24532f6298b97c319eb36da01832147fcece92dcc98",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        221,
+        304
+      ],
+      "source_to_logical_scale": 0.2702222222222222,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -214,
+        -301,
+        144,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -309
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -166
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          93,
+          36
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "endless_procession",
+      "name": "Endless Procession",
+      "biome": "ashen_cathedral",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_endless_procession_normal.png",
+          "size_px": [
+            571,
+            286
+          ],
+          "anchor_px": [
+            114,
+            285
+          ],
+          "crop_origin_px": [
+            7,
+            5
+          ],
+          "logical_canvas_px": [
+            585,
+            292
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            121,
+            290
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "899542584fb560c525569b4bc9e2348d56401b637ce4876cebf20c7cf551f7e1",
+          "source_file": "art/endless_procession_normal_source.png",
+          "source_sha256": "c71d7fc612472b479a0b2229d428f80aa480a0130acb65753e6bd4dd1636859d",
+          "removed_isolated_pixels": 6
+        },
+        "hit": {
+          "path": "assets/t5_endless_procession_hit.png",
+          "size_px": [
+            562,
+            268
+          ],
+          "anchor_px": [
+            104,
+            267
+          ],
+          "crop_origin_px": [
+            17,
+            6
+          ],
+          "logical_canvas_px": [
+            585,
+            292
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            121,
+            273
+          ],
+          "baseline_registration_px": 17,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d704076c239b1caa68ecc0bbe6a90d11b91ed60671a7ee2e4c63cb0dfafeae38",
+          "source_file": "art/endless_procession_hit_source.png",
+          "source_sha256": "e182d7cbaef3410ed42e75c3bb01dc9a99f9ebdb70327b096508b4ec576f9e10",
+          "removed_isolated_pixels": 5
+        }
+      },
+      "reference_ground_px": [
+        121,
+        290
+      ],
+      "source_to_logical_scale": 0.3295194508009153,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -114,
+        -285,
+        458,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -293
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -157
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          148,
+          57
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "last_communion",
+      "name": "Last Communion",
+      "biome": "ashen_cathedral",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_last_communion_normal.png",
+          "size_px": [
+            333,
+            304
+          ],
+          "anchor_px": [
+            122,
+            303
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            341,
+            312
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            126,
+            307
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "10b15cb443848539441e5790ec44311e34d2b4d871ca106b0303136128084f9d",
+          "source_file": "art/last_communion_normal_source.png",
+          "source_sha256": "8dd3bf05faf19cf7e0d7f8245c9ca0dde37ae0cf78de6306b41b03acaf333a5e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_last_communion_hit.png",
+          "size_px": [
+            332,
+            304
+          ],
+          "anchor_px": [
+            122,
+            303
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            341,
+            312
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            126,
+            306
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a378c38197bcf2e8101126cb6e4bed5286dd954f63f5909f7fe1da00cc73f180",
+          "source_file": "art/last_communion_hit_source.png",
+          "source_sha256": "72105376ce3284877e911a07d49b3c2d481a1237641c77d9bf7ec10840913575",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        126,
+        307
+      ],
+      "source_to_logical_scale": 0.25982905982905985,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "ritual",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -122,
+        -303,
+        211,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          87,
+          33
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "star_of_absolution",
+      "name": "Star Of Absolution",
+      "biome": "ashen_cathedral",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_star_of_absolution_normal.png",
+          "size_px": [
+            276,
+            303
+          ],
+          "anchor_px": [
+            155,
+            302
+          ],
+          "crop_origin_px": [
+            27,
+            2
+          ],
+          "logical_canvas_px": [
+            336,
+            307
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            182,
+            304
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "27214a313cb42f95043b4d84c31188d8d8a607d9469e13e45d8c9734ea7810f6",
+          "source_file": "art/star_of_absolution_normal_source.png",
+          "source_sha256": "e59ff6023d7d391a7859c5bb2ab29b2a345e3f93272c43d9df82ff9c1c90ac62",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_star_of_absolution_hit.png",
+          "size_px": [
+            255,
+            295
+          ],
+          "anchor_px": [
+            133,
+            294
+          ],
+          "crop_origin_px": [
+            49,
+            2
+          ],
+          "logical_canvas_px": [
+            336,
+            307
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            182,
+            296
+          ],
+          "baseline_registration_px": 8,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "25fbef66beb4680268ada5156acf8fd6327ec4ac948da23edf7268bdb616418a",
+          "source_file": "art/star_of_absolution_hit_source.png",
+          "source_sha256": "f8c74134a38919f2b34618617fb482385d89a0098e9683756fd329484e9b1e68",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        182,
+        304
+      ],
+      "source_to_logical_scale": 0.2561078348778433,
+      "facing": "oblique",
+      "family": "witness",
+      "strain": "angelic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -155,
+        -302,
+        122,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -310
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          72,
+          28
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "unveiled_depth",
+      "name": "Unveiled Depth",
+      "biome": "ashen_cathedral",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_unveiled_depth_normal.png",
+          "size_px": [
+            445,
+            294
+          ],
+          "anchor_px": [
+            222,
+            331
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            451,
+            300
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            226,
+            335
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "44a7ce8df260f3449db92632c60efb06854364968a1c8272015481c23a7b9446",
+          "source_file": "art/unveiled_depth_normal_source.png",
+          "source_sha256": "ec72c6fbc8f9dcb251fccb48bad37bfd158007600c242beb3120bcf5caf18272",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_unveiled_depth_hit.png",
+          "size_px": [
+            434,
+            291
+          ],
+          "anchor_px": [
+            212,
+            331
+          ],
+          "crop_origin_px": [
+            14,
+            4
+          ],
+          "logical_canvas_px": [
+            451,
+            300
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            226,
+            335
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7670b48749967cb110b78497fb0f15450fe04af28c7823d304f61bdde755793c",
+          "source_file": "art/unveiled_depth_hit_source.png",
+          "source_sha256": "fde6953365fa14d81565256bb812db471637b0ddbf788cf9407235150d1e417f",
+          "removed_isolated_pixels": 4
+        }
+      },
+      "reference_ground_px": [
+        226,
+        335
+      ],
+      "source_to_logical_scale": 0.2933597621407334,
+      "facing": "oblique",
+      "family": "veil",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 38,
+      "stable_visual_bounds_from_ground_px": [
+        -222,
+        -331,
+        223,
+        -37
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -339
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -162
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          116,
+          44
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "choir_beyond",
+      "name": "Choir Beyond",
+      "biome": "ashen_cathedral",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_choir_beyond_normal.png",
+          "size_px": [
+            398,
+            304
+          ],
+          "anchor_px": [
+            199,
+            343
+          ],
+          "crop_origin_px": [
+            29,
+            3
+          ],
+          "logical_canvas_px": [
+            467,
+            311
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            228,
+            346
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1a197f6553753207092a70bb3e66814787a54b4c499effd0bc3b9c1941128908",
+          "source_file": "art/choir_beyond_normal_source.png",
+          "source_sha256": "5a4dc2a1698ded931443511fc1e6f0faa74bb4c57e14d17221f185c50bc6ca56",
+          "removed_isolated_pixels": 7
+        },
+        "hit": {
+          "path": "assets/t5_choir_beyond_hit.png",
+          "size_px": [
+            393,
+            299
+          ],
+          "anchor_px": [
+            189,
+            341
+          ],
+          "crop_origin_px": [
+            39,
+            5
+          ],
+          "logical_canvas_px": [
+            467,
+            311
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            228,
+            346
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c2a44ed08808f3ea54988bbe5e08e96cd278899870740abbbb87c3c1ed131d04",
+          "source_file": "art/choir_beyond_hit_source.png",
+          "source_sha256": "10811dd9205d60c9c4d094059e34567c739e439f898b4e0b25c6fafb5922dfd8",
+          "removed_isolated_pixels": 16
+        }
+      },
+      "reference_ground_px": [
+        228,
+        346
+      ],
+      "source_to_logical_scale": 0.304,
+      "facing": "oblique",
+      "family": "offering",
+      "strain": "angelic",
+      "presentation": "floating",
+      "hover_clearance_px": 40,
+      "stable_visual_bounds_from_ground_px": [
+        -199,
+        -343,
+        204,
+        -39
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -351
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          103,
+          40
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

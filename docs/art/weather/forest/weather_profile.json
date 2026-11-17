@@ -1,0 +1,90 @@
+{
+  "schema": "forest_weather/1",
+  "status": "proposed art and integration contract; not an engine API",
+  "biome": "forest",
+  "independent_of_workload": true,
+  "weather_seed": "stable world seed + stable island ID, separate from terrain and encounter RNG",
+  "schedule": {
+    "epoch_seconds": 900,
+    "transition_seconds": 45,
+    "weights": {
+      "calm": 0.6,
+      "mist": 0.25,
+      "light_rain": 0.15
+    },
+    "time": "persistent weather clock while app visible; do not burst-catch-up particles after suspension"
+  },
+  "states": {
+    "calm": {
+      "mist_strength": 0.08,
+      "rain_strength": 0,
+      "wetness_target": 0
+    },
+    "mist": {
+      "mist_strength": 1,
+      "rain_strength": 0,
+      "wetness_target": 0.025
+    },
+    "light_rain": {
+      "mist_strength": 0.55,
+      "rain_strength": 1,
+      "wetness_target": 0.35
+    }
+  },
+  "wetness": {
+    "rise_tau_seconds": 80,
+    "dry_tau_seconds": 240,
+    "max": 0.35,
+    "soil_darkening_max": 0.0525,
+    "stone_reflection_opacity_max": 0.112,
+    "moss_response": "darken gently; suppress splashes; no shiny coat",
+    "water_rings": "only existing water material; omitted in this dry forest preview"
+  },
+  "wind": {
+    "direction": "shared slow island-local wind vector",
+    "mist_amplitude_art_px": 8,
+    "mist_period_seconds": 48,
+    "foliage_tip_amplitude_art_px_max": 1.5,
+    "foliage_period_seconds": [
+      10,
+      16
+    ],
+    "foliage_motion": "optional vertex deformation with root pinning and stiffness mask; preview foliage is static"
+  },
+  "budgets": {
+    "reference_visible_top_area_px2": 220000,
+    "rain_streaks_per_reference_island": 64,
+    "foreground_fraction_max": 0.22,
+    "active_splashes_per_island_max": 8,
+    "mist_patches_per_island_max": 4,
+    "motes_per_island_max": 6,
+    "global_rain_streaks_max": 256,
+    "global_splashes_max": 32,
+    "global_mist_patches_max": 16,
+    "offscreen_emission": 0,
+    "screen_width_below_100px": "static tint/mist only, no precipitation or splashes"
+  },
+  "coverage": {
+    "local_mist_combined_alpha_cap": 0.12,
+    "foreground_mist_alpha_cap": 0.035,
+    "rain_opacity_far": 0.16,
+    "rain_opacity_near": 0.23,
+    "scene_atmosphere_integration": "share extinction budget with world veils; do not add alpha budgets independently",
+    "readable_regions": "exclude UI; attenuate over actor faces, labels, beacon core, resonance paths; use current actor bounds, including giant enemies"
+  },
+  "projection": "all receivers sampled in island ground coordinates, then existing shared projection; vertical rain uses world height, not squash of an entire sprite",
+  "blend": "premultiplied source-over in linear light; no additive rain; masks sampled as linear data",
+  "owner_fade": "apply once to final owner weather composite; zero at zero owner visibility",
+  "lighting": "keep idle emission and existing day/night lights; weather never multiplies the idle floor by activity",
+  "reduced_motion": "static mist and wet response only; disable moving rain, splashes, motes and sway; allow user to disable all weather",
+  "preview": {
+    "composition": "references/composition.json mature stage, unchanged scenery anchors",
+    "illumination": "fixed dusk approximation, same across all three states",
+    "work_activity": 0,
+    "frame_count_per_gif": 96,
+    "frames_per_second": 12,
+    "gif_seconds": 8,
+    "mist_period_seconds": 48,
+    "note": "Eight-second real-time excerpts; GIF restart resets mist phase. Still images show t=4 seconds and settled state wetness, not an instant transition. No water receiver or actor simulation is demonstrated."
+  }
+}

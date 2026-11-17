@@ -1,0 +1,63 @@
+{
+  "stage": {
+    "canonicalSize": [
+      640,
+      320
+    ],
+    "floorAnchor": [
+      320,
+      224
+    ],
+    "actorArea": [
+      200,
+      0,
+      240,
+      224
+    ],
+    "defaultSpriteDisplay": 224,
+    "maxSpriteDisplay": 256
+  },
+  "mini": {
+    "canonicalSize": [
+      96,
+      32
+    ],
+    "floorAnchor": [
+      48,
+      16
+    ],
+    "spriteDisplay": 48
+  },
+  "sprite": {
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "anchorPolicy": "Map source frame anchor to stage floorAnchor; do not trim frames independently",
+    "scaling": "nearest neighbor; preserve square aspect ratio",
+    "idle": "First frame when no true idle atlas is available; clearly a still fallback"
+  },
+  "light": {
+    "ellipse": [
+      320,
+      226,
+      80,
+      14
+    ],
+    "maxAlpha": 0.22,
+    "color": "character accent",
+    "animation": "none"
+  },
+  "shadow": {
+    "ellipse": [
+      320,
+      226,
+      52,
+      8
+    ],
+    "color": "#090912",
+    "alpha": 0.5
+  }
+}

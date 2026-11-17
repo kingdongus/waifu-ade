@@ -1,0 +1,365 @@
+[
+  {
+    "biome": "dreamscape",
+    "id": "cloudcap_mushrooms_young",
+    "h": 34,
+    "old_size": [
+      25,
+      34
+    ],
+    "old_anchor": [
+      13,
+      33
+    ],
+    "role": "growth",
+    "subject": "one grounded colony of broad cloud-shaped lavender mushroom caps on pale curved stems, solid matte forms not translucent fog. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one grounded colony of broad cloud-shaped lavender mushroom caps on pale curved stems, solid matte forms not translucent fog. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 34 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "cloudcap_mushrooms_developing",
+    "h": 69,
+    "old_size": [
+      67,
+      69
+    ],
+    "old_anchor": [
+      28,
+      68
+    ],
+    "role": "growth",
+    "subject": "one grounded colony of broad cloud-shaped lavender mushroom caps on pale curved stems, solid matte forms not translucent fog. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one grounded colony of broad cloud-shaped lavender mushroom caps on pale curved stems, solid matte forms not translucent fog. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 69 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "cloudcap_mushrooms_mature",
+    "h": 112,
+    "old_size": [
+      123,
+      112
+    ],
+    "old_anchor": [
+      60,
+      111
+    ],
+    "role": "principal",
+    "subject": "one grounded colony of broad cloud-shaped lavender mushroom caps on pale curved stems, solid matte forms not translucent fog. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one grounded colony of broad cloud-shaped lavender mushroom caps on pale curved stems, solid matte forms not translucent fog. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 112 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "prism_bloom_young",
+    "h": 24,
+    "old_size": [
+      18,
+      24
+    ],
+    "old_anchor": [
+      8,
+      23
+    ],
+    "role": "growth",
+    "subject": "one rooted faceted lavender prism flower with broad folded petals and muted ivory edges. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted faceted lavender prism flower with broad folded petals and muted ivory edges. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 24 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "prism_bloom_developing",
+    "h": 50,
+    "old_size": [
+      33,
+      50
+    ],
+    "old_anchor": [
+      14,
+      49
+    ],
+    "role": "growth",
+    "subject": "one rooted faceted lavender prism flower with broad folded petals and muted ivory edges. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted faceted lavender prism flower with broad folded petals and muted ivory edges. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 50 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "prism_bloom_mature",
+    "h": 80,
+    "old_size": [
+      81,
+      80
+    ],
+    "old_anchor": [
+      32,
+      79
+    ],
+    "role": "principal",
+    "subject": "one rooted faceted lavender prism flower with broad folded petals and muted ivory edges. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted faceted lavender prism flower with broad folded petals and muted ivory edges. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 80 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "dream_bell_flower",
+    "h": 64,
+    "old_size": [
+      54,
+      64
+    ],
+    "old_anchor": [
+      22,
+      63
+    ],
+    "role": "accent",
+    "subject": "one rooted dream bell flower with folded lavender petals and a tiny pale pink center, no floating satellites",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted dream bell flower with folded lavender petals and a tiny pale pink center, no floating satellites\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 64 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "dream_seeds",
+    "h": 32,
+    "old_size": [
+      27,
+      32
+    ],
+    "old_anchor": [
+      12,
+      31
+    ],
+    "role": "ground",
+    "subject": "one small rooted cluster of three matte lavender seed shapes, no orbiting pieces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one small rooted cluster of three matte lavender seed shapes, no orbiting pieces\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 32 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "crystal_leaves",
+    "h": 48,
+    "old_size": [
+      48,
+      48
+    ],
+    "old_anchor": [
+      21,
+      47
+    ],
+    "role": "ground",
+    "subject": "one rooted sprig of broad folded pale lavender crystal leaves",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted sprig of broad folded pale lavender crystal leaves\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "moonlit_grass",
+    "h": 40,
+    "old_size": [
+      41,
+      40
+    ],
+    "old_anchor": [
+      19,
+      39
+    ],
+    "role": "ground",
+    "subject": "one short pale lavender grass tuft with a few bent ivory tips",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one short pale lavender grass tuft with a few bent ivory tips\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 40 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "dreamscape",
+    "id": "mirror_lotus",
+    "h": 56,
+    "old_size": [
+      66,
+      56
+    ],
+    "old_anchor": [
+      31,
+      55
+    ],
+    "role": "structure",
+    "subject": "one low rooted lotus of broad reflective-looking but matte silver-lavender petals, no water disk",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "package": "dreamscape_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one low rooted lotus of broad reflective-looking but matte silver-lavender petals, no water disk\nReadability overhaul for dreamscape in an ancient ruined magical island RPG. Native intended height 56 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #27283F, #53536F, #807D9D, #A8A4BB, #D2C9CE, #AD8BB0, #718D9D, #C6B9A2, #D5A7F5, #C6C4DB, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  }
+]

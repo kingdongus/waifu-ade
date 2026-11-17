@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_cogwood_tree.png",
+      "new_asset_id": "cogwood_tree_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_brass_sunflower.png",
+      "new_asset_id": "brass_sunflower_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_gearing_bush.png",
+      "new_asset_id": "gear_thicket",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_spring_mushrooms.png",
+      "new_asset_id": "coiled_springs",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_pendulum_vines.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "06_copper_fans.png",
+      "new_asset_id": "copper_fans",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_clockwork_maw.png",
+      "new_asset_id": "gear_thicket",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_verdigris_roots.png",
+      "new_asset_id": "verdigris_root_mat",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_spiral_springs.png",
+      "new_asset_id": "coiled_springs",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_lantern_sprigs.png",
+      "new_asset_id": "lantern_sprigs",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_clockwork_fern.png",
+      "new_asset_id": "copper_fans",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_brass_buds.png",
+      "new_asset_id": "brass_sunflower_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_clock_blooms.png",
+      "new_asset_id": "brass_sunflower_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_mechanical_spores.png",
+      "new_asset_id": "verdigris_root_mat",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_cogshell_shrub.png",
+      "new_asset_id": "gear_thicket",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_brass_lantern_plant.png",
+      "new_asset_id": "brass_lantern_plant",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_dome_mushrooms.png",
+      "new_asset_id": "coiled_springs",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_cogwood_stump.png",
+      "new_asset_id": "cogwood_stump",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_gear_thicket.png",
+      "new_asset_id": "gear_thicket",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_copper_funnels.png",
+      "new_asset_id": "copper_fans",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

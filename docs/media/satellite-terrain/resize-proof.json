@@ -1,0 +1,13 @@
+{
+  "scenario": "8\u21921\u21928\u21921\u21928\u21921 companions; reversal during shrink",
+  "frames": 178,
+  "origin_variants": 1,
+  "max_unsupported_distance": 0.0,
+  "max_pending": 1,
+  "generated": 149,
+  "settled": true,
+  "radius_range": [
+    330.432387589396,
+    424.70822615918473
+  ]
+}

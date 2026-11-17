@@ -1,0 +1,45 @@
+{
+  "biome": "cave",
+  "units": "native reference world art pixels before camera scale",
+  "chains": {
+    "pale_cave_fungi": [
+      "pale_cave_fungi_young",
+      "pale_cave_fungi_developing",
+      "pale_cave_fungi_mature"
+    ],
+    "azure_cave_fungi": [
+      "azure_cave_fungi_young",
+      "azure_cave_fungi_developing",
+      "azure_cave_fungi_mature"
+    ]
+  },
+  "ordinary_growth": "inherit existing authoritative extent, thresholds, dwell, hysteresis and persistent family IDs from prior ecology profile",
+  "landmarks": {
+    "assets": [
+      "landmark_karst_organ",
+      "landmark_root_tunnel",
+      "landmark_split_flowstone"
+    ],
+    "max_per_island": 1,
+    "eligible_probability_probe": 0.35,
+    "promote_extent_probe": 0.85,
+    "demote_extent_probe": 0.78,
+    "dwell_seconds": 5,
+    "fade_seconds": 0.6,
+    "stable_choice_and_anchor": true,
+    "support_loss_overrides_dwell": true,
+    "rule": "ancient feature revealed by supported extent; never an extra plant growth stage"
+  },
+  "clearance": {
+    "route_width": "max(existing rule, 2 * largest authoritative actor ground radius + 8)",
+    "core": "retain existing encounter and interaction clearance",
+    "projected_crown": "protect actor torso/head readability and labels; height is not ground radius",
+    "open_glade_fraction_probe": 0.5
+  },
+  "scaling": {
+    "native_scale": 1,
+    "random_scaling": false,
+    "calibration": "compare once to live largest actors; 96px/160px rulers are probes, not measured character sizes"
+  },
+  "emitters": "use emission_manifest.json; retain old idle budgets and sources; no new light per repeated prop"
+}

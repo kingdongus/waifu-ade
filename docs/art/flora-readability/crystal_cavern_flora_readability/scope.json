@@ -1,0 +1,45 @@
+{
+  "biome": "crystal_cavern",
+  "revised": [
+    "cyan_crystal_tree_young",
+    "cyan_crystal_tree_developing",
+    "cyan_crystal_tree_mature",
+    "pink_crystal_tree_young",
+    "pink_crystal_tree_developing",
+    "pink_crystal_tree_mature",
+    "glowbells",
+    "crystal_fossil_fern",
+    "mineral_shrub"
+  ],
+  "retained": [
+    {
+      "id": "landmark_fractured_crystal_organ",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_geode_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_fallen_prism",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "glittering_geode",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "shard_bed",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "host_stone_boulders",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "loose_splinters",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

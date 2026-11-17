@@ -1,0 +1,65 @@
+{
+  "id": "crypt_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A subsided funerary ground of dark grave soil and broken stone lanes, with pale life gathering in sheltered seams.",
+  "shape": "low elongated burial shelves with irregular subsidence bays and a broad central stone-soil spine",
+  "underside": "dark earth above fractured funerary stone courses with uneven recessed ledges",
+  "palette_targets": [
+    "#171D28",
+    "#303643",
+    "#53575C",
+    "#7B817A",
+    "#A9B3A3",
+    "#504451",
+    "#6D5A75",
+    "#608C8C"
+  ],
+  "feature_sequence": [
+    "Place two or three broken burial bands on a persistent oblique axis; leave generous irregular soil connectors, not regular tomb rows.",
+    "Reserve the central spine and encounters, then place bounded subsidence hollows in peripheral bands.",
+    "Assign lichen to shaded stone and spectral undergrowth to sheltered soil; fine grave textures remain quiet."
+  ],
+  "navigation_policy": "Filled subsidence is walkable shaded ground. Any open burial void must be explicitly masked nonwalkable; default this pass uses filled hollows. No undead spawns or new rituals implied.",
+  "growth_policy": "Reveal outer burial bands around stable central soil connections. Existing markers never slide into evenly spaced rows.",
+  "tuning_probes": {
+    "burial_band_count": [
+      2,
+      3
+    ],
+    "open_burial_voids_default": false,
+    "lichen_material_fraction": [
+      0.08,
+      0.18
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

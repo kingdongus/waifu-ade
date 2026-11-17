@@ -1,0 +1,160 @@
+{
+  "biome": "desert",
+  "title": "Buried Sun Dial",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        61
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        60
+      ],
+      "foundation_offset_px": [
+        4,
+        43
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        35.5,
+        14.0
+      ],
+      "emission_pixels": 2
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        80
+      ],
+      "anchor_px": [
+        32,
+        79
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        79
+      ],
+      "foundation_offset_px": [
+        4,
+        62
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        32.5,
+        25.0
+      ],
+      "emission_pixels": 2
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        102
+      ],
+      "anchor_px": [
+        32,
+        101
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        32,
+        101
+      ],
+      "foundation_offset_px": [
+        4,
+        84
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        33.0,
+        35.5
+      ],
+      "emission_pixels": 6
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "sand_grain",
+      "path": "assets/particles/sand_grain.png",
+      "size_px": [
+        5,
+        5
+      ],
+      "pivot_px": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "id": "mica_flake",
+      "path": "assets/particles/mica_flake.png",
+      "size_px": [
+        8,
+        6
+      ],
+      "pivot_px": [
+        3.5,
+        2.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#2D2630",
+    "#624B40",
+    "#967049",
+    "#BD9662",
+    "#D6BA82",
+    "#816649",
+    "#A58E68",
+    "#697052",
+    "#E9BB72",
+    "#D3BC83",
+    "#D9D0AC",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

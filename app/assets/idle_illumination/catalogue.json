@@ -1,0 +1,1612 @@
+{
+  "abyssal_seafloor": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "abyssal_seafloor",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/abyssal_seafloor_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          24.42,
+          45.58
+        ],
+        "tint": "#5ED4E2",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "bb9054ded82e2a895c8768701cfbc7ebcafbe1d03421c16f1ddb689f3adec46a",
+        "mask_sha256": "e68589d79c176316f910f3d680a0bda835457268cb2e075143be88fbe2aaef6d",
+        "mask_nonzero_pixels": 110,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "02_anemone_bloom.png",
+        "albedo": "assets/02_anemone_bloom.png",
+        "emission_mask": "assets/02_anemone_bloom_emission.png",
+        "size": [
+          160,
+          160
+        ],
+        "anchor": [
+          80,
+          159
+        ],
+        "light_origin_px": [
+          76.71,
+          87.06
+        ],
+        "tint": "#5ED4E2",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "8ea062806e6b9ee902b3f4f3767c37b9eef156701ba54aeae6cfac194c0c9c19",
+        "mask_sha256": "d6f4a986592b61d99e54cacd409985bd9c62f15574093eaafd318b3bc70bf38f",
+        "mask_nonzero_pixels": 87,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "14_bioluminescent_shoots.png",
+        "albedo": "assets/14_bioluminescent_shoots.png",
+        "emission_mask": "assets/14_bioluminescent_shoots_emission.png",
+        "size": [
+          128,
+          128
+        ],
+        "anchor": [
+          59,
+          127
+        ],
+        "light_origin_px": [
+          78.31,
+          53.53
+        ],
+        "tint": "#94BFC7",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "c2e8e5044fafd5845fea5b2777c5cea17accf44c5b9642ff99f0a7176562eb60",
+        "mask_sha256": "edc5a7fd8b288daa8fa2a95865eaa19e676ffe5386f8f1b1e1facb526c7539f5",
+        "mask_nonzero_pixels": 33,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "ancient_ruins": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "ancient_ruins",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/ancient_ruins_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.82,
+          34.27
+        ],
+        "tint": "#7FC9BC",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "665f3ff23ff697d039a130c0b6077e0a67d08102627c6b293733e39fb0392fde",
+        "mask_sha256": "14a7c9dce976bb2ebb1a08122dc86ca3429ddb5fd053dcb11c84a51a02879a03",
+        "mask_nonzero_pixels": 127,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "15_carved_stone_disc.png",
+        "albedo": "assets/15_carved_stone_disc.png",
+        "emission_mask": "assets/15_carved_stone_disc_emission.png",
+        "size": [
+          80,
+          80
+        ],
+        "anchor": [
+          37,
+          79
+        ],
+        "light_origin_px": [
+          37.69,
+          46.19
+        ],
+        "tint": "#7FC9BC",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "eab539d03636c5e74699f1539e97f249ad8510bd978371f369b2dfa3b10748f4",
+        "mask_sha256": "90e74efde58d15095fdde2fac15c159f44cd28e4557c06d97463fcfb1bebd982",
+        "mask_nonzero_pixels": 16,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "17_ivy_pillar.png",
+        "albedo": "assets/17_ivy_pillar.png",
+        "emission_mask": "assets/17_ivy_pillar_emission.png",
+        "size": [
+          96,
+          96
+        ],
+        "anchor": [
+          63,
+          95
+        ],
+        "light_origin_px": [
+          62.11,
+          29.69
+        ],
+        "tint": "#9DAF91",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "f3f87397099b457faf6408a638f138b8921a58c3fec4921b243896d53c7cda37",
+        "mask_sha256": "4ce08e3edbe5c177e0cc082ab5d9db1d4ba8abc4b0d95a7a4cba4d66167f53be",
+        "mask_nonzero_pixels": 35,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "ashen_cathedral": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "ashen_cathedral",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/ashen_cathedral_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.88,
+          33.0
+        ],
+        "tint": "#B7D5EA",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "ae76fcd18c6076f3dc68aabfacaf5ef80ec2835f1edd5215f8a21503f42f3b97",
+        "mask_sha256": "c70ff18f121178320f3b9abb3b30791c77a76f9aed448e49a5fddc03235e449f",
+        "mask_nonzero_pixels": 256,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "12_ash_buds.png",
+        "albedo": "assets/12_ash_buds.png",
+        "emission_mask": "assets/12_ash_buds_emission.png",
+        "size": [
+          128,
+          128
+        ],
+        "anchor": [
+          62,
+          127
+        ],
+        "light_origin_px": [
+          53.38,
+          79.34
+        ],
+        "tint": "#B7D5EA",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "344f279cd23596212ff4be192acff274ba365de12ff14981ff96bcc2bf45deda",
+        "mask_sha256": "030006e7d873016d921fb401ee446177569fe800d4a0738f2e13ce9bb77dc945",
+        "mask_nonzero_pixels": 42,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "20_gothic_lily.png",
+        "albedo": "assets/20_gothic_lily.png",
+        "emission_mask": "assets/20_gothic_lily_emission.png",
+        "size": [
+          128,
+          112
+        ],
+        "anchor": [
+          65,
+          111
+        ],
+        "light_origin_px": [
+          60.46,
+          42.09
+        ],
+        "tint": "#D2B9BF",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "afec5af4167e1dd28b550cf74253559de6b75b2e1f34ea5d9dc5d63c768786f2",
+        "mask_sha256": "2e3a08745bd47a1c2cdbde3d90d5172d904bec2eb27d93c824f1ea820b3f57b7",
+        "mask_nonzero_pixels": 35,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "cave": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "cave",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/cave_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.8,
+          31.4
+        ],
+        "tint": "#76D8EC",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "73323f3325d84c9605bf5e71a93f895fd83b74d0c4afda2de52a188e90a2946a",
+        "mask_sha256": "65e719e0c4121a52b1bda4a77745a2010930cc71bb5c81a54f0c8e436bfbb2bf",
+        "mask_nonzero_pixels": 72,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "11_azure_cave_fungi.png",
+        "albedo": "assets/11_azure_cave_fungi.png",
+        "emission_mask": "assets/11_azure_cave_fungi_emission.png",
+        "size": [
+          64,
+          64
+        ],
+        "anchor": [
+          32,
+          63
+        ],
+        "light_origin_px": [
+          28.99,
+          28.67
+        ],
+        "tint": "#76D8EC",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "466b9f64090ac9da7b603dd530098947c0287ce9698b8daf726f01683991a692",
+        "mask_sha256": "e984995839014049115e0bf432348b7efcc83a1f807f0fc703f66a92a8ef5249",
+        "mask_nonzero_pixels": 42,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "19_blue_cave_crystals.png",
+        "albedo": "assets/19_blue_cave_crystals.png",
+        "emission_mask": "assets/19_blue_cave_crystals_emission.png",
+        "size": [
+          112,
+          80
+        ],
+        "anchor": [
+          58,
+          79
+        ],
+        "light_origin_px": [
+          64.64,
+          32.0
+        ],
+        "tint": "#819DC1",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "5d180da3a51765615ea4a5c9138fbd0576297eaad6da91b6250a597cdb16aada",
+        "mask_sha256": "ed9107633cee9bd8f3ecb709936c78958852a76c21eb4abcd8bd2ae295deb809",
+        "mask_nonzero_pixels": 22,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "clockwork_garden": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "clockwork_garden",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/clockwork_garden_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.5,
+          34.33
+        ],
+        "tint": "#C5AE69",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "c5cc244b63cc70742192bd6d1a715c24db8074df8545fe2f504eda23aec109d2",
+        "mask_sha256": "0263df17df3c496b5df1685d482df40ce39793c7e7ff8bf54527b22a7eb95da0",
+        "mask_nonzero_pixels": 92,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "16_brass_lantern_plant.png",
+        "albedo": "assets/16_brass_lantern_plant.png",
+        "emission_mask": "assets/16_brass_lantern_plant_emission.png",
+        "size": [
+          128,
+          112
+        ],
+        "anchor": [
+          57,
+          111
+        ],
+        "light_origin_px": [
+          72.28,
+          44.09
+        ],
+        "tint": "#C5AE69",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "1a567483cb411226ccb66c75ba2922dae0ce6b61d72e92a963dc867e551f63e1",
+        "mask_sha256": "5faecf58ec8d4f836da23a12a057a0a124784abe7e30e706388310e6dc3efcfc",
+        "mask_nonzero_pixels": 115,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "10_lantern_sprigs.png",
+        "albedo": "assets/10_lantern_sprigs.png",
+        "emission_mask": "assets/10_lantern_sprigs_emission.png",
+        "size": [
+          144,
+          144
+        ],
+        "anchor": [
+          69,
+          143
+        ],
+        "light_origin_px": [
+          75.64,
+          47.27
+        ],
+        "tint": "#C4C4A1",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "4a25fdd3b994a655fcc3a5089f98eea242ea669fe354bdaac9fb5df6a787dc7a",
+        "mask_sha256": "2ff6d6006ce57c2462741976017b679ec8fc9ccd5f2d33f1998828e7c668f872",
+        "mask_nonzero_pixels": 90,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "crypt": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "crypt",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/crypt_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.89,
+          32.01
+        ],
+        "tint": "#95D9D9",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "8abd9ba470f8d121be42f610e96a692796170a9c92904cc7cee2feb247b524c6",
+        "mask_sha256": "f648e603fd4fc00535dd7e9c99f5c3eb76652c137f402903aa97168de50a4544",
+        "mask_nonzero_pixels": 139,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "17_spectral_lantern_flowers.png",
+        "albedo": "assets/17_spectral_lantern_flowers.png",
+        "emission_mask": "assets/17_spectral_lantern_flowers_emission.png",
+        "size": [
+          80,
+          96
+        ],
+        "anchor": [
+          45,
+          95
+        ],
+        "light_origin_px": [
+          33.96,
+          40.14
+        ],
+        "tint": "#95D9D9",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "0b6aa10d3a6c94ac3ccd27a45c827e84747fca130e849793d0fadc75f8f328ed",
+        "mask_sha256": "ed6a8bb402036392ac688932ed9aaef5c9bf90657b7610255d11f5e26159524b",
+        "mask_nonzero_pixels": 21,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "15_votive_candles.png",
+        "albedo": "assets/15_votive_candles.png",
+        "emission_mask": "assets/15_votive_candles_emission.png",
+        "size": [
+          80,
+          80
+        ],
+        "anchor": [
+          42,
+          79
+        ],
+        "light_origin_px": [
+          47.13,
+          36.6
+        ],
+        "tint": "#D8D1AF",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "e505d00e8f7fba7dcbc52d15fc0f2642b6621f059bb04a05433fa3bec5fea006",
+        "mask_sha256": "1af128cd800ecea3f913d74de80621dd1c9a6a19b12436ae6bb0e0c687d03672",
+        "mask_nonzero_pixels": 11,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "crystal_cavern": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "crystal_cavern",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/crystal_cavern_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          24.0,
+          31.23
+        ],
+        "tint": "#B6A3FA",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "46b2e2dbda4b665a74a3000199479e9ce692d467d2d2630e7aa0fbbb0ec5002a",
+        "mask_sha256": "146fc725ee2b83f2cf8e2854b837afda92873d3b11c56681e84621f96b46b74c",
+        "mask_nonzero_pixels": 141,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "15_glittering_geode.png",
+        "albedo": "assets/15_glittering_geode.png",
+        "emission_mask": "assets/15_glittering_geode_emission.png",
+        "size": [
+          96,
+          80
+        ],
+        "anchor": [
+          54,
+          79
+        ],
+        "light_origin_px": [
+          42.85,
+          40.95
+        ],
+        "tint": "#B6A3FA",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "defab670de2f3830675d04ed419577079d26d8063aff916ce12077f9b50e387d",
+        "mask_sha256": "382db1101dc419f6ad2a33bb1dbfe8eaa90a948cdfb5689fae63d0c6c307b33c",
+        "mask_nonzero_pixels": 39,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "18_glowbells.png",
+        "albedo": "assets/18_glowbells.png",
+        "emission_mask": "assets/18_glowbells_emission.png",
+        "size": [
+          96,
+          80
+        ],
+        "anchor": [
+          47,
+          79
+        ],
+        "light_origin_px": [
+          51.03,
+          41.43
+        ],
+        "tint": "#86C5D6",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "4753087929b4e4b6d06584c4085127b7becca313a1066959504def263ac56afb",
+        "mask_sha256": "3958146b8b515a6d6745338f7805353ebd658e061786177b7ff8a1f98a4001ad",
+        "mask_nonzero_pixels": 30,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "cyberpunk_city": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "cyberpunk_city",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/cyberpunk_city_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.83,
+          32.34
+        ],
+        "tint": "#4BD5F5",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "025db6b1371b95b929d39bd3b80a57438ed97d09b6b2328b86d0b062e964ed15",
+        "mask_sha256": "39155c9a6afd6e5addf7b4880cb2d86e1be240cba05269c8b7a22a27526e8b0a",
+        "mask_nonzero_pixels": 168,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "15_glowing_street_bollard.png",
+        "albedo": "assets/15_glowing_street_bollard.png",
+        "emission_mask": "assets/15_glowing_street_bollard_emission.png",
+        "size": [
+          64,
+          80
+        ],
+        "anchor": [
+          46,
+          79
+        ],
+        "light_origin_px": [
+          47.0,
+          33.66
+        ],
+        "tint": "#4BD5F5",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "1fe2aa408819e73218e4b788dfec48430e0293c1523293b2f5576890a089c0ba",
+        "mask_sha256": "b5d79452904f40631e51395844e35941bf1dc8aa3fdb81c9790556b6f5a7670a",
+        "mask_nonzero_pixels": 32,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "19_neon_mushrooms.png",
+        "albedo": "assets/19_neon_mushrooms.png",
+        "emission_mask": "assets/19_neon_mushrooms_emission.png",
+        "size": [
+          80,
+          80
+        ],
+        "anchor": [
+          39,
+          79
+        ],
+        "light_origin_px": [
+          44.44,
+          53.81
+        ],
+        "tint": "#B58AC5",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "46a0ed195198dcf4e5f523130a1fc16b5c4dd1b0874c47e8a5e1c4c2d7180723",
+        "mask_sha256": "e3f8628c06dce2781cf7b105ecd8532e4344b77ff8542feffe2290173b4644be",
+        "mask_nonzero_pixels": 16,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "desert": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "desert",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/desert_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          24.0,
+          32.51
+        ],
+        "tint": "#E9BB72",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "c813bbfb1918b0568ccabb54de40c0cd0be03c117e7bd361fe8e8a411524a3c7",
+        "mask_sha256": "919492f5708d0acf71252ecdbc0dbf63dff44b27baf9dffcf1213e702c3b3687",
+        "mask_nonzero_pixels": 136,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "14_stone_cairns.png",
+        "albedo": "assets/14_stone_cairns.png",
+        "emission_mask": "assets/14_stone_cairns_emission.png",
+        "size": [
+          96,
+          80
+        ],
+        "anchor": [
+          62,
+          79
+        ],
+        "light_origin_px": [
+          61.07,
+          38.14
+        ],
+        "tint": "#D3BC83",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "606550a9d07604db49f074256498450a0fc0be32c2f52d0d03337b706707d12c",
+        "mask_sha256": "7b35677143eab8637a1baf3939c0fc69e25a1966f9b24dccac52c6e9929478d0",
+        "mask_nonzero_pixels": 14,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "08_dune_flower.png",
+        "albedo": "assets/08_dune_flower.png",
+        "emission_mask": "assets/08_dune_flower_emission.png",
+        "size": [
+          64,
+          80
+        ],
+        "anchor": [
+          31,
+          79
+        ],
+        "light_origin_px": [
+          32.39,
+          37.11
+        ],
+        "tint": "#D9D0AC",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "d6d4c3cae76a08573ed152fd1022554674ff16e26412f4cfe9775a60682824f3",
+        "mask_sha256": "8f22ce97f6dbfee11ebfa192e46503224803ba7462dbd001bc88e349c30448af",
+        "mask_nonzero_pixels": 14,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "dreamscape": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "dreamscape",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/dreamscape_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.98,
+          26.49
+        ],
+        "tint": "#D5A7F5",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "cba2b3a6c47524d3f873709467a28f80954bdc510cba42dde0b45a059ebc4c44",
+        "mask_sha256": "51dbeddb77edf5502b81143f71340dbd2b16a2defd7ca49fd781410ebeaffa11",
+        "mask_nonzero_pixels": 170,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "19_dream_bell_flower.png",
+        "albedo": "assets/19_dream_bell_flower.png",
+        "emission_mask": "assets/19_dream_bell_flower_emission.png",
+        "size": [
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          127
+        ],
+        "light_origin_px": [
+          63.99,
+          54.24
+        ],
+        "tint": "#D5A7F5",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "809a651fbb76d996560b40a1788d74e34c6c27ddfa1eb6a731096ae6ac0cad06",
+        "mask_sha256": "991084b8a439e50c9e8e6ec3e2c2bd413884a1aa35eb2fbc9bbcb0088a507db5",
+        "mask_nonzero_pixels": 41,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "17_moon_cloud.png",
+        "albedo": "assets/17_moon_cloud.png",
+        "emission_mask": "assets/17_moon_cloud_emission.png",
+        "size": [
+          128,
+          128
+        ],
+        "anchor": [
+          59,
+          127
+        ],
+        "light_origin_px": [
+          38.42,
+          65.01
+        ],
+        "tint": "#C6C4DB",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "a206ad1053ba7cceff562d83069c9e0544f5a188d9580cf580fdcad81b5768bf",
+        "mask_sha256": "44af53ebe381244c126a62577a27b167606380430e351732436d297ade2fb513",
+        "mask_nonzero_pixels": 38,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "flesh_garden": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "flesh_garden",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/flesh_garden_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          24.21,
+          35.73
+        ],
+        "tint": "#E885A5",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "4cc004b99d25d51699b2ab1f22837f4dae2646c7f8447d0f18cbecf42d147774",
+        "mask_sha256": "4f0131d74e751990ace340e358e2be79e989642bad8ed84625528297de8c145f",
+        "mask_nonzero_pixels": 81,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "06_heart_lanterns.png",
+        "albedo": "assets/06_heart_lanterns.png",
+        "emission_mask": "assets/06_heart_lanterns_emission.png",
+        "size": [
+          144,
+          144
+        ],
+        "anchor": [
+          70,
+          143
+        ],
+        "light_origin_px": [
+          67.54,
+          68.99
+        ],
+        "tint": "#D8A0B6",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "55df97eb7e070ad4a879cb2ceab8865aacc71c09e48c5626461a53bc42abdaf3",
+        "mask_sha256": "74e7b96036dcd0d700fcca77f340e823c71c5f09e95f98f3a374fe80ca953b6c",
+        "mask_nonzero_pixels": 72,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "12_blood_pods.png",
+        "albedo": "assets/12_blood_pods.png",
+        "emission_mask": "assets/12_blood_pods_emission.png",
+        "size": [
+          128,
+          128
+        ],
+        "anchor": [
+          61,
+          127
+        ],
+        "light_origin_px": [
+          62.5,
+          64.5
+        ],
+        "tint": "#BDA8BA",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "831af9a19c4281538912502cefee6c40d9d55f9a964290c2f3f1ef259d03f421",
+        "mask_sha256": "b250559f096d0d11522673fdeb6cb91660606ccc8309c1a58d3b77a7ee64efa4",
+        "mask_nonzero_pixels": 48,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "forest": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "forest",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/forest_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.99,
+          30.62
+        ],
+        "tint": "#71C49A",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "7d584a6aa8135b33beb15022a3cef5c7e058a17f8027f48498bc1fccb71a844e",
+        "mask_sha256": "951c51cd6249d4521343aab2f1050e76ff36f2f1de1a1bca4542186d1f22a358",
+        "mask_nonzero_pixels": 128,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "17_glowing_blue_mushrooms.png",
+        "albedo": "assets/17_glowing_blue_mushrooms.png",
+        "emission_mask": "assets/17_glowing_blue_mushrooms_emission.png",
+        "size": [
+          48,
+          48
+        ],
+        "anchor": [
+          23,
+          47
+        ],
+        "light_origin_px": [
+          20.33,
+          23.81
+        ],
+        "tint": "#71C49A",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "ee169e5de4c09961a9a03f1f8678d721de6a9292c6633cf0182b0d34f6afd8ac",
+        "mask_sha256": "ffab299a6543344fdfdfabef1ee864e504d90a5de985fc86afc4680471dbab3a",
+        "mask_nonzero_pixels": 36,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "19_mossy_fallen_log.png",
+        "albedo": "assets/19_mossy_fallen_log.png",
+        "emission_mask": "assets/19_mossy_fallen_log_emission.png",
+        "size": [
+          64,
+          48
+        ],
+        "anchor": [
+          28,
+          47
+        ],
+        "light_origin_px": [
+          34.33,
+          27.2
+        ],
+        "tint": "#709F94",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "38147e5221715db7f9dc4164908433f4da93cf9a04dbae7bd648cff327740064",
+        "mask_sha256": "776f7944adced4f996d9bab2c4e66ede1e3e7dc2ed41abea402a6845b19adeda",
+        "mask_nonzero_pixels": 30,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "poison_swamp": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "poison_swamp",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/poison_swamp_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          23.98,
+          31.55
+        ],
+        "tint": "#87D4AA",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "aecfdd33994721cc18e8414722cb0fd82021489b1038dacbb24a0ca92198f5a0",
+        "mask_sha256": "866d48f346976946b285acfca6aae9fc9363d1c2a979abb23848b1e702ef8d6e",
+        "mask_nonzero_pixels": 147,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "20_glowing_mushrooms.png",
+        "albedo": "assets/20_glowing_mushrooms.png",
+        "emission_mask": "assets/20_glowing_mushrooms_emission.png",
+        "size": [
+          80,
+          80
+        ],
+        "anchor": [
+          47,
+          79
+        ],
+        "light_origin_px": [
+          39.5,
+          54.33
+        ],
+        "tint": "#87D4AA",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "7763506ea609213d499a67d8cd932961363426e2a3d5ac66c618db511f82a86d",
+        "mask_sha256": "e673c4faa2bd6ca2a84cb2db53220b0b0b68146a044f36c6f341eeb27ef3dafa",
+        "mask_nonzero_pixels": 24,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "11_radioactive_pod.png",
+        "albedo": "assets/11_radioactive_pod.png",
+        "emission_mask": "assets/11_radioactive_pod_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          27,
+          63
+        ],
+        "light_origin_px": [
+          28.0,
+          40.0
+        ],
+        "tint": "#A9BC85",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "e22bc34e09640ca2f0514daead688e078c7eafa27add61d92c4d8720be134b1a",
+        "mask_sha256": "c2080fa4dfa03dcd1ff73851c81f3f6882aeddc6b978db06e3e069084f930a92",
+        "mask_nonzero_pixels": 5,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  },
+  "volcano": {
+    "schema": "satellite_idle_illumination/1",
+    "biome": "volcano",
+    "status": "art-direction prototype; engine tuning and acceptance required",
+    "baseline_independent_of_work": true,
+    "source_budget": 3,
+    "local_selection": "stable existing instance IDs, eligible habitat only",
+    "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+    "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+    "sources": [
+      {
+        "id": "resting_spire",
+        "bind_existing_asset": "sprites/base/volcano_spire_48x64.png",
+        "albedo": "assets/spire_base.png",
+        "emission_mask": "assets/spire_emission.png",
+        "size": [
+          48,
+          64
+        ],
+        "anchor": [
+          24,
+          63
+        ],
+        "light_origin_px": [
+          24.68,
+          34.36
+        ],
+        "tint": "#F69A4D",
+        "emission_gain": 0.3,
+        "surface_gain": 0.32,
+        "radius_ground_units": 32,
+        "max_per_island": 1,
+        "source_sha256": "20676609e7f1ae71d06c3f677e069530a00a31cd51359ec263441bf11dbb94bf",
+        "mask_sha256": "14860ecb1e116fa38128b311b9f3ffc04e233ea3e6ab87b4cf4a8a8243d6d48f",
+        "mask_nonzero_pixels": 83,
+        "compatible_forms": [
+          "supplied 48x64 spire only"
+        ],
+        "absent_policy": "bind existing island spire; no duplicate"
+      },
+      {
+        "id": "local_primary",
+        "bind_existing_asset": "09_cracked_magma_rock.png",
+        "albedo": "assets/09_cracked_magma_rock.png",
+        "emission_mask": "assets/09_cracked_magma_rock_emission.png",
+        "size": [
+          64,
+          64
+        ],
+        "anchor": [
+          34,
+          63
+        ],
+        "light_origin_px": [
+          30.5,
+          54.38
+        ],
+        "tint": "#D89565",
+        "emission_gain": 0.22,
+        "surface_gain": 0.25,
+        "radius_ground_units": 24,
+        "max_per_island": 1,
+        "source_sha256": "9ddd95be3c484543d282e8b2c5304a3da1bfad7862c35cf7630679b7cb82a566",
+        "mask_sha256": "f784b4230e7df6d61cb81dedb390980e9ad1f81161e0317b1d6b031f9ccc2490",
+        "mask_nonzero_pixels": 16,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      },
+      {
+        "id": "local_secondary",
+        "bind_existing_asset": "18_ember_bloom.png",
+        "albedo": "assets/18_ember_bloom.png",
+        "emission_mask": "assets/18_ember_bloom_emission.png",
+        "size": [
+          112,
+          80
+        ],
+        "anchor": [
+          50,
+          79
+        ],
+        "light_origin_px": [
+          60.88,
+          51.62
+        ],
+        "tint": "#CF9B7B",
+        "emission_gain": 0.13,
+        "surface_gain": 0.14,
+        "radius_ground_units": 16,
+        "max_per_island": 1,
+        "source_sha256": "a343be8c48ee2aa46800b203ce139f4f488a624eb45498992687c6eaaca1eb0e",
+        "mask_sha256": "a8dac568f481dd89b63ee3b36d066a3df67f1eba86bc6b83409ef2c2304ce887",
+        "mask_nonzero_pixels": 32,
+        "compatible_forms": [
+          "supplied asset only"
+        ],
+        "absent_policy": "omit; never spawn duplicate scenery"
+      }
+    ],
+    "owner_fade": "apply once to final owner composite",
+    "motion": "steady by default; reduced motion identical",
+    "dusk_reference": {
+      "ambient_linear_rgb": [
+        0.18,
+        0.17,
+        0.23
+      ],
+      "exposure": 1
+    },
+    "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+    "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+    "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+  }
+}

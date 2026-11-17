@@ -1,0 +1,22 @@
+[
+  {
+    "t": "p",
+    "spans": [
+      {
+        "s": "first line"
+      }
+    ]
+  },
+  {
+    "t": "p",
+    "spans": [
+      {
+        "s": "second line"
+      }
+    ]
+  },
+  {
+    "t": "stage",
+    "s": "nods"
+  }
+]

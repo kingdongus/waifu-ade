@@ -1,0 +1,102 @@
+{
+  "biome": "volcano",
+  "assets": [
+    {
+      "id": "weather_particle_00",
+      "path": "assets/weather_particle_00.png",
+      "size_px": [
+        9,
+        9
+      ],
+      "pivot_px": [
+        4,
+        4
+      ],
+      "role": "ash_updraft particle variant",
+      "filter": "nearest",
+      "encoding": "white RGB / coverage alpha; straight RGBA; runtime tint from weather_profile.json",
+      "sha256": "58fb5dcd306e773e4041ebdbd11d150976bb920050d44775fa0f07d43ec0397e"
+    },
+    {
+      "id": "weather_particle_01",
+      "path": "assets/weather_particle_01.png",
+      "size_px": [
+        9,
+        9
+      ],
+      "pivot_px": [
+        4,
+        4
+      ],
+      "role": "ash_updraft particle variant",
+      "filter": "nearest",
+      "encoding": "white RGB / coverage alpha; straight RGBA; runtime tint from weather_profile.json",
+      "sha256": "b5790bb088e1c4bc450cc8818c3ad6d60ca37712e0c7dfbfc053b72299d4c6d1"
+    },
+    {
+      "id": "weather_particle_02",
+      "path": "assets/weather_particle_02.png",
+      "size_px": [
+        9,
+        9
+      ],
+      "pivot_px": [
+        4,
+        4
+      ],
+      "role": "ash_updraft particle variant",
+      "filter": "nearest",
+      "encoding": "white RGB / coverage alpha; straight RGBA; runtime tint from weather_profile.json",
+      "sha256": "4ed0bb5748e60e09b73ee2225cac0aa4ea009da53f3c892a3b02e9b82f6ba02a"
+    },
+    {
+      "id": "air_mote",
+      "path": "assets/air_mote.png",
+      "size_px": [
+        3,
+        3
+      ],
+      "pivot_px": [
+        1,
+        1
+      ],
+      "role": "quiet baseline suspended speck",
+      "filter": "nearest",
+      "encoding": "white RGB / coverage alpha; straight RGBA; runtime tint from weather_profile.json",
+      "sha256": "a04a9e07514a3f8a6d08b22820b696bf5b73a46768494a4135174c1954865f30"
+    },
+    {
+      "id": "local_mist_low",
+      "path": "assets/local_mist_low.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "pivot_px": [
+        256,
+        171
+      ],
+      "role": "approved finite veil coverage; not tileable",
+      "filter": "linear",
+      "encoding": "white RGB / coverage alpha; straight RGBA; runtime tint from weather_profile.json",
+      "sha256": "6f3d3e14c4b82a94fb477c680d279934bd165f1e0385801f273b7e4879a13cd4"
+    },
+    {
+      "id": "local_mist_broken",
+      "path": "assets/local_mist_broken.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "pivot_px": [
+        256,
+        171
+      ],
+      "role": "approved finite veil coverage; not tileable",
+      "filter": "linear",
+      "encoding": "white RGB / coverage alpha; straight RGBA; runtime tint from weather_profile.json",
+      "sha256": "a2c74cf500d79a6ee21b4beb8031a4897cb17178c6625c75c62f31f28e0dd4d6"
+    }
+  ],
+  "registration": "FX masks intentionally retain registration/filter borders; these are not bottom-anchored scenery sprites."
+}

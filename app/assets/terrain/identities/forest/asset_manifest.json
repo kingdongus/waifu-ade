@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "biome": "forest",
+  "status": "art_and_import_prototypes_not_app_validated",
+  "assets": [
+    {
+      "id": "leaf_litter_loam",
+      "path": "assets/leaf_litter_loam_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "dark umber loam with a few broad decomposed leaf clusters",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "moss_mat",
+      "path": "assets/moss_mat_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "quiet deep green moss mats with open patches",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "root_worn_earth",
+      "path": "assets/root_worn_earth_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "packed brown earth with sparse short root fibers",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "cool_woodland_stone",
+      "path": "assets/cool_woodland_stone_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "muted gray green stone plates with low contrast fissures",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "root_buttress_edge",
+      "path": "assets/root_buttress_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "earth ledge with a thick exposed root buttress",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        61
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "moss_earth_lip",
+      "path": "assets/moss_earth_lip_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "low soil lip with irregular moss cap",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        72
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "stone_root_shelf",
+      "path": "assets/stone_root_shelf_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "blunt gray stone shelf crossed by one woody root",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        42
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "leaf_bank",
+      "path": "assets/leaf_bank_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "crumbled earth bank with sparse leaf litter",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        46
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    }
+  ]
+}

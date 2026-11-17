@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_stalagmite_spires.png",
+      "new_asset_id": "limestone_cluster",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_icy_ceiling_shelf.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "03_limestone_spikes.png",
+      "new_asset_id": "limestone_needles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_amber_stalactites.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "05_limestone_cluster.png",
+      "new_asset_id": "limestone_cluster",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_stone_tunnel.png",
+      "new_asset_id": "rounded_boulder",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_rounded_boulders.png",
+      "new_asset_id": "rounded_boulder",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_granite_boulder.png",
+      "new_asset_id": "rounded_boulder",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_pale_cave_fungi.png",
+      "new_asset_id": "pale_cave_fungi_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_ochre_cave_fungi.png",
+      "new_asset_id": "ochre_fungi_tuft",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_azure_cave_fungi.png",
+      "new_asset_id": "azure_cave_fungi_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_desiccated_roots.png",
+      "new_asset_id": "dry_root_fan",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_slate_cluster.png",
+      "new_asset_id": "stone_chips",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_sharp_limestone.png",
+      "new_asset_id": "limestone_needles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_ancient_bone_spikes.png",
+      "new_asset_id": "limestone_needles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_dark_stone_rubble.png",
+      "new_asset_id": "stone_chips",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_icy_ceiling.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "18_dry_cave_roots.png",
+      "new_asset_id": "dry_root_fan",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_blue_cave_crystals.png",
+      "new_asset_id": "blue_cave_crystals",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_mossy_boulder.png",
+      "new_asset_id": "rounded_boulder",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

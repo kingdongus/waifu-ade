@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "sprite_count": 18,
+  "checks": [
+    {
+      "id": "pine_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 191,
+      "target_height_px": 191
+    },
+    {
+      "id": "oak_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 176,
+      "target_height_px": 176
+    },
+    {
+      "id": "birch_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 160,
+      "target_height_px": 160
+    },
+    {
+      "id": "oak_sapling",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 48,
+      "target_height_px": 48
+    },
+    {
+      "id": "oak_juvenile",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 104,
+      "target_height_px": 104
+    },
+    {
+      "id": "pine_juvenile",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 112,
+      "target_height_px": 112
+    },
+    {
+      "id": "pine_sapling",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 52,
+      "target_height_px": 52
+    },
+    {
+      "id": "birch_juvenile",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 96,
+      "target_height_px": 96
+    },
+    {
+      "id": "birch_sapling",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 44,
+      "target_height_px": 44
+    },
+    {
+      "id": "deadwood_snag",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 128,
+      "target_height_px": 128
+    },
+    {
+      "id": "silverleaf_shrub",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 64,
+      "target_height_px": 64
+    },
+    {
+      "id": "fern_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 48,
+      "target_height_px": 48
+    },
+    {
+      "id": "fern_unfurling",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 24,
+      "target_height_px": 24
+    },
+    {
+      "id": "meadow_sedge",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 40,
+      "target_height_px": 40
+    },
+    {
+      "id": "ivory_wildflowers",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 28,
+      "target_height_px": 28
+    },
+    {
+      "id": "luminous_fungi",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 40,
+      "target_height_px": 40
+    },
+    {
+      "id": "mushroom_stump",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 80,
+      "target_height_px": 80
+    },
+    {
+      "id": "mossy_fallen_log",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 72,
+      "target_height_px": 72
+    }
+  ],
+  "preview_200_percent_exact_nearest_double": true,
+  "engine_integration_tested": false
+}

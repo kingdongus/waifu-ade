@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "units": "logical pixels unless source pixels specified",
+  "layout": {
+    "card_min_width": 260,
+    "card_max_width": 300,
+    "grid_gap": 12,
+    "card_border": 12,
+    "name_min_height": 60,
+    "portrait_aspect_ratio": "1:1",
+    "portrait_fit": "contain; preserve source composition",
+    "body_padding": 8,
+    "control_min_height": 44,
+    "name_wrap": "grow, never ellipsis by default",
+    "grouping": "project then branch; gallery is review-only",
+    "portrait_border": 10,
+    "name_border": 10,
+    "portrait_overlap_px": 4
+  },
+  "typography": {
+    "name": "Georgia / app serif 23px, weight 500, line-height 1.08",
+    "status": "Georgia or app serif 22px / 1.3",
+    "counts": "Georgia / app serif 17px, centered",
+    "stats": "Georgia / app serif 16px labels; numeric percentages accessible, visually hidden in compact design",
+    "actions": "serif 17px"
+  },
+  "data": {
+    "hp_mp": "finite percent in 0..100; null/invalid means unknown, never zero",
+    "hearts": "five slots; each slot represents 20 percent with continuous fill",
+    "counts": "preserve existing running/done fields and terminology; do not infer quests",
+    "status": "authoritative application state; counts remain independent",
+    "uber": "independent Boolean overlay; never replace work status"
+  },
+  "interaction": {
+    "rest": "existing app action; preview simulates status only",
+    "dismiss": "existing app action and safeguards; preview removes demo card only",
+    "resting": "disable redundant Rest in reference; retain app semantics if different",
+    "focus": "2px ivory ring, 2px offset",
+    "hover": "existing ivory light, 120ms; no layout change",
+    "reduced_motion": "no hover transition; Uber is static"
+  },
+  "render": {
+    "alpha": "sRGB straight alpha; premultiply once if required",
+    "filter": "linear for UI and portraits; no blanket nearest-neighbor policy",
+    "text": "live, not baked",
+    "atlas_gutter_px": 2,
+    "uber": "64x64 nine-slice, 16px all sides, 16dp destination edges; separate from focus/hover",
+    "portrait_loading": "fixed square slot; fallback initials/name on failure; no collapsing layout",
+    "parts": {
+      "card_shell": {
+        "slice_px_1x": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "slice_px_2x": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "destination_border_dp": 12
+      },
+      "nameplate": {
+        "slice_px_1x": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "slice_px_2x": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "destination_border_dp": 10
+      },
+      "portrait_surround": {
+        "slice_px_1x": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "slice_px_2x": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "destination_border_dp": 10
+      },
+      "card_action": {
+        "slice_px_1x": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "slice_px_2x": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "destination_border_dp": 8
+      },
+      "card_action_light": {
+        "slice_px_1x": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "slice_px_2x": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "destination_border_dp": 8
+      }
+    }
+  },
+  "state_expression_suggestion": {
+    "Finished": "04_happy.png",
+    "Working": "02_working.png",
+    "Waiting": "03_worried_waiting.png",
+    "Resting": "01_idle_closed.png"
+  },
+  "note": "Expression mapping is illustrative; prefer the app\u2019s existing expression scheduler, especially blink/talking. Do not replace actual state logic.",
+  "measured_reference": {
+    "viewport_width": 1280,
+    "card_width": 290,
+    "card_height_approx": 547,
+    "name_height": 60,
+    "portrait_outer_size": 290,
+    "portrait_visible_size": 270,
+    "body_height_approx": 189,
+    "action_height": 44,
+    "note": "normal names/default text size; content grows for long names and accessibility"
+  }
+}

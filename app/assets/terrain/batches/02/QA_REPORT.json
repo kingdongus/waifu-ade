@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "biomes": [
+    "Cave",
+    "Ancient_Ruins",
+    "Cyberpunk_City"
+  ],
+  "tilesPerBiome": {
+    "Cave": 71,
+    "Ancient_Ruins": 71,
+    "Cyberpunk_City": 71
+  },
+  "tileSize": 16,
+  "missingAlpha": [],
+  "badDimensions": [],
+  "atlasErrors": [],
+  "groundSeamEdgeErrors": [],
+  "totalIndividualTiles": 213,
+  "passed": true
+}

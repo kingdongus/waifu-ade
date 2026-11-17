@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "name": "The Hearth light UI",
+  "artGrid": 16,
+  "nineSliceBorderPx": 16,
+  "pixelArt": {
+    "imageRendering": "pixelated",
+    "textureRepeat": "repeat",
+    "recommendedWorldScale": "integer where practical",
+    "uiTextRendering": "native browser text, not rasterized into sprites"
+  },
+  "colors": {
+    "abyss": "#11121F",
+    "ink": "#11121F",
+    "panel": "#1D1D2E",
+    "panelElevated": "#29283E",
+    "parchmentDark": "#29283E",
+    "gold": "#E3D7A3",
+    "goldHighlight": "#EEE9DD",
+    "goldShadow": "#515169",
+    "brass": "#858099",
+    "textPrimary": "#EEE9DD",
+    "textSecondary": "#C2BCCF",
+    "working": "#E3D7A3",
+    "completed": "#70B7AD",
+    "failed": "#E6A6AC",
+    "open": "#93ADD9",
+    "starting": "#DBAB74",
+    "selected": "#70B7AD",
+    "hover": "#E3D7A3"
+  },
+  "spacing": {
+    "unit": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32
+  },
+  "minimumInteractiveTargetPx": 44,
+  "textSizeMinimumPx": 13,
+  "recommendedTextSizesPx": {
+    "body": 15,
+    "cardTitle": 18,
+    "windowTitle": 32,
+    "label": 13
+  },
+  "density": {
+    "desktop": {
+      "journalColumns": 2,
+      "sidebarWidthPx": 272
+    },
+    "tablet": {
+      "journalColumns": 1,
+      "sidebar": "drawer"
+    },
+    "mobile": {
+      "journalColumns": 1,
+      "sidebar": "filter-select"
+    }
+  },
+  "statusIcons": {
+    "open": "sprites/icons/status_open_16.png",
+    "starting": "sprites/icons/status_starting_16.png",
+    "working": "sprites/icons/status_working_16.png",
+    "failed": "sprites/icons/status_failed_16.png",
+    "completed": "sprites/icons/status_completed_16.png"
+  }
+}

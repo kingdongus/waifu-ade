@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "layout": {
+    "panes": 2,
+    "rosterFraction": 0.3,
+    "rosterMinDp": 240,
+    "contentMinDp": 420,
+    "stackBelowDp": 760
+  },
+  "roster": {
+    "portraitDp": 40,
+    "rowMinDp": 64,
+    "namePx": 18,
+    "countPx": 13
+  },
+  "ownerHeader": {
+    "portraitDp": 48
+  },
+  "memoryRow": {
+    "minHeightDp": 64,
+    "titlePx": 18,
+    "datePx": 13,
+    "excerpt": false,
+    "artifactArtwork": false
+  },
+  "detail": {
+    "paddingDp": 24,
+    "titlePx": 28,
+    "bodyPx": 17,
+    "lineHeight": 1.6
+  },
+  "collections": false,
+  "search": {
+    "global": [
+      "memory.title",
+      "memory.body"
+    ],
+    "roster": [
+      "actor.displayName"
+    ]
+  },
+  "selection": "stable actorId and memoryId",
+  "generalEntry": "restore valid last actor or Choose an actor",
+  "actorEntry": "open actor list directly",
+  "navigation": "preserve list/search/scroll/focus on Back; no wrap at previous/next ends",
+  "timestamps": "optional; omit fabricated dates and unavailable sorting"
+}

@@ -1,0 +1,37 @@
+{
+  "hub-resize": {
+    "real": 15.56,
+    "user": 7.2,
+    "sys": 0.5,
+    "cpu_seconds": 7.7,
+    "peak_rss_mb": 323.9,
+    "lights": 53,
+    "particles": 300,
+    "sprites": 293,
+    "field_renders": 898,
+    "hearth_renders": 12,
+    "hearth_ground_renders": 12,
+    "world_preparations": 505,
+    "light_allocs": 1,
+    "light_reused": 0,
+    "lighting_gpu_mean_ms": 0.79,
+    "draw": {
+      "samples": 898,
+      "p50_ms": 3.178,
+      "p95_ms": 13.189,
+      "p99_ms": 15.081
+    },
+    "present_interval": {
+      "samples": 649,
+      "p50_ms": 16.794,
+      "p95_ms": 25.87,
+      "p99_ms": 53.051
+    },
+    "dirty_to_present": {
+      "samples": 757,
+      "p50_ms": 3.805,
+      "p95_ms": 21.938,
+      "p99_ms": 25.805
+    }
+  }
+}

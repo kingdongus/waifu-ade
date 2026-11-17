@@ -1,3 +1,4 @@
+import { characterLaunch } from "./harness-settings.ts";
 import { ensureHub } from "./views.ts";
 import { failSessionQuests } from "./quest-board.ts";
 import { worktreeName, workspaceFor } from "./workspace-admin.ts";
@@ -6,17 +7,17 @@ import { ObserverCache } from "./observer-cache.ts";
 import { workspaceDisplay } from "./workspace-observer.ts";
 import { agentCommand } from "./agent-command.ts";
 import { spawnSync } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { chmodSync, copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { hookSettings, installStatusDispatcher, preserveStatusLine, shellQuote } from "./adapters/claude.ts";
-import { adapter } from "./adapters/index.ts";
+import { adapter, randomAdapter } from "./adapters/index.ts";
 import { Herdr, HerdrError, closePane, findBin, noWindow, standalone, type HcTerminal } from "./herdr.ts";
 import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
 import { LABEL, MOD_NAME, MOD_SOURCE, REPO, herdrHome, home, imagesDir, paths, fileKey, stateDir, tapCommand, waifuHome } from "./paths.ts";
 import { ROSTER, findCharacter, type Character } from "./roster/characters.ts";
-import { appendMessage, clearMessages, ensureStateDirs, forgetTerminal, gc, listSpawns, loggedTerminals, promptContent, readSpawn, rewriteLog, writeSpawn, writeStatus } from "./store.ts";
+import { appendMessage, clearMessages, companionStatus, ensureStateDirs, forgetTerminal, gc, listSpawns, loggedTerminals, promptContent, readSpawn, rewriteLog, writeSpawn, writeStatus } from "./store.ts";
 import { blocksToParts as flatten, plainText as flatText } from "./normalize.ts";
 import { toBlocks } from "./rich.ts";
 
@@ -34,28 +35,28 @@ export function pickCharacter(cast: CastMember[], requested?: string, stage: Sta
   return chooseCharacter(cast, stage);
 }
 
-/** Resolve the worktree from a live local companion, not a path supplied by the UI. */
-export function addToWorktree(terminal: string, h = new Herdr()): SpawnResult {
+/** Resolve the worktree from a live local companion; draw a new harness independently. */
+export function addToWorktree(terminal: string, h = new Herdr(), random: (n: number) => number = randomInt): SpawnResult {
   const live = companions(h.terminals());
   const source = live.find(t => t.address === terminal && t.state === "live");
   if (!source || terminal.includes("/")) throw new Error("Choose a live local companion to add to this worktree.");
-  const agent = source.labels[LABEL.agent];
-  if (agent !== "claude" && agent !== "codex") throw new Error("Cannot determine this companion’s agent backend.");
+  const sourceAgent = source.labels[LABEL.agent];
+  if (!["claude", "codex", "opencode"].includes(sourceAgent)) throw new Error("Cannot determine this companion’s agent backend.");
   const folder = source.labels[LABEL.worktree] || source.cwd;
   if (!folder) throw new Error("Cannot determine this companion’s worktree.");
   const workspace = prepareWorkspace(folder, "", "", false);
   const cwd = workspace.worktree ?? workspace.cwd;
-  return spawn({ agent, cwd, worktree: false, stage: { project: workspace.project ?? cwd, worktree: cwd } }, h);
+  return spawn({ agent: "random", random, cwd, worktree: false, stage: { project: workspace.project ?? cwd, worktree: cwd } }, h);
 }
 
-/** Project-level + starts at the main checkout HEAD, never a sibling's unfinished branch. */
-export function addProjectWorktree(terminal: string, expectedSpawn: string, h = new Herdr()): SpawnResult {
+/** Project-level + draws a harness and starts at the project's base (see `resolveBase`), never a sibling's unfinished branch. */
+export function addProjectWorktree(terminal: string, expectedSpawn: string, h = new Herdr(), random: (n: number) => number = randomInt): SpawnResult {
   const workspace = workspaceFor(terminal, expectedSpawn, h);
   if (!workspace.project || !workspace.worktree) throw new Error("This companion's folder is not a Git repository, so no worktree can branch from it.");
   const source = h.terminals().find(t => t.address === terminal && t.state === "live" && t.labels[LABEL.spawn] === expectedSpawn);
-  const agent = source?.labels[LABEL.agent];
-  if (agent !== "claude" && agent !== "codex") throw new Error("Choose a local Claude or Codex companion in this project.");
-  return spawn({agent, cwd:workspace.project, worktree:true, stage:{project:workspace.project}},h); // a new worktree: a character free in this project
+  const sourceAgent = source?.labels[LABEL.agent];
+  if (!sourceAgent || !["claude", "codex", "opencode"].includes(sourceAgent)) throw new Error("Choose a local companion in this project.");
+  return spawn({agent:"random", random, cwd:workspace.project, worktree:true, stage:{project:workspace.project}},h); // a new worktree: a character free in this project
 }
 
 /** Resolve legacy sessions too; Git's common directory joins linked worktrees. */
@@ -80,6 +81,8 @@ export const liveCompanions = (terminals: HcTerminal[]) => companions(terminals)
 
 export interface SpawnOptions {
   agent: string;
+  /** Injectable draw for automatic harness selection. */
+  random?: (n: number) => number;
   cwd?: string;
   character?: string;
   height?: number;
@@ -89,7 +92,11 @@ export interface SpawnOptions {
   newSpace?: boolean;
   worktree?: boolean;
   worktreeName?: string;
+  /** What a new worktree starts from, instead of the project's setting: `default`, `head` or a branch. */
+  base?: string;
   plannedSpawn?: string;
+  /** Durable dispatch marks the boundary immediately before the first terminal side effect. */
+  beforeStart?: () => void;
   initialTask?: string;
   /** Who spawned it; by default the companion whose terminal runs this command. `null`: nobody, whatever the terminal. */
   parent?: { terminal: string; spawn: string } | null;
@@ -98,7 +105,7 @@ export interface SpawnOptions {
   gate?: { argv: string[]; beforeLaunch: () => void; ready: (terminal: string) => void; receipt: () => string | undefined };
 }
 
-export interface SpawnResult { terminal: string; character: Character; tab?: string; space?: string; modPane?: string; warnings: string[]; cwd: string; worktree?: string; branch?: string }
+export interface SpawnResult { agent: string; terminal: string; character: Character; tab?: string; space?: string; modPane?: string; warnings: string[]; cwd: string; worktree?: string; branch?: string; /** What a worktree made by this launch started from. */ base?: string }
 
 /** The companion running in `terminal`, when a local companion's own terminal runs the command: its record must still match the live label. */
 export function spawnedBy(terminal: string | undefined, terminals: HcTerminal[]): { terminal: string; spawn: string } | undefined {
@@ -108,10 +115,8 @@ export function spawnedBy(terminal: string | undefined, terminals: HcTerminal[])
 }
 
 export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
-  const agent = adapter(opts.agent);
   let cwd = resolve(opts.cwd ?? process.cwd());
   if (!existsSync(cwd) || !statSync(cwd).isDirectory()) throw new Error(`no folder ${cwd}`);
-  const command = agentCommand(agent.program);
   ensureStateDirs();
 
   const terminals = h.terminals();
@@ -119,6 +124,10 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   // Where the companion will stand decides who is free to play it: its folder's project, and its worktree when it joins one that exists.
   const stage = opts.stage ?? (() => { try { const w = prepareWorkspace(cwd, "", "", false); return { project: w.project ?? cwd, worktree: opts.worktree === false ? (w.worktree ?? w.cwd) : undefined }; } catch { return { project: cwd, worktree: cwd }; } })();
   const character = pickCharacter(castOf(terminals), opts.character, stage);
+  const selection = characterLaunch(character.id, blocked => blocked || opts.agent === "random" ? randomAdapter(opts.random).id : opts.agent, opts.extra ?? []);
+  const agent = adapter(selection.agent);
+  opts = { ...opts, extra: selection.extra };
+  const command = agentCommand(agent.program);
   const spawnId = opts.plannedSpawn ?? randomBytes(4).toString("hex");
   const parent = opts.parent === undefined ? spawnedBy(process.env.HC_TERMINAL_ID, terminals) : opts.parent ?? undefined;
 
@@ -126,16 +135,17 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   // needs the window, and it is asked before any worktree exists; a background companion starts through hc alone.
   const background = opts.terminal !== "open" && !opts.newSpace;
   const world = background || opts.newSpace ? null : h.world();
-  const workspace = prepareWorkspace(cwd, character.id, spawnId, opts.worktree !== false, opts.worktreeName);
+  const workspace = prepareWorkspace(cwd, character.id, spawnId, opts.worktree !== false, opts.worktreeName, opts.base);
   cwd = workspace.cwd;
   const context = { cwd, project: workspace.project ?? cwd, character, spawn: spawnId, extra: opts.extra ?? [], tap: tapCommand(), initialTask: opts.initialTask };
   workspace.warnings.push(...(agent.prepare?.(context) ?? []));
   const launch = agent.launch(context);
-  const agentArgv = [...command, ...launch.argv.slice(1)];
+  const agentArgv = [...(launch.prefix ?? []), ...command, ...launch.argv.slice(1)];
   const argv = opts.gate ? [...opts.gate.argv, ...agentArgv] : agentArgv;
   opts.gate?.beforeLaunch();
   const space = world?.spaces?.find((s) => !s.machine && samePath(s.folder, cwd));
   let made: {terminal:string;tab?:string;space?:string};
+  opts.beforeStart?.();
   try { made = background ? h.start(argv,cwd) : space
     ? h.do("tab.new", { space: space.id, name: character.name, folder: cwd, argv })
     : h.do("space.new", { folder: cwd, tab: character.name, argv, machine: "" });
@@ -154,7 +164,7 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
 
   // Release quest startup before optional UI work: hooks now have durable identity.
   if (opts.gate) {
-    writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, parent });
+    writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, extra: opts.extra ?? [], parent });
     opts.gate.ready(terminal);
   }
 
@@ -181,11 +191,11 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
     if (!noWindow(e)) warnings.push(`the dialogue box didn't open: ${(e as Error).message}. Run \`waifu install\` and try again.`);
   }
 
-  if (!opts.gate || readSpawn(terminal)?.spawn === spawnId) writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, modPane, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, parent });
+  if (!opts.gate || readSpawn(terminal)?.spawn === spawnId) writeSpawn({ terminal, character: character.id, agent: agent.id, spawn: spawnId, space: made.space, tab: made.tab, modPane, cwd, worktree: workspace.worktree, branch: workspace.branch, ts: Date.now(), settingsFile: launch.settingsFile, extra: opts.extra ?? [], parent });
   if (!opts.gate && h.terminal(terminal).state === "finished") {
     throw new HerdrError(`${character.name}'s ${agent.id} process exited during startup. Run \`hc read ${terminal}\` for the error. Workspace retained at ${cwd}.`);
   }
-  return { terminal, character, tab: made.tab, space: made.space, modPane, warnings, cwd, worktree: workspace.worktree, branch: workspace.branch };
+  return { agent: agent.id, terminal, character, tab: made.tab, space: made.space, modPane, warnings, cwd, worktree: workspace.worktree, branch: workspace.branch, base: workspace.base };
 }
 
 /** Dismiss one exact session; leave its checkout and every other terminal alone. */
@@ -273,7 +283,7 @@ export function listRows(h = new Herdr()): string[][] {
     t.address,
     findCharacter(t.labels[LABEL.character])?.name ?? t.labels[LABEL.character],
     t.labels[LABEL.agent] ?? "?",
-    t.status?.state ?? "-",
+    companionStatus(t) ?? "-",
     t.cwd?.replace(home(), "~") ?? "",
   ]);
 }
@@ -380,6 +390,12 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   const addHelper = join(observerDir, "companion-add");
   writeFileSync(addHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "add"].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
   chmodSync(addHelper, 0o700);
+  const spawnHelper = join(observerDir, "companion-spawn"); // the first companion of a folder (the standalone client's "Add project")
+  writeFileSync(spawnHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "spawn"].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
+  chmodSync(spawnHelper, 0o700);
+  const dispatchHelper = join(observerDir, "companion-waifudex-dispatch");
+  writeFileSync(dispatchHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "waifudex-dispatch"].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
+  chmodSync(dispatchHelper, 0o700);
   for (const retired of ["companion-workspaces", "companion-subagents"]) rmSync(join(observerDir, retired), { force: true }); // the mod polls companion-observe
   // The helpers used to be in Herdr's folder: the copies there are stale now (the mod installed above calls Waifu's).
   const oldHelpers = join(herdrHome(), "helpers");
@@ -524,6 +540,8 @@ export function doctor(h = new Herdr()): Check[] {
   checks.push({ ok: claudeV === null ? "warn" : atLeast(claudeV, "2.1.295") ? true : "warn", what: "Claude Code", detail: claudeV === null ? "not found" : `${claudeV}${atLeast(claudeV, "2.1.295") ? "" : " (2.1.295+ reports status to Herdr)"}` });
   const codexV = version("codex");
   checks.push({ ok: codexV === null ? "warn" : true, what: "Codex CLI", detail: codexV ?? "not found" });
+  const opencodeV = version("opencode");
+  checks.push({ ok: opencodeV === null ? "warn" : true, what: "OpenCode", detail: opencodeV ?? "not found" });
   const dir = stateDir();
   let mode = "";
   try { mode = (statSync(dir).mode & 0o777).toString(8); } catch { mode = "missing"; }

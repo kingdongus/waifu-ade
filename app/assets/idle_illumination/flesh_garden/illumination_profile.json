@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "flesh_garden",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/flesh_garden_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        24.21,
+        35.73
+      ],
+      "tint": "#E885A5",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "4cc004b99d25d51699b2ab1f22837f4dae2646c7f8447d0f18cbecf42d147774",
+      "mask_sha256": "4f0131d74e751990ace340e358e2be79e989642bad8ed84625528297de8c145f",
+      "mask_nonzero_pixels": 81,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "06_heart_lanterns.png",
+      "albedo": "assets/06_heart_lanterns.png",
+      "emission_mask": "assets/06_heart_lanterns_emission.png",
+      "size": [
+        144,
+        144
+      ],
+      "anchor": [
+        70,
+        143
+      ],
+      "light_origin_px": [
+        67.54,
+        68.99
+      ],
+      "tint": "#D8A0B6",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "55df97eb7e070ad4a879cb2ceab8865aacc71c09e48c5626461a53bc42abdaf3",
+      "mask_sha256": "74e7b96036dcd0d700fcca77f340e823c71c5f09e95f98f3a374fe80ca953b6c",
+      "mask_nonzero_pixels": 72,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "12_blood_pods.png",
+      "albedo": "assets/12_blood_pods.png",
+      "emission_mask": "assets/12_blood_pods_emission.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        61,
+        127
+      ],
+      "light_origin_px": [
+        62.5,
+        64.5
+      ],
+      "tint": "#BDA8BA",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "831af9a19c4281538912502cefee6c40d9d55f9a964290c2f3f1ef259d03f421",
+      "mask_sha256": "b250559f096d0d11522673fdeb6cb91660606ccc8309c1a58d3b77a7ee64efa4",
+      "mask_nonzero_pixels": 48,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

@@ -1,0 +1,199 @@
+{
+  "source": "characters_batch_3",
+  "portraits": {
+    "01_idle_closed.png": "idle",
+    "02_working.png": "working",
+    "03_worried_waiting.png": "blocked",
+    "04_happy.png": "done",
+    "05_devastated.png": "error",
+    "06_idle_talking.png": "talk",
+    "07_idle_blink.png": "blink"
+  },
+  "characters": [
+    {
+      "id": "chad",
+      "sheet": "chad_and_virgin_complete/chad/chad_walk_4x4_32.png",
+      "cell": 32,
+      "change": "new",
+      "portraits": "chad_and_virgin_complete/chad"
+    },
+    {
+      "id": "virgin",
+      "sheet": "chad_and_virgin_complete/virgin/virgin_walk_4x4_32.png",
+      "cell": 32,
+      "change": "new",
+      "portraits": "chad_and_virgin_complete/virgin"
+    },
+    {
+      "id": "harambe",
+      "sheet": "harambe_complete/harambe_walk_4x4_64.png",
+      "cell": 64,
+      "change": "new",
+      "portraits": "harambe_complete"
+    },
+    {
+      "id": "handsome-starfish",
+      "sheet": "handsome_starfish_complete_v2/handsome_starfish_walk_4x4_32.png",
+      "cell": 32,
+      "change": "new",
+      "portraits": "handsome_starfish_complete_v2"
+    },
+    {
+      "id": "bee-pepe",
+      "sheet": "pepe_trio_complete/bee_pepe/bee_pepe_walk_4x4_32.png",
+      "cell": 32,
+      "change": "new",
+      "portraits": "pepe_trio_complete/bee_pepe"
+    },
+    {
+      "id": "chad-pepe",
+      "sheet": "pepe_trio_complete/chad_pepe/chad_pepe_walk_4x4_64.png",
+      "cell": 64,
+      "change": "new",
+      "portraits": "pepe_trio_complete/chad_pepe"
+    },
+    {
+      "id": "gold-pepe",
+      "sheet": "pepe_trio_complete/gold_pepe/gold_pepe_walk_4x4_32.png",
+      "cell": 32,
+      "change": "new",
+      "portraits": "pepe_trio_complete/gold_pepe"
+    },
+    {
+      "id": "ugandan-pepe",
+      "sheet": "ugandan_pepe_complete/ugandan_pepe_walk_4x4_16.png",
+      "cell": 16,
+      "change": "new",
+      "portraits": "ugandan_pepe_complete",
+      "variants": [
+        {
+          "sheet": "ugandan_pepe_complete/ugandan_pepe_walk_4x4_32.png",
+          "cell": 32
+        }
+      ]
+    },
+    {
+      "id": "blobfish",
+      "sheet": "blobfish_complete/blobfish_hop_4x4_16.png",
+      "cell": 16,
+      "change": "new",
+      "portraits": "blobfish_complete",
+      "variants": [
+        {
+          "sheet": "blobfish_complete/blobfish_hop_4x4_32.png",
+          "cell": 32
+        }
+      ]
+    },
+    {
+      "id": "ugandan-knuckles",
+      "sheet": "ugandan_knuckles_complete/knuckles_walk_4x4_32.png",
+      "cell": 32,
+      "change": "refresh",
+      "portraits": "ugandan_knuckles_complete",
+      "variants": [
+        {
+          "sheet": "ugandan_knuckles_complete/knuckles_walk_4x4_16.png",
+          "cell": 16
+        }
+      ]
+    },
+    {
+      "id": "marina",
+      "sheet": "portrait_nine_walking_complete/marina/marina_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "mimi",
+      "sheet": "portrait_nine_walking_complete/mimi/mimi_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "mina",
+      "sheet": "portrait_nine_walking_complete/mina/mina_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "miso",
+      "rowCuts": [0, 32, 64, 92, 128],
+      "sheet": "portrait_nine_walking_complete/miso/miso_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "rosalie",
+      "sheet": "portrait_nine_walking_complete/rosalie/rosalie_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "roxie",
+      "sheet": "portrait_nine_walking_complete/roxie/roxie_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "soleil",
+      "sheet": "portrait_nine_walking_complete/soleil/soleil_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "the-archivist",
+      "sheet": "portrait_nine_walking_complete/the_archivist/the_archivist_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "vera",
+      "sheet": "portrait_nine_walking_complete/vera/vera_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "boggi",
+      "sheet": "portrait_seven_walking_complete/bogdanoff/bogdanoff_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "gigachad",
+      "sheet": "portrait_seven_walking_complete/gigachad/gigachad_walk_4x4_64.png",
+      "cell": 64,
+      "change": "walking"
+    },
+    {
+      "id": "gonku",
+      "sheet": "portrait_seven_walking_complete/gonku/gonku_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "joseph",
+      "sheet": "portrait_seven_walking_complete/joseph/joseph_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "monke",
+      "sheet": "portrait_seven_walking_complete/monke/monke_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "pepe",
+      "sheet": "portrait_seven_walking_complete/pepe_italy/pepe_italy_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    },
+    {
+      "id": "shrenka",
+      "sheet": "portrait_seven_walking_complete/shrenka/shrenka_walk_4x4_32.png",
+      "cell": 32,
+      "change": "walking"
+    }
+  ]
+}

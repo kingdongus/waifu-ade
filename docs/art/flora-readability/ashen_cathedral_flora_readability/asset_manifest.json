@@ -1,0 +1,571 @@
+{
+  "biome": "ashen_cathedral",
+  "assets": [
+    {
+      "id": "ashberry_shrub_young",
+      "path": "assets/ashberry_shrub_young.png",
+      "size_px": [
+        31,
+        29
+      ],
+      "anchor_px": [
+        15,
+        28
+      ],
+      "old_anchor_px": [
+        17,
+        28
+      ],
+      "old_size_px": [
+        34,
+        29
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          9,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "d38603c0d7d7029b2ba19dd618947263df92c4580c942a4e92783f90e7831a59",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ashberry_shrub_developing",
+      "path": "assets/ashberry_shrub_developing.png",
+      "size_px": [
+        68,
+        60
+      ],
+      "anchor_px": [
+        36,
+        59
+      ],
+      "old_anchor_px": [
+        28,
+        59
+      ],
+      "old_size_px": [
+        61,
+        60
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          19,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "44ac9995901c596bc0c1e4b7eddcad84621c2f76a8bacc12586a393a6b11f01c",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ashberry_shrub_mature",
+      "path": "assets/ashberry_shrub_mature.png",
+      "size_px": [
+        143,
+        96
+      ],
+      "anchor_px": [
+        62,
+        95
+      ],
+      "old_anchor_px": [
+        42,
+        95
+      ],
+      "old_size_px": [
+        109,
+        96
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          40,
+          13
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "bcfbc7e94595a2d4eef0f5f37e76edca6f3fad77e2a3edf2f0284a811c6c0b8d",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "stone_lily_young",
+      "path": "assets/stone_lily_young.png",
+      "size_px": [
+        21,
+        24
+      ],
+      "anchor_px": [
+        11,
+        23
+      ],
+      "old_anchor_px": [
+        10,
+        23
+      ],
+      "old_size_px": [
+        21,
+        24
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          6,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "a84ccd409eac4a0bade172a80dfe85eb3d54edd3338932e14a183d8e8da2a596",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "stone_lily_developing",
+      "path": "assets/stone_lily_developing.png",
+      "size_px": [
+        30,
+        40
+      ],
+      "anchor_px": [
+        15,
+        39
+      ],
+      "old_anchor_px": [
+        13,
+        39
+      ],
+      "old_size_px": [
+        33,
+        40
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          8,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "1733a416820af92f30f18c10598fa483ae740d3b98a5189f557a191c84dfd495",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "stone_lily_mature",
+      "path": "assets/stone_lily_mature.png",
+      "size_px": [
+        62,
+        64
+      ],
+      "anchor_px": [
+        25,
+        63
+      ],
+      "old_anchor_px": [
+        27,
+        63
+      ],
+      "old_size_px": [
+        68,
+        64
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          17,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "fb22f870c31a789cbcccba4a69defb4a0a41d968fc68dc6be2e201c330902df7",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ash_buds",
+      "path": "assets/ash_buds.png",
+      "size_px": [
+        51,
+        48
+      ],
+      "anchor_px": [
+        15,
+        47
+      ],
+      "old_anchor_px": [
+        24,
+        47
+      ],
+      "old_size_px": [
+        51,
+        48
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          14,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "bd9c07ded21252d33c18c6d2884ee6e9a31bf435d35aa7683e472d81a0fc8ab1",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "gothic_lily",
+      "path": "assets/gothic_lily.png",
+      "size_px": [
+        57,
+        72
+      ],
+      "anchor_px": [
+        31,
+        71
+      ],
+      "old_anchor_px": [
+        21,
+        71
+      ],
+      "old_size_px": [
+        45,
+        72
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          16,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "40bf9f3e712babed0e109edd3f50670fa4d55d68fcf73f35be9ba6e0bdf92dc7",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "obsidian_fronds",
+      "path": "assets/obsidian_fronds.png",
+      "size_px": [
+        95,
+        80
+      ],
+      "anchor_px": [
+        37,
+        79
+      ],
+      "old_anchor_px": [
+        38,
+        79
+      ],
+      "old_size_px": [
+        87,
+        80
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          27,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "f7f5253aa892ecf458ee0cadbb08cea8ed68c510a463fd9cb527d4b9770b230c",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "dark_brambles",
+      "path": "assets/dark_brambles.png",
+      "size_px": [
+        103,
+        64
+      ],
+      "anchor_px": [
+        45,
+        63
+      ],
+      "old_anchor_px": [
+        45,
+        63
+      ],
+      "old_size_px": [
+        99,
+        64
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          29,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "f24fb0acc8a5fce0cf62f87a52bbe7b3ce5ace9057741c54269a1b2026e7dfa9",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "stone_fungus",
+      "path": "assets/stone_fungus.png",
+      "size_px": [
+        52,
+        48
+      ],
+      "anchor_px": [
+        22,
+        47
+      ],
+      "old_anchor_px": [
+        25,
+        47
+      ],
+      "old_size_px": [
+        56,
+        48
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "48204f1959f05c3f7c70f11b026b9f59bf6b8e28edb7363b02cf0b78a907e6cf",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "pale_flowers",
+      "path": "assets/pale_flowers.png",
+      "size_px": [
+        29,
+        32
+      ],
+      "anchor_px": [
+        13,
+        31
+      ],
+      "old_anchor_px": [
+        15,
+        31
+      ],
+      "old_size_px": [
+        29,
+        32
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20212D",
+        "#3D3D49",
+        "#62616A",
+        "#99958F",
+        "#C3BDB0",
+        "#807477",
+        "#644853",
+        "#9C7278",
+        "#B7D5EA",
+        "#D2B9BF",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          8,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "17acf8cfa70b1a39a9110dc03db91a9d42b283bfe8d90882019cca14dd2153a5",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

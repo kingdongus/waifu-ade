@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": {
+    "minWidthDp": 260,
+    "gapDp": 16,
+    "nameplateMinHeightDp": 52,
+    "portraitAspect": 1,
+    "miniCanvasDp": [
+      96,
+      96
+    ],
+    "actionMinHeightDp": 44
+  },
+  "profile": {
+    "maxWidthDp": 940,
+    "narrowBreakpointDp": 660,
+    "portraitMaxDp": 260,
+    "stageCanvas": [
+      640,
+      420
+    ]
+  },
+  "dispatch": {
+    "maxWidthDp": 560,
+    "required": [
+      "characterId",
+      "projectId",
+      "branchId"
+    ],
+    "operation": "create new session",
+    "existingDestination": "Jump to or explicit start-another when supported"
+  },
+  "statistics": {
+    "defeated": "recorded lifetime count",
+    "quests": "recorded lifetime completions",
+    "projects": "distinct recorded projects",
+    "memories": "memory-owner count",
+    "currentSessions": "currently active/present sessions",
+    "unknown": null
+  },
+  "colors": {
+    "surface": "#1d1d2e",
+    "ivory": "#e3d7a3",
+    "text": "#eee9dd",
+    "muted": "#bdb7ca"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "version": 2,
+  "seed": 11413,
+  "units": "logical pixels",
+  "reference_layout": "layout.json",
+  "mode": "fixed_foundation_first_then_procedural",
+  "outline": {
+    "samples": 96,
+    "radii": [
+      490,
+      220
+    ],
+    "harmonics": [
+      {
+        "frequency": 3,
+        "amplitude": 0.065,
+        "phase": 0.8
+      },
+      {
+        "frequency": 5,
+        "amplitude": 0.035,
+        "phase": 2.1
+      }
+    ],
+    "quantize_px": 2,
+    "inward_bites": [
+      {
+        "angle_rad": 0.7,
+        "width_rad": 0.25,
+        "depth_px": 28
+      },
+      {
+        "angle_rad": 3.7,
+        "width_rad": 0.2,
+        "depth_px": 18
+      }
+    ]
+  },
+  "terrace_height_px": {
+    "rear": 24,
+    "main": 12,
+    "approach": 0
+  },
+  "cliffs": {
+    "mass_count": [
+      5,
+      9
+    ],
+    "depth_px": [
+      70,
+      150
+    ],
+    "fault_width_px": [
+      2,
+      5
+    ],
+    "fine_noise": "none"
+  },
+  "ground": {
+    "primary_colors": [
+      "#354B49",
+      "#515169"
+    ],
+    "texture_cluster_px": [
+      2,
+      4
+    ],
+    "texture_coverage_max": 0.08,
+    "large_patch_scale_px": [
+      64,
+      160
+    ]
+  },
+  "paths": {
+    "width_px": [
+      24,
+      36
+    ],
+    "paving_coverage": [
+      0.35,
+      0.55
+    ],
+    "align_to_logical_grid": true
+  },
+  "beacon_clear_radius_px": 65,
+  "fixed_foundation_walk_polygon_uv": [
+    [
+      0.12,
+      0.4
+    ],
+    [
+      0.2,
+      0.33
+    ],
+    [
+      0.24,
+      0.2
+    ],
+    [
+      0.38,
+      0.17
+    ],
+    [
+      0.6,
+      0.16
+    ],
+    [
+      0.73,
+      0.22
+    ],
+    [
+      0.77,
+      0.33
+    ],
+    [
+      0.88,
+      0.38
+    ],
+    [
+      0.91,
+      0.45
+    ],
+    [
+      0.84,
+      0.51
+    ],
+    [
+      0.73,
+      0.55
+    ],
+    [
+      0.62,
+      0.56
+    ],
+    [
+      0.53,
+      0.61
+    ],
+    [
+      0.42,
+      0.57
+    ],
+    [
+      0.3,
+      0.53
+    ],
+    [
+      0.19,
+      0.49
+    ]
+  ],
+  "walk_polygon_note": "Conservative authored top-surface starting polygon in full foundation texture UV. Subtract building footprints and validate live agent routes. Not alpha-derived and not a tested navmesh.",
+  "placement_rules": {
+    "persistent_seed": true,
+    "resample_per_frame": false,
+    "decoration_avoids_routes": true,
+    "preserve_destination_anchors": true,
+    "collision_from_art_alpha": false
+  }
+}

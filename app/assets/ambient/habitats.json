@@ -1,0 +1,55 @@
+{
+  "*": [
+    {"match_any":["tree","palm","stump","deadwood","log"],"ground":["tree_base","shelter","shade"],"perch":["tree_branch","perch"]},
+    {"match_any":["rock","stone","boulder","masonry","granite","slate","rubble"],"ground":["rock","stone","shelter","crack"]},
+    {"match_any":["flower","blossom","daisy","lotus","lily","lilies","bloom","bells"],"hover":["flower","hover"]},
+    {"match_any":["bush","shrub","fern","grass","reeds"],"hover":["shrub","hover"]}
+  ],
+  "forest": [],
+  "desert": [
+    {"match_any":["hoodoo","arch","stone","rock"],"ground":["rock","shade"]}
+  ],
+  "crystal_cavern": [
+    {"match_any":["crystal","amethyst","spire","shard","prism","geode"],"ground":["crystal_base"],"hover":["crystal_tip","hover"]}
+  ],
+  "cave": [
+    {"match_any":["ceiling","stalactite","stalagmite","stone","boulder"],"perch":["cave_ceiling","stalactite","perch"],"ground":["rock","shelter"]}
+  ],
+  "ancient_ruins": [
+    {"match_any":["column","wall","arch","pillar","stone","slab","masonry","pedestal","rubble","altar"],"ground":["masonry","stone","wall","arch_base","crack"]}
+  ],
+  "cyberpunk_city": [
+    {"match_any":["neon","sakura","willow","bonsai","bamboo","plant","flower","shrub"],"hover":["neon_plant","neon_planter","hover"]},
+    {"match_any":["bollard","circuit","planter","light","techno"],"hover":["machine","lamp","hover"]}
+  ],
+  "volcano": [
+    {"match_any":["rock","boulder","slab","magma","obsidian","lava"],"ground":["hot_rock","lava_edge"]},
+    {"match_any":["charred","branch","tree","flower","ember","shrub"],"hover":["charred_branch","ember_plant","hover"]}
+  ],
+  "crypt": [
+    {"match_any":["grave","tombstone","cross","candle","sarcophagus"],"ground":["stone","coffin"],"hover":["gravestone","candle","hover"]}
+  ],
+  "poison_swamp": [
+    {"match_any":["mushroom","fungi","toadstool","toastool"],"ground":["mushroom"]},
+    {"match_any":["pool","spring","lotus","reeds"],"ground":["puddle_edge"],"hover":["toxic_pool","hover"]}
+  ],
+  "flesh_garden": [
+    {"match_any":["eye","bulb","pod","lantern"],"hover":["eyebloom","tissue_plant","hover"]},
+    {"match_any":["flesh","vein","bone","rib","marrow","creeper","tendril"],"ground":["flesh_root","bone_plant"],"hover":["tissue_plant","hover"]}
+  ],
+  "clockwork_garden": [
+    {"match_any":["cogwood","gear","clock","cogshell","mechanical"],"perch":["mechanical_branch","gear","perch"],"ground":["machine"]},
+    {"match_any":["brass","copper","bloom","flower"],"ground":["bronze_flower","machine"]}
+  ],
+  "abyssal_seafloor": [
+    {"match_any":["coral","anemone","reef","kelp","vent","sea_tree"],"hover":["coral","kelp","vent","hover"]}
+  ],
+  "dreamscape": [
+    {"match_any":["cloud","tree","canopy"],"hover":["dream_tree","cloud","hover"]},
+    {"match_any":["lotus","flower","island","stair","arch","orbs"],"hover":["floating_flower","dream_platform","hover"]}
+  ],
+  "ashen_cathedral": [
+    {"match_any":["arch","tree","shrine","branch"],"perch":["arch","petrified_branch","perch"],"hover":["petrified_tree","hover"]},
+    {"match_any":["ash","bloom","flower","lily","shrub","frond"],"hover":["ash_plant","hover"]}
+  ]
+}

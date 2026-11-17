@@ -1,0 +1,631 @@
+{
+  "biome": "flesh_garden",
+  "assets": [
+    {
+      "id": "cartilage_coral_young",
+      "path": "assets/cartilage_coral_young.png",
+      "size_px": [
+        36,
+        43
+      ],
+      "anchor_px": [
+        19,
+        42
+      ],
+      "old_anchor_px": [
+        20,
+        42
+      ],
+      "old_size_px": [
+        41,
+        43
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          10,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "ad8c3b78577de7d4a786fb9ab9efe58f485dbc5041053a0592b5054580ea4590",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cartilage_coral_developing",
+      "path": "assets/cartilage_coral_developing.png",
+      "size_px": [
+        91,
+        89
+      ],
+      "anchor_px": [
+        48,
+        88
+      ],
+      "old_anchor_px": [
+        35,
+        88
+      ],
+      "old_size_px": [
+        76,
+        89
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          25,
+          8
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "e33f409c9e62e1bdbb5cfc777edf1d6fb80a8563ed769844fba6b6439888bb1f",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cartilage_coral_mature",
+      "path": "assets/cartilage_coral_mature.png",
+      "size_px": [
+        156,
+        144
+      ],
+      "anchor_px": [
+        73,
+        143
+      ],
+      "old_anchor_px": [
+        50,
+        143
+      ],
+      "old_size_px": [
+        99,
+        144
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          44,
+          14
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "76c53d861434bf9adbca8a58e57b2aa347ff205e4021526c3730701362494f2a",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "flesh_fern_young",
+      "path": "assets/flesh_fern_young.png",
+      "size_px": [
+        26,
+        24
+      ],
+      "anchor_px": [
+        11,
+        23
+      ],
+      "old_anchor_px": [
+        12,
+        23
+      ],
+      "old_size_px": [
+        23,
+        24
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          7,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "c6c391350632f02c46d84a03cbcd23773d89afbd58e9266a760337afa9804105",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "flesh_fern_developing",
+      "path": "assets/flesh_fern_developing.png",
+      "size_px": [
+        54,
+        50
+      ],
+      "anchor_px": [
+        21,
+        49
+      ],
+      "old_anchor_px": [
+        21,
+        49
+      ],
+      "old_size_px": [
+        50,
+        50
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "08d2cf961b40804cae80d2e77b498ae9d67261d60a7608cbe7ccf1feea57cef2",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "flesh_fern_mature",
+      "path": "assets/flesh_fern_mature.png",
+      "size_px": [
+        87,
+        80
+      ],
+      "anchor_px": [
+        52,
+        79
+      ],
+      "old_anchor_px": [
+        36,
+        79
+      ],
+      "old_size_px": [
+        83,
+        80
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          24,
+          8
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "2fa117a2a37a5a70b109cfe2dd058c6791b4d7f34e292c5e853071cb0703e7d9",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "heart_lanterns",
+      "path": "assets/heart_lanterns.png",
+      "size_px": [
+        53,
+        72
+      ],
+      "anchor_px": [
+        14,
+        71
+      ],
+      "old_anchor_px": [
+        24,
+        71
+      ],
+      "old_size_px": [
+        46,
+        72
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "8bf3e7ee672d3a46f98e3b005a8f2409eee34f50a3babf2ed1295d60b3a0a82a",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "blood_pods",
+      "path": "assets/blood_pods.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        22,
+        63
+      ],
+      "old_anchor_px": [
+        19,
+        63
+      ],
+      "old_size_px": [
+        41,
+        64
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          18,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "6a0e75a9a78ea2ca948a6a28bd3120228af5088e7e6e660ecdc5a2c4a63c04af",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "marrow_stump",
+      "path": "assets/marrow_stump.png",
+      "size_px": [
+        99,
+        96
+      ],
+      "anchor_px": [
+        24,
+        95
+      ],
+      "old_anchor_px": [
+        29,
+        95
+      ],
+      "old_size_px": [
+        74,
+        96
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          28,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "18cb50894d330094956234c36b9f2b109755be93e9fc63a641bcc85d713464a8",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "pale_lilies",
+      "path": "assets/pale_lilies.png",
+      "size_px": [
+        41,
+        40
+      ],
+      "anchor_px": [
+        21,
+        39
+      ],
+      "old_anchor_px": [
+        19,
+        39
+      ],
+      "old_size_px": [
+        39,
+        40
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          11,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "bce349494cdf48d33dda63b0a1a28c0802ba28b9ff6d0c2134c9ec39b030ca0a",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "coiled_tendril",
+      "path": "assets/coiled_tendril.png",
+      "size_px": [
+        69,
+        64
+      ],
+      "anchor_px": [
+        27,
+        63
+      ],
+      "old_anchor_px": [
+        25,
+        63
+      ],
+      "old_size_px": [
+        56,
+        64
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          19,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "f6cf94409a60b4a51c15a792f11d7329c4c552192345e7f4c60b475caf2f36d7",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "spore_globules",
+      "path": "assets/spore_globules.png",
+      "size_px": [
+        29,
+        32
+      ],
+      "anchor_px": [
+        11,
+        31
+      ],
+      "old_anchor_px": [
+        11,
+        31
+      ],
+      "old_size_px": [
+        24,
+        32
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          8,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "0ef7f18384524e39095080ffc7c227e27c4914aed7196eb60f17b764989d7b96",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ribbed_creeper",
+      "path": "assets/ribbed_creeper.png",
+      "size_px": [
+        97,
+        48
+      ],
+      "anchor_px": [
+        89,
+        47
+      ],
+      "old_anchor_px": [
+        44,
+        47
+      ],
+      "old_size_px": [
+        65,
+        48
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#291E2C",
+        "#51313F",
+        "#7D4656",
+        "#A56873",
+        "#C69C97",
+        "#D5BDA8",
+        "#685260",
+        "#9F657B",
+        "#E885A5",
+        "#D8A0B6",
+        "#BDA8BA",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          27,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "1f725f5517c31aaeb4ee6312bfd601742637e35c57e74f9d0a515844e64b30e7",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

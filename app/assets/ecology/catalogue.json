@@ -1,0 +1,2696 @@
+{
+  "version": 1,
+  "biomes": {
+    "forest": {
+      "families": [
+        {
+          "id": "forest:oak",
+          "frames": [
+            {
+              "file": "ecology/forest/oak_sapling.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                26,
+                68,
+                25,
+                28
+              ],
+              "attachment": "ground",
+              "sha256": "c46bc940bedf78f149597ea75744e43977d8d444a6750068e8e36236b91f3f1b"
+            },
+            {
+              "file": "ecology/forest/oak_juvenile.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                6,
+                44,
+                64,
+                52
+              ],
+              "attachment": "ground",
+              "sha256": "46f3468ae9fdff3c9769c0c8090c28b2836e025173a76134704b1674919c7804"
+            },
+            {
+              "file": "biomes/forest/03_ancient_oak_tree.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                2,
+                26,
+                76,
+                70
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 38,
+                "y": 95,
+                "ellipse_width": 58,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "feature"
+            }
+          ],
+          "anchor": [
+            38,
+            95
+          ],
+          "size": [
+            80,
+            96
+          ]
+        },
+        {
+          "id": "forest:pine",
+          "frames": [
+            {
+              "file": "ecology/forest/pine_sapling.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                32,
+                95
+              ],
+              "bounds": [
+                23,
+                68,
+                19,
+                28
+              ],
+              "attachment": "ground",
+              "sha256": "c70060bcdc3eac0f8dc9d78396fbe4eb3e7ca82f21ee43828bcc82ccb0fafb5b"
+            },
+            {
+              "file": "ecology/forest/pine_juvenile.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                32,
+                95
+              ],
+              "bounds": [
+                13,
+                44,
+                38,
+                52
+              ],
+              "attachment": "ground",
+              "sha256": "d7fb1ba781f256b0d1c87f2cd1bfbbca28c5a92ff55b47424080f6e4418bd304"
+            },
+            {
+              "file": "biomes/forest/05_dark_pine_tree.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                32,
+                95
+              ],
+              "bounds": [
+                2,
+                25,
+                60,
+                71
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 32,
+                "y": 95,
+                "ellipse_width": 46,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "feature"
+            }
+          ],
+          "anchor": [
+            32,
+            95
+          ],
+          "size": [
+            64,
+            96
+          ]
+        },
+        {
+          "id": "forest:birch",
+          "frames": [
+            {
+              "file": "ecology/forest/birch_sapling.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                36,
+                79
+              ],
+              "bounds": [
+                29,
+                54,
+                14,
+                26
+              ],
+              "attachment": "ground",
+              "sha256": "06805a0f85aafbb7516cc3aca25cee3f6be9999d135843360c612facb9ac0254"
+            },
+            {
+              "file": "ecology/forest/birch_juvenile.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                36,
+                79
+              ],
+              "bounds": [
+                16,
+                34,
+                40,
+                46
+              ],
+              "attachment": "ground",
+              "sha256": "f5d9e0bf98ef8e850aa8b00bcfccf46a549ba737c2e0a2bfa2a9931f902a5aa3"
+            },
+            {
+              "file": "biomes/forest/06_silver_birch_tree.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                36,
+                79
+              ],
+              "bounds": [
+                2,
+                23,
+                60,
+                57
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 36,
+                "y": 79,
+                "ellipse_width": 44,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "feature"
+            }
+          ],
+          "anchor": [
+            36,
+            79
+          ],
+          "size": [
+            64,
+            80
+          ]
+        },
+        {
+          "id": "forest:fern",
+          "frames": [
+            {
+              "file": "ecology/forest/unfurling_fern.png",
+              "width": 48,
+              "height": 32,
+              "anchor": [
+                24,
+                31
+              ],
+              "bounds": [
+                16,
+                14,
+                17,
+                18
+              ],
+              "attachment": "ground",
+              "sha256": "1b2c05df9db2222ece4fbc57d15728338cf11c6b6e5c9d0276429ccb18a027ff"
+            },
+            {
+              "file": "biomes/forest/11_fern_cluster.png",
+              "width": 48,
+              "height": 32,
+              "anchor": [
+                26,
+                31
+              ],
+              "bounds": [
+                2,
+                8,
+                44,
+                24
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 26,
+                "y": 31,
+                "ellipse_width": 36,
+                "ellipse_height": 7,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            26,
+            31
+          ],
+          "size": [
+            50,
+            32
+          ]
+        }
+      ],
+      "companions": {
+        "root_moss_patch": {
+          "extent_threshold": 0.3,
+          "requires": "supported grove/root habitat"
+        },
+        "understory": {
+          "extent_threshold": 0.35,
+          "requires": "supported suitable habitat and parent grove"
+        },
+        "deadwood_companions": {
+          "extent_threshold": 0.65,
+          "requires": "independent supported fixed slot; never replaces a living tree"
+        }
+      },
+      "fixed_landmarks": [
+        "07_mossy_deadwood_tree",
+        "18_mushroom_covered_stump",
+        "19_mossy_fallen_log",
+        "20_moss_covered_boulders"
+      ],
+      "overhead_only": [],
+      "extra": {
+        "file": "ecology/forest/root_moss_patch.png",
+        "width": 48,
+        "height": 32,
+        "anchor": [
+          24,
+          24
+        ],
+        "bounds": [
+          7,
+          11,
+          34,
+          14
+        ],
+        "attachment": "ground",
+        "sha256": "ac71fb331bee52d2d58fcffece2204ad8591facd285bd538c922c5c97b374ee6"
+      },
+      "habitat": "Persistent forest groves, damp understory and open glades",
+      "thresholds": [
+        0.12,
+        0.42,
+        0.75
+      ],
+      "coverage": 0.3
+    },
+    "volcano": {
+      "families": [
+        {
+          "id": "volcano:crimson_lava_brush",
+          "frames": [
+            {
+              "file": "ecology/volcano/crimson_lava_brush_young.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                32,
+                79
+              ],
+              "bounds": [
+                23,
+                63,
+                18,
+                17
+              ],
+              "attachment": "ground",
+              "sha256": "185654df2fe54456d3f8e77ecfd738228f2e1a25c99b86a774ea62307ef643b0"
+            },
+            {
+              "file": "ecology/volcano/crimson_lava_brush_developing.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                32,
+                79
+              ],
+              "bounds": [
+                17,
+                48,
+                31,
+                32
+              ],
+              "attachment": "ground",
+              "sha256": "f7e77920e97fa790cf643006ce83e841d35279a3bd63a45cd9da927728a89d56"
+            },
+            {
+              "file": "biomes/volcano/06_crimson_lava_brush.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                32,
+                79
+              ],
+              "bounds": [
+                6,
+                31,
+                51,
+                49
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 32,
+                "y": 79,
+                "ellipse_width": 54,
+                "ellipse_height": 11,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            32,
+            79
+          ],
+          "size": [
+            64,
+            80
+          ]
+        },
+        {
+          "id": "volcano:ember_flower_cluster",
+          "frames": [
+            {
+              "file": "ecology/volcano/ember_flower_cluster_young.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                35,
+                79
+              ],
+              "bounds": [
+                27,
+                64,
+                17,
+                16
+              ],
+              "attachment": "ground",
+              "sha256": "a34106374521746db19c909a34926fa5d3297f6b8aa66c0cc4e8e33da0d4ca33"
+            },
+            {
+              "file": "ecology/volcano/ember_flower_cluster_developing.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                35,
+                79
+              ],
+              "bounds": [
+                20,
+                50,
+                30,
+                30
+              ],
+              "attachment": "ground",
+              "sha256": "cfc16020543a8ae9f60849aa7203d72fb9b288d2062a779bfd66312875b8eebd"
+            },
+            {
+              "file": "biomes/volcano/05_ember_flower_cluster.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                35,
+                79
+              ],
+              "bounds": [
+                8,
+                34,
+                47,
+                46
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 35,
+                "y": 79,
+                "ellipse_width": 44,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            35,
+            79
+          ],
+          "size": [
+            64,
+            80
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "11_red_ash_stalks",
+          "07_flame_colored_herbs",
+          "18_ember_bloom"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "01_ashen_dead_tree",
+        "02_magma_needle_spires",
+        "03_charred_ember_tree",
+        "04_scorched_branches",
+        "09_cracked_magma_rock",
+        "12_molten_boulder",
+        "13_lava_crust_column",
+        "14_black_magma_boulder",
+        "15_lava_slab",
+        "16_obsidian_rubble",
+        "17_flame_crystals",
+        "20_lava_fall"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Crimson brush roots in cooled crust and ash pockets; ember flowers occupy sheltered basalt seams. Leave hot fissures bare and preserve broad dark breaks between clusters.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.16
+    },
+    "desert": {
+      "families": [
+        {
+          "id": "desert:flowering_saguaro",
+          "frames": [
+            {
+              "file": "ecology/desert/flowering_saguaro_young.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                31,
+                95
+              ],
+              "bounds": [
+                23,
+                69,
+                16,
+                27
+              ],
+              "attachment": "ground",
+              "sha256": "00cabb9ae1a2fd1e21e5f006bcde82b97d61e8ddd3c774c7ad7ca9d6337e0a89"
+            },
+            {
+              "file": "ecology/desert/flowering_saguaro_developing.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                31,
+                95
+              ],
+              "bounds": [
+                17,
+                45,
+                29,
+                51
+              ],
+              "attachment": "ground",
+              "sha256": "6b40a337198aaeec8bf41454f3c6ee80747231f5e186f10ab76b6ea19beddef8"
+            },
+            {
+              "file": "biomes/desert/04_flowering_saguaro.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                31,
+                95
+              ],
+              "bounds": [
+                5,
+                17,
+                54,
+                79
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 31,
+                "y": 95,
+                "ellipse_width": 32,
+                "ellipse_height": 6,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            31,
+            95
+          ],
+          "size": [
+            64,
+            96
+          ]
+        },
+        {
+          "id": "desert:silver_agave",
+          "frames": [
+            {
+              "file": "ecology/desert/silver_agave_young.png",
+              "width": 80,
+              "height": 80,
+              "anchor": [
+                49,
+                79
+              ],
+              "bounds": [
+                37,
+                59,
+                24,
+                21
+              ],
+              "attachment": "ground",
+              "sha256": "056d519df4bd9f9382d5c7ce45bba0129759fa6779d3163cf2757a3c1e5456aa"
+            },
+            {
+              "file": "ecology/desert/silver_agave_developing.png",
+              "width": 80,
+              "height": 80,
+              "anchor": [
+                49,
+                79
+              ],
+              "bounds": [
+                27,
+                41,
+                45,
+                39
+              ],
+              "attachment": "ground",
+              "sha256": "c89fa8308ec01b5b2dac069c0d18855ce883fa3735673ce8d18d17edb1acf53a"
+            },
+            {
+              "file": "biomes/desert/07_silver_agave.png",
+              "width": 80,
+              "height": 80,
+              "anchor": [
+                49,
+                79
+              ],
+              "bounds": [
+                7,
+                18,
+                65,
+                62
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 49,
+                "y": 79,
+                "ellipse_width": 44,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            49,
+            79
+          ],
+          "size": [
+            80,
+            80
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "11_sunbaked_grass",
+          "08_dune_flower",
+          "19_oasis_wildflowers"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "03_dry_desert_tree",
+        "09_tumbleweed",
+        "12_sandstone_boulders",
+        "13_small_sandstone_arch",
+        "14_stone_cairns",
+        "15_wind_eroded_hoodoo",
+        "16_desert_rock",
+        "17_desert_dead_tree",
+        "18_dry_tumblebrush"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Saguaro roots in protected gravel pockets; agave hugs lee-side rock toes. Palms remain confined to existing suitable oasis habitat. Most exposed sand stays open even at maximum extent.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.14
+    },
+    "cave": {
+      "families": [
+        {
+          "id": "cave:pale_cave_fungi",
+          "frames": [
+            {
+              "file": "ecology/cave/pale_cave_fungi_young.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                34,
+                63
+              ],
+              "bounds": [
+                25,
+                48,
+                18,
+                16
+              ],
+              "attachment": "ground",
+              "sha256": "121e163a47a0ecdaca902f9ee29c276732ef6f09b4c56c9060db727f2b680fd6"
+            },
+            {
+              "file": "ecology/cave/pale_cave_fungi_developing.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                34,
+                63
+              ],
+              "bounds": [
+                20,
+                34,
+                28,
+                30
+              ],
+              "attachment": "ground",
+              "sha256": "d89d7ead0e160cdede23b3cf96fcf18ea9d4e3f5dda7725f0ad4c3480da4b843"
+            },
+            {
+              "file": "biomes/cave/09_pale_cave_fungi.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                34,
+                63
+              ],
+              "bounds": [
+                7,
+                17,
+                50,
+                47
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 34,
+                "y": 63,
+                "ellipse_width": 40,
+                "ellipse_height": 8,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            34,
+            63
+          ],
+          "size": [
+            64,
+            64
+          ]
+        },
+        {
+          "id": "cave:azure_cave_fungi",
+          "frames": [
+            {
+              "file": "ecology/cave/azure_cave_fungi_young.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                32,
+                63
+              ],
+              "bounds": [
+                24,
+                48,
+                16,
+                16
+              ],
+              "attachment": "ground",
+              "sha256": "af310c466a3457db113b8c766b0dd8c840abc0b4484c02d3532b536361a5b3e1"
+            },
+            {
+              "file": "ecology/cave/azure_cave_fungi_developing.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                32,
+                63
+              ],
+              "bounds": [
+                18,
+                34,
+                28,
+                30
+              ],
+              "attachment": "ground",
+              "sha256": "c64ae2ee66bb8341f6cfc3e3bb18cc85b66664fc9e29aa45e2e7d7a8206de2dc"
+            },
+            {
+              "file": "biomes/cave/11_azure_cave_fungi.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                32,
+                63
+              ],
+              "bounds": [
+                5,
+                17,
+                54,
+                47
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 32,
+                "y": 63,
+                "ellipse_width": 48,
+                "ellipse_height": 10,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            32,
+            63
+          ],
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "10_ochre_cave_fungi"
+        ],
+        "thresholds": [
+          0.35
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "01_stalagmite_spires",
+        "03_limestone_spikes",
+        "05_limestone_cluster",
+        "06_stone_tunnel",
+        "07_rounded_boulders",
+        "08_granite_boulder",
+        "12_desiccated_roots",
+        "13_slate_cluster",
+        "14_sharp_limestone",
+        "15_ancient_bone_spikes",
+        "16_dark_stone_rubble",
+        "18_dry_cave_roots",
+        "19_blue_cave_crystals",
+        "20_mossy_boulder"
+      ],
+      "overhead_only": [
+        "02_icy_ceiling_shelf",
+        "04_amber_stalactites",
+        "17_icy_ceiling"
+      ],
+      "extra": null,
+      "habitat": "Use damp shelf toes and protected rock recesses. Pale fungi favor dark moist pockets; azure fungi occupy fewer mineral-rich seams. Break colonies into irregular groups around open traversable stone.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.22
+    },
+    "crypt": {
+      "families": [
+        {
+          "id": "crypt:weeping_mourning_willow",
+          "frames": [
+            {
+              "file": "ecology/crypt/weeping_mourning_willow_young.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                35,
+                95
+              ],
+              "bounds": [
+                24,
+                69,
+                23,
+                27
+              ],
+              "attachment": "ground",
+              "sha256": "acec6f15f0ec2095f6c46d367bfe9226db9059d9ad44829cb76d3605633335d7"
+            },
+            {
+              "file": "ecology/crypt/weeping_mourning_willow_developing.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                35,
+                95
+              ],
+              "bounds": [
+                11,
+                45,
+                49,
+                51
+              ],
+              "attachment": "ground",
+              "sha256": "bc56d340d26f67af0acac361b8f7a6c1a49bf1c0aef44f15a9f10244bee9ec95"
+            },
+            {
+              "file": "biomes/crypt/03_weeping_mourning_willow.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                35,
+                95
+              ],
+              "bounds": [
+                10,
+                17,
+                60,
+                79
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 35,
+                "y": 95,
+                "ellipse_width": 50,
+                "ellipse_height": 10,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            35,
+            95
+          ],
+          "size": [
+            80,
+            96
+          ]
+        },
+        {
+          "id": "crypt:spectral_toadstools",
+          "frames": [
+            {
+              "file": "ecology/crypt/spectral_toadstools_young.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                33,
+                79
+              ],
+              "bounds": [
+                23,
+                63,
+                20,
+                17
+              ],
+              "attachment": "ground",
+              "sha256": "1c8e0b6043e783274e6fd43cd291c0eb4b8f126cc70488a6d8e5980dd81bc7b4"
+            },
+            {
+              "file": "ecology/crypt/spectral_toadstools_developing.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                33,
+                79
+              ],
+              "bounds": [
+                18,
+                48,
+                31,
+                32
+              ],
+              "attachment": "ground",
+              "sha256": "13393b313837afcfd5c307e7c1bdbf57c5dc510b53326cfda584532712b2152e"
+            },
+            {
+              "file": "biomes/crypt/05_spectral_toadstools.png",
+              "width": 64,
+              "height": 80,
+              "anchor": [
+                33,
+                79
+              ],
+              "bounds": [
+                10,
+                31,
+                47,
+                49
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 33,
+                "y": 79,
+                "ellipse_width": 50,
+                "ellipse_height": 10,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            33,
+            79
+          ],
+          "size": [
+            64,
+            80
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "08_white_funeral_lilies",
+          "09_bone_white_mushrooms",
+          "07_violet_ghost_thorns"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "01_dead_graveyard_tree",
+        "06_lichen_tombstone",
+        "10_thorny_dead_twigs",
+        "11_old_grave_arch",
+        "12_stone_cross",
+        "13_graveyard_columns",
+        "14_fallen_tombstones",
+        "15_votive_candles",
+        "16_broken_masonry",
+        "18_ruined_sarcophagus",
+        "19_stone_cross",
+        "20_votive_candles"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Willows root in shaded soil beyond grave lanes; spectral fungi favor damp masonry margins. Preserve long quiet gaps and sightlines between fixed memorials.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.22
+    },
+    "crystal_cavern": {
+      "families": [
+        {
+          "id": "crystal_cavern:cyan_crystal_tree",
+          "frames": [
+            {
+              "file": "ecology/crystal_cavern/cyan_crystal_tree_young.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                29,
+                69,
+                18,
+                27
+              ],
+              "attachment": "ground",
+              "sha256": "12bd9c1c28bd47d300699286fa7063ac9634739c58bbb8d5cc8febbdfdbcd998"
+            },
+            {
+              "file": "ecology/crystal_cavern/cyan_crystal_tree_developing.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                18,
+                45,
+                41,
+                51
+              ],
+              "attachment": "ground",
+              "sha256": "59bb95794d6b44de3299d733e9bb21b26fda9b0bb49c7497f63b89bd7202de0c"
+            },
+            {
+              "file": "biomes/crystal_cavern/01_cyan_crystal_tree.png",
+              "width": 64,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                3,
+                18,
+                57,
+                78
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 38,
+                "y": 95,
+                "ellipse_width": 44,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "feature"
+            }
+          ],
+          "anchor": [
+            38,
+            95
+          ],
+          "size": [
+            64,
+            96
+          ]
+        },
+        {
+          "id": "crystal_cavern:pink_crystal_tree",
+          "frames": [
+            {
+              "file": "ecology/crystal_cavern/pink_crystal_tree_young.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                39,
+                95
+              ],
+              "bounds": [
+                31,
+                69,
+                17,
+                27
+              ],
+              "attachment": "ground",
+              "sha256": "eb202f6bad88f84004bc6835a063047012070a9e789ab2702510111975990a53"
+            },
+            {
+              "file": "ecology/crystal_cavern/pink_crystal_tree_developing.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                39,
+                95
+              ],
+              "bounds": [
+                19,
+                45,
+                40,
+                51
+              ],
+              "attachment": "ground",
+              "sha256": "7989315bf9462109b1ca25afadd6cc1f8b9ea7fb60f9c281795e64723dcd9d86"
+            },
+            {
+              "file": "biomes/crystal_cavern/03_pink_crystal_tree.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                39,
+                95
+              ],
+              "bounds": [
+                9,
+                17,
+                58,
+                79
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 39,
+                "y": 95,
+                "ellipse_width": 44,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "feature"
+            }
+          ],
+          "anchor": [
+            39,
+            95
+          ],
+          "size": [
+            80,
+            96
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "09_violet_shard_cluster",
+          "18_glowbells",
+          "11_electric_fossil_fern"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "02_sapphire_spire",
+        "08_amethyst_spire",
+        "12_amethyst_rocks",
+        "13_tall_violet_prisms",
+        "14_indigo_crystal_peak",
+        "15_glittering_geode",
+        "20_amethyst_geode"
+      ],
+      "overhead_only": [
+        "04_amethyst_ceiling"
+      ],
+      "extra": null,
+      "habitat": "Cyan and pink families occupy separately assigned persistent mineral seams. Branching follows a few preferred vein directions, with generous bare faceted ground between families.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.25
+    },
+    "poison_swamp": {
+      "families": [
+        {
+          "id": "poison_swamp:tangled_mangrove",
+          "frames": [
+            {
+              "file": "ecology/poison_swamp/tangled_mangrove_young.png",
+              "width": 48,
+              "height": 64,
+              "anchor": [
+                23,
+                63
+              ],
+              "bounds": [
+                17,
+                50,
+                13,
+                14
+              ],
+              "attachment": "ground",
+              "sha256": "f4eb81d56cbeed288b1fac4da82ade412825a1fda2426ecbde0acd1339d43289"
+            },
+            {
+              "file": "ecology/poison_swamp/tangled_mangrove_developing.png",
+              "width": 48,
+              "height": 64,
+              "anchor": [
+                23,
+                63
+              ],
+              "bounds": [
+                11,
+                39,
+                25,
+                25
+              ],
+              "attachment": "ground",
+              "sha256": "62e2143c3b8b585b6ae0226bc2dfe72054f5e9088219c746a42907543c4c32f4"
+            },
+            {
+              "file": "biomes/poison_swamp/12_tangled_mangrove.png",
+              "width": 48,
+              "height": 64,
+              "anchor": [
+                23,
+                63
+              ],
+              "bounds": [
+                4,
+                25,
+                40,
+                39
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 23,
+                "y": 63,
+                "ellipse_width": 32,
+                "ellipse_height": 6,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            23,
+            63
+          ],
+          "size": [
+            48,
+            64
+          ]
+        },
+        {
+          "id": "poison_swamp:acid_cap_mushrooms",
+          "frames": [
+            {
+              "file": "ecology/poison_swamp/acid_cap_mushrooms_young.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                16,
+                69,
+                44,
+                27
+              ],
+              "attachment": "ground",
+              "sha256": "377da7a9f33a5126514959388f9542f4f9c7422200cde41d2960d359cb84e840"
+            },
+            {
+              "file": "ecology/poison_swamp/acid_cap_mushrooms_developing.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                6,
+                46,
+                65,
+                50
+              ],
+              "attachment": "ground",
+              "sha256": "8f962d6d01e52c59e6cf3ecefdb71a3771bef0436c4dc1fb8842b26ed9ba7214"
+            },
+            {
+              "file": "biomes/poison_swamp/03_acid_cap_mushrooms.png",
+              "width": 80,
+              "height": 96,
+              "anchor": [
+                38,
+                95
+              ],
+              "bounds": [
+                7,
+                17,
+                65,
+                79
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 38,
+                "y": 95,
+                "ellipse_width": 68,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            38,
+            95
+          ],
+          "size": [
+            80,
+            96
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "07_toxic_cattails",
+          "08_swamp_reeds",
+          "20_glowing_mushrooms"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "09_mushroom_platform",
+        "13_mossy_swamp_rocks",
+        "14_bubbling_acid_pool",
+        "15_violet_slime_spire",
+        "16_toxic_stump",
+        "18_smoky_pool",
+        "19_toxic_spring"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Mangrove roots require supported hummocks beside wet margins; acid-cap fungi prefer damp root pockets above water. Use irregular edge-following neighborhoods with open channels and a dry work core.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.28
+    },
+    "ancient_ruins": {
+      "families": [
+        {
+          "id": "ancient_ruins:ancient_fern",
+          "frames": [
+            {
+              "file": "ecology/ancient_ruins/ancient_fern_young.png",
+              "width": 80,
+              "height": 64,
+              "anchor": [
+                35,
+                63
+              ],
+              "bounds": [
+                26,
+                48,
+                18,
+                16
+              ],
+              "attachment": "ground",
+              "sha256": "b1809137dbc1ad4ccbc44a6742aa5061a97a313aff3ab224e5be29c2ed77dd95"
+            },
+            {
+              "file": "ecology/ancient_ruins/ancient_fern_developing.png",
+              "width": 80,
+              "height": 64,
+              "anchor": [
+                35,
+                63
+              ],
+              "bounds": [
+                16,
+                34,
+                38,
+                30
+              ],
+              "attachment": "ground",
+              "sha256": "4891dee09a6b8535f88a9e3d9f3481700e6234d984e16386f76deadf86b4acdb"
+            },
+            {
+              "file": "biomes/ancient_ruins/11_ancient_fern.png",
+              "width": 80,
+              "height": 64,
+              "anchor": [
+                35,
+                63
+              ],
+              "bounds": [
+                10,
+                17,
+                60,
+                47
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 35,
+                "y": 63,
+                "ellipse_width": 52,
+                "ellipse_height": 10,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            35,
+            63
+          ],
+          "size": [
+            80,
+            64
+          ]
+        },
+        {
+          "id": "ancient_ruins:purple_ruin_heather",
+          "frames": [
+            {
+              "file": "ecology/ancient_ruins/purple_ruin_heather_young.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                31,
+                63
+              ],
+              "bounds": [
+                23,
+                48,
+                16,
+                16
+              ],
+              "attachment": "ground",
+              "sha256": "5dc42b7d88bc2954a55359162623e0c18876a1c03567ea4f12972c0e0e5f5414"
+            },
+            {
+              "file": "ecology/ancient_ruins/purple_ruin_heather_developing.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                31,
+                63
+              ],
+              "bounds": [
+                17,
+                35,
+                28,
+                29
+              ],
+              "attachment": "ground",
+              "sha256": "da89c7d37275175439e248ed38bc5aca447e33136c53b93a6caa1029540a7634"
+            },
+            {
+              "file": "biomes/ancient_ruins/10_purple_ruin_heather.png",
+              "width": 64,
+              "height": 64,
+              "anchor": [
+                31,
+                63
+              ],
+              "bounds": [
+                5,
+                18,
+                53,
+                46
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 31,
+                "y": 63,
+                "ellipse_width": 44,
+                "ellipse_height": 9,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            31,
+            63
+          ],
+          "size": [
+            64,
+            64
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "09_white_ruin_wildflowers",
+          "19_temple_daisies",
+          "05_rocky_fern"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "01_ancient_column",
+        "02_ivy_ruined_wall",
+        "03_mossy_stone_arch",
+        "04_broken_limestone_pillar",
+        "06_buried_stone_face",
+        "07_ivy_slab",
+        "08_stone_block_cluster",
+        "12_fallen_masonry",
+        "13_ruined_mossy_pedestal",
+        "14_old_tree_roots",
+        "15_carved_stone_disc",
+        "16_mossy_rubble",
+        "17_ivy_pillar",
+        "18_marble_statue_head",
+        "20_crumbling_altar"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Use persistent joints and rubble-foot pockets from the terrace layout. Ferns favor shaded joints; heather favors exposed soil seams. Vegetation follows discontinuous seams rather than filling every courtyard.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.2
+    },
+    "cyberpunk_city": {
+      "families": [
+        {
+          "id": "cyberpunk_city:neon_pink_sakura",
+          "frames": [
+            {
+              "file": "ecology/cyberpunk_city/neon_pink_sakura_young.png",
+              "width": 128,
+              "height": 96,
+              "anchor": [
+                59,
+                95
+              ],
+              "bounds": [
+                45,
+                69,
+                28,
+                27
+              ],
+              "attachment": "ground",
+              "sha256": "27c48c3d02246aee2353efeba33f4a6096a210fb32bd9274184c8413021c3ec5"
+            },
+            {
+              "file": "ecology/cyberpunk_city/neon_pink_sakura_developing.png",
+              "width": 128,
+              "height": 96,
+              "anchor": [
+                59,
+                95
+              ],
+              "bounds": [
+                32,
+                47,
+                54,
+                49
+              ],
+              "attachment": "ground",
+              "sha256": "4400dedac905f546aa7ec9c096feb684cc8cbee2d433d289cc4e95c0130962c0"
+            },
+            {
+              "file": "biomes/cyberpunk_city/01_neon_pink_sakura.png",
+              "width": 128,
+              "height": 96,
+              "anchor": [
+                59,
+                95
+              ],
+              "bounds": [
+                4,
+                19,
+                104,
+                77
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 59,
+                "y": 95,
+                "ellipse_width": 58,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            59,
+            95
+          ],
+          "size": [
+            128,
+            96
+          ]
+        },
+        {
+          "id": "cyberpunk_city:neon_bamboo",
+          "frames": [
+            {
+              "file": "ecology/cyberpunk_city/neon_bamboo_young.png",
+              "width": 80,
+              "height": 80,
+              "anchor": [
+                55,
+                79
+              ],
+              "bounds": [
+                48,
+                61,
+                14,
+                19
+              ],
+              "attachment": "ground",
+              "sha256": "9a8b1f80bb2881905f62e71dd5c4c6ca74bad6b3aab69a705ea6e479973bdcb4"
+            },
+            {
+              "file": "ecology/cyberpunk_city/neon_bamboo_developing.png",
+              "width": 80,
+              "height": 80,
+              "anchor": [
+                55,
+                79
+              ],
+              "bounds": [
+                41,
+                44,
+                28,
+                36
+              ],
+              "attachment": "ground",
+              "sha256": "4932bfb86258618e3bdbd7f9ce31a762f96046e7e975cdb8ef87b6b69df50b02"
+            },
+            {
+              "file": "biomes/cyberpunk_city/06_neon_bamboo.png",
+              "width": 80,
+              "height": 80,
+              "anchor": [
+                55,
+                79
+              ],
+              "bounds": [
+                33,
+                24,
+                36,
+                56
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 55,
+                "y": 79,
+                "ellipse_width": 30,
+                "ellipse_height": 6,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            55,
+            79
+          ],
+          "size": [
+            80,
+            80
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "08_electric_fern",
+          "11_cyan_circuit_grass",
+          "07_rooftop_magenta_plant"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "15_glowing_street_bollard",
+        "20_concrete_planter"
+      ],
+      "overhead_only": [
+        "14_hanging_city_planter"
+      ],
+      "extra": null,
+      "habitat": "Sakura root pockets occupy broken paving beds; bamboo grows in narrow discontinuous service strips. Fix strip direction and container identity; preserve access corridors.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.22
+    },
+    "clockwork_garden": {
+      "families": [
+        {
+          "id": "clockwork_garden:cogwood_tree",
+          "frames": [
+            {
+              "file": "ecology/clockwork_garden/cogwood_tree_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                77,
+                159
+              ],
+              "bounds": [
+                55,
+                112,
+                45,
+                48
+              ],
+              "attachment": "ground",
+              "sha256": "eee58004473412b3475a2592275b72d644d621813aab5e949261eccd4936c5bc"
+            },
+            {
+              "file": "ecology/clockwork_garden/cogwood_tree_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                77,
+                159
+              ],
+              "bounds": [
+                39,
+                70,
+                77,
+                90
+              ],
+              "attachment": "ground",
+              "sha256": "b29b0d6b8c95b2f2408110ef5e1f4054a8d74a48cb6dfbfd9f15966137e79e56"
+            },
+            {
+              "file": "biomes/clockwork_garden/01_cogwood_tree.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                77,
+                159
+              ],
+              "bounds": [
+                11,
+                22,
+                137,
+                138
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 77,
+                "y": 159,
+                "ellipse_width": 128,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "feature"
+            }
+          ],
+          "anchor": [
+            77,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        },
+        {
+          "id": "clockwork_garden:brass_sunflower",
+          "frames": [
+            {
+              "file": "ecology/clockwork_garden/brass_sunflower_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                78,
+                159
+              ],
+              "bounds": [
+                60,
+                112,
+                37,
+                48
+              ],
+              "attachment": "ground",
+              "sha256": "77de3588d31119bf397053341d77d08eb80c356162371cf0435ed075b74238b6"
+            },
+            {
+              "file": "ecology/clockwork_garden/brass_sunflower_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                78,
+                159
+              ],
+              "bounds": [
+                45,
+                70,
+                66,
+                90
+              ],
+              "attachment": "ground",
+              "sha256": "1d35e14c2576b3183956affd142404ca63b2219ac3ba5bb383bd18c41cfae6db"
+            },
+            {
+              "file": "biomes/clockwork_garden/02_brass_sunflower.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                78,
+                159
+              ],
+              "bounds": [
+                15,
+                22,
+                129,
+                138
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 78,
+                "y": 159,
+                "ellipse_width": 92,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            78,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "11_clockwork_fern",
+          "09_spiral_springs",
+          "12_brass_buds"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "18_cogwood_stump"
+      ],
+      "overhead_only": [
+        "05_pendulum_vines"
+      ],
+      "extra": null,
+      "habitat": "Cogwood takes fixed verdigris pockets beside machine-bed seams. Brass sunflowers occupy smaller socket groups. Use incomplete repeated intervals with seed-fixed omissions, keeping service lanes open.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.24
+    },
+    "abyssal_seafloor": {
+      "families": [
+        {
+          "id": "abyssal_seafloor:tube_coral",
+          "frames": [
+            {
+              "file": "ecology/abyssal_seafloor/tube_coral_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                72,
+                159
+              ],
+              "bounds": [
+                45,
+                116,
+                55,
+                44
+              ],
+              "attachment": "ground",
+              "sha256": "d794a51a0215839cec0d56919186114708a4f1f990b9eec4fad4642d7c670ece"
+            },
+            {
+              "file": "ecology/abyssal_seafloor/tube_coral_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                72,
+                159
+              ],
+              "bounds": [
+                31,
+                77,
+                82,
+                83
+              ],
+              "attachment": "ground",
+              "sha256": "73d3e80fb6690e579368ac469675cd676ca188616995d0058efd88879e57e8e8"
+            },
+            {
+              "file": "biomes/abyssal_seafloor/04_tube_coral.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                72,
+                159
+              ],
+              "bounds": [
+                11,
+                33,
+                140,
+                127
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 72,
+                "y": 159,
+                "ellipse_width": 114,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            72,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        },
+        {
+          "id": "abyssal_seafloor:fan_coral",
+          "frames": [
+            {
+              "file": "ecology/abyssal_seafloor/fan_coral_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                76,
+                159
+              ],
+              "bounds": [
+                50,
+                113,
+                52,
+                47
+              ],
+              "attachment": "ground",
+              "sha256": "1216aec2e133ef3c7f29210d351bb72cd9177dc393c90622ba8bb6250b60c205"
+            },
+            {
+              "file": "ecology/abyssal_seafloor/fan_coral_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                76,
+                159
+              ],
+              "bounds": [
+                26,
+                74,
+                100,
+                86
+              ],
+              "attachment": "ground",
+              "sha256": "b445b4fbfcd019fdc98e715a537e336eaa8c2c90928b9d0db1034bb05d63cf7a"
+            },
+            {
+              "file": "biomes/abyssal_seafloor/05_fan_coral.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                76,
+                159
+              ],
+              "bounds": [
+                9,
+                27,
+                140,
+                133
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 76,
+                "y": 159,
+                "ellipse_width": 98,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            76,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "10_barnacle_colony",
+          "08_kelp_leaves",
+          "07_pearl_shells"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "09_hydrothermal_vent",
+        "18_prism_reef"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Anchor tube coral to mineral ledges and fan coral to sheltered ridge flanks. Fix one current direction; arrange colonies in broken ribbons, with kelp on their downstream margins and shell pockets in shelter.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.26
+    },
+    "ashen_cathedral": {
+      "families": [
+        {
+          "id": "ashen_cathedral:ashberry_shrub",
+          "frames": [
+            {
+              "file": "ecology/ashen_cathedral/ashberry_shrub_young.png",
+              "width": 160,
+              "height": 128,
+              "anchor": [
+                71,
+                127
+              ],
+              "bounds": [
+                50,
+                92,
+                43,
+                36
+              ],
+              "attachment": "ground",
+              "sha256": "aac193ef17ec443ca688e8867bdd510dd17c471633dde19281d1ffefe9990230"
+            },
+            {
+              "file": "ecology/ashen_cathedral/ashberry_shrub_developing.png",
+              "width": 160,
+              "height": 128,
+              "anchor": [
+                71,
+                127
+              ],
+              "bounds": [
+                29,
+                60,
+                85,
+                68
+              ],
+              "attachment": "ground",
+              "sha256": "96eb70f95589fbd7498b9f449e8b2d9f44d83937a3d51dfe9c78717db691b369"
+            },
+            {
+              "file": "biomes/ashen_cathedral/03_ashberry_shrub.png",
+              "width": 160,
+              "height": 128,
+              "anchor": [
+                71,
+                127
+              ],
+              "bounds": [
+                9,
+                24,
+                140,
+                104
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 71,
+                "y": 127,
+                "ellipse_width": 128,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            71,
+            127
+          ],
+          "size": [
+            160,
+            128
+          ]
+        },
+        {
+          "id": "ashen_cathedral:stone_lily",
+          "frames": [
+            {
+              "file": "ecology/ashen_cathedral/stone_lily_young.png",
+              "width": 144,
+              "height": 144,
+              "anchor": [
+                68,
+                143
+              ],
+              "bounds": [
+                44,
+                103,
+                49,
+                41
+              ],
+              "attachment": "ground",
+              "sha256": "5a0a36fd744c29b83ea0272422447142d1ca55296d20023769fa144a0e329aa4"
+            },
+            {
+              "file": "ecology/ashen_cathedral/stone_lily_developing.png",
+              "width": 144,
+              "height": 144,
+              "anchor": [
+                68,
+                143
+              ],
+              "bounds": [
+                28,
+                67,
+                81,
+                77
+              ],
+              "attachment": "ground",
+              "sha256": "cf739fab07ee8c394500f73bdbec4e68f2fc36dd8c6c3303566feb0756ef8b04"
+            },
+            {
+              "file": "biomes/ashen_cathedral/07_stone_lily.png",
+              "width": 144,
+              "height": 144,
+              "anchor": [
+                68,
+                143
+              ],
+              "bounds": [
+                15,
+                26,
+                115,
+                118
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 68,
+                "y": 143,
+                "ellipse_width": 104,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            68,
+            143
+          ],
+          "size": [
+            144,
+            144
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "13_pale_flowers",
+          "12_ash_buds",
+          "06_dark_brambles"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "01_ribbed_pale_tree",
+        "04_white_root_arch",
+        "08_crimson_ruin_arch",
+        "10_shrine_ruin",
+        "17_collapsed_arch",
+        "18_ashen_arch"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Ashberry roots occupy protected ash pockets beside fixed masonry; stone lilies occupy sheltered pale silt seams. Keep processional lanes empty and use asymmetric clusters beside, not across, the ribs.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.22
+    },
+    "dreamscape": {
+      "families": [
+        {
+          "id": "dreamscape:cloudcap_mushrooms",
+          "frames": [
+            {
+              "file": "ecology/dreamscape/cloudcap_mushrooms_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                72,
+                159
+              ],
+              "bounds": [
+                53,
+                112,
+                39,
+                48
+              ],
+              "attachment": "ground",
+              "sha256": "ccdd909530dfbb6b0461d8d51441348ba5784f868fd7bcfe3d99c9071c590c1c"
+            },
+            {
+              "file": "ecology/dreamscape/cloudcap_mushrooms_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                72,
+                159
+              ],
+              "bounds": [
+                35,
+                70,
+                75,
+                90
+              ],
+              "attachment": "ground",
+              "sha256": "93a92a867761b2a1225cec58750b5cadce3af6c752f63559df7fa764a41c5a9f"
+            },
+            {
+              "file": "biomes/dreamscape/03_cloudcap_mushrooms.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                72,
+                159
+              ],
+              "bounds": [
+                11,
+                22,
+                138,
+                138
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 72,
+                "y": 159,
+                "ellipse_width": 118,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            72,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        },
+        {
+          "id": "dreamscape:prism_bloom",
+          "frames": [
+            {
+              "file": "ecology/dreamscape/prism_bloom_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                85,
+                159
+              ],
+              "bounds": [
+                60,
+                113,
+                51,
+                47
+              ],
+              "attachment": "ground",
+              "sha256": "48777469d60ddaedd4fb0ad42535c8b29497aa717f67c692a18f8d75a731f974"
+            },
+            {
+              "file": "ecology/dreamscape/prism_bloom_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                85,
+                159
+              ],
+              "bounds": [
+                43,
+                73,
+                84,
+                87
+              ],
+              "attachment": "ground",
+              "sha256": "5cbe8dd914a221141bf916e7ccf5800acb88a6e5de3f9f4b5761d8e68f714aae"
+            },
+            {
+              "file": "biomes/dreamscape/04_prism_bloom.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                85,
+                159
+              ],
+              "bounds": [
+                11,
+                26,
+                138,
+                134
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 85,
+                "y": 159,
+                "ellipse_width": 76,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            85,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "11_dream_seeds",
+          "09_moonlit_grasses",
+          "16_prism_sprigs"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "05_pendant_canopy",
+        "08_spiral_stair",
+        "10_orbiting_islands",
+        "14_ribbon_arch",
+        "17_moon_cloud",
+        "18_floating_lotus_river"
+      ],
+      "overhead_only": [
+        "06_hanging_orbs",
+        "20_hanging_light_arches"
+      ],
+      "extra": null,
+      "habitat": "Cloudcaps occupy soft cloud banks; prism blooms align with fixed refractive seams. Use separated dream-pockets with open negative space between them, never arbitrary floating clutter across action regions.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.22
+    },
+    "flesh_garden": {
+      "families": [
+        {
+          "id": "flesh_garden:cartilage_coral",
+          "frames": [
+            {
+              "file": "ecology/flesh_garden/cartilage_coral_young.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                73,
+                159
+              ],
+              "bounds": [
+                51,
+                115,
+                44,
+                45
+              ],
+              "attachment": "ground",
+              "sha256": "31a495c5122e99a1c288081501003709f1cc1d280ddcc0fe727dbb479eb1a021"
+            },
+            {
+              "file": "ecology/flesh_garden/cartilage_coral_developing.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                73,
+                159
+              ],
+              "bounds": [
+                35,
+                76,
+                76,
+                84
+              ],
+              "attachment": "ground",
+              "sha256": "94790e7cf86259782d635ef2e1cf681767e8278350fbb7f5692e84a501402e59"
+            },
+            {
+              "file": "biomes/flesh_garden/04_cartilage_coral.png",
+              "width": 160,
+              "height": 160,
+              "anchor": [
+                73,
+                159
+              ],
+              "bounds": [
+                11,
+                31,
+                138,
+                129
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 73,
+                "y": 159,
+                "ellipse_width": 100,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "accent"
+            }
+          ],
+          "anchor": [
+            73,
+            159
+          ],
+          "size": [
+            160,
+            160
+          ]
+        },
+        {
+          "id": "flesh_garden:flesh_fern",
+          "frames": [
+            {
+              "file": "ecology/flesh_garden/flesh_fern_young.png",
+              "width": 144,
+              "height": 144,
+              "anchor": [
+                69,
+                143
+              ],
+              "bounds": [
+                46,
+                103,
+                47,
+                41
+              ],
+              "attachment": "ground",
+              "sha256": "c4fb682620293ff116402d4ebeeb1a3c885b1f36af8088fa0d75c99a2259c69d"
+            },
+            {
+              "file": "ecology/flesh_garden/flesh_fern_developing.png",
+              "width": 144,
+              "height": 144,
+              "anchor": [
+                69,
+                143
+              ],
+              "bounds": [
+                28,
+                67,
+                82,
+                77
+              ],
+              "attachment": "ground",
+              "sha256": "7df2c22a00fd4fd298baaf27e75d31a71de423e41af4d711db959369a1c5ceb3"
+            },
+            {
+              "file": "biomes/flesh_garden/09_flesh_fern.png",
+              "width": 144,
+              "height": 144,
+              "anchor": [
+                69,
+                143
+              ],
+              "bounds": [
+                14,
+                26,
+                116,
+                118
+              ],
+              "attachment": "ground",
+              "shadow": {
+                "enabled": true,
+                "x": 69,
+                "y": 143,
+                "ellipse_width": 78,
+                "ellipse_height": 12,
+                "opacity": 0.26,
+                "style": "runtime_ellipse_recommended"
+              },
+              "role": "ground"
+            }
+          ],
+          "anchor": [
+            69,
+            143
+          ],
+          "size": [
+            144,
+            144
+          ]
+        }
+      ],
+      "companions": {
+        "ids": [
+          "12_blood_pods",
+          "14_spore_globules",
+          "15_bone_fern"
+        ],
+        "thresholds": [
+          0.35,
+          0.52,
+          0.66
+        ],
+        "rule": "one hidden/visible threshold per fixed-form slot; stable rank offset; habitat required; fixed landmarks exempt"
+      },
+      "fixed_landmarks": [
+        "01_ribcage_tree",
+        "05_bone_branches",
+        "18_marrow_stump"
+      ],
+      "overhead_only": [],
+      "extra": null,
+      "habitat": "Cartilage coral anchors to thick tissue nodes; flesh fern occupies sheltered membrane folds. Follow a few stable branching seams with irregular gaps; preserve a clear central work surface.",
+      "thresholds": [
+        0.14,
+        0.44,
+        0.76
+      ],
+      "coverage": 0.26
+    }
+  }
+}

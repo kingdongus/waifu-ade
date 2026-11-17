@@ -1,0 +1,3363 @@
+{
+  "schema_version": 1,
+  "roster_version": "flesh_garden_revision_2",
+  "biome": "flesh_garden",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#291E2C",
+    "#51313F",
+    "#7D4656",
+    "#A56873",
+    "#C69C97",
+    "#D5BDA8",
+    "#685260",
+    "#9F657B",
+    "#E885A5",
+    "#D8A0B6",
+    "#BDA8BA",
+    "#B4AB9E"
+  ],
+  "enemies": [
+    {
+      "id": "palm_mite",
+      "name": "Palm Mite",
+      "biome": "flesh_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_palm_mite_normal.png",
+          "size_px": [
+            48,
+            40
+          ],
+          "anchor_px": [
+            19,
+            39
+          ],
+          "crop_origin_px": [
+            2,
+            5
+          ],
+          "logical_canvas_px": [
+            55,
+            50
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            21,
+            44
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a0b288e11219b3dca2b263414ceed77bd157fcb17c33f6cc6bfc8aea26111762",
+          "source_file": "art/palm_mite_normal_source.png",
+          "source_sha256": "41aad329b26223eb3a029cc7d6c4208726ea858fd435e094cd5ff5f602abd245",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_palm_mite_hit.png",
+          "size_px": [
+            48,
+            40
+          ],
+          "anchor_px": [
+            19,
+            39
+          ],
+          "crop_origin_px": [
+            2,
+            5
+          ],
+          "logical_canvas_px": [
+            55,
+            50
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            21,
+            44
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0aff78ad5cac1c16149157916c51ee7134c3703a9a66eafc6b547720d0e3f6fe",
+          "source_file": "art/palm_mite_hit_source.png",
+          "source_sha256": "aea02f50f7aaf302c5c4f53f92d31a3894906442c0f8d9098f5c469b8ae3de37",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        21,
+        44
+      ],
+      "source_to_logical_scale": 0.04206098843322818,
+      "facing": "oblique",
+      "family": "hands",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -19,
+        -39,
+        29,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -47
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -22
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          12,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "ocular_slug",
+      "name": "Ocular Slug",
+      "biome": "flesh_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_ocular_slug_normal.png",
+          "size_px": [
+            57,
+            44
+          ],
+          "anchor_px": [
+            22,
+            43
+          ],
+          "crop_origin_px": [
+            6,
+            1
+          ],
+          "logical_canvas_px": [
+            70,
+            46
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            28,
+            44
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9110a76f147b1069be8411dcefffddd4c8db839fb79726f697c969e39ae76f77",
+          "source_file": "art/ocular_slug_normal_source.png",
+          "source_sha256": "65c74dc19e037c7eda9e5178b3d8a13630b1dceec2a045a4270bd013914b925c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_ocular_slug_hit.png",
+          "size_px": [
+            57,
+            40
+          ],
+          "anchor_px": [
+            22,
+            39
+          ],
+          "crop_origin_px": [
+            6,
+            5
+          ],
+          "logical_canvas_px": [
+            70,
+            46
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            28,
+            44
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1801ddbdb0e1f0c33cb799c2b8be1b563594e3576fdf9e6191f0e293b90acdf2",
+          "source_file": "art/ocular_slug_hit_source.png",
+          "source_sha256": "94ecd2a015221aab4b98c586baa5a83dfdf5addd559410c73decb90493b9fb9c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        28,
+        44
+      ],
+      "source_to_logical_scale": 0.04540763673890609,
+      "facing": "oblique",
+      "family": "eyes",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -22,
+        -43,
+        35,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          15,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "jaw_tick",
+      "name": "Jaw Tick",
+      "biome": "flesh_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_jaw_tick_normal.png",
+          "size_px": [
+            60,
+            44
+          ],
+          "anchor_px": [
+            25,
+            43
+          ],
+          "crop_origin_px": [
+            10,
+            6
+          ],
+          "logical_canvas_px": [
+            81,
+            54
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            35,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c716ec72abedccfe9b03516a1cf1c62e08a220e6fbaadc66f652699da4a924bd",
+          "source_file": "art/jaw_tick_normal_source.png",
+          "source_sha256": "f3534ceedf98f8ad51505ae64063fa7f34204ea43dc9a42aed4138d76fdeda13",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_jaw_tick_hit.png",
+          "size_px": [
+            60,
+            44
+          ],
+          "anchor_px": [
+            25,
+            43
+          ],
+          "crop_origin_px": [
+            10,
+            6
+          ],
+          "logical_canvas_px": [
+            81,
+            54
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            35,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4594adfb306488ba7f6d540a921920806ae7b34258663197b14e2cec1c93db00",
+          "source_file": "art/jaw_tick_hit_source.png",
+          "source_sha256": "85dc91eefa8734ade58b21600b3dcbb360629d33abe659519db38ba01997f466",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        35,
+        49
+      ],
+      "source_to_logical_scale": 0.052948255114320095,
+      "facing": "oblique",
+      "family": "mouths",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -25,
+        -43,
+        35,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          16,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "lunglet",
+      "name": "Lunglet",
+      "biome": "flesh_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_lunglet_normal.png",
+          "size_px": [
+            55,
+            47
+          ],
+          "anchor_px": [
+            18,
+            46
+          ],
+          "crop_origin_px": [
+            11,
+            3
+          ],
+          "logical_canvas_px": [
+            80,
+            53
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            29,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f3cde6a3bba918a7a88385401c843928c18013d00fc3fee0b2810c43da39435a",
+          "source_file": "art/lunglet_normal_source.png",
+          "source_sha256": "4957298f86c6695b848394c3b9c426ab79407d9c222167d3698bcddc83dd9be9",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_lunglet_hit.png",
+          "size_px": [
+            55,
+            41
+          ],
+          "anchor_px": [
+            18,
+            40
+          ],
+          "crop_origin_px": [
+            11,
+            9
+          ],
+          "logical_canvas_px": [
+            80,
+            53
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            29,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e9af54f61f06d84190f892fdac96507c43caeb0c2b487c41b776f10f2f2bf7d1",
+          "source_file": "art/lunglet_hit_source.png",
+          "source_sha256": "e75c5e025526f6dadb0d07140fe15ea4bb1391b35b46704158aabb193cdc3303",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        29,
+        49
+      ],
+      "source_to_logical_scale": 0.05194805194805195,
+      "facing": "oblique",
+      "family": "breathers",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -18,
+        -46,
+        37,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -54
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          14,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "heel_walker",
+      "name": "Heel Walker",
+      "biome": "flesh_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_heel_walker_normal.png",
+          "size_px": [
+            55,
+            56
+          ],
+          "anchor_px": [
+            38,
+            55
+          ],
+          "crop_origin_px": [
+            0,
+            3
+          ],
+          "logical_canvas_px": [
+            56,
+            60
+          ],
+          "source_canvas_px": [
+            1209,
+            1301
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            58
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "733cadb6940824f78a8feb480155bac754d5eb0a49354dc4065b593ba08a47c3",
+          "source_file": "art/heel_walker_normal_source.png",
+          "source_sha256": "90200d59140554a3764a8786e98b3d80d1e17ffacb39244a1112531d94eede33",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_heel_walker_hit.png",
+          "size_px": [
+            56,
+            53
+          ],
+          "anchor_px": [
+            38,
+            52
+          ],
+          "crop_origin_px": [
+            0,
+            6
+          ],
+          "logical_canvas_px": [
+            56,
+            60
+          ],
+          "source_canvas_px": [
+            1209,
+            1301
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            58
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a0be34ac0bb7eac160b8a258c94e93985a047019569b7ef833451ec7dec9082a",
+          "source_file": "art/heel_walker_hit_source.png",
+          "source_sha256": "21f1ac6a0e634ef9bd06c8cc08d9fbf44e4a66564416c9b403bc36beb98f802d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        38,
+        58
+      ],
+      "source_to_logical_scale": 0.04601479046836483,
+      "facing": "oblique",
+      "family": "misproportions",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -38,
+        -55,
+        18,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -63
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -31
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          14,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "foldling",
+      "name": "Foldling",
+      "biome": "flesh_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_foldling_normal.png",
+          "size_px": [
+            50,
+            40
+          ],
+          "anchor_px": [
+            30,
+            39
+          ],
+          "crop_origin_px": [
+            9,
+            4
+          ],
+          "logical_canvas_px": [
+            69,
+            46
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            39,
+            43
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8355717d92b99bc68cbbd6853e451901595af22a7e266e2f7a225ce27959fa05",
+          "source_file": "art/foldling_normal_source.png",
+          "source_sha256": "499cb88f0bf00ce94c635314990365d19769e253b5d177a8714aed6398dfb012",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_foldling_hit.png",
+          "size_px": [
+            49,
+            39
+          ],
+          "anchor_px": [
+            29,
+            38
+          ],
+          "crop_origin_px": [
+            10,
+            4
+          ],
+          "logical_canvas_px": [
+            69,
+            46
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            39,
+            42
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "39c886c0abe490a3d602d1611e7c15f02c1bfcef33fb8e8c5376818d0c346b47",
+          "source_file": "art/foldling_hit_source.png",
+          "source_sha256": "52b43ffabab7699b687b3f1e47b6bf0bd0ab7f38cd3f877978483f66f77f7545",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        39,
+        43
+      ],
+      "source_to_logical_scale": 0.04484304932735426,
+      "facing": "oblique",
+      "family": "assemblages",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -30,
+        -39,
+        20,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -47
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -22
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          13,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "hand_cradle",
+      "name": "Hand Cradle",
+      "biome": "flesh_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_hand_cradle_normal.png",
+          "size_px": [
+            136,
+            80
+          ],
+          "anchor_px": [
+            59,
+            79
+          ],
+          "crop_origin_px": [
+            3,
+            9
+          ],
+          "logical_canvas_px": [
+            142,
+            94
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            62,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4fb63086ab707eaa07efbd495d0ee518e765b108fee8ea549041f62a1843dd51",
+          "source_file": "art/hand_cradle_normal_source.png",
+          "source_sha256": "2c0f0b665cf35becc390d064c02037ac6ef548d7e5fa2368e51d66fa502edf84",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_hand_cradle_hit.png",
+          "size_px": [
+            134,
+            80
+          ],
+          "anchor_px": [
+            57,
+            79
+          ],
+          "crop_origin_px": [
+            5,
+            9
+          ],
+          "logical_canvas_px": [
+            142,
+            94
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            62,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a23e25d5017dc205632828997791a0fc02f93c0677e55d2f4fb15cfc450c536e",
+          "source_file": "art/hand_cradle_hit_source.png",
+          "source_sha256": "04566041a64138b2a7f4ad7708efbf1e44c66c40099d2f6190ffec7bcdb7dab4",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        62,
+        88
+      ],
+      "source_to_logical_scale": 0.09216589861751152,
+      "facing": "oblique",
+      "family": "hands",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -59,
+        -79,
+        77,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -87
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -44
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          35,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "watcher_knot",
+      "name": "Watcher Knot",
+      "biome": "flesh_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_watcher_knot_normal.png",
+          "size_px": [
+            114,
+            88
+          ],
+          "anchor_px": [
+            46,
+            87
+          ],
+          "crop_origin_px": [
+            10,
+            1
+          ],
+          "logical_canvas_px": [
+            135,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            56,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a84a807cf82addfcdabd1a7ec4299c03a60b0c4786cf57d0c9464754b3aabcae",
+          "source_file": "art/watcher_knot_normal_source.png",
+          "source_sha256": "697e547f265e7614e50e0267f13121964339bf44b171faf94cb5c2f3ead0e065",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_watcher_knot_hit.png",
+          "size_px": [
+            114,
+            78
+          ],
+          "anchor_px": [
+            46,
+            77
+          ],
+          "crop_origin_px": [
+            10,
+            11
+          ],
+          "logical_canvas_px": [
+            135,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            56,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2540d42a99e9114803179f97015ecb7416a488dbb0a2ad325bbf16739c35012d",
+          "source_file": "art/watcher_knot_hit_source.png",
+          "source_sha256": "75945c4acb4013a87374993ac3531ec90d0e97956a44e5d217de0711ec24fe2e",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        56,
+        88
+      ],
+      "source_to_logical_scale": 0.08808808808808809,
+      "facing": "oblique",
+      "family": "eyes",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -46,
+        -87,
+        68,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          30,
+          11
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "jaw_crawler",
+      "name": "Jaw Crawler",
+      "biome": "flesh_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_jaw_crawler_normal.png",
+          "size_px": [
+            182,
+            79
+          ],
+          "anchor_px": [
+            46,
+            78
+          ],
+          "crop_origin_px": [
+            2,
+            13
+          ],
+          "logical_canvas_px": [
+            189,
+            94
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            48,
+            91
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c23eb1372c5de6d9e7ee4ce64f7fa7149a5a72a904e12a61f0785664b984d5bf",
+          "source_file": "art/jaw_crawler_normal_source.png",
+          "source_sha256": "f47838057d68ac2623a071a3891de95223db6909ec3bb2af3b8e166d4c686f20",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_jaw_crawler_hit.png",
+          "size_px": [
+            182,
+            79
+          ],
+          "anchor_px": [
+            46,
+            78
+          ],
+          "crop_origin_px": [
+            2,
+            13
+          ],
+          "logical_canvas_px": [
+            189,
+            94
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            48,
+            91
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3facc9367e1d3fe59f5fde639e165eaccacf9eeef06f516876203664a32ddde3",
+          "source_file": "art/jaw_crawler_hit_source.png",
+          "source_sha256": "4b08e4cc268e0b66d96df1057f02d7950e47e7ee83dfc5463a10bcfe18c40d6f",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        48,
+        91
+      ],
+      "source_to_logical_scale": 0.10652463382157124,
+      "facing": "oblique",
+      "family": "mouths",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -46,
+        -78,
+        136,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -86
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -43
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          47,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "bellows_crawler",
+      "name": "Bellows Crawler",
+      "biome": "flesh_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_bellows_crawler_normal.png",
+          "size_px": [
+            105,
+            88
+          ],
+          "anchor_px": [
+            57,
+            87
+          ],
+          "crop_origin_px": [
+            10,
+            1
+          ],
+          "logical_canvas_px": [
+            135,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            67,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4ea72212a5e47c2a8894b8baa3f371ff37870afddf91f516d4086912666c4658",
+          "source_file": "art/bellows_crawler_normal_source.png",
+          "source_sha256": "25235f93620576a21306efe0d7834b0c3e9de30873e36883488e875feceb1c43",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_bellows_crawler_hit.png",
+          "size_px": [
+            105,
+            88
+          ],
+          "anchor_px": [
+            57,
+            87
+          ],
+          "crop_origin_px": [
+            10,
+            1
+          ],
+          "logical_canvas_px": [
+            135,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            67,
+            88
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ac57cd150726c305e1398232bfc8d949ae6aafdc1e688ebe1f4a095168e61405",
+          "source_file": "art/bellows_crawler_hit_source.png",
+          "source_sha256": "52657d67f8150c2e2bfaa4c25efcbb8a0eb66e003310b8bca93c622971da6bfb",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        67,
+        88
+      ],
+      "source_to_logical_scale": 0.088,
+      "facing": "oblique",
+      "family": "breathers",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -57,
+        -87,
+        48,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          27,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "elbow_stalker",
+      "name": "Elbow Stalker",
+      "biome": "flesh_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_elbow_stalker_normal.png",
+          "size_px": [
+            100,
+            95
+          ],
+          "anchor_px": [
+            76,
+            94
+          ],
+          "crop_origin_px": [
+            4,
+            8
+          ],
+          "logical_canvas_px": [
+            118,
+            107
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            80,
+            102
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e03ed62e9d7dbf9b7f8769ca262e7c25a62c1209dd05afb02a52ef3916361cd7",
+          "source_file": "art/elbow_stalker_normal_source.png",
+          "source_sha256": "729d07e98aeccb4555ef1f42ed538aab35b81534c4fa3ebc02e31bd3e2895564",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_elbow_stalker_hit.png",
+          "size_px": [
+            99,
+            90
+          ],
+          "anchor_px": [
+            76,
+            89
+          ],
+          "crop_origin_px": [
+            4,
+            13
+          ],
+          "logical_canvas_px": [
+            118,
+            107
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            80,
+            102
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f1678c2501302c688d8f09a55ce369fcfd22c130743f6a6eaaf25f50a7eea460",
+          "source_file": "art/elbow_stalker_hit_source.png",
+          "source_sha256": "69f10938420f866308b2c2a4a89b361afb07967097ed0a11a0174b06cdee6ea8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        80,
+        102
+      ],
+      "source_to_logical_scale": 0.0896358543417367,
+      "facing": "oblique",
+      "family": "misproportions",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -76,
+        -94,
+        24,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -102
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -52
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          26,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "ear_crawler",
+      "name": "Ear Crawler",
+      "biome": "flesh_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_ear_crawler_normal.png",
+          "size_px": [
+            116,
+            80
+          ],
+          "anchor_px": [
+            49,
+            79
+          ],
+          "crop_origin_px": [
+            5,
+            3
+          ],
+          "logical_canvas_px": [
+            127,
+            85
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            82
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a8d0ef332d8a37896454c2310ae27396e8cff55f38d1804e68f3ac88fd879abc",
+          "source_file": "art/ear_crawler_normal_source.png",
+          "source_sha256": "f379e8248a6d1a022410dec936b2dc3bbc0a6f31440d9230264509d5e821e3d8",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_ear_crawler_hit.png",
+          "size_px": [
+            116,
+            72
+          ],
+          "anchor_px": [
+            49,
+            71
+          ],
+          "crop_origin_px": [
+            5,
+            11
+          ],
+          "logical_canvas_px": [
+            127,
+            85
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            82
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "53244fc6ca581bf6603a43f790d8bfa1cacb2a841fcced8db77d5968591d3732",
+          "source_file": "art/ear_crawler_hit_source.png",
+          "source_sha256": "35ba1423deb2021c8dd09f1db1f94618fc92e656f949cbca32e46dd3df4e4ef2",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        54,
+        82
+      ],
+      "source_to_logical_scale": 0.08281573498964803,
+      "facing": "oblique",
+      "family": "assemblages",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -49,
+        -79,
+        67,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -87
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -44
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          30,
+          12
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "grasping_tripod",
+      "name": "Grasping Tripod",
+      "biome": "flesh_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_grasping_tripod_normal.png",
+          "size_px": [
+            148,
+            136
+          ],
+          "anchor_px": [
+            67,
+            135
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            155,
+            141
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            70,
+            138
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5b129a1863c8cf3bbc1265ecb02689210099a856a21fb8a1ad83b962d87c890f",
+          "source_file": "art/grasping_tripod_normal_source.png",
+          "source_sha256": "7989ac19e9104a589b92adaf1e90ea5f56e02a7994c08d9c8b588d7bd57917e1",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_grasping_tripod_hit.png",
+          "size_px": [
+            148,
+            134
+          ],
+          "anchor_px": [
+            67,
+            133
+          ],
+          "crop_origin_px": [
+            3,
+            5
+          ],
+          "logical_canvas_px": [
+            155,
+            141
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            70,
+            138
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4885b090dff54aec6c440898f353e15ac93200ad395b23d24fb560959ea10097",
+          "source_file": "art/grasping_tripod_hit_source.png",
+          "source_sha256": "5fa5a52d0daad393e29324c0ee2c6acad286ba927ee3d23b5dcc197ec99762c5",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        70,
+        138
+      ],
+      "source_to_logical_scale": 0.11785095320623917,
+      "facing": "oblique",
+      "family": "hands",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -67,
+        -135,
+        81,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -143
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          38,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "ocular_loom",
+      "name": "Ocular Loom",
+      "biome": "flesh_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_ocular_loom_normal.png",
+          "size_px": [
+            129,
+            144
+          ],
+          "anchor_px": [
+            57,
+            143
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            135,
+            148
+          ],
+          "source_canvas_px": [
+            1200,
+            1310
+          ],
+          "ground_in_logical_canvas_px": [
+            60,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "27dac89cf191804ae7f4633f3eb8a5fa9366daf7504029f480aab4c6395ddc42",
+          "source_file": "art/ocular_loom_normal_source.png",
+          "source_sha256": "35492be63a3058c8cac6d8eb3f3909ec2dc52f20da268b56d75f3046031eb2ef",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_ocular_loom_hit.png",
+          "size_px": [
+            129,
+            140
+          ],
+          "anchor_px": [
+            57,
+            139
+          ],
+          "crop_origin_px": [
+            3,
+            6
+          ],
+          "logical_canvas_px": [
+            135,
+            148
+          ],
+          "source_canvas_px": [
+            1200,
+            1310
+          ],
+          "ground_in_logical_canvas_px": [
+            60,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f2aed06897f5b20dcfffea15cad6fb38383c5429ebfe9d68c8d74d82c60e8e28",
+          "source_file": "art/ocular_loom_hit_source.png",
+          "source_sha256": "25802958b6ca1107fa97c84cb77a67747b0e364661bc4efff8868f68e4abcda8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        60,
+        145
+      ],
+      "source_to_logical_scale": 0.11285266457680251,
+      "facing": "oblique",
+      "family": "eyes",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -57,
+        -143,
+        72,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          34,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "double_gullet",
+      "name": "Double Gullet",
+      "biome": "flesh_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_double_gullet_normal.png",
+          "size_px": [
+            199,
+            120
+          ],
+          "anchor_px": [
+            79,
+            119
+          ],
+          "crop_origin_px": [
+            4,
+            12
+          ],
+          "logical_canvas_px": [
+            207,
+            138
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            83,
+            131
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ffe2eb93bd887194d476487840bc80f24332a9b756824e20078022cae6c38b1a",
+          "source_file": "art/double_gullet_normal_source.png",
+          "source_sha256": "8f2ba0883eb3c18c2bc953b9378335089580260ba12ac85d798f7caeb2112d67",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_double_gullet_hit.png",
+          "size_px": [
+            199,
+            117
+          ],
+          "anchor_px": [
+            79,
+            116
+          ],
+          "crop_origin_px": [
+            4,
+            15
+          ],
+          "logical_canvas_px": [
+            207,
+            138
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            83,
+            131
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "15558a573d49cacc0c7782fa94a7c8ed6d834bdb718fae95519075f22275fe48",
+          "source_file": "art/double_gullet_hit_source.png",
+          "source_sha256": "b39c4022c8875614faa201ab353a68cb682e90f87c9bf2e6ec55296f44722c7a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        83,
+        131
+      ],
+      "source_to_logical_scale": 0.1348314606741573,
+      "facing": "oblique",
+      "family": "mouths",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -79,
+        -119,
+        120,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -127
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -66
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          52,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "breathing_tripod",
+      "name": "Breathing Tripod",
+      "biome": "flesh_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_breathing_tripod_normal.png",
+          "size_px": [
+            145,
+            136
+          ],
+          "anchor_px": [
+            73,
+            135
+          ],
+          "crop_origin_px": [
+            6,
+            4
+          ],
+          "logical_canvas_px": [
+            157,
+            143
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            79,
+            139
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bc84b011fd91d33a4153f1650d23a184ce9a6be819b941fd78a87f1f274257d3",
+          "source_file": "art/breathing_tripod_normal_source.png",
+          "source_sha256": "6ee4b5ac325c2078b047f5e220efe9c6299ad896b9b78ba7e418432fdb906b28",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_breathing_tripod_hit.png",
+          "size_px": [
+            146,
+            136
+          ],
+          "anchor_px": [
+            74,
+            135
+          ],
+          "crop_origin_px": [
+            5,
+            4
+          ],
+          "logical_canvas_px": [
+            157,
+            143
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            79,
+            139
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "881df9e37aeb98e17fb0d65d920bcf905b46f9e885592fb209bc4523675e993d",
+          "source_file": "art/breathing_tripod_hit_source.png",
+          "source_sha256": "1f21797169cf3d0d10639469e962c5c5a011983ca46698e8dc195beace7f01a8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        79,
+        139
+      ],
+      "source_to_logical_scale": 0.11961301671064203,
+      "facing": "oblique",
+      "family": "breathers",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -74,
+        -135,
+        72,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -143
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          38,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "long_waist",
+      "name": "Long Waist",
+      "biome": "flesh_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_long_waist_normal.png",
+          "size_px": [
+            154,
+            144
+          ],
+          "anchor_px": [
+            79,
+            143
+          ],
+          "crop_origin_px": [
+            5,
+            6
+          ],
+          "logical_canvas_px": [
+            165,
+            151
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            84,
+            149
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c9428684b24eda202cd82f631eabaf899ecf2bf44fef11432c66a5c550436d20",
+          "source_file": "art/long_waist_normal_source.png",
+          "source_sha256": "74aa5892701fb6303621e0efe94470749e164f574a901a46117d644260d2d9df",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_long_waist_hit.png",
+          "size_px": [
+            154,
+            143
+          ],
+          "anchor_px": [
+            79,
+            142
+          ],
+          "crop_origin_px": [
+            5,
+            6
+          ],
+          "logical_canvas_px": [
+            165,
+            151
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            84,
+            148
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6a4eaf50b3b92d1ae60c91bb87ad669143161667dd186ad20d5c9dbf90246291",
+          "source_file": "art/long_waist_hit_source.png",
+          "source_sha256": "40d3dee8187ca175bb8f83bb53a8f0f09c92cf47b0b8e5ecf795013fceedb740",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        84,
+        149
+      ],
+      "source_to_logical_scale": 0.12609457092819615,
+      "facing": "oblique",
+      "family": "misproportions",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -79,
+        -143,
+        75,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          40,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "folded_couple",
+      "name": "Folded Couple",
+      "biome": "flesh_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_folded_couple_normal.png",
+          "size_px": [
+            210,
+            128
+          ],
+          "anchor_px": [
+            103,
+            127
+          ],
+          "crop_origin_px": [
+            4,
+            14
+          ],
+          "logical_canvas_px": [
+            221,
+            147
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            107,
+            141
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cdb90e859a20a0355064987ea1241ffedfa1b788ed2de0413faad172640b21f8",
+          "source_file": "art/folded_couple_normal_source.png",
+          "source_sha256": "8e23da8200016370a26dd8d9c25e02c9cd0bfcc0517f3d5b9ab0111d5ef2b9a2",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_folded_couple_hit.png",
+          "size_px": [
+            210,
+            125
+          ],
+          "anchor_px": [
+            103,
+            124
+          ],
+          "crop_origin_px": [
+            4,
+            17
+          ],
+          "logical_canvas_px": [
+            221,
+            147
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            107,
+            141
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a28914221cfde7afe1e24677f9ad61865b42b20fc07e2f851684aeaa1c4fc256",
+          "source_file": "art/folded_couple_hit_source.png",
+          "source_sha256": "614bb48d072bd72a045df431c6a634820ccf2b4bce3099d47af128bd756963ae",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        107,
+        141
+      ],
+      "source_to_logical_scale": 0.143658810325477,
+      "facing": "oblique",
+      "family": "assemblages",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -103,
+        -127,
+        107,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -135
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -70
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          55,
+          21
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "palm_procession",
+      "name": "Palm Procession",
+      "biome": "flesh_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_palm_procession_normal.png",
+          "size_px": [
+            309,
+            191
+          ],
+          "anchor_px": [
+            268,
+            190
+          ],
+          "crop_origin_px": [
+            4,
+            15
+          ],
+          "logical_canvas_px": [
+            317,
+            211
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            272,
+            205
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4e9c63e2a2cba074e281ebb386f9a72f0cbd952f9154674f40db4a0e26c371d2",
+          "source_file": "art/palm_procession_normal_source.png",
+          "source_sha256": "867f3f8051eadff5bdb0835bdc9a702992c181ef76f5898f1411de55a45c8f3c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_palm_procession_hit.png",
+          "size_px": [
+            307,
+            191
+          ],
+          "anchor_px": [
+            267,
+            190
+          ],
+          "crop_origin_px": [
+            5,
+            15
+          ],
+          "logical_canvas_px": [
+            317,
+            211
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            272,
+            205
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bfe4caa4939e4394a3cf64b2df5822d37aaec5f25b64193493da6db8850ed418",
+          "source_file": "art/palm_procession_hit_source.png",
+          "source_sha256": "883c60162fc7b183f77aeae26cf97fb396a99e3dca8892e22d8fb3e6372adad0",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        272,
+        205
+      ],
+      "source_to_logical_scale": 0.20622986036519872,
+      "facing": "oblique",
+      "family": "hands",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -268,
+        -190,
+        41,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -198
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -105
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          80,
+          31
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "watcher_confluence",
+      "name": "Watcher Confluence",
+      "biome": "flesh_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_watcher_confluence_normal.png",
+          "size_px": [
+            266,
+            208
+          ],
+          "anchor_px": [
+            103,
+            207
+          ],
+          "crop_origin_px": [
+            7,
+            2
+          ],
+          "logical_canvas_px": [
+            283,
+            212
+          ],
+          "source_canvas_px": [
+            1448,
+            1086
+          ],
+          "ground_in_logical_canvas_px": [
+            110,
+            209
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6ca3e2e42534711997adcdf77073732c07a21dfffbd86a110b115b03f8820b54",
+          "source_file": "art/watcher_confluence_normal_source.png",
+          "source_sha256": "feb3c687f42c0224c2235f40d8d0baba785b78eadccabd260b839cce89463697",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_watcher_confluence_hit.png",
+          "size_px": [
+            258,
+            191
+          ],
+          "anchor_px": [
+            95,
+            190
+          ],
+          "crop_origin_px": [
+            15,
+            19
+          ],
+          "logical_canvas_px": [
+            283,
+            212
+          ],
+          "source_canvas_px": [
+            1448,
+            1086
+          ],
+          "ground_in_logical_canvas_px": [
+            110,
+            209
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4dd33a78e0514220dde506f6e14ac5d815ff1b6895ec54ec55c7e744a5878ead",
+          "source_file": "art/watcher_confluence_hit_source.png",
+          "source_sha256": "d0b87277d71e10126d5b34faab451f7c086170e7f9d688097869935f924bea41",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        110,
+        209
+      ],
+      "source_to_logical_scale": 0.19530516431924883,
+      "facing": "oblique",
+      "family": "eyes",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -103,
+        -207,
+        163,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -215
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -114
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          69,
+          27
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "gullet_train",
+      "name": "Gullet Train",
+      "biome": "flesh_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_gullet_train_normal.png",
+          "size_px": [
+            367,
+            184
+          ],
+          "anchor_px": [
+            105,
+            183
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            375,
+            188
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            109,
+            185
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "43582a49066df100efbc0e976d018e54fe0b50e6e56d08a51ad6720ca38f47c3",
+          "source_file": "art/gullet_train_normal_source.png",
+          "source_sha256": "c675ad5fcc6f25aeefb39e730ad7624bd46ea92e485498ac1e96b49797a8d692",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_gullet_train_hit.png",
+          "size_px": [
+            367,
+            160
+          ],
+          "anchor_px": [
+            105,
+            159
+          ],
+          "crop_origin_px": [
+            4,
+            26
+          ],
+          "logical_canvas_px": [
+            375,
+            188
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            109,
+            185
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a1e12449bef6a6de79d19ced7ed037f3c6558bc71723bb5037f73a6480031f6a",
+          "source_file": "art/gullet_train_hit_source.png",
+          "source_sha256": "0a2bdeea074f1697714305c3cb3044729254b165c6908b7b746bba7ae0f48b3d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        109,
+        185
+      ],
+      "source_to_logical_scale": 0.21149425287356322,
+      "facing": "oblique",
+      "family": "mouths",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -105,
+        -183,
+        262,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -191
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -101
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          95,
+          37
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "respiratory_cluster",
+      "name": "Respiratory Cluster",
+      "biome": "flesh_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_respiratory_cluster_normal.png",
+          "size_px": [
+            272,
+            200
+          ],
+          "anchor_px": [
+            139,
+            199
+          ],
+          "crop_origin_px": [
+            13,
+            3
+          ],
+          "logical_canvas_px": [
+            307,
+            205
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            202
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "77a59d36f08c848e8571cac866a86869d474b3f81db1ae61c2def54b920bdfd6",
+          "source_file": "art/respiratory_cluster_normal_source.png",
+          "source_sha256": "947afa5adf05e4fe050c85730c0f82ab662bbf3fda6355f80302f1cedd4e7597",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_respiratory_cluster_hit.png",
+          "size_px": [
+            272,
+            184
+          ],
+          "anchor_px": [
+            139,
+            183
+          ],
+          "crop_origin_px": [
+            13,
+            18
+          ],
+          "logical_canvas_px": [
+            307,
+            205
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            201
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ca979697f3f62cd3f35233c377a68de90f10d9444ca8fe02b14b69cf550e2eea",
+          "source_file": "art/respiratory_cluster_hit_source.png",
+          "source_sha256": "dca239c02c2aa8aaef1795c39adbcaba10d2988800de2dfbc55f24b242934e62",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        152,
+        202
+      ],
+      "source_to_logical_scale": 0.2,
+      "facing": "oblique",
+      "family": "breathers",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -139,
+        -199,
+        133,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -207
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          71,
+          27
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "inverted_giant",
+      "name": "Inverted Giant",
+      "biome": "flesh_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_inverted_giant_normal.png",
+          "size_px": [
+            157,
+            208
+          ],
+          "anchor_px": [
+            83,
+            207
+          ],
+          "crop_origin_px": [
+            14,
+            3
+          ],
+          "logical_canvas_px": [
+            195,
+            214
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            97,
+            210
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b3e4edf72d23da429f5ce2de4d6c0b2d07d13c8b586324934e0123dad464db1e",
+          "source_file": "art/inverted_giant_normal_source.png",
+          "source_sha256": "1f3a652bcb959d706cc4778e1299d0e5e18e4ee920d18f50544b79be9e5bddd7",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_inverted_giant_hit.png",
+          "size_px": [
+            158,
+            204
+          ],
+          "anchor_px": [
+            83,
+            203
+          ],
+          "crop_origin_px": [
+            14,
+            8
+          ],
+          "logical_canvas_px": [
+            195,
+            214
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            97,
+            211
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bd232b97b9ac90462ce3fbcb1595f971a3b5b01de790a25c03891dd7f57434f5",
+          "source_file": "art/inverted_giant_hit_source.png",
+          "source_sha256": "d9162de2578132a5de7c5644b5b2f34e1eaf078518aff07dd69ce49ec16f1500",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        97,
+        210
+      ],
+      "source_to_logical_scale": 0.16300940438871472,
+      "facing": "oblique",
+      "family": "misproportions",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -83,
+        -207,
+        75,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -215
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -114
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          41,
+          16
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "conjoined_crawler",
+      "name": "Conjoined Crawler",
+      "biome": "flesh_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_conjoined_crawler_normal.png",
+          "size_px": [
+            240,
+            192
+          ],
+          "anchor_px": [
+            115,
+            191
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            246,
+            197
+          ],
+          "source_canvas_px": [
+            1402,
+            1122
+          ],
+          "ground_in_logical_canvas_px": [
+            118,
+            194
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e2c4864296368e2f1b7a5c21d99dd15af968abb26d4b4e3448b8ce32c1694926",
+          "source_file": "art/conjoined_crawler_normal_source.png",
+          "source_sha256": "224b10202c39a62b522411cbf7c02e736fc17ca20779f193fa63a25f610249aa",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_conjoined_crawler_hit.png",
+          "size_px": [
+            240,
+            192
+          ],
+          "anchor_px": [
+            115,
+            191
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            246,
+            197
+          ],
+          "source_canvas_px": [
+            1402,
+            1122
+          ],
+          "ground_in_logical_canvas_px": [
+            118,
+            194
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ee75441bc1d8e785af4314c62d82f9575cede4a599d3a399e18fc25e8fda1570",
+          "source_file": "art/conjoined_crawler_hit_source.png",
+          "source_sha256": "33094c38ca902571a1c029a3c94703bd5c7e42c436b9394e10d89e57005ba967",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        118,
+        194
+      ],
+      "source_to_logical_scale": 0.17550274223034734,
+      "facing": "oblique",
+      "family": "assemblages",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -115,
+        -191,
+        125,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -199
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          62,
+          24
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "grasping_mass",
+      "name": "Grasping Mass",
+      "biome": "flesh_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_grasping_mass_normal.png",
+          "size_px": [
+            432,
+            288
+          ],
+          "anchor_px": [
+            196,
+            287
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            439,
+            293
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            200,
+            291
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "db650d32596bfe5cd0251de9e983e81fb1869f5df0245600c1ed5c5c58201a34",
+          "source_file": "art/grasping_mass_normal_source.png",
+          "source_sha256": "f4f97227d2275c5f420618f2f8bf686854089474100b83548999dc8e28b80983",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_grasping_mass_hit.png",
+          "size_px": [
+            431,
+            285
+          ],
+          "anchor_px": [
+            196,
+            284
+          ],
+          "crop_origin_px": [
+            4,
+            6
+          ],
+          "logical_canvas_px": [
+            439,
+            293
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            200,
+            290
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f17fc8f59a22710d7babc236c60f0b0ac08bb62554998d77a4e5715cd11055bd",
+          "source_file": "art/grasping_mass_hit_source.png",
+          "source_sha256": "71cd5bbebdec6bc7499fe4e0411263cbaf06e5702c96ab4b481e11bbe63aae66",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        200,
+        291
+      ],
+      "source_to_logical_scale": 0.2857142857142857,
+      "facing": "oblique",
+      "family": "hands",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -196,
+        -287,
+        236,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -295
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -158
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          112,
+          43
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "all_witness",
+      "name": "All Witness",
+      "biome": "flesh_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_all_witness_normal.png",
+          "size_px": [
+            434,
+            304
+          ],
+          "anchor_px": [
+            194,
+            303
+          ],
+          "crop_origin_px": [
+            68,
+            37
+          ],
+          "logical_canvas_px": [
+            571,
+            381
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            262,
+            340
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0827d55f45ecb058c5066bdb5b778704790f6f1917d4875097852eeb9a9b91ef",
+          "source_file": "art/all_witness_normal_source.png",
+          "source_sha256": "5212e2186697687d9ae0cad970532b490929010ff03685250e5790bdc7607c70",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_all_witness_hit.png",
+          "size_px": [
+            433,
+            308
+          ],
+          "anchor_px": [
+            194,
+            307
+          ],
+          "crop_origin_px": [
+            68,
+            34
+          ],
+          "logical_canvas_px": [
+            571,
+            381
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            262,
+            341
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3d4cd146edc0f6e85acf6bdf6237700aa3c19055fc999e4566042236dd6e27f0",
+          "source_file": "art/all_witness_hit_source.png",
+          "source_sha256": "3ede2029d62ac189cd6c87b2e2f92e38e22ebd70fea2f0da379fb66cc94d625a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        262,
+        340
+      ],
+      "source_to_logical_scale": 0.37163814180929094,
+      "facing": "oblique",
+      "family": "eyes",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -194,
+        -307,
+        240,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -315
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          113,
+          43
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "common_mouth",
+      "name": "Common Mouth",
+      "biome": "flesh_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_common_mouth_normal.png",
+          "size_px": [
+            482,
+            255
+          ],
+          "anchor_px": [
+            176,
+            254
+          ],
+          "crop_origin_px": [
+            4,
+            47
+          ],
+          "logical_canvas_px": [
+            490,
+            326
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            180,
+            301
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "476fefdd2025b825c65e5a149ce3c5790fe8a2fb1a43d997de658fbdd57dd1f4",
+          "source_file": "art/common_mouth_normal_source.png",
+          "source_sha256": "229411c73296ccb6cae4761126320367450757e42d2894671cee3a751f4409fc",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_common_mouth_hit.png",
+          "size_px": [
+            482,
+            254
+          ],
+          "anchor_px": [
+            176,
+            253
+          ],
+          "crop_origin_px": [
+            4,
+            48
+          ],
+          "logical_canvas_px": [
+            490,
+            326
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            180,
+            301
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5677b1c1af57804294fb8bf96e6b455eef96cdba50c28276414b16c726a3aa7d",
+          "source_file": "art/common_mouth_hit_source.png",
+          "source_sha256": "721aefb55368bf13c28c4bbb6617afe3994e92342b9b3ecf3139bc9262c23344",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        180,
+        301
+      ],
+      "source_to_logical_scale": 0.31880448318804483,
+      "facing": "oblique",
+      "family": "mouths",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -176,
+        -254,
+        306,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -262
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -140
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          125,
+          48
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "breathing_house",
+      "name": "Breathing House",
+      "biome": "flesh_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_breathing_house_normal.png",
+          "size_px": [
+            316,
+            288
+          ],
+          "anchor_px": [
+            141,
+            287
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            322,
+            294
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            144,
+            290
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3d6cda67e23a1befbd63adf7bc56d91ea79a5daa3a1fd55ce7d56708ca3afc5b",
+          "source_file": "art/breathing_house_normal_source.png",
+          "source_sha256": "e6cc9306e302758139183f03f904188a03b685b70c8a31139368f0f6fc55ed54",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_breathing_house_hit.png",
+          "size_px": [
+            316,
+            288
+          ],
+          "anchor_px": [
+            141,
+            287
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            322,
+            294
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            144,
+            290
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f7540b4a730bc953d02708e2f717732bb8196feb205a4b7a9835c913e16a0102",
+          "source_file": "art/breathing_house_hit_source.png",
+          "source_sha256": "90431aba28763940465e73294ba4969845ebc2da7eba6994dad0361afb1af07c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        144,
+        290
+      ],
+      "source_to_logical_scale": 0.2453151618398637,
+      "facing": "oblique",
+      "family": "breathers",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -141,
+        -287,
+        175,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -295
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -158
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          82,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "wrong_man",
+      "name": "Wrong Man",
+      "biome": "flesh_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_wrong_man_normal.png",
+          "size_px": [
+            264,
+            320
+          ],
+          "anchor_px": [
+            166,
+            319
+          ],
+          "crop_origin_px": [
+            9,
+            2
+          ],
+          "logical_canvas_px": [
+            296,
+            324
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            175,
+            321
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8b1999008d147223e675e55d1231b8fbbfc0c97d45f6def222f171dc69085e77",
+          "source_file": "art/wrong_man_normal_source.png",
+          "source_sha256": "7ea5260a414a5c13b2521326f377da580b161c4f82c94592e4b10f2465c59487",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_wrong_man_hit.png",
+          "size_px": [
+            265,
+            303
+          ],
+          "anchor_px": [
+            166,
+            302
+          ],
+          "crop_origin_px": [
+            9,
+            20
+          ],
+          "logical_canvas_px": [
+            296,
+            324
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            175,
+            322
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "58ed44efe45d033da3698dad86c88e8534cda6cb8c5a0eebb9eb5bf33e77c3e8",
+          "source_file": "art/wrong_man_hit_source.png",
+          "source_sha256": "b58564103b04cfb6917d7429baa77931619ab62a9af5e89e464a335b8ab4e54f",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        175,
+        321
+      ],
+      "source_to_logical_scale": 0.24691358024691357,
+      "facing": "oblique",
+      "family": "misproportions",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -166,
+        -319,
+        99,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -327
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -176
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          69,
+          26
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "the_confluence",
+      "name": "The Confluence",
+      "biome": "flesh_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_the_confluence_normal.png",
+          "size_px": [
+            447,
+            303
+          ],
+          "anchor_px": [
+            249,
+            302
+          ],
+          "crop_origin_px": [
+            6,
+            13
+          ],
+          "logical_canvas_px": [
+            481,
+            321
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            255,
+            315
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f01b45dcfb26ada396b0dda241693716ed35e01753b767dff7d145a427978973",
+          "source_file": "art/the_confluence_normal_source.png",
+          "source_sha256": "fcd4c73605bc6e27b54ce17e96e0a43bef7bc2dfa9a5acf7cf13336c61274dcd",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_the_confluence_hit.png",
+          "size_px": [
+            446,
+            302
+          ],
+          "anchor_px": [
+            249,
+            301
+          ],
+          "crop_origin_px": [
+            6,
+            15
+          ],
+          "logical_canvas_px": [
+            481,
+            321
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            255,
+            316
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "32d39532bbe2558a2f46c65666f73e1dccebc959eced1241600f5db6e5102dd9",
+          "source_file": "art/the_confluence_hit_source.png",
+          "source_sha256": "478aa52043a84a204ce6ee013029b6a568beacc6a9e192a11a5b551c20556f21",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        255,
+        315
+      ],
+      "source_to_logical_scale": 0.3134020618556701,
+      "facing": "oblique",
+      "family": "assemblages",
+      "presentation": "grounded",
+      "stable_visual_bounds_from_ground_px": [
+        -249,
+        -302,
+        198,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -310
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          116,
+          45
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

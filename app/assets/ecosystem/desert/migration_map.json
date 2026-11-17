@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_date_palm.png",
+      "new_asset_id": "desert_dead_tree",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_young_oasis_palm.png",
+      "new_asset_id": "flowering_saguaro_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_dry_desert_tree.png",
+      "new_asset_id": "desert_dead_tree",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_flowering_saguaro.png",
+      "new_asset_id": "flowering_saguaro_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_flowering_barrel_cactus.png",
+      "new_asset_id": "barrel_cactus",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_prickly_pear.png",
+      "new_asset_id": "barrel_cactus",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_silver_agave.png",
+      "new_asset_id": "silver_agave_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_dune_flower.png",
+      "new_asset_id": "dune_flower",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_tumbleweed.png",
+      "new_asset_id": "dry_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_scarlet_desert_reeds.png",
+      "new_asset_id": "sunbaked_grass",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_sunbaked_grass.png",
+      "new_asset_id": "sunbaked_grass",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_sandstone_boulders.png",
+      "new_asset_id": "sandstone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_small_sandstone_arch.png",
+      "new_asset_id": "sandstone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_stone_cairns.png",
+      "new_asset_id": "stone_cairns",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_wind_eroded_hoodoo.png",
+      "new_asset_id": "sandstone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_desert_rock.png",
+      "new_asset_id": "sandstone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_desert_dead_tree.png",
+      "new_asset_id": "desert_dead_tree",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_dry_tumblebrush.png",
+      "new_asset_id": "dry_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_oasis_wildflowers.png",
+      "new_asset_id": "dune_flower",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_dune_blossom_bush.png",
+      "new_asset_id": "dry_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

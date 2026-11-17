@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "far_broken_aqueduct",
+      "path": "assets/far_broken_aqueduct.png",
+      "size_px": [
+        512,
+        222
+      ],
+      "pivot_px": [
+        256.0,
+        111.0
+      ],
+      "layer": "far",
+      "encoding": "straight RGBA white RGB; alpha coverage",
+      "tint": "renderer supplied; do not display white",
+      "filter": "nearest",
+      "tileable": false,
+      "source_sheet": "art/silhouettes_source.png",
+      "source_cell": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "source_crop_in_cell": [
+        37,
+        140,
+        725,
+        315
+      ],
+      "extraction": "alpha threshold 80% removes generated haze; nearest reduction"
+    },
+    {
+      "id": "far_hanging_escarpment",
+      "path": "assets/far_hanging_escarpment.png",
+      "size_px": [
+        512,
+        239
+      ],
+      "pivot_px": [
+        256.0,
+        119.5
+      ],
+      "layer": "far",
+      "encoding": "straight RGBA white RGB; alpha coverage",
+      "tint": "renderer supplied; do not display white",
+      "filter": "nearest",
+      "tileable": false,
+      "source_sheet": "art/silhouettes_source.png",
+      "source_cell": [
+        768,
+        0,
+        768,
+        512
+      ],
+      "source_crop_in_cell": [
+        39,
+        156,
+        690,
+        322
+      ],
+      "extraction": "alpha threshold 80% removes generated haze; nearest reduction"
+    },
+    {
+      "id": "mid_rooted_fragment",
+      "path": "assets/mid_rooted_fragment.png",
+      "size_px": [
+        192,
+        137
+      ],
+      "pivot_px": [
+        96.0,
+        68.5
+      ],
+      "layer": "middle",
+      "encoding": "straight RGBA white RGB; alpha coverage",
+      "tint": "renderer supplied; do not display white",
+      "filter": "nearest",
+      "tileable": false,
+      "source_sheet": "art/silhouettes_source.png",
+      "source_cell": [
+        0,
+        512,
+        768,
+        512
+      ],
+      "source_crop_in_cell": [
+        239,
+        177,
+        329,
+        235
+      ],
+      "extraction": "alpha threshold 80% removes generated haze; nearest reduction"
+    },
+    {
+      "id": "mid_stone_shelf",
+      "path": "assets/mid_stone_shelf.png",
+      "size_px": [
+        192,
+        89
+      ],
+      "pivot_px": [
+        96.0,
+        44.5
+      ],
+      "layer": "middle",
+      "encoding": "straight RGBA white RGB; alpha coverage",
+      "tint": "renderer supplied; do not display white",
+      "filter": "nearest",
+      "tileable": false,
+      "source_sheet": "art/silhouettes_source.png",
+      "source_cell": [
+        768,
+        512,
+        768,
+        512
+      ],
+      "source_crop_in_cell": [
+        207,
+        207,
+        316,
+        146
+      ],
+      "extraction": "alpha threshold 80% removes generated haze; nearest reduction"
+    },
+    {
+      "id": "mist_low_bank",
+      "path": "assets/mist_low_bank.png",
+      "size_px": [
+        768,
+        91
+      ],
+      "pivot_px": [
+        384.0,
+        45.5
+      ],
+      "layer": "mist",
+      "encoding": "straight RGBA white RGB; alpha coverage",
+      "tint": "renderer supplied; do not display white",
+      "filter": "linear, clamp-to-transparent padding",
+      "tileable": false,
+      "source_sheet": "art/mist_source.png",
+      "source_cell": [
+        0,
+        0,
+        1774,
+        443
+      ],
+      "source_crop_in_cell": [
+        39,
+        161,
+        1691,
+        200
+      ],
+      "extraction": "fractional source alpha retained within 1% padded bounds; reduced with triangle filter"
+    },
+    {
+      "id": "mist_broken_ribbon",
+      "path": "assets/mist_broken_ribbon.png",
+      "size_px": [
+        768,
+        91
+      ],
+      "pivot_px": [
+        384.0,
+        45.5
+      ],
+      "layer": "mist",
+      "encoding": "straight RGBA white RGB; alpha coverage",
+      "tint": "renderer supplied; do not display white",
+      "filter": "linear, clamp-to-transparent padding",
+      "tileable": false,
+      "source_sheet": "art/mist_source.png",
+      "source_cell": [
+        0,
+        443,
+        1774,
+        443
+      ],
+      "source_crop_in_cell": [
+        94,
+        156,
+        1587,
+        188
+      ],
+      "extraction": "fractional source alpha retained within 1% padded bounds; reduced with triangle filter"
+    }
+  ]
+}

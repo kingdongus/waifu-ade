@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "units": "native reference world art pixels; map global art unit once",
+  "chains": {
+    "oak": [
+      "oak_sapling",
+      "oak_juvenile",
+      "oak_mature"
+    ],
+    "pine": [
+      "pine_sapling",
+      "pine_juvenile",
+      "pine_mature"
+    ],
+    "birch": [
+      "birch_sapling",
+      "birch_juvenile",
+      "birch_mature"
+    ],
+    "fern": [
+      "fern_unfurling",
+      "fern_mature"
+    ]
+  },
+  "growth": "retain prior authoritative extent mapping, stable IDs, thresholds, dwell and hysteresis in references/prior_ecology_profile.json; do not grow with elapsed time",
+  "landmarks": {
+    "assets": [
+      "landmark_hollow_oak",
+      "landmark_root_arch",
+      "landmark_rootbound_monolith"
+    ],
+    "maximum_per_island": 1,
+    "candidate_extent_threshold": 0.85,
+    "eligible_island_probability": 0.35,
+    "persist_choice_and_anchor": true,
+    "minimum_promote_dwell_seconds": 5,
+    "crossfade_seconds": 0.6,
+    "demotion_extent_threshold": 0.78,
+    "support_loss_overrides_dwell": true,
+    "requires": "support of every foot, intact escape spine, no core/canopy overlap, current actor clearances",
+    "grow_from_sapling": false,
+    "note": "ancient feature revealed by increased supported extent, not a living tree instantly aging"
+  },
+  "coverage": {
+    "clear_glade_fraction_minimum_probe": 0.5,
+    "projected_canopy_ceiling_outside_core": 0.3,
+    "landmark_crown_counts_toward_ceiling": true,
+    "density_is_cap_not_target": true
+  },
+  "clearance": {
+    "route_width": "2 * largest authoritative actor ground radius + 8, or existing larger rule",
+    "core_radius": "max(existing requirement, encounter footprint requirement)",
+    "large_sprites": "also reserve projected head/torso read-space; actor height is not ground radius"
+  },
+  "variation": {
+    "random_upscaling": false,
+    "mirroring": "only if renderer adjusts directional lighting; off by default",
+    "recommended_world_scale": 1,
+    "landmark_native_height_range": [
+      220,
+      320
+    ]
+  },
+  "render": "nearest; sort by transformed ground anchor; do not derive collision from image rectangle"
+}

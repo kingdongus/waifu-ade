@@ -4,8 +4,9 @@
 
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { Herdr } from "./herdr.ts";
-import { paths, stateDir } from "./paths.ts";
+import { Herdr, type HcTerminal } from "./herdr.ts";
+import { LABEL, paths, stateDir } from "./paths.ts";
+import { reduceEpisode } from "./episodes.ts";
 import type { Part } from "./normalize.ts";
 import { cleanUserText, relayMessage, splitImagePrompt, type ImageAttachment, type Block } from "./rich.ts";
 
@@ -55,6 +56,22 @@ export type MessageRecord = Item;
 export type AgentStatus = "idle" | "working" | "blocked" | "done" | "error";
 export interface StatusRecord { status: AgentStatus; ts: number; spawn: string }
 
+/** Independent of the presentation status: only explicit outcomes feed combat. */
+export function recordEpisode(terminal: string, spawn: string, signal: import("./episodes.ts").EpisodeSignal, now: number, started?: number): void {
+  const path = paths.episodes(terminal);
+  withLock(path, () => {
+    if (readSpawn(terminal)?.spawn !== spawn) return;
+    const at = Number.isFinite(signal.at) ? signal.at! : now;
+    const previous = readJson<import("./episodes.ts").EpisodeFeed>(path);
+    // Upgrade an already-running session at its first explicit outcome. This
+    // is the same prompt ID the Rust client's conservative fallback displays.
+    const prompt = !signal.id && !(previous?.spawn === spawn && previous.episodes.length)
+      ? readItems(terminal).findLast(i => i.spawn === spawn && i.kind === "you" && !i.queued) : undefined;
+    const next = reduceEpisode(previous, spawn, { ...signal, ...(prompt ? { id: prompt.id } : {}) }, at, started ?? prompt?.ts ?? at);
+    writeAtomic(path, JSON.stringify(next) + "\n");
+  });
+}
+
 export interface SpawnRecord {
   terminal: string;
   character: string;
@@ -68,6 +85,9 @@ export interface SpawnRecord {
   branch?: string;
   ts: number;
   settingsFile?: string;
+  /** Exact native conversation, captured by the harness bridge (never guessed by folder). */
+  sessionId?: string;
+  extra?: string[];
   /** The companion session that spawned this one, or posted the quest it performs. */
   parent?: { terminal: string; spawn: string };
 }
@@ -188,6 +208,15 @@ export function readStatus(terminal: string): StatusRecord | null {
   return readJson<StatusRecord>(paths.status(terminal));
 }
 
+/** Core does not report OpenCode status yet; its plugin owns that session's state. */
+export function companionStatus(terminal: HcTerminal): string | undefined {
+  if (terminal.labels[LABEL.agent] === "opencode" && !terminal.address.includes("/")) {
+    const local = readStatus(terminal.address);
+    if (local && local.spawn === terminal.labels[LABEL.spawn]) return local.status;
+  }
+  return typeof terminal.status === "string" ? terminal.status : terminal.status?.state;
+}
+
 export function writeSpawn(rec: SpawnRecord): void {
   writeAtomic(paths.spawn(rec.terminal), JSON.stringify(rec, null, 2) + "\n");
 }
@@ -208,7 +237,7 @@ export function forgetTerminal(terminal: string): void {
   const s = readSpawn(terminal);
   if (s?.settingsFile) rmSync(s.settingsFile, { force: true });
   if (s?.spawn) for (const p of [paths.statusForward(s.spawn), paths.statusCommand(s.spawn)]) rmSync(p, { force: true });
-  for (const p of [paths.quests(terminal), paths.vitals(terminal), paths.vitalsRaw(terminal), paths.subagents(terminal), paths.messages(terminal), paths.status(terminal), paths.spawn(terminal), paths.spool(terminal)]) rmSync(p, { force: true });
+  for (const p of [paths.episodes(terminal), paths.quests(terminal), paths.vitals(terminal), paths.vitalsRaw(terminal), paths.subagents(terminal), paths.messages(terminal), paths.status(terminal), paths.spawn(terminal), paths.spool(terminal)]) rmSync(p, { force: true });
 }
 
 /**
@@ -222,7 +251,7 @@ export function gc(live: Set<string>, graceMs = 60_000, now = Date.now()): strin
     forgetTerminal(s.terminal);
     removed.push(s.terminal);
   }
-  for (const sub of ["messages", "status", "spool", "asks", "alive", "subagents", "vitals", "quests"]) {
+  for (const sub of ["episodes", "messages", "status", "spool", "asks", "alive", "subagents", "vitals", "quests"]) {
     const dir = join(stateDir(), sub);
     if (!existsSync(dir)) continue;
     for (const f of readdirSync(dir)) {
@@ -329,4 +358,10 @@ export function writeQuestSource(terminal: string, spawn: string, input: any) {
   if (readSpawn(terminal)?.spawn !== spawn || typeof input.transcript_path !== "string") return;
   ensureStateDirs();
   writeAtomic(paths.quests(terminal), JSON.stringify({spawn, file:input.transcript_path}));
+}
+
+export function recordSession(terminal: string, spawn: string, id: unknown) {
+  if (typeof id !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{7,159}$/.test(id)) return;
+  const rec = readSpawn(terminal);
+  if (rec?.spawn === spawn && rec.sessionId !== id) writeSpawn({ ...rec, sessionId: id });
 }

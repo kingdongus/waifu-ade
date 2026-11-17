@@ -1,0 +1,571 @@
+{
+  "biome": "clockwork_garden",
+  "assets": [
+    {
+      "id": "cogwood_tree_young",
+      "path": "assets/cogwood_tree_young.png",
+      "size_px": [
+        53,
+        53
+      ],
+      "anchor_px": [
+        16,
+        52
+      ],
+      "old_anchor_px": [
+        20,
+        52
+      ],
+      "old_size_px": [
+        46,
+        53
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "de6d23f33a2935e5e4eb17ce7f063ff430905e81ef4baa74904a15156d54cc22",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cogwood_tree_developing",
+      "path": "assets/cogwood_tree_developing.png",
+      "size_px": [
+        108,
+        109
+      ],
+      "anchor_px": [
+        57,
+        108
+      ],
+      "old_anchor_px": [
+        47,
+        108
+      ],
+      "old_size_px": [
+        101,
+        109
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          30,
+          10
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "c8e728dd43361b1c6ad10993b7e8c73b0c701baa9bd153b988838e9241eee91d",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cogwood_tree_mature",
+      "path": "assets/cogwood_tree_mature.png",
+      "size_px": [
+        179,
+        176
+      ],
+      "anchor_px": [
+        34,
+        175
+      ],
+      "old_anchor_px": [
+        45,
+        175
+      ],
+      "old_size_px": [
+        102,
+        176
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          50,
+          16
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "5f7fff66d1498f3b2d95f9b8187b5c178b9a6587cf1c537038b19d934e0f95a9",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "brass_sunflower_young",
+      "path": "assets/brass_sunflower_young.png",
+      "size_px": [
+        16,
+        24
+      ],
+      "anchor_px": [
+        8,
+        23
+      ],
+      "old_anchor_px": [
+        5,
+        23
+      ],
+      "old_size_px": [
+        15,
+        24
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          6,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "163683fb3927e65791eece8b54deee22d963237eed5d562f24b07fb2c52f8db2",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "brass_sunflower_developing",
+      "path": "assets/brass_sunflower_developing.png",
+      "size_px": [
+        35,
+        50
+      ],
+      "anchor_px": [
+        12,
+        49
+      ],
+      "old_anchor_px": [
+        12,
+        49
+      ],
+      "old_size_px": [
+        30,
+        50
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          10,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "ed32c370d9cbac9a1e71f9663e9532868398a628dfa14aba10422c641dac28f1",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "brass_sunflower_mature",
+      "path": "assets/brass_sunflower_mature.png",
+      "size_px": [
+        71,
+        80
+      ],
+      "anchor_px": [
+        38,
+        79
+      ],
+      "old_anchor_px": [
+        22,
+        79
+      ],
+      "old_size_px": [
+        64,
+        80
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          20,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "94637acbe8ee9850620703277bc28eb6679232d117980a2e67f6e935371b05af",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "brass_lantern_plant",
+      "path": "assets/brass_lantern_plant.png",
+      "size_px": [
+        55,
+        72
+      ],
+      "anchor_px": [
+        23,
+        71
+      ],
+      "old_anchor_px": [
+        19,
+        71
+      ],
+      "old_size_px": [
+        38,
+        72
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "aa82c02b5677aef6ba95a235bd825b8bc386a9a80ed6b0ba3c6fcc7cd93a4cf5",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "lantern_sprigs",
+      "path": "assets/lantern_sprigs.png",
+      "size_px": [
+        44,
+        48
+      ],
+      "anchor_px": [
+        21,
+        47
+      ],
+      "old_anchor_px": [
+        15,
+        47
+      ],
+      "old_size_px": [
+        32,
+        48
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          12,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "b723905d6690c71007823c0644ed54b761e32041638fe3ac4de96f72d869ec80",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cogwood_stump",
+      "path": "assets/cogwood_stump.png",
+      "size_px": [
+        100,
+        96
+      ],
+      "anchor_px": [
+        37,
+        95
+      ],
+      "old_anchor_px": [
+        60,
+        95
+      ],
+      "old_size_px": [
+        100,
+        96
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          28,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "c9fc81f5632d3e717e15e616938b675fe4d7447fbcb6adc027902443fb75865b",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "gear_thicket",
+      "path": "assets/gear_thicket.png",
+      "size_px": [
+        118,
+        80
+      ],
+      "anchor_px": [
+        61,
+        79
+      ],
+      "old_anchor_px": [
+        58,
+        79
+      ],
+      "old_size_px": [
+        119,
+        80
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          33,
+          11
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "672ab47852abbdf8301327720b71242f24be958159f303e6454500bd8ae6d16a",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "copper_fans",
+      "path": "assets/copper_fans.png",
+      "size_px": [
+        50,
+        48
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "old_anchor_px": [
+        23,
+        47
+      ],
+      "old_size_px": [
+        52,
+        48
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          14,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "deae2eee091409e1275fc88bd9bcd411c76d96b5bf72688077aa6ab5b4be79e4",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "verdigris_root_mat",
+      "path": "assets/verdigris_root_mat.png",
+      "size_px": [
+        51,
+        32
+      ],
+      "anchor_px": [
+        20,
+        31
+      ],
+      "old_anchor_px": [
+        20,
+        31
+      ],
+      "old_size_px": [
+        44,
+        32
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          14,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "3d71e34f36a7aceb7bd73baa432b90f1dd58ccb8e27e948b7f817788bb7d3bac",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

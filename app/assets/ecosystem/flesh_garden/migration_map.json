@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_ribcage_tree.png",
+      "new_asset_id": "cartilage_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_eyebloom.png",
+      "new_asset_id": "pale_lilies",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_heart_bulbs.png",
+      "new_asset_id": "heart_lanterns",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_cartilage_coral.png",
+      "new_asset_id": "cartilage_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_bone_branches.png",
+      "new_asset_id": "coiled_tendril",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_heart_lanterns.png",
+      "new_asset_id": "heart_lanterns",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_maw_mushroom.png",
+      "new_asset_id": "blood_pods",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_vein_tendrils.png",
+      "new_asset_id": "coiled_tendril",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_flesh_fern.png",
+      "new_asset_id": "flesh_fern_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_eye_stalks.png",
+      "new_asset_id": "spore_globules",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_ribbed_creeper.png",
+      "new_asset_id": "ribbed_creeper",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_blood_pods.png",
+      "new_asset_id": "blood_pods",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_pale_flesh_lilies.png",
+      "new_asset_id": "pale_lilies",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_spore_globules.png",
+      "new_asset_id": "spore_globules",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_bone_fern.png",
+      "new_asset_id": "flesh_fern_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_pore_mushrooms.png",
+      "new_asset_id": "spore_globules",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_membrane_capsules.png",
+      "new_asset_id": "blood_pods",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_marrow_stump.png",
+      "new_asset_id": "marrow_stump",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_sanguine_creepers.png",
+      "new_asset_id": "ribbed_creeper",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_anatomical_bloom.png",
+      "new_asset_id": "pale_lilies",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_twisted_mire_tree.png",
+      "new_asset_id": "tangled_mangrove_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_swamp_spore_fungi.png",
+      "new_asset_id": "glowing_mushrooms",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_acid_cap_mushrooms.png",
+      "new_asset_id": "acid_cap_mushrooms_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_violet_toastools.png",
+      "new_asset_id": "acid_cap_mushrooms_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_carnivorous_bog_mushroom.png",
+      "new_asset_id": "pitcher_plant",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_acid_briar.png",
+      "new_asset_id": "marsh_reeds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_toxic_cattails.png",
+      "new_asset_id": "marsh_reeds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_swamp_reeds.png",
+      "new_asset_id": "marsh_reeds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_mushroom_platform.png",
+      "new_asset_id": "mire_stump",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_bog_lotus.png",
+      "new_asset_id": "bog_lotus",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_radioactive_pod.png",
+      "new_asset_id": "sealed_bog_pod",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_tangled_mangrove.png",
+      "new_asset_id": "tangled_mangrove_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_mossy_swamp_rocks.png",
+      "new_asset_id": "mossy_swamp_rocks",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_bubbling_acid_pool.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "15_violet_slime_spire.png",
+      "new_asset_id": "mossy_swamp_rocks",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_toxic_stump.png",
+      "new_asset_id": "mire_stump",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_carnivorous_pitcher.png",
+      "new_asset_id": "pitcher_plant",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_smoky_pool.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "19_toxic_spring.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "20_glowing_mushrooms.png",
+      "new_asset_id": "glowing_mushrooms",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

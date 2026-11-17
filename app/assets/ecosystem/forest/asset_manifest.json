@@ -1,0 +1,1233 @@
+{
+  "version": 1,
+  "biome": "forest",
+  "assets": [
+    {
+      "id": "landmark_hollow_oak",
+      "path": "assets/landmark_hollow_oak.png",
+      "role": "landmark",
+      "size_px": [
+        350,
+        320
+      ],
+      "anchor_px": [
+        199,
+        319
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_hollow_oak_source.png",
+      "source_sha256": "cbe2074a46f9780a69eaf05dc7ca050789c309fea8e231af31f1bd32b311b064",
+      "sha256": "f8d3ccef0fb892d079dff0d5bfec89e83b770ac9ac06ede6c6403ca31cc85b77",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -8
+        ],
+        "radii_px": [
+          105,
+          38
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "pine_mature",
+      "path": "assets/pine_mature.png",
+      "role": "canopy",
+      "size_px": [
+        116,
+        191
+      ],
+      "anchor_px": [
+        53,
+        190
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/pine_mature_source.png",
+      "source_sha256": "a8e513bbd7a076d6694be12498e468b5f8da80c5115c6226a3a7182b4b409031",
+      "sha256": "3bb39838eabfd8b0860cbee906e162fba9a853da39602d58024395699944d0e9",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -5
+        ],
+        "radii_px": [
+          35,
+          13
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 5,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "oak_mature",
+      "path": "assets/oak_mature.png",
+      "role": "canopy",
+      "size_px": [
+        182,
+        176
+      ],
+      "anchor_px": [
+        81,
+        175
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/oak_mature_source.png",
+      "source_sha256": "5d155e45bbd3624e77214e2136ba295e390e751a1671b2c3a1e0926024008058",
+      "sha256": "1f9dc25b2aacb1928415aba8041e38ae647e10538590bc4ca2b5936428bc1ac5",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          55,
+          20
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "birch_mature",
+      "path": "assets/birch_mature.png",
+      "role": "canopy",
+      "size_px": [
+        112,
+        160
+      ],
+      "anchor_px": [
+        53,
+        159
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/birch_mature_source.png",
+      "source_sha256": "13289763593aa8a3f6fcc7103684235528f0360d76ca1d8f3f54bec4f606ea5a",
+      "sha256": "8fc7f50ae21b1a8e0c234442d3202ced264e50f70291dfa131a8e12998bb4adc",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          34,
+          12
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "oak_sapling",
+      "path": "assets/oak_sapling.png",
+      "role": "growth",
+      "size_px": [
+        33,
+        48
+      ],
+      "anchor_px": [
+        13,
+        47
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/oak_sapling_source.png",
+      "source_sha256": "d362cfd92f81312842b9d39652f3042d9699346698318b1ba1242b246c746411",
+      "sha256": "1d8c344689f19033e390124baa2d344af03e456afd6a8c86d0d509a17dfe7e67",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          10,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "oak_juvenile",
+      "path": "assets/oak_juvenile.png",
+      "role": "growth",
+      "size_px": [
+        115,
+        104
+      ],
+      "anchor_px": [
+        52,
+        103
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/oak_juvenile_source.png",
+      "source_sha256": "3b5acd21998d65cf2532fb507f8076a6301ddcd9c755e840d46248a656b67241",
+      "sha256": "29b49de8b66b0a428d7d32b2537a1821a424420c54d1b62152443aa72a68ec24",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          34,
+          13
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "pine_juvenile",
+      "path": "assets/pine_juvenile.png",
+      "role": "growth",
+      "size_px": [
+        94,
+        112
+      ],
+      "anchor_px": [
+        44,
+        111
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/pine_juvenile_source.png",
+      "source_sha256": "e9340df3703af3baa09369c00fdab5459effcb2cb82762d934e8a0a980a86b8f",
+      "sha256": "c8b330935d065016652dcbb7f87988211634a6131a49ce774b5759ea2f97e27d",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          28,
+          10
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "pine_sapling",
+      "path": "assets/pine_sapling.png",
+      "role": "growth",
+      "size_px": [
+        30,
+        52
+      ],
+      "anchor_px": [
+        13,
+        51
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/pine_sapling_source.png",
+      "source_sha256": "263d620e2781deb90b2144721b09430832649c864c1da63982ce98e7045ca988",
+      "sha256": "4c8986a95931853f5b1b1124b8dd0117dacd8a65269d71ab2a23f73cf5832665",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          9,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "birch_juvenile",
+      "path": "assets/birch_juvenile.png",
+      "role": "growth",
+      "size_px": [
+        60,
+        96
+      ],
+      "anchor_px": [
+        28,
+        95
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/birch_juvenile_source.png",
+      "source_sha256": "40f340dfc232613229a342e7441de8960ea85c81a5e5bb2e52d880e0bd0c6497",
+      "sha256": "be0740060dd881bd6ea9f2640479340e71e8572a7ff9f28f6a2e771316879ab9",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          18,
+          7
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 4,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "birch_sapling",
+      "path": "assets/birch_sapling.png",
+      "role": "growth",
+      "size_px": [
+        27,
+        44
+      ],
+      "anchor_px": [
+        13,
+        43
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/birch_sapling_source.png",
+      "source_sha256": "f8a8025a40711b28fc88f0ff738615919175564b8fa14a83e5849c13d2d8b1be",
+      "sha256": "8ff0d2500dae1419e83cb057973d291a4ee82d2faeb317c36d4acf953168d3c3",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          8,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "landmark_root_arch",
+      "path": "assets/landmark_root_arch.png",
+      "role": "landmark",
+      "size_px": [
+        454,
+        220
+      ],
+      "anchor_px": [
+        185,
+        219
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_root_arch_source.png",
+      "source_sha256": "bbb409c5dfa494730731622f2823cf8e6ef96b6ea7a79b85205d406cd3f4a0d0",
+      "sha256": "e54139561382b885978306b8c997c07c29430438242a6c1f0989e1a1fca6201d",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "two_support_ellipses",
+        "centers_from_anchor_px": [
+          [
+            -145,
+            -4
+          ],
+          [
+            154,
+            -4
+          ]
+        ],
+        "radii_px": [
+          [
+            82,
+            20
+          ],
+          [
+            59,
+            16
+          ]
+        ],
+        "opening": "visual only; no walk-through promise; placement requires both feet supported"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 2,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "landmark_rootbound_monolith",
+      "path": "assets/landmark_rootbound_monolith.png",
+      "role": "landmark",
+      "size_px": [
+        136,
+        256
+      ],
+      "anchor_px": [
+        65,
+        255
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_rootbound_monolith_source.png",
+      "source_sha256": "e5086ab13413580b0e42ec911bb0973edb8a691409e99a1a50a08a5eba585aa3",
+      "sha256": "4f27c1ed29954450b7e1ecfac7dea6efee9465421c03a7805304d4e97ae28e67",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -6
+        ],
+        "radii_px": [
+          41,
+          15
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 2,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "deadwood_snag",
+      "path": "assets/deadwood_snag.png",
+      "role": "structure",
+      "size_px": [
+        95,
+        128
+      ],
+      "anchor_px": [
+        44,
+        127
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/deadwood_snag_source.png",
+      "source_sha256": "e961b0e7529d79d11d296753835b79f6c9501667102ec2cf835d3777f73d0875",
+      "sha256": "169d99cc3b13325ed790dad0acb41a6f817076eeebec63892c939006e0eb972c",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          28,
+          10
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "silverleaf_shrub",
+      "path": "assets/silverleaf_shrub.png",
+      "role": "understory",
+      "size_px": [
+        104,
+        64
+      ],
+      "anchor_px": [
+        46,
+        63
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/silverleaf_shrub_source.png",
+      "source_sha256": "ec7919fc5fcce0b79e5e09d3b4d0add2bc13c685a333e05604eda8d532c13be7",
+      "sha256": "cbcb69780026442c0ec4c3dca71e300a9e5cf7aae508c1629fcf54dff2703e0a",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          31,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "fern_mature",
+      "path": "assets/fern_mature.png",
+      "role": "ground",
+      "size_px": [
+        72,
+        48
+      ],
+      "anchor_px": [
+        36,
+        47
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/fern_mature_source.png",
+      "source_sha256": "b3dcfd10ca92d2716d4951599c60c3b26ff731bb41d8ca3bce50d8644c75f103",
+      "sha256": "7f2cfbc54f03188a19b146f840ea65b712e77aadecb8f487b3fa3b452db89302",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          22,
+          8
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "fern_unfurling",
+      "path": "assets/fern_unfurling.png",
+      "role": "growth",
+      "size_px": [
+        19,
+        24
+      ],
+      "anchor_px": [
+        8,
+        23
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/fern_unfurling_source.png",
+      "source_sha256": "a0fd2a3369b02a073baaea1f81c51d7f998a27c59ffeb7c9f7737e1fa0e236d1",
+      "sha256": "aa969b541c80a6dc9ba5660870af9736e5b3b0713eef9d147f1595aa10659dbf",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          6,
+          2
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "meadow_sedge",
+      "path": "assets/meadow_sedge.png",
+      "role": "ground",
+      "size_px": [
+        68,
+        40
+      ],
+      "anchor_px": [
+        32,
+        39
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/meadow_sedge_source.png",
+      "source_sha256": "00925042ffe217fd31659c4e43afc0f6c3ebb1a8b623a6764e9f3c4dead49bf9",
+      "sha256": "8bd6a5194b1559ff152b5df8fcccc3be22395d211e049da041aef827e1f2ca12",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          20,
+          7
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 2,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "ivory_wildflowers",
+      "path": "assets/ivory_wildflowers.png",
+      "role": "ground",
+      "size_px": [
+        34,
+        28
+      ],
+      "anchor_px": [
+        16,
+        27
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/ivory_wildflowers_source.png",
+      "source_sha256": "e800f897f3cfd3e2cafa9565d73e84b97b76549d741ab705f12ea37b101d7c38",
+      "sha256": "8840df65b9190c5aaf891d006d232f8e4f8a4b81de73b1d18c2dc0e1068b0a87",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          10,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "luminous_fungi",
+      "path": "assets/luminous_fungi.png",
+      "role": "ground",
+      "size_px": [
+        42,
+        40
+      ],
+      "anchor_px": [
+        17,
+        39
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/luminous_fungi_source.png",
+      "source_sha256": "9fba893bae2de863ae7125e79725bb1965d90e6aeca5a2e4717644ed0f54d625",
+      "sha256": "9a4ef4b7e0fa053c2d1ca0d4b5432c8b7d974bdab79105f4500117f2c1eaa9f4",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          13,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "moss_boulders",
+      "path": "assets/moss_boulders.png",
+      "role": "structure",
+      "size_px": [
+        82,
+        80
+      ],
+      "anchor_px": [
+        36,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/moss_boulders_source.png",
+      "source_sha256": "6e37456d7afc79f5de603d988624d5eb9ed4eee5d37827306f312ed21a514f9c",
+      "sha256": "005f974699b71e6a172193f2ff21d54c94db5fac9be9768cb1b9c19626965376",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          25,
+          9
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "mushroom_stump",
+      "path": "assets/mushroom_stump.png",
+      "role": "structure",
+      "size_px": [
+        88,
+        80
+      ],
+      "anchor_px": [
+        45,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/mushroom_stump_source.png",
+      "source_sha256": "1ef53ba755771448c8ef6286a61eb6000b79e6cb7b6e4f89bb3a4e5cd7b49d5f",
+      "sha256": "15af0337218b73c5b3836cb1595fac09920459f71d3be952dd4f1e5c0e39c3c3",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          26,
+          10
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    },
+    {
+      "id": "mossy_fallen_log",
+      "path": "assets/mossy_fallen_log.png",
+      "role": "structure",
+      "size_px": [
+        211,
+        72
+      ],
+      "anchor_px": [
+        40,
+        71
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/mossy_fallen_log_source.png",
+      "source_sha256": "f819f9ffab0c3f013032fe2800978a3e3368e3d9ede40d55fbe1f5ee0e02b61e",
+      "sha256": "99349f61f4163efe8f94fe14e20de1369af4c68c9bd4cf4d4a3dac7315a38635",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#354B49",
+        "#71877B",
+        "#70B7AD",
+        "#E3D7A3",
+        "#1D1D2E",
+        "#3D3C53",
+        "#6B6881",
+        "#2F3943",
+        "#536962",
+        "#709F94",
+        "#A9C7A8",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          63,
+          23
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only"
+    }
+  ],
+  "notes": [
+    "22 individual albedo PNGs; no runtime atlas/sheet supplied",
+    "Native logical world art pixels; calibrate global art unit once",
+    "No bottom padding; image dimensions need not be multiples of 16"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "sources": [
+    {
+      "asset_id": "spectral_lantern_flowers",
+      "path": "emission/spectral_lantern_flowers_emission.png",
+      "size_px": [
+        41,
+        48
+      ],
+      "anchor_px": [
+        17,
+        47
+      ],
+      "selected_source_pixels": [
+        [
+          20,
+          12
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          23,
+          13
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          23,
+          11
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          22,
+          8
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.05,
+        0.9,
+        0.5
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#95D9D9",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "votive_cluster",
+      "path": "emission/votive_cluster_emission.png",
+      "size_px": [
+        31,
+        40
+      ],
+      "anchor_px": [
+        14,
+        39
+      ],
+      "selected_source_pixels": [
+        [
+          15,
+          4
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          14,
+          5
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.08,
+        0.02,
+        0.92,
+        0.45
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#D8D1AF",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

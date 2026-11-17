@@ -1,0 +1,3422 @@
+{
+  "schema_version": 1,
+  "roster_version": "dreamscape_revision_2",
+  "biome": "dreamscape",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#27283F",
+    "#53536F",
+    "#807D9D",
+    "#A8A4BB",
+    "#D2C9CE",
+    "#AD8BB0",
+    "#718D9D",
+    "#C6B9A2",
+    "#D5A7F5",
+    "#C6C4DB",
+    "#B4AB9E"
+  ],
+  "enemies": [
+    {
+      "id": "borrowed_face",
+      "name": "Borrowed Face",
+      "biome": "dreamscape",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_borrowed_face_normal.png",
+          "size_px": [
+            43,
+            48
+          ],
+          "anchor_px": [
+            28,
+            47
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2e194335ed367b7417c4edf62429f46e2e5b44d33aad53e49f717858d6f3df81",
+          "source_file": "art/borrowed_face_normal_source.png",
+          "source_sha256": "0f33f955a775ddbfc4b42f24527d40c8b9a2be1cb5e2c3b07e9b6e5c099fe7ea",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_borrowed_face_hit.png",
+          "size_px": [
+            44,
+            48
+          ],
+          "anchor_px": [
+            28,
+            47
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "57b2abc85f555c934b11723428bd2cfecc607ca131bb7f0d7568500569f1dc28",
+          "source_file": "art/borrowed_face_hit_source.png",
+          "source_sha256": "88b7f414f88de436bbee19423a8ac5b81904569e5c081769b216e3b29392b020",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        32,
+        49
+      ],
+      "source_to_logical_scale": 0.0427807486631016,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -28,
+        -47,
+        16,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -55
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          11,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "pillow_stride",
+      "name": "Pillow Stride",
+      "biome": "dreamscape",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_pillow_stride_normal.png",
+          "size_px": [
+            60,
+            44
+          ],
+          "anchor_px": [
+            56,
+            43
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            70,
+            47
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            59,
+            45
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ac6ff15504c0ddc1bd2ab6daeaacdabfcb987a8c8962cf0919122dad6f4c8a78",
+          "source_file": "art/pillow_stride_normal_source.png",
+          "source_sha256": "3d554257afdbd9783af008926299ad0927c8383cf6984ed4e7da9131225b212c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_pillow_stride_hit.png",
+          "size_px": [
+            60,
+            45
+          ],
+          "anchor_px": [
+            56,
+            44
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            70,
+            47
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            59,
+            45
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ee3f5f6fcea3f857ab681878669d2bba633b26c19d77fe16b64fb151e1e767e5",
+          "source_file": "art/pillow_stride_hit_source.png",
+          "source_sha256": "152983b3d17fdae5fa501c945338f6700e16bce33d3ded9e134250913778e0ee",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        59,
+        45
+      ],
+      "source_to_logical_scale": 0.045501551189245086,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -56,
+        -44,
+        4,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -52
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          16,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "missing_mitten",
+      "name": "Missing Mitten",
+      "biome": "dreamscape",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_missing_mitten_normal.png",
+          "size_px": [
+            43,
+            47
+          ],
+          "anchor_px": [
+            21,
+            58
+          ],
+          "crop_origin_px": [
+            4,
+            0
+          ],
+          "logical_canvas_px": [
+            51,
+            47
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            25,
+            58
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4d2c2e8a033c660fcedb3480ed14601f09a76798e61234753d5d2ae1aad96a27",
+          "source_file": "art/missing_mitten_normal_source.png",
+          "source_sha256": "8ab8e879a93b2711ef997460eadff42207adb1af8b4de5e750e1be2a70aa8e1d",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_missing_mitten_hit.png",
+          "size_px": [
+            44,
+            46
+          ],
+          "anchor_px": [
+            21,
+            58
+          ],
+          "crop_origin_px": [
+            4,
+            0
+          ],
+          "logical_canvas_px": [
+            51,
+            47
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            25,
+            58
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "fa03abda743fea3221a660bf5700edb5d9d5fb8539e7c4cea83c703d098fbaec",
+          "source_file": "art/missing_mitten_hit_source.png",
+          "source_sha256": "6293eaadd54039304576f51e4163d9f7f741b2cb894657f6b037857471b8c680",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        25,
+        58
+      ],
+      "source_to_logical_scale": 0.0387858347386172,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "paradox",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -21,
+        -58,
+        23,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -66
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          11,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "pocket_sleeper",
+      "name": "Pocket Sleeper",
+      "biome": "dreamscape",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_pocket_sleeper_normal.png",
+          "size_px": [
+            48,
+            48
+          ],
+          "anchor_px": [
+            18,
+            47
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            22,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c21c9c1dcea1c5408ec4586552620813f28348895edcae9015ef0b60bd856367",
+          "source_file": "art/pocket_sleeper_normal_source.png",
+          "source_sha256": "e2a308c2ff551a30d9d938d5ff2fe2c2ef3e0c5444640d7e92b5f38e2f000891",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_pocket_sleeper_hit.png",
+          "size_px": [
+            48,
+            49
+          ],
+          "anchor_px": [
+            19,
+            48
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            22,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "126d3116e4443ed5a4bb4062a32b4a8fbc40ac63e22a86f5ded26a2b5a2fb6de",
+          "source_file": "art/pocket_sleeper_hit_source.png",
+          "source_sha256": "1f43c81ec6f68b09fb58973d4fbd2e313aa770eceb0cfba06a0835a6566f75f6",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        22,
+        49
+      ],
+      "source_to_logical_scale": 0.042666666666666665,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -19,
+        -48,
+        30,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -56
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          12,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "folded_step",
+      "name": "Folded Step",
+      "biome": "dreamscape",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_folded_step_normal.png",
+          "size_px": [
+            45,
+            43
+          ],
+          "anchor_px": [
+            13,
+            42
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            52,
+            47
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            16,
+            44
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "520645bf9807b58598caa88a9cde8d43c09752344760f8b33c2f4d0194dbeab5",
+          "source_file": "art/folded_step_normal_source.png",
+          "source_sha256": "1fdfbe694db37d89493ebfe0d07b0abb8a3cb3e8bbefd124faf169be431a9a9f",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_folded_step_hit.png",
+          "size_px": [
+            45,
+            43
+          ],
+          "anchor_px": [
+            13,
+            42
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            52,
+            47
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            16,
+            44
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "687e83502bf5c54d799fc2018b8efefd4220cc23336097b5dbab445ef0717f7f",
+          "source_file": "art/folded_step_hit_source.png",
+          "source_sha256": "99b4cedf356cb11a75f93275a0fb466d93fde0db149f27af216c96b3e8f3ac23",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        16,
+        44
+      ],
+      "source_to_logical_scale": 0.039461883408071746,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -13,
+        -42,
+        32,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -50
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          12,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "echo_seed",
+      "name": "Echo Seed",
+      "biome": "dreamscape",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_echo_seed_normal.png",
+          "size_px": [
+            55,
+            47
+          ],
+          "anchor_px": [
+            27,
+            58
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            61,
+            49
+          ],
+          "source_canvas_px": [
+            1402,
+            1122
+          ],
+          "ground_in_logical_canvas_px": [
+            30,
+            59
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "676bfeebf0b54b9b4465b33104a5b9cfc891398a41e2c6d7b4ea4baf1519a158",
+          "source_file": "art/echo_seed_normal_source.png",
+          "source_sha256": "fe1f72c2b6dbf61b94b18b5ab6d129e00fb5ab6d0b387c285927e9c1eda86c50",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_echo_seed_hit.png",
+          "size_px": [
+            55,
+            47
+          ],
+          "anchor_px": [
+            27,
+            58
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            61,
+            49
+          ],
+          "source_canvas_px": [
+            1402,
+            1122
+          ],
+          "ground_in_logical_canvas_px": [
+            30,
+            59
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6ed0396167bfc512731ade2427a0a323c9f511418db4bb2692b8baba2f10a35c",
+          "source_file": "art/echo_seed_hit_source.png",
+          "source_sha256": "62bbdc9c3331688bce268653b0d3f0b93c93eee54587cea7b8f38082668f1d64",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        30,
+        59
+      ],
+      "source_to_logical_scale": 0.04331450094161959,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "reverie",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -58,
+        28,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -66
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          14,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mirror_mourner",
+      "name": "Mirror Mourner",
+      "biome": "dreamscape",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_mirror_mourner_normal.png",
+          "size_px": [
+            85,
+            94
+          ],
+          "anchor_px": [
+            50,
+            93
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            91,
+            97
+          ],
+          "source_canvas_px": [
+            1217,
+            1293
+          ],
+          "ground_in_logical_canvas_px": [
+            53,
+            94
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2b613109428643078e22ec5bf82a5e2a0487dfea394b4e362274fdb21c9719da",
+          "source_file": "art/mirror_mourner_normal_source.png",
+          "source_sha256": "e90aac8097bcb6759b209e4d6101cdf17562a741a1e18c9698bd204531211edc",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_mirror_mourner_hit.png",
+          "size_px": [
+            79,
+            93
+          ],
+          "anchor_px": [
+            50,
+            92
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            91,
+            97
+          ],
+          "source_canvas_px": [
+            1216,
+            1293
+          ],
+          "ground_in_logical_canvas_px": [
+            53,
+            94
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "30e2d81a8a6ccea7ca75399f75337e94614602bd270867798c991696acdb8182",
+          "source_file": "art/mirror_mourner_hit_source.png",
+          "source_sha256": "bf5347a4fbfbfdc26a490e0044ab0c45d4625e342788d4e5fd209850117706e5",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        53,
+        94
+      ],
+      "source_to_logical_scale": 0.0749003984063745,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -50,
+        -93,
+        35,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -101
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -52
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          22,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "heavy_thought",
+      "name": "Heavy Thought",
+      "biome": "dreamscape",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_heavy_thought_normal.png",
+          "size_px": [
+            87,
+            95
+          ],
+          "anchor_px": [
+            6,
+            94
+          ],
+          "crop_origin_px": [
+            4,
+            1
+          ],
+          "logical_canvas_px": [
+            95,
+            97
+          ],
+          "source_canvas_px": [
+            1240,
+            1269
+          ],
+          "ground_in_logical_canvas_px": [
+            10,
+            95
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "adb09179c13ed221999313c319d9f76b063f39139eb79876b59b1a536f19a0e3",
+          "source_file": "art/heavy_thought_normal_source.png",
+          "source_sha256": "a88f3c6273d73d36912195084062f45210c3047186e25e2baf8d9ff227cedf7d",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_heavy_thought_hit.png",
+          "size_px": [
+            87,
+            95
+          ],
+          "anchor_px": [
+            6,
+            94
+          ],
+          "crop_origin_px": [
+            4,
+            1
+          ],
+          "logical_canvas_px": [
+            95,
+            97
+          ],
+          "source_canvas_px": [
+            1240,
+            1269
+          ],
+          "ground_in_logical_canvas_px": [
+            10,
+            95
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ba7a4db50908981520d97131fc9c04885d270f78739e0a77674fbf4f4cf5490b",
+          "source_file": "art/heavy_thought_hit_source.png",
+          "source_sha256": "4836ee8a91b90b32dca76d71a9879d6ce9ab1f712fb9460919c040a839222bf2",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        10,
+        95
+      ],
+      "source_to_logical_scale": 0.07667731629392971,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -6,
+        -94,
+        81,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -102
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -52
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "empty_embrace",
+      "name": "Empty Embrace",
+      "biome": "dreamscape",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_empty_embrace_normal.png",
+          "size_px": [
+            194,
+            92
+          ],
+          "anchor_px": [
+            96,
+            103
+          ],
+          "crop_origin_px": [
+            4,
+            5
+          ],
+          "logical_canvas_px": [
+            202,
+            101
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            100,
+            108
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a7227a6979229e3853aa6b3b909411def17dcd05e78a43f8e9ca5f5470649dca",
+          "source_file": "art/empty_embrace_normal_source.png",
+          "source_sha256": "e61c483000cc7cb05ac076d44b173dd4a5443b6f29634889f71f8f63926d06df",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_empty_embrace_hit.png",
+          "size_px": [
+            192,
+            91
+          ],
+          "anchor_px": [
+            95,
+            102
+          ],
+          "crop_origin_px": [
+            5,
+            6
+          ],
+          "logical_canvas_px": [
+            202,
+            101
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            100,
+            108
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9e8e683f6cbb5beceb398c25c0255dbbb0b6d0416143dd6f9bd9654a064deee4",
+          "source_file": "art/empty_embrace_hit_source.png",
+          "source_sha256": "39ea7cbdd2a38a1d7069f6bb7c8e849313e70f351f341a77f04fe4e9f144b293",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        100,
+        108
+      ],
+      "source_to_logical_scale": 0.11400247831474597,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "paradox",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -96,
+        -103,
+        98,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -111
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          50,
+          19
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "dream_in_a_pocket",
+      "name": "Dream In A Pocket",
+      "biome": "dreamscape",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_dream_in_a_pocket_normal.png",
+          "size_px": [
+            77,
+            90
+          ],
+          "anchor_px": [
+            38,
+            89
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            84,
+            92
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            41,
+            90
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b841f3f69c218d4d2acb50cb37c41d7d9cc7078276b04db813205263734edd72",
+          "source_file": "art/dream_in_a_pocket_normal_source.png",
+          "source_sha256": "c9d1a1691f5cf3c4fd5b7ed63a52a38df7a78501d1109e5b4ede1aaaee43d687",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_dream_in_a_pocket_hit.png",
+          "size_px": [
+            75,
+            90
+          ],
+          "anchor_px": [
+            38,
+            89
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            84,
+            92
+          ],
+          "source_canvas_px": [
+            1199,
+            1312
+          ],
+          "ground_in_logical_canvas_px": [
+            41,
+            90
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ca1b538a8b03c87647a7f74e229cc3bbd8d04ca449fd4e65a6d115e3d11a1be6",
+          "source_file": "art/dream_in_a_pocket_hit_source.png",
+          "source_sha256": "f2952e6cd32e5e9fcd1df3d1af12f399f68ade03451a3e6bbec1da7a4c8e56b9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        41,
+        90
+      ],
+      "source_to_logical_scale": 0.07003891050583658,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -38,
+        -89,
+        39,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -97
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -50
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          20,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "backward_balance",
+      "name": "Backward Balance",
+      "biome": "dreamscape",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_backward_balance_normal.png",
+          "size_px": [
+            89,
+            96
+          ],
+          "anchor_px": [
+            71,
+            95
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            94,
+            98
+          ],
+          "source_canvas_px": [
+            1229,
+            1280
+          ],
+          "ground_in_logical_canvas_px": [
+            74,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "55d5ce9a6c7a085db6b31c648540b65e862782453d902b916b74024948904588",
+          "source_file": "art/backward_balance_normal_source.png",
+          "source_sha256": "996208cc54976bf8de7087e24ee1fbe392cac7add2614051a51427d4858056ab",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_backward_balance_hit.png",
+          "size_px": [
+            88,
+            96
+          ],
+          "anchor_px": [
+            71,
+            95
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            94,
+            98
+          ],
+          "source_canvas_px": [
+            1229,
+            1280
+          ],
+          "ground_in_logical_canvas_px": [
+            74,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1debdf0cd9837f3f44871f328435897ba4e7dc2a889c25def99d6d7f08e89256",
+          "source_file": "art/backward_balance_hit_source.png",
+          "source_sha256": "594ed5bd0a2d441ac02af9c50cea07dd96f10b9aee4647c7b1a39750438be57c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        74,
+        96
+      ],
+      "source_to_logical_scale": 0.07631160572337042,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -71,
+        -95,
+        18,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -103
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "double_pause",
+      "name": "Double Pause",
+      "biome": "dreamscape",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_double_pause_normal.png",
+          "size_px": [
+            189,
+            89
+          ],
+          "anchor_px": [
+            94,
+            100
+          ],
+          "crop_origin_px": [
+            6,
+            5
+          ],
+          "logical_canvas_px": [
+            201,
+            100
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            100,
+            105
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a1a2195ed7a49cf667180ae9e9f6ada7b7d53c1dbc5857bb3d6d0d18b98c9de3",
+          "source_file": "art/double_pause_normal_source.png",
+          "source_sha256": "b1bb17ccc2ac920ff74849a0caf1167198452f803ad082d630979bd53a0702cc",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_double_pause_hit.png",
+          "size_px": [
+            189,
+            92
+          ],
+          "anchor_px": [
+            94,
+            101
+          ],
+          "crop_origin_px": [
+            6,
+            4
+          ],
+          "logical_canvas_px": [
+            201,
+            100
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            100,
+            105
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d5c81b0966c65f227eb1fcbf55132be62402a2b42c2672b1cb83679652c8bfaf",
+          "source_file": "art/double_pause_hit_source.png",
+          "source_sha256": "99a04568cc4241765f199457e266e8997ae16bc5ba8ad2079ebae35e30fa43d5",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        100,
+        105
+      ],
+      "source_to_logical_scale": 0.11320754716981132,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "reverie",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -94,
+        -101,
+        95,
+        -9
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -109
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -49
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          49,
+          19
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "unspooled_guest",
+      "name": "Unspooled Guest",
+      "biome": "dreamscape",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_unspooled_guest_normal.png",
+          "size_px": [
+            73,
+            143
+          ],
+          "anchor_px": [
+            36,
+            142
+          ],
+          "crop_origin_px": [
+            23,
+            7
+          ],
+          "logical_canvas_px": [
+            133,
+            156
+          ],
+          "source_canvas_px": [
+            1157,
+            1360
+          ],
+          "ground_in_logical_canvas_px": [
+            59,
+            149
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "87b8422617c5636a6d9ea77d4c34aaa9919d8ec602cddea5cbf2ce8b9822d173",
+          "source_file": "art/unspooled_guest_normal_source.png",
+          "source_sha256": "a9762db6ff4841f25a9fcfb3414a9d18dc74ae172823f3c186440bfc387591c1",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_unspooled_guest_hit.png",
+          "size_px": [
+            72,
+            143
+          ],
+          "anchor_px": [
+            29,
+            142
+          ],
+          "crop_origin_px": [
+            30,
+            8
+          ],
+          "logical_canvas_px": [
+            133,
+            156
+          ],
+          "source_canvas_px": [
+            1157,
+            1360
+          ],
+          "ground_in_logical_canvas_px": [
+            59,
+            150
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2c50329ced1389f357b0652045d7e5179fb2025b15ab2f0d88430fc7c14519d8",
+          "source_file": "art/unspooled_guest_hit_source.png",
+          "source_sha256": "e9a68fde1926834c265435d7219b1c465ae370af8e95ffa4c1de8206bb0d6bf0",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        59,
+        149
+      ],
+      "source_to_logical_scale": 0.11501597444089456,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -36,
+        -142,
+        43,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -150
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          19,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "inside_out_witness",
+      "name": "Inside Out Witness",
+      "biome": "dreamscape",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_inside_out_witness_normal.png",
+          "size_px": [
+            109,
+            141
+          ],
+          "anchor_px": [
+            54,
+            158
+          ],
+          "crop_origin_px": [
+            20,
+            0
+          ],
+          "logical_canvas_px": [
+            154,
+            141
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            74,
+            158
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "41254505cda9a1a4904f60db2d6145f1b7d5b987742ab39a7b00d3dd06782b42",
+          "source_file": "art/inside_out_witness_normal_source.png",
+          "source_sha256": "5e9e3864e9aeeaeb82b1bd3ebeddf298468b5b87784110757cf9f50feeb255cb",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_inside_out_witness_hit.png",
+          "size_px": [
+            111,
+            138
+          ],
+          "anchor_px": [
+            54,
+            157
+          ],
+          "crop_origin_px": [
+            20,
+            1
+          ],
+          "logical_canvas_px": [
+            154,
+            141
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            74,
+            158
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c49347635029edc856f50304747c52768b062797485ed7c6afeb10cd69b8f194",
+          "source_file": "art/inside_out_witness_hit_source.png",
+          "source_sha256": "31376b3b26f1e59e8f0ae43ba349ad31dc24b36c59acaa548aff64eea80b9eb8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        74,
+        158
+      ],
+      "source_to_logical_scale": 0.11725293132328309,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "paradox",
+      "presentation": "floating",
+      "hover_clearance_px": 18,
+      "stable_visual_bounds_from_ground_px": [
+        -54,
+        -158,
+        57,
+        -17
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -166
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -78
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          28,
+          11
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "room_for_one",
+      "name": "Room For One",
+      "biome": "dreamscape",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_room_for_one_normal.png",
+          "size_px": [
+            142,
+            142
+          ],
+          "anchor_px": [
+            55,
+            141
+          ],
+          "crop_origin_px": [
+            6,
+            2
+          ],
+          "logical_canvas_px": [
+            160,
+            146
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "72070f23cfa6432d768105bd08c5a711dc63d1cb7429a68ede18da28b8518fbe",
+          "source_file": "art/room_for_one_normal_source.png",
+          "source_sha256": "fb346e0ad6ce616a99b48d7af87348bb7518f1d9b05e92970801b9dd1fed310e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_room_for_one_hit.png",
+          "size_px": [
+            142,
+            142
+          ],
+          "anchor_px": [
+            55,
+            141
+          ],
+          "crop_origin_px": [
+            6,
+            2
+          ],
+          "logical_canvas_px": [
+            160,
+            146
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "fb35e42ce692fd4c856a892e75c4c2917a1839b65c5a93414e88a6a0400f5f90",
+          "source_file": "art/room_for_one_hit_source.png",
+          "source_sha256": "970ba3106849c474399876725014e837fc758640ae0e576ab0fdbe1a75b5ecc7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        61,
+        143
+      ],
+      "source_to_logical_scale": 0.12157534246575342,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -55,
+        -141,
+        87,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -149
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -78
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          37,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "sleeper_carrier",
+      "name": "Sleeper Carrier",
+      "biome": "dreamscape",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_sleeper_carrier_normal.png",
+          "size_px": [
+            158,
+            143
+          ],
+          "anchor_px": [
+            80,
+            142
+          ],
+          "crop_origin_px": [
+            1,
+            2
+          ],
+          "logical_canvas_px": [
+            161,
+            147
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            81,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b65eaa8d936b2c168c6a8331e78ab4b043316a2fe2f90f95996c54e50bf361b9",
+          "source_file": "art/sleeper_carrier_normal_source.png",
+          "source_sha256": "4963d514353e1b165108f98855cc38559285a690ff0b3b4aea5ecb5fff67a2d4",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_sleeper_carrier_hit.png",
+          "size_px": [
+            156,
+            143
+          ],
+          "anchor_px": [
+            78,
+            142
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            161,
+            147
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            81,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "310a4481daff13a84de9e06b0f5c30b1057586a06fab4bb19d5ac1a81f0425b8",
+          "source_file": "art/sleeper_carrier_hit_source.png",
+          "source_sha256": "e646cbc6681955f5b2c318b5bc6a86391d87856c6eb13f22aac2510da43a8f8e",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        81,
+        144
+      ],
+      "source_to_logical_scale": 0.12265758091993186,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -80,
+        -142,
+        78,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -150
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          41,
+          16
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "weightless_burden",
+      "name": "Weightless Burden",
+      "biome": "dreamscape",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_weightless_burden_normal.png",
+          "size_px": [
+            80,
+            140
+          ],
+          "anchor_px": [
+            39,
+            157
+          ],
+          "crop_origin_px": [
+            31,
+            1
+          ],
+          "logical_canvas_px": [
+            140,
+            142
+          ],
+          "source_canvas_px": [
+            1245,
+            1263
+          ],
+          "ground_in_logical_canvas_px": [
+            70,
+            158
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a492f8f6ecf0e5f130405de65da3f8292bc576c39a7afa46e13be9db741da47f",
+          "source_file": "art/weightless_burden_normal_source.png",
+          "source_sha256": "edc58db9b28ca7207524400b5cd3337316dc44890671c335b5af123ecdce80b9",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_weightless_burden_hit.png",
+          "size_px": [
+            80,
+            139
+          ],
+          "anchor_px": [
+            44,
+            156
+          ],
+          "crop_origin_px": [
+            26,
+            2
+          ],
+          "logical_canvas_px": [
+            140,
+            142
+          ],
+          "source_canvas_px": [
+            1246,
+            1263
+          ],
+          "ground_in_logical_canvas_px": [
+            70,
+            158
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6af974090f3408505317db9a163192a40a9c0eb337332af7a7f4a64b385673d2",
+          "source_file": "art/weightless_burden_hit_source.png",
+          "source_sha256": "8f79a66a7cf9fc7f2821648d8dab1d57d03e6199ee4c9db213777f4d7ca92ae8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        70,
+        158
+      ],
+      "source_to_logical_scale": 0.11254019292604502,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "reverie",
+      "presentation": "floating",
+      "hover_clearance_px": 18,
+      "stable_visual_bounds_from_ground_px": [
+        -44,
+        -157,
+        41,
+        -17
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -165
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -77
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          21,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "unmade_twin",
+      "name": "Unmade Twin",
+      "biome": "dreamscape",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_unmade_twin_normal.png",
+          "size_px": [
+            135,
+            144
+          ],
+          "anchor_px": [
+            63,
+            143
+          ],
+          "crop_origin_px": [
+            2,
+            1
+          ],
+          "logical_canvas_px": [
+            139,
+            147
+          ],
+          "source_canvas_px": [
+            1221,
+            1288
+          ],
+          "ground_in_logical_canvas_px": [
+            65,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "45b7eabe659c5b7b6c91a985a1ca46c13035bde9df7664f6cfa16dd38469abd5",
+          "source_file": "art/unmade_twin_normal_source.png",
+          "source_sha256": "dab0ce9abaf3c5596df61bf3d2df49e9f2ede1d2a0e94cc1405904ab42ad06fb",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_unmade_twin_hit.png",
+          "size_px": [
+            132,
+            144
+          ],
+          "anchor_px": [
+            60,
+            143
+          ],
+          "crop_origin_px": [
+            5,
+            1
+          ],
+          "logical_canvas_px": [
+            139,
+            147
+          ],
+          "source_canvas_px": [
+            1221,
+            1289
+          ],
+          "ground_in_logical_canvas_px": [
+            65,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "48ad9ce43a62902fd804183170d6b3d8d43302a2492fdd790e553952f15eeb91",
+          "source_file": "art/unmade_twin_hit_source.png",
+          "source_sha256": "cf24116227187353aac930a4673856577ad7f78314fe66ccb9ed8058f3c41c77",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        65,
+        144
+      ],
+      "source_to_logical_scale": 0.11401425178147269,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -63,
+        -143,
+        72,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          35,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "face_without_owner",
+      "name": "Face Without Owner",
+      "biome": "dreamscape",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_face_without_owner_normal.png",
+          "size_px": [
+            218,
+            203
+          ],
+          "anchor_px": [
+            108,
+            228
+          ],
+          "crop_origin_px": [
+            22,
+            3
+          ],
+          "logical_canvas_px": [
+            245,
+            209
+          ],
+          "source_canvas_px": [
+            1359,
+            1158
+          ],
+          "ground_in_logical_canvas_px": [
+            130,
+            231
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "73960572d6e34e2b0f3d184a24d83f2230a70bc42f3c602e0025e0a7a1aaaa64",
+          "source_file": "art/face_without_owner_normal_source.png",
+          "source_sha256": "652b576cbfd822f09324303b245e5a4dc834e2b30cd6211a4f2b2b86d524e8c1",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_face_without_owner_hit.png",
+          "size_px": [
+            219,
+            204
+          ],
+          "anchor_px": [
+            112,
+            229
+          ],
+          "crop_origin_px": [
+            18,
+            2
+          ],
+          "logical_canvas_px": [
+            245,
+            209
+          ],
+          "source_canvas_px": [
+            1359,
+            1158
+          ],
+          "ground_in_logical_canvas_px": [
+            130,
+            231
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8bc5a16a5bcfbfdb77ffadf51513a941520ea398584ff8762da59ea35854ce4e",
+          "source_file": "art/face_without_owner_hit_source.png",
+          "source_sha256": "fca71559d0ad5adcac35b7532e5a2f8ac54241500625c7f910bb4113cb437924",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        130,
+        231
+      ],
+      "source_to_logical_scale": 0.18037135278514588,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "paradox",
+      "presentation": "floating",
+      "hover_clearance_px": 26,
+      "stable_visual_bounds_from_ground_px": [
+        -112,
+        -229,
+        110,
+        -25
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -237
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -112
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          57,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "impossible_bearer",
+      "name": "Impossible Bearer",
+      "biome": "dreamscape",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_impossible_bearer_normal.png",
+          "size_px": [
+            311,
+            208
+          ],
+          "anchor_px": [
+            192,
+            207
+          ],
+          "crop_origin_px": [
+            2,
+            1
+          ],
+          "logical_canvas_px": [
+            316,
+            211
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            194,
+            208
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a8111bb46b0f8bed4c3b409152503583f1966e771befecd3137f656c7b0a6aee",
+          "source_file": "art/impossible_bearer_normal_source.png",
+          "source_sha256": "1d770fa50dd5b38df0c385de7e4a39d00b8733e3b811ba14bd41a06a0f0f6134",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_impossible_bearer_hit.png",
+          "size_px": [
+            306,
+            206
+          ],
+          "anchor_px": [
+            190,
+            205
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            316,
+            211
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            194,
+            207
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b49878064f5b41073ce1295f8a6c90c78b0d402c91471a51b50bc82d5ed89bd8",
+          "source_file": "art/impossible_bearer_hit_source.png",
+          "source_sha256": "505cbec5037ecab7b74dd93cec15224bbea44dafbc90cdcdfe73bf7474ee766f",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        194,
+        208
+      ],
+      "source_to_logical_scale": 0.20573689416419386,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -192,
+        -207,
+        119,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -215
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -114
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          81,
+          31
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "embrace_without_end",
+      "name": "Embrace Without End",
+      "biome": "dreamscape",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_embrace_without_end_normal.png",
+          "size_px": [
+            321,
+            200
+          ],
+          "anchor_px": [
+            160,
+            225
+          ],
+          "crop_origin_px": [
+            7,
+            14
+          ],
+          "logical_canvas_px": [
+            336,
+            224
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            167,
+            239
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "69a3133aa653491ca1f9cb91ff8e23eb186d47841ed8f0e7aba76994896eee8b",
+          "source_file": "art/embrace_without_end_normal_source.png",
+          "source_sha256": "1b62d45b0e85940177276035a615f4e6525a6215ff97097b2c9ef307784d80fb",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_embrace_without_end_hit.png",
+          "size_px": [
+            321,
+            198
+          ],
+          "anchor_px": [
+            160,
+            223
+          ],
+          "crop_origin_px": [
+            7,
+            16
+          ],
+          "logical_canvas_px": [
+            336,
+            224
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            167,
+            239
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "114a32f5ba224ee37321b82df8a8041918f0b2253521a7a0411ce445b07db7a6",
+          "source_file": "art/embrace_without_end_hit_source.png",
+          "source_sha256": "b9ced52002e6cf717c40ed8e768d9178ec8b6b12c184db62ba5deef61ebb2c5a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        167,
+        239
+      ],
+      "source_to_logical_scale": 0.2188183807439825,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "paradox",
+      "presentation": "floating",
+      "hover_clearance_px": 26,
+      "stable_visual_bounds_from_ground_px": [
+        -160,
+        -225,
+        161,
+        -25
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -233
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          83,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "suspended_argument",
+      "name": "Suspended Argument",
+      "biome": "dreamscape",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_suspended_argument_normal.png",
+          "size_px": [
+            198,
+            202
+          ],
+          "anchor_px": [
+            128,
+            201
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            203,
+            206
+          ],
+          "source_canvas_px": [
+            1247,
+            1261
+          ],
+          "ground_in_logical_canvas_px": [
+            131,
+            203
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f1bb1e7d0cdfe206e055555b5c39c3510ff23c0550352004d7f550775e0adf6a",
+          "source_file": "art/suspended_argument_normal_source.png",
+          "source_sha256": "5336998e6d358bb5f8ad51f9f41c48ee325e92e3a732602dc92b694a3d4b2283",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_suspended_argument_hit.png",
+          "size_px": [
+            186,
+            200
+          ],
+          "anchor_px": [
+            129,
+            199
+          ],
+          "crop_origin_px": [
+            2,
+            3
+          ],
+          "logical_canvas_px": [
+            203,
+            206
+          ],
+          "source_canvas_px": [
+            1247,
+            1261
+          ],
+          "ground_in_logical_canvas_px": [
+            131,
+            202
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0c581a6cbf2c93ccfbc770926efd1d71e913f7025919c176a96cc45448b033e2",
+          "source_file": "art/suspended_argument_hit_source.png",
+          "source_sha256": "65e1cf79845ef0db2c10cee3a99d443cd225ec67c6d1981493031517e76e54a7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        131,
+        203
+      ],
+      "source_to_logical_scale": 0.16303470540758677,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -129,
+        -201,
+        70,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -209
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -111
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          51,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "reversed_cradle",
+      "name": "Reversed Cradle",
+      "biome": "dreamscape",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_reversed_cradle_normal.png",
+          "size_px": [
+            216,
+            200
+          ],
+          "anchor_px": [
+            34,
+            199
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            224,
+            204
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            201
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "152f12cea4b12bb335e1c74d0fd7ed2873b841f66810e4bff0fc6d9bca4d0140",
+          "source_file": "art/reversed_cradle_normal_source.png",
+          "source_sha256": "de4e8bc12c88b8556cdb075ecf58b304a3df36675eda633008c263b2a297d1aa",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_reversed_cradle_hit.png",
+          "size_px": [
+            216,
+            199
+          ],
+          "anchor_px": [
+            34,
+            198
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            224,
+            204
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            201
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6f5d74501e3c2971b602203d526254eac61723d25c348740a19abb0913e6e3c6",
+          "source_file": "art/reversed_cradle_hit_source.png",
+          "source_sha256": "2c995d930a3037b868263065ddb2586787b6d582ad19b4c60d6f2129eebc4343",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        38,
+        201
+      ],
+      "source_to_logical_scale": 0.17035775127768313,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -34,
+        -199,
+        182,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -207
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          56,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "horizon_fold",
+      "name": "Horizon Fold",
+      "biome": "dreamscape",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_horizon_fold_normal.png",
+          "size_px": [
+            297,
+            195
+          ],
+          "anchor_px": [
+            148,
+            219
+          ],
+          "crop_origin_px": [
+            3,
+            3
+          ],
+          "logical_canvas_px": [
+            303,
+            202
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            151,
+            222
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5c50e6d632a8364c5e46c4b5ac5181400f26b0e7ebf0b7a2b90ce6940e963d9b",
+          "source_file": "art/horizon_fold_normal_source.png",
+          "source_sha256": "b0a187c93eaa96d6be8efb18ab5543d472e0101543cd313ce45720f313152c7a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_horizon_fold_hit.png",
+          "size_px": [
+            293,
+            192
+          ],
+          "anchor_px": [
+            147,
+            220
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            303,
+            202
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            151,
+            222
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dc721a356c4c8e45dbfbf143c12796f5eb9fe9584381983fd99f5704478dd79c",
+          "source_file": "art/horizon_fold_hit_source.png",
+          "source_sha256": "ac0568066e285029f2580ba49e3e4da3e4100b27897e8b89e209032bbdb787d9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        151,
+        222
+      ],
+      "source_to_logical_scale": 0.19718309859154928,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "reverie",
+      "presentation": "floating",
+      "hover_clearance_px": 25,
+      "stable_visual_bounds_from_ground_px": [
+        -148,
+        -220,
+        149,
+        -24
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -228
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -107
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          77,
+          30
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "the_unremembered",
+      "name": "The Unremembered",
+      "biome": "dreamscape",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_the_unremembered_normal.png",
+          "size_px": [
+            219,
+            304
+          ],
+          "anchor_px": [
+            74,
+            303
+          ],
+          "crop_origin_px": [
+            6,
+            2
+          ],
+          "logical_canvas_px": [
+            231,
+            308
+          ],
+          "source_canvas_px": [
+            1086,
+            1448
+          ],
+          "ground_in_logical_canvas_px": [
+            80,
+            305
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "10f6beb3b6faf2319a2bacfcea3a314f8c0e6eb3f8e0d6fe7a0fdc3146f67cbd",
+          "source_file": "art/the_unremembered_normal_source.png",
+          "source_sha256": "119195caf73d4d5e18bfd032f951c0d1d87b14b201d20084cf0e1365dcda7289",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_the_unremembered_hit.png",
+          "size_px": [
+            216,
+            305
+          ],
+          "anchor_px": [
+            75,
+            304
+          ],
+          "crop_origin_px": [
+            5,
+            2
+          ],
+          "logical_canvas_px": [
+            231,
+            308
+          ],
+          "source_canvas_px": [
+            1086,
+            1448
+          ],
+          "ground_in_logical_canvas_px": [
+            80,
+            306
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "63784f5f678456fc355dbe34cc5dccb203c491d7d4458204417fd51ba8b1dcab",
+          "source_file": "art/the_unremembered_hit_source.png",
+          "source_sha256": "cc3d3ad3ac8994451a27ceea88dd33eaf04c0118e2540f0c205622d53cb61fa5",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        80,
+        305
+      ],
+      "source_to_logical_scale": 0.2124388539482879,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -75,
+        -304,
+        145,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -312
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          57,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "absent_sleeper",
+      "name": "Absent Sleeper",
+      "biome": "dreamscape",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_absent_sleeper_normal.png",
+          "size_px": [
+            631,
+            280
+          ],
+          "anchor_px": [
+            143,
+            279
+          ],
+          "crop_origin_px": [
+            4,
+            29
+          ],
+          "logical_canvas_px": [
+            639,
+            320
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            147,
+            308
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d9a4ef2c3c16052737d529cefd40d1b803138bb9e83d688569547239a9207b56",
+          "source_file": "art/absent_sleeper_normal_source.png",
+          "source_sha256": "3535cf51326c08c41c315edcfa4a3a39465fe386e107976d4f9d0de5c85d02f8",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t5_absent_sleeper_hit.png",
+          "size_px": [
+            631,
+            299
+          ],
+          "anchor_px": [
+            144,
+            298
+          ],
+          "crop_origin_px": [
+            3,
+            12
+          ],
+          "logical_canvas_px": [
+            639,
+            320
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            147,
+            310
+          ],
+          "baseline_registration_px": -2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f36ac1d23d6c3db8b84edbf9c875695f297c8d25bf898fb03d35438735ad45a7",
+          "source_file": "art/absent_sleeper_hit_source.png",
+          "source_sha256": "5f9e53dc2007bae60af4e25e8ca3dd9e852e0730058a7600e32df9bf9842898b",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        147,
+        308
+      ],
+      "source_to_logical_scale": 0.36036036036036034,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -144,
+        -298,
+        488,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -306
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -154
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          164,
+          63
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "the_unfinished_gesture",
+      "name": "The Unfinished Gesture",
+      "biome": "dreamscape",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_the_unfinished_gesture_normal.png",
+          "size_px": [
+            302,
+            303
+          ],
+          "anchor_px": [
+            153,
+            302
+          ],
+          "crop_origin_px": [
+            19,
+            4
+          ],
+          "logical_canvas_px": [
+            340,
+            310
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            172,
+            306
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6c087e47119776cea605602e636c12da5b78916a1d9f796462462db4cfd427c6",
+          "source_file": "art/the_unfinished_gesture_normal_source.png",
+          "source_sha256": "105d7cc8b999201d7448fc024b676433d7cddcaac49d2dc5eb0f95e8d0e0ec66",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_the_unfinished_gesture_hit.png",
+          "size_px": [
+            303,
+            302
+          ],
+          "anchor_px": [
+            154,
+            301
+          ],
+          "crop_origin_px": [
+            18,
+            4
+          ],
+          "logical_canvas_px": [
+            340,
+            310
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            172,
+            305
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "beca30f216f9c3f8a4ca9d2edc5d5639c6d5f6ba10716d2909c0d619cabf557f",
+          "source_file": "art/the_unfinished_gesture_hit_source.png",
+          "source_sha256": "052d1c5ce734a9bc8981b5de2dd96619e0891a156d3206f6c3ab0da9df345fb8",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        172,
+        306
+      ],
+      "source_to_logical_scale": 0.25894378194207834,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "paradox",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -154,
+        -302,
+        149,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -310
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          79,
+          30
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "dreamer_and_dream",
+      "name": "Dreamer And Dream",
+      "biome": "dreamscape",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_dreamer_and_dream_normal.png",
+          "size_px": [
+            317,
+            303
+          ],
+          "anchor_px": [
+            158,
+            341
+          ],
+          "crop_origin_px": [
+            2,
+            2
+          ],
+          "logical_canvas_px": [
+            320,
+            307
+          ],
+          "source_canvas_px": [
+            1281,
+            1228
+          ],
+          "ground_in_logical_canvas_px": [
+            160,
+            343
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e423b968e5f793a784b5239df7fa0906c57e23c198ae1348ae5e23e956e4c327",
+          "source_file": "art/dreamer_and_dream_normal_source.png",
+          "source_sha256": "1e765a8fa27e5904afb6920e416c7b0993c2cf4d943751ae9b1a77c5607e2478",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t5_dreamer_and_dream_hit.png",
+          "size_px": [
+            318,
+            301
+          ],
+          "anchor_px": [
+            159,
+            341
+          ],
+          "crop_origin_px": [
+            1,
+            2
+          ],
+          "logical_canvas_px": [
+            320,
+            307
+          ],
+          "source_canvas_px": [
+            1281,
+            1228
+          ],
+          "ground_in_logical_canvas_px": [
+            160,
+            343
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9249adb47f3912ba01d75f855375aedabb17eb570aa5c614ae499df99e6ba9c4",
+          "source_file": "art/dreamer_and_dream_hit_source.png",
+          "source_sha256": "abd492f279e2e8b516daf365d7c60e996c63114480f83cee6776a760c5544f6d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        160,
+        343
+      ],
+      "source_to_logical_scale": 0.25,
+      "facing": "oblique",
+      "family": "identity",
+      "strain": "reverie",
+      "presentation": "floating",
+      "hover_clearance_px": 39,
+      "stable_visual_bounds_from_ground_px": [
+        -159,
+        -341,
+        159,
+        -38
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -349
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          82,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "the_other_side",
+      "name": "The Other Side",
+      "biome": "dreamscape",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_the_other_side_normal.png",
+          "size_px": [
+            343,
+            303
+          ],
+          "anchor_px": [
+            146,
+            302
+          ],
+          "crop_origin_px": [
+            6,
+            10
+          ],
+          "logical_canvas_px": [
+            354,
+            323
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            312
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c3dd817c1afcbc0803c447115f178c2a4952e9167b7957f5bf4c4bbb272cefef",
+          "source_file": "art/the_other_side_normal_source.png",
+          "source_sha256": "09d1459d1e878344c98f0af5f70c95da6340e78591d0beaa67c83efd539af34b",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_the_other_side_hit.png",
+          "size_px": [
+            344,
+            304
+          ],
+          "anchor_px": [
+            147,
+            303
+          ],
+          "crop_origin_px": [
+            5,
+            9
+          ],
+          "logical_canvas_px": [
+            354,
+            323
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            312
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e4fdada8325b548b306e058420bcc94c7c8053aeb84e5d59c4600769105a8efa",
+          "source_file": "art/the_other_side_hit_source.png",
+          "source_sha256": "249b3c4ffec747ae57d093d6711fbafa4566abf781e80d01af6135de185d27ed",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        152,
+        312
+      ],
+      "source_to_logical_scale": 0.26974267968056787,
+      "facing": "oblique",
+      "family": "balance",
+      "strain": "reverie",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -147,
+        -303,
+        197,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          89,
+          34
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "last_waking_moment",
+      "name": "Last Waking Moment",
+      "biome": "dreamscape",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_last_waking_moment_normal.png",
+          "size_px": [
+            424,
+            296
+          ],
+          "anchor_px": [
+            212,
+            333
+          ],
+          "crop_origin_px": [
+            10,
+            4
+          ],
+          "logical_canvas_px": [
+            458,
+            305
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            222,
+            337
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9a03a0cd06c4f489cf94b4600d022e88ffa82cc1003002f6f2785d3f4c4564f3",
+          "source_file": "art/last_waking_moment_normal_source.png",
+          "source_sha256": "6fb6d90dd8b2c5272202dd1b48427ed87e392d73c8bec73866e576e53d291088",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_last_waking_moment_hit.png",
+          "size_px": [
+            425,
+            298
+          ],
+          "anchor_px": [
+            213,
+            335
+          ],
+          "crop_origin_px": [
+            9,
+            2
+          ],
+          "logical_canvas_px": [
+            458,
+            305
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            222,
+            337
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b10df35ab55acf8f1d7666c88c6e7d3e43d2b7468bf07622fa3bf76bafd21081",
+          "source_file": "art/last_waking_moment_hit_source.png",
+          "source_sha256": "69ea9e52f8c3e13cf0776e61f26a3761e7829f23472284b6ffbfc033b44ec85d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        222,
+        337
+      ],
+      "source_to_logical_scale": 0.2980866062437059,
+      "facing": "oblique",
+      "family": "absence",
+      "strain": "reverie",
+      "presentation": "floating",
+      "hover_clearance_px": 38,
+      "stable_visual_bounds_from_ground_px": [
+        -213,
+        -335,
+        212,
+        -37
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -343
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -163
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          110,
+          42
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

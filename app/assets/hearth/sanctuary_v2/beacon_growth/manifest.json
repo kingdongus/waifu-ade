@@ -1,0 +1,322 @@
+{
+  "version": "2.1",
+  "path_base": "this directory",
+  "canvas_size_px": [
+    128,
+    256
+  ],
+  "ground_anchor_px": [
+    64,
+    244
+  ],
+  "palette": "../palette.json",
+  "legacy_sprite": "../runtime/landmarks/fractured_resonance_beacon.png",
+  "legacy_status": "compatibility only; replace its drawing with this system",
+  "shared_foundation": {
+    "path": "runtime/layers/shared_foundation.png",
+    "size_px": [
+      128,
+      256
+    ],
+    "sha256": "b88e335610d7c56b199e400e6faea84292115e1b75efc407a6501100938b4dc7"
+  },
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "runtime/stages/00_dormant.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "sha256": "2f939403494328f5debd7367ffec634a80efe0026107b457955a329ef80382e0",
+      "anchor_px": [
+        64,
+        244
+      ],
+      "body": {
+        "path": "runtime/layers/00_dormant_body.png",
+        "size_px": [
+          128,
+          256
+        ],
+        "sha256": "294492dd16c53c777c65ddbf5de5c07d19a17cf3f4dd222ab59479008fe9af07"
+      },
+      "body_emission_mask": "runtime/emission_masks/00_dormant_body_emission.png",
+      "emission_mask": "runtime/emission_masks/00_dormant_emission.png",
+      "core_px": [
+        66,
+        196
+      ],
+      "body_mount_bottom_y": 218,
+      "fragments": [],
+      "assembly_order": [
+        "shared_foundation",
+        "body",
+        "fragments"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "stirring",
+      "path": "runtime/stages/01_stirring.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "sha256": "71d1734414565508c21bc39f6fafcd32412ed6a6ccf09700a784e946794bcf5c",
+      "anchor_px": [
+        64,
+        244
+      ],
+      "body": {
+        "path": "runtime/layers/01_stirring_body.png",
+        "size_px": [
+          128,
+          256
+        ],
+        "sha256": "603894fb891700fff96eb01a50bcafd7d0c0d035c84b719ddc81dcb4d9007666"
+      },
+      "body_emission_mask": "runtime/emission_masks/01_stirring_body_emission.png",
+      "emission_mask": "runtime/emission_masks/01_stirring_emission.png",
+      "core_px": [
+        64,
+        166
+      ],
+      "body_mount_bottom_y": 218,
+      "fragments": [],
+      "assembly_order": [
+        "shared_foundation",
+        "body",
+        "fragments"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "gathering",
+      "path": "runtime/stages/02_gathering.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "sha256": "82a2b5cd5f517b4e40ac1b46db94059c8f1ed37873ec77e63fec5eb00125b69f",
+      "anchor_px": [
+        64,
+        244
+      ],
+      "body": {
+        "path": "runtime/layers/02_gathering_body.png",
+        "size_px": [
+          128,
+          256
+        ],
+        "sha256": "41235be6886e15f30d7b3d9eaf59602fca1fca02752ad5d95a80d59eeb5a3afb"
+      },
+      "body_emission_mask": "runtime/emission_masks/02_gathering_body_emission.png",
+      "emission_mask": "runtime/emission_masks/02_gathering_emission.png",
+      "core_px": [
+        66,
+        148
+      ],
+      "body_mount_bottom_y": 218,
+      "fragments": [
+        {
+          "asset_id": "crown_shard_left",
+          "center_px": [
+            56,
+            112
+          ],
+          "scale": 0.3,
+          "bob_amplitude_px": 0,
+          "bob_period_s": 4.0,
+          "phase_rad": 0.0
+        }
+      ],
+      "assembly_order": [
+        "shared_foundation",
+        "body",
+        "fragments"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "resonant",
+      "path": "runtime/stages/03_resonant.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "sha256": "14c56a737dd5d89b65b6966f51d61ab8967660c4d6cec62ed53cdfe761bf65ff",
+      "anchor_px": [
+        64,
+        244
+      ],
+      "body": {
+        "path": "runtime/layers/03_resonant_body.png",
+        "size_px": [
+          128,
+          256
+        ],
+        "sha256": "03b04563e5f222bf560ea2b87dcba9d63454d90d4380398f50b708f50b51aac2"
+      },
+      "body_emission_mask": "runtime/emission_masks/03_resonant_body_emission.png",
+      "emission_mask": "runtime/emission_masks/03_resonant_emission.png",
+      "core_px": [
+        64,
+        98
+      ],
+      "body_mount_bottom_y": 218,
+      "fragments": [
+        {
+          "asset_id": "crown_shard_left",
+          "center_px": [
+            43,
+            88
+          ],
+          "scale": 0.65,
+          "bob_amplitude_px": 1,
+          "bob_period_s": 4.0,
+          "phase_rad": 0.0
+        },
+        {
+          "asset_id": "crown_shard_left",
+          "center_px": [
+            85,
+            101
+          ],
+          "scale": 0.5,
+          "bob_amplitude_px": 1,
+          "bob_period_s": 4.7,
+          "phase_rad": 2.1
+        }
+      ],
+      "assembly_order": [
+        "shared_foundation",
+        "body",
+        "fragments"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "ascendant",
+      "path": "runtime/stages/04_ascendant.png",
+      "size_px": [
+        128,
+        256
+      ],
+      "sha256": "82d110aab2a511c187e97aebe6c7f3ce521591712b70318f15df8472ef6edfa8",
+      "anchor_px": [
+        64,
+        244
+      ],
+      "body": {
+        "path": "runtime/layers/04_ascendant_body.png",
+        "size_px": [
+          128,
+          256
+        ],
+        "sha256": "e0fc44178b6f5fc91e15df997b797ce955339e48188642bf5ad03716dd733198"
+      },
+      "body_emission_mask": "runtime/emission_masks/04_ascendant_body_emission.png",
+      "emission_mask": "runtime/emission_masks/04_ascendant_emission.png",
+      "core_px": [
+        63,
+        72
+      ],
+      "body_mount_bottom_y": 218,
+      "fragments": [
+        {
+          "asset_id": "crown_shard_left",
+          "center_px": [
+            39,
+            53
+          ],
+          "scale": 1.0,
+          "bob_amplitude_px": 1,
+          "bob_period_s": 4.0,
+          "phase_rad": 0.0
+        },
+        {
+          "asset_id": "crown_shard_left",
+          "center_px": [
+            88,
+            66
+          ],
+          "scale": 0.85,
+          "bob_amplitude_px": 1,
+          "bob_period_s": 4.7,
+          "phase_rad": 2.1
+        },
+        {
+          "asset_id": "crown_keystone",
+          "center_px": [
+            64,
+            22
+          ],
+          "scale": 1.0,
+          "bob_amplitude_px": 1,
+          "bob_period_s": 5.4,
+          "phase_rad": 4.2
+        }
+      ],
+      "assembly_order": [
+        "shared_foundation",
+        "body",
+        "fragments"
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "id": "crown_shard_left",
+      "path": "runtime/layers/crown_shard_left.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "sha256": "5d98a6a9e716832c501dc013e033540aaf84580562724cca837ab0be84d8239c",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "emission_mask": "runtime/emission_masks/crown_shard_left_emission.png"
+    },
+    {
+      "id": "crown_keystone",
+      "path": "runtime/layers/crown_keystone.png",
+      "size_px": [
+        32,
+        32
+      ],
+      "sha256": "2dd58102e9b72e1a4f08b88483b94ac77d7989a1b56f3fca9de125721196bf62",
+      "anchor_px": [
+        16,
+        16
+      ],
+      "emission_mask": "runtime/emission_masks/crown_keystone_emission.png"
+    }
+  ],
+  "input": "existing normalized live aggregate satellite workload, in [0,1]",
+  "not_input": [
+    "lifetime work total",
+    "permanent level",
+    "success count",
+    "animation time"
+  ],
+  "growth": {
+    "thresholds": [
+      0.15,
+      0.35,
+      0.6,
+      0.82
+    ],
+    "hysteresis": 0.025,
+    "rise_time_constant_s": 1.2,
+    "fall_time_constant_s": 2.2,
+    "transition_s": 0.45,
+    "missing_signal": "hold last valid signal; do not interpret a disconnected feed as zero",
+    "zero_work": "decay to dormant",
+    "reduced_motion": "same data mapping; no bob; immediate or short opacity-only stage change"
+  },
+  "rendering": "Choose assembled stage OR foundation+body+fragments. Never both. Emission mask RGB white, alpha coverage. Match all transforms exactly."
+}

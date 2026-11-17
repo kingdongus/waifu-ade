@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "ash_buds",
+      "path": "emission/ash_buds_emission.png",
+      "size_px": [
+        51,
+        48
+      ],
+      "anchor_px": [
+        24,
+        47
+      ],
+      "selected_source_pixels": [
+        [
+          38,
+          20
+        ],
+        [
+          27,
+          23
+        ],
+        [
+          26,
+          24
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          27,
+          25
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          28,
+          26
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          34,
+          21
+        ],
+        [
+          34,
+          22
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.2,
+        0.2,
+        0.8,
+        0.65
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#B7D5EA",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "gothic_lily",
+      "path": "emission/gothic_lily_emission.png",
+      "size_px": [
+        45,
+        72
+      ],
+      "anchor_px": [
+        21,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          23,
+          27
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          26,
+          29
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.25,
+        0.15,
+        0.75,
+        0.65
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#D2B9BF",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

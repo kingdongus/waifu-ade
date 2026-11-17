@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "row": {
+    "icon_dp": 40,
+    "min_height_dp": 64,
+    "gap_dp": 12,
+    "title_font_px": 18,
+    "scope_font_px": 13,
+    "scope_below_title": true,
+    "excerpt": false
+  },
+  "detail": {
+    "icon_dp": 48,
+    "padding_dp": 24
+  },
+  "list_fraction": 0.4,
+  "collections": false,
+  "assignment": {
+    "pool": 128,
+    "policy": "persisted least-used, stable item-ID tie break",
+    "manual_reuse": true
+  },
+  "colors": {
+    "surface": "#1d1d2e",
+    "text": "#eee9dd",
+    "muted": "#bdb7ca",
+    "ivory": "#e3d7a3"
+  }
+}

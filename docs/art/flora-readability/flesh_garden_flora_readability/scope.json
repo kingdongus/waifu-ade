@@ -1,0 +1,33 @@
+{
+  "biome": "flesh_garden",
+  "revised": [
+    "cartilage_coral_young",
+    "cartilage_coral_developing",
+    "cartilage_coral_mature",
+    "flesh_fern_young",
+    "flesh_fern_developing",
+    "flesh_fern_mature",
+    "heart_lanterns",
+    "blood_pods",
+    "marrow_stump",
+    "pale_lilies",
+    "coiled_tendril",
+    "spore_globules",
+    "ribbed_creeper"
+  ],
+  "retained": [
+    {
+      "id": "landmark_vaulted_rib_tree",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_membrane_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_calcified_pillar",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "azure_cave_fungi_mature",
+      "path": "emission/azure_cave_fungi_mature_emission.png",
+      "size_px": [
+        77,
+        72
+      ],
+      "anchor_px": [
+        37,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          39,
+          24
+        ],
+        [
+          37,
+          25
+        ],
+        [
+          37,
+          26
+        ],
+        [
+          37,
+          24
+        ],
+        [
+          39,
+          23
+        ],
+        [
+          36,
+          26
+        ],
+        [
+          36,
+          27
+        ],
+        [
+          39,
+          22
+        ],
+        [
+          35,
+          26
+        ],
+        [
+          40,
+          22
+        ],
+        [
+          36,
+          28
+        ],
+        [
+          35,
+          27
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.12,
+        0.12,
+        0.88,
+        0.58
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#76D8EC",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "blue_cave_crystals",
+      "path": "emission/blue_cave_crystals_emission.png",
+      "size_px": [
+        64,
+        80
+      ],
+      "anchor_px": [
+        33,
+        79
+      ],
+      "selected_source_pixels": [
+        [
+          33,
+          19
+        ],
+        [
+          34,
+          20
+        ],
+        [
+          34,
+          19
+        ],
+        [
+          33,
+          18
+        ],
+        [
+          34,
+          21
+        ],
+        [
+          34,
+          18
+        ],
+        [
+          33,
+          17
+        ],
+        [
+          35,
+          18
+        ],
+        [
+          34,
+          17
+        ],
+        [
+          35,
+          17
+        ],
+        [
+          34,
+          16
+        ],
+        [
+          36,
+          18
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.18,
+        0.04,
+        0.86,
+        0.45
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#819DC1",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

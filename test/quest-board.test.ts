@@ -39,6 +39,12 @@ function node(code: string) {
   });
 }
 const modulePath = resolve("src/quest-board.ts");
+test("quest assignment resolves Cheems to the preserved session key", () => {
+  const q = post();
+  const accepted = reserveQuest(q.id, q.revision, "cheems");
+  assert.equal(attempt(accepted)!.character, "biscuit");
+});
+
 test("the quest's first task lets the companion push its branch and open a pull request, never merge or touch main", () => {
   const q = post(), task = questTask(reserveQuest(q.id, q.revision, "mina"));
   assert.match(task, /push your branch and open a pull request/);

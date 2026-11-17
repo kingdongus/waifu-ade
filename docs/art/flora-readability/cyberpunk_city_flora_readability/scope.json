@@ -1,0 +1,39 @@
+{
+  "biome": "cyberpunk_city",
+  "revised": [
+    "neon_pink_sakura_young",
+    "neon_pink_sakura_developing",
+    "neon_pink_sakura_mature",
+    "neon_bamboo_young",
+    "neon_bamboo_developing",
+    "neon_bamboo_mature",
+    "neon_mushrooms",
+    "concrete_planter",
+    "electric_fern",
+    "city_brambles",
+    "circuit_grass"
+  ],
+  "retained": [
+    {
+      "id": "landmark_collapsed_relay_frame",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_rootbound_concrete_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_derelict_antenna",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "street_bollard",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "fallen_conduit",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

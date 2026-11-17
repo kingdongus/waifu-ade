@@ -1,0 +1,108 @@
+{
+  "status": "file_validation_not_live_app_acceptance",
+  "biome": "volcano",
+  "assets": [
+    {
+      "path": "assets/cooled_basalt_128.png",
+      "sha256": "3b382b4fc8cb83d2e3b6852c7d95c0a11cb8dfd13a4c50962f37069fae84de4b",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/volcanic_ash_128.png",
+      "sha256": "b74592ee29d9be51a77eba96cca41211960675d491ae846b84987d86ef732681",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/scoria_crust_128.png",
+      "sha256": "4225d5c364cc8f3362d1b129103f0b13df98c0bec29257e53d62f2ec4ec2ac5e",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/contained_magma_128.png",
+      "sha256": "854e7a88d96aa78f4b0584edd1a8691cd146039ec9968a7af8f60ed309010e66",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/basalt_column_edge_128.png",
+      "sha256": "4deff3d8b481db05a1dc759f64aaa5f0671ddfc1b57d32126944ddbd7758f1bb",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3913
+    },
+    {
+      "path": "assets/ash_capped_edge_128.png",
+      "sha256": "6750c33dc33665443db38e8ace81382541a0455608f0ac94bcaa8353e9e4d7d5",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3760
+    },
+    {
+      "path": "assets/cooled_flow_edge_128.png",
+      "sha256": "0cbf947878f720af8fb88d12adfe929c69ebe16860a6a8e4b36df987863b5798",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3950
+    },
+    {
+      "path": "assets/hot_fault_edge_128.png",
+      "sha256": "e53d5c92a509533d80adf67e0f8405f526cd69e1bce4aea5c6377946ef0c482a",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3970
+    }
+  ],
+  "visual_review": "Source concept and source sheets inspected; extracted assets reviewed in contact sheets. Concept-specific interpretation is recorded in docs/CONCEPT_REVIEW.md.",
+  "limitations": [
+    "material patches are not seam-certified",
+    "generated palette is approximate",
+    "fractional edge alpha retained",
+    "no Rust renderer or navigation implementation tested"
+  ],
+  "checks_passed": [
+    "8 assets have expected dimensions and alpha class",
+    "all anchors inside canvas",
+    "all local Markdown links resolve",
+    "all JSON parses",
+    "unique asset IDs"
+  ]
+}

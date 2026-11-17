@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_ribbed_pale_tree.png",
+      "new_asset_id": "ashberry_shrub_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_obsidian_bloom.png",
+      "new_asset_id": "obsidian_fronds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_ashberry_shrub.png",
+      "new_asset_id": "ashberry_shrub_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_white_root_arch.png",
+      "new_asset_id": "dark_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_briar_ash_tree.png",
+      "new_asset_id": "dark_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_dark_brambles.png",
+      "new_asset_id": "dark_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_stone_lily.png",
+      "new_asset_id": "stone_lily_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_crimson_ruin_arch.png",
+      "new_asset_id": "masonry_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_obsidian_fronds.png",
+      "new_asset_id": "obsidian_fronds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_shrine_ruin.png",
+      "new_asset_id": "masonry_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_bone_rib_fern.png",
+      "new_asset_id": "obsidian_fronds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_ash_buds.png",
+      "new_asset_id": "ash_buds",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_pale_flowers.png",
+      "new_asset_id": "pale_flowers",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_stone_fungus.png",
+      "new_asset_id": "stone_fungus",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_briarjaw_fern.png",
+      "new_asset_id": "dark_brambles",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_ossuary_spores.png",
+      "new_asset_id": "stone_fungus",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_collapsed_arch.png",
+      "new_asset_id": "masonry_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_ashen_arch.png",
+      "new_asset_id": "masonry_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_wilted_crimson_shrub.png",
+      "new_asset_id": "ashberry_shrub_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_gothic_lily.png",
+      "new_asset_id": "gothic_lily",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

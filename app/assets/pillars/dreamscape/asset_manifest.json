@@ -1,0 +1,159 @@
+{
+  "biome": "dreamscape",
+  "title": "Unfinished Moon Gate",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        47
+      ],
+      "anchor_px": [
+        32,
+        46
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        46
+      ],
+      "foundation_offset_px": [
+        4,
+        29
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        31.5,
+        11.0
+      ],
+      "emission_pixels": 2
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        69
+      ],
+      "anchor_px": [
+        32,
+        68
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        68
+      ],
+      "foundation_offset_px": [
+        4,
+        51
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        30.6,
+        23.6
+      ],
+      "emission_pixels": 5
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "anchor_px": [
+        32,
+        95
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        32,
+        95
+      ],
+      "foundation_offset_px": [
+        4,
+        78
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        33.4,
+        39.1
+      ],
+      "emission_pixels": 10
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "dream_petal",
+      "path": "assets/particles/dream_petal.png",
+      "size_px": [
+        8,
+        8
+      ],
+      "pivot_px": [
+        3.5,
+        3.5
+      ]
+    },
+    {
+      "id": "star_sliver",
+      "path": "assets/particles/star_sliver.png",
+      "size_px": [
+        7,
+        8
+      ],
+      "pivot_px": [
+        3.0,
+        3.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#27283F",
+    "#53536F",
+    "#807D9D",
+    "#A8A4BB",
+    "#D2C9CE",
+    "#AD8BB0",
+    "#718D9D",
+    "#C6B9A2",
+    "#D5A7F5",
+    "#C6C4DB",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

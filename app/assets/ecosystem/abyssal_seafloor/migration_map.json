@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_luminous_sea_tree.png",
+      "new_asset_id": "fan_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_anemone_bloom.png",
+      "new_asset_id": "anemone_bloom",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_jellycaps.png",
+      "new_asset_id": "tube_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_tube_coral.png",
+      "new_asset_id": "tube_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_fan_coral.png",
+      "new_asset_id": "fan_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_nautilus_sprigs.png",
+      "new_asset_id": "pearl_shell",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_pearl_shells.png",
+      "new_asset_id": "pearl_shell",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_kelp_leaves.png",
+      "new_asset_id": "kelp_frond",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_hydrothermal_vent.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "10_barnacle_colony.png",
+      "new_asset_id": "barnacle_colony",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_feather_coral.png",
+      "new_asset_id": "feather_coral",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_bubble_anemones.png",
+      "new_asset_id": "anemone_bloom",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_starflowers.png",
+      "new_asset_id": "bioluminescent_shoots",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_bioluminescent_shoots.png",
+      "new_asset_id": "bioluminescent_shoots",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_trumpet_coral.png",
+      "new_asset_id": "tube_coral_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_sea_urchins.png",
+      "new_asset_id": "shell_grit",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_abyssal_orbs.png",
+      "new_asset_id": "pearl_shell",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_prism_reef.png",
+      "new_asset_id": "barnacle_colony",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_glowberry_stems.png",
+      "new_asset_id": "bioluminescent_shoots",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_deep_anemone.png",
+      "new_asset_id": "anemone_bloom",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

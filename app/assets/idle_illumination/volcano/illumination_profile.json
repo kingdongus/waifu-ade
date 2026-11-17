@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "volcano",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/volcano_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        24.68,
+        34.36
+      ],
+      "tint": "#F69A4D",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "20676609e7f1ae71d06c3f677e069530a00a31cd51359ec263441bf11dbb94bf",
+      "mask_sha256": "14860ecb1e116fa38128b311b9f3ffc04e233ea3e6ab87b4cf4a8a8243d6d48f",
+      "mask_nonzero_pixels": 83,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "09_cracked_magma_rock.png",
+      "albedo": "assets/09_cracked_magma_rock.png",
+      "emission_mask": "assets/09_cracked_magma_rock_emission.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        34,
+        63
+      ],
+      "light_origin_px": [
+        30.5,
+        54.38
+      ],
+      "tint": "#D89565",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "9ddd95be3c484543d282e8b2c5304a3da1bfad7862c35cf7630679b7cb82a566",
+      "mask_sha256": "f784b4230e7df6d61cb81dedb390980e9ad1f81161e0317b1d6b031f9ccc2490",
+      "mask_nonzero_pixels": 16,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "18_ember_bloom.png",
+      "albedo": "assets/18_ember_bloom.png",
+      "emission_mask": "assets/18_ember_bloom_emission.png",
+      "size": [
+        112,
+        80
+      ],
+      "anchor": [
+        50,
+        79
+      ],
+      "light_origin_px": [
+        60.88,
+        51.62
+      ],
+      "tint": "#CF9B7B",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "a343be8c48ee2aa46800b203ce139f4f488a624eb45498992687c6eaaca1eb0e",
+      "mask_sha256": "a8dac568f481dd89b63ee3b36d066a3df67f1eba86bc6b83409ef2c2304ce887",
+      "mask_nonzero_pixels": 32,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

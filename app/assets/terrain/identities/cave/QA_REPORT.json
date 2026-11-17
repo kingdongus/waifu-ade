@@ -1,0 +1,108 @@
+{
+  "status": "file_validation_not_live_app_acceptance",
+  "biome": "cave",
+  "assets": [
+    {
+      "path": "assets/limestone_floor_128.png",
+      "sha256": "b8968a661ff45690c3541573877bc466acadb5d8b4ffc0b6efb688bb91c03a39",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/cave_dust_128.png",
+      "sha256": "23a9b6344ab6f4d2683f22958dbfc59615bc2c219fa3c7dc0a8c15d7ff9564df",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/damp_calcite_128.png",
+      "sha256": "32ba93d6e727181835d5da310918f90051202d66c412eef8de826f3ea3b80beb",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/broken_slate_128.png",
+      "sha256": "0c3b7ef980572401b0127dcc966407f60597f641881306155021a11aa51f240b",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/limestone_bench_edge_128.png",
+      "sha256": "a6e7a0d8811d6d97b281cf4a07364c420eb4f74136304d7c27f9e92d9777e0f4",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 5025
+    },
+    {
+      "path": "assets/calcite_drip_edge_128.png",
+      "sha256": "6d70a65dfb607e0565f663bd716d90c017073014a37a6ff9ac1c915e367bda97",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3669
+    },
+    {
+      "path": "assets/slate_fault_edge_128.png",
+      "sha256": "28a219bfbad7b9f2d017fd788c05e3c65292e8b32dec1fa6eeae1dbed202f4da",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 4742
+    },
+    {
+      "path": "assets/mineral_crust_edge_128.png",
+      "sha256": "60537d1773509697ba48bdc452d9269188a393566a59525f79e7b317c7aede08",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 4183
+    }
+  ],
+  "visual_review": "Source concept and source sheets inspected; extracted assets reviewed in contact sheets. Concept-specific interpretation is recorded in docs/CONCEPT_REVIEW.md.",
+  "limitations": [
+    "material patches are not seam-certified",
+    "generated palette is approximate",
+    "fractional edge alpha retained",
+    "no Rust renderer or navigation implementation tested"
+  ],
+  "checks_passed": [
+    "8 assets have expected dimensions and alpha class",
+    "all anchors inside canvas",
+    "all local Markdown links resolve",
+    "all JSON parses",
+    "unique asset IDs"
+  ]
+}

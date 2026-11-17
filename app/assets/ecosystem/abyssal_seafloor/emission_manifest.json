@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "anemone_bloom",
+      "path": "emission/anemone_bloom_emission.png",
+      "size_px": [
+        65,
+        72
+      ],
+      "anchor_px": [
+        31,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          32,
+          26
+        ],
+        [
+          33,
+          26
+        ],
+        [
+          31,
+          26
+        ],
+        [
+          34,
+          26
+        ],
+        [
+          35,
+          27
+        ],
+        [
+          32,
+          25
+        ],
+        [
+          33,
+          25
+        ],
+        [
+          31,
+          25
+        ],
+        [
+          34,
+          25
+        ],
+        [
+          29,
+          27
+        ],
+        [
+          36,
+          27
+        ],
+        [
+          30,
+          25
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.22,
+        0.2,
+        0.78,
+        0.6
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#5ED4E2",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "bioluminescent_shoots",
+      "path": "emission/bioluminescent_shoots_emission.png",
+      "size_px": [
+        39,
+        64
+      ],
+      "anchor_px": [
+        19,
+        63
+      ],
+      "selected_source_pixels": [
+        [
+          23,
+          3
+        ],
+        [
+          24,
+          3
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          3
+        ],
+        [
+          7,
+          21
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          4,
+          21
+        ],
+        [
+          4,
+          22
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.02,
+        0.9,
+        0.48
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#94BFC7",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

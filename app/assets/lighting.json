@@ -1,0 +1,106 @@
+{
+  "presets": {
+    "morning": [
+      0.64,
+      0.61,
+      0.73
+    ],
+    "day": [
+      0.95,
+      1,
+      0.96
+    ],
+    "dusk": [
+      0.5,
+      0.44,
+      0.65
+    ],
+    "night": [
+      0.26,
+      0.3,
+      0.46
+    ]
+  },
+  "transition_ms": 1100,
+  "profiles": {
+    "window": {
+      "colour": "#70B7AD",
+      "radius": 22,
+      "intensity": 0.35,
+      "motion": "constant"
+    },
+    "lantern": {
+      "colour": "#FFC879",
+      "radius": 115,
+      "intensity": 0.62,
+      "motion": "flicker"
+    },
+    "beacon": {
+      "colour": "#70B7AD",
+      "radius": 64,
+      "intensity": 0.65,
+      "motion": "constant"
+    },
+    "spire": {
+      "colour": "#A2F5E4",
+      "radius": 40,
+      "intensity": 0.65,
+      "motion": "constant"
+    },
+    "wisp": {
+      "colour": "#99FFE0",
+      "radius": 190,
+      "intensity": 1.35,
+      "motion": "constant"
+    },
+    "crystal": {
+      "colour": "#BE9FFF",
+      "radius": 105,
+      "intensity": 0.3,
+      "motion": "pulse"
+    },
+    "refuge-wall-torch": {
+      "colour": "#F1A56A",
+      "radius": 80,
+      "intensity": 0.8,
+      "motion": "flicker"
+    },
+    "refuge-ground-brazier": {
+      "colour": "#E79A62",
+      "radius": 116,
+      "intensity": 1.0,
+      "motion": "slow-fire"
+    },
+    "refuge-window-insert": {
+      "colour": "#F3BA78",
+      "radius": 85,
+      "intensity": 0.65,
+      "motion": "constant"
+    },
+    "refuge-rune-stud": {
+      "colour": "#78BBC1",
+      "radius": 72,
+      "intensity": 0.5,
+      "motion": "pulse"
+    },
+    "refuge-iron-lantern": {
+      "colour": "#DFAD78",
+      "radius": 88,
+      "intensity": 0.8,
+      "motion": "flicker"
+    },
+    "refuge-workshop-vent": {
+      "colour": "#DF8F5B",
+      "radius": 94,
+      "intensity": 0.7,
+      "motion": "forge"
+    },
+    "refuge-resonance-slate": {
+      "colour": "#72B9B9",
+      "radius": 96,
+      "intensity": 0.65,
+      "motion": "pulse"
+    }
+  },
+  "biomes": {}
+}

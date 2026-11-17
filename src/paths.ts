@@ -94,6 +94,7 @@ export function fileKey(terminal: string): string {
 export const paths = {
   instructions: () => join(waifuHome(), "instructions.md"),
   messages: (t: string) => join(stateDir(), "messages", `${fileKey(t)}.jsonl`),
+  episodes: (t: string) => join(stateDir(), "episodes", `${fileKey(t)}.json`),
   relayEvents: () => join(stateDir(), "relays", "events.json"),
   quests: (t: string) => join(stateDir(), "quests", `${fileKey(t)}.json`),
   vitals: (t: string) => join(stateDir(), "vitals", `${fileKey(t)}.json`),

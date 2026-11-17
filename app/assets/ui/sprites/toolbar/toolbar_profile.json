@@ -1,0 +1,18 @@
+{
+  "version":1,
+  "units":"logical UI pixels; multiply by display scale once",
+  "default_icon_size":32,
+  "compact_icon_size":28,
+  "icon_padding":2,
+  "click_target":[48,48],
+  "gap":8,
+  "groups":{"left":["hearth"],"center":["quest_board","quest_journal","hall_of_legends","party","broadcast","dispatch_hall","key_items"],"right":["library","settings"]},
+  "layout":{"side_minimum":112,"center_width":384,"group_gap":16,"horizontal_padding":16,"top_padding":10,"bottom_padding":6,"compact_breakpoint":680,"compact":"One horizontally scrollable row preserving all ten items and 48px targets; tab stays fixed at full bar center","backdrop":"#11121F at 96% opacity under icon row; no side or bottom border"},
+  "top_border":{"height":6,"horizontal_cap":4,"stretch":"center only; fixed-height, no vertical stretching"},
+  "tab":{"visual_size":[56,22],"hit_target":[56,44],"relative_to_top_border":{"hit_top":-40,"visual_top":-18,"visual_bottom":4},"chevron_size":[14,12],"chevron_from_visual_left_top":[21,6],"expanded":"down","collapsed":"up","collapsed_bar_height":6,"aria":"aria-expanded and aria-controls; dynamic Collapse menu / Expand menu label","focus":"retain on toggle; remove hidden row from focus order"},
+  "states":{"rest":"base artwork, no light","hover":"ivory top accent and glyph brightness 1.15","pressed":"glyph brightness 0.9; tab base 0.86","focus":"hover plus 2px ivory outline, never glow alone","disabled":"native disabled semantics, desaturation and brightness 0.7, no hover","selected":"not assumed; toolbar opens destinations rather than mutually exclusive navigation; retain existing app semantics"},
+  "timing_ms":{"enter":120,"exit":160,"reduced_motion":0},
+  "color":{"light":"#E3D7A3","backing":"#11121F","text":"#EEE9DD","stone":"#515169"},
+  "render":{"alpha":"straight PNG; premultiply once if required","color_space":"sRGB artwork, linear alpha","sampling":"linear at fractional DPI; select matching 1x/2x source; snap UI coordinates to device grid","mipmaps":"off unless atlas gutters support all levels","gutter_texels":2,"world_lighting":"UI is independent of clock, exposure and workload"},
+  "excluded":["shared instructions","global instructions"]
+}

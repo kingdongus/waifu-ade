@@ -1,0 +1,202 @@
+{
+  "schema": "hub_discovery_depth/1",
+  "status": "reviewed visual direction; engine-neutral integration proposal",
+  "base_sky_profile": "references/base_sky_profile.json",
+  "canvas_art_px": [
+    1920,
+    1080
+  ],
+  "clock": {
+    "study_cycle_seconds": 90,
+    "review_speed": 3.75,
+    "review_wall_seconds": 24,
+    "owner": "existing shared hub sky clock; no second scheduler",
+    "runtime_pacing": "inherit configured production sky duration; normalize to 90 study seconds"
+  },
+  "envelopes": {
+    "formula": "smoothstep(a,b,t)*(1-smoothstep(c,d,t))",
+    "aqueduct_reveal": [
+      24,
+      42,
+      61,
+      80
+    ],
+    "escarpment_glimpse": [
+      2,
+      12,
+      20,
+      33
+    ]
+  },
+  "landmarks": {
+    "baseline_far_layer_opacity": 0.32,
+    "aqueduct": {
+      "asset": "far_broken_aqueduct",
+      "rect": [
+        1110,
+        150,
+        650,
+        281.8359375
+      ],
+      "opacity": 0.46,
+      "tint": "#8194a5",
+      "fixed_world_anchor": true,
+      "transmission_window": {
+        "center_x": "1180+480*smoothstep(24,65,t)",
+        "half_width": 430,
+        "gradient_axis": "horizontal",
+        "stops": [
+          [
+            0,
+            0
+          ],
+          [
+            0.28,
+            1
+          ],
+          [
+            0.72,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "multiplier": "aqueduct_reveal envelope"
+      }
+    },
+    "escarpment": {
+      "asset": "far_hanging_escarpment",
+      "rect": [
+        -65,
+        105,
+        570,
+        266.07421875
+      ],
+      "tint": "#667b8d",
+      "opacity": "0.12+0.18*escarpment_glimpse",
+      "fixed_world_anchor": true
+    }
+  },
+  "far_haze": {
+    "asset": "nebula_hollow",
+    "rect": [
+      920,
+      80,
+      1000,
+      570
+    ],
+    "dx": "25*sin(p)-240*aqueduct_reveal",
+    "opacity": "0.26*(1-0.65*aqueduct_reveal)",
+    "tint": "#70869b"
+  },
+  "depth_bridge": {
+    "asset": "underside_wisp",
+    "rect": [
+      -120,
+      410,
+      2200,
+      520
+    ],
+    "dx": "26*sin(p)",
+    "opacity": 0.22,
+    "tint": "#42586c"
+  },
+  "opening_flanks": [
+    {
+      "asset": "crossing_fog",
+      "rect": [
+        990,
+        240,
+        800,
+        400
+      ],
+      "dx": "60*sin(p+0.4)-310*aqueduct_reveal",
+      "opacity": "(0.24+0.18*gathering)*(1-0.7*aqueduct_reveal)",
+      "tint": "#91a6b7"
+    },
+    {
+      "asset": "mineral_sweep",
+      "rect": [
+        1420,
+        120,
+        780,
+        460
+      ],
+      "dx": "240*aqueduct_reveal+45*sin(p)",
+      "opacity": "0.28*(1-0.6*aqueduct_reveal)",
+      "tint": "#8196aa"
+    }
+  ],
+  "middle_cloud_sea": "Use base_sky_profile cloud_sea unchanged: dx 110*sin(p+phase), dy 20*sin(p+phase+0.8)",
+  "near_wisps": {
+    "asset": "mist_broken_ribbon",
+    "tint": "#a8c0cc",
+    "instances": [
+      [
+        -480,
+        880,
+        1600,
+        240,
+        0
+      ],
+      [
+        650,
+        960,
+        1600,
+        220,
+        1.7
+      ]
+    ],
+    "instance_columns": [
+      "x",
+      "y",
+      "width",
+      "height",
+      "phase"
+    ],
+    "dx": "235*sin(p+phase)",
+    "dy": "24*sin(p+phase+0.8)",
+    "opacity": "0.5*(1-0.25*clearing)",
+    "vertical_mask": {
+      "start_y": 810,
+      "end_y": 1080,
+      "stops": [
+        [
+          0,
+          0
+        ],
+        [
+          0.45,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "island_exclusion": "Multiply by 1-alpha of reference playable layer in preview; use live world/depth coverage in engine",
+    "draw_after": "playable layer and restored source pixels"
+  },
+  "phase": "p=2*pi*t/90",
+  "draw_order": [
+    "base void and two background fields",
+    "far landmarks with transmission window",
+    "far reveal haze",
+    "depth bridge",
+    "opening flanks",
+    "middle landmarks and existing rear mist",
+    "base middle cloud sea",
+    "base clearing light and rays",
+    "base shaded/warmed playable layer",
+    "base source-pixel restoration",
+    "near wisps with island exclusion"
+  ],
+  "peak_cloud_texture_draws": 18,
+  "previous_sky_cloud_texture_draws": 13,
+  "new_landmark_draws": 2,
+  "camera_parallax": "not implemented or demonstrated; current depth cue is differential cloud motion and occlusion",
+  "local_weather": "unchanged; share atmosphere and lighting budgets"
+}

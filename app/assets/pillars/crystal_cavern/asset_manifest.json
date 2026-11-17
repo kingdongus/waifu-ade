@@ -1,0 +1,165 @@
+{
+  "biome": "crystal_cavern",
+  "title": "Prismatic Reliquary",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        62
+      ],
+      "anchor_px": [
+        32,
+        61
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        61
+      ],
+      "foundation_offset_px": [
+        4,
+        44
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        33.0,
+        15.0
+      ],
+      "emission_pixels": 3,
+      "sha256": "d98cc719f6c9e184c027da545c5b2647a33b75a578f0544629bea5f72f93de06",
+      "emission_sha256": "5f0be4253d5e5a73d01fc941105aa666432e326bced68cd54377427e746dcf36"
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        85
+      ],
+      "anchor_px": [
+        32,
+        84
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        84
+      ],
+      "foundation_offset_px": [
+        4,
+        67
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        30.44,
+        23.61
+      ],
+      "emission_pixels": 18,
+      "sha256": "f033a7200b8461742dbe8a698ec20c1cb9132ce412f0b92cadccd7dd7db5cfd0",
+      "emission_sha256": "7b1fe43df7b00399a6f9a26b34965927212f1b6d2d9ee1adcc958d9584251673"
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        56,
+        112
+      ],
+      "anchor_px": [
+        28,
+        111
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        28,
+        111
+      ],
+      "foundation_offset_px": [
+        0,
+        94
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        28.0,
+        42.0
+      ],
+      "emission_pixels": 9,
+      "sha256": "196a55c0cdbd6d507872e8de65ff60e3b4d3706608971bcd638d402aa2fdaddb",
+      "emission_sha256": "f8ac50755b744a7edcf4b4a24ff9f3d2191cc3a5d80b30f2662e8574b98fed94"
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "facet",
+      "path": "assets/particles/facet.png",
+      "size_px": [
+        7,
+        11
+      ],
+      "pivot_px": [
+        3.0,
+        5.0
+      ]
+    },
+    {
+      "id": "splinter",
+      "path": "assets/particles/splinter.png",
+      "size_px": [
+        5,
+        8
+      ],
+      "pivot_px": [
+        2.0,
+        3.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#17172B",
+    "#2A2948",
+    "#43416B",
+    "#676391",
+    "#967EB5",
+    "#3E667D",
+    "#7AB5C5",
+    "#C397C4",
+    "#B6A3FA",
+    "#86C5D6",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

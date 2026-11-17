@@ -1,0 +1,7 @@
+#!/bin/sh
+# Per-launch config supplements OpenCode's normal files; never rewrites them.
+# Read it here so credentials and shared instructions do not enter hc's argv.
+OPENCODE_CONFIG_CONTENT=$(cat "$1") || exit 1
+export OPENCODE_CONFIG_CONTENT
+shift
+exec "$@"

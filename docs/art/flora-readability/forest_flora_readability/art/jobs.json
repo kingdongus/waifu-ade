@@ -1,0 +1,506 @@
+[
+  {
+    "biome": "forest",
+    "id": "pine_mature",
+    "h": 191,
+    "old_size": [
+      116,
+      191
+    ],
+    "old_anchor": [
+      53,
+      190
+    ],
+    "role": "canopy",
+    "subject": "One MATURE DARK PINE, tall narrow irregular silhouette, four layered wind-worn bough shelves with distinct gaps, mineral green needles, a bare broken twig, slate-brown trunk exposed at base and grounded roots. Not a symmetrical Christmas tree.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One MATURE DARK PINE, tall narrow irregular silhouette, four layered wind-worn bough shelves with distinct gaps, mineral green needles, a bare broken twig, slate-brown trunk exposed at base and grounded roots. Not a symmetrical Christmas tree.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 191 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "oak_mature",
+    "h": 176,
+    "old_size": [
+      182,
+      176
+    ],
+    "old_anchor": [
+      81,
+      175
+    ],
+    "role": "canopy",
+    "subject": "One MATURE OAK, upright thick branching trunk, three broad asymmetric sage-green leaf masses, buttress roots, one short broken branch. Full healthy but ancient forest tree; smaller and denser than a landmark. Broad trunk readable beneath canopy.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One MATURE OAK, upright thick branching trunk, three broad asymmetric sage-green leaf masses, buttress roots, one short broken branch. Full healthy but ancient forest tree; smaller and denser than a landmark. Broad trunk readable beneath canopy.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 176 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "birch_mature",
+    "h": 160,
+    "old_size": [
+      112,
+      160
+    ],
+    "old_anchor": [
+      53,
+      159
+    ],
+    "role": "canopy",
+    "subject": "One MATURE SILVER BIRCH, a single sturdy ivory-gray trunk with dark sparse horizontal scars, a fork high up, airy asymmetrical sage-green leaf groups and exposed broad roots. Elegant cool restrained white bark, not bright glowing.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One MATURE SILVER BIRCH, a single sturdy ivory-gray trunk with dark sparse horizontal scars, a fork high up, airy asymmetrical sage-green leaf groups and exposed broad roots. Elegant cool restrained white bark, not bright glowing.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 160 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "oak_sapling",
+    "h": 48,
+    "old_size": [
+      33,
+      48
+    ],
+    "old_anchor": [
+      13,
+      47
+    ],
+    "role": "growth",
+    "subject": "One OAK SAPLING, delicate short bent woody stem, two small branches with five clustered sage oak leaves, small root flare reaching soil contact, clearly newly established. No pot or soil disk.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One OAK SAPLING, delicate short bent woody stem, two small branches with five clustered sage oak leaves, small root flare reaching soil contact, clearly newly established. No pot or soil disk.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "oak_juvenile",
+    "h": 104,
+    "old_size": [
+      115,
+      104
+    ],
+    "old_anchor": [
+      52,
+      103
+    ],
+    "role": "growth",
+    "subject": "One JUVENILE OAK, grounded young trunk with visible flare and few roots, two low sage leaf masses, developing asymmetric branching, matching an old sage-green oak family. Not a miniature fully mature tree.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One JUVENILE OAK, grounded young trunk with visible flare and few roots, two low sage leaf masses, developing asymmetric branching, matching an old sage-green oak family. Not a miniature fully mature tree.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 104 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "pine_juvenile",
+    "h": 112,
+    "old_size": [
+      94,
+      112
+    ],
+    "old_anchor": [
+      44,
+      111
+    ],
+    "role": "growth",
+    "subject": "One JUVENILE DARK PINE, three uneven shelves of desaturated mineral-green needles, young exposed slate trunk and a modest root foot. Irregular open silhouette, neither decorative nor symmetrical.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One JUVENILE DARK PINE, three uneven shelves of desaturated mineral-green needles, young exposed slate trunk and a modest root foot. Irregular open silhouette, neither decorative nor symmetrical.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 112 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "pine_sapling",
+    "h": 52,
+    "old_size": [
+      30,
+      52
+    ],
+    "old_anchor": [
+      13,
+      51
+    ],
+    "role": "growth",
+    "subject": "One DARK PINE SAPLING, a small irregular two-tier tuft of mineral-green needles, short sturdy woody stem, tiny exposed root foot. Simple readable silhouette, no pot or soil disk.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One DARK PINE SAPLING, a small irregular two-tier tuft of mineral-green needles, short sturdy woody stem, tiny exposed root foot. Simple readable silhouette, no pot or soil disk.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 52 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "birch_juvenile",
+    "h": 96,
+    "old_size": [
+      60,
+      96
+    ],
+    "old_anchor": [
+      28,
+      95
+    ],
+    "role": "growth",
+    "subject": "One JUVENILE SILVER BIRCH, thin ivory-gray trunk with a few dark bark marks, two small asymmetric sage foliage tufts, sparse delicate branch structure, young exposed root foot.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One JUVENILE SILVER BIRCH, thin ivory-gray trunk with a few dark bark marks, two small asymmetric sage foliage tufts, sparse delicate branch structure, young exposed root foot.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 96 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "birch_sapling",
+    "h": 44,
+    "old_size": [
+      27,
+      44
+    ],
+    "old_anchor": [
+      13,
+      43
+    ],
+    "role": "growth",
+    "subject": "One SILVER BIRCH SAPLING, sturdy short pale-gray stem with two tiny dark bark marks, three small groups of muted sage leaves, tiny root flare touching ground. Not a mature tree shrunk.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One SILVER BIRCH SAPLING, sturdy short pale-gray stem with two tiny dark bark marks, three small groups of muted sage leaves, tiny root flare touching ground. Not a mature tree shrunk.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 44 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "deadwood_snag",
+    "h": 128,
+    "old_size": [
+      95,
+      128
+    ],
+    "old_anchor": [
+      44,
+      127
+    ],
+    "role": "structure",
+    "subject": "One standing DEADWOOD SNAG, hollow weathered split trunk with three short broken reaching limbs, sparse sage moss and two small ivory shelf fungi near the base, skeletal angular silhouette, exposed roots. No face, no spooky eyes, no leaves.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One standing DEADWOOD SNAG, hollow weathered split trunk with three short broken reaching limbs, sparse sage moss and two small ivory shelf fungi near the base, skeletal angular silhouette, exposed roots. No face, no spooky eyes, no leaves.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 128 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "silverleaf_shrub",
+    "h": 64,
+    "old_size": [
+      104,
+      64
+    ],
+    "old_anchor": [
+      46,
+      63
+    ],
+    "role": "understory",
+    "subject": "One low SILVERLEAF FOREST SHRUB, dense asymmetrical three-lobed sage foliage mass with sparse pale leaf tips, visible dark crossing woody stems at ground, broad low silhouette. No flowers, berries, pot or scattered loose leaves.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One low SILVERLEAF FOREST SHRUB, dense asymmetrical three-lobed sage foliage mass with sparse pale leaf tips, visible dark crossing woody stems at ground, broad low silhouette. No flowers, berries, pot or scattered loose leaves.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 64 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "fern_mature",
+    "h": 48,
+    "old_size": [
+      72,
+      48
+    ],
+    "old_anchor": [
+      36,
+      47
+    ],
+    "role": "ground",
+    "subject": "One mature WOODLAND FERN CLUSTER, seven curved broad segmented desaturated sage-green fronds radiating from a dark grounded crown, some unfurled tips, clear legible large pixel leaflets. One connected plant cluster, no surrounding ground.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One mature WOODLAND FERN CLUSTER, seven curved broad segmented desaturated sage-green fronds radiating from a dark grounded crown, some unfurled tips, clear legible large pixel leaflets. One connected plant cluster, no surrounding ground.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "fern_unfurling",
+    "h": 24,
+    "old_size": [
+      19,
+      24
+    ],
+    "old_anchor": [
+      8,
+      23
+    ],
+    "role": "growth",
+    "subject": "One YOUNG UNFURLING FERN, three tightly curled fiddleheads in mineral green and sage with one short new segmented frond, all joined to one visible small grounded crown. Very simple sparse readable silhouette.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One YOUNG UNFURLING FERN, three tightly curled fiddleheads in mineral green and sage with one short new segmented frond, all joined to one visible small grounded crown. Very simple sparse readable silhouette.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 24 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "meadow_sedge",
+    "h": 40,
+    "old_size": [
+      68,
+      40
+    ],
+    "old_anchor": [
+      32,
+      39
+    ],
+    "role": "ground",
+    "subject": "One small WOODLAND SEDGE TUFT, seven arching coarse sage-green blade groups, two short dry ivory seed heads, flattened spreading ground contact, low asymmetrical silhouette. No cattail heads, no soil patch.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One small WOODLAND SEDGE TUFT, seven arching coarse sage-green blade groups, two short dry ivory seed heads, flattened spreading ground contact, low asymmetrical silhouette. No cattail heads, no soil patch.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 40 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "ivory_wildflowers",
+    "h": 28,
+    "old_size": [
+      34,
+      28
+    ],
+    "old_anchor": [
+      16,
+      27
+    ],
+    "role": "ground",
+    "subject": "One tiny IVORY WOODLAND WILDFLOWER PATCH, five small muted ivory blossoms among broad low sage leaves, sparse stems connected by one grounded base cluster. Restrained colors, flowers no brighter than old ivory stone. No red roses or cultivated garden.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One tiny IVORY WOODLAND WILDFLOWER PATCH, five small muted ivory blossoms among broad low sage leaves, sparse stems connected by one grounded base cluster. Restrained colors, flowers no brighter than old ivory stone. No red roses or cultivated garden.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 28 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "luminous_fungi",
+    "h": 40,
+    "old_size": [
+      42,
+      40
+    ],
+    "old_anchor": [
+      17,
+      39
+    ],
+    "role": "ground",
+    "subject": "One small FOREST LUMINOUS FUNGI COLONY, three asymmetrical broad mushroom caps and two tiny young caps growing from one grounded dark woody base, caps mineral-green with VERY SMALL muted teal gill strips beneath only the three largest caps. No bloom, no halo, no particles. Clearly separated cap silhouettes, matte highlights, magic only at narrow gills.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One small FOREST LUMINOUS FUNGI COLONY, three asymmetrical broad mushroom caps and two tiny young caps growing from one grounded dark woody base, caps mineral-green with VERY SMALL muted teal gill strips beneath only the three largest caps. No bloom, no halo, no particles. Clearly separated cap silhouettes, matte highlights, magic only at narrow gills.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 40 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "mushroom_stump",
+    "h": 80,
+    "old_size": [
+      88,
+      80
+    ],
+    "old_anchor": [
+      45,
+      79
+    ],
+    "role": "structure",
+    "subject": "One substantial MUSHROOM-COVERED OLD STUMP, wide hollow broken slate-brown stump with jagged rim, spreading root feet, three ivory shelf fungi attached to one side and restrained sage moss across the rim. No glowing material, no surrounding soil disk.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One substantial MUSHROOM-COVERED OLD STUMP, wide hollow broken slate-brown stump with jagged rim, spreading root feet, three ivory shelf fungi attached to one side and restrained sage moss across the rim. No glowing material, no surrounding soil disk.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 80 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "forest",
+    "id": "mossy_fallen_log",
+    "h": 72,
+    "old_size": [
+      211,
+      72
+    ],
+    "old_anchor": [
+      40,
+      71
+    ],
+    "role": "structure",
+    "subject": "One long MOSSY FALLEN OAK LOG, thick broken trunk lying diagonally across shallow ground plane, hollow dark end visible on left, sparse root remnants on right, thick sage moss along upper ridge, one narrow muted teal lichen seam embedded in moss near center. Broad low horizontal silhouette, no detached pebbles, no cast shadow.",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#354B49",
+      "#71877B",
+      "#A9C7A8",
+      "#B4AB9E",
+      "#70B7AD",
+      "#536962"
+    ],
+    "package": "forest_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: One long MOSSY FALLEN OAK LOG, thick broken trunk lying diagonally across shallow ground plane, hollow dark end visible on left, sparse root remnants on right, thick sage moss along upper ridge, one narrow muted teal lichen seam embedded in moss near center. Broad low horizontal silhouette, no detached pebbles, no cast shadow.\nReadability overhaul for forest in an ancient ruined magical island RPG. Native intended height 72 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #354B49, #71877B, #A9C7A8, #B4AB9E, #70B7AD, #536962. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  }
+]

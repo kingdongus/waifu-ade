@@ -1,0 +1,60 @@
+{
+  "quests": [
+    {
+      "id": "q-1",
+      "revision": 3,
+      "title": "Fix flaky test",
+      "summary": "relay.test.ts times out",
+      "details": "Seen twice on CI.",
+      "project": "/w/proj",
+      "agent": "claude",
+      "author": "miso",
+      "state": "active",
+      "ts": 1794000000080,
+      "effort": 2,
+      "impact": "unknown",
+      "updated": 1794000000090,
+      "parent": {
+        "terminal": "t1",
+        "spawn": "s-miso"
+      },
+      "attempts": [
+        {
+          "id": "att-1",
+          "spawn": "s-quest",
+          "character": "boggi",
+          "worktree": "/w/.proj-companions/boggi-q1",
+          "name": "boggi-q1",
+          "ts": 1794000000085,
+          "terminal": "t9",
+          "gatePid": 4242,
+          "ready": true,
+          "claimed": true,
+          "pid": 4343
+        }
+      ]
+    },
+    {
+      "id": "q-2",
+      "revision": 1,
+      "title": "Old idea",
+      "summary": "relay.test.ts times out",
+      "details": "Seen twice on CI.",
+      "project": "/w/proj",
+      "agent": "claude",
+      "author": "miso",
+      "state": "failed",
+      "ts": 1794000000080,
+      "effort": 5,
+      "impact": 1,
+      "updated": 1794000000090,
+      "attempts": [],
+      "reason": "Worktree deleted",
+      "dismissed": true
+    }
+  ],
+  "preferences": {
+    "collapsed:board": true,
+    "collapsed:q-2": false
+  }
+}

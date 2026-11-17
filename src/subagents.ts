@@ -98,6 +98,11 @@ export function subagentSnapshot() {
         const belongs = (meta: typeof roots[number]["meta"]) => { const seen = new Set(); let parent = meta.parent; while (parent && !seen.has(parent)) { if (parent === root) return true; seen.add(parent); parent = byId.get(parent)?.meta.parent; } return false; };
         children = sessions.filter(s => s.meta.child && belongs(s.meta)).slice(-20).map(s => ({id:s.meta.id,name:s.meta.name,state:tail(s).state}));
       }
+    } else if (spawn.agent === "opencode") {
+      available = true;
+      try { const data = JSON.parse(readFileSync(paths.vitals(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) vitals = data; } catch {}
+      try { const data = JSON.parse(readFileSync(paths.subagents(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) children = data.children; } catch {}
+      try { const data = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8")); if (data.spawn === spawn.spawn) quests = data.quests; } catch {}
     } else if (spawn.agent === "claude") {
       // Claude's latest status-line report, kept by the shell hook: vitals are computed here, not per report.
       let raw: any = null, reportedAt = 0;

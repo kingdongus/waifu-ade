@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "sprite_count": 13,
+  "checks": [
+    {
+      "id": "cartilage_coral_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 43,
+      "target_height_px": 43
+    },
+    {
+      "id": "cartilage_coral_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 89,
+      "target_height_px": 89
+    },
+    {
+      "id": "cartilage_coral_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 144,
+      "target_height_px": 144
+    },
+    {
+      "id": "flesh_fern_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 24,
+      "target_height_px": 24
+    },
+    {
+      "id": "flesh_fern_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 50,
+      "target_height_px": 50
+    },
+    {
+      "id": "flesh_fern_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 80,
+      "target_height_px": 80
+    },
+    {
+      "id": "heart_lanterns",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 72,
+      "target_height_px": 72
+    },
+    {
+      "id": "blood_pods",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 64,
+      "target_height_px": 64
+    },
+    {
+      "id": "marrow_stump",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 96,
+      "target_height_px": 96
+    },
+    {
+      "id": "pale_lilies",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 40,
+      "target_height_px": 40
+    },
+    {
+      "id": "coiled_tendril",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 64,
+      "target_height_px": 64
+    },
+    {
+      "id": "spore_globules",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 32,
+      "target_height_px": 32
+    },
+    {
+      "id": "ribbed_creeper",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 48,
+      "target_height_px": 48
+    }
+  ],
+  "preview_200_percent_exact_nearest_double": true,
+  "engine_integration_tested": false
+}

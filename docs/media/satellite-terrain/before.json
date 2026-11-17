@@ -1,0 +1,107 @@
+{
+  "hub-crowded": {
+    "real": 10.53,
+    "user": 1.96,
+    "sys": 0.43,
+    "cpu_seconds": 2.39,
+    "peak_rss_mb": 281.0,
+    "lights": 1,
+    "particles": 0,
+    "sprites": 0,
+    "field_renders": 690,
+    "hearth_renders": 7,
+    "hearth_ground_renders": 7,
+    "world_preparations": 3,
+    "light_allocs": 1,
+    "light_reused": 1,
+    "lighting_gpu_mean_ms": 2.019,
+    "draw": {
+      "samples": 690,
+      "p50_ms": 1.846,
+      "p95_ms": 2.931,
+      "p99_ms": 5.28
+    },
+    "present_interval": {
+      "samples": 591,
+      "p50_ms": 16.679,
+      "p95_ms": 17.695,
+      "p99_ms": 19.857
+    },
+    "dirty_to_present": {
+      "samples": 591,
+      "p50_ms": 2.057,
+      "p95_ms": 3.201,
+      "p99_ms": 5.902
+    }
+  },
+  "hub-pan": {
+    "real": 10.58,
+    "user": 1.93,
+    "sys": 0.43,
+    "cpu_seconds": 2.36,
+    "peak_rss_mb": 234.0,
+    "lights": 23,
+    "particles": 0,
+    "sprites": 0,
+    "field_renders": 692,
+    "hearth_renders": 37,
+    "hearth_ground_renders": 37,
+    "world_preparations": 3,
+    "light_allocs": 1,
+    "light_reused": 2,
+    "lighting_gpu_mean_ms": 2.157,
+    "draw": {
+      "samples": 692,
+      "p50_ms": 1.907,
+      "p95_ms": 2.748,
+      "p99_ms": 8.978
+    },
+    "present_interval": {
+      "samples": 594,
+      "p50_ms": 16.663,
+      "p95_ms": 17.416,
+      "p99_ms": 20.267
+    },
+    "dirty_to_present": {
+      "samples": 594,
+      "p50_ms": 2.13,
+      "p95_ms": 3.232,
+      "p99_ms": 16.327
+    }
+  },
+  "hub-effects-pan": {
+    "real": 10.62,
+    "user": 2.79,
+    "sys": 0.4,
+    "cpu_seconds": 3.19,
+    "peak_rss_mb": 308.6,
+    "lights": 53,
+    "particles": 310,
+    "sprites": 198,
+    "field_renders": 685,
+    "hearth_renders": 37,
+    "hearth_ground_renders": 37,
+    "world_preparations": 3,
+    "light_allocs": 1,
+    "light_reused": 0,
+    "lighting_gpu_mean_ms": 2.682,
+    "draw": {
+      "samples": 685,
+      "p50_ms": 3.037,
+      "p95_ms": 3.738,
+      "p99_ms": 8.237
+    },
+    "present_interval": {
+      "samples": 588,
+      "p50_ms": 16.695,
+      "p95_ms": 17.367,
+      "p99_ms": 23.396
+    },
+    "dirty_to_present": {
+      "samples": 588,
+      "p50_ms": 3.246,
+      "p95_ms": 4.432,
+      "p99_ms": 17.121
+    }
+  }
+}

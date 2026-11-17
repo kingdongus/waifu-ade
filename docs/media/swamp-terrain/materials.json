@@ -1,0 +1,302 @@
+[
+  {
+    "radius": 180.0,
+    "seed": 0,
+    "water_fraction": 0.002302820955670697
+  },
+  {
+    "radius": 340.0,
+    "seed": 0,
+    "water_fraction": 0.21635585694679907
+  },
+  {
+    "radius": 500.0,
+    "seed": 0,
+    "water_fraction": 0.18047779022023144
+  },
+  {
+    "radius": 180.0,
+    "seed": 1,
+    "water_fraction": 0.00030184123151222455
+  },
+  {
+    "radius": 340.0,
+    "seed": 1,
+    "water_fraction": 0.2390310011858377
+  },
+  {
+    "radius": 500.0,
+    "seed": 1,
+    "water_fraction": 0.24631603699639443
+  },
+  {
+    "radius": 180.0,
+    "seed": 2,
+    "water_fraction": 0.03096431731052787
+  },
+  {
+    "radius": 340.0,
+    "seed": 2,
+    "water_fraction": 0.3014266755142668
+  },
+  {
+    "radius": 500.0,
+    "seed": 2,
+    "water_fraction": 0.25480124199793003
+  },
+  {
+    "radius": 180.0,
+    "seed": 3,
+    "water_fraction": 0.009395184967704051
+  },
+  {
+    "radius": 340.0,
+    "seed": 3,
+    "water_fraction": 0.15890162447431352
+  },
+  {
+    "radius": 500.0,
+    "seed": 3,
+    "water_fraction": 0.19255558521795507
+  },
+  {
+    "radius": 180.0,
+    "seed": 4,
+    "water_fraction": 0.006778661951075744
+  },
+  {
+    "radius": 340.0,
+    "seed": 4,
+    "water_fraction": 0.22986507739425543
+  },
+  {
+    "radius": 500.0,
+    "seed": 4,
+    "water_fraction": 0.2423175538632276
+  },
+  {
+    "radius": 180.0,
+    "seed": 5,
+    "water_fraction": 0.014479638009049774
+  },
+  {
+    "radius": 340.0,
+    "seed": 5,
+    "water_fraction": 0.3156022361511096
+  },
+  {
+    "radius": 500.0,
+    "seed": 5,
+    "water_fraction": 0.2950048971596474
+  },
+  {
+    "radius": 180.0,
+    "seed": 6,
+    "water_fraction": 0.0
+  },
+  {
+    "radius": 340.0,
+    "seed": 6,
+    "water_fraction": 0.11935718323508035
+  },
+  {
+    "radius": 500.0,
+    "seed": 6,
+    "water_fraction": 0.1306898871365573
+  },
+  {
+    "radius": 180.0,
+    "seed": 7,
+    "water_fraction": 0.007658321060382916
+  },
+  {
+    "radius": 340.0,
+    "seed": 7,
+    "water_fraction": 0.26363711613277047
+  },
+  {
+    "radius": 500.0,
+    "seed": 7,
+    "water_fraction": 0.25065963060686014
+  },
+  {
+    "radius": 180.0,
+    "seed": 8,
+    "water_fraction": 0.006794682422451994
+  },
+  {
+    "radius": 340.0,
+    "seed": 8,
+    "water_fraction": 0.24155110852777548
+  },
+  {
+    "radius": 500.0,
+    "seed": 8,
+    "water_fraction": 0.1979734397789207
+  },
+  {
+    "radius": 180.0,
+    "seed": 9,
+    "water_fraction": 0.022262334536702767
+  },
+  {
+    "radius": 340.0,
+    "seed": 9,
+    "water_fraction": 0.3016249153689912
+  },
+  {
+    "radius": 500.0,
+    "seed": 9,
+    "water_fraction": 0.26941139636819034
+  },
+  {
+    "radius": 180.0,
+    "seed": 10,
+    "water_fraction": 0.0
+  },
+  {
+    "radius": 340.0,
+    "seed": 10,
+    "water_fraction": 0.2584366391184573
+  },
+  {
+    "radius": 500.0,
+    "seed": 10,
+    "water_fraction": 0.24317113960340847
+  },
+  {
+    "radius": 180.0,
+    "seed": 11,
+    "water_fraction": 0.0003059039461609055
+  },
+  {
+    "radius": 340.0,
+    "seed": 11,
+    "water_fraction": 0.2806096090924746
+  },
+  {
+    "radius": 500.0,
+    "seed": 11,
+    "water_fraction": 0.274916414583665
+  },
+  {
+    "radius": 180.0,
+    "seed": 12,
+    "water_fraction": 0.0006144393241167435
+  },
+  {
+    "radius": 340.0,
+    "seed": 12,
+    "water_fraction": 0.25282986261125034
+  },
+  {
+    "radius": 500.0,
+    "seed": 12,
+    "water_fraction": 0.2375154684443735
+  },
+  {
+    "radius": 180.0,
+    "seed": 13,
+    "water_fraction": 0.0012285012285012285
+  },
+  {
+    "radius": 340.0,
+    "seed": 13,
+    "water_fraction": 0.24029272492466638
+  },
+  {
+    "radius": 500.0,
+    "seed": 13,
+    "water_fraction": 0.2460766350673146
+  },
+  {
+    "radius": 180.0,
+    "seed": 14,
+    "water_fraction": 0.01655933762649494
+  },
+  {
+    "radius": 340.0,
+    "seed": 14,
+    "water_fraction": 0.3228807718814611
+  },
+  {
+    "radius": 500.0,
+    "seed": 14,
+    "water_fraction": 0.2611622256741148
+  },
+  {
+    "radius": 180.0,
+    "seed": 15,
+    "water_fraction": 0.008728179551122194
+  },
+  {
+    "radius": 340.0,
+    "seed": 15,
+    "water_fraction": 0.199282024341126
+  },
+  {
+    "radius": 500.0,
+    "seed": 15,
+    "water_fraction": 0.19470676447939042
+  },
+  {
+    "radius": 180.0,
+    "seed": 16,
+    "water_fraction": 0.015271838729383017
+  },
+  {
+    "radius": 340.0,
+    "seed": 16,
+    "water_fraction": 0.24380804953560373
+  },
+  {
+    "radius": 500.0,
+    "seed": 16,
+    "water_fraction": 0.23930332432002546
+  },
+  {
+    "radius": 180.0,
+    "seed": 17,
+    "water_fraction": 0.0024509803921568627
+  },
+  {
+    "radius": 340.0,
+    "seed": 17,
+    "water_fraction": 0.2923673997412678
+  },
+  {
+    "radius": 500.0,
+    "seed": 17,
+    "water_fraction": 0.2651101637515439
+  },
+  {
+    "radius": 180.0,
+    "seed": 18,
+    "water_fraction": 0.001534683855125844
+  },
+  {
+    "radius": 340.0,
+    "seed": 18,
+    "water_fraction": 0.2728214871750583
+  },
+  {
+    "radius": 500.0,
+    "seed": 18,
+    "water_fraction": 0.24926147704590818
+  },
+  {
+    "radius": 180.0,
+    "seed": 19,
+    "water_fraction": 0.012290167865707434
+  },
+  {
+    "radius": 340.0,
+    "seed": 19,
+    "water_fraction": 0.2751745604441827
+  },
+  {
+    "radius": 500.0,
+    "seed": 19,
+    "water_fraction": 0.2260172722321637
+  }
+]

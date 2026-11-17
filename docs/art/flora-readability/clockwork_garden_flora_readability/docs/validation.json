@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "sprite_count": 12,
+  "checks": [
+    {
+      "id": "cogwood_tree_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 53,
+      "target_height_px": 53
+    },
+    {
+      "id": "cogwood_tree_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 109,
+      "target_height_px": 109
+    },
+    {
+      "id": "cogwood_tree_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 176,
+      "target_height_px": 176
+    },
+    {
+      "id": "brass_sunflower_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 24,
+      "target_height_px": 24
+    },
+    {
+      "id": "brass_sunflower_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 50,
+      "target_height_px": 50
+    },
+    {
+      "id": "brass_sunflower_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 80,
+      "target_height_px": 80
+    },
+    {
+      "id": "brass_lantern_plant",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 72,
+      "target_height_px": 72
+    },
+    {
+      "id": "lantern_sprigs",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 48,
+      "target_height_px": 48
+    },
+    {
+      "id": "cogwood_stump",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 96,
+      "target_height_px": 96
+    },
+    {
+      "id": "gear_thicket",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 80,
+      "target_height_px": 80
+    },
+    {
+      "id": "copper_fans",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 48,
+      "target_height_px": 48
+    },
+    {
+      "id": "verdigris_root_mat",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 32,
+      "target_height_px": 32
+    }
+  ],
+  "preview_200_percent_exact_nearest_double": true,
+  "engine_integration_tested": false
+}

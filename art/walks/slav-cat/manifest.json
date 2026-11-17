@@ -1,0 +1,31 @@
+{
+  "id": "slav-cat",
+  "source": "characters_batch_4/Slav_Cat/sprites/slav_cat_walk_4x4_32.png",
+  "atlas": "sheet.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "imageWidth": 128,
+  "imageHeight": 128,
+  "columns": 4,
+  "rows": 4,
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 155,
+  "filtering": "nearest-neighbor",
+  "anchor": {
+    "x": 16,
+    "y": 31
+  },
+  "registration": "authored"
+}

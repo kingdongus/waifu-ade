@@ -1,0 +1,27 @@
+{
+  "id": "req-43",
+  "ts": 1794000000043,
+  "spawn": "s-mina",
+  "tool": "AskUserQuestion",
+  "summary": "Which database?",
+  "canAlways": false,
+  "questions": [
+    {
+      "question": "Which database?",
+      "header": "DB",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "SQLite",
+          "description": "Embedded"
+        },
+        {
+          "label": "Postgres"
+        }
+      ]
+    }
+  ],
+  "codex": {
+    "callId": "call_9"
+  }
+}

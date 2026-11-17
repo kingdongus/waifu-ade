@@ -1,0 +1,130 @@
+use super::*;
+use std::collections::HashSet;
+
+fn fixtures() -> (Catalogue, Renderer) {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets");
+    let cat = Catalogue::parse(&std::fs::read_to_string(root.join("biomes.json")).unwrap()).unwrap();
+    let renderer = Renderer::load(&root.join("terrain"), &cat).unwrap();
+    (cat, renderer)
+}
+
+#[test]
+fn authored_materials_and_fallbacks_load_on_the_same_grid() {
+    let (cat, r) = fixtures();
+    assert_eq!(r.pixel_size, 2.);
+    for b in &cat.biomes {
+        assert!(r.materials.contains_key(&b.id));
+    }
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/terrain");
+    let config: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root.join("materials.json")).unwrap()).unwrap();
+    for key in std::iter::once("hearth").chain(cat.biomes.iter().filter(|b| b.id != "forest").map(|b| b.id.as_str())) {
+        // A missing mapping must not silently substitute the tinted fallback.
+        let folder = config["materials"][key].as_str().expect("authored biome mapping");
+        let m = &r.materials[key];
+        let original = image::open(root.join(folder).join("ground/ground_00.png")).unwrap().into_rgba8();
+        assert_eq!(m.tile("ground/ground_00.png"), &original, "{key}: authored material");
+        assert!(m.tile("ground/ground_00.png").pixels().all(|p| p[3] == 255));
+        assert!(m.tile("island_outline/corners_00.png").pixels().all(|p| p[3] == 0));
+    }
+}
+
+#[test]
+fn raster_does_not_change_geometry_and_has_no_antialiased_silhouette() {
+    let (_, r) = fixtures();
+    let recipe = Recipe {
+        seed: 42,
+        anchor: [0., 0.],
+        depth_scale: 1.,
+        material: "desert".into(),
+        outline: vec![[0., 0.], [64., 0.], [64., 64.], [0., 64.]],
+        rock: vec![],
+        cliff_depth: None,
+        clearings: vec![],
+        contacts: vec![],
+    };
+    let shape = recipe.outline.clone();
+    let a = r.render(&recipe);
+    assert_eq!(recipe.outline, shape);
+    assert_eq!(a.origin, [0., 0.]);
+    assert_eq!(a.size, [32, 32]);
+    assert!(a.image().pixels().all(|p| p[3] == 255));
+    assert_eq!(a.image(), r.render(&recipe).image());
+}
+
+#[test]
+fn all_biomes_have_distinct_textured_cliffs_and_stable_results() {
+    let (cat, r) = fixtures();
+    let t = Terrain { project: "terrain-test".into(), x: 0., y: 0., r: 430., camps: vec![] };
+    let base = crate::islands::island_base(&t);
+    let mut outputs = vec![];
+    for biome in &cat.biomes {
+        let id = &biome.id;
+        let recipe = Recipe::project(&t, &base, biome);
+        let a = r.render(&recipe);
+        let image = a.image();
+        let cliff: HashSet<_> = image.enumerate_pixels().filter(|(_, y, p)| *y > 420 && p[3] > 0).map(|(_, _, p)| p.0).collect();
+        assert!(cliff.len() > 24, "{id}: cliff must have geological detail");
+        assert!(image.pixels().all(|p| p[3] == 0 || p[3] == 255));
+        assert!(a.chunks.iter().all(|c| c.pixels.width() <= CHUNK && c.pixels.height() <= CHUNK));
+        assert_eq!(image, r.render(&recipe).image());
+        outputs.push(image);
+    }
+    for (i, output) in outputs.iter().enumerate() {
+        assert!(outputs[..i].iter().all(|previous| previous != output), "{} must have a distinct material", cat.biomes[i].id);
+    }
+}
+
+#[test]
+fn recessed_ledges_have_cliffs_without_filling_the_entire_notch() {
+    let (_, renderer) = fixtures();
+    let recipe = Recipe {
+        seed: 3918688606,
+        anchor: [0., 0.],
+        depth_scale: 1.,
+        material: "poison_swamp".into(),
+        outline: vec![[0., 0.], [120., 0.], [120., 20.], [40., 20.], [40., 80.], [120., 80.], [120., 100.], [0., 100.]],
+        rock: vec![],
+        cliff_depth: Some(12.),
+        clearings: vec![],
+        contacts: vec![],
+    };
+    let raster = renderer.render(&recipe);
+    let image = raster.image();
+    let alpha = |x: f64, y: f64| {
+        image.get_pixel(((x - raster.origin[0]) / raster.pixel_size) as u32, ((y - raster.origin[1]) / raster.pixel_size) as u32)[3]
+    };
+    assert_eq!(alpha(90., 24.), 255, "rear ledge needs a cliff");
+    assert_eq!(alpha(90., 104.), 255, "front ledge needs a cliff");
+    assert_eq!(alpha(90., 60.), 0, "retain the real void beyond the rear cliff's depth");
+    assert_eq!(alpha(122., 24.), 0, "never extend the island sideways");
+}
+
+#[test]
+fn reported_swamp_shape_has_supported_edges_across_growth_and_biomes() {
+    use crate::satellite::{Description, Family, Projection, contains_polygon};
+    let (cat, renderer) = fixtures();
+    let shape = Description::with_family(3918688606, Family::Ridge);
+    for radius in [200., 350., 500., 700.] {
+        let terrain = Terrain { project: "cliff-regression".into(), x: 0., y: 0., r: radius, camps: vec![] };
+        for biome in &cat.biomes {
+            let plan = shape.plan_projected(&terrain, biome, &cat, Projection::default());
+            let outline = plan.outline.clone();
+            let recipe = Recipe::satellite(&terrain, &plan, biome, Projection::default());
+            let raster = renderer.render(&recipe);
+            let image = raster.image();
+            for x in 0..image.width() {
+                for y in 0..image.height() - 3 {
+                    let point = |yy: u32| {
+                        [raster.origin[0] + (x as f64 + 0.5) * raster.pixel_size, raster.origin[1] + (yy as f64 + 0.5) * raster.pixel_size]
+                    };
+                    if contains_polygon(&recipe.outline, point(y)) && !contains_polygon(&recipe.outline, point(y + 1)) {
+                        for dy in 1..=3 {
+                            assert_eq!(image.get_pixel(x, y + dy)[3], 255, "{} radius={radius}, edge=({x},{y})", biome.id);
+                        }
+                    }
+                }
+            }
+            assert_eq!(plan.outline, outline, "cliffs must not change top/navigation geometry");
+        }
+    }
+}

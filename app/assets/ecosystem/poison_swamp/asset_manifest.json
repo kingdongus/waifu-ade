@@ -1,0 +1,891 @@
+{
+  "version": 1,
+  "biome": "poison_swamp",
+  "assets": [
+    {
+      "id": "tangled_mangrove_young",
+      "path": "assets/tangled_mangrove_young.png",
+      "role": "growth",
+      "size_px": [
+        47,
+        58
+      ],
+      "anchor_px": [
+        24,
+        57
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/tangled_mangrove_young_source.png",
+      "source_sha256": "97fb03cfb6ac79509d4d9b6a02ffc3ce2c856ce67b799ab6784cefbf64a961a5",
+      "sha256": "ed9704c707301db84e402adfd7dac937eedcfef2a1e44ca19cfcb30b666068e7",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          14,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "tangled_mangrove_developing",
+      "path": "assets/tangled_mangrove_developing.png",
+      "role": "growth",
+      "size_px": [
+        99,
+        119
+      ],
+      "anchor_px": [
+        48,
+        118
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/tangled_mangrove_developing_source.png",
+      "source_sha256": "d4deae70560032a5de3ddd532f36cf05ef8e4c3dbe70a089b1c1d1462a9bc778",
+      "sha256": "7e5410ebd3d63544cb1ebc4b1eeb165d3a51dc3143ff9bee660f1f2adbf6004b",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          30,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "tangled_mangrove_mature",
+      "path": "assets/tangled_mangrove_mature.png",
+      "role": "principal",
+      "size_px": [
+        199,
+        192
+      ],
+      "anchor_px": [
+        96,
+        191
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/tangled_mangrove_mature_source.png",
+      "source_sha256": "29488d34bec8072706fa95f66be342eac9d494cd3ae32c5263c80e97e372cba8",
+      "sha256": "1d3f913438da44c4088da71978c7161d1400d12f09b767eb6053aca71afed2e2",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -5
+        ],
+        "radii_px": [
+          60,
+          22
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "acid_cap_mushrooms_young",
+      "path": "assets/acid_cap_mushrooms_young.png",
+      "role": "growth",
+      "size_px": [
+        21,
+        24
+      ],
+      "anchor_px": [
+        9,
+        23
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/acid_cap_mushrooms_young_source.png",
+      "source_sha256": "b0007fdf6d46dd1e62a6b29ce2a5921e3e46777368923255c16c1fc727949870",
+      "sha256": "7dd7a3e51cf149345940f900a2483e88619929211f5a67508dea0f0b0a76257a",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          6,
+          2
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "acid_cap_mushrooms_developing",
+      "path": "assets/acid_cap_mushrooms_developing.png",
+      "role": "growth",
+      "size_px": [
+        47,
+        45
+      ],
+      "anchor_px": [
+        21,
+        44
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/acid_cap_mushrooms_developing_source.png",
+      "source_sha256": "5f0f78bdfedcf6b726a71f64c2e0698b13b6f583818cb7e0366ea390c2c0073e",
+      "sha256": "6cd64351d32f54fd0db8a7da6483cbfe32c1e4a52a4595b89b9e4ccfbd169d7b",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          14,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "acid_cap_mushrooms_mature",
+      "path": "assets/acid_cap_mushrooms_mature.png",
+      "role": "principal",
+      "size_px": [
+        74,
+        72
+      ],
+      "anchor_px": [
+        35,
+        71
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/acid_cap_mushrooms_mature_source.png",
+      "source_sha256": "6d51ef67b84beff69a357018e29b8055e59e5833596c199ec52a404b58c9550e",
+      "sha256": "337daa9956d2b945d994d9f05fe93ccee42a2fea3d771e076784c00e6b33eadb",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          22,
+          8
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_mangrove_buttress",
+      "path": "assets/landmark_mangrove_buttress.png",
+      "role": "landmark",
+      "size_px": [
+        312,
+        320
+      ],
+      "anchor_px": [
+        141,
+        319
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_mangrove_buttress_source.png",
+      "source_sha256": "65d4e7173dff8606eb9c1f58db82e4a05af259d5f3e2e078165637a3b164f5b5",
+      "sha256": "ec388d9051a835042ac6470e12b60430b629d3e9ee99fca4cba15538186df092",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -8
+        ],
+        "radii_px": [
+          94,
+          34
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_fossil_fungal_shelf",
+      "path": "assets/landmark_fossil_fungal_shelf.png",
+      "role": "landmark",
+      "size_px": [
+        277,
+        240
+      ],
+      "anchor_px": [
+        113,
+        239
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_fossil_fungal_shelf_source.png",
+      "source_sha256": "f0fe5743b482e48ac1f9984cbdb06a98f979f932e20faff98e917ee945a004eb",
+      "sha256": "03926397e54abba975934db95de09d1d73a1aa43f88b3434ea1c10fb3ee07a1f",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -6
+        ],
+        "radii_px": [
+          83,
+          30
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_bog_stone",
+      "path": "assets/landmark_bog_stone.png",
+      "role": "landmark",
+      "size_px": [
+        280,
+        256
+      ],
+      "anchor_px": [
+        133,
+        255
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_bog_stone_source.png",
+      "source_sha256": "d69b86a8e2b4d0aab1d33de1820845deb8d5d033085d2f5034121c2bec10f7b8",
+      "sha256": "395d59ad558a6bfb5abe4d110eb627f4869e7bee61fc0857acf6057c288dc93b",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -6
+        ],
+        "radii_px": [
+          84,
+          31
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "glowing_mushrooms",
+      "path": "assets/glowing_mushrooms.png",
+      "role": "accent",
+      "size_px": [
+        41,
+        48
+      ],
+      "anchor_px": [
+        20,
+        47
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/glowing_mushrooms_source.png",
+      "source_sha256": "501537eace5089ddf6f8540827141aea818ff7857aed9847e7a687f03ca049f7",
+      "sha256": "27af077bdf8aa9636e6d87da8b15d734d1cf2796f35dac88ce623fe2745a1e84",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          12,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/glowing_mushrooms_emission.png"
+    },
+    {
+      "id": "sealed_bog_pod",
+      "path": "assets/sealed_bog_pod.png",
+      "role": "accent",
+      "size_px": [
+        55,
+        64
+      ],
+      "anchor_px": [
+        24,
+        63
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/sealed_bog_pod_source.png",
+      "source_sha256": "1ecd63396847208d7260a0645ee23f7ac481c3059226fa7e028e55bb03f83196",
+      "sha256": "7c88c54a47982ed5df8b1d1f80da5ed35e77961645b87aa9becc1e4a147ca269",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          16,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/sealed_bog_pod_emission.png"
+    },
+    {
+      "id": "bog_lotus",
+      "path": "assets/bog_lotus.png",
+      "role": "ground",
+      "size_px": [
+        44,
+        40
+      ],
+      "anchor_px": [
+        21,
+        39
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/bog_lotus_source.png",
+      "source_sha256": "dda11eb9f3dffc9ebd6abd46e70f70f7a5c0a78480e043031abb069da8c354dc",
+      "sha256": "088050fad959602ea5bf5a0ce8fdc8c10e2f2d1cc2936950cb85f3ac72cbb55e",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          13,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "marsh_reeds",
+      "path": "assets/marsh_reeds.png",
+      "role": "ground",
+      "size_px": [
+        45,
+        56
+      ],
+      "anchor_px": [
+        21,
+        55
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/marsh_reeds_source.png",
+      "source_sha256": "171b4816dcec1c905c002d63a13ab25699f08de2b3f61955f7a70289f19e6167",
+      "sha256": "978c8f88ce2c7956d88f6f298436d3a4d225936ab8b31eff0b39d77a47af9a4c",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          14,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 8,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "mire_stump",
+      "path": "assets/mire_stump.png",
+      "role": "structure",
+      "size_px": [
+        118,
+        104
+      ],
+      "anchor_px": [
+        57,
+        103
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/mire_stump_source.png",
+      "source_sha256": "bcf786eb6a3116f75bde5e0097b1951cd7eada9b5b1d6e39bb2e4e5f11a3a4fa",
+      "sha256": "7d7e80e1537e2b6f604e0dcd1cf8659ce4c77dc5ec6528e228eff736ee08f347",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          35,
+          13
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "mossy_swamp_rocks",
+      "path": "assets/mossy_swamp_rocks.png",
+      "role": "structure",
+      "size_px": [
+        112,
+        88
+      ],
+      "anchor_px": [
+        60,
+        87
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/mossy_swamp_rocks_source.png",
+      "source_sha256": "f5f8076eceb6d96d99e2c8c10d8d608440206db7d1e9f514bfdeb152ddbace78",
+      "sha256": "dfc6331476ebb0fad284af22a265d25f53532650f90d972d0c8133f0c92eafbf",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          34,
+          12
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "pitcher_plant",
+      "path": "assets/pitcher_plant.png",
+      "role": "structure",
+      "size_px": [
+        54,
+        64
+      ],
+      "anchor_px": [
+        23,
+        63
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/pitcher_plant_source.png",
+      "source_sha256": "72c0594f28c53e4f5298b22aaa3f8118e2aed796eafccf9302026040539e3ab3",
+      "sha256": "ae4642fbd2280ec6dede5bd76a0c075cc2eda7f4a5e5ef7ec46598bfa1a309e5",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#15201F",
+        "#293C30",
+        "#4B6041",
+        "#849060",
+        "#594638",
+        "#7F6750",
+        "#4E5460",
+        "#AAC09A",
+        "#87D4AA",
+        "#A9BC85",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          16,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    }
+  ],
+  "notes": [
+    "16 individual albedo PNGs; no runtime atlas/sheet supplied",
+    "Native logical world art pixels; calibrate global art unit once",
+    "No bottom padding; image dimensions need not be multiples of 16"
+  ]
+}

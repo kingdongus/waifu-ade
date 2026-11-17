@@ -1,0 +1,12 @@
+
+running 7 tests
+test tests::continuous_epoch_boundary ... ok
+test tests::forest_veil_target ... ok
+test tests::frame_partition_independence ... ok
+test tests::gradual_drying_and_dry_biomes ... ok
+test tests::visibility_accessibility_and_invalid_inputs ... ok
+test tests::profile_budget_replaces_old_64_ceiling ... ok
+test tests::normalized_weights ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

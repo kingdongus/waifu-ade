@@ -1,0 +1,165 @@
+{
+  "biome": "clockwork_garden",
+  "title": "Silent Orrery",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        52
+      ],
+      "anchor_px": [
+        32,
+        51
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        51
+      ],
+      "foundation_offset_px": [
+        4,
+        34
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        32.0,
+        9.0
+      ],
+      "emission_pixels": 1,
+      "sha256": "9dbcad71b957711e87f6b4566893f64dca059b393d2759baf54738b6e98bf628",
+      "emission_sha256": "bb43682c84b28e520d2573decb6f885fa0e457c5e4fcb2c9ce2cecd0c3c74fcd"
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        56,
+        88
+      ],
+      "anchor_px": [
+        28,
+        87
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        27,
+        87
+      ],
+      "foundation_offset_px": [
+        0,
+        70
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        28.2,
+        27.6
+      ],
+      "emission_pixels": 5,
+      "sha256": "125145cfc0724a4073b685f48837f06e788df377e738905ca362c76b99b687e8",
+      "emission_sha256": "ec321b02a57ca44d5fb5e88cb3014a3f0dfa78d8c271bda6927ae661211eb519"
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        62,
+        112
+      ],
+      "anchor_px": [
+        31,
+        111
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        31,
+        111
+      ],
+      "foundation_offset_px": [
+        3,
+        94
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        29.67,
+        46.33
+      ],
+      "emission_pixels": 3,
+      "sha256": "d160bbc82ad64ab08aead30229b2467de3ca88d58f5293085ad928d17b7c5061",
+      "emission_sha256": "a2d458433012b3c96700992c08af5a256c70637cd51d39373e34e37a55b9bbb2"
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "filing",
+      "path": "assets/particles/filing.png",
+      "size_px": [
+        8,
+        5
+      ],
+      "pivot_px": [
+        3.5,
+        2.0
+      ]
+    },
+    {
+      "id": "tooth",
+      "path": "assets/particles/tooth.png",
+      "size_px": [
+        6,
+        6
+      ],
+      "pivot_px": [
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#20272A",
+    "#3B4543",
+    "#5C6C5E",
+    "#87967B",
+    "#685638",
+    "#A68A50",
+    "#C4AB70",
+    "#4E776B",
+    "#C5AE69",
+    "#C4C4A1",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

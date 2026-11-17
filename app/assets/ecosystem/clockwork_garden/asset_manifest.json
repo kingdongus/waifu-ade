@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "biome": "clockwork_garden",
+  "assets": [
+    {
+      "id": "cogwood_tree_young",
+      "path": "assets/cogwood_tree_young.png",
+      "role": "growth",
+      "size_px": [
+        46,
+        53
+      ],
+      "anchor_px": [
+        20,
+        52
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/cogwood_tree_young_source.png",
+      "source_sha256": "759a6f834d04ce48939bb1a0348f48cd0fc6d76e949dafb452704110914961b7",
+      "sha256": "fcefad5f8597cab33b45f4bcf77bf1919a42b3a3d1064a6273199f49d3012b33",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          14,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "cogwood_tree_developing",
+      "path": "assets/cogwood_tree_developing.png",
+      "role": "growth",
+      "size_px": [
+        101,
+        109
+      ],
+      "anchor_px": [
+        47,
+        108
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/cogwood_tree_developing_source.png",
+      "source_sha256": "f415fa83d5ef8a19ac2a2e141f0eb743cd693bb69081158bbbf8ee2796e3ba33",
+      "sha256": "ac54273e93d1ab4d30cc55ba42b4c5ca9faa9bb582aa68fcac2d81bb81a97803",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          30,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "cogwood_tree_mature",
+      "path": "assets/cogwood_tree_mature.png",
+      "role": "principal",
+      "size_px": [
+        102,
+        176
+      ],
+      "anchor_px": [
+        45,
+        175
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/cogwood_tree_mature_source.png",
+      "source_sha256": "632d3267c4bbb9cc3b2d6a41dfa7551a3c332a0f43988e65974ee364338f3632",
+      "sha256": "26cc6de27844637397700089457988d07bc4bb76fdbb49a99866244242c8625a",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          31,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "brass_sunflower_young",
+      "path": "assets/brass_sunflower_young.png",
+      "role": "growth",
+      "size_px": [
+        15,
+        24
+      ],
+      "anchor_px": [
+        5,
+        23
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/brass_sunflower_young_source.png",
+      "source_sha256": "ce1be11eeebdade752c3b7ec28786a63736af12e21ed83163f0427de6546e2a9",
+      "sha256": "d6d6f0714922d3c88e82fc12f075e60601a3914c0d64cbb67153158e346ceec8",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          4,
+          2
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "brass_sunflower_developing",
+      "path": "assets/brass_sunflower_developing.png",
+      "role": "growth",
+      "size_px": [
+        30,
+        50
+      ],
+      "anchor_px": [
+        12,
+        49
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/brass_sunflower_developing_source.png",
+      "source_sha256": "3916ed980a691c92974cb2b3d55c85c1c3af26d3e4a44d74522c14b629cf2cbe",
+      "sha256": "a2df5bdabb93aee7cf566a2294032fb6a4504e07e660339ce56588e2049cfe77",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          9,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "brass_sunflower_mature",
+      "path": "assets/brass_sunflower_mature.png",
+      "role": "principal",
+      "size_px": [
+        64,
+        80
+      ],
+      "anchor_px": [
+        22,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/brass_sunflower_mature_source.png",
+      "source_sha256": "f5cef7241bfaabc6dd343fb4d1125740814d604fa6885d68bf920769062393fb",
+      "sha256": "4c0aab996145b2391309ae96e877379221431a9a46d8ca3c2cd7012e8ff31612",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          19,
+          7
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_arrested_balance_wheel",
+      "path": "assets/landmark_arrested_balance_wheel.png",
+      "role": "landmark",
+      "size_px": [
+        162,
+        300
+      ],
+      "anchor_px": [
+        76,
+        299
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_arrested_balance_wheel_source.png",
+      "source_sha256": "ebae950614594553f1cde8a94f0e7e1ae70ae23570862e9dca21263ce057edb3",
+      "sha256": "557065dc05430d99e3a3776c631e205e0f5a25b8d95dc610c2a033673ad53e01",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -8
+        ],
+        "radii_px": [
+          49,
+          18
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_broken_escapement_arch",
+      "path": "assets/landmark_broken_escapement_arch.png",
+      "role": "landmark",
+      "size_px": [
+        134,
+        240
+      ],
+      "anchor_px": [
+        36,
+        239
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_broken_escapement_arch_source.png",
+      "source_sha256": "3e1fcd175d156a218bf376c1d653beb5d42f0d8d487a853abf52c0108e41e9ee",
+      "sha256": "a19b98b47fdb56cfc2375a32563c6a4b028f6626f068b4e24845c3f50bc6206e",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "two_support_ellipses",
+        "centers_from_anchor_px": [
+          [
+            -43,
+            -4
+          ],
+          [
+            46,
+            -4
+          ]
+        ],
+        "radii_px": [
+          [
+            24,
+            20
+          ],
+          [
+            17,
+            16
+          ]
+        ],
+        "opening": "visual only; no walk-through promise; placement requires both feet supported"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 5,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_oxidized_spring_tower",
+      "path": "assets/landmark_oxidized_spring_tower.png",
+      "role": "landmark",
+      "size_px": [
+        117,
+        280
+      ],
+      "anchor_px": [
+        56,
+        279
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_oxidized_spring_tower_source.png",
+      "source_sha256": "d81d02b02280771808d878b38088181436d81d1ca458559dbe3400b6a775bfda",
+      "sha256": "3570e3c50b4c5ecf1398005cd15c686d335fc2cb1c8db22c03395c1c4c5558b2",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -7
+        ],
+        "radii_px": [
+          35,
+          13
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "brass_lantern_plant",
+      "path": "assets/brass_lantern_plant.png",
+      "role": "accent",
+      "size_px": [
+        38,
+        72
+      ],
+      "anchor_px": [
+        19,
+        71
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/brass_lantern_plant_source.png",
+      "source_sha256": "a583b5be1ae3fe5c26e41d165afb98e1fd9d1122903abab16d3f102585e9bf17",
+      "sha256": "0231ca1b40b5911cd0d2925d56fc711d331145c968298fe573081fa33eb10a1e",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          11,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/brass_lantern_plant_emission.png"
+    },
+    {
+      "id": "lantern_sprigs",
+      "path": "assets/lantern_sprigs.png",
+      "role": "accent",
+      "size_px": [
+        32,
+        48
+      ],
+      "anchor_px": [
+        15,
+        47
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/lantern_sprigs_source.png",
+      "source_sha256": "a84698044dda2993444ebe72a8a3fcdd9515880592a5f9ccb5f96d1630b683bc",
+      "sha256": "a93aa78e8d9c9c7cb371f1e54d1da0c24b4c549e8b66444e7e992977b46c6b1a",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          10,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/lantern_sprigs_emission.png"
+    },
+    {
+      "id": "cogwood_stump",
+      "path": "assets/cogwood_stump.png",
+      "role": "structure",
+      "size_px": [
+        100,
+        96
+      ],
+      "anchor_px": [
+        60,
+        95
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/cogwood_stump_source.png",
+      "source_sha256": "4ec9c0e8ed315ae91ba813faaa36bcb70ee86f12e19316c9ebf0e24f6d4d9ac2",
+      "sha256": "c14975ab2542689b1f453f33a747349d6d847690f77e3fb531ecfb6ab1f4a1ea",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          30,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "coiled_springs",
+      "path": "assets/coiled_springs.png",
+      "role": "structure",
+      "size_px": [
+        63,
+        64
+      ],
+      "anchor_px": [
+        33,
+        63
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/coiled_springs_source.png",
+      "source_sha256": "407a33bea72ffd60a5b10e8513f20e21bc15462ae576cfd47782fceeca90dc8e",
+      "sha256": "3e29eabc50b1dc8ca750d1c52a4ab204f9f45cd8e1ab013c40f32247dd88d519",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          19,
+          7
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "gear_thicket",
+      "path": "assets/gear_thicket.png",
+      "role": "structure",
+      "size_px": [
+        119,
+        80
+      ],
+      "anchor_px": [
+        58,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/gear_thicket_source.png",
+      "source_sha256": "d9ccde8e0b4f00a42d0d434b3f219bf872aedb63367da7273654f20148a7ae32",
+      "sha256": "dc85b15f590072c08bd6840bfa92e84bbefe2b7fe79bc65b0b7d1c0a245dc5e1",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          36,
+          13
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "copper_fans",
+      "path": "assets/copper_fans.png",
+      "role": "ground",
+      "size_px": [
+        52,
+        48
+      ],
+      "anchor_px": [
+        23,
+        47
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/copper_fans_source.png",
+      "source_sha256": "28641161eb1de18e035760238f5a7f5eff447eb78fbf2ab0500925e822448034",
+      "sha256": "ffc6e83a4eca9f092bdf6695283812679a2d9b6e28d61a04f5aa95732a80ae04",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          16,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "verdigris_root_mat",
+      "path": "assets/verdigris_root_mat.png",
+      "role": "ground",
+      "size_px": [
+        44,
+        32
+      ],
+      "anchor_px": [
+        20,
+        31
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/verdigris_root_mat_source.png",
+      "source_sha256": "44b898c484f06a626458591f8f27665508fd50e46afde29425ff45a962520ccd",
+      "sha256": "94abb960e2d436c32d4a4b7e82d255d4ee83ca5632f42eea8c729879cb703251",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#20272A",
+        "#3B4543",
+        "#5C6C5E",
+        "#87967B",
+        "#685638",
+        "#A68A50",
+        "#C4AB70",
+        "#4E776B",
+        "#C5AE69",
+        "#C4C4A1",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          13,
+          5
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    }
+  ],
+  "notes": [
+    "16 individual albedo PNGs; no runtime atlas/sheet supplied",
+    "Native logical world art pixels; calibrate global art unit once",
+    "No bottom padding; image dimensions need not be multiples of 16"
+  ]
+}

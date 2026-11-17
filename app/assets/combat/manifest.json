@@ -1,0 +1,620 @@
+{
+  "version": "1.0.0",
+  "pack": "The Hearth \u2014 Overworld Agent Combat & Communication VFX",
+  "tile_pixel_unit": 16,
+  "animation_frames_per_effect": 8,
+  "effects": {
+    "spawn_rift": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/spawn_rift/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 80,
+      "playback": "once",
+      "anchor": [
+        32,
+        62
+      ],
+      "placement": "ground",
+      "suggested_trigger": "episode_started",
+      "description": "Violet ground portal for a newly active agent episode",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "melee_slash": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/melee_slash/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 65,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_attack",
+      "description": "Warm curved slash, cosmetic attack action",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "impact_spark": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/impact_spark/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 60,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "tool_finished_optional",
+      "description": "Localized physical hit, never implies completed work",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "punch_ring": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/punch_ring/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 65,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_attack",
+      "description": "Shockwave for melee characters",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "dust_step": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/dust_step/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 80,
+      "playback": "once",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "ground",
+      "suggested_trigger": "movement",
+      "description": "Ground contact puff on a short lunge",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "arcane_bolt": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/arcane_bolt/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 70,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_attack",
+      "description": "Cyan caster projectile; world trajectory controlled by renderer",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "fire_bolt": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/fire_bolt/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 70,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_attack",
+      "description": "Warm magical projectile",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "ice_shard": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/ice_shard/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 70,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_attack",
+      "description": "Crystalline projectile",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "lightning_arc": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/lightning_arc/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 55,
+      "playback": "once",
+      "anchor": [
+        32,
+        32
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_attack",
+      "description": "Jagged lightning strike",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "shield_block": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/shield_block/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 85,
+      "playback": "once",
+      "anchor": [
+        32,
+        32
+      ],
+      "placement": "center",
+      "suggested_trigger": "tool_waiting",
+      "description": "Arcane defensive barrier",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "dodge_afterimage": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/dodge_afterimage/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 75,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "ambient_defense",
+      "description": "Translucent afterimage; overlay on companion",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "enemy_recoil_flash": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/enemy_recoil_flash/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 60,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "tool_finished_optional",
+      "description": "Brief impact flash at enemy center",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "charge_glyph": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/charge_glyph/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 100,
+      "playback": "loop",
+      "anchor": [
+        32,
+        62
+      ],
+      "placement": "ground",
+      "suggested_trigger": "agent_thinking",
+      "description": "Channeling magic without inventing progress",
+      "loop": true,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "milestone_pulse": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/milestone_pulse/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 85,
+      "playback": "once",
+      "anchor": [
+        32,
+        32
+      ],
+      "placement": "center",
+      "suggested_trigger": "milestone_confirmed",
+      "description": "Confirmed intermediate milestone pulse",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "enemy_defeat": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/enemy_defeat/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 90,
+      "playback": "once",
+      "anchor": [
+        32,
+        32
+      ],
+      "placement": "center",
+      "suggested_trigger": "episode_succeeded",
+      "description": "Final enemy defeat only on explicit success",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "neutral_dissolve": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/neutral_dissolve/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 100,
+      "playback": "once",
+      "anchor": [
+        32,
+        32
+      ],
+      "placement": "center",
+      "suggested_trigger": "episode_cancelled_or_unknown",
+      "description": "Neutral exit with no implied victory or failure",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "victory_sparkle": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/victory_sparkle/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 85,
+      "playback": "once",
+      "anchor": [
+        16,
+        16
+      ],
+      "placement": "center",
+      "suggested_trigger": "episode_succeeded",
+      "description": "Small celebration after explicit completion",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "tool_error": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/tool_error/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 95,
+      "playback": "once",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "tool_failed",
+      "description": "Error icon for tool failure, not entire episode failure",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "needs_user_input": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/needs_user_input/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 125,
+      "playback": "loop",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "waiting_for_user",
+      "description": "Attention bubble when agent awaits user action",
+      "loop": true,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "message_sent": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/message_sent/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 110,
+      "playback": "once",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "agent_message_sent",
+      "description": "Communication marker without displaying private content",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "agent_signal": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/agent_signal/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 90,
+      "playback": "once",
+      "anchor": [
+        32,
+        32
+      ],
+      "placement": "center",
+      "suggested_trigger": "agent_to_agent_message",
+      "description": "Messenger signal between agents",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "waiting_hourglass": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/waiting_hourglass/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 130,
+      "playback": "loop",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "waiting_for_tool",
+      "description": "Waiting indicator for harness/tool inactivity",
+      "loop": true,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "test_pass": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/test_pass/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 105,
+      "playback": "once",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "confirmed_test_success",
+      "description": "Test command passed, not whole task success",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "retry_spiral": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/retry_spiral/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 95,
+      "playback": "once",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "tool_retry",
+      "description": "Retry/recovery gesture",
+      "loop": false,
+      "alpha": true,
+      "blend": "normal"
+    },
+    "blocked_lock": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "frame_count": 8,
+      "sheet": "assets/vfx/blocked_lock/sheet_8f.png",
+      "grid": [
+        8,
+        1
+      ],
+      "frame_ms": 120,
+      "playback": "loop",
+      "anchor": [
+        16,
+        30
+      ],
+      "placement": "above_head",
+      "suggested_trigger": "agent_blocked",
+      "description": "Blocked state marker",
+      "loop": true,
+      "alpha": true,
+      "blend": "normal"
+    }
+  },
+  "assets_not_included": [
+    "character walking sprites",
+    "enemy sprites",
+    "existing completion wisps"
+  ],
+  "recommended_default_zoom": "native nearest-neighbor; avoid nonuniform scaling",
+  "recommended_animation_recipe_file": "docs/animation_recipes.json",
+  "event_mapping_file": "docs/event_mapping.json",
+  "effect_counts_by_frame_size": {
+    "64": 8,
+    "32": 17
+  }
+}

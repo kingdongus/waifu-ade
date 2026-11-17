@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "biome": "dreamscape",
+  "status": "art_and_import_prototypes_not_app_validated",
+  "assets": [
+    {
+      "id": "moonstone_floor",
+      "path": "assets/moonstone_floor_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "quiet lavender gray moonstone in broad smooth plates",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "cloud_silt",
+      "path": "assets/cloud_silt_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "muted pale lilac cloud-like sediment, opaque solid ground",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "mirror_dust",
+      "path": "assets/mirror_dust_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "desaturated blue gray mineral dust with sparse dull glints",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "rose_mineral",
+      "path": "assets/rose_mineral_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "muted mauve mineral patches, low contrast",
+      "kind": "ground_material_patch",
+      "status": "integration_prototype",
+      "source": "art/materials_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        0,
+        0
+      ],
+      "projection": "unprojected_ground_material",
+      "alpha": "opaque"
+    },
+    {
+      "id": "moonstone_ribbon_edge",
+      "path": "assets/moonstone_ribbon_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "broad pale lavender moonstone ribbon ledge",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        61
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "cloud_crust_edge",
+      "path": "assets/cloud_crust_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "solid pale lilac crust with a few cloudlike lobes",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        61
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "mirror_facet_edge",
+      "path": "assets/mirror_facet_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "low muted blue gray mineral facet lip",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        62
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    },
+    {
+      "id": "rose_strata_edge",
+      "path": "assets/rose_strata_edge_128.png",
+      "size": [
+        128,
+        128
+      ],
+      "description": "quiet mauve layered stone shelf",
+      "kind": "front_edge_detail",
+      "status": "integration_prototype",
+      "source": "art/edges_source.png",
+      "source_rect": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "filter": "nearest",
+      "repeat_safe": false,
+      "collision": false,
+      "anchor": [
+        64,
+        62
+      ],
+      "anchor_type": "proposed_central_upper_lip_attachment",
+      "projection": "already_projected_front_face",
+      "alpha": "straight; generated fractional coverage preserved",
+      "orientation": "front_only"
+    }
+  ]
+}

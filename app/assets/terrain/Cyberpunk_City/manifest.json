@@ -1,0 +1,1084 @@
+{
+  "biome": "Cyberpunk_City",
+  "tileSize": 16,
+  "pixelArt": true,
+  "premultipliedAlpha": false,
+  "origin": "top-left",
+  "compatibleWith": "Floating Island Terrain Core V1",
+  "cornerMaskBits": {
+    "TL": 1,
+    "TR": 2,
+    "BR": 4,
+    "BL": 8
+  },
+  "pathAdjacencyBits": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "tiles": {
+    "ground/ground_00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_02.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_03.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_04.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_05.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_06.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "ground/ground_07.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "edge-compatible base ground",
+      "alphaClass": "opaque"
+    },
+    "island_outline/corners_00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 0",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 1",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_02.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 2",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_03.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 3",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_04.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 4",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_05.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 5",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_06.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 6",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_07.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 7",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_08.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 8",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_09.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 9",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_10.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 10",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_11.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 11",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_12.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 12",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_13.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 13",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_14.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 14",
+      "alphaClass": "overlay"
+    },
+    "island_outline/corners_15.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-corner marching-square top-mask 15",
+      "alphaClass": "opaque"
+    },
+    "transition/N.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay N",
+      "alphaClass": "overlay"
+    },
+    "transition/E.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay E",
+      "alphaClass": "overlay"
+    },
+    "transition/S.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay S",
+      "alphaClass": "overlay"
+    },
+    "transition/W.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay W",
+      "alphaClass": "overlay"
+    },
+    "transition/NW.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay NW",
+      "alphaClass": "overlay"
+    },
+    "transition/NE.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay NE",
+      "alphaClass": "overlay"
+    },
+    "transition/SW.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay SW",
+      "alphaClass": "overlay"
+    },
+    "transition/SE.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay SE",
+      "alphaClass": "overlay"
+    },
+    "transition/inner_NW.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay inner_NW",
+      "alphaClass": "overlay"
+    },
+    "transition/inner_NE.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay inner_NE",
+      "alphaClass": "overlay"
+    },
+    "transition/inner_SW.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay inner_SW",
+      "alphaClass": "overlay"
+    },
+    "transition/inner_SE.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay inner_SE",
+      "alphaClass": "overlay"
+    },
+    "transition/secondary_full.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay secondary_full",
+      "alphaClass": "opaque"
+    },
+    "transition/flecks.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay flecks",
+      "alphaClass": "overlay"
+    },
+    "transition/cracks.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "secondary floor overlay cracks",
+      "alphaClass": "overlay"
+    },
+    "cliff/face_00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "repeatable side-face material",
+      "alphaClass": "opaque"
+    },
+    "cliff/face_01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "repeatable side-face material",
+      "alphaClass": "opaque"
+    },
+    "cliff/face_02.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "repeatable side-face material",
+      "alphaClass": "opaque"
+    },
+    "cliff/face_03.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "repeatable side-face material",
+      "alphaClass": "opaque"
+    },
+    "cliff/lip.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "cliff lip",
+      "alphaClass": "opaque"
+    },
+    "cliff/base.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "cliff base",
+      "alphaClass": "opaque"
+    },
+    "cliff/crack.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "cliff crack",
+      "alphaClass": "opaque"
+    },
+    "cliff/detail.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "cliff detail",
+      "alphaClass": "opaque"
+    },
+    "decals/detail_00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_02.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_03.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_04.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_05.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_06.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "decals/detail_07.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "transparent ground detail",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_00.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 0",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_01.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 1",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_02.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 2",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_03.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 3",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_04.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 4",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_05.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 5",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_06.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 6",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_07.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 7",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_08.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 8",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_09.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 9",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_10.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 10",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_11.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 11",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_12.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 12",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_13.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 13",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_14.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 14",
+      "alphaClass": "overlay"
+    },
+    "paths/adj_15.png": {
+      "size": [
+        16,
+        16
+      ],
+      "description": "4-neighbor path adjacency mask 15",
+      "alphaClass": "overlay"
+    }
+  },
+  "atlases": {
+    "ground": {
+      "path": "atlases/ground_atlas.png",
+      "size": [
+        128,
+        16
+      ],
+      "rects": {
+        "ground/ground_00.png": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_01.png": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_02.png": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_03.png": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_04.png": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_05.png": {
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_06.png": {
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "ground/ground_07.png": {
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "columns": 8,
+      "rows": 1
+    },
+    "island_outline": {
+      "path": "atlases/island_outline_atlas.png",
+      "size": [
+        128,
+        32
+      ],
+      "rects": {
+        "island_outline/corners_00.png": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_01.png": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_02.png": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_03.png": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_04.png": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_05.png": {
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_06.png": {
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_07.png": {
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_08.png": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_09.png": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_10.png": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_11.png": {
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_12.png": {
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_13.png": {
+          "x": 80,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_14.png": {
+          "x": 96,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "island_outline/corners_15.png": {
+          "x": 112,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "columns": 8,
+      "rows": 2
+    },
+    "transition": {
+      "path": "atlases/transition_atlas.png",
+      "size": [
+        80,
+        48
+      ],
+      "rects": {
+        "transition/N.png": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "transition/E.png": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "transition/S.png": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "transition/W.png": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "transition/NW.png": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "transition/NE.png": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "transition/SW.png": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "transition/SE.png": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "transition/inner_NW.png": {
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "transition/inner_NE.png": {
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "transition/inner_SW.png": {
+          "x": 0,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "transition/inner_SE.png": {
+          "x": 16,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "transition/secondary_full.png": {
+          "x": 32,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "transition/flecks.png": {
+          "x": 48,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        },
+        "transition/cracks.png": {
+          "x": 64,
+          "y": 32,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "columns": 5,
+      "rows": 3
+    },
+    "cliff": {
+      "path": "atlases/cliff_atlas.png",
+      "size": [
+        128,
+        16
+      ],
+      "rects": {
+        "cliff/face_00.png": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/face_01.png": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/face_02.png": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/face_03.png": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/lip.png": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/base.png": {
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/crack.png": {
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "cliff/detail.png": {
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "columns": 8,
+      "rows": 1
+    },
+    "decals": {
+      "path": "atlases/decals_atlas.png",
+      "size": [
+        128,
+        16
+      ],
+      "rects": {
+        "decals/detail_00.png": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_01.png": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_02.png": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_03.png": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_04.png": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_05.png": {
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_06.png": {
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "decals/detail_07.png": {
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "columns": 8,
+      "rows": 1
+    },
+    "paths": {
+      "path": "atlases/paths_atlas.png",
+      "size": [
+        128,
+        32
+      ],
+      "rects": {
+        "paths/adj_00.png": {
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_01.png": {
+          "x": 16,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_02.png": {
+          "x": 32,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_03.png": {
+          "x": 48,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_04.png": {
+          "x": 64,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_05.png": {
+          "x": 80,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_06.png": {
+          "x": 96,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_07.png": {
+          "x": 112,
+          "y": 0,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_08.png": {
+          "x": 0,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_09.png": {
+          "x": 16,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_10.png": {
+          "x": 32,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_11.png": {
+          "x": 48,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_12.png": {
+          "x": 64,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_13.png": {
+          "x": 80,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_14.png": {
+          "x": 96,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        },
+        "paths/adj_15.png": {
+          "x": 112,
+          "y": 16,
+          "width": 16,
+          "height": 16
+        }
+      },
+      "columns": 8,
+      "rows": 2
+    }
+  }
+}

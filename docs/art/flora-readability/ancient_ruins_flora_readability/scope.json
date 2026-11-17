@@ -1,0 +1,48 @@
+{
+  "biome": "ancient_ruins",
+  "revised": [
+    "ancient_fern_young",
+    "ancient_fern_developing",
+    "ancient_fern_mature",
+    "purple_ruin_heather_young",
+    "purple_ruin_heather_developing",
+    "purple_ruin_heather_mature",
+    "old_root_fan",
+    "ruin_wildflowers"
+  ],
+  "retained": [
+    {
+      "id": "landmark_collapsed_colonnade",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_root_held_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_colossus_fragment",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "carved_stone_disc",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "ivy_pillar",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "fallen_masonry",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "limestone_plinth",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "mossy_rubble",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

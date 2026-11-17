@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_ancient_column.png",
+      "new_asset_id": "ivy_pillar",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_ivy_ruined_wall.png",
+      "new_asset_id": "fallen_masonry",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_mossy_stone_arch.png",
+      "new_asset_id": "fallen_masonry",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_broken_limestone_pillar.png",
+      "new_asset_id": "ivy_pillar",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_rocky_fern.png",
+      "new_asset_id": "ancient_fern_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_buried_stone_face.png",
+      "new_asset_id": "limestone_plinth",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_ivy_slab.png",
+      "new_asset_id": "fallen_masonry",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_stone_block_cluster.png",
+      "new_asset_id": "fallen_masonry",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_white_ruin_wildflowers.png",
+      "new_asset_id": "ruin_wildflowers",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_purple_ruin_heather.png",
+      "new_asset_id": "purple_ruin_heather_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_ancient_fern.png",
+      "new_asset_id": "ancient_fern_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_fallen_masonry.png",
+      "new_asset_id": "fallen_masonry",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_ruined_mossy_pedestal.png",
+      "new_asset_id": "limestone_plinth",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_old_tree_roots.png",
+      "new_asset_id": "old_root_fan",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_carved_stone_disc.png",
+      "new_asset_id": "carved_stone_disc",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_mossy_rubble.png",
+      "new_asset_id": "mossy_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_ivy_pillar.png",
+      "new_asset_id": "ivy_pillar",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_marble_statue_head.png",
+      "new_asset_id": "limestone_plinth",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_temple_daisies.png",
+      "new_asset_id": "ruin_wildflowers",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_crumbling_altar.png",
+      "new_asset_id": "limestone_plinth",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "units": "logical device-independent pixels; multiply once by display scale",
+  "colors_srgb": {"void":"#11121F","surface":"#1D1D2E","recess":"#29283E","stone":"#515169","edge":"#858099","sage":"#71877B","selected":"#70B7AD","hover":"#E3D7A3","text":"#EEE9DD","secondary":"#C2BCCF","heading":"#E3D7A3","error":"#E6A6AC"},
+  "destination_border_dp": {"frame_light":8,"panel_recess":8,"button_stone":10,"button_light_mask":10,"button_light_ivory":10},
+  "spacing_dp": [4,8,12,16,24,32],
+  "layout": {"window_max_width":1440,"window_min_width":320,"window_padding":24,"header_min_height":72,"sidebar_width":248,"column_gap":24,"stack_below_width":760,"control_min_height":48,"icon_target_min":44,"content_padding":24,"text_safe_inset":16},
+  "typography": {"title":"Georgia or existing licensed serif, 30px/1.2, weight 600","section":"existing app sans or system sans, 15px/1.4","body":"existing app sans or system sans, 16px/1.5","secondary":"14px/1.5; never reduce below existing accessibility settings"},
+  "interaction": {"rest_overlay":0,"hover_overlay":0.9,"focus_overlay":1,"pressed_overlay":0.65,"pressed_surface_brightness":0.86,"selection_marker":"6x24dp, left 10dp, center vertically","hover_ms":120,"exit_ms":160,"reduced_motion_ms":0,"focus_ring":"2dp ivory, 3dp offset","disabled":"no hover response; no marker unless selection semantics require it; text remains readable; native disabled state"},
+  "precedence": ["disabled overrides hover and press","keyboard focus is visible regardless of selection","press changes surface without moving geometry","hover adds light","selection persists independently","rest"],
+  "render": {"texture_color_space":"sRGB","alpha":"straight assets; premultiply exactly once if renderer requires","filter":"linear for these antialiased UI assets; not world nearest-neighbor sprite policy","mipmaps":"off for UI atlas unless isolated gutters cover all levels","atlas_gutter_texels":2,"bloom":"not required; optional 3dp blur at opacity 0.18 on hover layer only","text":"draw live after material layers; never bake text into texture"}
+}

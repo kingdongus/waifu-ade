@@ -1,0 +1,51 @@
+[
+  {
+    "text": "Changed `src/store.ts` and src/paths.ts:42 plus ./bin/waifu and [the guide](docs/GUIDE.md#L10).",
+    "refs": [
+      {
+        "path": "docs/GUIDE.md",
+        "line": 10,
+        "label": "docs/GUIDE.md:10"
+      },
+      {
+        "path": "src/store.ts",
+        "label": "src/store.ts"
+      },
+      {
+        "path": "src/paths.ts",
+        "line": 42,
+        "label": "src/paths.ts:42"
+      },
+      {
+        "path": "./bin/waifu",
+        "label": "./bin/waifu"
+      }
+    ]
+  },
+  {
+    "text": "See file:///Users/x/proj/a.rs:3:7, https://example.com/x.ts and ~/notes.md, Makefile, Dockerfile.",
+    "refs": [
+      {
+        "path": "~/notes.md",
+        "label": "~/notes.md"
+      },
+      {
+        "path": "Makefile",
+        "label": "Makefile"
+      },
+      {
+        "path": "Dockerfile",
+        "label": "Dockerfile"
+      }
+    ]
+  },
+  {
+    "text": "```\nsrc/ignored.ts\n```\nbut README.md counts; not a/b?c.ts nor v1.2 or 3.14.",
+    "refs": [
+      {
+        "path": "README.md",
+        "label": "README.md"
+      }
+    ]
+  }
+]

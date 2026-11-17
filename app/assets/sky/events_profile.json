@@ -1,0 +1,294 @@
+{
+  "schema": "exceptional_skies/1",
+  "status": "reviewed motion studies; engine-neutral integration specification",
+  "canvas_art_px": [
+    1920,
+    1080
+  ],
+  "base_profiles": [
+    "references/base_sky_profile.json",
+    "references/depth_profile.json"
+  ],
+  "event_ids": [
+    "moon",
+    "silver",
+    "aurora"
+  ],
+  "clock": {
+    "study_seconds": 90,
+    "review_speed": 3.75,
+    "review_wall_seconds": 24,
+    "event_strength": "smoothstep(12,34,t)*(1-smoothstep(64,86,t))",
+    "envelope": [
+      12,
+      34,
+      64,
+      86
+    ],
+    "phase_radians": "2*pi*t/90",
+    "production_duration_seconds": null,
+    "note": "Local event time must not reset the running ordinary sky clock; preview shares one time to compare studies"
+  },
+  "moon": {
+    "center": [
+      1470,
+      207
+    ],
+    "radius": 181,
+    "radial_fill": {
+      "inner_center_offset": [
+        -70,
+        -80
+      ],
+      "inner_radius": 20,
+      "outer_radius_multiplier": 1.2,
+      "stops": [
+        [
+          0,
+          "#c5c4ad"
+        ],
+        [
+          0.65,
+          "#898f91"
+        ],
+        [
+          1,
+          "#505e71"
+        ]
+      ]
+    },
+    "surface_texture": {
+      "asset": "nebula_hollow",
+      "tint": "#536479",
+      "alpha": 0.22,
+      "rect": "moon bounding square"
+    },
+    "craters": {
+      "count": 15,
+      "angle": "i*2.399",
+      "radial_offset": "35+(i*31)%120",
+      "x": "cx+cos(angle)*radial_offset",
+      "y": "cy+sin(angle)*radial_offset*0.8",
+      "radius": "8+(i*7)%23",
+      "gradient_inner_radius": "0.25*radius",
+      "stops": [
+        [
+          0,
+          [
+            62,
+            74,
+            88
+          ],
+          0.16
+        ],
+        [
+          0.75,
+          [
+            66,
+            77,
+            89
+          ],
+          0.1
+        ],
+        [
+          1,
+          [
+            66,
+            77,
+            89
+          ],
+          0
+        ]
+      ]
+    },
+    "transmission": {
+      "center_x": "cx-85+85*strength",
+      "half_width": "30+240*strength",
+      "stops": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.72
+        ],
+        [
+          0.75,
+          0.72
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "alpha_multiplier": "strength"
+    },
+    "occlusion_mask": {
+      "asset": "far_broken_aqueduct",
+      "rect": [
+        1110,
+        150,
+        650,
+        281.8359375
+      ],
+      "operation": "destination-out on moon body only"
+    },
+    "halo": {
+      "radii": [
+        0.5,
+        1.75
+      ],
+      "units": "moon radius",
+      "rgb": [
+        182,
+        195,
+        184
+      ],
+      "center_alpha": 0.11,
+      "alpha_multiplier": "strength"
+    },
+    "placement": "behind distant landmarks and foreground clouds; no new ground light"
+  },
+  "silver": {
+    "asset": "mist_low_bank",
+    "edge_derivation": "source alpha multiplied by (1-source alpha offset down 5 source texels), then tint",
+    "edge_tint": "#d9d8b9",
+    "bands": [
+      [
+        -230,
+        710,
+        1480,
+        255,
+        0
+      ],
+      [
+        940,
+        470,
+        1170,
+        270,
+        1.7
+      ],
+      [
+        470,
+        895,
+        1480,
+        180,
+        3
+      ]
+    ],
+    "band_columns": [
+      "x",
+      "y",
+      "width",
+      "height",
+      "phase"
+    ],
+    "dx": "95*sin(p+phase)",
+    "base_tint": "#718695",
+    "base_opacity_preview": 0.23,
+    "window_center_x": "-600+t/90*3400",
+    "window_half_width": 650,
+    "window_stops": [
+      [
+        0,
+        0
+      ],
+      [
+        0.35,
+        1
+      ],
+      [
+        0.65,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "window_alpha_multiplier": "strength",
+    "edge_passes": [
+      {
+        "blend": "screen",
+        "alpha": 0.85,
+        "blur_art_px": 4
+      },
+      {
+        "blend": "screen",
+        "alpha": 0.8,
+        "blur_art_px": 0
+      }
+    ],
+    "placement": "after middle landmarks/rear mist, before middle cloud sea and playable scene"
+  },
+  "aurora": {
+    "ribbon_count": 2,
+    "y_base": "125+100*ribbon",
+    "gradient_y_range": "y_base-70 to y_base+230",
+    "gradient_stops": [
+      [
+        0,
+        [
+          111,
+          169,
+          162
+        ],
+        0
+      ],
+      [
+        0.27,
+        [
+          126,
+          188,
+          163
+        ],
+        "0.43 for ribbon 0, 0.27 for ribbon 1"
+      ],
+      [
+        0.52,
+        [
+          119,
+          139,
+          192
+        ],
+        0.16
+      ],
+      [
+        1,
+        [
+          137,
+          117,
+          176
+        ],
+        0
+      ]
+    ],
+    "alpha_multiplier": "strength",
+    "top_samples": 101,
+    "x": "150+17*i",
+    "top_y": "y_base+55*sin(i*0.052+p*0.5+ribbon)+22*sin(i*0.12-p)",
+    "bottom_y": "top_y+95+35*sin(i*0.08+p)",
+    "blur_art_px": 9,
+    "curtains": {
+      "count_per_ribbon": 90,
+      "x": "170+18*i",
+      "y": "y_base+55*sin(i*0.055+p*0.5+ribbon)+22*sin(i*0.126-p)",
+      "end_offset": [
+        8,
+        120
+      ],
+      "rgb": [
+        144,
+        203,
+        183
+      ],
+      "start_alpha": 0.045,
+      "end_alpha": 0,
+      "width_art_px": 2
+    },
+    "blend_preview": "screen",
+    "placement": "behind distant landmarks and foreground clouds; no foreground lighting changes"
+  },
+  "procedural_assets": "Moon, halo, crater marks and aurora are code-rendered study primitives. Silver edge is derived from existing alpha. No new standalone PNG/VFX atlas supplied."
+}

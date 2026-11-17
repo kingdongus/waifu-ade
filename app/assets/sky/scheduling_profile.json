@@ -1,0 +1,25 @@
+{
+  "schema": "exceptional_sky_scheduling/1",
+  "status": "behavior requirements with numeric rarity tuning pending",
+  "maximum_active_events": 1,
+  "selection_depends_on_workload": false,
+  "trigger_on_hub_open": false,
+  "trigger_every_sky_cycle": false,
+  "persist": [
+    "active event ID",
+    "event elapsed time",
+    "selection RNG state/seed",
+    "next eligible world-clock time",
+    "last event ID"
+  ],
+  "eligibility": "Choose at an eligible ordinary-sky phase; do not reset or restart base sky to force synchronization",
+  "event_weights": null,
+  "minimum_ordinary_cycles_between_events": null,
+  "cooldown_seconds": null,
+  "event_duration_seconds": null,
+  "pending_decisions": "Production rarity, weights, duration and day/night eligibility were not demonstrated by the preview; select through integration review",
+  "hide_resume": "Pause with world; no backlog or event lottery on resume",
+  "missed_event": "No notification or replay required",
+  "selection": "If no active event, cooldown passed and eligible phase, make one deterministic selection attempt; ordinary sky remains a valid outcome",
+  "accessibility": "Freeze autonomous event changes under reduced motion; sky-off suppresses rendering; preserve persisted scheduling state according to world pause policy"
+}

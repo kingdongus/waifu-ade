@@ -208,7 +208,7 @@ export const codex: Adapter = {
       argv: [
         "codex",
         "--no-daemon",
-        "-c", `developer_instructions=${toml(companionPrompt(ctx.character))}`,
+        "-c", `developer_instructions=${toml(companionPrompt(ctx.character, ctx.project ?? ctx.cwd))}`,
         "-c", `notify=${toml(notify)}`,
         ...ctx.extra,
         ...(ctx.initialTask ? [ctx.initialTask] : []),
@@ -253,6 +253,8 @@ export const codex: Adapter = {
     if (!content.messages.length && typeof last === "string" && last.trim()) content = { ...content, messages: [{ id: `${turn || Date.now()}-last`, text: last }] };
     return {
       status: "done",
+      episode: { ...(turn ? { id: `you-${turn}` } : {}), state: "succeeded" },
+      ...(thread ? { sessionId: thread } : {}),
       ...turnItems(content, turn || String(Date.now()), true),
       ...(activity.length ? { activity } : {}),
       end: {},

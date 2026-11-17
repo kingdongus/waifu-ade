@@ -1,0 +1,40 @@
+{
+  "id": "waifudex",
+  "version": 2,
+  "name": "Portrait medallion",
+  "sizesDp": [
+    28,
+    32
+  ],
+  "densities": [
+    1,
+    2
+  ],
+  "defaultSizeDp": 32,
+  "hitTargetDp": 44,
+  "states": {
+    "normal": {
+      "28": {
+        "1": "icons/waifudex_medallion_normal_28.png",
+        "2": "icons/waifudex_medallion_normal_28@2x.png"
+      },
+      "32": {
+        "1": "icons/waifudex_medallion_normal_32.png",
+        "2": "icons/waifudex_medallion_normal_32@2x.png"
+      }
+    },
+    "hover": {
+      "28": {
+        "1": "icons/waifudex_medallion_hover_28.png",
+        "2": "icons/waifudex_medallion_hover_28@2x.png"
+      },
+      "32": {
+        "1": "icons/waifudex_medallion_hover_32.png",
+        "2": "icons/waifudex_medallion_hover_32@2x.png"
+      }
+    }
+  },
+  "hover": "Swap full image on pointer hover; same bounds and alpha. Keyboard focus uses hover plus visible focus outline. No animation required.",
+  "legacy": "assets/icons/waifudex_32@2x.png is deprecated Party placeholder; do not use for new integrations.",
+  "source_handoff": "~/Downloads/assets/v2/ui/hearth_waifudex"
+}

@@ -1,0 +1,222 @@
+{
+  "workload": "18 workers across Desert, Volcano and Clockwork Garden; night lighting; 200% particles; combat, mail and horizontal pan; 1600x1000 at 0.6 zoom",
+  "seconds_per_run": 15,
+  "baseline": "Saved release build after Forest/Cave/Crystal, before the remaining ten identity profiles",
+  "candidate_commit": "a78233a",
+  "runs": {
+    "before": [
+      {
+        "real": 16.56,
+        "user": 3.26,
+        "sys": 0.55,
+        "cpu_seconds": 3.81,
+        "peak_rss_mb": 262.0,
+        "lights": 6,
+        "particles": 123,
+        "sprites": 84,
+        "field_renders": 1015,
+        "hearth_renders": 40,
+        "hearth_ground_renders": 40,
+        "world_preparations": 5,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 2.669,
+        "draw": {
+          "samples": 1015,
+          "p50_ms": 2.447,
+          "p95_ms": 3.14,
+          "p99_ms": 4.127
+        },
+        "present_interval": {
+          "samples": 872,
+          "p50_ms": 16.671,
+          "p95_ms": 17.465,
+          "p99_ms": 23.609
+        },
+        "dirty_to_present": {
+          "samples": 872,
+          "p50_ms": 2.664,
+          "p95_ms": 3.793,
+          "p99_ms": 15.909
+        }
+      },
+      {
+        "real": 15.69,
+        "user": 3.29,
+        "sys": 0.53,
+        "cpu_seconds": 3.82,
+        "peak_rss_mb": 261.4,
+        "lights": 6,
+        "particles": 123,
+        "sprites": 84,
+        "field_renders": 1022,
+        "hearth_renders": 40,
+        "hearth_ground_renders": 40,
+        "world_preparations": 5,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 2.645,
+        "draw": {
+          "samples": 1022,
+          "p50_ms": 2.441,
+          "p95_ms": 3.246,
+          "p99_ms": 4.579
+        },
+        "present_interval": {
+          "samples": 878,
+          "p50_ms": 16.671,
+          "p95_ms": 17.891,
+          "p99_ms": 21.496
+        },
+        "dirty_to_present": {
+          "samples": 878,
+          "p50_ms": 2.654,
+          "p95_ms": 3.75,
+          "p99_ms": 15.131
+        }
+      },
+      {
+        "real": 15.67,
+        "user": 3.45,
+        "sys": 0.57,
+        "cpu_seconds": 4.02,
+        "peak_rss_mb": 262.9,
+        "lights": 6,
+        "particles": 124,
+        "sprites": 85,
+        "field_renders": 1012,
+        "hearth_renders": 37,
+        "hearth_ground_renders": 37,
+        "world_preparations": 5,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 2.662,
+        "draw": {
+          "samples": 1012,
+          "p50_ms": 2.583,
+          "p95_ms": 3.357,
+          "p99_ms": 3.951
+        },
+        "present_interval": {
+          "samples": 870,
+          "p50_ms": 16.679,
+          "p95_ms": 17.695,
+          "p99_ms": 28.377
+        },
+        "dirty_to_present": {
+          "samples": 870,
+          "p50_ms": 2.82,
+          "p95_ms": 3.701,
+          "p99_ms": 15.36
+        }
+      }
+    ],
+    "after": [
+      {
+        "real": 15.76,
+        "user": 3.3,
+        "sys": 0.54,
+        "cpu_seconds": 3.84,
+        "peak_rss_mb": 265.5,
+        "lights": 6,
+        "particles": 123,
+        "sprites": 85,
+        "field_renders": 1016,
+        "hearth_renders": 37,
+        "hearth_ground_renders": 37,
+        "world_preparations": 5,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 2.673,
+        "draw": {
+          "samples": 1016,
+          "p50_ms": 2.458,
+          "p95_ms": 3.07,
+          "p99_ms": 3.965
+        },
+        "present_interval": {
+          "samples": 874,
+          "p50_ms": 16.679,
+          "p95_ms": 17.465,
+          "p99_ms": 21.61
+        },
+        "dirty_to_present": {
+          "samples": 874,
+          "p50_ms": 2.656,
+          "p95_ms": 3.453,
+          "p99_ms": 15.532
+        }
+      },
+      {
+        "real": 15.83,
+        "user": 3.29,
+        "sys": 0.54,
+        "cpu_seconds": 3.83,
+        "peak_rss_mb": 263.3,
+        "lights": 6,
+        "particles": 122,
+        "sprites": 83,
+        "field_renders": 1019,
+        "hearth_renders": 37,
+        "hearth_ground_renders": 37,
+        "world_preparations": 5,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 2.689,
+        "draw": {
+          "samples": 1019,
+          "p50_ms": 2.458,
+          "p95_ms": 2.961,
+          "p99_ms": 3.938
+        },
+        "present_interval": {
+          "samples": 876,
+          "p50_ms": 16.663,
+          "p95_ms": 17.514,
+          "p99_ms": 22.888
+        },
+        "dirty_to_present": {
+          "samples": 876,
+          "p50_ms": 2.65,
+          "p95_ms": 3.299,
+          "p99_ms": 14.86
+        }
+      },
+      {
+        "real": 16.04,
+        "user": 3.61,
+        "sys": 0.58,
+        "cpu_seconds": 4.19,
+        "peak_rss_mb": 263.6,
+        "lights": 6,
+        "particles": 123,
+        "sprites": 87,
+        "field_renders": 1009,
+        "hearth_renders": 38,
+        "hearth_ground_renders": 38,
+        "world_preparations": 5,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 2.295,
+        "draw": {
+          "samples": 1009,
+          "p50_ms": 2.718,
+          "p95_ms": 3.641,
+          "p99_ms": 5.374
+        },
+        "present_interval": {
+          "samples": 867,
+          "p50_ms": 16.663,
+          "p95_ms": 18.072,
+          "p99_ms": 20.644
+        },
+        "dirty_to_present": {
+          "samples": 867,
+          "p50_ms": 2.945,
+          "p95_ms": 4.272,
+          "p99_ms": 13.902
+        }
+      }
+    ]
+  }
+}

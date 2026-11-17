@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "biome": "cyberpunk_city",
+  "assets": [
+    {
+      "id": "neon_pink_sakura_young",
+      "path": "assets/neon_pink_sakura_young.png",
+      "role": "growth",
+      "size_px": [
+        38,
+        53
+      ],
+      "anchor_px": [
+        18,
+        52
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_pink_sakura_young_source.png",
+      "source_sha256": "cf234379fa8765a6c1bfcc6ccccd17613ad4fbc54d9aa6179afce2b6df37ef69",
+      "sha256": "6daf7aa48e1b8178ec3c35e02e7ef2def47e1ed47d343db3e746786215f15078",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          11,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "neon_pink_sakura_developing",
+      "path": "assets/neon_pink_sakura_developing.png",
+      "role": "growth",
+      "size_px": [
+        99,
+        109
+      ],
+      "anchor_px": [
+        44,
+        108
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_pink_sakura_developing_source.png",
+      "source_sha256": "59dfbeb36a783a81a855753def28dd5cde62fb67d3fade22888f72a2d97f0dda",
+      "sha256": "b02143d1d71a95df1cf3f90e85f0a501a8517f120d5128af8a2f78e5ce2345d1",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          30,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "neon_pink_sakura_mature",
+      "path": "assets/neon_pink_sakura_mature.png",
+      "role": "principal",
+      "size_px": [
+        104,
+        176
+      ],
+      "anchor_px": [
+        42,
+        175
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_pink_sakura_mature_source.png",
+      "source_sha256": "37f83dd6085550e30c6a66bd52e8b320a70b1ccbf2e26307761a320c66b8d066",
+      "sha256": "34b4ce2f6005fd78053fc9def58bb985316f9031d495cf94768ab0cdac7f5881",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          31,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "neon_bamboo_young",
+      "path": "assets/neon_bamboo_young.png",
+      "role": "growth",
+      "size_px": [
+        22,
+        43
+      ],
+      "anchor_px": [
+        10,
+        42
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_bamboo_young_source.png",
+      "source_sha256": "a046b31cd4c6cfb685bcb34bec61848c4a84a507f827666d79af68748b56ab15",
+      "sha256": "999d3811e0bb7546708d74c6673f1cd3add66877411e3ee49797e889d469f55a",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          7,
+          2
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "neon_bamboo_developing",
+      "path": "assets/neon_bamboo_developing.png",
+      "role": "growth",
+      "size_px": [
+        62,
+        89
+      ],
+      "anchor_px": [
+        33,
+        88
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_bamboo_developing_source.png",
+      "source_sha256": "a840259dcf708ca2072c6578f51e35313b4d1f3e4cda85d700c0cfc9293c8c10",
+      "sha256": "6ac7aee64fbae7b6f49cf8e1165ae9ab4eeb7b329bf2a1fc9d27f81bf9897861",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          19,
+          7
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "neon_bamboo_mature",
+      "path": "assets/neon_bamboo_mature.png",
+      "role": "principal",
+      "size_px": [
+        100,
+        144
+      ],
+      "anchor_px": [
+        44,
+        143
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_bamboo_mature_source.png",
+      "source_sha256": "37862b75b44de732509ea70867f6556e9a10b97cd18e547145ec0e8e6ad678ca",
+      "sha256": "d34927a8ec9368706ba7102d1aa49dfaf77ce26d3aff7d8d04a7e35aba5254a3",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          30,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 2,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_collapsed_relay_frame",
+      "path": "assets/landmark_collapsed_relay_frame.png",
+      "role": "landmark",
+      "size_px": [
+        98,
+        320
+      ],
+      "anchor_px": [
+        54,
+        319
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_collapsed_relay_frame_source.png",
+      "source_sha256": "87793aee07eff48fd480e7e336bb9c390eb744dd8d525c387f846c0032919eb1",
+      "sha256": "124a9aba966dce6a6afedd67247a63f850b3d16b57abf7c0d4cb630e741ce9e6",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -8
+        ],
+        "radii_px": [
+          29,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 1,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_rootbound_concrete_arch",
+      "path": "assets/landmark_rootbound_concrete_arch.png",
+      "role": "landmark",
+      "size_px": [
+        273,
+        220
+      ],
+      "anchor_px": [
+        217,
+        219
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_rootbound_concrete_arch_source.png",
+      "source_sha256": "e4137bfe5384af8b088a517cd3ddc94673ef31057e6d1b73faf7eb8d9ad5d065",
+      "sha256": "304394e51195c9e2798fdb4bbe2b36d4941ee956f2d17867bcf40a7cd8839bf7",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "two_support_ellipses",
+        "centers_from_anchor_px": [
+          [
+            -87,
+            -4
+          ],
+          [
+            93,
+            -4
+          ]
+        ],
+        "radii_px": [
+          [
+            49,
+            20
+          ],
+          [
+            35,
+            16
+          ]
+        ],
+        "opening": "visual only; no walk-through promise; placement requires both feet supported"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 3,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_derelict_antenna",
+      "path": "assets/landmark_derelict_antenna.png",
+      "role": "landmark",
+      "size_px": [
+        101,
+        280
+      ],
+      "anchor_px": [
+        47,
+        279
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_derelict_antenna_source.png",
+      "source_sha256": "9a15751a053d4eee0bd3038e51fcb13c5da1a40c2a9fca49a49a224b80fa5012",
+      "sha256": "e78d92d7c7e31a21bf30ae7a5770c0dee93773eb4fc7a267dc8bc0a35e31df54",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -7
+        ],
+        "radii_px": [
+          30,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "street_bollard",
+      "path": "assets/street_bollard.png",
+      "role": "accent",
+      "size_px": [
+        39,
+        80
+      ],
+      "anchor_px": [
+        18,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/street_bollard_source.png",
+      "source_sha256": "72eb661c2ccbadd0b8b94573bf17236ee958c3eab3bc20e4dbd3d40fe6a6730c",
+      "sha256": "892338c1b411d0ace2d4a42b03501df48ad31462c6aa8d1cd8641d4fe0eb4f51",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          12,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/street_bollard_emission.png"
+    },
+    {
+      "id": "neon_mushrooms",
+      "path": "assets/neon_mushrooms.png",
+      "role": "accent",
+      "size_px": [
+        38,
+        40
+      ],
+      "anchor_px": [
+        6,
+        39
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/neon_mushrooms_source.png",
+      "source_sha256": "5c227be886cf533177ffa9f400ea886eebe0cada22118b83431d467553b21beb",
+      "sha256": "57c351c3e692fa9c64ac7e50d5d4b7a118e6fc5d0863bbc32b8a4a532c5aaad5",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          11,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/neon_mushrooms_emission.png"
+    },
+    {
+      "id": "concrete_planter",
+      "path": "assets/concrete_planter.png",
+      "role": "structure",
+      "size_px": [
+        98,
+        80
+      ],
+      "anchor_px": [
+        69,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/concrete_planter_source.png",
+      "source_sha256": "d9d2e6252f52413841a414df963e729d424c88aa555d73a097143eb259ee5d80",
+      "sha256": "a96d49096dd8f6b3bbee205dad4b669d90c5c4b90693692c248343d2b34727e8",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          29,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "electric_fern",
+      "path": "assets/electric_fern.png",
+      "role": "ground",
+      "size_px": [
+        66,
+        64
+      ],
+      "anchor_px": [
+        29,
+        63
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/electric_fern_source.png",
+      "source_sha256": "38f69acf79f7510c74ed9d0374cf650029443c9d7c862d7ba616ca6bb417a865",
+      "sha256": "993939ca50bfc3de5756af956c174610fe5adb4c2df38aac21e27178bb61a953",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          20,
+          7
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "city_brambles",
+      "path": "assets/city_brambles.png",
+      "role": "structure",
+      "size_px": [
+        130,
+        72
+      ],
+      "anchor_px": [
+        51,
+        71
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/city_brambles_source.png",
+      "source_sha256": "a7efdf8d7338560af618eb320df68586fe18243f8414d5294cc504b908a0c4eb",
+      "sha256": "3e5a45be41c83315f7b7f7cc04f9eeb2892ac64ca1571efd6accbe1cf970cac8",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          39,
+          14
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "circuit_grass",
+      "path": "assets/circuit_grass.png",
+      "role": "ground",
+      "size_px": [
+        27,
+        28
+      ],
+      "anchor_px": [
+        12,
+        27
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/circuit_grass_source.png",
+      "source_sha256": "27fb03ba94f54ffcaf442c96a6698bedc147a4ce4b60aff609f23b34cc322225",
+      "sha256": "302923239d00aed8561c199d5c46be9435e5155c05453175348a54a0e5625f63",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          8,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "fallen_conduit",
+      "path": "assets/fallen_conduit.png",
+      "role": "structure",
+      "size_px": [
+        190,
+        96
+      ],
+      "anchor_px": [
+        28,
+        95
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/fallen_conduit_source.png",
+      "source_sha256": "0018cf9ccd1b7c6b059cf9cc46942923b26fcfe9c2e449138b40fafd36b3c635",
+      "sha256": "8854a8f41f6616cd675c3367aca43793dae3b2ed6a2a525bdd346f6973a16c57",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#131B29",
+        "#273342",
+        "#475564",
+        "#6C777F",
+        "#304E52",
+        "#467C83",
+        "#A85A88",
+        "#71C8CC",
+        "#4BD5F5",
+        "#B58AC5",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          57,
+          21
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    }
+  ],
+  "notes": [
+    "16 individual albedo PNGs; no runtime atlas/sheet supplied",
+    "Native logical world art pixels; calibrate global art unit once",
+    "No bottom padding; image dimensions need not be multiples of 16"
+  ]
+}

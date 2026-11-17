@@ -1,0 +1,299 @@
+[
+  {
+    "biome": "crypt",
+    "id": "weeping_mourning_willow_young",
+    "h": 53,
+    "old_size": [
+      42,
+      53
+    ],
+    "old_anchor": [
+      22,
+      52
+    ],
+    "role": "growth",
+    "subject": "one old mourning willow with slate trunk and sparse broad drooping blue-gray foliage masses, clearly grounded roots. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one old mourning willow with slate trunk and sparse broad drooping blue-gray foliage masses, clearly grounded roots. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 53 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "weeping_mourning_willow_developing",
+    "h": 109,
+    "old_size": [
+      94,
+      109
+    ],
+    "old_anchor": [
+      35,
+      108
+    ],
+    "role": "growth",
+    "subject": "one old mourning willow with slate trunk and sparse broad drooping blue-gray foliage masses, clearly grounded roots. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one old mourning willow with slate trunk and sparse broad drooping blue-gray foliage masses, clearly grounded roots. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 109 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "weeping_mourning_willow_mature",
+    "h": 176,
+    "old_size": [
+      190,
+      176
+    ],
+    "old_anchor": [
+      97,
+      175
+    ],
+    "role": "principal",
+    "subject": "one old mourning willow with slate trunk and sparse broad drooping blue-gray foliage masses, clearly grounded roots. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one old mourning willow with slate trunk and sparse broad drooping blue-gray foliage masses, clearly grounded roots. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 176 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "spectral_toadstools_young",
+    "h": 23,
+    "old_size": [
+      17,
+      23
+    ],
+    "old_anchor": [
+      8,
+      22
+    ],
+    "role": "growth",
+    "subject": "compact colony of pale blue-gray toadstools, broad matte caps and stout dark stems, no halo. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: compact colony of pale blue-gray toadstools, broad matte caps and stout dark stems, no halo. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 23 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "spectral_toadstools_developing",
+    "h": 35,
+    "old_size": [
+      29,
+      35
+    ],
+    "old_anchor": [
+      13,
+      34
+    ],
+    "role": "growth",
+    "subject": "compact colony of pale blue-gray toadstools, broad matte caps and stout dark stems, no halo. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: compact colony of pale blue-gray toadstools, broad matte caps and stout dark stems, no halo. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 35 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "spectral_toadstools_mature",
+    "h": 56,
+    "old_size": [
+      50,
+      56
+    ],
+    "old_anchor": [
+      25,
+      55
+    ],
+    "role": "principal",
+    "subject": "compact colony of pale blue-gray toadstools, broad matte caps and stout dark stems, no halo. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: compact colony of pale blue-gray toadstools, broad matte caps and stout dark stems, no halo. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 56 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "spectral_lantern_flowers",
+    "h": 48,
+    "old_size": [
+      41,
+      48
+    ],
+    "old_anchor": [
+      17,
+      47
+    ],
+    "role": "accent",
+    "subject": "small grounded cluster of pale blue spectral bell flowers with tiny cyan inner centers, no bloom",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small grounded cluster of pale blue spectral bell flowers with tiny cyan inner centers, no bloom\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "thorn_brush",
+    "h": 64,
+    "old_size": [
+      71,
+      64
+    ],
+    "old_anchor": [
+      35,
+      63
+    ],
+    "role": "ground",
+    "subject": "one grounded sparse knot of dark violet thorn branches",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one grounded sparse knot of dark violet thorn branches\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 64 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "crypt",
+    "id": "bone_white_caps",
+    "h": 32,
+    "old_size": [
+      24,
+      32
+    ],
+    "old_anchor": [
+      10,
+      31
+    ],
+    "role": "ground",
+    "subject": "one small cluster of matte ivory mushrooms, no bones or glow",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "package": "crypt_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one small cluster of matte ivory mushrooms, no bones or glow\nReadability overhaul for crypt in an ancient ruined magical island RPG. Native intended height 32 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #171D28, #303643, #53575C, #7B817A, #A9B3A3, #504451, #6D5A75, #608C8C, #95D9D9, #D8D1AF, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  }
+]

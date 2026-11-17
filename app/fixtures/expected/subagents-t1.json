@@ -1,0 +1,15 @@
+{
+  "spawn": "s-miso",
+  "children": [
+    {
+      "id": "sub-1",
+      "name": "Explore tests",
+      "state": "running"
+    },
+    {
+      "id": "sub-2",
+      "name": "Lint",
+      "state": "done"
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+//! Tabs across the top: the Hub first, then one per companion opened "in a tab". A chat tab shows
+//! the companion's chat at full size, or the agent's own terminal session when something needs a
+//! closer look (src/views.ts `openChatTab`: the mod's dedicated chat tabs in Herdr).
+
+use crate::archive::ArchiveView;
+use crate::chat::ChatView;
+use crate::chrome::{Chip, TabsKey, Wire};
+use crate::ui::{hex, parse_hex};
+use crate::{Content, DIM, EDGE, GOLD, Main, PANEL, TEXT, panels};
+use companion_chat::colors;
+use companion_hub::world::Member;
+use gpui::prelude::*;
+use gpui::{AnyElement, Context, Entity, MouseButton, SharedString, Window, div, img, px};
+
+/// The tab bar's height.
+pub const TAB_H: f32 = 34.0;
+
+#[allow(clippy::large_enum_variant)] // a handful of tabs; the member is read every frame for the chip
+pub(crate) enum Tab {
+    Hub,
+    Terminal {
+        address: String,
+        created_ms: u64,
+        cwd: String,
+        view: Entity<crate::terminal::TerminalView>,
+    },
+    Chat {
+        member: Member,
+        view: Entity<ChatView>,
+        /// The agent's terminal fills the tab instead of the chat.
+        terminal: bool,
+    },
+    /// Every agent session's full log (the Hearth's Archive).
+    Archive {
+        view: Entity<ArchiveView>,
+    },
+}
+
+impl Main {
+    /// The tab in front shows an agent's terminal (its keys belong to the shell).
+    pub(crate) fn in_terminal_tab(&self) -> bool {
+        matches!(self.tabs.get(self.active_tab), Some(Tab::Chat { terminal: true, .. } | Tab::Terminal { .. }))
+    }
+
+    pub(crate) fn tab_of(&self, terminal: &str) -> Option<usize> {
+        self.tabs.iter().position(|t| matches!(t, Tab::Chat { member, .. } if member.terminal == terminal))
+    }
+
+    pub(crate) fn open_shell_tab(&mut self, terminal: hc_client::Terminal, window: &mut Window, cx: &mut Context<Self>) {
+        let client = self.core.read(cx).client.clone();
+        let address = terminal.address.clone();
+        let view = cx.new(|cx| crate::terminal::TerminalView::new_active(address, client, cx));
+        self.tabs.push(Tab::Terminal { address: terminal.address, created_ms: terminal.created_ms, cwd: terminal.cwd, view });
+        self.activate_tab(self.tabs.len() - 1, window, cx);
+    }
+
+    pub(crate) fn launch_shell_tab(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.terminal_launch_pending {
+            return;
+        }
+        let Some(client) = self.core.read(cx).client.clone() else {
+            self.toasts.push(("Terminal".into(), "Waiting for the terminal service to reconnect.".into()));
+            cx.notify();
+            return;
+        };
+        let Some(home) = std::env::var_os("HOME").map(std::path::PathBuf::from).filter(|p| p.is_dir()) else {
+            self.toasts.push(("Terminal".into(), "Could not find your home folder.".into()));
+            cx.notify();
+            return;
+        };
+        let cwd = shell_directory(&home);
+        self.terminal_launch_pending = true;
+        cx.notify();
+        // No argv selects the user's configured shell in herdr-core. No agent,
+        // parent session, prompt or companion labels are attached to this shell.
+        let task = cx.background_executor().spawn(async move {
+            client.call::<hc_client::Terminal>(
+                "terminal.run",
+                serde_json::json!({
+                    "cwd": cwd, "no_parent": true, "no_notify": true, "wait": false
+                }),
+            )
+        });
+        cx.spawn_in(window, async move |this, cx| {
+            let result = task.await;
+            let _ = this.update_in(cx, |this, window, cx| {
+                this.terminal_launch_pending = false;
+                match result {
+                    Ok(terminal) => this.open_shell_tab(terminal, window, cx),
+                    Err(error) => this.toasts.push(("Could not open terminal".into(), error.to_string())),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Opens the companion in its own tab (one per terminal) and shows it. A floating chat window for
+    /// the same terminal moves in, keeping its history and draft.
+    pub(crate) fn open_tab(&mut self, member: Member, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(i) = self.tab_of(&member.terminal) {
+            if let Tab::Chat { member: m, .. } = &mut self.tabs[i] {
+                *m = member;
+            }
+            self.activate_tab(i, window, cx);
+            return;
+        }
+        let floating =
+            self.wins.iter().position(|w| matches!(&w.content, Content::Chat { member: m, .. } if m.terminal == member.terminal));
+        let view = match floating {
+            Some(i) => match self.wins.remove(i).content {
+                Content::Chat { view, .. } => view,
+                _ => unreachable!(),
+            },
+            None => self.make_chat(&member, window, cx),
+        };
+        self.tabs.push(Tab::Chat { member, view, terminal: false });
+        self.sync_chat_vitals(cx);
+        let i = self.tabs.len() - 1;
+        self.activate_tab(i, window, cx);
+    }
+
+    pub(crate) fn activate_tab(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
+        if i >= self.tabs.len() {
+            return;
+        }
+        self.active_tab = i;
+        self.menu = None;
+        if let Tab::Chat { view, terminal, .. } = &self.tabs[i] {
+            let term = *terminal;
+            view.update(cx, |v, cx| v.set_terminal(term, cx));
+            if term {
+                if let Some(f) = view.read(cx).terminal_view().map(|t| t.read(cx).focus.clone()) {
+                    window.focus(&f, cx);
+                }
+            } else {
+                view.update(cx, |v, cx| {
+                    v.jump_to_bottom(cx); // a chat shown again starts at its newest lines
+                    v.focus_input(window, cx) // typing goes straight into the message field
+                });
+            }
+        }
+        if let Tab::Terminal { view, .. } = &self.tabs[i] {
+            let focus = view.read(cx).focus.clone();
+            window.focus(&focus, cx);
+        }
+        cx.notify();
+    }
+
+    /// A chat's "Locate": the Hub comes to the front, centred on the companion in `terminal`.
+    pub(crate) fn jump_to_member(&mut self, terminal: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if self.active_tab != 0 {
+            self.activate_tab(0, window, cx);
+        }
+        if !self.hub.update(cx, |h, cx| h.focus_member(terminal, cx)) {
+            self.toasts.push(("Locate".into(), format!("{terminal} is not on the field right now.")));
+        }
+        cx.notify();
+    }
+
+    /// Takes a chat tab out of the bar (the Hub stays) and keeps the active index on a tab.
+    pub(crate) fn remove_tab(&mut self, i: usize) -> Option<Tab> {
+        if i == 0 || i >= self.tabs.len() {
+            return None;
+        }
+        let tab = self.tabs.remove(i);
+        if self.active_tab >= self.tabs.len() {
+            self.active_tab = self.tabs.len() - 1;
+        } else if self.active_tab > i {
+            self.active_tab -= 1;
+        }
+        Some(tab)
+    }
+
+    /// ⌥← / ⌥→: the previous or next tab, around the ends. False with a single tab (the key stays free).
+    pub(crate) fn cycle_tab(&mut self, delta: isize, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        let n = self.tabs.len() as isize;
+        if n <= 1 {
+            return false;
+        }
+        let i = (self.active_tab as isize + delta).rem_euclid(n) as usize;
+        self.activate_tab(i, window, cx);
+        true
+    }
+
+    pub(crate) fn close_tab(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(Tab::Chat { view, .. }) = self.tabs.get(i)
+            && !view.update(cx, |v, cx| v.flush_draft(cx))
+        {
+            return;
+        }
+        let was_active = i == self.active_tab;
+        if self.remove_tab(i).is_some() {
+            if was_active {
+                self.activate_tab(self.active_tab, window, cx);
+            }
+            cx.notify();
+        }
+    }
+
+    /// The tab's chat goes back to a floating window over the Hub, which comes to the front.
+    pub(crate) fn pop_out_tab(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(Tab::Chat { member, view, .. }) = self.remove_tab(i) else { return };
+        view.update(cx, |v, cx| v.set_terminal(false, cx));
+        self.active_tab = 0;
+        self.push_chat_window(member, view, window, cx);
+    }
+
+    /// The Archive's tab, opened once and brought to the front after that.
+    pub(crate) fn open_archive(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(i) = self.tabs.iter().position(|t| matches!(t, Tab::Archive { .. })) {
+            self.activate_tab(i, window, cx);
+            return;
+        }
+        let (state, roster, repo) = (self.state.clone(), self.roster.clone(), self.repo.clone());
+        let view = cx.new(|cx| ArchiveView::new(state, roster, repo, window, cx));
+        self.tabs.push(Tab::Archive { view });
+        let i = self.tabs.len() - 1;
+        self.activate_tab(i, window, cx);
+    }
+
+    pub(crate) fn archive_view(&self) -> Option<Entity<ArchiveView>> {
+        self.tabs.iter().find_map(|t| match t {
+            Tab::Archive { view } => Some(view.clone()),
+            _ => None,
+        })
+    }
+
+    pub(crate) fn archive_open(&self) -> bool {
+        matches!(self.tabs.get(self.active_tab), Some(Tab::Archive { .. }))
+    }
+
+    /// A floating chat window moves into a tab.
+    pub(crate) fn window_to_tab(&mut self, key: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(member) = self.wins.iter().find_map(|w| match &w.content {
+            Content::Chat { member, .. } if w.key == key => Some(member.clone()),
+            _ => None,
+        }) else {
+            return;
+        };
+        self.open_tab(member, window, cx);
+    }
+
+    fn set_tab_terminal(&mut self, i: usize, on: bool, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(Tab::Chat { terminal, .. }) = self.tabs.get_mut(i) {
+            *terminal = on;
+        }
+        self.activate_tab(i, window, cx);
+    }
+
+    /// A dragged tab dropped on the tab at `to`: it takes that place (never the Hub's, which stays first),
+    /// and the tab in front stays in front.
+    pub(crate) fn move_tab(&mut self, from: usize, to: usize, cx: &mut Context<Self>) {
+        let Some((to, active)) = reorder(self.tabs.len(), from, to, self.active_tab) else { return };
+        let tab = self.tabs.remove(from);
+        self.tabs.insert(to, tab);
+        self.active_tab = active;
+        cx.notify();
+    }
+
+    /// The bar: the Hub, then the chat tabs; on the right, the active chat tab's controls. Drawn from
+    /// its key alone (see `chrome.rs`): it cannot read the window's state, only attach listeners.
+    pub(crate) fn tab_bar(key: &TabsKey, repo: &std::path::Path, wire: &Wire) -> AnyElement {
+        let mut bar = div()
+            .id("tabs")
+            .flex_none()
+            .h(px(TAB_H))
+            .w_full()
+            .min_w_0()
+            .flex()
+            .items_end()
+            .gap(px(4.))
+            .px(px(8.))
+            .bg(hex(0x101313))
+            .border_b_1()
+            .border_color(hex(EDGE))
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
+        let active = key.active;
+        // Chips share the room left of the controls: many tabs shrink, the controls never leave the bar.
+        let mut chips = div().flex_1().min_w_0().flex().items_end().gap(px(4.));
+        for (i, t) in key.chips.iter().enumerate() {
+            let on = i == active;
+            let mut chip = div()
+                .id(SharedString::from(format!("tab-{i}")))
+                .flex_shrink(1.0)
+                .min_w(px(if i == 0 { 70. } else { 56. }))
+                .h(px(TAB_H - 6.0))
+                .max_w(px(300.))
+                .px(px(10.))
+                .flex()
+                .items_center()
+                .gap(px(6.))
+                .text_size(px(12.))
+                .rounded_t(px(6.))
+                .border_1()
+                .border_color(hex(if on { GOLD } else { EDGE }))
+                .border_b_0()
+                .bg(hex(if on { PANEL } else { 0x0d1010 }))
+                .text_color(hex(if on { TEXT } else { DIM }))
+                .cursor_pointer()
+                .hover(|d| d.bg(hex(0x1e2322)))
+                .on_click(wire.listener(move |this, _, window, cx| this.activate_tab(i, window, cx)))
+                // Chat tabs are dragged to a new place; any tab takes a drop (on the Hub: first after it).
+                .drag_over::<TabDrag>(|s, _, _, _| s.border_color(hex(GOLD)).bg(hex(0x2a2a22)))
+                .on_drop(wire.listener(move |this, d: &TabDrag, _, cx| this.move_tab(d.from, i, cx)));
+            match t {
+                Chip::Hub => {
+                    chip = chip
+                        .child(img(repo.join("mod/companion/icons/menu").join(panels::PanelKind::Party.icon())).size(px(16.)).flex_none())
+                        .child("Hub");
+                }
+                Chip::Terminal { address, title } => {
+                    let title = title.clone();
+                    chip = chip
+                        .on_drag(TabDrag { from: i, label: title.clone() }, |d, _, _, cx| cx.new(|_| TabGhost(d.label.clone())))
+                        .child("›_")
+                        .child(div().min_w_0().overflow_hidden().whitespace_nowrap().child(title))
+                        .tooltip({
+                            let address = address.clone();
+                            move |w, cx| gpui_component::tooltip::Tooltip::new(format!("Terminal {address}")).build(w, cx)
+                        })
+                        .child(
+                            div()
+                                .id(SharedString::from(format!("tab-close-{i}")))
+                                .flex_none()
+                                .px(px(4.))
+                                .child("×")
+                                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                .on_click(wire.listener(move |this, _, window, cx| {
+                                    cx.stop_propagation();
+                                    this.close_tab(i, window, cx);
+                                })),
+                        );
+                }
+                Chip::Archive => {
+                    chip = chip
+                        .child(img(repo.join("app/assets/ui/sprites/decor/archive_seal_32.png")).size(px(18.)).flex_none())
+                        .child(div().min_w_0().whitespace_nowrap().overflow_hidden().child("The Archive"))
+                        .child(
+                            div()
+                                .id(SharedString::from(format!("tab-close-{i}")))
+                                .flex_none()
+                                .ml(px(2.))
+                                .px(px(4.))
+                                .text_color(hex(DIM))
+                                .hover(|d| d.text_color(hex(TEXT)))
+                                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                .on_click(wire.listener(move |this, _, window, cx| {
+                                    cx.stop_propagation();
+                                    this.close_tab(i, window, cx);
+                                }))
+                                .child("×"),
+                        );
+                }
+                Chip::Chat { character, name, plate, status: _, project, agent: _, terminal } => {
+                    let plate = plate.as_ref().map_or(hex(colors::LIGHT), |p| parse_hex(p));
+                    let label = format!("{name} · {project}");
+                    chip = chip
+                        .on_drag(TabDrag { from: i, label }, |d, _, _, cx| cx.new(|_| TabGhost(d.label.clone())))
+                        .child(div().flex_none().size(px(18.)).child(crate::ui::portrait(repo, character, "idle", 18., true)))
+                        .child(
+                            div()
+                                .min_w_0()
+                                .whitespace_nowrap()
+                                .overflow_hidden()
+                                .text_color(if on { plate } else { hex(DIM) })
+                                .child(format!("{name} · {project}{}", if *terminal { " · terminal" } else { "" })),
+                        )
+                        .child(
+                            div()
+                                .id(SharedString::from(format!("tab-close-{i}")))
+                                .flex_none()
+                                .ml(px(2.))
+                                .px(px(4.))
+                                .text_color(hex(DIM))
+                                .hover(|d| d.text_color(hex(TEXT)))
+                                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                                .on_click(wire.listener(move |this, _, window, cx| {
+                                    cx.stop_propagation();
+                                    this.close_tab(i, window, cx);
+                                }))
+                                .child("×"),
+                        );
+                }
+            }
+            chips = chips.child(chip);
+        }
+        chips = chips.child(
+            div()
+                .id("tab-new-terminal")
+                .flex_none()
+                .w(px(32.))
+                .h(px(TAB_H - 6.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded_t(px(6.))
+                .border_1()
+                .border_b_0()
+                .border_color(hex(EDGE))
+                .text_color(hex(GOLD))
+                .cursor_pointer()
+                .hover(|d| d.bg(hex(PANEL)))
+                .aria_label("New terminal")
+                .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New terminal").build(w, cx))
+                .on_click(wire.listener(|this, _, window, cx| this.launch_shell_tab(window, cx)))
+                .child(if key.launching { "…" } else { "+" }),
+        );
+        bar = bar.child(chips).child(
+            div()
+                .id("wayfinder-button")
+                .h(px(28.))
+                .px(px(12.))
+                .flex_none()
+                .flex()
+                .items_center()
+                .border_1()
+                .border_color(hex(EDGE))
+                .text_color(hex(GOLD))
+                .text_size(px(12.))
+                .cursor_pointer()
+                .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Wayfinder · command palette (⌘K)").build(w, cx))
+                .on_click(wire.listener(|m, _, w, cx| m.toggle_palette(w, cx)))
+                .child("✧ ⌘K"),
+        );
+        // Before `waifu install` has put the helpers in Waifu's folder (and moved older files there), most
+        // actions cannot run: say so where it is always in view.
+        if !key.installed {
+            bar = bar.child(
+                div()
+                    .flex_none()
+                    .pb(px(6.))
+                    .px(px(8.))
+                    .text_size(px(12.))
+                    .text_color(hex(0xf0bc75))
+                    .child("Run `waifu install` once: it sets up ~/.config/waifu"),
+            );
+        }
+        if let Some(Chip::Chat { terminal: terminal @ true, .. }) = key.chips.get(active) {
+            let term = *terminal;
+            let uber = key.uber.clone();
+            let seg = |id: &'static str, label: &'static str, on: bool| {
+                div()
+                    .id(id)
+                    .flex_none()
+                    .h(px(TAB_H - 10.0))
+                    .px(px(10.))
+                    .flex()
+                    .items_center()
+                    .text_size(px(12.))
+                    .border_1()
+                    .border_color(hex(if on { GOLD } else { EDGE }))
+                    .bg(hex(if on { 0x303029 } else { PANEL }))
+                    .text_color(hex(if on { GOLD } else { DIM }))
+                    .cursor_pointer()
+                    .child(label)
+            };
+            bar = bar.child(
+                div()
+                    .flex_none()
+                    .flex()
+                    .items_center()
+                    .gap(px(6.))
+                    .pb(px(4.))
+                    .child(
+                        seg("tab-mode-chat", "Chat", !term)
+                            .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, false, window, cx))),
+                    )
+                    .child(
+                        seg("tab-mode-terminal", "Terminal", term)
+                            .on_click(wire.listener(move |this, _, window, cx| this.set_tab_terminal(active, true, window, cx))),
+                    )
+                    .child(div().w(px(8.)))
+                    .child(
+                        seg("tab-pop-out", "Pop out", false)
+                            .on_click(wire.listener(move |this, _, window, cx| this.pop_out_tab(active, window, cx))),
+                    )
+                    .child(seg("tab-jump-to", "Locate", false).on_click(wire.listener(move |this, _, window, cx| {
+                        if let Some(Tab::Chat { member, .. }) = this.tabs.get(active) {
+                            let terminal = member.terminal.clone();
+                            this.jump_to_member(&terminal, window, cx);
+                        }
+                    })))
+                    .children(uber.map(|(session, on)| {
+                        seg("tab-uber", if on { "⚡ Ubermode on" } else { "⚡ Ubermode off" }, on)
+                            .when(on, |d| d.border_color(hex(crate::UBER)).text_color(hex(crate::UBER)))
+                            .on_click(wire.listener(move |this, _, _, cx| this.toggle_uber(&session, cx)))
+                    })),
+            );
+        }
+        bar.into_any_element()
+    }
+
+    /// The terminal shown in the active tab, if it is in terminal mode.
+    pub(crate) fn active_terminal_view(&self, cx: &gpui::App) -> Option<gpui::Entity<crate::terminal::TerminalView>> {
+        match self.tabs.get(self.active_tab) {
+            Some(Tab::Chat { view, terminal: true, .. }) => view.read(cx).terminal_view(),
+            Some(Tab::Terminal { view, .. }) => Some(view.clone()),
+            _ => None,
+        }
+    }
+
+    /// The active chat tab's body: the chat at the page's size, or the agent's terminal.
+    pub(crate) fn tab_body(&mut self, window: &mut Window, cx: &mut Context<Self>) -> Option<AnyElement> {
+        if let Some(Tab::Terminal { view, .. }) = self.tabs.get(self.active_tab) {
+            return Some(div().size_full().min_w_0().min_h_0().child(view.clone()).into_any_element());
+        }
+        if let Some(Tab::Archive { view }) = self.tabs.get(self.active_tab) {
+            return Some(
+                div()
+                    .size_full()
+                    .min_w_0()
+                    .min_h_0()
+                    .child(view.clone().cached(gpui::StyleRefinement::default().size_full()))
+                    .into_any_element(),
+            );
+        }
+        let Some(Tab::Chat { view, terminal, member }) = self.tabs.get(self.active_tab) else { return None };
+        let (view, member) = (view.clone(), member.clone());
+        if *terminal {
+            // Opened by activate_tab; a render only reads it (opening here would notify the chat every frame).
+            let Some(term) = view.read(cx).terminal_view() else {
+                return Some(div().p(px(12.)).text_color(hex(DIM)).child("No terminal for this waifu.").into_any_element());
+            };
+            let live = self.hub.read(cx).member_by_terminal(&member.terminal).cloned().unwrap_or(member);
+            let name = self.roster.characters.get(&live.character).map_or(live.character.clone(), |c| c.name.clone());
+            let title = term.read(cx).title.clone();
+            let _ = window;
+            return Some(
+                div()
+                    .size_full()
+                    .min_w_0()
+                    .min_h_0()
+                    .flex()
+                    .flex_col()
+                    .bg(hex(0x101415))
+                    .child(
+                        div()
+                            .flex_none()
+                            .h(px(26.))
+                            .px(px(10.))
+                            .flex()
+                            .items_center()
+                            .gap(px(8.))
+                            .bg(hex(PANEL))
+                            .border_b_1()
+                            .border_color(hex(EDGE))
+                            .text_size(px(12.))
+                            .text_color(hex(DIM))
+                            .child(div().text_color(hex(TEXT)).child(format!("{name}'s terminal · {}", live.terminal)))
+                            .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().child(title)),
+                    )
+                    .child(div().flex_1().min_h_0().min_w_0().child(term))
+                    .into_any_element(),
+            );
+        }
+        Some(div().size_full().min_w_0().min_h_0().child(view.cached(gpui::StyleRefinement::default().size_full())).into_any_element())
+    }
+
+    pub(crate) fn tabs_debug(&self) -> String {
+        let names: Vec<String> = self
+            .tabs
+            .iter()
+            .map(|t| match t {
+                Tab::Hub => "hub".into(),
+                Tab::Terminal { address, .. } => format!("shell:{address}"),
+                Tab::Archive { .. } => "archive".into(),
+                Tab::Chat { member, terminal, .. } => format!("{}{}", member.terminal, if *terminal { ":terminal" } else { "" }),
+            })
+            .collect();
+        format!("tabs={names:?} active={}", self.active_tab)
+    }
+}
+
+/// A chat tab on its way to a new place in the bar.
+pub(crate) struct TabDrag {
+    from: usize,
+    label: String,
+}
+
+/// What follows the pointer while a tab is dragged.
+struct TabGhost(String);
+
+impl gpui::Render for TabGhost {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl gpui::IntoElement {
+        div()
+            .px(px(10.))
+            .py(px(5.))
+            .text_size(px(12.))
+            .bg(hex(PANEL))
+            .border_1()
+            .border_color(hex(GOLD))
+            .rounded_t(px(6.))
+            .text_color(hex(TEXT))
+            .child(self.0.clone())
+    }
+}
+
+/// Moving tab `from` to `to` among `n` (the Hub, at 0, never moves and is never displaced): where it
+/// lands and which index the tab in front then has. `None` when nothing moves.
+fn reorder(n: usize, from: usize, to: usize, active: usize) -> Option<(usize, usize)> {
+    if n < 2 {
+        return None;
+    }
+    let to = to.clamp(1, n - 1);
+    if from == 0 || from >= n || from == to {
+        return None;
+    }
+    let active = match active {
+        a if a == from => to,
+        a if from < a && to >= a => a - 1,
+        a if from > a && to <= a => a + 1,
+        a => a,
+    };
+    Some((to, active))
+}
+
+fn shell_directory(home: &std::path::Path) -> std::path::PathBuf {
+    let developer = home.join("Developer");
+    if developer.is_dir() { developer } else { home.to_owned() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::reorder;
+
+    #[test]
+    fn shell_starts_in_developer_directory_or_home() {
+        let home = std::env::temp_dir().join(format!("waifu-shell-cwd-{}", std::process::id()));
+        std::fs::create_dir_all(&home).unwrap();
+        assert_eq!(super::shell_directory(&home), home);
+        let developer = home.join("Developer");
+        std::fs::write(&developer, "not a folder").unwrap();
+        assert_eq!(super::shell_directory(&home), home);
+        std::fs::remove_file(&developer).unwrap();
+        std::fs::create_dir(&developer).unwrap();
+        assert_eq!(super::shell_directory(&home), developer);
+        std::fs::remove_dir_all(home).unwrap();
+    }
+
+    #[test]
+    fn tabs_move_around_the_pinned_hub_and_the_front_tab_follows() {
+        // Hub, A, B, C with B in front: A dropped on C goes last; B is now at 1.
+        assert_eq!(reorder(4, 1, 3, 2), Some((3, 1)));
+        // C dropped on the Hub lands first after it; B moves right.
+        assert_eq!(reorder(4, 3, 0, 2), Some((1, 3)));
+        // The tab in front moves with itself.
+        assert_eq!(reorder(4, 2, 1, 2), Some((1, 1)));
+        // The Hub never moves, and a drop on itself changes nothing.
+        assert_eq!(reorder(4, 0, 2, 0), None);
+        assert_eq!(reorder(4, 2, 2, 0), None);
+        assert_eq!(reorder(1, 1, 0, 0), None);
+    }
+}

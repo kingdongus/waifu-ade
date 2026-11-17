@@ -1,0 +1,398 @@
+[
+  {
+    "biome": "clockwork_garden",
+    "id": "cogwood_tree_young",
+    "h": 53,
+    "old_size": [
+      46,
+      53
+    ],
+    "old_anchor": [
+      20,
+      52
+    ],
+    "role": "growth",
+    "subject": "old cogwood tree with dark woody-metal trunk and broad sparse oxidized sage leaf plates, a few broken brass teeth integrated into branches, grounded roots. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: old cogwood tree with dark woody-metal trunk and broad sparse oxidized sage leaf plates, a few broken brass teeth integrated into branches, grounded roots. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 53 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "cogwood_tree_developing",
+    "h": 109,
+    "old_size": [
+      101,
+      109
+    ],
+    "old_anchor": [
+      47,
+      108
+    ],
+    "role": "growth",
+    "subject": "old cogwood tree with dark woody-metal trunk and broad sparse oxidized sage leaf plates, a few broken brass teeth integrated into branches, grounded roots. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: old cogwood tree with dark woody-metal trunk and broad sparse oxidized sage leaf plates, a few broken brass teeth integrated into branches, grounded roots. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 109 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "cogwood_tree_mature",
+    "h": 176,
+    "old_size": [
+      102,
+      176
+    ],
+    "old_anchor": [
+      45,
+      175
+    ],
+    "role": "principal",
+    "subject": "old cogwood tree with dark woody-metal trunk and broad sparse oxidized sage leaf plates, a few broken brass teeth integrated into branches, grounded roots. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: old cogwood tree with dark woody-metal trunk and broad sparse oxidized sage leaf plates, a few broken brass teeth integrated into branches, grounded roots. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 176 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "brass_sunflower_young",
+    "h": 24,
+    "old_size": [
+      15,
+      24
+    ],
+    "old_anchor": [
+      5,
+      23
+    ],
+    "role": "growth",
+    "subject": "one rooted brass sunflower plant with aged matte gold angular petals, dark seed head and verdigris leaves. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted brass sunflower plant with aged matte gold angular petals, dark seed head and verdigris leaves. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 24 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "brass_sunflower_developing",
+    "h": 50,
+    "old_size": [
+      30,
+      50
+    ],
+    "old_anchor": [
+      12,
+      49
+    ],
+    "role": "growth",
+    "subject": "one rooted brass sunflower plant with aged matte gold angular petals, dark seed head and verdigris leaves. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted brass sunflower plant with aged matte gold angular petals, dark seed head and verdigris leaves. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 50 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "brass_sunflower_mature",
+    "h": 80,
+    "old_size": [
+      64,
+      80
+    ],
+    "old_anchor": [
+      22,
+      79
+    ],
+    "role": "principal",
+    "subject": "one rooted brass sunflower plant with aged matte gold angular petals, dark seed head and verdigris leaves. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted brass sunflower plant with aged matte gold angular petals, dark seed head and verdigris leaves. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 80 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "brass_lantern_plant",
+    "h": 72,
+    "old_size": [
+      38,
+      72
+    ],
+    "old_anchor": [
+      19,
+      71
+    ],
+    "role": "accent",
+    "subject": "small rooted aged brass lantern plant with three tiny muted ivory lenses and verdigris leaves",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small rooted aged brass lantern plant with three tiny muted ivory lenses and verdigris leaves\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 72 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "lantern_sprigs",
+    "h": 48,
+    "old_size": [
+      32,
+      48
+    ],
+    "old_anchor": [
+      15,
+      47
+    ],
+    "role": "accent",
+    "subject": "one compact sprig of two aged small brass seed lamps, muted ivory lens centers, rooted base",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one compact sprig of two aged small brass seed lamps, muted ivory lens centers, rooted base\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "cogwood_stump",
+    "h": 96,
+    "old_size": [
+      100,
+      96
+    ],
+    "old_anchor": [
+      60,
+      95
+    ],
+    "role": "structure",
+    "subject": "one hollow broken cogwood stump with rough wood-metal layers, dark gear teeth and exposed roots",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one hollow broken cogwood stump with rough wood-metal layers, dark gear teeth and exposed roots\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 96 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "gear_thicket",
+    "h": 80,
+    "old_size": [
+      119,
+      80
+    ],
+    "old_anchor": [
+      58,
+      79
+    ],
+    "role": "structure",
+    "subject": "one low tangled mechanical-wood thicket with a few chipped cog edges and sage leaves",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one low tangled mechanical-wood thicket with a few chipped cog edges and sage leaves\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 80 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "copper_fans",
+    "h": 48,
+    "old_size": [
+      52,
+      48
+    ],
+    "old_anchor": [
+      23,
+      47
+    ],
+    "role": "ground",
+    "subject": "one rooted cluster of two folded oxidized copper fan leaves, broad matte facets",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one rooted cluster of two folded oxidized copper fan leaves, broad matte facets\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "clockwork_garden",
+    "id": "verdigris_root_mat",
+    "h": 32,
+    "old_size": [
+      44,
+      32
+    ],
+    "old_anchor": [
+      20,
+      31
+    ],
+    "role": "ground",
+    "subject": "one small connected mat of twisting verdigris-coated roots with a few pale leaf tips",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "package": "clockwork_garden_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one small connected mat of twisting verdigris-coated roots with a few pale leaf tips\nReadability overhaul for clockwork garden in an ancient ruined magical island RPG. Native intended height 32 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #20272A, #3B4543, #5C6C5E, #87967B, #685638, #A68A50, #C4AB70, #4E776B, #C5AE69, #C4C4A1, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  }
+]

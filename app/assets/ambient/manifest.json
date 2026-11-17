@@ -1,0 +1,1996 @@
+{
+  "version": "2.0.0",
+  "assetType": "ambient_creature_animation",
+  "nativePixelArt": true,
+  "atlasLayout": {
+    "columns": 4,
+    "rows": 3,
+    "rowOrder": [
+      "idle",
+      "move",
+      "signature"
+    ],
+    "framesPerAnimation": 4,
+    "gutterPixels": 0
+  },
+  "units": "world pixels; uniform nearest-neighbor scaling",
+  "noBakedDropShadows": true,
+  "totalCreatures": 30,
+  "ambientOnly": true,
+  "creatures": [
+    {
+      "id": "hearth_cat",
+      "name": "Hearth Cat",
+      "biome": "hearth",
+      "size": 32,
+      "behaviour": "wanderer",
+      "signature": "stretch",
+      "frame_ms": [
+        550,
+        150,
+        280
+      ],
+      "max_instances": 1,
+      "anchor": [
+        16,
+        30
+      ],
+      "preferred": [
+        "building_door",
+        "bench",
+        "warm_spot",
+        "ground"
+      ],
+      "sheet": "sprites/hearth_cat/sheet_4x3.png",
+      "sheetSize": [
+        128,
+        96
+      ],
+      "frameSize": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 550,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 150,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 280,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 40,
+      "allowedInteraction": "none in V1",
+      "signatureTriggers": "random rare ambient timer, not work events"
+    },
+    {
+      "id": "hearth_sparrow",
+      "name": "Hearth Sparrow",
+      "biome": "hearth",
+      "size": 16,
+      "behaviour": "percher",
+      "signature": "takeoff",
+      "frame_ms": [
+        350,
+        130,
+        170
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "preferred": [
+        "perch",
+        "tree_branch",
+        "roof_edge"
+      ],
+      "sheet": "sprites/hearth_sparrow/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 350,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 130,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 170,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V1",
+      "signatureTriggers": "random rare ambient timer, not work events"
+    },
+    {
+      "id": "crystal_beetle",
+      "name": "Crystal Beetle",
+      "biome": "crystal_cavern",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "crystal_shimmer",
+      "frame_ms": [
+        400,
+        180,
+        230
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        13
+      ],
+      "preferred": [
+        "crystal_base",
+        "ground",
+        "rock"
+      ],
+      "sheet": "sprites/crystal_beetle/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 400,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 230,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V1",
+      "signatureTriggers": "random rare ambient timer, not work events"
+    },
+    {
+      "id": "crystal_moth",
+      "name": "Luminous Moth",
+      "biome": "crystal_cavern",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "land",
+      "frame_ms": [
+        220,
+        140,
+        240
+      ],
+      "max_instances": 1,
+      "anchor": [
+        8,
+        8
+      ],
+      "preferred": [
+        "crystal_tip",
+        "flower",
+        "hover"
+      ],
+      "sheet": "sprites/crystal_moth/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 140,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 240,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V1",
+      "signatureTriggers": "random rare ambient timer, not work events"
+    },
+    {
+      "id": "desert_lizard",
+      "name": "Desert Lizard",
+      "biome": "desert",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "tongue_flick",
+      "frame_ms": [
+        400,
+        100,
+        260
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "preferred": [
+        "rock",
+        "shade",
+        "ground"
+      ],
+      "sheet": "sprites/desert_lizard/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 400,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 100,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 260,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V1",
+      "signatureTriggers": "random rare ambient timer, not work events"
+    },
+    {
+      "id": "dung_beetle",
+      "name": "Dung Beetle",
+      "biome": "desert",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "ball_push",
+      "frame_ms": [
+        360,
+        180,
+        300
+      ],
+      "max_instances": 1,
+      "anchor": [
+        8,
+        14
+      ],
+      "preferred": [
+        "ground",
+        "sandy_path"
+      ],
+      "sheet": "sprites/dung_beetle/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 360,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 300,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V1",
+      "signatureTriggers": "random rare ambient timer, not work events"
+    },
+    {
+      "id": "forest_squirrel",
+      "name": "Forest Squirrel",
+      "biome": "forest",
+      "size": 32,
+      "behaviour": "wanderer",
+      "signature": "acorn_nibble",
+      "preferred": [
+        "tree_base",
+        "ground",
+        "shelter"
+      ],
+      "frame_ms": [
+        500,
+        160,
+        250
+      ],
+      "max_instances": 2,
+      "anchor": [
+        16,
+        30
+      ],
+      "sheet": "sprites/forest_squirrel/sheet_4x3.png",
+      "sheetSize": [
+        128,
+        96
+      ],
+      "frameSize": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 500,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 250,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 40,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "forest_butterfly",
+      "name": "Woodland Butterfly",
+      "biome": "forest",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "flower_land",
+      "preferred": [
+        "flower",
+        "shrub",
+        "hover"
+      ],
+      "frame_ms": [
+        240,
+        180,
+        240
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/forest_butterfly/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 240,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 240,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "cave_bat",
+      "name": "Cave Bat",
+      "biome": "cave",
+      "size": 16,
+      "behaviour": "percher",
+      "signature": "hang",
+      "preferred": [
+        "cave_ceiling",
+        "stalactite",
+        "perch"
+      ],
+      "frame_ms": [
+        450,
+        130,
+        220
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/cave_bat/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 450,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 130,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "cave_cricket",
+      "name": "Pale Cave Cricket",
+      "biome": "cave",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "antenna_probe",
+      "preferred": [
+        "rock",
+        "shelter",
+        "ground"
+      ],
+      "frame_ms": [
+        450,
+        160,
+        230
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/cave_cricket/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 450,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 230,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "ruins_scarab",
+      "name": "Stone Scarab",
+      "biome": "ancient_ruins",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "emerge",
+      "preferred": [
+        "masonry",
+        "crack",
+        "stone"
+      ],
+      "frame_ms": [
+        420,
+        170,
+        270
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/ruins_scarab/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 420,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 170,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 270,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "ruins_gecko",
+      "name": "Ruins Gecko",
+      "biome": "ancient_ruins",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "wall_scurry",
+      "preferred": [
+        "stone",
+        "wall",
+        "arch_base"
+      ],
+      "frame_ms": [
+        400,
+        125,
+        230
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/ruins_gecko/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 400,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 125,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 230,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "cyber_drone",
+      "name": "Maintenance Drone",
+      "biome": "cyberpunk_city",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "scan_beam",
+      "preferred": [
+        "neon_planter",
+        "machine",
+        "hover"
+      ],
+      "frame_ms": [
+        420,
+        160,
+        220
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/cyber_drone/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 420,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "neon_moth",
+      "name": "Neon Moth",
+      "biome": "cyberpunk_city",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "signal_flicker",
+      "preferred": [
+        "neon_plant",
+        "lamp",
+        "hover"
+      ],
+      "frame_ms": [
+        220,
+        135,
+        170
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/neon_moth/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 135,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 170,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "ember_salamander",
+      "name": "Ember Salamander",
+      "biome": "volcano",
+      "size": 32,
+      "behaviour": "wanderer",
+      "signature": "ember_sneeze",
+      "preferred": [
+        "hot_rock",
+        "lava_edge",
+        "ground"
+      ],
+      "frame_ms": [
+        440,
+        160,
+        200
+      ],
+      "max_instances": 1,
+      "anchor": [
+        16,
+        30
+      ],
+      "sheet": "sprites/ember_salamander/sheet_4x3.png",
+      "sheetSize": [
+        128,
+        96
+      ],
+      "frameSize": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 440,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 200,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 40,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "ash_moth",
+      "name": "Ash Moth",
+      "biome": "volcano",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "ash_scatter",
+      "preferred": [
+        "charred_branch",
+        "ember_plant",
+        "hover"
+      ],
+      "frame_ms": [
+        250,
+        160,
+        230
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/ash_moth/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 250,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 230,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "crypt_ghost_moth",
+      "name": "Ghost Moth",
+      "biome": "crypt",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "phase_out",
+      "preferred": [
+        "gravestone",
+        "candle",
+        "hover"
+      ],
+      "frame_ms": [
+        280,
+        160,
+        220
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/crypt_ghost_moth/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 280,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "skeletal_mouse",
+      "name": "Skeletal Mouse",
+      "biome": "crypt",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "bone_rattle",
+      "preferred": [
+        "stone",
+        "coffin",
+        "ground"
+      ],
+      "frame_ms": [
+        450,
+        140,
+        190
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/skeletal_mouse/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 450,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 140,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 190,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "bog_frog",
+      "name": "Bog Frog",
+      "biome": "poison_swamp",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "croak",
+      "preferred": [
+        "puddle_edge",
+        "mushroom",
+        "ground"
+      ],
+      "frame_ms": [
+        550,
+        180,
+        200
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/bog_frog/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 550,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 200,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "toxic_firefly",
+      "name": "Toxic Firefly",
+      "biome": "poison_swamp",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "toxic_blink",
+      "preferred": [
+        "toxic_pool",
+        "flower",
+        "hover"
+      ],
+      "frame_ms": [
+        280,
+        160,
+        200
+      ],
+      "max_instances": 3,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/toxic_firefly/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 280,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 200,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "eyeball_fly",
+      "name": "Eyeball Fly",
+      "biome": "flesh_garden",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "look_around",
+      "preferred": [
+        "eyebloom",
+        "tissue_plant",
+        "hover"
+      ],
+      "frame_ms": [
+        270,
+        180,
+        170
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/eyeball_fly/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 270,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 170,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "flesh_crawler",
+      "name": "Little Flesh Crawler",
+      "biome": "flesh_garden",
+      "size": 32,
+      "behaviour": "wanderer",
+      "signature": "twitch",
+      "preferred": [
+        "flesh_root",
+        "bone_plant",
+        "ground"
+      ],
+      "frame_ms": [
+        500,
+        180,
+        190
+      ],
+      "max_instances": 1,
+      "anchor": [
+        16,
+        30
+      ],
+      "sheet": "sprites/flesh_crawler/sheet_4x3.png",
+      "sheetSize": [
+        128,
+        96
+      ],
+      "frameSize": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 500,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 190,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 40,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "clockwork_bird",
+      "name": "Clockwork Bird",
+      "biome": "clockwork_garden",
+      "size": 16,
+      "behaviour": "percher",
+      "signature": "wind_up",
+      "preferred": [
+        "mechanical_branch",
+        "gear",
+        "perch"
+      ],
+      "frame_ms": [
+        520,
+        150,
+        240
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/clockwork_bird/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 520,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 150,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 240,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "clockwork_beetle",
+      "name": "Mechanical Beetle",
+      "biome": "clockwork_garden",
+      "size": 16,
+      "behaviour": "wanderer",
+      "signature": "gear_spin",
+      "preferred": [
+        "machine",
+        "bronze_flower",
+        "ground"
+      ],
+      "frame_ms": [
+        420,
+        160,
+        180
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        14
+      ],
+      "sheet": "sprites/clockwork_beetle/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 420,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 160,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "abyss_jellyfish",
+      "name": "Abyssal Jellyfish",
+      "biome": "abyssal_seafloor",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "pulse",
+      "preferred": [
+        "coral",
+        "vent",
+        "hover"
+      ],
+      "frame_ms": [
+        280,
+        170,
+        240
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/abyss_jellyfish/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 280,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 170,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 240,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "glowing_minnow",
+      "name": "Glowing Minnow",
+      "biome": "abyssal_seafloor",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "school_split",
+      "preferred": [
+        "kelp",
+        "coral",
+        "hover"
+      ],
+      "frame_ms": [
+        320,
+        110,
+        200
+      ],
+      "max_instances": 3,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/glowing_minnow/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 320,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 110,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 200,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "dream_butterfly",
+      "name": "Dream Butterfly",
+      "biome": "dreamscape",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "shimmer",
+      "preferred": [
+        "floating_flower",
+        "dream_tree",
+        "hover"
+      ],
+      "frame_ms": [
+        260,
+        150,
+        220
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/dream_butterfly/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 260,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 150,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "dream_sheep",
+      "name": "Floating Sheep",
+      "biome": "dreamscape",
+      "size": 32,
+      "behaviour": "drifter",
+      "signature": "fall_asleep",
+      "preferred": [
+        "cloud",
+        "dream_platform",
+        "hover"
+      ],
+      "frame_ms": [
+        650,
+        280,
+        350
+      ],
+      "max_instances": 1,
+      "anchor": [
+        16,
+        16
+      ],
+      "sheet": "sprites/dream_sheep/sheet_4x3.png",
+      "sheetSize": [
+        128,
+        96
+      ],
+      "frameSize": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 650,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 280,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 350,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 40,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "ashen_moth",
+      "name": "Ashen Moth",
+      "biome": "ashen_cathedral",
+      "size": 16,
+      "behaviour": "drifter",
+      "signature": "dissolve",
+      "preferred": [
+        "petrified_tree",
+        "ash_plant",
+        "hover"
+      ],
+      "frame_ms": [
+        300,
+        170,
+        240
+      ],
+      "max_instances": 2,
+      "anchor": [
+        8,
+        8
+      ],
+      "sheet": "sprites/ashen_moth/sheet_4x3.png",
+      "sheetSize": [
+        64,
+        48
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 300,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 170,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 240,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 28,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    },
+    {
+      "id": "spectral_raven",
+      "name": "Spectral Raven",
+      "biome": "ashen_cathedral",
+      "size": 32,
+      "behaviour": "percher",
+      "signature": "silent_call",
+      "preferred": [
+        "arch",
+        "petrified_branch",
+        "perch"
+      ],
+      "frame_ms": [
+        550,
+        180,
+        220
+      ],
+      "max_instances": 1,
+      "anchor": [
+        16,
+        30
+      ],
+      "sheet": "sprites/spectral_raven/sheet_4x3.png",
+      "sheetSize": [
+        128,
+        96
+      ],
+      "frameSize": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frameCount": 4,
+          "frameDurationMs": 550,
+          "loop": true,
+          "strip": "idle_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "move": {
+          "row": 1,
+          "frameCount": 4,
+          "frameDurationMs": 180,
+          "loop": true,
+          "strip": "move_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        },
+        "signature": {
+          "row": 2,
+          "frameCount": 4,
+          "frameDurationMs": 220,
+          "loop": false,
+          "strip": "signature_strip.png",
+          "frameRectFormat": "x = frameIndex * frameSize, y = row * frameSize"
+        }
+      },
+      "facing": "right",
+      "mirrorHorizontallyForLeft": true,
+      "renderOrder": "behind companion labels and overlays",
+      "collision": false,
+      "suggestedSpawnRadiusPixels": 40,
+      "allowedInteraction": "none in V2",
+      "signatureTriggers": "rare ambient timer, never a harness/quest event",
+      "workDependency": false
+    }
+  ]
+}

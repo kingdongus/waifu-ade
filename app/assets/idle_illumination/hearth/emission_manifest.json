@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "masks": [
+    {
+      "id": "cracked_teal_lantern",
+      "mask": "assets/cracked_teal_lantern_emission.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "source_sprite": "assets/cracked_teal_lantern.png",
+      "emission_origin_px": [
+        24,
+        32
+      ],
+      "authored_geometry": "rectangle 23,29 25,36",
+      "encoding": "grayscale linear R8 weights; black=off white=full",
+      "note": "starter authored aperture; confirm alignment against installed sprite hash before use"
+    },
+    {
+      "id": "resonance_bowl",
+      "mask": "assets/resonance_bowl_emission.png",
+      "size_px": [
+        48,
+        32
+      ],
+      "source_sprite": "assets/resonance_bowl.png",
+      "emission_origin_px": [
+        24,
+        18
+      ],
+      "authored_geometry": "polygon 24,15 26,18 25,21 23,20 23,18",
+      "encoding": "grayscale linear R8 weights; black=off white=full",
+      "note": "starter authored aperture; confirm alignment against installed sprite hash before use"
+    },
+    {
+      "id": "luminous_lichen",
+      "mask": "assets/luminous_lichen_emission.png",
+      "size_px": [
+        48,
+        32
+      ],
+      "source_sprite": "assets/luminous_lichen.png",
+      "emission_origin_px": [
+        29,
+        12
+      ],
+      "authored_geometry": "circle 23,9 24,9 circle 35,16 36,16",
+      "encoding": "grayscale linear R8 weights; black=off white=full",
+      "note": "starter authored aperture; confirm alignment against installed sprite hash before use"
+    },
+    {
+      "id": "ivory_lens_lantern",
+      "mask": "assets/ivory_lens_lantern_emission.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "source_sprite": "assets/ivory_lens_lantern.png",
+      "emission_origin_px": [
+        24,
+        33
+      ],
+      "authored_geometry": "polygon 23,29 25,29 26,32 26,36 23,36",
+      "encoding": "grayscale linear R8 weights; black=off white=full",
+      "note": "starter authored aperture; confirm alignment against installed sprite hash before use"
+    },
+    {
+      "id": "archive_windows",
+      "mask": "assets/archive_windows_emission.png",
+      "size_px": [
+        192,
+        176
+      ],
+      "source_sprite": "references/archive_of_echoes.png",
+      "emission_origin_px": [
+        96,
+        115
+      ],
+      "authored_geometry": "polygon 69,107 72,105 72,123 69,124 polygon 120,105 123,107 123,124 120,123",
+      "encoding": "grayscale linear R8 weights; black=off white=full",
+      "note": "starter authored aperture; confirm alignment against installed sprite hash before use"
+    },
+    {
+      "id": "refectory_window",
+      "mask": "assets/refectory_window_emission.png",
+      "size_px": [
+        224,
+        128
+      ],
+      "source_sprite": "references/refectory_of_returning_workers.png",
+      "emission_origin_px": [
+        184,
+        82
+      ],
+      "authored_geometry": "polygon 183,74 185,73 185,90 183,91",
+      "encoding": "grayscale linear R8 weights; black=off white=full",
+      "note": "starter authored aperture; confirm alignment against installed sprite hash before use"
+    }
+  ]
+}

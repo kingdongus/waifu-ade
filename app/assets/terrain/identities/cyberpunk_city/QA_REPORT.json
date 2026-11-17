@@ -1,0 +1,108 @@
+{
+  "status": "file_validation_not_live_app_acceptance",
+  "biome": "cyberpunk_city",
+  "assets": [
+    {
+      "path": "assets/weathered_deck_128.png",
+      "sha256": "b1fb25db844ed2e53e071a144aa374baf6db8c2c31bc10e5cfefbc229eddf70a",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/service_plate_128.png",
+      "sha256": "14d73f348870be045796ad5cac9a968c7a30b90399eb4d21680101a173830e64",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/reclaimed_bed_128.png",
+      "sha256": "c6402ac66da78b413b1cb196f164f5ed2db8130e3ae3d86c5c18a55abbce93fc",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/circuit_inlay_128.png",
+      "sha256": "f0f19fed9f9f465955926d9a429462adc4869cf04e99b185900e3279c3e24b12",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/broken_concrete_edge_128.png",
+      "sha256": "e639c1bce964d931fa5f52317285524722213998558a20fe143edc72aad6065f",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "fractional_alpha_pixels": 5358
+    },
+    {
+      "path": "assets/service_plate_edge_128.png",
+      "sha256": "cb557b942f1c52a522a7938308543d77330ab8adc5e733a614bd9de22d611296",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 6130
+    },
+    {
+      "path": "assets/cable_recess_edge_128.png",
+      "sha256": "281c4a6dceae2d561e527095863c7c1b5870d3b40a518e263b717abdaaa9039d",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 5430
+    },
+    {
+      "path": "assets/planter_substrate_edge_128.png",
+      "sha256": "e4ec832132fc52c403ffa16b4a44efa9c48d4fc713f4bcc8283d064fedaf2a5e",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 4436
+    }
+  ],
+  "visual_review": "Source concept and source sheets inspected; extracted assets reviewed in contact sheets. Concept-specific interpretation is recorded in docs/CONCEPT_REVIEW.md.",
+  "limitations": [
+    "material patches are not seam-certified",
+    "generated palette is approximate",
+    "fractional edge alpha retained",
+    "no Rust renderer or navigation implementation tested"
+  ],
+  "checks_passed": [
+    "8 assets have expected dimensions and alpha class",
+    "all anchors inside canvas",
+    "all local Markdown links resolve",
+    "all JSON parses",
+    "unique asset IDs"
+  ]
+}

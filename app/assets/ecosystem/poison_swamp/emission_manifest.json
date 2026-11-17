@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "glowing_mushrooms",
+      "path": "emission/glowing_mushrooms_emission.png",
+      "size_px": [
+        41,
+        48
+      ],
+      "anchor_px": [
+        20,
+        47
+      ],
+      "selected_source_pixels": [
+        [
+          20,
+          14
+        ],
+        [
+          22,
+          14
+        ],
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          12
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          24,
+          11
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.1,
+        0.9,
+        0.65
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#87D4AA",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "sealed_bog_pod",
+      "path": "emission/sealed_bog_pod_emission.png",
+      "size_px": [
+        55,
+        64
+      ],
+      "anchor_px": [
+        24,
+        63
+      ],
+      "selected_source_pixels": [
+        [
+          21,
+          26
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          36,
+          26
+        ],
+        [
+          19,
+          27
+        ],
+        [
+          36,
+          29
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          41,
+          15
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          35,
+          26
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.23,
+        0.15,
+        0.77,
+        0.65
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#A9BC85",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

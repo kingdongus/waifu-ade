@@ -1,0 +1,159 @@
+{
+  "biome": "ashen_cathedral",
+  "title": "Vesper Censer",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        54
+      ],
+      "anchor_px": [
+        32,
+        53
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        53
+      ],
+      "foundation_offset_px": [
+        4,
+        36
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        32.0,
+        13.0
+      ],
+      "emission_pixels": 1
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        87
+      ],
+      "anchor_px": [
+        32,
+        86
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        86
+      ],
+      "foundation_offset_px": [
+        4,
+        69
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        31.25,
+        41.0
+      ],
+      "emission_pixels": 4
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        105
+      ],
+      "anchor_px": [
+        32,
+        104
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        32,
+        104
+      ],
+      "foundation_offset_px": [
+        4,
+        87
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        31.0,
+        56.0
+      ],
+      "emission_pixels": 5
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "ash_flake",
+      "path": "assets/particles/ash_flake.png",
+      "size_px": [
+        8,
+        5
+      ],
+      "pivot_px": [
+        3.5,
+        2.0
+      ]
+    },
+    {
+      "id": "cinder_petal",
+      "path": "assets/particles/cinder_petal.png",
+      "size_px": [
+        7,
+        8
+      ],
+      "pivot_px": [
+        3.0,
+        3.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#20212D",
+    "#3D3D49",
+    "#62616A",
+    "#99958F",
+    "#C3BDB0",
+    "#807477",
+    "#644853",
+    "#9C7278",
+    "#B7D5EA",
+    "#D2B9BF",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

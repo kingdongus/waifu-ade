@@ -1,0 +1,280 @@
+Original art-team import instructions. Production inputs are enumerated in batch-four.json.
+
+--- Communist_Cat/README.txt ---
+COMMUNIST CAT — COMPLETE CHARACTER KIT
+
+Seven portraits: PNG, exactly 256x256.
+01 idle; 02 working; 03 worried; 04 happy; 05 devastated; 06 talking; 07 blinking.
+Working pose: Purring contentedly over an illustrated Soviet Union map.
+Idle is the approved v2 master. Speech and blink derive from that exact file;
+pixels outside the supplied mouth and eyelid masks remain identical.
+
+Walking: sixteen separate 32x32 PNGs and one 128x128 atlas.
+Rows: down, left, right, up. Four frames per direction; 0,1,2,3 loop.
+Use nearest-neighbor filtering, 155 ms per frame, anchor (16,31).
+Bottom contact pixels at y=30. Transparent alpha is strictly 0 or 255.
+Head registration and ground contact are fixed; limbs move within the cell.
+Natural quadruped gait, smaller than the humanoids, tail and fitted uniform.
+
+Previews: portrait contact sheet, talking/blinking GIF, directional walking
+GIFs and combined walking GIF (down, left, right, up from left to right).
+QA: per-file dimensions, localization masks, alignment report and SHA256 checksums.
+Illustrations generated with built-in image_gen; exact exports and localized
+compositing assembled deterministically. Source art retained in the workspace.
+
+
+--- Pink_Smoking_Man/README.txt ---
+PINK SMOKING MAN
+
+Portraits and walking sprites — combined character kit.
+
+PORTRAITS: seven separate 256x256 PNG files.
+01 idle; 02 working (four simultaneous cigarettes); 03 worried;
+04 happy; 05 devastated; 06 talking; 07 blinking.
+The idle is the approved master. Talking and blinking are derived from
+that exact file with localized generated edits. Pixels outside the
+included mouth/eye masks are identical to idle.
+
+WALKING: 32x32 transparent PNG frames; 128x128 atlas.
+Four rows: down, left, right, up. Four columns per direction.
+Play 0,1,2,3 at approximately 155 ms/frame; frames 1 and 3 are passing poses.
+Anchor all frames at (16,31). Bottom contact pixels are at y=30.
+No grid spacing or margins. Use nearest-neighbor filtering.
+Upper head pixels are identical across each directional loop.
+The full pink suit continues into pink pants with dark shoes.
+
+PREVIEWS: portrait contact sheet, talking/blinking GIF, walking GIFs,
+and enlarged walking sheet. Preview backgrounds are not in sprite assets.
+The combined walking GIF shows down, left, right, up from left to right.
+
+QA: dimensions, masked pixel differences, fixed head registration,
+ground contact and archive integrity checked. Reports and edit masks
+are included in qa/.
+
+Art generated with the built-in image generation tool, using the approved
+character master. Final exports, localized compositing, sprite registration
+and previews assembled deterministically. High-resolution sources retained
+beside this package in the project workspace.
+
+
+--- Slav_Boss/README.txt ---
+SLAV BOSS — COMPLETE CHARACTER KIT
+
+Seven portraits: PNG, exactly 256x256.
+01 idle; 02 working; 03 worried; 04 happy; 05 devastated; 06 talking; 07 blinking.
+Working pose: Levitating in a squat above both bottles.
+Idle is the approved v2 master. Speech and blink derive from that exact file;
+pixels outside the supplied mouth and eyelid masks remain identical.
+
+Walking: sixteen separate 32x32 PNGs and one 128x128 atlas.
+Rows: down, left, right, up. Four frames per direction; 0,1,2,3 loop.
+Use nearest-neighbor filtering, 155 ms per frame, anchor (16,31).
+Bottom contact pixels at y=30. Transparent alpha is strictly 0 or 255.
+Head registration and ground contact are fixed; limbs move within the cell.
+Upright humanoid walking gait.
+
+Previews: portrait contact sheet, talking/blinking GIF, directional walking
+GIFs and combined walking GIF (down, left, right, up from left to right).
+QA: per-file dimensions, localization masks, alignment report and SHA256 checksums.
+Illustrations generated with built-in image_gen; exact exports and localized
+compositing assembled deterministically. Source art retained in the workspace.
+
+
+--- Slav_Cat/README.txt ---
+SLAV CAT — COMPLETE CHARACTER KIT
+
+Seven portraits: PNG, exactly 256x256.
+01 idle; 02 working; 03 worried; 04 happy; 05 devastated; 06 talking; 07 blinking.
+Working pose: Meowing.
+Idle is the approved v2 master. Speech and blink derive from that exact file;
+pixels outside the supplied mouth and eyelid masks remain identical.
+
+Walking: sixteen separate 32x32 PNGs and one 128x128 atlas.
+Rows: down, left, right, up. Four frames per direction; 0,1,2,3 loop.
+Use nearest-neighbor filtering, 155 ms per frame, anchor (16,31).
+Bottom contact pixels at y=30. Transparent alpha is strictly 0 or 255.
+Head registration and ground contact are fixed; limbs move within the cell.
+Upright humanoid walking gait.
+
+Previews: portrait contact sheet, talking/blinking GIF, directional walking
+GIFs and combined walking GIF (down, left, right, up from left to right).
+QA: per-file dimensions, localization masks, alignment report and SHA256 checksums.
+Illustrations generated with built-in image_gen; exact exports and localized
+compositing assembled deterministically. Source art retained in the workspace.
+
+
+--- all_four_expression_packs/README.txt ---
+Seven-expression portrait pack — 256×256 PNG
+
+01_idle_closed.png: approved neutral master, copied unchanged
+02_working.png: character-specific activity
+03_worried_waiting.png: worry
+04_happy.png: joy
+05_devastated.png: grief
+06_idle_talking.png: localized speech/communication edit
+07_idle_blink.png: localized blink/rest edit
+
+Talking and blinking are derived by compositing generated local edits onto the approved idle at final resolution. QA verifies zero changed RGBA pixels outside the supplied edit regions. The GIF uses a shared palette so surrounding pixels do not flicker. PNGs are the full-color production assets; GIF is a palette-limited preview.
+
+Atlantic: speech is a turquoise ocean ripple, blinking is a brief calm/dim ripple in the same small area. Its geography stays fixed.
+Mysterious Art Pepe: speech moves the lower-right mouth only; blinking closes both eyes.
+Mermaid Pepe wears a craft apron only in the working pose.
+
+No walking sprites are included in this portrait delivery.
+
+
+--- all_four_walking_sprites/README.txt ---
+Walking/movement sprites — four characters
+
+Primary: 64×64 cells, 256×256 transparent PNG sheet.
+Alternative: 32×32 cells, 128×128 transparent PNG sheet.
+Both sheets: 4 columns × 4 rows. No gutters or spacing.
+Rows: down/front, left, right, up/back.
+Columns: movement phases 0, 1, 2, 3. Loop in that order.
+Playback: 180 ms per frame. Use nearest-neighbor sampling.
+Anchor: (32,63) for 64px frames; (16,31) for 32px frames.
+The engine moves this anchor through world space; never center or trim individual frames at runtime.
+
+Per character: both sheets, individual frames, direction strips, manifest, per-direction GIF previews, combined direction preview, sheet preview and QA report.
+
+Art Pepe glides with flowing cloth; Mermaid Pepe swims with tail strokes;
+Atlantic glides as a living atlas with wave curls; Welder walks in boots.
+Each direction has four distinct frames. Upper character cores are pixel-identical within each loop, eliminating horizontal and vertical core drift. The welder's boot baseline remains y=60 in 64px frames. Lower appendages intentionally move. PNG alpha is binary and all frames have transparent margins.
+
+Combined preview: rows Art Pepe / Mermaid Pepe / Atlantic / Welder;
+columns down / left / right / up. Preview is enlarged 2×.
+Original portraits are unchanged. Generated sprite artwork was normalized, aligned and composited for final export. Generation prompts are saved alongside this delivery.
+
+
+--- cosmic_six/README.txt ---
+Cosmic Six — complete asset collection
+Six characters, each with seven 256x256 portraits and sixteen 128x128 walking
+frames, 512x512 atlas, four direction strips, manifest and animation previews.
+Names and reference order follow the supplied project brief.
+See each character README for import details and nonhuman blink equivalents.
+Do not trim frames. Anchor (64,124), nearest-neighbor sampling, 180ms per walk phase.
+Global previews use reference order: Nyalathotep, Shub-Niggurath, Azathoth,
+Yog-Sothoth, Cthuga, Gathanothoa. Top row first, then bottom row.
+Artwork created with built-in image generation. Prompt set and QA reports included.
+
+
+--- jojo_five_available_assets/README.txt ---
+JoJo five character batch - available assets
+
+Image generation service rejected some requested portrait variants. Only successfully generated assets are included; no placeholder pose PNGs.
+All five walking sheets are complete, transparent PNG: Diego and Patrick 32x32 cells; Grenade Dog 16x16; both Stand pairs 64x64. Each sheet has 4x4 cells. Rows: front/down, left, right, back/up. Columns: four walking phases. Suggested 180ms per frame.
+All exported portraits are 256x256 PNG. Speech/blink overlays preserve idle pixels outside their facial masks.
+
+diego_brando
+Available: 01_idle_closed, 02_working, 03_worried_waiting, 04_happy, 05_devastated, 06_idle_talking, 07_idle_blink
+Missing: 
+
+wojak_kujo_pepe_platinum
+Available: 01_idle_closed, 02_working, 03_worried_waiting, 04_happy, 05_devastated, 06_idle_talking, 07_idle_blink
+Missing: 
+
+grenade_dog
+Available: 01_idle_closed, 02_working, 03_worried_waiting, 04_happy, 05_devastated, 06_idle_talking, 07_idle_blink
+Missing: 
+
+patrick_kujo
+Available: 01_idle_closed, 03_worried_waiting, 05_devastated, 06_idle_talking
+Missing: 02_working, 04_happy, 07_idle_blink
+
+giorno_bobsponga_patrik_requiem
+Available: 01_idle_closed, 02_working, 03_worried_waiting, 06_idle_talking, 07_idle_blink
+Missing: 04_happy, 05_devastated
+
+
+
+--- mcsquirtle_complete/README.txt ---
+McSquirtle complete set
+
+Seven 256x256 PNG portraits, named after poses. Working: serving fries from his open box.
+06_idle_talking and 07_idle_blink use the approved idle image, with zero pixel changes outside localized facial masks.
+
+Movement: mcsquirtle_walk_4x4_16.png is a transparent 64x64 sheet with sixteen 16x16 cells. Rows down/front, left, right, up/back; columns four hopping phases. No limbs. Suggested playback 180ms per frame; use nearest-neighbour scaling.
+
+Portrait and movement GIF previews included. Built-in image generation used; prompts saved in generation_prompts.json. High-resolution sources retained in workspace and excluded from ZIP.
+
+
+--- meme_six_complete/README.txt ---
+Six complete character sets
+
+Each character: seven 256x256 PNG portraits, transparent 4x4 walking spritesheet, speech/blink GIF and four-direction walking GIF.
+Portraits: 01 idle closed, 02 working, 03 worried waiting, 04 happy, 05 devastated, 06 idle talking, 07 idle blink.
+Speech and blink are localized composites of the approved idle: zero changed pixels outside their facial masks.
+
+AWS OwO: 16x16 cells, 64x64 sheet, bouncing wobble.
+Other five: 32x32 cells, 128x128 sheets. Turret Frog remains suspended and sways with gun and red ribbon included.
+Rows: down/front, left, right, up/back. Columns: four movement phases.
+Playback suggestion: 180ms per movement frame. Use nearest-neighbour sprite scaling.
+
+Working: Worm Fushiguro sword practice; Green M phone call; Turret Frog firing; Kadane studying; friendly brown pig eating apples; AWS OwO cloud upload.
+
+Artwork generated with built-in image generation. Exact prompts in generation_prompts.json.
+High-resolution generation sources are retained alongside the export in each character sources folder; excluded from ZIP to keep game-asset download compact.
+
+
+--- peter_quartet_complete/README.txt ---
+Peter quartet complete sets
+
+Four characters, each with seven 256x256 PNG portraits and a transparent 128x128 walking spritesheet.
+Sprite cells: 32x32 pixels. Four rows: down/front, left, right, up/back. Four columns: alternating movement phases. Suggested playback: 180ms per frame. Use nearest-neighbour sprite scaling.
+
+Portraits: 01 idle closed, 02 working, 03 worried waiting, 04 happy, 05 devastated, 06 idle talking, 07 idle blink.
+Speech and blink derived from identical idle image, with zero changed pixels outside localized facial masks.
+
+Working poses: Suguru Peter summoning a demon; Gojo Petero firing an energy blast with glasses off; Peterkuna firing an arrow toward viewer from a bow of fire; Peter Fushiguro swinging sword at extreme speed.
+
+Individual and combined animation previews included. Built-in image generation used; prompts in generation_prompts.json. High-resolution sources retained in workspace sources folders, excluded from ZIP.
+
+
+--- prince_of_sayans/README.txt ---
+Prince of Sayans — complete character pack
+
+portraits/: seven 256×256 PNGs, numbered 01–07.
+Working expression is a much more intense stare with prominent forehead veins.
+Approved idle is copied unchanged. Speech changes only mouth pixels; blinking changes only eyelid regions, including the eye behind the red scouter. Everything outside those edit masks is pixel-identical.
+
+walking/: 32×32 frames ONLY, on a transparent 128×128 4×4 sheet.
+Rows: down/front, left, right, up/back. Columns: phases 0,1,2,3.
+Loop at 180 ms per frame. Anchor (16,31); use nearest-neighbor scaling.
+Do not trim or recenter individual frames. Upper rows 0–17 are pixel-identical within each direction. Shoes and arms intentionally move.
+Individual frames, direction strips and manifest included.
+The scouter remains on the character's anatomical right side.
+
+previews/: portrait speech/blink GIF, walking GIF (columns down/left/right/up), portrait contact strip and enlarged sprite sheet.
+Generated with built-in image generation, then localized compositing and sprite alignment. Prompts and QA report included.
+
+
+--- cosmic_six/azathoth/README.txt ---
+Azathoth — complete character pack
+
+PORTRAITS
+Exactly seven 256x256 PNGs in portraits/:
+01 idle; 02 working/unravelling reality; 03 worried/waiting; 04 happy;
+05 devastated; 06 idle talking; 07 idle blink.
+The approved idle is copied unchanged. Talking and blinking preserve every
+pixel outside bounded local masks. Preview loops use a shared color palette.
+Cthuga uses nodule pulses and a brief flame dimming because it has no face.
+Gathanothoa uses a brief closure of its upper mouths because it has no eyes.
+
+WALKING
+128x128 transparent PNG frames ONLY. Atlas: walking/walk_4x4_128.png (512x512).
+Rows: down/front, left, right, up/back. Columns: looping phases 0,1,2,3.
+180ms per phase. Anchor (64,124). Use nearest-neighbor sampling.
+Do not trim, auto-center or independently resize frames.
+Upper core rows 0–93 are pixel-identical within each directional loop;
+lower feet/tentacles intentionally move. Floating creatures glide.
+The two axes have zero core translation. Individual frames and strips included.
+
+PREVIEWS
+portrait_animation.gif: talking/blinking loop.
+expression_preview.gif: idle and four emotional/working states.
+walking_animation.gif: all four directions side by side, down/left/right/up.
+
+Built-in image generation plus localized compositing and sprite alignment.
+Exact prompts and per-character QA included. Archives reopened and checked
+against the saved files byte for byte.
+

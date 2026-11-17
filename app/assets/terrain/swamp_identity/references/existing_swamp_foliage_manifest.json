@@ -1,0 +1,1038 @@
+{
+  "version": "2.0",
+  "biome": "poison_swamp",
+  "sprite_count": 20,
+  "size_rule": "width and height divisible by 16",
+  "geometry": "No rescaling; source artwork translated vertically to its intended attachment edge",
+  "atlas_file": "ATLAS_5x4_TRANSPARENT.png",
+  "atlas_size": [
+    720,
+    448
+  ],
+  "atlas_cell": [
+    144,
+    112
+  ],
+  "assets": [
+    {
+      "biome": "poison_swamp",
+      "name": "01_twisted_mire_tree.png",
+      "source": "poison_swamp/01_twisted_mire_tree.png",
+      "path": "sprites/01_twisted_mire_tree.png",
+      "sha256": "3fe378665812197a378581e9644761f7e31354e9459e68886ce7a9ed4f3d2b8f",
+      "original_size": [
+        128,
+        96
+      ],
+      "bbox_original": [
+        6,
+        7,
+        122,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        70,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 70,
+        "y": 95,
+        "ellipse_width": 96,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        11,
+        122,
+        96
+      ],
+      "atlas_rect": [
+        8,
+        15,
+        128,
+        96
+      ],
+      "atlas_cell": [
+        0,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "02_swamp_spore_fungi.png",
+      "source": "poison_swamp/02_swamp_spore_fungi.png",
+      "path": "sprites/02_swamp_spore_fungi.png",
+      "sha256": "58927ea7371e846a34405a493e83def6c435c697991aacc00d3f2e83490e5e59",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        33,
+        31,
+        74,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        57,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 57,
+        "y": 79,
+        "ellipse_width": 32,
+        "ellipse_height": 6,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        33,
+        35,
+        74,
+        80
+      ],
+      "atlas_rect": [
+        176,
+        31,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        144,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "03_acid_cap_mushrooms.png",
+      "source": "poison_swamp/03_acid_cap_mushrooms.png",
+      "path": "sprites/03_acid_cap_mushrooms.png",
+      "sha256": "b6a3aa15a955c2305522835c1a0a11d3c0d32785426aed8d1b9b6d2334066ba7",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        8,
+        15,
+        70,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 95,
+        "ellipse_width": 68,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        8,
+        19,
+        70,
+        96
+      ],
+      "atlas_rect": [
+        320,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        288,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "04_violet_toastools.png",
+      "source": "poison_swamp/04_violet_toastools.png",
+      "path": "sprites/04_violet_toastools.png",
+      "sha256": "793b0930a46572ea5c403847a7b973d700949f5d6d35513a0229804aae9e0b3a",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        10,
+        15,
+        70,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        39,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 39,
+        "y": 95,
+        "ellipse_width": 56,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        19,
+        70,
+        96
+      ],
+      "atlas_rect": [
+        464,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        432,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "05_carnivorous_bog_mushroom.png",
+      "source": "poison_swamp/05_carnivorous_bog_mushroom.png",
+      "path": "sprites/05_carnivorous_bog_mushroom.png",
+      "sha256": "b8090e61c08582733ce9ae12a193b09fa483a0ea3afe17ffe0dcb630b3110e36",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        6,
+        28,
+        57,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        32,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 32,
+        "y": 79,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        32,
+        57,
+        80
+      ],
+      "atlas_rect": [
+        616,
+        31,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "06_acid_briar.png",
+      "source": "poison_swamp/06_acid_briar.png",
+      "path": "sprites/06_acid_briar.png",
+      "sha256": "59a4dc48d776e4a748be886059fecfae55ff78717f05ac468120a1532faddf17",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        19,
+        34,
+        69,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        46,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 46,
+        "y": 79,
+        "ellipse_width": 50,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        19,
+        38,
+        69,
+        80
+      ],
+      "atlas_rect": [
+        32,
+        143,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "07_toxic_cattails.png",
+      "source": "poison_swamp/07_toxic_cattails.png",
+      "path": "sprites/07_toxic_cattails.png",
+      "sha256": "269a95f09b5ae51f4c99663374a1ea150a707f656db413210edd47440fbacc97",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        8,
+        24,
+        59,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        31,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 31,
+        "y": 79,
+        "ellipse_width": 48,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        8,
+        28,
+        59,
+        80
+      ],
+      "atlas_rect": [
+        184,
+        143,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        144,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "08_swamp_reeds.png",
+      "source": "poison_swamp/08_swamp_reeds.png",
+      "path": "sprites/08_swamp_reeds.png",
+      "sha256": "a6704e96f43a9016c93b492578b3f8f74f4829785abd6d44ac63a9058843a658",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        5,
+        28,
+        58,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        29,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 29,
+        "y": 79,
+        "ellipse_width": 48,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        5,
+        32,
+        58,
+        80
+      ],
+      "atlas_rect": [
+        328,
+        143,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "09_mushroom_platform.png",
+      "source": "poison_swamp/09_mushroom_platform.png",
+      "path": "sprites/09_mushroom_platform.png",
+      "sha256": "dd95533525d1059590ef091d11edb39478ad6977a28d94c0d1cd2ad80b432bac",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        7,
+        26,
+        42,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        28,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 28,
+        "y": 63,
+        "ellipse_width": 30,
+        "ellipse_height": 6,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        7,
+        29,
+        42,
+        64
+      ],
+      "atlas_rect": [
+        480,
+        159,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        432,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "10_bog_lotus.png",
+      "source": "poison_swamp/10_bog_lotus.png",
+      "path": "sprites/10_bog_lotus.png",
+      "sha256": "51d99f127515cbb6ac97b5b3823284d28455629f0a2745da3fc947c86f33ecf4",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        6,
+        25,
+        42,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        25,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 25,
+        "y": 63,
+        "ellipse_width": 38,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        28,
+        42,
+        64
+      ],
+      "atlas_rect": [
+        624,
+        159,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        576,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "11_radioactive_pod.png",
+      "source": "poison_swamp/11_radioactive_pod.png",
+      "path": "sprites/11_radioactive_pod.png",
+      "sha256": "e22bc34e09640ca2f0514daead688e078c7eafa27add61d92c4d8720be134b1a",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        11,
+        29,
+        44,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        27,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 27,
+        "y": 63,
+        "ellipse_width": 34,
+        "ellipse_height": 7,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        32,
+        44,
+        64
+      ],
+      "atlas_rect": [
+        48,
+        271,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        0,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "12_tangled_mangrove.png",
+      "source": "poison_swamp/12_tangled_mangrove.png",
+      "path": "sprites/12_tangled_mangrove.png",
+      "sha256": "cbf8b3f06d14b344706b5053c892700bb1f874a00bf42bf20f80ffdbb4242a16",
+      "original_size": [
+        48,
+        64
+      ],
+      "bbox_original": [
+        4,
+        23,
+        44,
+        61
+      ],
+      "original_bottom_padding": 3,
+      "shift_y": 3,
+      "attachment": "ground",
+      "anchor": [
+        23,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 23,
+        "y": 63,
+        "ellipse_width": 32,
+        "ellipse_height": 6,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        4,
+        26,
+        44,
+        64
+      ],
+      "atlas_rect": [
+        192,
+        271,
+        48,
+        64
+      ],
+      "atlas_cell": [
+        144,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "13_mossy_swamp_rocks.png",
+      "source": "poison_swamp/13_mossy_swamp_rocks.png",
+      "path": "sprites/13_mossy_swamp_rocks.png",
+      "sha256": "95d066e2d48fa9b0f4a4f218c4ce2ff3dd9ea2e46f96ad488fb0fbd23da204ee",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        6,
+        14,
+        59,
+        63
+      ],
+      "original_bottom_padding": 17,
+      "shift_y": 17,
+      "attachment": "ground",
+      "anchor": [
+        35,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 35,
+        "y": 79,
+        "ellipse_width": 52,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        31,
+        59,
+        80
+      ],
+      "atlas_rect": [
+        328,
+        255,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "14_bubbling_acid_pool.png",
+      "source": "poison_swamp/14_bubbling_acid_pool.png",
+      "path": "sprites/14_bubbling_acid_pool.png",
+      "sha256": "13ad3594cdf825e1a8f5eb83ceaf9dcbcb71dca3b7d2b0b4fb53308f2058d475",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        19,
+        23,
+        68,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        47,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 47,
+        "y": 79,
+        "ellipse_width": 32,
+        "ellipse_height": 6,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        19,
+        27,
+        68,
+        80
+      ],
+      "atlas_rect": [
+        464,
+        255,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        432,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "15_violet_slime_spire.png",
+      "source": "poison_swamp/15_violet_slime_spire.png",
+      "path": "sprites/15_violet_slime_spire.png",
+      "sha256": "a7b762229f260fd2dbe34252330f49bac2ce09944e9d37746786b80f84c324ff",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        15,
+        15,
+        73,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        45,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 45,
+        "y": 79,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        20,
+        73,
+        80
+      ],
+      "atlas_rect": [
+        608,
+        255,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "16_toxic_stump.png",
+      "source": "poison_swamp/16_toxic_stump.png",
+      "path": "sprites/16_toxic_stump.png",
+      "sha256": "a80873e5076d6b5fe103b486725eea30e366086bd62e8255a9348de50c858ac3",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        10,
+        15,
+        68,
+        61
+      ],
+      "original_bottom_padding": 19,
+      "shift_y": 19,
+      "attachment": "ground",
+      "anchor": [
+        39,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 39,
+        "y": 79,
+        "ellipse_width": 50,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        34,
+        68,
+        80
+      ],
+      "atlas_rect": [
+        32,
+        367,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "17_carnivorous_pitcher.png",
+      "source": "poison_swamp/17_carnivorous_pitcher.png",
+      "path": "sprites/17_carnivorous_pitcher.png",
+      "sha256": "d2628816599ce3b6ef3acb476b83fd38f2986d2bfea89b661b3cb82ebb7084f4",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        22,
+        30,
+        75,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        50,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 50,
+        "y": 95,
+        "ellipse_width": 40,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        22,
+        34,
+        75,
+        96
+      ],
+      "atlas_rect": [
+        176,
+        351,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        144,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "18_smoky_pool.png",
+      "source": "poison_swamp/18_smoky_pool.png",
+      "path": "sprites/18_smoky_pool.png",
+      "sha256": "fe99d427e3745668258dbf5217f83c482f916bfc4459294e1ad4f6373408c0f8",
+      "original_size": [
+        96,
+        80
+      ],
+      "bbox_original": [
+        12,
+        28,
+        85,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        48,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 48,
+        "y": 79,
+        "ellipse_width": 82,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        32,
+        85,
+        80
+      ],
+      "atlas_rect": [
+        312,
+        367,
+        96,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "19_toxic_spring.png",
+      "source": "poison_swamp/19_toxic_spring.png",
+      "path": "sprites/19_toxic_spring.png",
+      "sha256": "12a1bbc4d80e64364118469b546b13f96233aba0448551bd4427246f38b8e14d",
+      "original_size": [
+        80,
+        64
+      ],
+      "bbox_original": [
+        28,
+        21,
+        70,
+        60
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        50,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 50,
+        "y": 63,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        28,
+        25,
+        70,
+        64
+      ],
+      "atlas_rect": [
+        464,
+        383,
+        80,
+        64
+      ],
+      "atlas_cell": [
+        432,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "poison_swamp",
+      "name": "20_glowing_mushrooms.png",
+      "source": "poison_swamp/20_glowing_mushrooms.png",
+      "path": "sprites/20_glowing_mushrooms.png",
+      "sha256": "7763506ea609213d499a67d8cd932961363426e2a3d5ac66c618db511f82a86d",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        23,
+        37,
+        70,
+        76
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        47,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 47,
+        "y": 79,
+        "ellipse_width": 48,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        23,
+        41,
+        70,
+        80
+      ],
+      "atlas_rect": [
+        608,
+        367,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        336,
+        144,
+        112
+      ]
+    }
+  ]
+}

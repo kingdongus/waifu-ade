@@ -1,0 +1,108 @@
+{
+  "status": "file_validation_not_live_app_acceptance",
+  "biome": "clockwork_garden",
+  "assets": [
+    {
+      "path": "assets/tarnished_brass_128.png",
+      "sha256": "c697cf589dd03103c3b8f06c0fa7306db932b3ee48af24c69a186bd10d6060cc",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/verdigris_bed_128.png",
+      "sha256": "54d4ba095c20e030b4c4c7c19038862545409f2c1230c795630d89ef45e8b5b8",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/dark_iron_128.png",
+      "sha256": "d55d82ccf5b811236e566ab05399533e5ab0b944c1af65087fb93fa3e1301cef",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/mechanical_loam_128.png",
+      "sha256": "d2c876db6daef2e509ed9faffb427ef9a24b46213f64045c30281339245a2fad",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/brass_sector_edge_128.png",
+      "sha256": "0eaf924b9968b05380f86e720d3d7c511c253d8b1ba144c42791076a3e47e69f",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3689
+    },
+    {
+      "path": "assets/iron_rib_edge_128.png",
+      "sha256": "24474488bb0d28c804471512f1c6e521b5a0a789b48d8ff9dd7ccb345d2f6200",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "fractional_alpha_pixels": 3627
+    },
+    {
+      "path": "assets/verdigris_lip_128.png",
+      "sha256": "e66d5e88f2742485066835edfe53e65d082cd12cdea247d69b082f47f580953a",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3410
+    },
+    {
+      "path": "assets/rooted_mechanism_edge_128.png",
+      "sha256": "20b844df090c5f41f3ee546c8642364e4a9a52f04923767624428ce8add1762a",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3583
+    }
+  ],
+  "visual_review": "Source concept and source sheets inspected; extracted assets reviewed in contact sheets. Concept-specific interpretation is recorded in docs/CONCEPT_REVIEW.md.",
+  "limitations": [
+    "material patches are not seam-certified",
+    "generated palette is approximate",
+    "fractional edge alpha retained",
+    "no Rust renderer or navigation implementation tested"
+  ],
+  "checks_passed": [
+    "8 assets have expected dimensions and alpha class",
+    "all anchors inside canvas",
+    "all local Markdown links resolve",
+    "all JSON parses",
+    "unique asset IDs"
+  ]
+}

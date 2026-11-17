@@ -1,0 +1,3392 @@
+{
+  "schema_version": 1,
+  "roster_version": "abyssal_seafloor_revision_2",
+  "biome": "abyssal_seafloor",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#111F2D",
+    "#233B4C",
+    "#3D5964",
+    "#71868A",
+    "#A4B8AC",
+    "#46527B",
+    "#6C759B",
+    "#65AFBC",
+    "#5ED4E2",
+    "#94BFC7",
+    "#B4AB9E"
+  ],
+  "enemies": [
+    {
+      "id": "frill_eel",
+      "name": "Frill Eel",
+      "biome": "abyssal_seafloor",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_frill_eel_normal.png",
+          "size_px": [
+            71,
+            39
+          ],
+          "anchor_px": [
+            35,
+            50
+          ],
+          "crop_origin_px": [
+            3,
+            6
+          ],
+          "logical_canvas_px": [
+            77,
+            51
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            56
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "51b0d7461a721f9c12012d760c1b7d2a27a8474ac69f2ed8cede02f6cd6205b3",
+          "source_file": "art/frill_eel_normal_source.png",
+          "source_sha256": "2444892c8b6002d8ed5f29c24fc28a62f80dea680bc1fe2bba8e4a8e5a71efec",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_frill_eel_hit.png",
+          "size_px": [
+            53,
+            33
+          ],
+          "anchor_px": [
+            26,
+            49
+          ],
+          "crop_origin_px": [
+            12,
+            7
+          ],
+          "logical_canvas_px": [
+            77,
+            51
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            56
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "898d0a6dd272f3cb8108df099c229f6ce67482884835f6093ce30112612d178d",
+          "source_file": "art/frill_eel_hit_source.png",
+          "source_sha256": "375ee313afb569140582836aa6258d05f6c99a08d25cf4253906ee7429e99c53",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        38,
+        56
+      ],
+      "source_to_logical_scale": 0.05012531328320802,
+      "facing": "oblique",
+      "family": "fish",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -35,
+        -50,
+        36,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -58
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -21
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          18,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "blind_amphipod",
+      "name": "Blind Amphipod",
+      "biome": "abyssal_seafloor",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_blind_amphipod_normal.png",
+          "size_px": [
+            78,
+            44
+          ],
+          "anchor_px": [
+            18,
+            43
+          ],
+          "crop_origin_px": [
+            2,
+            6
+          ],
+          "logical_canvas_px": [
+            83,
+            55
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            20,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0abb8ffc772384ac8d8b8ff0ada3a65a7d3031132d2fdfab71ee75fbd37c86d3",
+          "source_file": "art/blind_amphipod_normal_source.png",
+          "source_sha256": "695071825a370ad371c08f49f1d269335be628051f2fc83de095af200ec75268",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_blind_amphipod_hit.png",
+          "size_px": [
+            75,
+            40
+          ],
+          "anchor_px": [
+            16,
+            39
+          ],
+          "crop_origin_px": [
+            4,
+            9
+          ],
+          "logical_canvas_px": [
+            83,
+            55
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            20,
+            48
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "23af99bbe73ddd1fdd191d92b59456557fd63e2bfc051f4339d82ec6d1eaea85",
+          "source_file": "art/blind_amphipod_hit_source.png",
+          "source_sha256": "a02e37d8802e4fc2ea3d142cd73364eca2e93cbaa66c0daf091aaf8571bfa8e7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        20,
+        49
+      ],
+      "source_to_logical_scale": 0.054187192118226604,
+      "facing": "oblique",
+      "family": "crustaceans",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -18,
+        -43,
+        60,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          20,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "glass_angel",
+      "name": "Glass Angel",
+      "biome": "abyssal_seafloor",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_glass_angel_normal.png",
+          "size_px": [
+            54,
+            47
+          ],
+          "anchor_px": [
+            27,
+            58
+          ],
+          "crop_origin_px": [
+            3,
+            6
+          ],
+          "logical_canvas_px": [
+            63,
+            58
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            30,
+            64
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "efd1a2070810c16ff6951e019e3109fb12f9d73dab8de287272a6682f2ec90f7",
+          "source_file": "art/glass_angel_normal_source.png",
+          "source_sha256": "491fc0fd8142e5bab07f9affc2252b689b8b1028c38a8d1e3b8d573617deae2d",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_glass_angel_hit.png",
+          "size_px": [
+            38,
+            38
+          ],
+          "anchor_px": [
+            19,
+            58
+          ],
+          "crop_origin_px": [
+            11,
+            6
+          ],
+          "logical_canvas_px": [
+            63,
+            58
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            30,
+            64
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "274fae0a2636c21111a7f60c33c23107f29660376f804c544048bdb9fb9b91a3",
+          "source_file": "art/glass_angel_hit_source.png",
+          "source_sha256": "4b3a7e1faf65023fc8ff3ca8342cf6ad54cdd7f42a67d98765a7c883e138291f",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        30,
+        64
+      ],
+      "source_to_logical_scale": 0.04838709677419355,
+      "facing": "oblique",
+      "family": "glass",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -58,
+        27,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -66
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          14,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "creeping_polyp",
+      "name": "Creeping Polyp",
+      "biome": "abyssal_seafloor",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_creeping_polyp_normal.png",
+          "size_px": [
+            63,
+            48
+          ],
+          "anchor_px": [
+            27,
+            47
+          ],
+          "crop_origin_px": [
+            2,
+            3
+          ],
+          "logical_canvas_px": [
+            66,
+            53
+          ],
+          "source_canvas_px": [
+            1402,
+            1122
+          ],
+          "ground_in_logical_canvas_px": [
+            29,
+            50
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7e55602a81b87a4433d4d18d367acd58c96b958b7bc4c38ee1a24232ff67c3c5",
+          "source_file": "art/creeping_polyp_normal_source.png",
+          "source_sha256": "c6357fca80d9dae6e9810d6d83b6b0f06d9ae68fab21a5b3246aad3bb8717d0c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_creeping_polyp_hit.png",
+          "size_px": [
+            63,
+            43
+          ],
+          "anchor_px": [
+            27,
+            42
+          ],
+          "crop_origin_px": [
+            2,
+            8
+          ],
+          "logical_canvas_px": [
+            66,
+            53
+          ],
+          "source_canvas_px": [
+            1402,
+            1122
+          ],
+          "ground_in_logical_canvas_px": [
+            29,
+            50
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a6dfbd5f47d654d4dbf6dbf7006eda5823df502b783832feca2c9ee82edc1079",
+          "source_file": "art/creeping_polyp_hit_source.png",
+          "source_sha256": "61cd63940d306eff07abd92e9fbad114241bd45d1018d628ffb136a874cb96ca",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        29,
+        50
+      ],
+      "source_to_logical_scale": 0.04743083003952569,
+      "facing": "oblique",
+      "family": "colonies",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -47,
+        36,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -55
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          16,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "hook_star",
+      "name": "Hook Star",
+      "biome": "abyssal_seafloor",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_hook_star_normal.png",
+          "size_px": [
+            56,
+            39
+          ],
+          "anchor_px": [
+            22,
+            38
+          ],
+          "crop_origin_px": [
+            5,
+            2
+          ],
+          "logical_canvas_px": [
+            65,
+            43
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            27,
+            40
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a95799d73bac675af3a1f7ac54d022debf01ff1a51dbd89089de214eeb8f0918",
+          "source_file": "art/hook_star_normal_source.png",
+          "source_sha256": "5fc0f8dab4d3452f2c54da79a1ce4e5d39d96006c2eccea62714801c262a3d23",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_hook_star_hit.png",
+          "size_px": [
+            56,
+            36
+          ],
+          "anchor_px": [
+            22,
+            35
+          ],
+          "crop_origin_px": [
+            5,
+            5
+          ],
+          "logical_canvas_px": [
+            65,
+            43
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            27,
+            40
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e463641b5e5e459954b55335476e0b951a39944c5919f229c5b77b4620b1b027",
+          "source_file": "art/hook_star_hit_source.png",
+          "source_sha256": "5a062b7bdf63ffa4097f0c3cc32437944fc23b0a248a9c5c2d3946360c8d1797",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        27,
+        40
+      ],
+      "source_to_logical_scale": 0.04206098843322818,
+      "facing": "oblique",
+      "family": "stars",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -22,
+        -38,
+        34,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -46
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -21
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          15,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "pale_seal",
+      "name": "Pale Seal",
+      "biome": "abyssal_seafloor",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_pale_seal_normal.png",
+          "size_px": [
+            129,
+            56
+          ],
+          "anchor_px": [
+            64,
+            67
+          ],
+          "crop_origin_px": [
+            5,
+            7
+          ],
+          "logical_canvas_px": [
+            137,
+            69
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            69,
+            74
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bee6422af1229509d3594b110d1c7fd4a4020f19a8a720179fe0c0966767f7fa",
+          "source_file": "art/pale_seal_normal_source.png",
+          "source_sha256": "fe15a854286942770bf65aa6eab7874d57622a8b7a8f06421bca31f4cb907881",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_pale_seal_hit.png",
+          "size_px": [
+            97,
+            49
+          ],
+          "anchor_px": [
+            58,
+            65
+          ],
+          "crop_origin_px": [
+            11,
+            9
+          ],
+          "logical_canvas_px": [
+            137,
+            69
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            69,
+            74
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a3b30e38c20faf912b64f81db61a2cebade0b9cbc8186e00e45e46ad6ec59c3a",
+          "source_file": "art/pale_seal_hit_source.png",
+          "source_sha256": "7c92c3d1c146752fd84e0a37ad173630b4d0a9dbd4c7f6712c1a4188e1e84bbc",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        69,
+        74
+      ],
+      "source_to_logical_scale": 0.07734806629834254,
+      "facing": "oblique",
+      "family": "mammals",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -64,
+        -67,
+        65,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -31
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          34,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "lantern_jaw",
+      "name": "Lantern Jaw",
+      "biome": "abyssal_seafloor",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_lantern_jaw_normal.png",
+          "size_px": [
+            134,
+            80
+          ],
+          "anchor_px": [
+            67,
+            91
+          ],
+          "crop_origin_px": [
+            5,
+            9
+          ],
+          "logical_canvas_px": [
+            144,
+            96
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            72,
+            100
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "54dc61ab0c76d5223e316cdaf986436ae1d567e154a74d5dfae6fd3a4f459144",
+          "source_file": "art/lantern_jaw_normal_source.png",
+          "source_sha256": "9c51f1d9c55ecbd29d10f5c03960557a457bdddb72ec5070011f25689f14a8ad",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_lantern_jaw_hit.png",
+          "size_px": [
+            117,
+            68
+          ],
+          "anchor_px": [
+            60,
+            87
+          ],
+          "crop_origin_px": [
+            12,
+            13
+          ],
+          "logical_canvas_px": [
+            144,
+            96
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            72,
+            100
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "39b9fb745035b1a566ecf2bd860085e10bd1a98111e07ea74d9c02080750ece4",
+          "source_file": "art/lantern_jaw_hit_source.png",
+          "source_sha256": "699edc82f17c8787b1950fd647011f55abef732a89bd447a7e2786d4e0c6e9e1",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        72,
+        100
+      ],
+      "source_to_logical_scale": 0.0935672514619883,
+      "facing": "oblique",
+      "family": "fish",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -67,
+        -91,
+        67,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -99
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -44
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          35,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "stilt_shrimp",
+      "name": "Stilt Shrimp",
+      "biome": "abyssal_seafloor",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_stilt_shrimp_normal.png",
+          "size_px": [
+            141,
+            88
+          ],
+          "anchor_px": [
+            52,
+            87
+          ],
+          "crop_origin_px": [
+            6,
+            9
+          ],
+          "logical_canvas_px": [
+            153,
+            102
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            58,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "76a9c779d8ec170774a4c77b9e36846351d020f5d0c311fa9aa09ac7380095dd",
+          "source_file": "art/stilt_shrimp_normal_source.png",
+          "source_sha256": "e8af938e42e38dd8d3995b5cb797dc14697782b2ec18409473241ca80cd16835",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_stilt_shrimp_hit.png",
+          "size_px": [
+            140,
+            83
+          ],
+          "anchor_px": [
+            52,
+            82
+          ],
+          "crop_origin_px": [
+            6,
+            14
+          ],
+          "logical_canvas_px": [
+            153,
+            102
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            58,
+            96
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5b6a4b0ca692ea99950f6b2fc539de8882a772241a7095f257096313e7777bf3",
+          "source_file": "art/stilt_shrimp_hit_source.png",
+          "source_sha256": "e3bd0de0a71fb6131bdda3c037e610d3bb7b18c5c0f449cbb5cfb0eead5c14e7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        58,
+        96
+      ],
+      "source_to_logical_scale": 0.09977324263038549,
+      "facing": "oblique",
+      "family": "crustaceans",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -52,
+        -87,
+        89,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          37,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "veil_swimmer",
+      "name": "Veil Swimmer",
+      "biome": "abyssal_seafloor",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_veil_swimmer_normal.png",
+          "size_px": [
+            122,
+            88
+          ],
+          "anchor_px": [
+            60,
+            99
+          ],
+          "crop_origin_px": [
+            6,
+            1
+          ],
+          "logical_canvas_px": [
+            134,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            66,
+            100
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "13df2fad41feb2190912fe37c022fe922b35b78d97f5f3503329a151d6c0c9c6",
+          "source_file": "art/veil_swimmer_normal_source.png",
+          "source_sha256": "c136443f36d23bd75f279ba78fb74a031dadd5b7d9d1d1593e9812f4c8070af3",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_veil_swimmer_hit.png",
+          "size_px": [
+            105,
+            71
+          ],
+          "anchor_px": [
+            56,
+            92
+          ],
+          "crop_origin_px": [
+            10,
+            8
+          ],
+          "logical_canvas_px": [
+            134,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            66,
+            100
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f5c43bbd0eb06863d5b1c36d73e70ffa492bea76b77cda758cc860fe9368bcb0",
+          "source_file": "art/veil_swimmer_hit_source.png",
+          "source_sha256": "01056aead166c992f37bcf6423245ab68909282f41ce824ad46e6a51ad4224ec",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        66,
+        100
+      ],
+      "source_to_logical_scale": 0.0874751491053678,
+      "facing": "oblique",
+      "family": "glass",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -60,
+        -99,
+        62,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -107
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          32,
+          12
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "sister_polyps",
+      "name": "Sister Polyps",
+      "biome": "abyssal_seafloor",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_sister_polyps_normal.png",
+          "size_px": [
+            129,
+            80
+          ],
+          "anchor_px": [
+            29,
+            79
+          ],
+          "crop_origin_px": [
+            3,
+            6
+          ],
+          "logical_canvas_px": [
+            135,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            85
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "925dad8d4f2a988f038336de43751b5b398f808d8d9e54a6525f2419141b8e44",
+          "source_file": "art/sister_polyps_normal_source.png",
+          "source_sha256": "1a9572e93b80991b317bca787b93f4c6a8a2d8ca03e5deb3d89e33e9a40d6523",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_sister_polyps_hit.png",
+          "size_px": [
+            129,
+            72
+          ],
+          "anchor_px": [
+            29,
+            71
+          ],
+          "crop_origin_px": [
+            3,
+            14
+          ],
+          "logical_canvas_px": [
+            135,
+            90
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            85
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "81ae72df14413762a2e18ca789f069b79d87d19681ed286428c9d98a3bd044e6",
+          "source_file": "art/sister_polyps_hit_source.png",
+          "source_sha256": "aeea5650118534941da1e4c21fdeb42e36bbc57111d429fcb6d18990279b0192",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        32,
+        85
+      ],
+      "source_to_logical_scale": 0.08820286659316427,
+      "facing": "oblique",
+      "family": "colonies",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -29,
+        -79,
+        100,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -87
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -44
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          34,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "basket_crawler",
+      "name": "Basket Crawler",
+      "biome": "abyssal_seafloor",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_basket_crawler_normal.png",
+          "size_px": [
+            131,
+            88
+          ],
+          "anchor_px": [
+            50,
+            87
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            140,
+            93
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            90
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2037ae244a015cadb3a4732df568d7f307fbb3f254ddb1246de7ba7fb1b8e1d3",
+          "source_file": "art/basket_crawler_normal_source.png",
+          "source_sha256": "d66609b589b8ca393dc4601aed2a9474900a843632f82c9a1f8bb35011e1fff7",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_basket_crawler_hit.png",
+          "size_px": [
+            131,
+            88
+          ],
+          "anchor_px": [
+            50,
+            87
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            140,
+            93
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            90
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3138ec4eca0ff93c3e047fc4969614fc90343e117049e7ec5c587c0a07b0290b",
+          "source_file": "art/basket_crawler_hit_source.png",
+          "source_sha256": "7e81e592b1fad85ba4b62e6efe6df25dfc98d19126c8b0aded58a8dd6c2f602d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        54,
+        90
+      ],
+      "source_to_logical_scale": 0.09109730848861283,
+      "facing": "oblique",
+      "family": "stars",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -50,
+        -87,
+        81,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          34,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "trench_hound",
+      "name": "Trench Hound",
+      "biome": "abyssal_seafloor",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_trench_hound_normal.png",
+          "size_px": [
+            150,
+            96
+          ],
+          "anchor_px": [
+            75,
+            107
+          ],
+          "crop_origin_px": [
+            7,
+            6
+          ],
+          "logical_canvas_px": [
+            160,
+            107
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            82,
+            113
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a378b2c49b74ed5b3ea1119ba32f8ad56cd7a66a1a2e43792e9361868aad248e",
+          "source_file": "art/trench_hound_normal_source.png",
+          "source_sha256": "44b9e082e3bc66f41b19d36279af97700bcd6198f56f89250e5fab6851e08474",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_trench_hound_hit.png",
+          "size_px": [
+            123,
+            83
+          ],
+          "anchor_px": [
+            61,
+            110
+          ],
+          "crop_origin_px": [
+            21,
+            3
+          ],
+          "logical_canvas_px": [
+            160,
+            107
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            82,
+            113
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ab0bc25ff30a70d131a09b2b5f745000c89f26fe3e02566647fd6ef024df8dec",
+          "source_file": "art/trench_hound_hit_source.png",
+          "source_sha256": "cd1e377026d8e1836ad62332ce39e80ba049b5e20b1dca1bea43e71fa44490ca",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        82,
+        113
+      ],
+      "source_to_logical_scale": 0.10412147505422993,
+      "facing": "oblique",
+      "family": "mammals",
+      "presentation": "floating",
+      "hover_clearance_px": 12,
+      "stable_visual_bounds_from_ground_px": [
+        -75,
+        -110,
+        75,
+        -11
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -118
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          39,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "hinge_gulper",
+      "name": "Hinge Gulper",
+      "biome": "abyssal_seafloor",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_hinge_gulper_normal.png",
+          "size_px": [
+            193,
+            129
+          ],
+          "anchor_px": [
+            96,
+            145
+          ],
+          "crop_origin_px": [
+            8,
+            6
+          ],
+          "logical_canvas_px": [
+            210,
+            140
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            104,
+            151
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0a08d44a51021f87e4a07d5ab8f6effe19a22fed7bc08179b7fd5a96dc2a7ada",
+          "source_file": "art/hinge_gulper_normal_source.png",
+          "source_sha256": "0ea513c8bcb21d52659ac4c8b4efcfe43d68101b69ce013a7fbdc295b33f242d",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_hinge_gulper_hit.png",
+          "size_px": [
+            160,
+            115
+          ],
+          "anchor_px": [
+            79,
+            140
+          ],
+          "crop_origin_px": [
+            25,
+            11
+          ],
+          "logical_canvas_px": [
+            210,
+            140
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            104,
+            151
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cd63cbf9943ae666d22f9f130bf520fce59d88b1c06bd2821233c0a49e6c237f",
+          "source_file": "art/hinge_gulper_hit_source.png",
+          "source_sha256": "8639b74e8a7f11bfb98d9dd5bb31422471209763f5cd3ab3daa517b0dd3b2183",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        104,
+        151
+      ],
+      "source_to_logical_scale": 0.13646055437100213,
+      "facing": "oblique",
+      "family": "fish",
+      "presentation": "floating",
+      "hover_clearance_px": 17,
+      "stable_visual_bounds_from_ground_px": [
+        -96,
+        -145,
+        97,
+        -16
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -153
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -71
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          50,
+          19
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "spindle_crab",
+      "name": "Spindle Crab",
+      "biome": "abyssal_seafloor",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_spindle_crab_normal.png",
+          "size_px": [
+            225,
+            144
+          ],
+          "anchor_px": [
+            148,
+            143
+          ],
+          "crop_origin_px": [
+            4,
+            7
+          ],
+          "logical_canvas_px": [
+            234,
+            156
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            150
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0f2cbdee3c917b347d9113128fc2d3586acb425fda4255f9938ca970ebdf287a",
+          "source_file": "art/spindle_crab_normal_source.png",
+          "source_sha256": "1895a89352215aba5c49a56e4648c324ed83893a4596412ac32cc6c2618a20f5",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_spindle_crab_hit.png",
+          "size_px": [
+            225,
+            129
+          ],
+          "anchor_px": [
+            148,
+            128
+          ],
+          "crop_origin_px": [
+            4,
+            22
+          ],
+          "logical_canvas_px": [
+            234,
+            156
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            150
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b1aba197ad335a307c3cae674323af91a6e5f6a92411f8b82978cb1bfb9b76c6",
+          "source_file": "art/spindle_crab_hit_source.png",
+          "source_sha256": "41d284b1192704bc6a592442458f3f4bfb70d9087abf0fce9abe8b663a0533f9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        152,
+        150
+      ],
+      "source_to_logical_scale": 0.15205913410770855,
+      "facing": "oblique",
+      "family": "crustaceans",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -148,
+        -143,
+        77,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          58,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "choir_angel",
+      "name": "Choir Angel",
+      "biome": "abyssal_seafloor",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_choir_angel_normal.png",
+          "size_px": [
+            199,
+            135
+          ],
+          "anchor_px": [
+            99,
+            152
+          ],
+          "crop_origin_px": [
+            9,
+            5
+          ],
+          "logical_canvas_px": [
+            218,
+            145
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            108,
+            157
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8e46d979a9410d8ed74ad4c663efa8a275b7426f1c1d4d2e4848704ddbf46211",
+          "source_file": "art/choir_angel_normal_source.png",
+          "source_sha256": "1ab18bb4ca8d39b16b9a2418851d5bfe484e179185642e658cfa48152f9ad065",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_choir_angel_hit.png",
+          "size_px": [
+            135,
+            129
+          ],
+          "anchor_px": [
+            76,
+            152
+          ],
+          "crop_origin_px": [
+            32,
+            5
+          ],
+          "logical_canvas_px": [
+            218,
+            145
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            108,
+            157
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6759d02fa5256e933d85ee298778b232cca868f087a9b906404d0c0b877fee23",
+          "source_file": "art/choir_angel_hit_source.png",
+          "source_sha256": "a593d2674c8648d21a6357c2efa32a259a1989ec449df836dc26f5527d2f6a1e",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        108,
+        157
+      ],
+      "source_to_logical_scale": 0.1419624217118998,
+      "facing": "oblique",
+      "family": "glass",
+      "presentation": "floating",
+      "hover_clearance_px": 18,
+      "stable_visual_bounds_from_ground_px": [
+        -99,
+        -152,
+        100,
+        -17
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -160
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -74
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          52,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "walking_anemone",
+      "name": "Walking Anemone",
+      "biome": "abyssal_seafloor",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_walking_anemone_normal.png",
+          "size_px": [
+            191,
+            127
+          ],
+          "anchor_px": [
+            62,
+            126
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            199,
+            132
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            66,
+            129
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9f52beb5bc1c454dac5ab52b2181834c429324ecefe836a3cb38bdad60417fa6",
+          "source_file": "art/walking_anemone_normal_source.png",
+          "source_sha256": "db9a35ffb363bfde499bd2a69ac3073ccf174f9058b1011161cc1e8b2beb2dbc",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_walking_anemone_hit.png",
+          "size_px": [
+            191,
+            111
+          ],
+          "anchor_px": [
+            62,
+            110
+          ],
+          "crop_origin_px": [
+            4,
+            18
+          ],
+          "logical_canvas_px": [
+            199,
+            132
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            66,
+            128
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "53eae0e2ad5e467335b1114c17fd267ecc26de6915f65c20080fbf221ea06b62",
+          "source_file": "art/walking_anemone_hit_source.png",
+          "source_sha256": "e3bdeaa90ddda18454faba23d84c2b28dcac5a9b8ea54c555503021950e2cb62",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        66,
+        129
+      ],
+      "source_to_logical_scale": 0.1292929292929293,
+      "facing": "oblique",
+      "family": "colonies",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -62,
+        -126,
+        129,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -134
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -70
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          50,
+          19
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "crown_basket",
+      "name": "Crown Basket",
+      "biome": "abyssal_seafloor",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_crown_basket_normal.png",
+          "size_px": [
+            184,
+            136
+          ],
+          "anchor_px": [
+            106,
+            135
+          ],
+          "crop_origin_px": [
+            7,
+            6
+          ],
+          "logical_canvas_px": [
+            197,
+            148
+          ],
+          "source_canvas_px": [
+            1448,
+            1086
+          ],
+          "ground_in_logical_canvas_px": [
+            113,
+            141
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9ea125310410440a17a7ea263163c3b2c9ded3662cdc622bb2a4e05c65b2844a",
+          "source_file": "art/crown_basket_normal_source.png",
+          "source_sha256": "4bbd50af1a156337ae87ab8d48c65744362964de65cd2792d2efb91695942230",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_crown_basket_hit.png",
+          "size_px": [
+            184,
+            124
+          ],
+          "anchor_px": [
+            106,
+            123
+          ],
+          "crop_origin_px": [
+            7,
+            19
+          ],
+          "logical_canvas_px": [
+            197,
+            148
+          ],
+          "source_canvas_px": [
+            1448,
+            1086
+          ],
+          "ground_in_logical_canvas_px": [
+            113,
+            142
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "78aa94b77de482038f76c3fcb6f1db89bc7114a2e262317b7c15a1d96a6460b1",
+          "source_file": "art/crown_basket_hit_source.png",
+          "source_sha256": "03a83d5ab3618effd7351771b49168481d7c59397782bdcf18f0fb2f89307d7d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        113,
+        141
+      ],
+      "source_to_logical_scale": 0.13586413586413587,
+      "facing": "oblique",
+      "family": "stars",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -106,
+        -135,
+        78,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -143
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          48,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "blind_narwhal",
+      "name": "Blind Narwhal",
+      "biome": "abyssal_seafloor",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_blind_narwhal_normal.png",
+          "size_px": [
+            198,
+            127
+          ],
+          "anchor_px": [
+            99,
+            143
+          ],
+          "crop_origin_px": [
+            5,
+            6
+          ],
+          "logical_canvas_px": [
+            207,
+            138
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            104,
+            149
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cf3f251bf42100bdecbcacb26a1bc7e026a32ab704b9ae73d6a7c3cb951fe1d2",
+          "source_file": "art/blind_narwhal_normal_source.png",
+          "source_sha256": "6733cf0e67770b57d86eba2ac3ae9e98c57f59fd89ba969696a006be2bc533bf",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_blind_narwhal_hit.png",
+          "size_px": [
+            161,
+            100
+          ],
+          "anchor_px": [
+            88,
+            136
+          ],
+          "crop_origin_px": [
+            16,
+            13
+          ],
+          "logical_canvas_px": [
+            207,
+            138
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            104,
+            149
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f4408b139a7ef3f216c61f8d3713ad3e31d4b8f73ce077b6d0618706ccd15b02",
+          "source_file": "art/blind_narwhal_hit_source.png",
+          "source_sha256": "3b7f54954972c96dccf929a6b227210b08c1f8a6d489a9d5fbbb97150e6cccb9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        104,
+        149
+      ],
+      "source_to_logical_scale": 0.1350210970464135,
+      "facing": "oblique",
+      "family": "mammals",
+      "presentation": "floating",
+      "hover_clearance_px": 17,
+      "stable_visual_bounds_from_ground_px": [
+        -99,
+        -143,
+        99,
+        -16
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -70
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          51,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "blackwater_serpent",
+      "name": "Blackwater Serpent",
+      "biome": "abyssal_seafloor",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_blackwater_serpent_normal.png",
+          "size_px": [
+            283,
+            192
+          ],
+          "anchor_px": [
+            141,
+            216
+          ],
+          "crop_origin_px": [
+            6,
+            3
+          ],
+          "logical_canvas_px": [
+            296,
+            198
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            147,
+            219
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "22f43bc208aefd29a81fd145965938947464df6555230a2e43c0e32317f5b93d",
+          "source_file": "art/blackwater_serpent_normal_source.png",
+          "source_sha256": "4fad4c77d58767b2934de8e118811b21822840b67dff075921b4efb82c65c09a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_blackwater_serpent_hit.png",
+          "size_px": [
+            203,
+            169
+          ],
+          "anchor_px": [
+            100,
+            212
+          ],
+          "crop_origin_px": [
+            47,
+            7
+          ],
+          "logical_canvas_px": [
+            296,
+            198
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            147,
+            219
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6deba3b561d56e4bbf6763c12082cb40b65eb1750568278561244a3f4f61e63c",
+          "source_file": "art/blackwater_serpent_hit_source.png",
+          "source_sha256": "473c889b70019bed03cc5529d3f513aa71b5e3b0942e13e4a241447abfe5fcd9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        147,
+        219
+      ],
+      "source_to_logical_scale": 0.192964824120603,
+      "facing": "oblique",
+      "family": "fish",
+      "presentation": "floating",
+      "hover_clearance_px": 25,
+      "stable_visual_bounds_from_ground_px": [
+        -141,
+        -216,
+        142,
+        -24
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -224
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          74,
+          28
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mantle_lobster",
+      "name": "Mantle Lobster",
+      "biome": "abyssal_seafloor",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_mantle_lobster_normal.png",
+          "size_px": [
+            333,
+            184
+          ],
+          "anchor_px": [
+            95,
+            183
+          ],
+          "crop_origin_px": [
+            6,
+            26
+          ],
+          "logical_canvas_px": [
+            342,
+            228
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            101,
+            209
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0e160173dab6102b13eb44b419ce99ff1c0e901876df5e114a6751e31162871c",
+          "source_file": "art/mantle_lobster_normal_source.png",
+          "source_sha256": "514234492b5c321b716ae637a9529994c2c8ff5f4092c0a3c67b39bedaaaa6a0",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t4_mantle_lobster_hit.png",
+          "size_px": [
+            330,
+            169
+          ],
+          "anchor_px": [
+            92,
+            168
+          ],
+          "crop_origin_px": [
+            9,
+            41
+          ],
+          "logical_canvas_px": [
+            342,
+            228
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            101,
+            209
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7820ad7cd90f46eb55dac24e4b6ebc7314b2eeea777730f05b0e15899a7aa73d",
+          "source_file": "art/mantle_lobster_hit_source.png",
+          "source_sha256": "15c766187f4a3b63c7bd1f195c4d77fb8021722ec5b541838f4a974bb75bc039",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        101,
+        209
+      ],
+      "source_to_logical_scale": 0.22249093107617895,
+      "facing": "oblique",
+      "family": "crustaceans",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -95,
+        -183,
+        238,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -191
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -101
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          87,
+          33
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "lantern_siphonophore",
+      "name": "Lantern Siphonophore",
+      "biome": "abyssal_seafloor",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_lantern_siphonophore_normal.png",
+          "size_px": [
+            306,
+            200
+          ],
+          "anchor_px": [
+            152,
+            225
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            314,
+            209
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            156,
+            229
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0b90f4cff8f03efda2d9a80104226cdbe703789634ab24fce47dcf72845b873c",
+          "source_file": "art/lantern_siphonophore_normal_source.png",
+          "source_sha256": "76dacfdba16f0ff984af3d778251068c88a380f70d29a9689642f23e636b20a7",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t4_lantern_siphonophore_hit.png",
+          "size_px": [
+            244,
+            189
+          ],
+          "anchor_px": [
+            130,
+            221
+          ],
+          "crop_origin_px": [
+            26,
+            8
+          ],
+          "logical_canvas_px": [
+            314,
+            209
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            156,
+            229
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5c1804fbaa597ecb1b38a12f03b9572372c60ee79667a7a60b853cb4282c8fab",
+          "source_file": "art/lantern_siphonophore_hit_source.png",
+          "source_sha256": "c557e7f794be3d3b5fc70c2efbdaab00eb9078a4c4d19233a32aaffd239667e9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        156,
+        229
+      ],
+      "source_to_logical_scale": 0.20429009193054137,
+      "facing": "oblique",
+      "family": "glass",
+      "presentation": "floating",
+      "hover_clearance_px": 26,
+      "stable_visual_bounds_from_ground_px": [
+        -152,
+        -225,
+        154,
+        -25
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -233
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          80,
+          31
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "congregation",
+      "name": "Congregation",
+      "biome": "abyssal_seafloor",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_congregation_normal.png",
+          "size_px": [
+            287,
+            192
+          ],
+          "anchor_px": [
+            111,
+            191
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            295,
+            196
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            114,
+            193
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "00a97757eec218611dbb1f0d0cd9e18bd764db1f1d1a0b9c4a9d248977068493",
+          "source_file": "art/congregation_normal_source.png",
+          "source_sha256": "6fde2339441f38c50e562183730dc76733f133b575e160142a2659f853876a84",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_congregation_hit.png",
+          "size_px": [
+            287,
+            170
+          ],
+          "anchor_px": [
+            111,
+            169
+          ],
+          "crop_origin_px": [
+            3,
+            23
+          ],
+          "logical_canvas_px": [
+            295,
+            196
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            114,
+            192
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7b6b4d5c7f68d3933ad46843f3ddaf39c7ef4edc8ade6c15f3dfb11652c36042",
+          "source_file": "art/congregation_hit_source.png",
+          "source_sha256": "697b0964db440b224402459bb347a33e39867d5a4d4801122a3da43f702ece25",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        114,
+        193
+      ],
+      "source_to_logical_scale": 0.1918081918081918,
+      "facing": "oblique",
+      "family": "colonies",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -111,
+        -191,
+        176,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -199
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          75,
+          29
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "pale_harvester",
+      "name": "Pale Harvester",
+      "biome": "abyssal_seafloor",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_pale_harvester_normal.png",
+          "size_px": [
+            309,
+            208
+          ],
+          "anchor_px": [
+            164,
+            207
+          ],
+          "crop_origin_px": [
+            8,
+            4
+          ],
+          "logical_canvas_px": [
+            325,
+            216
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            172,
+            211
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1fc9cec27544124aaf251cd906414e8aae844732e22724fe5097f45ac81721f3",
+          "source_file": "art/pale_harvester_normal_source.png",
+          "source_sha256": "293c1b6e433c23322de248d2c421f07eb410dda105243d0f354e18ce2525132a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_pale_harvester_hit.png",
+          "size_px": [
+            309,
+            180
+          ],
+          "anchor_px": [
+            164,
+            179
+          ],
+          "crop_origin_px": [
+            8,
+            31
+          ],
+          "logical_canvas_px": [
+            325,
+            216
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            172,
+            210
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8f387efbebd880e6e16edce7b12152a8b6aa642c0fa2dd081596c07eb2eb7643",
+          "source_file": "art/pale_harvester_hit_source.png",
+          "source_sha256": "0929af102263bf4a2664ea1950d63cd2e6444bd5305b90768ccee58a71320e8d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        172,
+        211
+      ],
+      "source_to_logical_scale": 0.21138211382113822,
+      "facing": "oblique",
+      "family": "stars",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -164,
+        -207,
+        145,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -215
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -114
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          80,
+          31
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "bell_seal",
+      "name": "Bell Seal",
+      "biome": "abyssal_seafloor",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_bell_seal_normal.png",
+          "size_px": [
+            296,
+            192
+          ],
+          "anchor_px": [
+            148,
+            216
+          ],
+          "crop_origin_px": [
+            4,
+            5
+          ],
+          "logical_canvas_px": [
+            303,
+            202
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            221
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f3435b8b9aac9867e41909dd67dcf2abd7e11580f8f7a9ed2a97499a2431ebec",
+          "source_file": "art/bell_seal_normal_source.png",
+          "source_sha256": "e5ac9edaa00ca36230d2a3ff27f21204c7c7ea94056efb8af6951e97d804a7a4",
+          "removed_isolated_pixels": 5
+        },
+        "hit": {
+          "path": "assets/t4_bell_seal_hit.png",
+          "size_px": [
+            239,
+            174
+          ],
+          "anchor_px": [
+            127,
+            212
+          ],
+          "crop_origin_px": [
+            25,
+            9
+          ],
+          "logical_canvas_px": [
+            303,
+            202
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            152,
+            221
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b65e7f14a95cc531b40d6057323a30fab04c3e2183786883d2768bcca6ef6466",
+          "source_file": "art/bell_seal_hit_source.png",
+          "source_sha256": "a05b3d1e637be8028ea99c0a5745306ee7b0cc72f6a99e7c1cc2791954d2a842",
+          "removed_isolated_pixels": 2
+        }
+      },
+      "reference_ground_px": [
+        152,
+        221
+      ],
+      "source_to_logical_scale": 0.1971252566735113,
+      "facing": "oblique",
+      "family": "mammals",
+      "presentation": "floating",
+      "hover_clearance_px": 25,
+      "stable_visual_bounds_from_ground_px": [
+        -148,
+        -216,
+        148,
+        -24
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -224
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          77,
+          30
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "trench_maw",
+      "name": "Trench Maw",
+      "biome": "abyssal_seafloor",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_trench_maw_normal.png",
+          "size_px": [
+            594,
+            286
+          ],
+          "anchor_px": [
+            296,
+            322
+          ],
+          "crop_origin_px": [
+            14,
+            11
+          ],
+          "logical_canvas_px": [
+            616,
+            308
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            310,
+            333
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "97a11ce4fd797fcf804b7dc75cfae4f2da1c929a6e8a80a4838ee440ef9ced88",
+          "source_file": "art/trench_maw_normal_source.png",
+          "source_sha256": "1d3a6dd3d28f5e2407295d254908c39a3776a1bcce5f27efe239099ffea2312b",
+          "removed_isolated_pixels": 4
+        },
+        "hit": {
+          "path": "assets/t5_trench_maw_hit.png",
+          "size_px": [
+            483,
+            281
+          ],
+          "anchor_px": [
+            244,
+            322
+          ],
+          "crop_origin_px": [
+            66,
+            11
+          ],
+          "logical_canvas_px": [
+            616,
+            308
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            310,
+            333
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cacbb26b374240ef6d861c9e3f45dd0485035529c713a36343f437e2b53b15a5",
+          "source_file": "art/trench_maw_hit_source.png",
+          "source_sha256": "04cf65ee12e5ee6f49d6669b6bfadaf6a7cbae0742c88493b8a9bd9da327a286",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        310,
+        333
+      ],
+      "source_to_logical_scale": 0.3474065138721351,
+      "facing": "oblique",
+      "family": "fish",
+      "presentation": "floating",
+      "hover_clearance_px": 37,
+      "stable_visual_bounds_from_ground_px": [
+        -296,
+        -322,
+        298,
+        -36
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -330
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -157
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          154,
+          59
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "abyssal_spider_king",
+      "name": "Abyssal Spider King",
+      "biome": "abyssal_seafloor",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_abyssal_spider_king_normal.png",
+          "size_px": [
+            461,
+            304
+          ],
+          "anchor_px": [
+            213,
+            303
+          ],
+          "crop_origin_px": [
+            6,
+            6
+          ],
+          "logical_canvas_px": [
+            474,
+            316
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            219,
+            309
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "39c3df2c2af4784b271b57a4d5895ee53782b7cd6c2efc6020e828322dcae36e",
+          "source_file": "art/abyssal_spider_king_normal_source.png",
+          "source_sha256": "87794e69a00b75d6baf5d947b23302eed7536df0fc4eb991528128ea247fcb1e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_abyssal_spider_king_hit.png",
+          "size_px": [
+            462,
+            297
+          ],
+          "anchor_px": [
+            214,
+            296
+          ],
+          "crop_origin_px": [
+            5,
+            12
+          ],
+          "logical_canvas_px": [
+            474,
+            316
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            219,
+            308
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "7237fe32a9a5322d2285704bb411c9f34f80ede4908defb1a6e19ab31b27e8b8",
+          "source_file": "art/abyssal_spider_king_hit_source.png",
+          "source_sha256": "c70130865e73854390296655535cb1a75c1245c14de1b5e85a862231ded19152",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        219,
+        309
+      ],
+      "source_to_logical_scale": 0.30831643002028397,
+      "facing": "oblique",
+      "family": "crustaceans",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -214,
+        -303,
+        248,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          120,
+          46
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "veiled_cathedral",
+      "name": "Veiled Cathedral",
+      "biome": "abyssal_seafloor",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_veiled_cathedral_normal.png",
+          "size_px": [
+            458,
+            303
+          ],
+          "anchor_px": [
+            229,
+            341
+          ],
+          "crop_origin_px": [
+            7,
+            5
+          ],
+          "logical_canvas_px": [
+            471,
+            314
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            236,
+            346
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e11c5fd57f754f95e7aaebfda3c8e26b1d80f627cfcb1ed6cb7b0384217994f2",
+          "source_file": "art/veiled_cathedral_normal_source.png",
+          "source_sha256": "365ee5d6faff184657565d7360c66931577626381cc6b51f5aac88d5faef6816",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t5_veiled_cathedral_hit.png",
+          "size_px": [
+            316,
+            269
+          ],
+          "anchor_px": [
+            160,
+            332
+          ],
+          "crop_origin_px": [
+            76,
+            14
+          ],
+          "logical_canvas_px": [
+            471,
+            314
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            236,
+            346
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c2e1c69d71e99f39e29dd5c33e4d4b88df04bc9f0db95ce1f43f1e128a6128ca",
+          "source_file": "art/veiled_cathedral_hit_source.png",
+          "source_sha256": "d1cd51ae73d08a114e5aa84205450ff4da4f8d71cd9980cf7aaad48a474baa30",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        236,
+        346
+      ],
+      "source_to_logical_scale": 0.3067608476286579,
+      "facing": "oblique",
+      "family": "glass",
+      "presentation": "floating",
+      "hover_clearance_px": 39,
+      "stable_visual_bounds_from_ground_px": [
+        -229,
+        -341,
+        229,
+        -38
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -349
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          119,
+          46
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "thousand_mouth_colony",
+      "name": "Thousand Mouth Colony",
+      "biome": "abyssal_seafloor",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_thousand_mouth_colony_normal.png",
+          "size_px": [
+            434,
+            287
+          ],
+          "anchor_px": [
+            209,
+            286
+          ],
+          "crop_origin_px": [
+            6,
+            5
+          ],
+          "logical_canvas_px": [
+            446,
+            297
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            215,
+            291
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ed660b5d6c3aff683637cb9a7e7b91ee05da33ed2b88de776e9a6567a011f7be",
+          "source_file": "art/thousand_mouth_colony_normal_source.png",
+          "source_sha256": "388d104ae174f8641f58e01fea77cc2a74774b61ec969c9038418f60b56f9d4e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_thousand_mouth_colony_hit.png",
+          "size_px": [
+            434,
+            268
+          ],
+          "anchor_px": [
+            209,
+            267
+          ],
+          "crop_origin_px": [
+            6,
+            24
+          ],
+          "logical_canvas_px": [
+            446,
+            297
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            215,
+            291
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c7fde37029b55897b03924e60d26a3d17a79ee9495360c725c0970d13ce24794",
+          "source_file": "art/thousand_mouth_colony_hit_source.png",
+          "source_sha256": "8f8972aa58a3f5494edfc79be1207f0b6c46eff186efe59bf7ffa86bccea12c2",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        215,
+        291
+      ],
+      "source_to_logical_scale": 0.2903225806451613,
+      "facing": "oblique",
+      "family": "colonies",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -209,
+        -286,
+        225,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -294
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -158
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          113,
+          43
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "world_basket",
+      "name": "World Basket",
+      "biome": "abyssal_seafloor",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_world_basket_normal.png",
+          "size_px": [
+            423,
+            304
+          ],
+          "anchor_px": [
+            46,
+            303
+          ],
+          "crop_origin_px": [
+            18,
+            5
+          ],
+          "logical_canvas_px": [
+            475,
+            317
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            64,
+            308
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8f86a52b120fb1ad2fe2df4985f0c586a00cc2b84db1851565e49948c4a802b1",
+          "source_file": "art/world_basket_normal_source.png",
+          "source_sha256": "e8156b161cc468546a859ce401ae29b50144c945d29cf34c81f1914ed5817276",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_world_basket_hit.png",
+          "size_px": [
+            403,
+            275
+          ],
+          "anchor_px": [
+            30,
+            274
+          ],
+          "crop_origin_px": [
+            34,
+            33
+          ],
+          "logical_canvas_px": [
+            475,
+            317
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            64,
+            307
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "403c2b0ebc172e54c776528ccb3d58a711fcd5e3d41b169ec8523ecc8cc00641",
+          "source_file": "art/world_basket_hit_source.png",
+          "source_sha256": "83f190c1600d119215a02542c07ed87d157f917c8dbf1b733eb2690643b87e0e",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        64,
+        308
+      ],
+      "source_to_logical_scale": 0.30925737538148523,
+      "facing": "oblique",
+      "family": "stars",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -46,
+        -303,
+        377,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          110,
+          42
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "silent_leviathan",
+      "name": "Silent Leviathan",
+      "biome": "abyssal_seafloor",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_silent_leviathan_normal.png",
+          "size_px": [
+            615,
+            277
+          ],
+          "anchor_px": [
+            307,
+            312
+          ],
+          "crop_origin_px": [
+            6,
+            22
+          ],
+          "logical_canvas_px": [
+            626,
+            313
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            313,
+            334
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "27dc55c7c53713f55512b5c461608bcb0f3164a578e516d5f651edf11152e744",
+          "source_file": "art/silent_leviathan_normal_source.png",
+          "source_sha256": "761c6bd8dc8fca67e0338087386538c55cf6491c0117dfafc24f6eb15338603d",
+          "removed_isolated_pixels": 6
+        },
+        "hit": {
+          "path": "assets/t5_silent_leviathan_hit.png",
+          "size_px": [
+            522,
+            263
+          ],
+          "anchor_px": [
+            282,
+            316
+          ],
+          "crop_origin_px": [
+            31,
+            18
+          ],
+          "logical_canvas_px": [
+            626,
+            313
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            313,
+            334
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dfee1a09520c5585842448f02e7f0e99aafd62933173fa07ba426de9034d98b6",
+          "source_file": "art/silent_leviathan_hit_source.png",
+          "source_sha256": "06344ce0c20ac64ff3c108eccb7b8c3c43a34bf40b8f23c27183634cb155d829",
+          "removed_isolated_pixels": 6
+        }
+      },
+      "reference_ground_px": [
+        313,
+        334
+      ],
+      "source_to_logical_scale": 0.3530895334174023,
+      "facing": "oblique",
+      "family": "mammals",
+      "presentation": "floating",
+      "hover_clearance_px": 36,
+      "stable_visual_bounds_from_ground_px": [
+        -307,
+        -316,
+        308,
+        -35
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -324
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -152
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          160,
+          62
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

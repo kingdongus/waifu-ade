@@ -1,0 +1,31 @@
+{
+  "id": "grenade-dog",
+  "source": "characters_batch_4/jojo_five_available_assets/grenade_dog/grenade_dog_walk_4x4_16.png",
+  "atlas": "sheet.png",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "imageWidth": 64,
+  "imageHeight": 64,
+  "columns": 4,
+  "rows": 4,
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 180,
+  "filtering": "nearest-neighbor",
+  "anchor": {
+    "x": 8,
+    "y": 15
+  },
+  "registration": "authored"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "mid-iq-bro",
+  "source": "characters_batch_5/Mid_IQ_Bro/sprites/mid_iq_bro_walk_4x4_32x32.png",
+  "atlas": "sheet.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "imageWidth": 128,
+  "imageHeight": 128,
+  "columns": 4,
+  "rows": 4,
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 160,
+  "filtering": "nearest-neighbor",
+  "anchor": {
+    "x": 16,
+    "y": 31
+  },
+  "registration": "authored"
+}

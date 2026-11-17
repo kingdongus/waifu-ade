@@ -1,0 +1,3422 @@
+{
+  "schema_version": 1,
+  "roster_version": "poison_swamp_revision_2",
+  "biome": "poison_swamp",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#20251D",
+    "#343A28",
+    "#505238",
+    "#6D7042",
+    "#8B8950",
+    "#ACA465",
+    "#D1BE73",
+    "#E1D3AA",
+    "#F0E6CA",
+    "#42352D",
+    "#66503D",
+    "#927552",
+    "#C3A845",
+    "#E4C74C"
+  ],
+  "enemies": [
+    {
+      "id": "wax_probe",
+      "name": "Wax Probe",
+      "biome": "poison_swamp",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_wax_probe_normal.png",
+          "size_px": [
+            65,
+            46
+          ],
+          "anchor_px": [
+            31,
+            45
+          ],
+          "crop_origin_px": [
+            6,
+            3
+          ],
+          "logical_canvas_px": [
+            79,
+            53
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            37,
+            48
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "052503d0190e2d0fb7de70e470ff55d6e1cb45e85a6907ed48ac0d948ff4730a",
+          "source_file": "art/wax_probe_normal_source.png",
+          "source_sha256": "a0b4fa3843982bcda0c91a1af34e1d948420dfaf45b2ee47716076ab31d1a088",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_wax_probe_hit.png",
+          "size_px": [
+            56,
+            44
+          ],
+          "anchor_px": [
+            23,
+            43
+          ],
+          "crop_origin_px": [
+            14,
+            5
+          ],
+          "logical_canvas_px": [
+            79,
+            53
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            37,
+            48
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2511020a22c01ee3e6e3e71f9915d82b5198e6d88474a63348fb18c40cdf4309",
+          "source_file": "art/wax_probe_hit_source.png",
+          "source_sha256": "c26c94213a07090fd9bb06d1cedbb608821be7e9e2eee2d5872cc9c6f60308ef",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        37,
+        48
+      ],
+      "source_to_logical_scale": 0.05174353205849269,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -31,
+        -45,
+        34,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -25
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          17,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "reed_flea",
+      "name": "Reed Flea",
+      "biome": "poison_swamp",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_reed_flea_normal.png",
+          "size_px": [
+            70,
+            43
+          ],
+          "anchor_px": [
+            42,
+            42
+          ],
+          "crop_origin_px": [
+            3,
+            4
+          ],
+          "logical_canvas_px": [
+            77,
+            51
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            45,
+            46
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "616295c1530e4d57c64924fbddcb4fe69cc88172528794c0db7f590c6ecd6121",
+          "source_file": "art/reed_flea_normal_source.png",
+          "source_sha256": "6fc55b67c38a6cb1b0b63630648708b606d765b49e73a8f5029c9298d15887e9",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_reed_flea_hit.png",
+          "size_px": [
+            57,
+            42
+          ],
+          "anchor_px": [
+            40,
+            41
+          ],
+          "crop_origin_px": [
+            5,
+            5
+          ],
+          "logical_canvas_px": [
+            77,
+            51
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            45,
+            46
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3cad6be66743ccb50be2297a8f68abdabcff5d8543d53b137d50df36034765aa",
+          "source_file": "art/reed_flea_hit_source.png",
+          "source_sha256": "f2a3be4edbadf8dae3672ffdc86c1126a15dbed4e5112c11bdb4185e58c8d2d2",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        45,
+        46
+      ],
+      "source_to_logical_scale": 0.0502283105022831,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -42,
+        -42,
+        28,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -50
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          18,
+          7
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "yellow_lookout",
+      "name": "Yellow Lookout",
+      "biome": "poison_swamp",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_yellow_lookout_normal.png",
+          "size_px": [
+            49,
+            46
+          ],
+          "anchor_px": [
+            16,
+            45
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            20,
+            47
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "38ecac66010bb38fda2f7e3ad19bc67ee74ace444355d3017257aae983d1b263",
+          "source_file": "art/yellow_lookout_normal_source.png",
+          "source_sha256": "8f69fc02ebb3967b1314b301b2b9215c90620da6237432129990aff50fd17cff",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_yellow_lookout_hit.png",
+          "size_px": [
+            42,
+            44
+          ],
+          "anchor_px": [
+            11,
+            43
+          ],
+          "crop_origin_px": [
+            9,
+            4
+          ],
+          "logical_canvas_px": [
+            56,
+            51
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            20,
+            47
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "72c046ecad85803e92067be01d1e1a0a771102aa0efc349a90b9669762955c9b",
+          "source_file": "art/yellow_lookout_hit_source.png",
+          "source_sha256": "8616ced2acd72696f3229db0bedd3e45a6422acdb42293e264196d7391f761fc",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        20,
+        47
+      ],
+      "source_to_logical_scale": 0.0423572744014733,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -16,
+        -45,
+        33,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -25
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          13,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mud_gulp",
+      "name": "Mud Gulp",
+      "biome": "poison_swamp",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_mud_gulp_normal.png",
+          "size_px": [
+            80,
+            44
+          ],
+          "anchor_px": [
+            46,
+            43
+          ],
+          "crop_origin_px": [
+            5,
+            10
+          ],
+          "logical_canvas_px": [
+            89,
+            59
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            51,
+            53
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "498e7857b43891985ad210f5936f9c1df9fee72b78185a2d33600e44305b4116",
+          "source_file": "art/mud_gulp_normal_source.png",
+          "source_sha256": "bdcf3075bcf5ea4e86d629e7d6588eae68a9cec1117f3d2d757675e16ba95f1f",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_mud_gulp_hit.png",
+          "size_px": [
+            64,
+            46
+          ],
+          "anchor_px": [
+            33,
+            45
+          ],
+          "crop_origin_px": [
+            18,
+            7
+          ],
+          "logical_canvas_px": [
+            89,
+            59
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            51,
+            52
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "daf1b61163a68da8a5e78110befb7c5dd1e07b6d8a0382c9180a4e0f46906f4b",
+          "source_file": "art/mud_gulp_hit_source.png",
+          "source_sha256": "4eb61077333427df6f8f9ae328e4bce2542b35cffae22ad490b03903dde8d033",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        51,
+        53
+      ],
+      "source_to_logical_scale": 0.05774278215223097,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -46,
+        -45,
+        34,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          21,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "ribbon_leech",
+      "name": "Ribbon Leech",
+      "biome": "poison_swamp",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_ribbon_leech_normal.png",
+          "size_px": [
+            56,
+            48
+          ],
+          "anchor_px": [
+            19,
+            47
+          ],
+          "crop_origin_px": [
+            11,
+            2
+          ],
+          "logical_canvas_px": [
+            78,
+            52
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            30,
+            49
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "db754a76530d42d4f9490949de1e5f7a72b033b95020a3375e8fcba6afa575cf",
+          "source_file": "art/ribbon_leech_normal_source.png",
+          "source_sha256": "757a9fcd7a9fb5956c78074322ef2d52fec948ab7060c36308f36b79015023ac",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_ribbon_leech_hit.png",
+          "size_px": [
+            46,
+            48
+          ],
+          "anchor_px": [
+            16,
+            47
+          ],
+          "crop_origin_px": [
+            14,
+            1
+          ],
+          "logical_canvas_px": [
+            78,
+            52
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            30,
+            48
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5137436732550b014d167b1b5aa4a8295e91244d2dd165a411b12490bf396bf2",
+          "source_file": "art/ribbon_leech_hit_source.png",
+          "source_sha256": "6b46a47d6baf3ae5504dc77d962dedfdaff6f8adccd0c578b1cb70b067a4729d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        30,
+        49
+      ],
+      "source_to_logical_scale": 0.05090137857900318,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "ambusher",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -19,
+        -47,
+        37,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -55
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -26
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          15,
+          6
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "bladder_newt",
+      "name": "Bladder Newt",
+      "biome": "poison_swamp",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_bladder_newt_normal.png",
+          "size_px": [
+            76,
+            46
+          ],
+          "anchor_px": [
+            28,
+            45
+          ],
+          "crop_origin_px": [
+            5,
+            5
+          ],
+          "logical_canvas_px": [
+            85,
+            56
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            33,
+            50
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "68959666412d43c073d0a31caa3bc8a58818c9f85373428570dea9d68eff6072",
+          "source_file": "art/bladder_newt_normal_source.png",
+          "source_sha256": "32d00382a78787645155158594543708561250abf1216add4fa909a0bac27223",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_bladder_newt_hit.png",
+          "size_px": [
+            73,
+            37
+          ],
+          "anchor_px": [
+            25,
+            36
+          ],
+          "crop_origin_px": [
+            8,
+            6
+          ],
+          "logical_canvas_px": [
+            85,
+            56
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            33,
+            42
+          ],
+          "baseline_registration_px": 8,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8f53131f033af8ecf6481a6ae4f516b6fc8a5c25402e639aa42d6c8a7e3cba75",
+          "source_file": "art/bladder_newt_hit_source.png",
+          "source_sha256": "cbe62a594ef5bb6fe4a098ef78af9b1e54f4a733d4139f1312715bc1c07fc6e6",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        33,
+        50
+      ],
+      "source_to_logical_scale": 0.055089820359281436,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -28,
+        -45,
+        48,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -25
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          20,
+          8
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "foldwater",
+      "name": "Foldwater",
+      "biome": "poison_swamp",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_foldwater_normal.png",
+          "size_px": [
+            183,
+            90
+          ],
+          "anchor_px": [
+            53,
+            89
+          ],
+          "crop_origin_px": [
+            1,
+            1
+          ],
+          "logical_canvas_px": [
+            186,
+            93
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            90
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "29b2513bfff0aa92d9359054b1ac5b685dbac2841e2733a08395dc5642c19847",
+          "source_file": "art/foldwater_normal_source.png",
+          "source_sha256": "7b5ff1b4c45316ab3454060ffe430458110e6802d3b63c5dd0272d9e5dc539ef",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_foldwater_hit.png",
+          "size_px": [
+            147,
+            84
+          ],
+          "anchor_px": [
+            34,
+            83
+          ],
+          "crop_origin_px": [
+            20,
+            3
+          ],
+          "logical_canvas_px": [
+            186,
+            93
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            54,
+            86
+          ],
+          "baseline_registration_px": 4,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cf057511e2f74fe90aee48dfda4dfd03f3148643d2fefc6afc54a218e1faaeeb",
+          "source_file": "art/foldwater_hit_source.png",
+          "source_sha256": "b406d8902c301e7e01d665d522b5b6c6078eb20c27e66da39d2a07cf6eeea36d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        54,
+        90
+      ],
+      "source_to_logical_scale": 0.10465116279069768,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "ambusher",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -53,
+        -89,
+        130,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -97
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -50
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          48,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "reed_whisper",
+      "name": "Reed Whisper",
+      "biome": "poison_swamp",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_reed_whisper_normal.png",
+          "size_px": [
+            187,
+            91
+          ],
+          "anchor_px": [
+            95,
+            90
+          ],
+          "crop_origin_px": [
+            1,
+            2
+          ],
+          "logical_canvas_px": [
+            190,
+            95
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            92
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8a395de2d8222672732c8349558ff785c83bf2708766b3f7bba8812b1bed8e75",
+          "source_file": "art/reed_whisper_normal_source.png",
+          "source_sha256": "e0ce88a5cb3952fadb6660548230dcbe9761184f981f7e3a3f4491d39c9b9684",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_reed_whisper_hit.png",
+          "size_px": [
+            180,
+            83
+          ],
+          "anchor_px": [
+            90,
+            82
+          ],
+          "crop_origin_px": [
+            6,
+            5
+          ],
+          "logical_canvas_px": [
+            190,
+            95
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            96,
+            87
+          ],
+          "baseline_registration_px": 5,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "fb137112841da9ab945fab5715ebb015c05ad8e8a0c18e7b28db22d637337acc",
+          "source_file": "art/reed_whisper_hit_source.png",
+          "source_sha256": "78d485ff36dd95b83a7fd9bbee182b0d741bd43e5a617761ac5f54f2f923f43a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        96,
+        92
+      ],
+      "source_to_logical_scale": 0.1073512252042007,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -95,
+        -90,
+        92,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -98
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -50
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          49,
+          19
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "wax_nurse",
+      "name": "Wax Nurse",
+      "biome": "poison_swamp",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_wax_nurse_normal.png",
+          "size_px": [
+            126,
+            94
+          ],
+          "anchor_px": [
+            37,
+            93
+          ],
+          "crop_origin_px": [
+            9,
+            2
+          ],
+          "logical_canvas_px": [
+            147,
+            98
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            46,
+            95
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "69a361300f1989a8a3cf53d0591911acad17182c2e47f0f744b66f34b45510c3",
+          "source_file": "art/wax_nurse_normal_source.png",
+          "source_sha256": "2786bc4b55a858728bae61508a0bd0c266c0557097c0fa11f396bb9e4a731e89",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_wax_nurse_hit.png",
+          "size_px": [
+            117,
+            84
+          ],
+          "anchor_px": [
+            31,
+            83
+          ],
+          "crop_origin_px": [
+            15,
+            8
+          ],
+          "logical_canvas_px": [
+            147,
+            98
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            46,
+            91
+          ],
+          "baseline_registration_px": 4,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4dd5a58a4ac3040d921c5ff18063ad004270be23475c502ba55e23a2a6edfc82",
+          "source_file": "art/wax_nurse_hit_source.png",
+          "source_sha256": "8348695d0192be8b7bbaed0a4bffe8b9458c5f75121466fafc64db99657f9d46",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        46,
+        95
+      ],
+      "source_to_logical_scale": 0.09543147208121827,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -37,
+        -93,
+        89,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -101
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -52
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          33,
+          13
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "silt_snapper",
+      "name": "Silt Snapper",
+      "biome": "poison_swamp",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_silt_snapper_normal.png",
+          "size_px": [
+            171,
+            97
+          ],
+          "anchor_px": [
+            71,
+            96
+          ],
+          "crop_origin_px": [
+            4,
+            13
+          ],
+          "logical_canvas_px": [
+            181,
+            121
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            75,
+            109
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "37bf42c321409f69fee7d7a52edea9d1564a67f6e5d0d997dd37c75efc4ae138",
+          "source_file": "art/silt_snapper_normal_source.png",
+          "source_sha256": "ba8ccc14ee9969345aa1eba5c27f19ec6840af4bfe7e6aa9f718bbe0d5b6f941",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_silt_snapper_hit.png",
+          "size_px": [
+            150,
+            96
+          ],
+          "anchor_px": [
+            68,
+            95
+          ],
+          "crop_origin_px": [
+            7,
+            8
+          ],
+          "logical_canvas_px": [
+            181,
+            121
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            75,
+            103
+          ],
+          "baseline_registration_px": 6,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c82d12e8d2337405b04d7fd17e0ef0359d259c2ff3c056c28b57576d6ba3487f",
+          "source_file": "art/silt_snapper_hit_source.png",
+          "source_sha256": "57dcf41f0b729a0c57f607665becd1bf17276aed9755139516e44f944c7e34fa",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        75,
+        109
+      ],
+      "source_to_logical_scale": 0.11779141104294479,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -71,
+        -96,
+        100,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -104
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          44,
+          17
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "veil_skater",
+      "name": "Veil Skater",
+      "biome": "poison_swamp",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_veil_skater_normal.png",
+          "size_px": [
+            114,
+            95
+          ],
+          "anchor_px": [
+            71,
+            94
+          ],
+          "crop_origin_px": [
+            6,
+            5
+          ],
+          "logical_canvas_px": [
+            125,
+            104
+          ],
+          "source_canvas_px": [
+            1374,
+            1145
+          ],
+          "ground_in_logical_canvas_px": [
+            77,
+            99
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c0ba865da52d1069397919a6661746a461de084417d3fc49868974daab043d86",
+          "source_file": "art/veil_skater_normal_source.png",
+          "source_sha256": "1cf80e1b8725b8e66c21b856de55a338fbba5c33c6302e3319bc5e88f809b09a",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t2_veil_skater_hit.png",
+          "size_px": [
+            109,
+            94
+          ],
+          "anchor_px": [
+            72,
+            93
+          ],
+          "crop_origin_px": [
+            5,
+            6
+          ],
+          "logical_canvas_px": [
+            125,
+            104
+          ],
+          "source_canvas_px": [
+            1374,
+            1145
+          ],
+          "ground_in_logical_canvas_px": [
+            77,
+            99
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "61a45668dd09ca5a8a5d48c8be729a19d4698bfc35a12979c4b93b836030cb60",
+          "source_file": "art/veil_skater_hit_source.png",
+          "source_sha256": "0e7aaa311c6a66775f4fa340a86c7834f84b2c0d96a880e6b02682ea09586bed",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        77,
+        99
+      ],
+      "source_to_logical_scale": 0.09064609450337512,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "ambusher",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -72,
+        -94,
+        43,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -102
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -52
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          30,
+          11
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "sucker_pair",
+      "name": "Sucker Pair",
+      "biome": "poison_swamp",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_sucker_pair_normal.png",
+          "size_px": [
+            145,
+            90
+          ],
+          "anchor_px": [
+            45,
+            89
+          ],
+          "crop_origin_px": [
+            8,
+            11
+          ],
+          "logical_canvas_px": [
+            166,
+            111
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            53,
+            100
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5834ab82349e3366a111b1d57c4f6ff5442a766773c7ebb75d2de31a3a13cfa4",
+          "source_file": "art/sucker_pair_normal_source.png",
+          "source_sha256": "7035db3cfefa2ca8ea9df83d900eb107657421083cd60275f8dd92095e750f2a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_sucker_pair_hit.png",
+          "size_px": [
+            128,
+            85
+          ],
+          "anchor_px": [
+            37,
+            84
+          ],
+          "crop_origin_px": [
+            16,
+            12
+          ],
+          "logical_canvas_px": [
+            166,
+            111
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            53,
+            96
+          ],
+          "baseline_registration_px": 4,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a997705bd34c31567dacdd3d346b751dd570075b55dec9482b3342ace0e2a54e",
+          "source_file": "art/sucker_pair_hit_source.png",
+          "source_sha256": "70aca4dede525143ba70f2863d70f518e441dae697d766b5f3185dc67fafb4b7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        53,
+        100
+      ],
+      "source_to_logical_scale": 0.1079136690647482,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -45,
+        -89,
+        100,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -97
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -50
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          38,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "brood_stilt",
+      "name": "Brood Stilt",
+      "biome": "poison_swamp",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_brood_stilt_normal.png",
+          "size_px": [
+            121,
+            144
+          ],
+          "anchor_px": [
+            19,
+            143
+          ],
+          "crop_origin_px": [
+            7,
+            1
+          ],
+          "logical_canvas_px": [
+            137,
+            146
+          ],
+          "source_canvas_px": [
+            1217,
+            1292
+          ],
+          "ground_in_logical_canvas_px": [
+            26,
+            144
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "70a92b097d2f7d414f594232aecf1f11f0200d818c236f385d33b44e273c5c7a",
+          "source_file": "art/brood_stilt_normal_source.png",
+          "source_sha256": "1f7a3454f78e6a7bb3b2fc06441ec2795b40661171b4a4221da6b31ddaf44a0b",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_brood_stilt_hit.png",
+          "size_px": [
+            109,
+            141
+          ],
+          "anchor_px": [
+            16,
+            140
+          ],
+          "crop_origin_px": [
+            10,
+            2
+          ],
+          "logical_canvas_px": [
+            137,
+            146
+          ],
+          "source_canvas_px": [
+            1217,
+            1293
+          ],
+          "ground_in_logical_canvas_px": [
+            26,
+            142
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8827ce6d1510d68c0d5c3551cdb5193d9555746e28f168fc4781ec89564a3610",
+          "source_file": "art/brood_stilt_hit_source.png",
+          "source_sha256": "f5b332dfb86cbd7a5e89c5cf3c3afc7fe2eee10100177012396d1fa544255028",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        26,
+        144
+      ],
+      "source_to_logical_scale": 0.11285266457680251,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -19,
+        -143,
+        102,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          31,
+          12
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "fen_hollow",
+      "name": "Fen Hollow",
+      "biome": "poison_swamp",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_fen_hollow_normal.png",
+          "size_px": [
+            215,
+            142
+          ],
+          "anchor_px": [
+            75,
+            141
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            219,
+            146
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            78,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b183eeb5b99a8b7b36bd09faf8c7023881e7c9b80587c04ae5c1d698bfcebcb5",
+          "source_file": "art/fen_hollow_normal_source.png",
+          "source_sha256": "615371c343bebadfd05e6ee86dedea3a82ee5cd5f78cca6fe27a8a0fd3d65a39",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_fen_hollow_hit.png",
+          "size_px": [
+            199,
+            122
+          ],
+          "anchor_px": [
+            67,
+            121
+          ],
+          "crop_origin_px": [
+            11,
+            12
+          ],
+          "logical_canvas_px": [
+            219,
+            146
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            78,
+            133
+          ],
+          "baseline_registration_px": 10,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a78ab0274d9b5eef0dc40233a4400119e4a9169e0d3c0fb33dc54c5a3344d0d3",
+          "source_file": "art/fen_hollow_hit_source.png",
+          "source_sha256": "4ae68b89c2f415bdc1d50aa0103cc15af82e8496e81aa64361b15ba6c5db67ec",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        78,
+        143
+      ],
+      "source_to_logical_scale": 0.142570281124498,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -75,
+        -141,
+        140,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -149
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -78
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          56,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "hollowback_ferryman",
+      "name": "Hollowback Ferryman",
+      "biome": "poison_swamp",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_hollowback_ferryman_normal.png",
+          "size_px": [
+            217,
+            144
+          ],
+          "anchor_px": [
+            77,
+            143
+          ],
+          "crop_origin_px": [
+            2,
+            2
+          ],
+          "logical_canvas_px": [
+            221,
+            147
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            79,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cdde9a8f200a69c2e38f69b4af5ba8336678399101e02ea18b239e720cfa232b",
+          "source_file": "art/hollowback_ferryman_normal_source.png",
+          "source_sha256": "ff34a5c5d27c542505fd4c1ca9dbef753197fb34593212a356a116b52e88dd04",
+          "removed_isolated_pixels": 4
+        },
+        "hit": {
+          "path": "assets/t3_hollowback_ferryman_hit.png",
+          "size_px": [
+            217,
+            131
+          ],
+          "anchor_px": [
+            77,
+            130
+          ],
+          "crop_origin_px": [
+            2,
+            6
+          ],
+          "logical_canvas_px": [
+            221,
+            147
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            79,
+            136
+          ],
+          "baseline_registration_px": 9,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "55a4e1bb525e32bb7402246ff0761aa90ff9cf3fd4a4bb3b09474889e6b9acf8",
+          "source_file": "art/hollowback_ferryman_hit_source.png",
+          "source_sha256": "96f4cd2bac7677b6f79178c91b26b2cdc1d341f2a11d9e67fd6f03042dc5298a",
+          "removed_isolated_pixels": 5
+        }
+      },
+      "reference_ground_px": [
+        79,
+        145
+      ],
+      "source_to_logical_scale": 0.14385614385614387,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -77,
+        -143,
+        140,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          56,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "reed_scissor",
+      "name": "Reed Scissor",
+      "biome": "poison_swamp",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_reed_scissor_normal.png",
+          "size_px": [
+            201,
+            138
+          ],
+          "anchor_px": [
+            131,
+            137
+          ],
+          "crop_origin_px": [
+            12,
+            6
+          ],
+          "logical_canvas_px": [
+            225,
+            150
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            143,
+            143
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ed6b0f87c40a69bc01de1539ceb40b356c4ef26b4337876c7766e0bb0e800dc8",
+          "source_file": "art/reed_scissor_normal_source.png",
+          "source_sha256": "031228a6c864563f1d5aa362f68740badd9f914f27006fb46b3364dfa9f75dcd",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_reed_scissor_hit.png",
+          "size_px": [
+            191,
+            124
+          ],
+          "anchor_px": [
+            132,
+            123
+          ],
+          "crop_origin_px": [
+            11,
+            12
+          ],
+          "logical_canvas_px": [
+            225,
+            150
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            143,
+            135
+          ],
+          "baseline_registration_px": 8,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "27c6d6b0c77762e918030889b3746f5f04cfa423b8b6e09be0727a75baf1af11",
+          "source_file": "art/reed_scissor_hit_source.png",
+          "source_sha256": "ed28ea7be127aa41630cede3f9670cfe79d470cc5b02449839fef33596512b3b",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        143,
+        143
+      ],
+      "source_to_logical_scale": 0.14659685863874344,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -132,
+        -137,
+        70,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -145
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -76
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          52,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "peat_sail",
+      "name": "Peat Sail",
+      "biome": "poison_swamp",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_peat_sail_normal.png",
+          "size_px": [
+            155,
+            144
+          ],
+          "anchor_px": [
+            71,
+            143
+          ],
+          "crop_origin_px": [
+            4,
+            2
+          ],
+          "logical_canvas_px": [
+            163,
+            149
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            75,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4b5b22fce253cde4de2efe828cbf9b79b0e6282f5aa1b0f3a800cd6f75d601bc",
+          "source_file": "art/peat_sail_normal_source.png",
+          "source_sha256": "2247d210195ff63ec5794317597230e610a408eeaec383d0c92cc78ec1f42ac1",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_peat_sail_hit.png",
+          "size_px": [
+            145,
+            143
+          ],
+          "anchor_px": [
+            67,
+            142
+          ],
+          "crop_origin_px": [
+            8,
+            3
+          ],
+          "logical_canvas_px": [
+            163,
+            149
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            75,
+            145
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ef48311b61b057f12b1eab840dcceceaae11e1fed8b69804d66715d111714681",
+          "source_file": "art/peat_sail_hit_source.png",
+          "source_sha256": "73be60e70a1dcc63319276270a88d81da602cae2dbfda71f0425b5d854dd2945",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        75,
+        145
+      ],
+      "source_to_logical_scale": 0.12445980985306827,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "ambusher",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -71,
+        -143,
+        84,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          40,
+          16
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "gill_bearer",
+      "name": "Gill Bearer",
+      "biome": "poison_swamp",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_gill_bearer_normal.png",
+          "size_px": [
+            250,
+            142
+          ],
+          "anchor_px": [
+            97,
+            141
+          ],
+          "crop_origin_px": [
+            5,
+            17
+          ],
+          "logical_canvas_px": [
+            259,
+            173
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            102,
+            158
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e3f1af7825bd42354fc5de1910ca9b7045291911eb3f7b3e18e2d1b4dba08d90",
+          "source_file": "art/gill_bearer_normal_source.png",
+          "source_sha256": "07401de27d7320186fd123a7af895b80dec7db5101e1db56567ff2d69286cab6",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_gill_bearer_hit.png",
+          "size_px": [
+            243,
+            137
+          ],
+          "anchor_px": [
+            93,
+            136
+          ],
+          "crop_origin_px": [
+            9,
+            15
+          ],
+          "logical_canvas_px": [
+            259,
+            173
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            102,
+            151
+          ],
+          "baseline_registration_px": 7,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1a022042ff0da0f5b0d00077a5088d88dc0ff16a80012d922c3b05ce48846730",
+          "source_file": "art/gill_bearer_hit_source.png",
+          "source_sha256": "af66649088bdc1f6c5086745690c4bb471c82d92c7b231d778b647ef3b34a803",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        102,
+        158
+      ],
+      "source_to_logical_scale": 0.16864608076009502,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -97,
+        -141,
+        153,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -149
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -78
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          65,
+          25
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "hive_gait",
+      "name": "Hive Gait",
+      "biome": "poison_swamp",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_hive_gait_normal.png",
+          "size_px": [
+            173,
+            202
+          ],
+          "anchor_px": [
+            84,
+            201
+          ],
+          "crop_origin_px": [
+            8,
+            2
+          ],
+          "logical_canvas_px": [
+            197,
+            205
+          ],
+          "source_canvas_px": [
+            1230,
+            1278
+          ],
+          "ground_in_logical_canvas_px": [
+            92,
+            203
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "127c2b6cfc45770489729499c6d0556679a83ab23b7a182de156417dece6dcef",
+          "source_file": "art/hive_gait_normal_source.png",
+          "source_sha256": "ad8392687c020c49214a302f8cb1cf7d7412df31707866c51df2a143bd0c4fe5",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t4_hive_gait_hit.png",
+          "size_px": [
+            153,
+            196
+          ],
+          "anchor_px": [
+            85,
+            195
+          ],
+          "crop_origin_px": [
+            7,
+            7
+          ],
+          "logical_canvas_px": [
+            197,
+            205
+          ],
+          "source_canvas_px": [
+            1230,
+            1278
+          ],
+          "ground_in_logical_canvas_px": [
+            92,
+            202
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "9875e26c9441594721ddda07a552092affb550ee27f8dda69d21c54899f6a4bb",
+          "source_file": "art/hive_gait_hit_source.png",
+          "source_sha256": "3a99657b1a10c47b8b3a82570a422acecf107557682229efdf6d733bee004ae3",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        92,
+        203
+      ],
+      "source_to_logical_scale": 0.16044479745830023,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -85,
+        -201,
+        89,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -209
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -111
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          45,
+          17
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "wax_bellower",
+      "name": "Wax Bellower",
+      "biome": "poison_swamp",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_wax_bellower_normal.png",
+          "size_px": [
+            275,
+            203
+          ],
+          "anchor_px": [
+            108,
+            202
+          ],
+          "crop_origin_px": [
+            25,
+            5
+          ],
+          "logical_canvas_px": [
+            320,
+            213
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            133,
+            207
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "196ce0e8f810e3ee7ba1dc2d1328c935c5b4ba1b10a0e5f0e5d38a805481c02e",
+          "source_file": "art/wax_bellower_normal_source.png",
+          "source_sha256": "98aecf193c220a02ac920229a77e761d9c6bd85ea9559fcb2d914f6bac63f882",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_wax_bellower_hit.png",
+          "size_px": [
+            257,
+            193
+          ],
+          "anchor_px": [
+            103,
+            192
+          ],
+          "crop_origin_px": [
+            30,
+            10
+          ],
+          "logical_canvas_px": [
+            320,
+            213
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            133,
+            202
+          ],
+          "baseline_registration_px": 5,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a98ad4aa758fe8d9ca69ac550e1acddc8130140478d514194e8daa7963906a55",
+          "source_file": "art/wax_bellower_hit_source.png",
+          "source_sha256": "d4c8af28c4ed0ec9876aa2f8b34f5ffb729747a10b272c81c50de967fffa9dc3",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        133,
+        207
+      ],
+      "source_to_logical_scale": 0.20816326530612245,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -108,
+        -202,
+        167,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -210
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -112
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          72,
+          28
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "ferry_matriarch",
+      "name": "Ferry Matriarch",
+      "biome": "poison_swamp",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_ferry_matriarch_normal.png",
+          "size_px": [
+            307,
+            204
+          ],
+          "anchor_px": [
+            100,
+            203
+          ],
+          "crop_origin_px": [
+            8,
+            8
+          ],
+          "logical_canvas_px": [
+            322,
+            215
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            108,
+            211
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1cc9ec799e84cead97fc944190bb03c48cd408688d2324e9f091d09edd98eb5c",
+          "source_file": "art/ferry_matriarch_normal_source.png",
+          "source_sha256": "f24700cfa30152c9668792499ad9ded3328fa990c5a4143fbc4d44242f56b371",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t4_ferry_matriarch_hit.png",
+          "size_px": [
+            296,
+            189
+          ],
+          "anchor_px": [
+            95,
+            188
+          ],
+          "crop_origin_px": [
+            13,
+            5
+          ],
+          "logical_canvas_px": [
+            322,
+            215
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            108,
+            193
+          ],
+          "baseline_registration_px": 18,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c6755a4900f328d15dae1f69c75fd599e21e5959f848a48d9fc8a21ab84e1f50",
+          "source_file": "art/ferry_matriarch_hit_source.png",
+          "source_sha256": "0e2e711af53d1b62c31d1dc44e7fde7dbe0c9594085418d4d9181c3dfeab467c",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        108,
+        211
+      ],
+      "source_to_logical_scale": 0.20987654320987653,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -100,
+        -203,
+        207,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -211
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -112
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          80,
+          31
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "blackwater_shear",
+      "name": "Blackwater Shear",
+      "biome": "poison_swamp",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_blackwater_shear_normal.png",
+          "size_px": [
+            224,
+            202
+          ],
+          "anchor_px": [
+            70,
+            201
+          ],
+          "crop_origin_px": [
+            8,
+            14
+          ],
+          "logical_canvas_px": [
+            242,
+            222
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            78,
+            215
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3281a878b1d97b4bb5330202fcb180cc8bca597614ee5a3c4c80065c27208a71",
+          "source_file": "art/blackwater_shear_normal_source.png",
+          "source_sha256": "7b28a8d6d4dd0274010b4106e7b421dc5bc6d778b4394da61e9eefcaa9fe0149",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t4_blackwater_shear_hit.png",
+          "size_px": [
+            207,
+            207
+          ],
+          "anchor_px": [
+            62,
+            206
+          ],
+          "crop_origin_px": [
+            16,
+            8
+          ],
+          "logical_canvas_px": [
+            242,
+            222
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            78,
+            214
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3d1baf989b14fe6f5ed7faef7dc4a9242112ad5884ca2985fe8672fa4aae94d5",
+          "source_file": "art/blackwater_shear_hit_source.png",
+          "source_sha256": "5ec6d3a26b696d743c30e09606c23a00060552016cba0c109f02efcb8108015b",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        78,
+        215
+      ],
+      "source_to_logical_scale": 0.1848124428179323,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -70,
+        -206,
+        154,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -214
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -111
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          58,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "folded_hunger",
+      "name": "Folded Hunger",
+      "biome": "poison_swamp",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_folded_hunger_normal.png",
+          "size_px": [
+            304,
+            206
+          ],
+          "anchor_px": [
+            250,
+            205
+          ],
+          "crop_origin_px": [
+            5,
+            2
+          ],
+          "logical_canvas_px": [
+            313,
+            209
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            255,
+            207
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dc077970a079350e7fcacb7ae5087cc6a5a989b38ce9f83cc38ba1fe43b2658e",
+          "source_file": "art/folded_hunger_normal_source.png",
+          "source_sha256": "daf33b7a90a4f1daa0ea8ef59bff2deed3848c86baa940e3bb47a24ba20c5a5b",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t4_folded_hunger_hit.png",
+          "size_px": [
+            277,
+            195
+          ],
+          "anchor_px": [
+            235,
+            194
+          ],
+          "crop_origin_px": [
+            20,
+            11
+          ],
+          "logical_canvas_px": [
+            313,
+            209
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            255,
+            205
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "744b79e888dfcf393e217d84ddd0f10090a6a1bf0adb581a780a8ca0a6580207",
+          "source_file": "art/folded_hunger_hit_source.png",
+          "source_sha256": "c90d08a53e9b931a162691af8fe13b1d45c6d4d7d4f6e2e7aa3400de74b7794d",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        255,
+        207
+      ],
+      "source_to_logical_scale": 0.20375865479723046,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "ambusher",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -250,
+        -205,
+        54,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -213
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -113
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          79,
+          30
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "marsh_bell",
+      "name": "Marsh Bell",
+      "biome": "poison_swamp",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_marsh_bell_normal.png",
+          "size_px": [
+            219,
+            200
+          ],
+          "anchor_px": [
+            37,
+            199
+          ],
+          "crop_origin_px": [
+            6,
+            7
+          ],
+          "logical_canvas_px": [
+            231,
+            211
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            43,
+            206
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "19dc52aeb3eb22dd91a2799ce4f9130187be422049a2587d27ae089c6d8118a0",
+          "source_file": "art/marsh_bell_normal_source.png",
+          "source_sha256": "1f8a11a859326114bf2660146685167d2f0cececa45c6520158d30d9cce4b420",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_marsh_bell_hit.png",
+          "size_px": [
+            212,
+            197
+          ],
+          "anchor_px": [
+            35,
+            196
+          ],
+          "crop_origin_px": [
+            8,
+            9
+          ],
+          "logical_canvas_px": [
+            231,
+            211
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            43,
+            205
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "943a9d88715b2b315f428498653b8143f7bb872f6d874752fb4d2aba6cb82c2f",
+          "source_file": "art/marsh_bell_hit_source.png",
+          "source_sha256": "4f91618a9341d2a9e18e1f17e3e148698d6aee9db522a8cb4ea3dc413ab30293",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        43,
+        206
+      ],
+      "source_to_logical_scale": 0.1757469244288225,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -37,
+        -199,
+        182,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -207
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          57,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "thousand_tenant",
+      "name": "Thousand Tenant",
+      "biome": "poison_swamp",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_thousand_tenant_normal.png",
+          "size_px": [
+            468,
+            304
+          ],
+          "anchor_px": [
+            225,
+            303
+          ],
+          "crop_origin_px": [
+            2,
+            6
+          ],
+          "logical_canvas_px": [
+            472,
+            314
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            227,
+            309
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a40a6598b372c52b10746fb7147a9200ab98bf6fa5c12d000fd34175a08d7a10",
+          "source_file": "art/thousand_tenant_normal_source.png",
+          "source_sha256": "ed19ee447fc32223aef7572ecb2b25a47bff8c8a50efd9b657cba2134a9371e1",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_thousand_tenant_hit.png",
+          "size_px": [
+            458,
+            274
+          ],
+          "anchor_px": [
+            219,
+            273
+          ],
+          "crop_origin_px": [
+            8,
+            31
+          ],
+          "logical_canvas_px": [
+            472,
+            314
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            227,
+            304
+          ],
+          "baseline_registration_px": 5,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "132de01e130713c4f19120e44f6cb5aa834f0ae4bc6524e570beb2e4ca061261",
+          "source_file": "art/thousand_tenant_hit_source.png",
+          "source_sha256": "81b7247afc9ad70de2ff03a1ae683d2a15258373accbd8560c06c911993d5713",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        227,
+        309
+      ],
+      "source_to_logical_scale": 0.30707070707070705,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -225,
+        -303,
+        243,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          122,
+          47
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "procession_host",
+      "name": "Procession Host",
+      "biome": "poison_swamp",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_procession_host_normal.png",
+          "size_px": [
+            454,
+            300
+          ],
+          "anchor_px": [
+            268,
+            299
+          ],
+          "crop_origin_px": [
+            6,
+            5
+          ],
+          "logical_canvas_px": [
+            465,
+            310
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            274,
+            304
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bfb141cd317dbfc5961e6634b18c90448b2ab06788a0eca9179f954987568ac6",
+          "source_file": "art/procession_host_normal_source.png",
+          "source_sha256": "92383a9d39e1888b3fe5c49ea5d5b8504bbc6a47e5d418006ee31872a7514ffe",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t5_procession_host_hit.png",
+          "size_px": [
+            409,
+            287
+          ],
+          "anchor_px": [
+            236,
+            286
+          ],
+          "crop_origin_px": [
+            38,
+            11
+          ],
+          "logical_canvas_px": [
+            465,
+            310
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            274,
+            297
+          ],
+          "baseline_registration_px": 7,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "50c40dad0c4ac3e677f3f801a4cbfd127542182c7830c38af4f8657015dd7faf",
+          "source_file": "art/procession_host_hit_source.png",
+          "source_sha256": "adba85ec94c66dbcb0b582d55b5207505640b33a94502a0546655a45bf86e8a6",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        274,
+        304
+      ],
+      "source_to_logical_scale": 0.30272452068617556,
+      "facing": "oblique",
+      "family": "colony",
+      "strain": "hive",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -268,
+        -299,
+        186,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -307
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -165
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          118,
+          45
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "old_ferryman",
+      "name": "Old Ferryman",
+      "biome": "poison_swamp",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_old_ferryman_normal.png",
+          "size_px": [
+            455,
+            304
+          ],
+          "anchor_px": [
+            250,
+            303
+          ],
+          "crop_origin_px": [
+            5,
+            3
+          ],
+          "logical_canvas_px": [
+            465,
+            310
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            255,
+            306
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "12eff545f418692faeec1d6581a599aa8b6c10d7d42606f192111c9f700477f6",
+          "source_file": "art/old_ferryman_normal_source.png",
+          "source_sha256": "41b2ad149adbb4b1a62419e3568ff3b40ff0d0b12ac6b930e9fb85db70e46c45",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t5_old_ferryman_hit.png",
+          "size_px": [
+            404,
+            263
+          ],
+          "anchor_px": [
+            222,
+            262
+          ],
+          "crop_origin_px": [
+            33,
+            20
+          ],
+          "logical_canvas_px": [
+            465,
+            310
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            255,
+            282
+          ],
+          "baseline_registration_px": 24,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6efe5597d991948677b916b8be745084e6a7950b1341fd896cabe947a434b702",
+          "source_file": "art/old_ferryman_hit_source.png",
+          "source_sha256": "2a374cc9560249cae5e19907e61d8c15b76d708120afe64e4eaf2be81ba434b9",
+          "removed_isolated_pixels": 1
+        }
+      },
+      "reference_ground_px": [
+        255,
+        306
+      ],
+      "source_to_logical_scale": 0.30278884462151395,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -250,
+        -303,
+        205,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          118,
+          46
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "stillwater_maw",
+      "name": "Stillwater Maw",
+      "biome": "poison_swamp",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_stillwater_maw_normal.png",
+          "size_px": [
+            429,
+            297
+          ],
+          "anchor_px": [
+            344,
+            296
+          ],
+          "crop_origin_px": [
+            11,
+            4
+          ],
+          "logical_canvas_px": [
+            455,
+            303
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            355,
+            300
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8004d96f9fe12e1c21745e677b0f3e85e56375f0ece700f47e3902bc877ded1e",
+          "source_file": "art/stillwater_maw_normal_source.png",
+          "source_sha256": "59587a64735fbb047c4db643bc2ef0bed48fc81a1670846d9a5582b73e74bf66",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_stillwater_maw_hit.png",
+          "size_px": [
+            395,
+            265
+          ],
+          "anchor_px": [
+            335,
+            264
+          ],
+          "crop_origin_px": [
+            20,
+            15
+          ],
+          "logical_canvas_px": [
+            455,
+            303
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            355,
+            279
+          ],
+          "baseline_registration_px": 21,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dc8774749b26848a4c065dc5c4e0ef49faa224fcd3d2b380a43b52170004fafd",
+          "source_file": "art/stillwater_maw_hit_source.png",
+          "source_sha256": "fc9c625924bbdeeeb9c5d8d9689e053896e211bc972d593875e3fdef7bfa23d1",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        355,
+        300
+      ],
+      "source_to_logical_scale": 0.2962226640159046,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "ambusher",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -344,
+        -296,
+        85,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -304
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -163
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          112,
+          43
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mire_siphon",
+      "name": "Mire Siphon",
+      "biome": "poison_swamp",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_mire_siphon_normal.png",
+          "size_px": [
+            603,
+            304
+          ],
+          "anchor_px": [
+            250,
+            303
+          ],
+          "crop_origin_px": [
+            7,
+            3
+          ],
+          "logical_canvas_px": [
+            620,
+            310
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            257,
+            306
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "26bfb2b8866f6cf40618c1efeaf51a9e17e528de5620ffb570918531aea65105",
+          "source_file": "art/mire_siphon_normal_source.png",
+          "source_sha256": "c9ac9d51d8cf263c454d50a33b3db4783fb2471beae0a859589232b2fe12b1c1",
+          "removed_isolated_pixels": 2
+        },
+        "hit": {
+          "path": "assets/t5_mire_siphon_hit.png",
+          "size_px": [
+            500,
+            298
+          ],
+          "anchor_px": [
+            240,
+            297
+          ],
+          "crop_origin_px": [
+            17,
+            5
+          ],
+          "logical_canvas_px": [
+            620,
+            310
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            257,
+            302
+          ],
+          "baseline_registration_px": 4,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "fb7f5e3150241a0693b88d96e1bd4c134176f316e6d9ee85dc602f0cf5b05c7d",
+          "source_file": "art/mire_siphon_hit_source.png",
+          "source_sha256": "75bf208050d8d90751a21fafac5ca5f2670ddc35a296aadc88d517c9cd34ae0f",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        257,
+        306
+      ],
+      "source_to_logical_scale": 0.34942528735632183,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "dweller",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -250,
+        -303,
+        353,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          157,
+          60
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "raft_of_hunger",
+      "name": "Raft Of Hunger",
+      "biome": "poison_swamp",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_raft_of_hunger_normal.png",
+          "size_px": [
+            471,
+            300
+          ],
+          "anchor_px": [
+            275,
+            299
+          ],
+          "crop_origin_px": [
+            5,
+            12
+          ],
+          "logical_canvas_px": [
+            481,
+            320
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            280,
+            311
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6ff4d7c395dd4f5c62f186c4b29effb2c3991ce088a3616b1ea473019922928a",
+          "source_file": "art/raft_of_hunger_normal_source.png",
+          "source_sha256": "a6550fc62633bf0e91c7fe06d2e24ecc640de79df261aa1d7a3fdeb454a52198",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_raft_of_hunger_hit.png",
+          "size_px": [
+            446,
+            305
+          ],
+          "anchor_px": [
+            263,
+            304
+          ],
+          "crop_origin_px": [
+            17,
+            8
+          ],
+          "logical_canvas_px": [
+            481,
+            320
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            280,
+            312
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "61b23ee1b88a2191f49a8b4e9743815f328ebb2157498371d4a7c5e4afbb1c1c",
+          "source_file": "art/raft_of_hunger_hit_source.png",
+          "source_sha256": "246063c47831b53366db7a819874fcf7673cbc8118b72693ae86d76fbb5a7c96",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        280,
+        311
+      ],
+      "source_to_logical_scale": 0.31282586027111575,
+      "facing": "oblique",
+      "family": "ecology",
+      "strain": "symbiotic",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -275,
+        -304,
+        196,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -312
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -165
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          122,
+          47
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

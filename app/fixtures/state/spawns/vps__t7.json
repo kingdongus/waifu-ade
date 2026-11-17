@@ -1,0 +1,8 @@
+{
+  "terminal": "vps/t7",
+  "character": "vera",
+  "agent": "codex",
+  "spawn": "s-vera",
+  "cwd": "/srv/app",
+  "ts": 1794000000002
+}

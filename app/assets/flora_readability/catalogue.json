@@ -1,0 +1,7110 @@
+{
+  "version": 1,
+  "biomes": {
+    "forest": {
+      "assets": {
+        "pine_mature": {
+          "asset": {
+            "file": "flora_readability/forest/pine_mature.png",
+            "width": 121,
+            "height": 191,
+            "anchor": [
+              71,
+              190
+            ],
+            "bounds": [
+              0,
+              0,
+              121,
+              191
+            ],
+            "attachment": "ground"
+          },
+          "role": "canopy",
+          "supports": [
+            [
+              0,
+              0,
+              38,
+              18
+            ]
+          ]
+        },
+        "oak_mature": {
+          "asset": {
+            "file": "flora_readability/forest/oak_mature.png",
+            "width": 198,
+            "height": 176,
+            "anchor": [
+              68,
+              175
+            ],
+            "bounds": [
+              0,
+              0,
+              198,
+              176
+            ],
+            "attachment": "ground"
+          },
+          "role": "canopy",
+          "supports": [
+            [
+              0,
+              0,
+              55,
+              24
+            ]
+          ]
+        },
+        "birch_mature": {
+          "asset": {
+            "file": "flora_readability/forest/birch_mature.png",
+            "width": 146,
+            "height": 160,
+            "anchor": [
+              44,
+              159
+            ],
+            "bounds": [
+              0,
+              0,
+              146,
+              160
+            ],
+            "attachment": "ground"
+          },
+          "role": "canopy",
+          "supports": [
+            [
+              0,
+              0,
+              41,
+              16
+            ]
+          ]
+        },
+        "oak_sapling": {
+          "asset": {
+            "file": "flora_readability/forest/oak_sapling.png",
+            "width": 44,
+            "height": 48,
+            "anchor": [
+              15,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              44,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              6
+            ]
+          ]
+        },
+        "oak_juvenile": {
+          "asset": {
+            "file": "flora_readability/forest/oak_juvenile.png",
+            "width": 110,
+            "height": 104,
+            "anchor": [
+              46,
+              103
+            ],
+            "bounds": [
+              0,
+              0,
+              110,
+              104
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              34,
+              16
+            ]
+          ]
+        },
+        "pine_juvenile": {
+          "asset": {
+            "file": "flora_readability/forest/pine_juvenile.png",
+            "width": 77,
+            "height": 112,
+            "anchor": [
+              22,
+              111
+            ],
+            "bounds": [
+              0,
+              0,
+              77,
+              112
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              28,
+              13
+            ]
+          ]
+        },
+        "pine_sapling": {
+          "asset": {
+            "file": "flora_readability/forest/pine_sapling.png",
+            "width": 42,
+            "height": 52,
+            "anchor": [
+              20,
+              51
+            ],
+            "bounds": [
+              0,
+              0,
+              42,
+              52
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              5
+            ]
+          ]
+        },
+        "birch_juvenile": {
+          "asset": {
+            "file": "flora_readability/forest/birch_juvenile.png",
+            "width": 60,
+            "height": 96,
+            "anchor": [
+              24,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              60,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              9
+            ]
+          ]
+        },
+        "birch_sapling": {
+          "asset": {
+            "file": "flora_readability/forest/birch_sapling.png",
+            "width": 28,
+            "height": 44,
+            "anchor": [
+              12,
+              43
+            ],
+            "bounds": [
+              0,
+              0,
+              28,
+              44
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              8,
+              5
+            ]
+          ]
+        },
+        "deadwood_snag": {
+          "asset": {
+            "file": "flora_readability/forest/deadwood_snag.png",
+            "width": 75,
+            "height": 128,
+            "anchor": [
+              42,
+              127
+            ],
+            "bounds": [
+              0,
+              0,
+              75,
+              128
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              28,
+              13
+            ]
+          ]
+        },
+        "silverleaf_shrub": {
+          "asset": {
+            "file": "flora_readability/forest/silverleaf_shrub.png",
+            "width": 115,
+            "height": 64,
+            "anchor": [
+              53,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              115,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "understory",
+          "supports": [
+            [
+              0,
+              0,
+              32,
+              13
+            ]
+          ]
+        },
+        "fern_mature": {
+          "asset": {
+            "file": "flora_readability/forest/fern_mature.png",
+            "width": 53,
+            "height": 48,
+            "anchor": [
+              26,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              53,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              24,
+              10
+            ]
+          ]
+        },
+        "fern_unfurling": {
+          "asset": {
+            "file": "flora_readability/forest/fern_unfurling.png",
+            "width": 21,
+            "height": 24,
+            "anchor": [
+              9,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              21,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              7,
+              4
+            ]
+          ]
+        },
+        "meadow_sedge": {
+          "asset": {
+            "file": "flora_readability/forest/meadow_sedge.png",
+            "width": 64,
+            "height": 40,
+            "anchor": [
+              9,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              64,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              54,
+              9
+            ]
+          ]
+        },
+        "ivory_wildflowers": {
+          "asset": {
+            "file": "flora_readability/forest/ivory_wildflowers.png",
+            "width": 32,
+            "height": 28,
+            "anchor": [
+              14,
+              27
+            ],
+            "bounds": [
+              0,
+              0,
+              32,
+              28
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              13,
+              6
+            ]
+          ]
+        },
+        "luminous_fungi": {
+          "asset": {
+            "file": "flora_readability/forest/luminous_fungi.png",
+            "width": 40,
+            "height": 40,
+            "anchor": [
+              21,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              40,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              14,
+              7
+            ]
+          ]
+        },
+        "mushroom_stump": {
+          "asset": {
+            "file": "flora_readability/forest/mushroom_stump.png",
+            "width": 90,
+            "height": 80,
+            "anchor": [
+              24,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              90,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              26,
+              12
+            ]
+          ]
+        },
+        "mossy_fallen_log": {
+          "asset": {
+            "file": "flora_readability/forest/mossy_fallen_log.png",
+            "width": 156,
+            "height": 72,
+            "anchor": [
+              20,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              156,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              63,
+              25
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:forest:oak",
+          "frames": [
+            {
+              "file": "flora_readability/forest/oak_sapling.png",
+              "width": 44,
+              "height": 48,
+              "anchor": [
+                15,
+                47
+              ],
+              "bounds": [
+                0,
+                0,
+                44,
+                48
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/oak_juvenile.png",
+              "width": 110,
+              "height": 104,
+              "anchor": [
+                46,
+                103
+              ],
+              "bounds": [
+                0,
+                0,
+                110,
+                104
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/oak_mature.png",
+              "width": 198,
+              "height": 176,
+              "anchor": [
+                68,
+                175
+              ],
+              "bounds": [
+                0,
+                0,
+                198,
+                176
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            68,
+            175
+          ],
+          "size": [
+            198,
+            176
+          ]
+        },
+        {
+          "id": "readability:forest:pine",
+          "frames": [
+            {
+              "file": "flora_readability/forest/pine_sapling.png",
+              "width": 42,
+              "height": 52,
+              "anchor": [
+                20,
+                51
+              ],
+              "bounds": [
+                0,
+                0,
+                42,
+                52
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/pine_juvenile.png",
+              "width": 77,
+              "height": 112,
+              "anchor": [
+                22,
+                111
+              ],
+              "bounds": [
+                0,
+                0,
+                77,
+                112
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/pine_mature.png",
+              "width": 121,
+              "height": 191,
+              "anchor": [
+                71,
+                190
+              ],
+              "bounds": [
+                0,
+                0,
+                121,
+                191
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            71,
+            190
+          ],
+          "size": [
+            126,
+            191
+          ]
+        },
+        {
+          "id": "readability:forest:birch",
+          "frames": [
+            {
+              "file": "flora_readability/forest/birch_sapling.png",
+              "width": 28,
+              "height": 44,
+              "anchor": [
+                12,
+                43
+              ],
+              "bounds": [
+                0,
+                0,
+                28,
+                44
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/birch_juvenile.png",
+              "width": 60,
+              "height": 96,
+              "anchor": [
+                24,
+                95
+              ],
+              "bounds": [
+                0,
+                0,
+                60,
+                96
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/birch_mature.png",
+              "width": 146,
+              "height": 160,
+              "anchor": [
+                44,
+                159
+              ],
+              "bounds": [
+                0,
+                0,
+                146,
+                160
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            44,
+            159
+          ],
+          "size": [
+            146,
+            160
+          ]
+        },
+        {
+          "id": "readability:forest:fern",
+          "frames": [
+            {
+              "file": "flora_readability/forest/fern_unfurling.png",
+              "width": 21,
+              "height": 24,
+              "anchor": [
+                9,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                21,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/forest/fern_mature.png",
+              "width": 53,
+              "height": 48,
+              "anchor": [
+                26,
+                47
+              ],
+              "bounds": [
+                0,
+                0,
+                53,
+                48
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            26,
+            47
+          ],
+          "size": [
+            53,
+            48
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/forest/pine_mature.png": [
+          "pine_mature"
+        ],
+        "ecosystem/forest/oak_mature.png": [
+          "oak_mature"
+        ],
+        "ecosystem/forest/birch_mature.png": [
+          "birch_mature"
+        ],
+        "ecosystem/forest/oak_sapling.png": [
+          "oak_sapling"
+        ],
+        "ecosystem/forest/oak_juvenile.png": [
+          "oak_juvenile"
+        ],
+        "ecosystem/forest/pine_juvenile.png": [
+          "pine_juvenile"
+        ],
+        "ecosystem/forest/pine_sapling.png": [
+          "pine_sapling"
+        ],
+        "ecosystem/forest/birch_juvenile.png": [
+          "birch_juvenile"
+        ],
+        "ecosystem/forest/birch_sapling.png": [
+          "birch_sapling"
+        ],
+        "ecosystem/forest/deadwood_snag.png": [
+          "deadwood_snag"
+        ],
+        "ecosystem/forest/silverleaf_shrub.png": [
+          "silverleaf_shrub"
+        ],
+        "ecosystem/forest/fern_mature.png": [
+          "fern_mature"
+        ],
+        "ecosystem/forest/fern_unfurling.png": [
+          "fern_unfurling"
+        ],
+        "ecosystem/forest/meadow_sedge.png": [
+          "meadow_sedge"
+        ],
+        "ecosystem/forest/ivory_wildflowers.png": [
+          "ivory_wildflowers"
+        ],
+        "ecosystem/forest/luminous_fungi.png": [
+          "luminous_fungi"
+        ],
+        "ecosystem/forest/mushroom_stump.png": [
+          "mushroom_stump"
+        ],
+        "ecosystem/forest/mossy_fallen_log.png": [
+          "mossy_fallen_log"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "17_glowing_blue_mushrooms.png",
+          "albedo": "flora_readability/forest/luminous_fungi.png",
+          "emission_mask": "emission/readability_luminous_fungi.png",
+          "size": [
+            40,
+            40
+          ],
+          "anchor": [
+            21,
+            39
+          ],
+          "light_origin_px": [
+            16,
+            12
+          ],
+          "tint": "#71C49A",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        },
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "19_mossy_fallen_log.png",
+          "albedo": "flora_readability/forest/mossy_fallen_log.png",
+          "emission_mask": "emission/readability_mossy_fallen_log.png",
+          "size": [
+            156,
+            72
+          ],
+          "anchor": [
+            20,
+            71
+          ],
+          "light_origin_px": [
+            100,
+            27
+          ],
+          "tint": "#709F94",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "volcano": {
+      "assets": {
+        "crimson_lava_brush_young": {
+          "asset": {
+            "file": "flora_readability/volcano/crimson_lava_brush_young.png",
+            "width": 31,
+            "height": 29,
+            "anchor": [
+              14,
+              28
+            ],
+            "bounds": [
+              0,
+              0,
+              31,
+              29
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              9,
+              5
+            ]
+          ]
+        },
+        "crimson_lava_brush_developing": {
+          "asset": {
+            "file": "flora_readability/volcano/crimson_lava_brush_developing.png",
+            "width": 66,
+            "height": 60,
+            "anchor": [
+              30,
+              59
+            ],
+            "bounds": [
+              0,
+              0,
+              66,
+              60
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              21,
+              8
+            ]
+          ]
+        },
+        "crimson_lava_brush_mature": {
+          "asset": {
+            "file": "flora_readability/volcano/crimson_lava_brush_mature.png",
+            "width": 121,
+            "height": 96,
+            "anchor": [
+              56,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              121,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              34,
+              14
+            ]
+          ]
+        },
+        "ember_flower_cluster_young": {
+          "asset": {
+            "file": "flora_readability/volcano/ember_flower_cluster_young.png",
+            "width": 20,
+            "height": 24,
+            "anchor": [
+              8,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              20,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              8,
+              4
+            ]
+          ]
+        },
+        "ember_flower_cluster_developing": {
+          "asset": {
+            "file": "flora_readability/volcano/ember_flower_cluster_developing.png",
+            "width": 24,
+            "height": 30,
+            "anchor": [
+              10,
+              29
+            ],
+            "bounds": [
+              0,
+              0,
+              24,
+              30
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              11,
+              4
+            ]
+          ]
+        },
+        "ember_flower_cluster_mature": {
+          "asset": {
+            "file": "flora_readability/volcano/ember_flower_cluster_mature.png",
+            "width": 55,
+            "height": 48,
+            "anchor": [
+              25,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              55,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              7
+            ]
+          ]
+        },
+        "ember_bloom": {
+          "asset": {
+            "file": "flora_readability/volcano/ember_bloom.png",
+            "width": 58,
+            "height": 56,
+            "anchor": [
+              31,
+              55
+            ],
+            "bounds": [
+              0,
+              0,
+              58,
+              56
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              16,
+              6
+            ]
+          ]
+        },
+        "ash_stalks": {
+          "asset": {
+            "file": "flora_readability/volcano/ash_stalks.png",
+            "width": 40,
+            "height": 48,
+            "anchor": [
+              18,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              40,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              5
+            ]
+          ]
+        },
+        "scorched_branches": {
+          "asset": {
+            "file": "flora_readability/volcano/scorched_branches.png",
+            "width": 133,
+            "height": 104,
+            "anchor": [
+              56,
+              103
+            ],
+            "bounds": [
+              0,
+              0,
+              133,
+              104
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              37,
+              16
+            ]
+          ]
+        },
+        "ash_grasses": {
+          "asset": {
+            "file": "flora_readability/volcano/ash_grasses.png",
+            "width": 25,
+            "height": 24,
+            "anchor": [
+              12,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              25,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              7,
+              4
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:volcano:crimson_lava_brush",
+          "frames": [
+            {
+              "file": "flora_readability/volcano/crimson_lava_brush_young.png",
+              "width": 31,
+              "height": 29,
+              "anchor": [
+                14,
+                28
+              ],
+              "bounds": [
+                0,
+                0,
+                31,
+                29
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/volcano/crimson_lava_brush_developing.png",
+              "width": 66,
+              "height": 60,
+              "anchor": [
+                30,
+                59
+              ],
+              "bounds": [
+                0,
+                0,
+                66,
+                60
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/volcano/crimson_lava_brush_mature.png",
+              "width": 121,
+              "height": 96,
+              "anchor": [
+                56,
+                95
+              ],
+              "bounds": [
+                0,
+                0,
+                121,
+                96
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            56,
+            95
+          ],
+          "size": [
+            121,
+            96
+          ]
+        },
+        {
+          "id": "readability:volcano:ember_flower_cluster",
+          "frames": [
+            {
+              "file": "flora_readability/volcano/ember_flower_cluster_young.png",
+              "width": 20,
+              "height": 24,
+              "anchor": [
+                8,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                20,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/volcano/ember_flower_cluster_developing.png",
+              "width": 24,
+              "height": 30,
+              "anchor": [
+                10,
+                29
+              ],
+              "bounds": [
+                0,
+                0,
+                24,
+                30
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/volcano/ember_flower_cluster_mature.png",
+              "width": 55,
+              "height": 48,
+              "anchor": [
+                25,
+                47
+              ],
+              "bounds": [
+                0,
+                0,
+                55,
+                48
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            25,
+            47
+          ],
+          "size": [
+            55,
+            48
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/volcano/crimson_lava_brush_young.png": [
+          "crimson_lava_brush_young"
+        ],
+        "ecosystem/volcano/crimson_lava_brush_developing.png": [
+          "crimson_lava_brush_developing"
+        ],
+        "ecosystem/volcano/crimson_lava_brush_mature.png": [
+          "crimson_lava_brush_mature"
+        ],
+        "ecosystem/volcano/ember_flower_cluster_young.png": [
+          "ember_flower_cluster_young"
+        ],
+        "ecosystem/volcano/ember_flower_cluster_developing.png": [
+          "ember_flower_cluster_developing"
+        ],
+        "ecosystem/volcano/ember_flower_cluster_mature.png": [
+          "ember_flower_cluster_mature"
+        ],
+        "ecosystem/volcano/ember_bloom.png": [
+          "ember_bloom"
+        ],
+        "ecosystem/volcano/ash_stalks.png": [
+          "ash_stalks"
+        ],
+        "ecosystem/volcano/scorched_branches.png": [
+          "scorched_branches"
+        ],
+        "ecosystem/volcano/ash_grasses.png": [
+          "ash_grasses"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "18_ember_bloom.png",
+          "albedo": "flora_readability/volcano/ember_bloom.png",
+          "emission_mask": "emission/readability_ember_bloom.png",
+          "size": [
+            58,
+            56
+          ],
+          "anchor": [
+            31,
+            55
+          ],
+          "light_origin_px": [
+            36,
+            36
+          ],
+          "tint": "#CF9B7B",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "desert": {
+      "assets": {
+        "silver_agave_compact": {
+          "asset": {
+            "file": "flora_readability/desert/silver_agave_compact.png",
+            "width": 39,
+            "height": 36,
+            "anchor": [
+              18,
+              35
+            ],
+            "bounds": [
+              0,
+              0,
+              39,
+              36
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              5
+            ]
+          ]
+        },
+        "silver_agave_spread": {
+          "asset": {
+            "file": "flora_readability/desert/silver_agave_spread.png",
+            "width": 82,
+            "height": 50,
+            "anchor": [
+              37,
+              49
+            ],
+            "bounds": [
+              0,
+              0,
+              82,
+              50
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              8
+            ]
+          ]
+        },
+        "sunbaked_grass_compact": {
+          "asset": {
+            "file": "flora_readability/desert/sunbaked_grass_compact.png",
+            "width": 29,
+            "height": 28,
+            "anchor": [
+              14,
+              27
+            ],
+            "bounds": [
+              0,
+              0,
+              29,
+              28
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              6
+            ]
+          ]
+        },
+        "sunbaked_grass_windswept": {
+          "asset": {
+            "file": "flora_readability/desert/sunbaked_grass_windswept.png",
+            "width": 41,
+            "height": 32,
+            "anchor": [
+              10,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              41,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              6
+            ]
+          ]
+        },
+        "dry_brush_forked": {
+          "asset": {
+            "file": "flora_readability/desert/dry_brush_forked.png",
+            "width": 47,
+            "height": 48,
+            "anchor": [
+              18,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              47,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              15,
+              8
+            ]
+          ]
+        },
+        "dry_brush_windswept": {
+          "asset": {
+            "file": "flora_readability/desert/dry_brush_windswept.png",
+            "width": 73,
+            "height": 52,
+            "anchor": [
+              52,
+              51
+            ],
+            "bounds": [
+              0,
+              0,
+              73,
+              52
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              8
+            ]
+          ]
+        },
+        "barrel_cactus_round": {
+          "asset": {
+            "file": "flora_readability/desert/barrel_cactus_round.png",
+            "width": 56,
+            "height": 56,
+            "anchor": [
+              27,
+              55
+            ],
+            "bounds": [
+              0,
+              0,
+              56,
+              56
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              17,
+              8
+            ]
+          ]
+        },
+        "barrel_cactus_leaning": {
+          "asset": {
+            "file": "flora_readability/desert/barrel_cactus_leaning.png",
+            "width": 46,
+            "height": 64,
+            "anchor": [
+              19,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              46,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              16,
+              8
+            ]
+          ]
+        },
+        "flowering_saguaro_young": {
+          "asset": {
+            "file": "flora_readability/desert/flowering_saguaro_young.png",
+            "width": 25,
+            "height": 53,
+            "anchor": [
+              9,
+              52
+            ],
+            "bounds": [
+              0,
+              0,
+              25,
+              53
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              8,
+              5
+            ]
+          ]
+        },
+        "flowering_saguaro_developing": {
+          "asset": {
+            "file": "flora_readability/desert/flowering_saguaro_developing.png",
+            "width": 71,
+            "height": 109,
+            "anchor": [
+              35,
+              108
+            ],
+            "bounds": [
+              0,
+              0,
+              71,
+              109
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        },
+        "flowering_saguaro_mature": {
+          "asset": {
+            "file": "flora_readability/desert/flowering_saguaro_mature.png",
+            "width": 85,
+            "height": 176,
+            "anchor": [
+              38,
+              175
+            ],
+            "bounds": [
+              0,
+              0,
+              85,
+              176
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              29,
+              15
+            ]
+          ]
+        },
+        "silver_agave_mature": {
+          "asset": {
+            "file": "flora_readability/desert/silver_agave_mature.png",
+            "width": 95,
+            "height": 80,
+            "anchor": [
+              41,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              95,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              39,
+              11
+            ]
+          ]
+        },
+        "dune_flower": {
+          "asset": {
+            "file": "flora_readability/desert/dune_flower.png",
+            "width": 28,
+            "height": 32,
+            "anchor": [
+              16,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              28,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              11,
+              5
+            ]
+          ]
+        },
+        "desert_dead_tree": {
+          "asset": {
+            "file": "flora_readability/desert/desert_dead_tree.png",
+            "width": 153,
+            "height": 144,
+            "anchor": [
+              73,
+              143
+            ],
+            "bounds": [
+              0,
+              0,
+              153,
+              144
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              52,
+              15
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:desert:flowering_saguaro",
+          "frames": [
+            {
+              "file": "flora_readability/desert/flowering_saguaro_young.png",
+              "width": 25,
+              "height": 53,
+              "anchor": [
+                9,
+                52
+              ],
+              "bounds": [
+                0,
+                0,
+                25,
+                53
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/desert/flowering_saguaro_developing.png",
+              "width": 71,
+              "height": 109,
+              "anchor": [
+                35,
+                108
+              ],
+              "bounds": [
+                0,
+                0,
+                71,
+                109
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/desert/flowering_saguaro_mature.png",
+              "width": 85,
+              "height": 176,
+              "anchor": [
+                38,
+                175
+              ],
+              "bounds": [
+                0,
+                0,
+                85,
+                176
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            38,
+            175
+          ],
+          "size": [
+            85,
+            176
+          ]
+        },
+        {
+          "id": "readability:desert:silver_agave",
+          "frames": [
+            {
+              "file": "flora_readability/desert/silver_agave_compact.png",
+              "width": 39,
+              "height": 36,
+              "anchor": [
+                18,
+                35
+              ],
+              "bounds": [
+                0,
+                0,
+                39,
+                36
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/desert/silver_agave_spread.png",
+              "width": 82,
+              "height": 50,
+              "anchor": [
+                37,
+                49
+              ],
+              "bounds": [
+                0,
+                0,
+                82,
+                50
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/desert/silver_agave_mature.png",
+              "width": 95,
+              "height": 80,
+              "anchor": [
+                41,
+                79
+              ],
+              "bounds": [
+                0,
+                0,
+                95,
+                80
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            41,
+            79
+          ],
+          "size": [
+            95,
+            80
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/desert/silver_agave_young.png": [
+          "silver_agave_compact"
+        ],
+        "ecosystem/desert/silver_agave_developing.png": [
+          "silver_agave_spread"
+        ],
+        "ecosystem/desert/sunbaked_grass.png": [
+          "sunbaked_grass_compact",
+          "sunbaked_grass_windswept"
+        ],
+        "ecosystem/desert/dry_brush.png": [
+          "dry_brush_forked",
+          "dry_brush_windswept"
+        ],
+        "ecosystem/desert/barrel_cactus.png": [
+          "barrel_cactus_round",
+          "barrel_cactus_leaning"
+        ],
+        "ecosystem/desert/flowering_saguaro_young.png": [
+          "flowering_saguaro_young"
+        ],
+        "ecosystem/desert/flowering_saguaro_developing.png": [
+          "flowering_saguaro_developing"
+        ],
+        "ecosystem/desert/flowering_saguaro_mature.png": [
+          "flowering_saguaro_mature"
+        ],
+        "ecosystem/desert/silver_agave_mature.png": [
+          "silver_agave_mature"
+        ],
+        "ecosystem/desert/dune_flower.png": [
+          "dune_flower"
+        ],
+        "ecosystem/desert/desert_dead_tree.png": [
+          "desert_dead_tree"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "08_dune_flower.png",
+          "albedo": "flora_readability/desert/dune_flower.png",
+          "emission_mask": "emission/readability_dune_flower.png",
+          "size": [
+            28,
+            32
+          ],
+          "anchor": [
+            16,
+            31
+          ],
+          "light_origin_px": [
+            18,
+            5
+          ],
+          "tint": "#D9D0AC",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "cave": {
+      "assets": {
+        "pale_cave_fungi_young": {
+          "asset": {
+            "file": "flora_readability/cave/pale_cave_fungi_young.png",
+            "width": 25,
+            "height": 24,
+            "anchor": [
+              14,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              25,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              8,
+              5
+            ]
+          ]
+        },
+        "pale_cave_fungi_developing": {
+          "asset": {
+            "file": "flora_readability/cave/pale_cave_fungi_developing.png",
+            "width": 43,
+            "height": 40,
+            "anchor": [
+              16,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              43,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              14,
+              6
+            ]
+          ]
+        },
+        "pale_cave_fungi_mature": {
+          "asset": {
+            "file": "flora_readability/cave/pale_cave_fungi_mature.png",
+            "width": 70,
+            "height": 64,
+            "anchor": [
+              34,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              70,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        },
+        "azure_cave_fungi_young": {
+          "asset": {
+            "file": "flora_readability/cave/azure_cave_fungi_young.png",
+            "width": 23,
+            "height": 24,
+            "anchor": [
+              8,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              23,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              6,
+              4
+            ]
+          ]
+        },
+        "azure_cave_fungi_developing": {
+          "asset": {
+            "file": "flora_readability/cave/azure_cave_fungi_developing.png",
+            "width": 44,
+            "height": 45,
+            "anchor": [
+              24,
+              44
+            ],
+            "bounds": [
+              0,
+              0,
+              44,
+              45
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              6
+            ]
+          ]
+        },
+        "azure_cave_fungi_mature": {
+          "asset": {
+            "file": "flora_readability/cave/azure_cave_fungi_mature.png",
+            "width": 76,
+            "height": 72,
+            "anchor": [
+              32,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              76,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              23,
+              10
+            ]
+          ]
+        },
+        "dry_root_fan": {
+          "asset": {
+            "file": "flora_readability/cave/dry_root_fan.png",
+            "width": 112,
+            "height": 80,
+            "anchor": [
+              63,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              112,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              37,
+              13
+            ]
+          ]
+        },
+        "ochre_fungi_tuft": {
+          "asset": {
+            "file": "flora_readability/cave/ochre_fungi_tuft.png",
+            "width": 46,
+            "height": 40,
+            "anchor": [
+              18,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              46,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              13,
+              6
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:cave:pale_cave_fungi",
+          "frames": [
+            {
+              "file": "flora_readability/cave/pale_cave_fungi_young.png",
+              "width": 25,
+              "height": 24,
+              "anchor": [
+                14,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                25,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cave/pale_cave_fungi_developing.png",
+              "width": 43,
+              "height": 40,
+              "anchor": [
+                16,
+                39
+              ],
+              "bounds": [
+                0,
+                0,
+                43,
+                40
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cave/pale_cave_fungi_mature.png",
+              "width": 70,
+              "height": 64,
+              "anchor": [
+                34,
+                63
+              ],
+              "bounds": [
+                0,
+                0,
+                70,
+                64
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            34,
+            63
+          ],
+          "size": [
+            70,
+            64
+          ]
+        },
+        {
+          "id": "readability:cave:azure_cave_fungi",
+          "frames": [
+            {
+              "file": "flora_readability/cave/azure_cave_fungi_young.png",
+              "width": 23,
+              "height": 24,
+              "anchor": [
+                8,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                23,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cave/azure_cave_fungi_developing.png",
+              "width": 44,
+              "height": 45,
+              "anchor": [
+                24,
+                44
+              ],
+              "bounds": [
+                0,
+                0,
+                44,
+                45
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cave/azure_cave_fungi_mature.png",
+              "width": 76,
+              "height": 72,
+              "anchor": [
+                32,
+                71
+              ],
+              "bounds": [
+                0,
+                0,
+                76,
+                72
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            32,
+            71
+          ],
+          "size": [
+            76,
+            72
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/cave/pale_cave_fungi_young.png": [
+          "pale_cave_fungi_young"
+        ],
+        "ecosystem/cave/pale_cave_fungi_developing.png": [
+          "pale_cave_fungi_developing"
+        ],
+        "ecosystem/cave/pale_cave_fungi_mature.png": [
+          "pale_cave_fungi_mature"
+        ],
+        "ecosystem/cave/azure_cave_fungi_young.png": [
+          "azure_cave_fungi_young"
+        ],
+        "ecosystem/cave/azure_cave_fungi_developing.png": [
+          "azure_cave_fungi_developing"
+        ],
+        "ecosystem/cave/azure_cave_fungi_mature.png": [
+          "azure_cave_fungi_mature"
+        ],
+        "ecosystem/cave/dry_root_fan.png": [
+          "dry_root_fan"
+        ],
+        "ecosystem/cave/ochre_fungi_tuft.png": [
+          "ochre_fungi_tuft"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "11_azure_cave_fungi.png",
+          "albedo": "flora_readability/cave/azure_cave_fungi_mature.png",
+          "emission_mask": "emission/readability_azure_cave_fungi_mature.png",
+          "size": [
+            76,
+            72
+          ],
+          "anchor": [
+            32,
+            71
+          ],
+          "light_origin_px": [
+            34,
+            24
+          ],
+          "tint": "#76D8EC",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        }
+      ]
+    },
+    "crypt": {
+      "assets": {
+        "weeping_mourning_willow_young": {
+          "asset": {
+            "file": "flora_readability/crypt/weeping_mourning_willow_young.png",
+            "width": 47,
+            "height": 53,
+            "anchor": [
+              16,
+              52
+            ],
+            "bounds": [
+              0,
+              0,
+              47,
+              53
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              16,
+              7
+            ]
+          ]
+        },
+        "weeping_mourning_willow_developing": {
+          "asset": {
+            "file": "flora_readability/crypt/weeping_mourning_willow_developing.png",
+            "width": 108,
+            "height": 108,
+            "anchor": [
+              32,
+              107
+            ],
+            "bounds": [
+              0,
+              0,
+              108,
+              108
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              34,
+              13
+            ]
+          ]
+        },
+        "weeping_mourning_willow_mature": {
+          "asset": {
+            "file": "flora_readability/crypt/weeping_mourning_willow_mature.png",
+            "width": 194,
+            "height": 176,
+            "anchor": [
+              105,
+              175
+            ],
+            "bounds": [
+              0,
+              0,
+              194,
+              176
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              57,
+              25
+            ]
+          ]
+        },
+        "spectral_toadstools_young": {
+          "asset": {
+            "file": "flora_readability/crypt/spectral_toadstools_young.png",
+            "width": 21,
+            "height": 23,
+            "anchor": [
+              8,
+              22
+            ],
+            "bounds": [
+              0,
+              0,
+              21,
+              23
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              8,
+              4
+            ]
+          ]
+        },
+        "spectral_toadstools_developing": {
+          "asset": {
+            "file": "flora_readability/crypt/spectral_toadstools_developing.png",
+            "width": 39,
+            "height": 35,
+            "anchor": [
+              17,
+              34
+            ],
+            "bounds": [
+              0,
+              0,
+              39,
+              35
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              14,
+              5
+            ]
+          ]
+        },
+        "spectral_toadstools_mature": {
+          "asset": {
+            "file": "flora_readability/crypt/spectral_toadstools_mature.png",
+            "width": 62,
+            "height": 56,
+            "anchor": [
+              32,
+              55
+            ],
+            "bounds": [
+              0,
+              0,
+              62,
+              56
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              8
+            ]
+          ]
+        },
+        "spectral_lantern_flowers": {
+          "asset": {
+            "file": "flora_readability/crypt/spectral_lantern_flowers.png",
+            "width": 39,
+            "height": 48,
+            "anchor": [
+              17,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              39,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              7
+            ]
+          ]
+        },
+        "thorn_brush": {
+          "asset": {
+            "file": "flora_readability/crypt/thorn_brush.png",
+            "width": 78,
+            "height": 64,
+            "anchor": [
+              30,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              78,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              31,
+              10
+            ]
+          ]
+        },
+        "bone_white_caps": {
+          "asset": {
+            "file": "flora_readability/crypt/bone_white_caps.png",
+            "width": 28,
+            "height": 32,
+            "anchor": [
+              15,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              28,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              9,
+              5
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:crypt:weeping_mourning_willow",
+          "frames": [
+            {
+              "file": "flora_readability/crypt/weeping_mourning_willow_young.png",
+              "width": 47,
+              "height": 53,
+              "anchor": [
+                16,
+                52
+              ],
+              "bounds": [
+                0,
+                0,
+                47,
+                53
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crypt/weeping_mourning_willow_developing.png",
+              "width": 108,
+              "height": 108,
+              "anchor": [
+                32,
+                107
+              ],
+              "bounds": [
+                0,
+                0,
+                108,
+                108
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crypt/weeping_mourning_willow_mature.png",
+              "width": 194,
+              "height": 176,
+              "anchor": [
+                105,
+                175
+              ],
+              "bounds": [
+                0,
+                0,
+                194,
+                176
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            105,
+            175
+          ],
+          "size": [
+            194,
+            176
+          ]
+        },
+        {
+          "id": "readability:crypt:spectral_toadstools",
+          "frames": [
+            {
+              "file": "flora_readability/crypt/spectral_toadstools_young.png",
+              "width": 21,
+              "height": 23,
+              "anchor": [
+                8,
+                22
+              ],
+              "bounds": [
+                0,
+                0,
+                21,
+                23
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crypt/spectral_toadstools_developing.png",
+              "width": 39,
+              "height": 35,
+              "anchor": [
+                17,
+                34
+              ],
+              "bounds": [
+                0,
+                0,
+                39,
+                35
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crypt/spectral_toadstools_mature.png",
+              "width": 62,
+              "height": 56,
+              "anchor": [
+                32,
+                55
+              ],
+              "bounds": [
+                0,
+                0,
+                62,
+                56
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            32,
+            55
+          ],
+          "size": [
+            62,
+            56
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/crypt/weeping_mourning_willow_young.png": [
+          "weeping_mourning_willow_young"
+        ],
+        "ecosystem/crypt/weeping_mourning_willow_developing.png": [
+          "weeping_mourning_willow_developing"
+        ],
+        "ecosystem/crypt/weeping_mourning_willow_mature.png": [
+          "weeping_mourning_willow_mature"
+        ],
+        "ecosystem/crypt/spectral_toadstools_young.png": [
+          "spectral_toadstools_young"
+        ],
+        "ecosystem/crypt/spectral_toadstools_developing.png": [
+          "spectral_toadstools_developing"
+        ],
+        "ecosystem/crypt/spectral_toadstools_mature.png": [
+          "spectral_toadstools_mature"
+        ],
+        "ecosystem/crypt/spectral_lantern_flowers.png": [
+          "spectral_lantern_flowers"
+        ],
+        "ecosystem/crypt/thorn_brush.png": [
+          "thorn_brush"
+        ],
+        "ecosystem/crypt/bone_white_caps.png": [
+          "bone_white_caps"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "17_spectral_lantern_flowers.png",
+          "albedo": "flora_readability/crypt/spectral_lantern_flowers.png",
+          "emission_mask": "emission/readability_spectral_lantern_flowers.png",
+          "size": [
+            39,
+            48
+          ],
+          "anchor": [
+            17,
+            47
+          ],
+          "light_origin_px": [
+            20,
+            12
+          ],
+          "tint": "#95D9D9",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        }
+      ]
+    },
+    "crystal_cavern": {
+      "assets": {
+        "cyan_crystal_tree_young": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/cyan_crystal_tree_young.png",
+            "width": 37,
+            "height": 53,
+            "anchor": [
+              15,
+              52
+            ],
+            "bounds": [
+              0,
+              0,
+              37,
+              53
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              5
+            ]
+          ]
+        },
+        "cyan_crystal_tree_developing": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/cyan_crystal_tree_developing.png",
+            "width": 99,
+            "height": 109,
+            "anchor": [
+              44,
+              108
+            ],
+            "bounds": [
+              0,
+              0,
+              99,
+              109
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              28,
+              11
+            ]
+          ]
+        },
+        "cyan_crystal_tree_mature": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/cyan_crystal_tree_mature.png",
+            "width": 179,
+            "height": 176,
+            "anchor": [
+              77,
+              175
+            ],
+            "bounds": [
+              0,
+              0,
+              179,
+              176
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              50,
+              16
+            ]
+          ]
+        },
+        "pink_crystal_tree_young": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/pink_crystal_tree_young.png",
+            "width": 30,
+            "height": 48,
+            "anchor": [
+              17,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              30,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              5
+            ]
+          ]
+        },
+        "pink_crystal_tree_developing": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/pink_crystal_tree_developing.png",
+            "width": 79,
+            "height": 99,
+            "anchor": [
+              35,
+              98
+            ],
+            "bounds": [
+              0,
+              0,
+              79,
+              99
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              22,
+              9
+            ]
+          ]
+        },
+        "pink_crystal_tree_mature": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/pink_crystal_tree_mature.png",
+            "width": 173,
+            "height": 160,
+            "anchor": [
+              75,
+              159
+            ],
+            "bounds": [
+              0,
+              0,
+              173,
+              160
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              48,
+              16
+            ]
+          ]
+        },
+        "glowbells": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/glowbells.png",
+            "width": 53,
+            "height": 56,
+            "anchor": [
+              27,
+              55
+            ],
+            "bounds": [
+              0,
+              0,
+              53,
+              56
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              19,
+              7
+            ]
+          ]
+        },
+        "crystal_fossil_fern": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/crystal_fossil_fern.png",
+            "width": 68,
+            "height": 72,
+            "anchor": [
+              27,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              68,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              22,
+              10
+            ]
+          ]
+        },
+        "mineral_shrub": {
+          "asset": {
+            "file": "flora_readability/crystal_cavern/mineral_shrub.png",
+            "width": 69,
+            "height": 64,
+            "anchor": [
+              34,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              69,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:crystal_cavern:cyan_crystal_tree",
+          "frames": [
+            {
+              "file": "flora_readability/crystal_cavern/cyan_crystal_tree_young.png",
+              "width": 37,
+              "height": 53,
+              "anchor": [
+                15,
+                52
+              ],
+              "bounds": [
+                0,
+                0,
+                37,
+                53
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crystal_cavern/cyan_crystal_tree_developing.png",
+              "width": 99,
+              "height": 109,
+              "anchor": [
+                44,
+                108
+              ],
+              "bounds": [
+                0,
+                0,
+                99,
+                109
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crystal_cavern/cyan_crystal_tree_mature.png",
+              "width": 179,
+              "height": 176,
+              "anchor": [
+                77,
+                175
+              ],
+              "bounds": [
+                0,
+                0,
+                179,
+                176
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            77,
+            175
+          ],
+          "size": [
+            179,
+            176
+          ]
+        },
+        {
+          "id": "readability:crystal_cavern:pink_crystal_tree",
+          "frames": [
+            {
+              "file": "flora_readability/crystal_cavern/pink_crystal_tree_young.png",
+              "width": 30,
+              "height": 48,
+              "anchor": [
+                17,
+                47
+              ],
+              "bounds": [
+                0,
+                0,
+                30,
+                48
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crystal_cavern/pink_crystal_tree_developing.png",
+              "width": 79,
+              "height": 99,
+              "anchor": [
+                35,
+                98
+              ],
+              "bounds": [
+                0,
+                0,
+                79,
+                99
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/crystal_cavern/pink_crystal_tree_mature.png",
+              "width": 173,
+              "height": 160,
+              "anchor": [
+                75,
+                159
+              ],
+              "bounds": [
+                0,
+                0,
+                173,
+                160
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            75,
+            159
+          ],
+          "size": [
+            173,
+            160
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/crystal_cavern/cyan_crystal_tree_young.png": [
+          "cyan_crystal_tree_young"
+        ],
+        "ecosystem/crystal_cavern/cyan_crystal_tree_developing.png": [
+          "cyan_crystal_tree_developing"
+        ],
+        "ecosystem/crystal_cavern/cyan_crystal_tree_mature.png": [
+          "cyan_crystal_tree_mature"
+        ],
+        "ecosystem/crystal_cavern/pink_crystal_tree_young.png": [
+          "pink_crystal_tree_young"
+        ],
+        "ecosystem/crystal_cavern/pink_crystal_tree_developing.png": [
+          "pink_crystal_tree_developing"
+        ],
+        "ecosystem/crystal_cavern/pink_crystal_tree_mature.png": [
+          "pink_crystal_tree_mature"
+        ],
+        "ecosystem/crystal_cavern/glowbells.png": [
+          "glowbells"
+        ],
+        "ecosystem/crystal_cavern/crystal_fossil_fern.png": [
+          "crystal_fossil_fern"
+        ],
+        "ecosystem/crystal_cavern/mineral_shrub.png": [
+          "mineral_shrub"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "18_glowbells.png",
+          "albedo": "flora_readability/crystal_cavern/glowbells.png",
+          "emission_mask": "emission/readability_glowbells.png",
+          "size": [
+            53,
+            56
+          ],
+          "anchor": [
+            27,
+            55
+          ],
+          "light_origin_px": [
+            38,
+            11
+          ],
+          "tint": "#86C5D6",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "poison_swamp": {
+      "assets": {
+        "tangled_mangrove_young": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/tangled_mangrove_young.png",
+            "width": 59,
+            "height": 58,
+            "anchor": [
+              15,
+              57
+            ],
+            "bounds": [
+              0,
+              0,
+              59,
+              58
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              31,
+              7
+            ]
+          ]
+        },
+        "tangled_mangrove_developing": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/tangled_mangrove_developing.png",
+            "width": 124,
+            "height": 119,
+            "anchor": [
+              63,
+              118
+            ],
+            "bounds": [
+              0,
+              0,
+              124,
+              119
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              40,
+              14
+            ]
+          ]
+        },
+        "tangled_mangrove_mature": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/tangled_mangrove_mature.png",
+            "width": 206,
+            "height": 192,
+            "anchor": [
+              77,
+              191
+            ],
+            "bounds": [
+              0,
+              0,
+              206,
+              192
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              60,
+              27
+            ]
+          ]
+        },
+        "acid_cap_mushrooms_young": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/acid_cap_mushrooms_young.png",
+            "width": 18,
+            "height": 24,
+            "anchor": [
+              11,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              18,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              6,
+              4
+            ]
+          ]
+        },
+        "acid_cap_mushrooms_developing": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/acid_cap_mushrooms_developing.png",
+            "width": 46,
+            "height": 45,
+            "anchor": [
+              20,
+              44
+            ],
+            "bounds": [
+              0,
+              0,
+              46,
+              45
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              14,
+              7
+            ]
+          ]
+        },
+        "acid_cap_mushrooms_mature": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/acid_cap_mushrooms_mature.png",
+            "width": 67,
+            "height": 72,
+            "anchor": [
+              28,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              67,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              22,
+              10
+            ]
+          ]
+        },
+        "glowing_mushrooms": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/glowing_mushrooms.png",
+            "width": 55,
+            "height": 48,
+            "anchor": [
+              24,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              55,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              7
+            ]
+          ]
+        },
+        "sealed_bog_pod": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/sealed_bog_pod.png",
+            "width": 68,
+            "height": 64,
+            "anchor": [
+              39,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              68,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              21,
+              8
+            ]
+          ]
+        },
+        "bog_lotus": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/bog_lotus.png",
+            "width": 45,
+            "height": 40,
+            "anchor": [
+              19,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              45,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              13,
+              7
+            ]
+          ]
+        },
+        "marsh_reeds": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/marsh_reeds.png",
+            "width": 52,
+            "height": 56,
+            "anchor": [
+              23,
+              55
+            ],
+            "bounds": [
+              0,
+              0,
+              52,
+              56
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              15,
+              7
+            ]
+          ]
+        },
+        "mire_stump": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/mire_stump.png",
+            "width": 118,
+            "height": 104,
+            "anchor": [
+              35,
+              103
+            ],
+            "bounds": [
+              0,
+              0,
+              118,
+              104
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              51,
+              16
+            ]
+          ]
+        },
+        "pitcher_plant": {
+          "asset": {
+            "file": "flora_readability/poison_swamp/pitcher_plant.png",
+            "width": 56,
+            "height": 64,
+            "anchor": [
+              26,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              56,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              8
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:poison_swamp:tangled_mangrove",
+          "frames": [
+            {
+              "file": "flora_readability/poison_swamp/tangled_mangrove_young.png",
+              "width": 59,
+              "height": 58,
+              "anchor": [
+                15,
+                57
+              ],
+              "bounds": [
+                0,
+                0,
+                59,
+                58
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/poison_swamp/tangled_mangrove_developing.png",
+              "width": 124,
+              "height": 119,
+              "anchor": [
+                63,
+                118
+              ],
+              "bounds": [
+                0,
+                0,
+                124,
+                119
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/poison_swamp/tangled_mangrove_mature.png",
+              "width": 206,
+              "height": 192,
+              "anchor": [
+                77,
+                191
+              ],
+              "bounds": [
+                0,
+                0,
+                206,
+                192
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            77,
+            191
+          ],
+          "size": [
+            206,
+            192
+          ]
+        },
+        {
+          "id": "readability:poison_swamp:acid_cap_mushrooms",
+          "frames": [
+            {
+              "file": "flora_readability/poison_swamp/acid_cap_mushrooms_young.png",
+              "width": 18,
+              "height": 24,
+              "anchor": [
+                11,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                18,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/poison_swamp/acid_cap_mushrooms_developing.png",
+              "width": 46,
+              "height": 45,
+              "anchor": [
+                20,
+                44
+              ],
+              "bounds": [
+                0,
+                0,
+                46,
+                45
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/poison_swamp/acid_cap_mushrooms_mature.png",
+              "width": 67,
+              "height": 72,
+              "anchor": [
+                28,
+                71
+              ],
+              "bounds": [
+                0,
+                0,
+                67,
+                72
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            28,
+            71
+          ],
+          "size": [
+            67,
+            72
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/poison_swamp/tangled_mangrove_young.png": [
+          "tangled_mangrove_young"
+        ],
+        "ecosystem/poison_swamp/tangled_mangrove_developing.png": [
+          "tangled_mangrove_developing"
+        ],
+        "ecosystem/poison_swamp/tangled_mangrove_mature.png": [
+          "tangled_mangrove_mature"
+        ],
+        "ecosystem/poison_swamp/acid_cap_mushrooms_young.png": [
+          "acid_cap_mushrooms_young"
+        ],
+        "ecosystem/poison_swamp/acid_cap_mushrooms_developing.png": [
+          "acid_cap_mushrooms_developing"
+        ],
+        "ecosystem/poison_swamp/acid_cap_mushrooms_mature.png": [
+          "acid_cap_mushrooms_mature"
+        ],
+        "ecosystem/poison_swamp/glowing_mushrooms.png": [
+          "glowing_mushrooms"
+        ],
+        "ecosystem/poison_swamp/sealed_bog_pod.png": [
+          "sealed_bog_pod"
+        ],
+        "ecosystem/poison_swamp/bog_lotus.png": [
+          "bog_lotus"
+        ],
+        "ecosystem/poison_swamp/marsh_reeds.png": [
+          "marsh_reeds"
+        ],
+        "ecosystem/poison_swamp/mire_stump.png": [
+          "mire_stump"
+        ],
+        "ecosystem/poison_swamp/pitcher_plant.png": [
+          "pitcher_plant"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "20_glowing_mushrooms.png",
+          "albedo": "flora_readability/poison_swamp/glowing_mushrooms.png",
+          "emission_mask": "emission/readability_glowing_mushrooms.png",
+          "size": [
+            55,
+            48
+          ],
+          "anchor": [
+            24,
+            47
+          ],
+          "light_origin_px": [
+            24,
+            14
+          ],
+          "tint": "#87D4AA",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        },
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "11_radioactive_pod.png",
+          "albedo": "flora_readability/poison_swamp/sealed_bog_pod.png",
+          "emission_mask": "emission/readability_sealed_bog_pod.png",
+          "size": [
+            68,
+            64
+          ],
+          "anchor": [
+            39,
+            63
+          ],
+          "light_origin_px": [
+            36,
+            26
+          ],
+          "tint": "#A9BC85",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "ancient_ruins": {
+      "assets": {
+        "ancient_fern_young": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/ancient_fern_young.png",
+            "width": 18,
+            "height": 24,
+            "anchor": [
+              8,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              18,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              9,
+              5
+            ]
+          ]
+        },
+        "ancient_fern_developing": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/ancient_fern_developing.png",
+            "width": 40,
+            "height": 40,
+            "anchor": [
+              19,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              40,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              6
+            ]
+          ]
+        },
+        "ancient_fern_mature": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/ancient_fern_mature.png",
+            "width": 71,
+            "height": 64,
+            "anchor": [
+              31,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              71,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              21,
+              10
+            ]
+          ]
+        },
+        "purple_ruin_heather_young": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/purple_ruin_heather_young.png",
+            "width": 22,
+            "height": 24,
+            "anchor": [
+              8,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              22,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              5
+            ]
+          ]
+        },
+        "purple_ruin_heather_developing": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/purple_ruin_heather_developing.png",
+            "width": 45,
+            "height": 45,
+            "anchor": [
+              25,
+              44
+            ],
+            "bounds": [
+              0,
+              0,
+              45,
+              45
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              15,
+              7
+            ]
+          ]
+        },
+        "purple_ruin_heather_mature": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/purple_ruin_heather_mature.png",
+            "width": 104,
+            "height": 72,
+            "anchor": [
+              50,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              104,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              29,
+              10
+            ]
+          ]
+        },
+        "old_root_fan": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/old_root_fan.png",
+            "width": 105,
+            "height": 96,
+            "anchor": [
+              34,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              105,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              34,
+              14
+            ]
+          ]
+        },
+        "ruin_wildflowers": {
+          "asset": {
+            "file": "flora_readability/ancient_ruins/ruin_wildflowers.png",
+            "width": 35,
+            "height": 32,
+            "anchor": [
+              18,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              35,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              17,
+              6
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:ancient_ruins:ancient_fern",
+          "frames": [
+            {
+              "file": "flora_readability/ancient_ruins/ancient_fern_young.png",
+              "width": 18,
+              "height": 24,
+              "anchor": [
+                8,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                18,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ancient_ruins/ancient_fern_developing.png",
+              "width": 40,
+              "height": 40,
+              "anchor": [
+                19,
+                39
+              ],
+              "bounds": [
+                0,
+                0,
+                40,
+                40
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ancient_ruins/ancient_fern_mature.png",
+              "width": 71,
+              "height": 64,
+              "anchor": [
+                31,
+                63
+              ],
+              "bounds": [
+                0,
+                0,
+                71,
+                64
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            31,
+            63
+          ],
+          "size": [
+            71,
+            64
+          ]
+        },
+        {
+          "id": "readability:ancient_ruins:purple_ruin_heather",
+          "frames": [
+            {
+              "file": "flora_readability/ancient_ruins/purple_ruin_heather_young.png",
+              "width": 22,
+              "height": 24,
+              "anchor": [
+                8,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                22,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ancient_ruins/purple_ruin_heather_developing.png",
+              "width": 45,
+              "height": 45,
+              "anchor": [
+                25,
+                44
+              ],
+              "bounds": [
+                0,
+                0,
+                45,
+                45
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ancient_ruins/purple_ruin_heather_mature.png",
+              "width": 104,
+              "height": 72,
+              "anchor": [
+                50,
+                71
+              ],
+              "bounds": [
+                0,
+                0,
+                104,
+                72
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            50,
+            71
+          ],
+          "size": [
+            104,
+            72
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/ancient_ruins/ancient_fern_young.png": [
+          "ancient_fern_young"
+        ],
+        "ecosystem/ancient_ruins/ancient_fern_developing.png": [
+          "ancient_fern_developing"
+        ],
+        "ecosystem/ancient_ruins/ancient_fern_mature.png": [
+          "ancient_fern_mature"
+        ],
+        "ecosystem/ancient_ruins/purple_ruin_heather_young.png": [
+          "purple_ruin_heather_young"
+        ],
+        "ecosystem/ancient_ruins/purple_ruin_heather_developing.png": [
+          "purple_ruin_heather_developing"
+        ],
+        "ecosystem/ancient_ruins/purple_ruin_heather_mature.png": [
+          "purple_ruin_heather_mature"
+        ],
+        "ecosystem/ancient_ruins/old_root_fan.png": [
+          "old_root_fan"
+        ],
+        "ecosystem/ancient_ruins/ruin_wildflowers.png": [
+          "ruin_wildflowers"
+        ]
+      },
+      "sources": []
+    },
+    "cyberpunk_city": {
+      "assets": {
+        "neon_pink_sakura_young": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_pink_sakura_young.png",
+            "width": 46,
+            "height": 53,
+            "anchor": [
+              17,
+              52
+            ],
+            "bounds": [
+              0,
+              0,
+              46,
+              53
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              6
+            ]
+          ]
+        },
+        "neon_pink_sakura_developing": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_pink_sakura_developing.png",
+            "width": 120,
+            "height": 109,
+            "anchor": [
+              50,
+              108
+            ],
+            "bounds": [
+              0,
+              0,
+              120,
+              109
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              34,
+              14
+            ]
+          ]
+        },
+        "neon_pink_sakura_mature": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_pink_sakura_mature.png",
+            "width": 182,
+            "height": 176,
+            "anchor": [
+              98,
+              175
+            ],
+            "bounds": [
+              0,
+              0,
+              182,
+              176
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              61,
+              16
+            ]
+          ]
+        },
+        "neon_bamboo_young": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_bamboo_young.png",
+            "width": 32,
+            "height": 43,
+            "anchor": [
+              19,
+              42
+            ],
+            "bounds": [
+              0,
+              0,
+              32,
+              43
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              4
+            ]
+          ]
+        },
+        "neon_bamboo_developing": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_bamboo_developing.png",
+            "width": 79,
+            "height": 89,
+            "anchor": [
+              38,
+              88
+            ],
+            "bounds": [
+              0,
+              0,
+              79,
+              89
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              22,
+              9
+            ]
+          ]
+        },
+        "neon_bamboo_mature": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_bamboo_mature.png",
+            "width": 138,
+            "height": 144,
+            "anchor": [
+              64,
+              143
+            ],
+            "bounds": [
+              0,
+              0,
+              138,
+              144
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              39,
+              15
+            ]
+          ]
+        },
+        "neon_mushrooms": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/neon_mushrooms.png",
+            "width": 41,
+            "height": 40,
+            "anchor": [
+              20,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              41,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              6
+            ]
+          ]
+        },
+        "concrete_planter": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/concrete_planter.png",
+            "width": 70,
+            "height": 80,
+            "anchor": [
+              43,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              70,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              29,
+              13
+            ]
+          ]
+        },
+        "electric_fern": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/electric_fern.png",
+            "width": 95,
+            "height": 64,
+            "anchor": [
+              45,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              95,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              27,
+              9
+            ]
+          ]
+        },
+        "city_brambles": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/city_brambles.png",
+            "width": 107,
+            "height": 72,
+            "anchor": [
+              9,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              107,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              60,
+              16
+            ]
+          ]
+        },
+        "circuit_grass": {
+          "asset": {
+            "file": "flora_readability/cyberpunk_city/circuit_grass.png",
+            "width": 34,
+            "height": 28,
+            "anchor": [
+              15,
+              27
+            ],
+            "bounds": [
+              0,
+              0,
+              34,
+              28
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              5
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:cyberpunk_city:neon_pink_sakura",
+          "frames": [
+            {
+              "file": "flora_readability/cyberpunk_city/neon_pink_sakura_young.png",
+              "width": 46,
+              "height": 53,
+              "anchor": [
+                17,
+                52
+              ],
+              "bounds": [
+                0,
+                0,
+                46,
+                53
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cyberpunk_city/neon_pink_sakura_developing.png",
+              "width": 120,
+              "height": 109,
+              "anchor": [
+                50,
+                108
+              ],
+              "bounds": [
+                0,
+                0,
+                120,
+                109
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cyberpunk_city/neon_pink_sakura_mature.png",
+              "width": 182,
+              "height": 176,
+              "anchor": [
+                98,
+                175
+              ],
+              "bounds": [
+                0,
+                0,
+                182,
+                176
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            98,
+            175
+          ],
+          "size": [
+            182,
+            176
+          ]
+        },
+        {
+          "id": "readability:cyberpunk_city:neon_bamboo",
+          "frames": [
+            {
+              "file": "flora_readability/cyberpunk_city/neon_bamboo_young.png",
+              "width": 32,
+              "height": 43,
+              "anchor": [
+                19,
+                42
+              ],
+              "bounds": [
+                0,
+                0,
+                32,
+                43
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cyberpunk_city/neon_bamboo_developing.png",
+              "width": 79,
+              "height": 89,
+              "anchor": [
+                38,
+                88
+              ],
+              "bounds": [
+                0,
+                0,
+                79,
+                89
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/cyberpunk_city/neon_bamboo_mature.png",
+              "width": 138,
+              "height": 144,
+              "anchor": [
+                64,
+                143
+              ],
+              "bounds": [
+                0,
+                0,
+                138,
+                144
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            64,
+            143
+          ],
+          "size": [
+            138,
+            144
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/cyberpunk_city/neon_pink_sakura_young.png": [
+          "neon_pink_sakura_young"
+        ],
+        "ecosystem/cyberpunk_city/neon_pink_sakura_developing.png": [
+          "neon_pink_sakura_developing"
+        ],
+        "ecosystem/cyberpunk_city/neon_pink_sakura_mature.png": [
+          "neon_pink_sakura_mature"
+        ],
+        "ecosystem/cyberpunk_city/neon_bamboo_young.png": [
+          "neon_bamboo_young"
+        ],
+        "ecosystem/cyberpunk_city/neon_bamboo_developing.png": [
+          "neon_bamboo_developing"
+        ],
+        "ecosystem/cyberpunk_city/neon_bamboo_mature.png": [
+          "neon_bamboo_mature"
+        ],
+        "ecosystem/cyberpunk_city/neon_mushrooms.png": [
+          "neon_mushrooms"
+        ],
+        "ecosystem/cyberpunk_city/concrete_planter.png": [
+          "concrete_planter"
+        ],
+        "ecosystem/cyberpunk_city/electric_fern.png": [
+          "electric_fern"
+        ],
+        "ecosystem/cyberpunk_city/city_brambles.png": [
+          "city_brambles"
+        ],
+        "ecosystem/cyberpunk_city/circuit_grass.png": [
+          "circuit_grass"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "19_neon_mushrooms.png",
+          "albedo": "flora_readability/cyberpunk_city/neon_mushrooms.png",
+          "emission_mask": "emission/readability_neon_mushrooms.png",
+          "size": [
+            41,
+            40
+          ],
+          "anchor": [
+            20,
+            39
+          ],
+          "light_origin_px": [
+            30,
+            9
+          ],
+          "tint": "#B58AC5",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "clockwork_garden": {
+      "assets": {
+        "cogwood_tree_young": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/cogwood_tree_young.png",
+            "width": 53,
+            "height": 53,
+            "anchor": [
+              16,
+              52
+            ],
+            "bounds": [
+              0,
+              0,
+              53,
+              53
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              26,
+              7
+            ]
+          ]
+        },
+        "cogwood_tree_developing": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/cogwood_tree_developing.png",
+            "width": 108,
+            "height": 109,
+            "anchor": [
+              57,
+              108
+            ],
+            "bounds": [
+              0,
+              0,
+              108,
+              109
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              30,
+              14
+            ]
+          ]
+        },
+        "cogwood_tree_mature": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/cogwood_tree_mature.png",
+            "width": 179,
+            "height": 176,
+            "anchor": [
+              34,
+              175
+            ],
+            "bounds": [
+              0,
+              0,
+              179,
+              176
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              50,
+              16
+            ]
+          ]
+        },
+        "brass_sunflower_young": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/brass_sunflower_young.png",
+            "width": 16,
+            "height": 24,
+            "anchor": [
+              8,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              16,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              6,
+              4
+            ]
+          ]
+        },
+        "brass_sunflower_developing": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/brass_sunflower_developing.png",
+            "width": 35,
+            "height": 50,
+            "anchor": [
+              12,
+              49
+            ],
+            "bounds": [
+              0,
+              0,
+              35,
+              50
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              13,
+              5
+            ]
+          ]
+        },
+        "brass_sunflower_mature": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/brass_sunflower_mature.png",
+            "width": 71,
+            "height": 80,
+            "anchor": [
+              38,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              71,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        },
+        "brass_lantern_plant": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/brass_lantern_plant.png",
+            "width": 55,
+            "height": 72,
+            "anchor": [
+              23,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              55,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              15,
+              6
+            ]
+          ]
+        },
+        "lantern_sprigs": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/lantern_sprigs.png",
+            "width": 44,
+            "height": 48,
+            "anchor": [
+              21,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              44,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              6
+            ]
+          ]
+        },
+        "cogwood_stump": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/cogwood_stump.png",
+            "width": 100,
+            "height": 96,
+            "anchor": [
+              37,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              100,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              30,
+              13
+            ]
+          ]
+        },
+        "gear_thicket": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/gear_thicket.png",
+            "width": 118,
+            "height": 80,
+            "anchor": [
+              61,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              118,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              36,
+              15
+            ]
+          ]
+        },
+        "copper_fans": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/copper_fans.png",
+            "width": 50,
+            "height": 48,
+            "anchor": [
+              24,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              50,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              16,
+              8
+            ]
+          ]
+        },
+        "verdigris_root_mat": {
+          "asset": {
+            "file": "flora_readability/clockwork_garden/verdigris_root_mat.png",
+            "width": 51,
+            "height": 32,
+            "anchor": [
+              20,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              51,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              14,
+              7
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:clockwork_garden:cogwood_tree",
+          "frames": [
+            {
+              "file": "flora_readability/clockwork_garden/cogwood_tree_young.png",
+              "width": 53,
+              "height": 53,
+              "anchor": [
+                16,
+                52
+              ],
+              "bounds": [
+                0,
+                0,
+                53,
+                53
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/clockwork_garden/cogwood_tree_developing.png",
+              "width": 108,
+              "height": 109,
+              "anchor": [
+                57,
+                108
+              ],
+              "bounds": [
+                0,
+                0,
+                108,
+                109
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/clockwork_garden/cogwood_tree_mature.png",
+              "width": 179,
+              "height": 176,
+              "anchor": [
+                34,
+                175
+              ],
+              "bounds": [
+                0,
+                0,
+                179,
+                176
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            57,
+            175
+          ],
+          "size": [
+            202,
+            176
+          ]
+        },
+        {
+          "id": "readability:clockwork_garden:brass_sunflower",
+          "frames": [
+            {
+              "file": "flora_readability/clockwork_garden/brass_sunflower_young.png",
+              "width": 16,
+              "height": 24,
+              "anchor": [
+                8,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                16,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/clockwork_garden/brass_sunflower_developing.png",
+              "width": 35,
+              "height": 50,
+              "anchor": [
+                12,
+                49
+              ],
+              "bounds": [
+                0,
+                0,
+                35,
+                50
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/clockwork_garden/brass_sunflower_mature.png",
+              "width": 71,
+              "height": 80,
+              "anchor": [
+                38,
+                79
+              ],
+              "bounds": [
+                0,
+                0,
+                71,
+                80
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            38,
+            79
+          ],
+          "size": [
+            71,
+            80
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/clockwork_garden/cogwood_tree_young.png": [
+          "cogwood_tree_young"
+        ],
+        "ecosystem/clockwork_garden/cogwood_tree_developing.png": [
+          "cogwood_tree_developing"
+        ],
+        "ecosystem/clockwork_garden/cogwood_tree_mature.png": [
+          "cogwood_tree_mature"
+        ],
+        "ecosystem/clockwork_garden/brass_sunflower_young.png": [
+          "brass_sunflower_young"
+        ],
+        "ecosystem/clockwork_garden/brass_sunflower_developing.png": [
+          "brass_sunflower_developing"
+        ],
+        "ecosystem/clockwork_garden/brass_sunflower_mature.png": [
+          "brass_sunflower_mature"
+        ],
+        "ecosystem/clockwork_garden/brass_lantern_plant.png": [
+          "brass_lantern_plant"
+        ],
+        "ecosystem/clockwork_garden/lantern_sprigs.png": [
+          "lantern_sprigs"
+        ],
+        "ecosystem/clockwork_garden/cogwood_stump.png": [
+          "cogwood_stump"
+        ],
+        "ecosystem/clockwork_garden/gear_thicket.png": [
+          "gear_thicket"
+        ],
+        "ecosystem/clockwork_garden/copper_fans.png": [
+          "copper_fans"
+        ],
+        "ecosystem/clockwork_garden/verdigris_root_mat.png": [
+          "verdigris_root_mat"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "16_brass_lantern_plant.png",
+          "albedo": "flora_readability/clockwork_garden/brass_lantern_plant.png",
+          "emission_mask": "emission/readability_brass_lantern_plant.png",
+          "size": [
+            55,
+            72
+          ],
+          "anchor": [
+            23,
+            71
+          ],
+          "light_origin_px": [
+            23,
+            15
+          ],
+          "tint": "#C5AE69",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        },
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "10_lantern_sprigs.png",
+          "albedo": "flora_readability/clockwork_garden/lantern_sprigs.png",
+          "emission_mask": "emission/readability_lantern_sprigs.png",
+          "size": [
+            44,
+            48
+          ],
+          "anchor": [
+            21,
+            47
+          ],
+          "light_origin_px": [
+            29,
+            23
+          ],
+          "tint": "#C4C4A1",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "abyssal_seafloor": {
+      "assets": {
+        "tube_coral_young": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/tube_coral_young.png",
+            "width": 23,
+            "height": 29,
+            "anchor": [
+              8,
+              28
+            ],
+            "bounds": [
+              0,
+              0,
+              23,
+              29
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              11,
+              4
+            ]
+          ]
+        },
+        "tube_coral_developing": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/tube_coral_developing.png",
+            "width": 62,
+            "height": 60,
+            "anchor": [
+              25,
+              59
+            ],
+            "bounds": [
+              0,
+              0,
+              62,
+              60
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              17,
+              8
+            ]
+          ]
+        },
+        "tube_coral_mature": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/tube_coral_mature.png",
+            "width": 104,
+            "height": 96,
+            "anchor": [
+              47,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              104,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              29,
+              11
+            ]
+          ]
+        },
+        "fan_coral_young": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/fan_coral_young.png",
+            "width": 43,
+            "height": 43,
+            "anchor": [
+              21,
+              42
+            ],
+            "bounds": [
+              0,
+              0,
+              43,
+              43
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              6
+            ]
+          ]
+        },
+        "fan_coral_developing": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/fan_coral_developing.png",
+            "width": 97,
+            "height": 89,
+            "anchor": [
+              45,
+              88
+            ],
+            "bounds": [
+              0,
+              0,
+              97,
+              89
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              30,
+              13
+            ]
+          ]
+        },
+        "fan_coral_mature": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/fan_coral_mature.png",
+            "width": 175,
+            "height": 144,
+            "anchor": [
+              75,
+              143
+            ],
+            "bounds": [
+              0,
+              0,
+              175,
+              144
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              49,
+              20
+            ]
+          ]
+        },
+        "anemone_bloom": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/anemone_bloom.png",
+            "width": 66,
+            "height": 72,
+            "anchor": [
+              19,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              66,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        },
+        "bioluminescent_shoots": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/bioluminescent_shoots.png",
+            "width": 56,
+            "height": 64,
+            "anchor": [
+              25,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              56,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              6
+            ]
+          ]
+        },
+        "kelp_frond": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/kelp_frond.png",
+            "width": 117,
+            "height": 112,
+            "anchor": [
+              62,
+              111
+            ],
+            "bounds": [
+              0,
+              0,
+              117,
+              112
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              33,
+              15
+            ]
+          ]
+        },
+        "barnacle_colony": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/barnacle_colony.png",
+            "width": 52,
+            "height": 48,
+            "anchor": [
+              18,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              52,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              18,
+              9
+            ]
+          ]
+        },
+        "feather_coral": {
+          "asset": {
+            "file": "flora_readability/abyssal_seafloor/feather_coral.png",
+            "width": 68,
+            "height": 64,
+            "anchor": [
+              26,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              68,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:abyssal_seafloor:tube_coral",
+          "frames": [
+            {
+              "file": "flora_readability/abyssal_seafloor/tube_coral_young.png",
+              "width": 23,
+              "height": 29,
+              "anchor": [
+                8,
+                28
+              ],
+              "bounds": [
+                0,
+                0,
+                23,
+                29
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/abyssal_seafloor/tube_coral_developing.png",
+              "width": 62,
+              "height": 60,
+              "anchor": [
+                25,
+                59
+              ],
+              "bounds": [
+                0,
+                0,
+                62,
+                60
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/abyssal_seafloor/tube_coral_mature.png",
+              "width": 104,
+              "height": 96,
+              "anchor": [
+                47,
+                95
+              ],
+              "bounds": [
+                0,
+                0,
+                104,
+                96
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            47,
+            95
+          ],
+          "size": [
+            104,
+            96
+          ]
+        },
+        {
+          "id": "readability:abyssal_seafloor:fan_coral",
+          "frames": [
+            {
+              "file": "flora_readability/abyssal_seafloor/fan_coral_young.png",
+              "width": 43,
+              "height": 43,
+              "anchor": [
+                21,
+                42
+              ],
+              "bounds": [
+                0,
+                0,
+                43,
+                43
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/abyssal_seafloor/fan_coral_developing.png",
+              "width": 97,
+              "height": 89,
+              "anchor": [
+                45,
+                88
+              ],
+              "bounds": [
+                0,
+                0,
+                97,
+                89
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/abyssal_seafloor/fan_coral_mature.png",
+              "width": 175,
+              "height": 144,
+              "anchor": [
+                75,
+                143
+              ],
+              "bounds": [
+                0,
+                0,
+                175,
+                144
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            75,
+            143
+          ],
+          "size": [
+            175,
+            144
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/abyssal_seafloor/tube_coral_young.png": [
+          "tube_coral_young"
+        ],
+        "ecosystem/abyssal_seafloor/tube_coral_developing.png": [
+          "tube_coral_developing"
+        ],
+        "ecosystem/abyssal_seafloor/tube_coral_mature.png": [
+          "tube_coral_mature"
+        ],
+        "ecosystem/abyssal_seafloor/fan_coral_young.png": [
+          "fan_coral_young"
+        ],
+        "ecosystem/abyssal_seafloor/fan_coral_developing.png": [
+          "fan_coral_developing"
+        ],
+        "ecosystem/abyssal_seafloor/fan_coral_mature.png": [
+          "fan_coral_mature"
+        ],
+        "ecosystem/abyssal_seafloor/anemone_bloom.png": [
+          "anemone_bloom"
+        ],
+        "ecosystem/abyssal_seafloor/bioluminescent_shoots.png": [
+          "bioluminescent_shoots"
+        ],
+        "ecosystem/abyssal_seafloor/kelp_frond.png": [
+          "kelp_frond"
+        ],
+        "ecosystem/abyssal_seafloor/barnacle_colony.png": [
+          "barnacle_colony"
+        ],
+        "ecosystem/abyssal_seafloor/feather_coral.png": [
+          "feather_coral"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "02_anemone_bloom.png",
+          "albedo": "flora_readability/abyssal_seafloor/anemone_bloom.png",
+          "emission_mask": "emission/readability_anemone_bloom.png",
+          "size": [
+            66,
+            72
+          ],
+          "anchor": [
+            19,
+            71
+          ],
+          "light_origin_px": [
+            20,
+            26
+          ],
+          "tint": "#5ED4E2",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        },
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "14_bioluminescent_shoots.png",
+          "albedo": "flora_readability/abyssal_seafloor/bioluminescent_shoots.png",
+          "emission_mask": "emission/readability_bioluminescent_shoots.png",
+          "size": [
+            56,
+            64
+          ],
+          "anchor": [
+            25,
+            63
+          ],
+          "light_origin_px": [
+            29,
+            3
+          ],
+          "tint": "#94BFC7",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "ashen_cathedral": {
+      "assets": {
+        "ashberry_shrub_young": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/ashberry_shrub_young.png",
+            "width": 31,
+            "height": 29,
+            "anchor": [
+              15,
+              28
+            ],
+            "bounds": [
+              0,
+              0,
+              31,
+              29
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              11,
+              6
+            ]
+          ]
+        },
+        "ashberry_shrub_developing": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/ashberry_shrub_developing.png",
+            "width": 68,
+            "height": 60,
+            "anchor": [
+              36,
+              59
+            ],
+            "bounds": [
+              0,
+              0,
+              68,
+              60
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              21,
+              9
+            ]
+          ]
+        },
+        "ashberry_shrub_mature": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/ashberry_shrub_mature.png",
+            "width": 143,
+            "height": 96,
+            "anchor": [
+              62,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              143,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              40,
+              14
+            ]
+          ]
+        },
+        "stone_lily_young": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/stone_lily_young.png",
+            "width": 21,
+            "height": 24,
+            "anchor": [
+              11,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              21,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              6,
+              4
+            ]
+          ]
+        },
+        "stone_lily_developing": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/stone_lily_developing.png",
+            "width": 30,
+            "height": 40,
+            "anchor": [
+              15,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              30,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              10,
+              6
+            ]
+          ]
+        },
+        "stone_lily_mature": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/stone_lily_mature.png",
+            "width": 62,
+            "height": 64,
+            "anchor": [
+              25,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              62,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              9
+            ]
+          ]
+        },
+        "ash_buds": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/ash_buds.png",
+            "width": 51,
+            "height": 48,
+            "anchor": [
+              15,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              51,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              8
+            ]
+          ]
+        },
+        "gothic_lily": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/gothic_lily.png",
+            "width": 57,
+            "height": 72,
+            "anchor": [
+              31,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              57,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              21,
+              7
+            ]
+          ]
+        },
+        "obsidian_fronds": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/obsidian_fronds.png",
+            "width": 95,
+            "height": 80,
+            "anchor": [
+              37,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              95,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              29,
+              12
+            ]
+          ]
+        },
+        "dark_brambles": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/dark_brambles.png",
+            "width": 103,
+            "height": 64,
+            "anchor": [
+              45,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              103,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              30,
+              13
+            ]
+          ]
+        },
+        "stone_fungus": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/stone_fungus.png",
+            "width": 52,
+            "height": 48,
+            "anchor": [
+              22,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              52,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              17,
+              8
+            ]
+          ]
+        },
+        "pale_flowers": {
+          "asset": {
+            "file": "flora_readability/ashen_cathedral/pale_flowers.png",
+            "width": 29,
+            "height": 32,
+            "anchor": [
+              13,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              29,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              5
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:ashen_cathedral:ashberry_shrub",
+          "frames": [
+            {
+              "file": "flora_readability/ashen_cathedral/ashberry_shrub_young.png",
+              "width": 31,
+              "height": 29,
+              "anchor": [
+                15,
+                28
+              ],
+              "bounds": [
+                0,
+                0,
+                31,
+                29
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ashen_cathedral/ashberry_shrub_developing.png",
+              "width": 68,
+              "height": 60,
+              "anchor": [
+                36,
+                59
+              ],
+              "bounds": [
+                0,
+                0,
+                68,
+                60
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ashen_cathedral/ashberry_shrub_mature.png",
+              "width": 143,
+              "height": 96,
+              "anchor": [
+                62,
+                95
+              ],
+              "bounds": [
+                0,
+                0,
+                143,
+                96
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            62,
+            95
+          ],
+          "size": [
+            143,
+            96
+          ]
+        },
+        {
+          "id": "readability:ashen_cathedral:stone_lily",
+          "frames": [
+            {
+              "file": "flora_readability/ashen_cathedral/stone_lily_young.png",
+              "width": 21,
+              "height": 24,
+              "anchor": [
+                11,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                21,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ashen_cathedral/stone_lily_developing.png",
+              "width": 30,
+              "height": 40,
+              "anchor": [
+                15,
+                39
+              ],
+              "bounds": [
+                0,
+                0,
+                30,
+                40
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/ashen_cathedral/stone_lily_mature.png",
+              "width": 62,
+              "height": 64,
+              "anchor": [
+                25,
+                63
+              ],
+              "bounds": [
+                0,
+                0,
+                62,
+                64
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            25,
+            63
+          ],
+          "size": [
+            62,
+            64
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/ashen_cathedral/ashberry_shrub_young.png": [
+          "ashberry_shrub_young"
+        ],
+        "ecosystem/ashen_cathedral/ashberry_shrub_developing.png": [
+          "ashberry_shrub_developing"
+        ],
+        "ecosystem/ashen_cathedral/ashberry_shrub_mature.png": [
+          "ashberry_shrub_mature"
+        ],
+        "ecosystem/ashen_cathedral/stone_lily_young.png": [
+          "stone_lily_young"
+        ],
+        "ecosystem/ashen_cathedral/stone_lily_developing.png": [
+          "stone_lily_developing"
+        ],
+        "ecosystem/ashen_cathedral/stone_lily_mature.png": [
+          "stone_lily_mature"
+        ],
+        "ecosystem/ashen_cathedral/ash_buds.png": [
+          "ash_buds"
+        ],
+        "ecosystem/ashen_cathedral/gothic_lily.png": [
+          "gothic_lily"
+        ],
+        "ecosystem/ashen_cathedral/obsidian_fronds.png": [
+          "obsidian_fronds"
+        ],
+        "ecosystem/ashen_cathedral/dark_brambles.png": [
+          "dark_brambles"
+        ],
+        "ecosystem/ashen_cathedral/stone_fungus.png": [
+          "stone_fungus"
+        ],
+        "ecosystem/ashen_cathedral/pale_flowers.png": [
+          "pale_flowers"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "12_ash_buds.png",
+          "albedo": "flora_readability/ashen_cathedral/ash_buds.png",
+          "emission_mask": "emission/readability_ash_buds.png",
+          "size": [
+            51,
+            48
+          ],
+          "anchor": [
+            15,
+            47
+          ],
+          "light_origin_px": [
+            29,
+            20
+          ],
+          "tint": "#B7D5EA",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        },
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "20_gothic_lily.png",
+          "albedo": "flora_readability/ashen_cathedral/gothic_lily.png",
+          "emission_mask": "emission/readability_gothic_lily.png",
+          "size": [
+            57,
+            72
+          ],
+          "anchor": [
+            31,
+            71
+          ],
+          "light_origin_px": [
+            33,
+            27
+          ],
+          "tint": "#D2B9BF",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    },
+    "dreamscape": {
+      "assets": {
+        "cloudcap_mushrooms_young": {
+          "asset": {
+            "file": "flora_readability/dreamscape/cloudcap_mushrooms_young.png",
+            "width": 29,
+            "height": 34,
+            "anchor": [
+              10,
+              33
+            ],
+            "bounds": [
+              0,
+              0,
+              29,
+              34
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              5
+            ]
+          ]
+        },
+        "cloudcap_mushrooms_developing": {
+          "asset": {
+            "file": "flora_readability/dreamscape/cloudcap_mushrooms_developing.png",
+            "width": 69,
+            "height": 69,
+            "anchor": [
+              29,
+              68
+            ],
+            "bounds": [
+              0,
+              0,
+              69,
+              69
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              25,
+              9
+            ]
+          ]
+        },
+        "cloudcap_mushrooms_mature": {
+          "asset": {
+            "file": "flora_readability/dreamscape/cloudcap_mushrooms_mature.png",
+            "width": 124,
+            "height": 112,
+            "anchor": [
+              54,
+              111
+            ],
+            "bounds": [
+              0,
+              0,
+              124,
+              112
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              37,
+              17
+            ]
+          ]
+        },
+        "prism_bloom_young": {
+          "asset": {
+            "file": "flora_readability/dreamscape/prism_bloom_young.png",
+            "width": 17,
+            "height": 24,
+            "anchor": [
+              6,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              17,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              6,
+              4
+            ]
+          ]
+        },
+        "prism_bloom_developing": {
+          "asset": {
+            "file": "flora_readability/dreamscape/prism_bloom_developing.png",
+            "width": 38,
+            "height": 50,
+            "anchor": [
+              17,
+              49
+            ],
+            "bounds": [
+              0,
+              0,
+              38,
+              50
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              17,
+              6
+            ]
+          ]
+        },
+        "prism_bloom_mature": {
+          "asset": {
+            "file": "flora_readability/dreamscape/prism_bloom_mature.png",
+            "width": 74,
+            "height": 80,
+            "anchor": [
+              33,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              74,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              29,
+              11
+            ]
+          ]
+        },
+        "dream_bell_flower": {
+          "asset": {
+            "file": "flora_readability/dreamscape/dream_bell_flower.png",
+            "width": 60,
+            "height": 64,
+            "anchor": [
+              27,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              60,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              17,
+              8
+            ]
+          ]
+        },
+        "dream_seeds": {
+          "asset": {
+            "file": "flora_readability/dreamscape/dream_seeds.png",
+            "width": 27,
+            "height": 32,
+            "anchor": [
+              12,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              27,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              9,
+              5
+            ]
+          ]
+        },
+        "crystal_leaves": {
+          "asset": {
+            "file": "flora_readability/dreamscape/crystal_leaves.png",
+            "width": 53,
+            "height": 48,
+            "anchor": [
+              25,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              53,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              15,
+              7
+            ]
+          ]
+        },
+        "moonlit_grass": {
+          "asset": {
+            "file": "flora_readability/dreamscape/moonlit_grass.png",
+            "width": 45,
+            "height": 40,
+            "anchor": [
+              24,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              45,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              13,
+              7
+            ]
+          ]
+        },
+        "mirror_lotus": {
+          "asset": {
+            "file": "flora_readability/dreamscape/mirror_lotus.png",
+            "width": 63,
+            "height": 56,
+            "anchor": [
+              43,
+              55
+            ],
+            "bounds": [
+              0,
+              0,
+              63,
+              56
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              26,
+              9
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:dreamscape:cloudcap_mushrooms",
+          "frames": [
+            {
+              "file": "flora_readability/dreamscape/cloudcap_mushrooms_young.png",
+              "width": 29,
+              "height": 34,
+              "anchor": [
+                10,
+                33
+              ],
+              "bounds": [
+                0,
+                0,
+                29,
+                34
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/dreamscape/cloudcap_mushrooms_developing.png",
+              "width": 69,
+              "height": 69,
+              "anchor": [
+                29,
+                68
+              ],
+              "bounds": [
+                0,
+                0,
+                69,
+                69
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/dreamscape/cloudcap_mushrooms_mature.png",
+              "width": 124,
+              "height": 112,
+              "anchor": [
+                54,
+                111
+              ],
+              "bounds": [
+                0,
+                0,
+                124,
+                112
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            54,
+            111
+          ],
+          "size": [
+            124,
+            112
+          ]
+        },
+        {
+          "id": "readability:dreamscape:prism_bloom",
+          "frames": [
+            {
+              "file": "flora_readability/dreamscape/prism_bloom_young.png",
+              "width": 17,
+              "height": 24,
+              "anchor": [
+                6,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                17,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/dreamscape/prism_bloom_developing.png",
+              "width": 38,
+              "height": 50,
+              "anchor": [
+                17,
+                49
+              ],
+              "bounds": [
+                0,
+                0,
+                38,
+                50
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/dreamscape/prism_bloom_mature.png",
+              "width": 74,
+              "height": 80,
+              "anchor": [
+                33,
+                79
+              ],
+              "bounds": [
+                0,
+                0,
+                74,
+                80
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            33,
+            79
+          ],
+          "size": [
+            74,
+            80
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/dreamscape/cloudcap_mushrooms_young.png": [
+          "cloudcap_mushrooms_young"
+        ],
+        "ecosystem/dreamscape/cloudcap_mushrooms_developing.png": [
+          "cloudcap_mushrooms_developing"
+        ],
+        "ecosystem/dreamscape/cloudcap_mushrooms_mature.png": [
+          "cloudcap_mushrooms_mature"
+        ],
+        "ecosystem/dreamscape/prism_bloom_young.png": [
+          "prism_bloom_young"
+        ],
+        "ecosystem/dreamscape/prism_bloom_developing.png": [
+          "prism_bloom_developing"
+        ],
+        "ecosystem/dreamscape/prism_bloom_mature.png": [
+          "prism_bloom_mature"
+        ],
+        "ecosystem/dreamscape/dream_bell_flower.png": [
+          "dream_bell_flower"
+        ],
+        "ecosystem/dreamscape/dream_seeds.png": [
+          "dream_seeds"
+        ],
+        "ecosystem/dreamscape/crystal_leaves.png": [
+          "crystal_leaves"
+        ],
+        "ecosystem/dreamscape/moonlit_grass.png": [
+          "moonlit_grass"
+        ],
+        "ecosystem/dreamscape/mirror_lotus.png": [
+          "mirror_lotus"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "19_dream_bell_flower.png",
+          "albedo": "flora_readability/dreamscape/dream_bell_flower.png",
+          "emission_mask": "emission/readability_dream_bell_flower.png",
+          "size": [
+            60,
+            64
+          ],
+          "anchor": [
+            27,
+            63
+          ],
+          "light_origin_px": [
+            33,
+            29
+          ],
+          "tint": "#D5A7F5",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        }
+      ]
+    },
+    "flesh_garden": {
+      "assets": {
+        "cartilage_coral_young": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/cartilage_coral_young.png",
+            "width": 36,
+            "height": 43,
+            "anchor": [
+              19,
+              42
+            ],
+            "bounds": [
+              0,
+              0,
+              36,
+              43
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              12,
+              7
+            ]
+          ]
+        },
+        "cartilage_coral_developing": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/cartilage_coral_developing.png",
+            "width": 91,
+            "height": 89,
+            "anchor": [
+              48,
+              88
+            ],
+            "bounds": [
+              0,
+              0,
+              91,
+              89
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              26,
+              10
+            ]
+          ]
+        },
+        "cartilage_coral_mature": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/cartilage_coral_mature.png",
+            "width": 156,
+            "height": 144,
+            "anchor": [
+              73,
+              143
+            ],
+            "bounds": [
+              0,
+              0,
+              156,
+              144
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              44,
+              15
+            ]
+          ]
+        },
+        "flesh_fern_young": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/flesh_fern_young.png",
+            "width": 26,
+            "height": 24,
+            "anchor": [
+              11,
+              23
+            ],
+            "bounds": [
+              0,
+              0,
+              26,
+              24
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              7,
+              5
+            ]
+          ]
+        },
+        "flesh_fern_developing": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/flesh_fern_developing.png",
+            "width": 54,
+            "height": 50,
+            "anchor": [
+              21,
+              49
+            ],
+            "bounds": [
+              0,
+              0,
+              54,
+              50
+            ],
+            "attachment": "ground"
+          },
+          "role": "growth",
+          "supports": [
+            [
+              0,
+              0,
+              15,
+              8
+            ]
+          ]
+        },
+        "flesh_fern_mature": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/flesh_fern_mature.png",
+            "width": 87,
+            "height": 80,
+            "anchor": [
+              52,
+              79
+            ],
+            "bounds": [
+              0,
+              0,
+              87,
+              80
+            ],
+            "attachment": "ground"
+          },
+          "role": "principal",
+          "supports": [
+            [
+              0,
+              0,
+              25,
+              11
+            ]
+          ]
+        },
+        "heart_lanterns": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/heart_lanterns.png",
+            "width": 53,
+            "height": 72,
+            "anchor": [
+              14,
+              71
+            ],
+            "bounds": [
+              0,
+              0,
+              53,
+              72
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              27,
+              7
+            ]
+          ]
+        },
+        "blood_pods": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/blood_pods.png",
+            "width": 64,
+            "height": 64,
+            "anchor": [
+              22,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              64,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "accent",
+          "supports": [
+            [
+              0,
+              0,
+              28,
+              7
+            ]
+          ]
+        },
+        "marrow_stump": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/marrow_stump.png",
+            "width": 99,
+            "height": 96,
+            "anchor": [
+              24,
+              95
+            ],
+            "bounds": [
+              0,
+              0,
+              99,
+              96
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              38,
+              10
+            ]
+          ]
+        },
+        "pale_lilies": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/pale_lilies.png",
+            "width": 41,
+            "height": 40,
+            "anchor": [
+              21,
+              39
+            ],
+            "bounds": [
+              0,
+              0,
+              41,
+              40
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              19,
+              6
+            ]
+          ]
+        },
+        "coiled_tendril": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/coiled_tendril.png",
+            "width": 69,
+            "height": 64,
+            "anchor": [
+              27,
+              63
+            ],
+            "bounds": [
+              0,
+              0,
+              69,
+              64
+            ],
+            "attachment": "ground"
+          },
+          "role": "structure",
+          "supports": [
+            [
+              0,
+              0,
+              20,
+              8
+            ]
+          ]
+        },
+        "spore_globules": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/spore_globules.png",
+            "width": 29,
+            "height": 32,
+            "anchor": [
+              11,
+              31
+            ],
+            "bounds": [
+              0,
+              0,
+              29,
+              32
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              11,
+              5
+            ]
+          ]
+        },
+        "ribbed_creeper": {
+          "asset": {
+            "file": "flora_readability/flesh_garden/ribbed_creeper.png",
+            "width": 97,
+            "height": 48,
+            "anchor": [
+              89,
+              47
+            ],
+            "bounds": [
+              0,
+              0,
+              97,
+              48
+            ],
+            "attachment": "ground"
+          },
+          "role": "ground",
+          "supports": [
+            [
+              0,
+              0,
+              49,
+              9
+            ]
+          ]
+        }
+      },
+      "families": [
+        {
+          "id": "readability:flesh_garden:cartilage_coral",
+          "frames": [
+            {
+              "file": "flora_readability/flesh_garden/cartilage_coral_young.png",
+              "width": 36,
+              "height": 43,
+              "anchor": [
+                19,
+                42
+              ],
+              "bounds": [
+                0,
+                0,
+                36,
+                43
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/flesh_garden/cartilage_coral_developing.png",
+              "width": 91,
+              "height": 89,
+              "anchor": [
+                48,
+                88
+              ],
+              "bounds": [
+                0,
+                0,
+                91,
+                89
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/flesh_garden/cartilage_coral_mature.png",
+              "width": 156,
+              "height": 144,
+              "anchor": [
+                73,
+                143
+              ],
+              "bounds": [
+                0,
+                0,
+                156,
+                144
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            73,
+            143
+          ],
+          "size": [
+            156,
+            144
+          ]
+        },
+        {
+          "id": "readability:flesh_garden:flesh_fern",
+          "frames": [
+            {
+              "file": "flora_readability/flesh_garden/flesh_fern_young.png",
+              "width": 26,
+              "height": 24,
+              "anchor": [
+                11,
+                23
+              ],
+              "bounds": [
+                0,
+                0,
+                26,
+                24
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/flesh_garden/flesh_fern_developing.png",
+              "width": 54,
+              "height": 50,
+              "anchor": [
+                21,
+                49
+              ],
+              "bounds": [
+                0,
+                0,
+                54,
+                50
+              ],
+              "attachment": "ground"
+            },
+            {
+              "file": "flora_readability/flesh_garden/flesh_fern_mature.png",
+              "width": 87,
+              "height": 80,
+              "anchor": [
+                52,
+                79
+              ],
+              "bounds": [
+                0,
+                0,
+                87,
+                80
+              ],
+              "attachment": "ground"
+            }
+          ],
+          "anchor": [
+            52,
+            79
+          ],
+          "size": [
+            87,
+            80
+          ]
+        }
+      ],
+      "replacements": {
+        "ecosystem/flesh_garden/cartilage_coral_young.png": [
+          "cartilage_coral_young"
+        ],
+        "ecosystem/flesh_garden/cartilage_coral_developing.png": [
+          "cartilage_coral_developing"
+        ],
+        "ecosystem/flesh_garden/cartilage_coral_mature.png": [
+          "cartilage_coral_mature"
+        ],
+        "ecosystem/flesh_garden/flesh_fern_young.png": [
+          "flesh_fern_young"
+        ],
+        "ecosystem/flesh_garden/flesh_fern_developing.png": [
+          "flesh_fern_developing"
+        ],
+        "ecosystem/flesh_garden/flesh_fern_mature.png": [
+          "flesh_fern_mature"
+        ],
+        "ecosystem/flesh_garden/heart_lanterns.png": [
+          "heart_lanterns"
+        ],
+        "ecosystem/flesh_garden/blood_pods.png": [
+          "blood_pods"
+        ],
+        "ecosystem/flesh_garden/marrow_stump.png": [
+          "marrow_stump"
+        ],
+        "ecosystem/flesh_garden/pale_lilies.png": [
+          "pale_lilies"
+        ],
+        "ecosystem/flesh_garden/coiled_tendril.png": [
+          "coiled_tendril"
+        ],
+        "ecosystem/flesh_garden/spore_globules.png": [
+          "spore_globules"
+        ],
+        "ecosystem/flesh_garden/ribbed_creeper.png": [
+          "ribbed_creeper"
+        ]
+      },
+      "sources": [
+        {
+          "id": "local_primary",
+          "bind_existing_asset": "06_heart_lanterns.png",
+          "albedo": "flora_readability/flesh_garden/heart_lanterns.png",
+          "emission_mask": "emission/readability_heart_lanterns.png",
+          "size": [
+            53,
+            72
+          ],
+          "anchor": [
+            14,
+            71
+          ],
+          "light_origin_px": [
+            15,
+            25
+          ],
+          "tint": "#D8A0B6",
+          "emission_gain": 0.22,
+          "surface_gain": 0.25,
+          "radius_ground_units": 24
+        },
+        {
+          "id": "local_secondary",
+          "bind_existing_asset": "12_blood_pods.png",
+          "albedo": "flora_readability/flesh_garden/blood_pods.png",
+          "emission_mask": "emission/readability_blood_pods.png",
+          "size": [
+            64,
+            64
+          ],
+          "anchor": [
+            22,
+            63
+          ],
+          "light_origin_px": [
+            28,
+            16
+          ],
+          "tint": "#BDA8BA",
+          "emission_gain": 0.13,
+          "surface_gain": 0.14,
+          "radius_ground_units": 16
+        }
+      ]
+    }
+  }
+}

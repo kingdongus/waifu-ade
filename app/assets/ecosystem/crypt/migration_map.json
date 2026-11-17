@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_dead_graveyard_tree.png",
+      "new_asset_id": "thorn_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_ghostly_undergrowth.png",
+      "new_asset_id": "thorn_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_weeping_mourning_willow.png",
+      "new_asset_id": "weeping_mourning_willow_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_blood_rose_thorns.png",
+      "new_asset_id": "thorn_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_spectral_toadstools.png",
+      "new_asset_id": "spectral_toadstools_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_lichen_tombstone.png",
+      "new_asset_id": "fallen_tombstones",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_violet_ghost_thorns.png",
+      "new_asset_id": "thorn_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_white_funeral_lilies.png",
+      "new_asset_id": "spectral_lantern_flowers",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_bone_white_mushrooms.png",
+      "new_asset_id": "bone_white_caps",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_thorny_dead_twigs.png",
+      "new_asset_id": "thorn_brush",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_old_grave_arch.png",
+      "new_asset_id": "fallen_tombstones",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_stone_cross.png",
+      "new_asset_id": "fallen_tombstones",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_graveyard_columns.png",
+      "new_asset_id": "grave_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_fallen_tombstones.png",
+      "new_asset_id": "fallen_tombstones",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_votive_candles.png",
+      "new_asset_id": "votive_cluster",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_broken_masonry.png",
+      "new_asset_id": "grave_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_spectral_lantern_flowers.png",
+      "new_asset_id": "spectral_lantern_flowers",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_ruined_sarcophagus.png",
+      "new_asset_id": "ruined_sarcophagus",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_stone_cross.png",
+      "new_asset_id": "fallen_tombstones",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_votive_candles.png",
+      "new_asset_id": "votive_cluster",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

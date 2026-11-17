@@ -1,0 +1,201 @@
+{
+  "claude": [
+    {
+      "command": "/agents",
+      "description": "Manage agents"
+    },
+    {
+      "command": "/clear",
+      "description": "Clear this conversation"
+    },
+    {
+      "command": "/compact",
+      "description": "Summarize context"
+    },
+    {
+      "command": "/config",
+      "description": "Settings"
+    },
+    {
+      "command": "/context",
+      "description": "Context usage"
+    },
+    {
+      "command": "/cost",
+      "description": "Token costs"
+    },
+    {
+      "command": "/diff",
+      "description": "Review changes"
+    },
+    {
+      "command": "/doctor",
+      "description": "Check installation"
+    },
+    {
+      "command": "/export",
+      "description": "Export conversation"
+    },
+    {
+      "command": "/fast",
+      "description": "Fast mode"
+    },
+    {
+      "command": "/help",
+      "description": "Available commands"
+    },
+    {
+      "command": "/hooks",
+      "description": "Manage hooks"
+    },
+    {
+      "command": "/mcp",
+      "description": "MCP connections"
+    },
+    {
+      "command": "/memory",
+      "description": "Edit memory"
+    },
+    {
+      "command": "/model",
+      "description": "Choose a model"
+    },
+    {
+      "command": "/permissions",
+      "description": "Permission settings"
+    },
+    {
+      "command": "/plan",
+      "description": "Plan mode"
+    },
+    {
+      "command": "/rename",
+      "description": "Rename this session"
+    },
+    {
+      "command": "/resume",
+      "description": "Resume a session"
+    },
+    {
+      "command": "/rewind",
+      "description": "Rewind conversation"
+    },
+    {
+      "command": "/skills",
+      "description": "Available skills"
+    },
+    {
+      "command": "/status",
+      "description": "Session information"
+    },
+    {
+      "command": "/usage",
+      "description": "Usage limits"
+    },
+    {
+      "command": "/vim",
+      "description": "Vim input mode"
+    }
+  ],
+  "codex": [
+    {
+      "command": "/compact",
+      "description": "Summarize context"
+    },
+    {
+      "command": "/diff",
+      "description": "Review changes"
+    },
+    {
+      "command": "/experimental",
+      "description": "Experimental features"
+    },
+    {
+      "command": "/fast",
+      "description": "Fast mode"
+    },
+    {
+      "command": "/feedback",
+      "description": "Send feedback"
+    },
+    {
+      "command": "/fork",
+      "description": "Fork this conversation"
+    },
+    {
+      "command": "/goal",
+      "description": "Manage a task goal"
+    },
+    {
+      "command": "/init",
+      "description": "Create AGENTS.md"
+    },
+    {
+      "command": "/mcp",
+      "description": "MCP connections"
+    },
+    {
+      "command": "/mention",
+      "description": "Attach a file"
+    },
+    {
+      "command": "/model",
+      "description": "Choose a model"
+    },
+    {
+      "command": "/new",
+      "description": "New conversation"
+    },
+    {
+      "command": "/permissions",
+      "description": "Permission settings"
+    },
+    {
+      "command": "/plan",
+      "description": "Plan mode"
+    },
+    {
+      "command": "/rename",
+      "description": "Rename this session"
+    },
+    {
+      "command": "/resume",
+      "description": "Resume a session"
+    },
+    {
+      "command": "/review",
+      "description": "Review code"
+    },
+    {
+      "command": "/status",
+      "description": "Session information"
+    },
+    {
+      "command": "/statusline",
+      "description": "Configure status line"
+    },
+    {
+      "command": "/theme",
+      "description": "Choose a theme"
+    }
+  ],
+  "filtered": [
+    {
+      "command": "/compact",
+      "description": "Summarize context"
+    },
+    {
+      "command": "/config",
+      "description": "Settings"
+    },
+    {
+      "command": "/context",
+      "description": "Context usage"
+    },
+    {
+      "command": "/cost",
+      "description": "Token costs"
+    }
+  ],
+  "none": []
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "clockwork_garden",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/clockwork_garden_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        23.5,
+        34.33
+      ],
+      "tint": "#C5AE69",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "c5cc244b63cc70742192bd6d1a715c24db8074df8545fe2f504eda23aec109d2",
+      "mask_sha256": "0263df17df3c496b5df1685d482df40ce39793c7e7ff8bf54527b22a7eb95da0",
+      "mask_nonzero_pixels": 92,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "16_brass_lantern_plant.png",
+      "albedo": "assets/16_brass_lantern_plant.png",
+      "emission_mask": "assets/16_brass_lantern_plant_emission.png",
+      "size": [
+        128,
+        112
+      ],
+      "anchor": [
+        57,
+        111
+      ],
+      "light_origin_px": [
+        72.28,
+        44.09
+      ],
+      "tint": "#C5AE69",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "1a567483cb411226ccb66c75ba2922dae0ce6b61d72e92a963dc867e551f63e1",
+      "mask_sha256": "5faecf58ec8d4f836da23a12a057a0a124784abe7e30e706388310e6dc3efcfc",
+      "mask_nonzero_pixels": 115,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "10_lantern_sprigs.png",
+      "albedo": "assets/10_lantern_sprigs.png",
+      "emission_mask": "assets/10_lantern_sprigs_emission.png",
+      "size": [
+        144,
+        144
+      ],
+      "anchor": [
+        69,
+        143
+      ],
+      "light_origin_px": [
+        75.64,
+        47.27
+      ],
+      "tint": "#C4C4A1",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "4a25fdd3b994a655fcc3a5089f98eea242ea669fe354bdaac9fb5df6a787dc7a",
+      "mask_sha256": "2ff6d6006ce57c2462741976017b679ec8fc9ccd5f2d33f1998828e7c668f872",
+      "mask_nonzero_pixels": 90,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

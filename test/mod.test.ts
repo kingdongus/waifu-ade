@@ -1199,16 +1199,17 @@ test("Zelda meters show fractional health and draining mana; missing and reset d
   const now = Date.now();
   const record = { ts: now, health: { remaining: 35, windowMinutes: 300, resetsAt: now + 10000 }, mana: { remaining: 25, capacity: 200000 } };
   const meters = resourceMeters(record, false, "test", now);
-  assert.ok(text(meters).includes("35%")); assert.ok(text(meters).includes("25%"));
+  const tips = (tree: any) => find(tree, e => e.calls?.some(([k]: any) => k === "tooltip")).flatMap((e: any) => e.calls.filter(([k]: any) => k === "tooltip").map(([,a]: any) => a[0])).join(" ");
+  assert.ok(!text(meters).includes("35%")); assert.match(tips(meters), /35%/); assert.match(tips(meters), /25%/);
   const images = find(meters, e => e.kind === "image");
   assert.equal(images.length, 10); assert.equal(images[3].arg, "mods/companion/icons/heart-2.png"); assert.equal(images[4].arg, "mods/companion/icons/heart-0.png");
   const fill = find(meters, e => e.calls?.some(([k,a]: any) => k === "id" && a[0] === "test-mana-fill"))[0];
-  assert.equal(fill.calls.find(([k]: any) => k === "w")[1][0], 31.5);
+  assert.equal(fill.calls.find(([k]: any) => k === "w")[1][0], 50.75);
   assert.equal(resourceState(record, now + 10001).health, null);
   assert.equal(resourceState({ ...record, ts: now - 1800001 }, now).health, 35);
-  const oldReading = text(resourceMeters({ ...record, ts: now - 1800001 }, false, "stale", now));
-  assert.ok(oldReading.includes("35%") && oldReading.includes("old"), "old readings use an explicit label, not a minus-like prefix");
-  assert.ok(text(resourceMeters(null)).includes("?"));
+  const oldReading = tips(resourceMeters({ ...record, ts: now - 1800001 }, false, "stale", now));
+  assert.ok(oldReading.includes("35%") && oldReading.includes("Last known reading"), "old readings use an explicit label, not a minus-like prefix");
+  assert.match(tips(resourceMeters(null)), /unavailable/);
   assert.ok(find(resourceMeters(null), e => e.kind === "image").every((i: any) => i.arg === "mods/companion/icons/heart-unknown.png"));
 });
 
@@ -1219,9 +1220,10 @@ test("active meters remain visible with collapsed party and reject another spawn
   state.shared["companion.party.hidden"] = true;
   const vitals = { ts: Date.now(), health: { remaining: 62, windowMinutes: 300 }, mana: { remaining: 44 } };
   state.shared["companion.children"] = { ts: Date.now(), rows: [{ terminal: "t7", spawn: "s1", vitals }] };
-  assert.ok(text(renderSettled(m, cx)).includes("62%")); assert.ok(text(renderSettled(m, cx)).includes("44%"));
+  const tips = () => find(renderSettled(m, cx), e => e.calls?.some(([k]: any) => k === "tooltip")).flatMap((e: any) => e.calls.filter(([k]: any) => k === "tooltip").map(([,a]: any) => a[0])).join(" ");
+  assert.match(tips(), /62%/); assert.match(tips(), /44%/);
   state.shared["companion.children"].rows[0].spawn = "old";
-  assert.ok(!text(renderSettled(m, cx)).includes("62%"));
+  assert.ok(!tips().includes("62%"));
 });
 
 
@@ -1244,32 +1246,14 @@ test("transcript reflow runs outside render and uses the latest pane geometry", 
 });
 
 
-test("shared instructions editor saves across view restarts and protects concurrent drafts", async () => {
-  const home = mkdtempSync(join(tmpdir(), "shared-instructions-ui-")); setup(home);
+test("retired shared instructions editor is absent from the legacy UI", async () => {
+  const home = mkdtempSync(join(tmpdir(), "retired-instructions-ui-")); setup(home);
   const Mod = await loadMod(); const m = new Mod(); const { cx, settle } = fakeCx();
   m.init({}, cx); await settle();
-  (globalThis as any).__herdr.shared["companion.party.hidden"] = true;
-  assert.ok(text(m.partyHud(cx)).includes("Shared instructions"), "editor remains reachable with a collapsed party");
-  await m.openInstructions(cx);
-  assert.equal(m.instructionsText.value(), "");
-  m.instructionsText.set_value("Commit each work item.\nKeep tests focused.");
-  await m.saveInstructions(cx);
-  assert.equal(readFileSync(m.instructionsPath(), "utf8"), m.instructionsText.value());
-  const next = new Mod(); next.init({}, cx); await settle(); await next.openInstructions(cx);
-  assert.equal(next.instructionsText.value(), m.instructionsText.value(), "a recreated view loads the persisted file");
-  m.instructionsText.set_value("First editor's new rules."); await m.saveInstructions(cx);
-  next.instructionsText.set_value("Second editor's draft."); await next.saveInstructions(cx);
-  assert.match(next.instructionsNotice, /Could not save/);
-  assert.equal(next.instructionsText.value(), "Second editor's draft.");
-  assert.equal(readFileSync(m.instructionsPath(), "utf8"), "First editor's new rules.");
-  await next.openInstructions(cx);
-  assert.equal(next.instructionsText.value(), "Second editor's draft.", "reclicking the header cannot discard edits");
-  next.instructionsText.set_value("Line"); next.instructionsText.fire("submit", cx, {});
-  assert.equal(next.instructionsText.value(), "Line\n");
-  next.instructionsText.fire("submit", cx, { shift: true });
-  assert.equal(next.instructionsText.value(), "Line\n\n", "both Enter variants insert exactly one newline");
-  assert.equal((globalThis as any).__herdr.hc.length, 0, "editing never sends text to an agent");
+  assert.ok(!text(m.partyHud(cx)).includes("Shared instructions"));
+  assert.equal(m.openInstructions, undefined);
 });
+
 
 test("quest log collapses by companion and shows reported progress", async () => {
  const home = mkdtempSync(join(tmpdir(), "companion-quests-")); setup(home);
@@ -1643,39 +1627,35 @@ test('floating chat Open in tab uses exact session identity; dedicated chat keep
   dedicated.setTerminal(true,cx);assert.deepEqual(state.ran.at(-1),['terminal.peek',{terminal:'t7'}]);
 });
 
-test('hub utility windows toggle independently, resize and preserve instructions drafts on close',async()=>{
+test('hub utility windows toggle independently, resize',async()=>{
   const home=mkdtempSync(join(tmpdir(),'hub-panels-'));setup(home,{props:{hub:true,mode:'battlefield'}});
   const Mod=await loadMod(),m=new Mod(),{cx,settle}=fakeCx();m.init({},cx);await settle();
   const byId=(tree:any,id:string)=>find(tree,e=>e.calls?.some(([k,a]:any)=>k==='id'&&a[0]===id))[0];
   const call=(el:any,name:string)=>el.calls.find(([k]:any)=>k===name)[1];
   const click=(id:string)=>call(byId(renderSettled(m,cx),id),'on_click')[0]({},cx);
-  for(const id of ['quests','party','rules','settings'])click(`battle-${id}`);
-  await settle();assert.equal(m.battlePanels.length,4);
-  m.instructionsLoaded=true;m.instructionsText.set_value('keep these unsaved rules');
+  for(const id of ['quests','party','settings'])click(`battle-${id}`);
+  await settle();assert.equal(m.battlePanels.length,3);
   click('actor-t7:s1');await settle();
-  click('battle-party');assert.equal(m.battlePanels.length,3);
+  click('battle-party');assert.equal(m.battlePanels.length,2);
   assert.equal(m.battlePanels.some((p:any)=>p.kind==='party'),false);
-  click('battle-party');assert.equal(m.battlePanels.length,4);
+  click('battle-party');assert.equal(m.battlePanels.length,3);
   assert.ok(m.battlePanels.find((p:any)=>p.kind==='party').z>m.battleChats[0].z);
   (globalThis as any).__herdr.shared['companion.quest-board']={quests:Array.from({length:20},(_,i)=>({id:`overlay-q${i}`,title:'Quest',summary:'Summary',project:'/project',author:'mina',state:'open',ts:i})),preferences:{}};
   let tree=renderSettled(m,cx);
   assert.equal(find(tree,e=>e.calls?.some(([k,a]:any)=>k==='id'&&String(a[0]).startsWith('quest-item-overlay-'))).length,20,'journal scrolls all cards without the sidebar page limit');
   assert.ok(!byId(tree,'quest-board-items').calls.some(([k]:any)=>k==='h'),'journal has no sidebar height cap');
-  for(const kind of ['quests','party','rules','settings'])assert.ok(call(byId(tree,`battle-body-${kind}`),'overflow_y_scrollbar'));
+  for(const kind of ['quests','party','settings'])assert.ok(call(byId(tree,`battle-body-${kind}`),'overflow_y_scrollbar'));
   assert.equal(byId(tree,'party-members'),undefined,'expanded party uses its window scroll area, not the sidebar viewport');
   const panel=m.battlePanels.find((p:any)=>p.kind==='party');
   call(byId(tree,'battle-resize-panel-party'),'on_mouse_down')[1]({position:{x:500,y:400}},cx);
   call(tree,'on_mouse_move')[0]({position:{x:200,y:200}},cx);
   call(tree,'on_mouse_up')[1]({},cx);assert.equal(panel.w,460);
-  click('battle-close-panel-rules');assert.equal(m.battlePanels.length,3);
-  click('battle-rules');await settle();assert.equal(m.instructionsText.value(),'keep these unsaved rules');
-  for(const kind of ['quests','party','rules','settings','needs-you']){
+  for(const kind of ['quests','party','settings','needs-you']){
     if(!m.battlePanels.some((p:any)=>p.kind===kind))click(`battle-${kind}`);
     const count=m.battlePanels.length;
     click(`battle-${kind}`);assert.equal(m.battlePanels.length,count-1);assert.equal(byId(renderSettled(m,cx),`battle-body-${kind}`),undefined);
     click(`battle-${kind}`);assert.equal(m.battlePanels.length,count);
   }
-  await settle();assert.equal(m.instructionsText.value(),'keep these unsaved rules');
   assert.equal(m.battleChats.length,1);
 });
 
@@ -1701,10 +1681,10 @@ test('quest journal has all status counts and independently persisted collapse c
   }
 });
 
-test("the party HUD, worktree and instructions panels live in party.js, not main.js", async () => {
+test("the party HUD, worktree panels live in party.js, not main.js", async () => {
   const Mod = await loadMod(), { partyMethods, initParty } = await loadMod("party.js");
   assert.equal(typeof initParty, "function");
-  const names = ["partyMembers", "refreshParty", "dismissCompanion", "addProjectWorktree", "addCompanion", "instructionsPath", "openInstructions", "saveInstructions", "instructionsPanel", "editWorktree", "saveWorktreeName", "inspectWorktree", "deleteWorktree", "worktreePanel", "worktreeRename", "partyHud"];
+  const names = ["partyMembers", "refreshParty", "dismissCompanion", "addProjectWorktree", "addCompanion", "editWorktree", "saveWorktreeName", "inspectWorktree", "deleteWorktree", "worktreePanel", "worktreeRename", "partyHud"];
   assert.deepEqual(Object.keys(partyMethods).sort(), [...names].sort());
   for (const name of names) assert.equal(Mod.prototype[name].toString(), partyMethods[name].toString(), name);
   const main = readFileSync(join(root, "mod/companion/main.js"), "utf8");
@@ -1755,7 +1735,7 @@ test('companions glow when hovered and have no tooltip; chat headers identify th
   tree=renderSettled(m,cx);
   const face=find(tree,e=>call(e,'id')==='battle-face-t7:s1')[0];assert.ok(face);
   assert.ok(find(face,e=>e.kind==='image'&&e.arg.endsWith('/soleil/idle.sm.png')).length);
-  for(const kind of ['quests','leaderboard','party','broadcast','needs-you','rules','settings']){
+  for(const kind of ['quests','leaderboard','party','broadcast','needs-you','settings']){
     const button=find(tree,e=>call(e,'id')===`battle-${kind}`)[0];
     assert.ok(find(button,e=>e.kind==='image'&&e.arg.includes('icons/menu/')).length);
     assert.ok(call(button,'accessibility_label'));assert.ok(call(button,'tooltip'));
@@ -1806,7 +1786,7 @@ test('sprite hit targets exclude labels; dragging freezes, lifts, drops at ellip
 });
 
 test('boundary collision follows opaque sprite bounds and the drawn capsule, not the label box',async()=>{
-  const {fitWalker,insideArena}=await loadMod('battlefield.js'),{WALK_BOUNDS}=await loadMod('walk-bounds.js');
+  const {fitWalker,insideArena}=await loadMod('battlefield.js'),{WALK_BOUNDS}=await loadMod('walk-bounds.js'),{CHARACTERS}=await loadMod('sprites.js');
   for(const character of ['maurice','mina','gilgamesh'])for(const direction of ['up','down','left','right']){
     const w={character,direction,elapsed:0,x:0,y:0};
     const [bx,by,bw,bh]=WALK_BOUNDS[character][`${direction}-0`];
@@ -1816,7 +1796,7 @@ test('boundary collision follows opaque sprite bounds and the drawn capsule, not
     }
     const bottom=fitWalker(w,560,240,280-20-bx-bw/2,1000);
     assert.ok(Math.abs(bottom.y+by+bh-240)<.01,'sprite reaches visible bottom edge');
-    assert.ok(bottom.y+112>240,'label box does not impose a margin');
+    assert.ok(bottom.y+(CHARACTERS[character].walkSize||72)+40>240,'label box does not impose a margin');
   }
   assert.ok(insideArena(180,5,560,240),'capsule flat top is not an inset ellipse');
 });

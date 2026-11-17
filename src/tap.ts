@@ -1,4 +1,5 @@
 import { peerPromptContext } from "./peers.ts";
+import { recordEpisode } from "./store.ts";
 // `waifu tap <agent> <event> --character <id> --spawn <id> [payload]`:
 // the hook entry point. It must never disturb the agent: exit 0 on every
 // path, errors go to the state dir's tap.log, and no stdout except the
@@ -13,8 +14,8 @@ import { blocksToParts, plainText } from "./normalize.ts";
 import { toBlocks } from "./rich.ts";
 import { paths } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
-import { ensureStateDirs, writeQuestSource, writeVitals, recordSubagent, recordRelayEvent, promptContent, readSpawn, updateItems, writeStatus, type Item } from "./store.ts";
-import { askInChat } from "./ask.ts";
+import { ensureStateDirs, recordSession, writeQuestSource, writeVitals, recordSubagent, recordRelayEvent, promptContent, readSpawn, updateItems, writeStatus, type Item } from "./store.ts";
+import { askInChat, writeJson } from "./ask.ts";
 
 export interface TapArgs { agent: string; event: string; character: string; spawn: string; rest: string[] }
 
@@ -59,6 +60,7 @@ export function settleFaces(items: Item[]): Item[] {
 export function applyTap(r: TapResult, ctx: { terminal: string; character: string; agent: string; spawn: string; now: number }): void {
   const currentSpawn = readSpawn(ctx.terminal);
   if (currentSpawn && currentSpawn.spawn !== ctx.spawn) return;
+  if (r.sessionId) recordSession(ctx.terminal, ctx.spawn, r.sessionId);
   const c = findCharacter(ctx.character);
   const base = { v: 2 as const, ts: ctx.now, terminal: ctx.terminal, character: ctx.character, agent: ctx.agent, spawn: ctx.spawn };
   const render = (md: string) => { const blocks = toBlocks(md, c?.stageDirections ?? []); return { blocks, parts: blocksToParts(blocks) }; };
@@ -125,6 +127,12 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
     for(const item of received)try{recordRelayEvent(item);}catch{/* the message itself is already saved */}
   }
   if (r.status) writeStatus(ctx.terminal, { status: r.status, ts: ctx.now, spawn: ctx.spawn });
+  // Cosmetic state must never break a chat hook. No generic `end`/`done` inference:
+  // adapters explicitly attest an outcome; prompts alone can start an episode.
+  try {
+    if (r.you) recordEpisode(ctx.terminal, ctx.spawn, { id: r.you.id, state: "working" }, ctx.now, r.you.ts);
+    if (r.episode) recordEpisode(ctx.terminal, ctx.spawn, r.episode, ctx.now, r.you?.ts);
+  } catch { /* the chat and status are already saved */ }
 }
 
 function forwardStatusLine(key: string, input: string) {
@@ -154,7 +162,20 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
   if (!terminal) return; // not inside herdr-core: nothing to show
   const currentSpawn = readSpawn(terminal);
   if (currentSpawn && currentSpawn.spawn !== a.spawn) return;
+  if (a.agent === "opencode" && (currentSpawn?.spawn !== a.spawn || currentSpawn.agent !== "opencode")) return;
   const input = stdin();
+  if (a.agent === "claude") { try { const p = JSON.parse(input); if (!p.agent_id) recordSession(terminal,a.spawn,p.session_id); } catch {} }
+  if (a.agent === "opencode" && a.event !== "sync") {
+    if (a.event === "context") { process.stdout.write(peerContext(terminal, a.spawn)); return; }
+    let p: any; try { p = JSON.parse(input); } catch { return; }
+    if (a.event === "session") recordSession(terminal,a.spawn,p.id);
+    if (a.event === "child" && typeof p.id === "string") recordSubagent(terminal, a.spawn, p.id, String(p.name || "Subagent"), p.running === true);
+    if (a.event === "vitals" && Number.isFinite(p.mana?.remaining) && p.mana.remaining >= 0 && p.mana.remaining <= 100) writeVitals(terminal, a.spawn, { ts: now(), health: null, mana: p.mana });
+    if (a.event === "todos" && Array.isArray(p)) writeJson(paths.quests(terminal), { spawn: a.spawn, quests: p.slice(0, 200)
+      .filter(t => typeof t.content === "string" && ["pending", "in_progress", "completed"].includes(t.status))
+      .map((t, i) => ({ id: String(t.id ?? i), text: t.content.slice(0, 1000), status: t.status })) });
+    return;
+  }
   if (a.agent === "claude" && a.event === "vitals") {
     try { writeQuestSource(terminal, a.spawn, JSON.parse(input)); writeVitals(terminal, a.spawn, claudeVitals(JSON.parse(input), now())); } catch {}
     forwardStatusLine(a.spawn, input);
@@ -175,7 +196,7 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
   }
   if (a.agent === "claude") { try { writeQuestSource(terminal, a.spawn, JSON.parse(input)); } catch {} }
   const result = adapter(a.agent).tap({ event: a.event, stdin: input, args: a.rest, terminal });
-  if (!result.status && !result.you && !result.steered?.length && !result.says?.length && !result.end) return;
+  if (!result.status && !result.you && !result.steered?.length && !result.says?.length && !result.end && !result.episode) return;
   ensureStateDirs();
   applyTap(result, { terminal, character: a.character, agent: a.agent, spawn: a.spawn, now: now() });
   if(a.agent === "claude" && a.event === "prompt" && currentSpawn?.spawn === a.spawn){

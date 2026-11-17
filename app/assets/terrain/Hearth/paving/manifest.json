@@ -1,0 +1,432 @@
+{
+  "tileSize": 16,
+  "roadAdjacencyBits": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "plazaPrefab": {
+    "sizeTiles": [
+      7,
+      7
+    ],
+    "path": "plaza_prefab_7x7.png"
+  },
+  "tiles": {
+    "roads/adj_00.png": {
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_01.png": {
+      "x": 16,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_02.png": {
+      "x": 32,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_03.png": {
+      "x": 48,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_04.png": {
+      "x": 64,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_05.png": {
+      "x": 80,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_06.png": {
+      "x": 96,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_07.png": {
+      "x": 112,
+      "y": 0,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_08.png": {
+      "x": 0,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_09.png": {
+      "x": 16,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_10.png": {
+      "x": 32,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_11.png": {
+      "x": 48,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_12.png": {
+      "x": 64,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_13.png": {
+      "x": 80,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_14.png": {
+      "x": 96,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "roads/adj_15.png": {
+      "x": 112,
+      "y": 16,
+      "width": 16,
+      "height": 16
+    },
+    "full/full_00.png": {
+      "x": 0,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "full/full_01.png": {
+      "x": 16,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "full/full_02.png": {
+      "x": 32,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "full/full_03.png": {
+      "x": 48,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col0.png": {
+      "x": 64,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col1.png": {
+      "x": 80,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col2.png": {
+      "x": 96,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col3.png": {
+      "x": 112,
+      "y": 32,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col4.png": {
+      "x": 0,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col5.png": {
+      "x": 16,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row0_col6.png": {
+      "x": 32,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col0.png": {
+      "x": 48,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col1.png": {
+      "x": 64,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col2.png": {
+      "x": 80,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col3.png": {
+      "x": 96,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col4.png": {
+      "x": 112,
+      "y": 48,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col5.png": {
+      "x": 0,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row1_col6.png": {
+      "x": 16,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col0.png": {
+      "x": 32,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col1.png": {
+      "x": 48,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col2.png": {
+      "x": 64,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col3.png": {
+      "x": 80,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col4.png": {
+      "x": 96,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col5.png": {
+      "x": 112,
+      "y": 64,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row2_col6.png": {
+      "x": 0,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col0.png": {
+      "x": 16,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col1.png": {
+      "x": 32,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col2.png": {
+      "x": 48,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col3.png": {
+      "x": 64,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col4.png": {
+      "x": 80,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col5.png": {
+      "x": 96,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row3_col6.png": {
+      "x": 112,
+      "y": 80,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col0.png": {
+      "x": 0,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col1.png": {
+      "x": 16,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col2.png": {
+      "x": 32,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col3.png": {
+      "x": 48,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col4.png": {
+      "x": 64,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col5.png": {
+      "x": 80,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row4_col6.png": {
+      "x": 96,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col0.png": {
+      "x": 112,
+      "y": 96,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col1.png": {
+      "x": 0,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col2.png": {
+      "x": 16,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col3.png": {
+      "x": 32,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col4.png": {
+      "x": 48,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col5.png": {
+      "x": 64,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row5_col6.png": {
+      "x": 80,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col0.png": {
+      "x": 96,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col1.png": {
+      "x": 112,
+      "y": 112,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col2.png": {
+      "x": 0,
+      "y": 128,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col3.png": {
+      "x": 16,
+      "y": 128,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col4.png": {
+      "x": 32,
+      "y": 128,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col5.png": {
+      "x": 48,
+      "y": 128,
+      "width": 16,
+      "height": 16
+    },
+    "plaza_7x7/row6_col6.png": {
+      "x": 64,
+      "y": 128,
+      "width": 16,
+      "height": 16
+    }
+  }
+}

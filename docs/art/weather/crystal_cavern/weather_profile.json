@@ -1,0 +1,36 @@
+{
+  "biome": "crystal_cavern",
+  "title": "Crystal Cavern Weather & Surface Response",
+  "states": [
+    "calm",
+    "mineral_veil",
+    "prismatic_drift"
+  ],
+  "motion": "shard",
+  "tint": "#676391",
+  "vision": "Angular glints move on slow oblique paths; faceted mineral weather without turning the cave into glitter.",
+  "surface_response": "Tiny mineral flakes drift and fade; use reflected color only, with no added dynamic light or impact flash.",
+  "seed": 61017,
+  "activity_independent": true,
+  "reference_epoch_seconds": 900,
+  "transition_seconds": 45,
+  "state_probability": [
+    0.6,
+    0.25,
+    0.15
+  ],
+  "particle_count": 48,
+  "particle_alpha": 0.23,
+  "mist_alpha_cap": 0.105,
+  "foreground_mist_cap": 0.026,
+  "response_max": 0,
+  "response_rise_seconds": 80,
+  "response_decay_seconds": 240,
+  "gif_seconds": 8,
+  "gif_frames": 96,
+  "gif_fps": 12,
+  "mist_period_seconds": 48,
+  "preview_light_multiplier": 0.72,
+  "production_receiver_masks_required": true,
+  "water_rings_included": false
+}

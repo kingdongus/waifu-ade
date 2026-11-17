@@ -1,0 +1,1024 @@
+{
+  "native_frames": 145,
+  "max_pending_terrain": 1,
+  "max_worker_outside": 0.0,
+  "any_worker_in_water": false,
+  "settled": true,
+  "sequence": [
+    {
+      "radii": [
+        424.70822615918473
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918473
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918473
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918473
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918473
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918473
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        418.3082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        411.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        405.5082261591846
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        399.1082261591846
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        392.70822615918456
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        392.70822615918456
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        392.70822615918456
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        386.30822615918464
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        386.30822615918464
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        379.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        379.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        379.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        373.5082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        373.5082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        367.10822615918465
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        367.10822615918465
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        360.7082261591846
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        360.7082261591846
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        354.3082261591845
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        354.3082261591845
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        354.3082261591845
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        347.90822615918455
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        347.90822615918455
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        341.5082261591845
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        341.5082261591845
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        335.1082261591846
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        335.1082261591846
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        330.4323875893963
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        340.03238758939625
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        349.6323875893962
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        359.2323875893961
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        368.83238758939615
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        378.4323875893961
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        401.77435155739624
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        401.77435155739624
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        411.3743515573962
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        421.1686115893963
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        418.3082261591848
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        411.9082261591848
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        405.5082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        399.1082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        399.1082261591847
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        408.7082261591847
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        418.30822615918476
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": true
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 8,
+      "moving": false
+    },
+    {
+      "radii": [
+        424.70822615918485
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        418.3082261591848
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        411.9082261591848
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        405.5082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        399.1082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        392.7082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        386.30822615918476
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        379.9082261591848
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        373.5082261591848
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        367.10822615918477
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        367.10822615918477
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        367.10822615918477
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        367.10822615918477
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        360.70822615918473
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        360.70822615918473
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        354.30822615918464
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        354.30822615918464
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        347.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        347.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        347.90822615918466
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        341.50822615918463
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        341.50822615918463
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        335.1082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        335.1082261591847
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": true
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    },
+    {
+      "radii": [
+        330.43238758939634
+      ],
+      "companions": 1,
+      "moving": false
+    }
+  ]
+}

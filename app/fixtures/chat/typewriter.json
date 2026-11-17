@@ -1,0 +1,330 @@
+{
+  "length": 54,
+  "visible": [
+    {
+      "n": 0,
+      "lines": [
+        {
+          "code": {
+            "t": "code",
+            "language": "ts",
+            "text": "const x = 1;\n"
+          },
+          "segs": [],
+          "indent": 0,
+          "h": 124
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "D",
+              "k": "head"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "code": {
+            "t": "code",
+            "language": "ts",
+            "text": "const x = 1;\n"
+          },
+          "segs": [],
+          "indent": 0,
+          "h": 124
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "Done",
+              "k": "head"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "Run "
+            },
+            {
+              "s": "n",
+              "k": "code"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "code": {
+            "t": "code",
+            "language": "ts",
+            "text": "const x = 1;\n"
+          },
+          "segs": [],
+          "indent": 0,
+          "h": 124
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "Done",
+              "k": "head"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "Run "
+            },
+            {
+              "s": "npm",
+              "k": "code"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "test",
+              "k": "code"
+            },
+            {
+              "s": " — "
+            },
+            {
+              "s": "all",
+              "k": "bold"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "green",
+              "k": "bold"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "d",
+              "k": "link"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "code": {
+            "t": "code",
+            "language": "ts",
+            "text": "const x = 1;\n"
+          },
+          "segs": [],
+          "indent": 0,
+          "h": 124
+        }
+      ]
+    },
+    {
+      "n": 1000,
+      "lines": [
+        {
+          "segs": [
+            {
+              "s": "Done",
+              "k": "head"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "Run "
+            },
+            {
+              "s": "npm",
+              "k": "code"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "test",
+              "k": "code"
+            },
+            {
+              "s": " — "
+            },
+            {
+              "s": "all",
+              "k": "bold"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "green",
+              "k": "bold"
+            },
+            {
+              "s": " "
+            },
+            {
+              "s": "docs",
+              "k": "link"
+            },
+            {
+              "s": "yay",
+              "k": "fx",
+              "fx": "rainbow"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "segs": [
+            {
+              "s": "• ",
+              "k": "marker"
+            },
+            {
+              "s": "one"
+            }
+          ],
+          "indent": 0,
+          "h": 23
+        },
+        {
+          "segs": [
+            {
+              "s": "1. ",
+              "k": "marker"
+            },
+            {
+              "s": "nested"
+            }
+          ],
+          "indent": 16,
+          "h": 23
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "indent": 0,
+          "h": 23,
+          "header": true,
+          "cells": [
+            {
+              "w": 22,
+              "segs": [
+                {
+                  "s": "a",
+                  "k": "head"
+                }
+              ]
+            },
+            {
+              "w": 23,
+              "segs": [
+                {
+                  "s": "b",
+                  "k": "code"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "indent": 0,
+          "h": 23,
+          "header": false,
+          "cells": [
+            {
+              "w": 22,
+              "segs": [
+                {
+                  "s": "1"
+                }
+              ]
+            },
+            {
+              "w": 23,
+              "segs": [
+                {
+                  "s": "2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "segs": [],
+          "indent": 0,
+          "h": 12,
+          "gap": true
+        },
+        {
+          "code": {
+            "t": "code",
+            "language": "ts",
+            "text": "const x = 1;\n"
+          },
+          "segs": [],
+          "indent": 0,
+          "h": 124
+        }
+      ]
+    }
+  ]
+}

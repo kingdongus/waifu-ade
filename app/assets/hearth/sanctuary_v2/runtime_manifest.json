@@ -1,0 +1,352 @@
+{
+  "version": 2,
+  "name": "Hearth ruined sanctuary runtime",
+  "import": "Use these PNGs directly. Cutouts, palette and native-size sampling are baked. Do not apply source cutouts again. Straight RGBA; nearest filtering; uniform scale.",
+  "palette": "palette.json",
+  "assets": [
+    {
+      "id": "archive_of_echoes",
+      "path": "runtime/buildings/archive_of_echoes.png",
+      "size_px": [
+        192,
+        176
+      ],
+      "anchor_px": [
+        96,
+        168
+      ],
+      "action_key": "archive",
+      "source_path": "sprites/buildings/archive_of_echoes.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "a6352f5a72db44053eb4d5c97a771da597d50c8599958f50500ecbf32c745c03"
+    },
+    {
+      "id": "cloister_library",
+      "path": "runtime/buildings/cloister_library.png",
+      "size_px": [
+        224,
+        112
+      ],
+      "anchor_px": [
+        112,
+        106
+      ],
+      "action_key": "guide",
+      "source_path": "sprites/buildings/cloister_library.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "4de3955a0a3bdd36e8f6f5b69ad41fe64a018b51dfe89abb4b0e795cf6e11454"
+    },
+    {
+      "id": "oath_tablet_quest_board",
+      "path": "runtime/buildings/oath_tablet_quest_board.png",
+      "size_px": [
+        112,
+        96
+      ],
+      "anchor_px": [
+        56,
+        85
+      ],
+      "action_key": "quests",
+      "source_path": "sprites/buildings/oath_tablet_quest_board.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "759675dd4d6a3c5590e85318c9c439adad40228a6bdfa0cac620402e53b1eb48"
+    },
+    {
+      "id": "refectory_of_returning_workers",
+      "path": "runtime/buildings/refectory_of_returning_workers.png",
+      "size_px": [
+        224,
+        128
+      ],
+      "anchor_px": [
+        139,
+        113
+      ],
+      "action_key": "agents",
+      "source_path": "sprites/buildings/refectory_of_returning_workers.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "3616adaa8079ac9b62b204a38cc03c08eeb213d4210576fe10a695aee2204ba4"
+    },
+    {
+      "id": "resonance_workshop",
+      "path": "runtime/buildings/resonance_workshop.png",
+      "size_px": [
+        224,
+        160
+      ],
+      "anchor_px": [
+        112,
+        143
+      ],
+      "action_key": "settings",
+      "source_path": "sprites/buildings/resonance_workshop.png",
+      "source_cutout_mask": "masks/resonance_workshop_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "d3077e0ced7bc9d178cebb46f4ea86897511c410ee286dd221cf52f6d7e942d2"
+    },
+    {
+      "id": "roofless_hall_of_remembrance",
+      "path": "runtime/buildings/roofless_hall_of_remembrance.png",
+      "size_px": [
+        208,
+        192
+      ],
+      "anchor_px": [
+        104,
+        180
+      ],
+      "action_key": "progress",
+      "source_path": "sprites/buildings/roofless_hall_of_remembrance.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "69e3f3c45de22763e766c5fe8eabc92d99f099d00cd319ca8320476e6d4b84ab"
+    },
+    {
+      "id": "signal_belfry_dispatch",
+      "path": "runtime/buildings/signal_belfry_dispatch.png",
+      "size_px": [
+        160,
+        192
+      ],
+      "anchor_px": [
+        64,
+        182
+      ],
+      "action_key": "dispatch",
+      "source_path": "sprites/buildings/signal_belfry_dispatch.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "21ac950116acbfa30d76ae1830fed99ff79af45ebbfc74ece9dbb0a74b6a043b"
+    },
+    {
+      "id": "ashen_sage_canopy_tree",
+      "path": "runtime/foliage/ashen_sage_canopy_tree.png",
+      "size_px": [
+        208,
+        176
+      ],
+      "anchor_px": [
+        139,
+        160
+      ],
+      "action_key": null,
+      "source_path": "sprites/foliage/ashen_sage_canopy_tree.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "4f9486a627a0bd6fd25cbc5099737a1c81a8c8775e5adadd54d2e370625253d1"
+    },
+    {
+      "id": "broken_aperture_crown",
+      "path": "runtime/landmarks/broken_aperture_crown.png",
+      "size_px": [
+        400,
+        272
+      ],
+      "anchor_px": [
+        200,
+        258
+      ],
+      "action_key": null,
+      "source_path": "sprites/landmarks/broken_aperture_crown.png",
+      "source_cutout_mask": "masks/broken_aperture_crown_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "a80acae65d0adc69fe3294451cc038c59bc7f61ff8687e33d34a9154b6493c1a"
+    },
+    {
+      "id": "fractured_resonance_beacon",
+      "path": "runtime/landmarks/fractured_resonance_beacon.png",
+      "size_px": [
+        96,
+        144
+      ],
+      "anchor_px": [
+        48,
+        137
+      ],
+      "action_key": null,
+      "source_path": "sprites/landmarks/fractured_resonance_beacon.png",
+      "source_cutout_mask": "masks/fractured_resonance_beacon_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "30a37d820b0fdcad293ce2058922a2356586624bca3b6fbb840f55272559cd39",
+      "status": "legacy compatibility; replace drawing with beacon_growth system at same world ground anchor"
+    },
+    {
+      "id": "awakening_plinth_work",
+      "path": "runtime/navigation/awakening_plinth_work.png",
+      "size_px": [
+        64,
+        48
+      ],
+      "anchor_px": [
+        32,
+        35
+      ],
+      "action_key": "work",
+      "source_path": "sprites/navigation/awakening_plinth_work.png",
+      "source_cutout_mask": "masks/awakening_plinth_work_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "978e0a1ae0d45d8e8bfdda927cd422cd691be99d53ea7425c8e18873fdefa42a"
+    },
+    {
+      "id": "inscribed_slate_codex",
+      "path": "runtime/navigation/inscribed_slate_codex.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        50
+      ],
+      "action_key": "codex",
+      "source_path": "sprites/navigation/inscribed_slate_codex.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "4341863e9ac748f317f7ae7b7d3e00f02f681fd782b2125c4232072c22298d79"
+    },
+    {
+      "id": "sealed_reliquary_unlocks",
+      "path": "runtime/navigation/sealed_reliquary_unlocks.png",
+      "size_px": [
+        48,
+        80
+      ],
+      "anchor_px": [
+        24,
+        71
+      ],
+      "action_key": "unlocks",
+      "source_path": "sprites/navigation/sealed_reliquary_unlocks.png",
+      "source_cutout_mask": "masks/sealed_reliquary_unlocks_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "9244c3986b64d713be116bf1b6ead8c82927c9bf3d3130fb3d93cda5a63a1041"
+    },
+    {
+      "id": "waystone_home",
+      "path": "runtime/navigation/waystone_home.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "anchor_px": [
+        32,
+        51
+      ],
+      "action_key": "home",
+      "source_path": "sprites/navigation/waystone_home.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "1d5c1a88a1b27d4c32b79bc0b18606ab76b448f7ceee29bda767098f19581750"
+    },
+    {
+      "id": "broken_terrace_retaining_wall",
+      "path": "runtime/terrain/broken_terrace_retaining_wall.png",
+      "size_px": [
+        160,
+        64
+      ],
+      "anchor_px": [
+        80,
+        48
+      ],
+      "action_key": null,
+      "source_path": "sprites/terrain/broken_terrace_retaining_wall.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "935d0c623d94f5bf572ce4749505b3d9a09fcea75b75059ae0efcc5297e53c19"
+    },
+    {
+      "id": "fractured_cliff_face",
+      "path": "runtime/terrain/fractured_cliff_face.png",
+      "size_px": [
+        192,
+        128
+      ],
+      "anchor_px": [
+        96,
+        26
+      ],
+      "action_key": null,
+      "source_path": "sprites/terrain/fractured_cliff_face.png",
+      "source_cutout_mask": "masks/fractured_cliff_face_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "ab334f354d166022bfaef32c389d87b560e534c94babba270b56d2f990c3ccfc"
+    },
+    {
+      "id": "fractured_processional_paving",
+      "path": "runtime/terrain/fractured_processional_paving.png",
+      "size_px": [
+        96,
+        64
+      ],
+      "anchor_px": [
+        48,
+        32
+      ],
+      "action_key": null,
+      "source_path": "sprites/terrain/fractured_processional_paving.png",
+      "source_cutout_mask": "masks/fractured_processional_paving_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "9c7f11a7181707a0136025dc62e3ca674edb432a4e9e041295f2b70f8d6adcda"
+    },
+    {
+      "id": "sanctuary_island_foundation",
+      "path": "runtime/terrain/sanctuary_island_foundation.png",
+      "size_px": [
+        1024,
+        512
+      ],
+      "anchor_px": [
+        512,
+        256
+      ],
+      "action_key": null,
+      "source_path": "sprites/terrain/sanctuary_island_foundation.png",
+      "source_cutout_mask": null,
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "da4f7d0e3799e3df2d864c97ae7ef69b5006a66be051c2e7c9dec5d63e9f7a15"
+    },
+    {
+      "id": "worn_processional_stair",
+      "path": "runtime/terrain/worn_processional_stair.png",
+      "size_px": [
+        112,
+        80
+      ],
+      "anchor_px": [
+        56,
+        66
+      ],
+      "action_key": null,
+      "source_path": "sprites/terrain/worn_processional_stair.png",
+      "source_cutout_mask": "masks/worn_processional_stair_cutout.png",
+      "native_scale": 1,
+      "tileable": false,
+      "sha256": "7b1dc3e15b591d5e2688710569f4925addb373003fa99d8d70211e77a66b61bc"
+    }
+  ],
+  "beacon_growth_system": "beacon_growth/manifest.json"
+}

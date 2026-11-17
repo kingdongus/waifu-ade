@@ -18,6 +18,7 @@ import { DEFAULT_FONT, ROSTER, STATES } from "../src/roster/characters.ts";
 import { BASE, LOOKS } from "../art/looks.ts";
 import { SIZE, portrait } from "../art/portrait.ts";
 import { decodePng, encodePng, preparePortrait, type Image } from "../src/png.ts";
+import { walkCanvasSize } from "../src/walks.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const PORTRAIT_PX = 384;
@@ -74,10 +75,13 @@ export function build(artDir = ART_DIR): Built {
       frames.push(state);
     }
     const font = c.font ?? DEFAULT_FONT;
+    const walkManifest = join(root, "art/walks", c.id, "manifest.json");
+    const walkSize = existsSync(walkManifest) ? walkCanvasSize(JSON.parse(readFileSync(walkManifest, "utf8"))) / 2 : 72;
     chars[c.id] = {
       name: c.name, plate: c.plate, stage: c.stageDirections, frames, font: font.family, fontSize: font.size,
       ...("step" in font && font.step ? { fontStep: font.step } : {}),
       ...("ligatures" in font && font.ligatures === false ? { ligatures: false } : {}),
+      ...(walkSize !== 72 ? { walkSize } : {}),
     };
     report.push(`${c.id}: ${source}; frames ${frames.join(", ")}`);
   }

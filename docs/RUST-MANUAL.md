@@ -1,0 +1,176 @@
+# The Hearth field guide
+
+## Getting started
+
+Each waifu is a real Claude Code, Codex, or OpenCode terminal session. Its portrait, speech and island are a view of that session. Choose a project in Workshop → Projects to start a waifu, or use `waifu spawn claude --cwd DIR` from a shell.
+
+A project becomes an island. Its Git worktrees are separate clearings. The **+** beside a project starts a new worktree; **+** beside a worktree adds a waifu there. These quick-add buttons choose an enabled, available harness at random unless the selected waifu has an active launch override. The project form lets you choose one explicitly.
+
+Click a waifu to open their chat. Closing a chat leaves the waifu working. **Dismiss** in Party stops that waifu; the radiation icon on a worktree offers deletion with confirmation.
+
+The bottom toolbar remains available alongside the Hearth's buildings. Its compact stone artwork, centered layout, narrow-window scrolling, and keyboard controls are documented in [HEARTH_TOOLBAR.md](HEARTH_TOOLBAR.md). The Tavern opens Party, the Quest Board opens available work, the Archive opens saved conversations, and the Workshop opens settings. The Journal retains all quest states.
+
+The Hearth is a ruined sanctuary with a fractured arch, layered stone terraces and a Beacon that responds to working waifus. Hover or focus a building to see its action; notification badges remain visible.
+
+## Harnesses and chat
+
+Click **+** after the last tab to open a plain terminal using your configured shell.
+It starts in `~/Developer` if that directory exists, otherwise in your home directory.
+Terminal tabs return after an app restart by reattaching to the same session. Closing
+a tab detaches its view; use `exit` in the shell to end the session.
+
+Workshop → **Waifus** chooses which installed harnesses participate in random UI spawns. Each harness has a model selector and remembers effort separately for each model. Harness/model defaults leave that choice to the harness. Codex and OpenCode choices come from their local catalogs; custom model IDs can be added with Enter. These settings apply to new sessions. Explicit CLI model arguments take precedence.
+
+
+The chat header identifies the harness: **Claude**, **Codex**, or **OpenCode**. Each harness keeps its own authentication, model, commands and permission rules.
+
+Type a message and press **Enter** to send it. **Shift+Enter** inserts a line break. **Escape** dismisses slash suggestions first, then interrupts a working waifu. In an empty input, **Up/Down** browse your previous prompts; **Option+Up/Down** also work while editing a draft.
+
+Type `/` for harness-specific suggestions. **Up/Down** choose, **Tab** completes, and **Enter** sends. Terminal commands such as `/usage` open the actual terminal. **Terminal ↗** also opens it directly.
+
+Terminal mode supports mouse-wheel and trackpad scrollback. Mouse-aware terminal programs receive wheel events for their own history; hold **Shift** while scrolling to use local scrollback instead. **Shift+Page Up/Down** pages through local history, and **Shift+Home/End** jumps to its start or the live prompt. Taking control requests the last 2,000 history lines again.
+
+Select text to copy, or right-click a message for its copy action. Code blocks have their own copy button. Double-click a message for its tool breakdown. On macOS, paste a copied image into the chat input to attach it.
+
+A waifu waiting for approval or clarification appears in **Dispatch Hall**. Open its originating terminal or chat to answer the actual request. Inspecting or clearing a signal never approves a tool. An old signal cannot act on a replacement session that reused its terminal ID.
+
+What a waifu submits for your decision appears there too, under **Needs attention**, and stays until you decide: a change to the Key Items library, or a personal memory awaiting verification. The entry shows what is to be decided, read from the submission itself. **Approve** applies exactly that; **Reject** discards it. Until you approve, no session receives it. Answering the waifu in its chat does not decide a submission.
+
+## Quests and assignments
+
+Quests are optional. Direct conversations and terminal tasks work without them. Ask any waifu to post unrelated work to the quest board, including a short summary and effort/impact estimates from 1–5 or unknown.
+
+The **Quest Board** shows available work and failed quests ready for another attempt. Open a card to inspect its full details, choose a waifu or **Random**, and accept it. Acceptance creates a separate worktree and hands over the task.
+
+The **Quest Journal** shows open, starting, working, failed and completed quests from the same store. While a quest runs, its detail panel can open the assigned waifu. Deleting its worktree before completion fails the quest; it can be restarted. Dismissing removes the board entry.
+
+Coins indicate impact; skulls indicate effort. A grey icon with a question mark means unknown. Completed quests contribute to the **Hall of Legends**. The Beacon instead reflects the current number of busy waifus, with no upper limit.
+
+## Islands and navigation
+
+A worktree's pill and a project's title show only the name until clicked. Click one to show its buttons, and click it again or anywhere else to fold them away. A worktree's buttons are ☺ for its waifus' portraits (click a portrait to open chat; Escape or clicking outside dismisses the popup), rename, add, and remove; a project's is add. Workshop → **Projects & biomes** shows the effective current biome in a dropdown, including an automatically assigned biome.
+
+A new worktree starts from the project's base. By default that is the remote's default branch, fetched when the worktree is made (the local `main` where a project has no remote), so unpushed commits and whatever is checked out in the project's folder are not in it. Workshop → **Projects & biomes** sets **New worktrees start from** in general (**Remote default branch** or **Current checkout**) and for each project, where typing a branch name and pressing Enter chooses that branch. If the remote cannot be reached within five seconds, the worktree starts from the last fetched copy and the launch says so.
+
+
+Each project's island keeps its landform and scenery across restarts. Its size
+follows waifu capacity; busy/idle changes do not resize it. When a worktree
+shrinks, its boundary waits for waifus to move onto supported ground.
+All fourteen biomes have their own terrain, cliffs and plant habitats. Ground
+patterns and existing plants remain anchored as an island grows or shrinks.
+
+Drag empty terrain or scroll to pan. **Shift+wheel** pans horizontally; **Ctrl+wheel** zooms around the pointer. The camera controls provide **− / % / + / Fit** and a return to the **Hearth**. UI text stays the same size when the world zooms.
+
+Click a waifu to open or focus their chat. Drag a waifu to move it within its worktree. Use the pencil beside a worktree name to rename its label; its folder is unchanged.
+
+**Locate** deliberately moves the camera to a waifu. Selecting or hovering a Dispatch entry only highlights its sprite. Incoming signals and state changes never pan the camera by themselves.
+
+Drag a panel's title to move it and its corner to resize. The minus button folds it; close removes the view. Multiple panels and chats can remain open together. The arrow above the bottom menu collapses the menu while leaving camera controls visible.
+
+Restarting restores your open chats, tabs and panels, their size and position, folded windows, Hub camera and unsent chat drafts. Sessions that have ended stay closed. Restoration never sends a draft or repeats a pending action. This local view is saved automatically in `~/.config/waifu/workspace-view.json` (or your `WAIFU_HOME`).
+
+Workshop → **Debug islands** makes islands that stand for no project, to see how the Hub looks and performs when it is busy. **Add debug island** places one and moves the camera to it. Each has its own number of waifus, how many of them work (and so fight, where combat visuals are on), the worktrees they are spread over, its weather and its biome. Their waifus are simulations: they cannot be opened, they appear in no list outside the Hub, their fights record no defeats, and nothing about them is saved. Clicking a debug island's name on the field (marked ⚙) opens the same settings beside it. **Remove**, **Remove all**, **Remove island** in that panel, the ☢ on one of its clearings, or restarting the app disposes of them; the other buttons on its clearings do nothing. Working debug waifus count towards the Beacon while they exist.
+
+## Combat and ambient life
+
+Combat illustrates real waifu activity. Enemies are visual props, not tasks or obstacles. Working sessions may appear to fight; waiting for tools and waiting for your input have distinct states. Success, cancellation and failure follow actual harness events, not elapsed time or animation.
+
+The Hearth and biome islands contain decorative wildlife. Critters neither receive clicks nor affect work. They stay inside their habitats and yield space around waifus and important scenery.
+
+Letters travel between waifus when a message is delivered. Every satellite island has a **Resonance Spire** in its biome's material. Its inlay pulses gently during work; a confirmed successful work episode charges it and sends a wisp from its core to the Beacon. Failed or cancelled work sends no wisp. Quest closures do not duplicate episode effects, and reconnecting never replays old successes. The Beacon's count still shows currently busy waifus.
+
+Spires are scenery: they do not capture clicks, block dragging, or need upgrades. Their scale and island-local anchors stay fixed as worktrees grow. Reduced motion replaces the ceremony with a brief static glow.
+
+The **Bestiary**, beside the Waifudex in the right-hand toolbar, shows all biomes by default, with skull ratings and lifetime defeat counts. Filter by biome, skull rating, or undefeated enemies. Undefeated entries appear as “???” with black silhouettes until their first kill. One successful combat encounter earns one kill, including offscreen encounters. Workshop → **Metaprogression → Back to zero** resets these counts after confirmation. Counts start with this feature; prior encounters are not backfilled.
+
+Combat enemies come from the island biome. Starting/active quests with known effort select the matching enemy tier (1–5). Other encounters, including unknown quest effort, use tier weights of 25%, 45%, 25%, 4%, and 1%. A creature is selected within that tier once per encounter and stays fixed through the fight.
+
+Workshop can turn wildlife, combat visuals and particles on or off independently. Turning a visualization off never pauses or changes a waifu's work. Graphics settings are grouped by feature: Weather keeps its switch, intensity, cycle duration and frequency together; Clouds and shadows pairs sky cycles with their duration. Island appearance, Distant scenery, and Life and activity collect their related controls. Search still finds individual settings across sections.
+
+## Light and atmosphere
+
+Workshop → **Light & atmosphere** changes the world's lighting. Choose **Morning**, **Day**, **Dusk** or **Night**, then adjust ambient brightness to taste. Enable **Sync time to system clock** in **Time of day** to follow your computer’s local timezone with smooth dawn/dusk transitions. Choosing a preset returns to manual time. Both modes persist across restarts. Clock/timezone changes blend into the current lighting; reduced motion or frozen lighting holds automatic time changes until animation resumes. Weather and cloud-cycle durations remain independent.
+
+Windows, lanterns, crystals, the Beacon and Resonance Spires illuminate nearby scenery and waifus. A successful-work wisp carries its light along its flight. Chat, menus and nameplates keep their normal colours.
+
+**Animated lighting** adds ambient flicker and smooth preset transitions. **Local lights** adds light sources to the selected atmosphere; turn it off to keep ambient lighting alone. **Background motion** adds drift and camera parallax. Turn **World lighting** off to see the original art. Reduced motion also keeps ambient lights steady and uses the existing static completion feedback.
+
+## Accessibility and shortcuts
+
+**Tab / Shift+Tab** move between controls; **Enter / Space** activate buttons. **Escape** closes the frontmost utility panel or returns from a detail view. Search fields filter the Quest Board, Dispatch Hall and this Library.
+
+**Cmd+T** opens and activates a new terminal tab. **Cmd+W** closes the current tab; it does nothing on the Hub.
+
+Workshop → **Waifus → Roster** controls which waifus may be randomly spawned. Each waifu starts enabled. The toggle controls future random spawns and random quest assignments; existing waifus and explicit waifu choices are unaffected. Each roster row also offers **Random · global settings** or a character-specific harness, model, and effort. Waifu launch overrides apply to fresh sessions only, including new quest waifus. Selecting Random clears the override. A warning marker identifies overrides targeting disabled or unavailable harnesses; those choices stay saved while the normal launch selection is used. Existing sessions and their resume configuration stay unchanged. Search the Workshop by waifu name to find a row quickly.
+
+**Cmd+K** opens the command palette. Use it to find a waifu or an application action. **Rest at the inn** helps prepare a session handoff; **Key Items** holds useful saved context. Key Items replaces the old Shared Instructions panel.
+
+Workshop → **Accessibility** offers reduced motion and pausing Hub animation when another app is focused. Reduced motion suppresses ambient movement and effects, and keeps interaction indicators readable. Affected controls outside Accessibility have an amber outline and a note explaining the restriction. Their saved values remain editable and take effect normally when the restriction is removed. Settings persist across restarts.
+
+Pixel artwork uses nearest-neighbor rendering; application text and controls remain native. Health hearts represent remaining usage allowance, and the mana bar empties as context is used. A question mark means the harness has not supplied a measurement yet.
+
+
+## Key Items library
+
+Browse compact artifact rows and select one to read its full contents in the adjacent pane. Search matches titles and content, including file paths. Scope filters include Global, Dormant, and each project; a project filter also includes Global items. Narrow windows open details with a Back button.
+
+Each item keeps its artwork through renaming, scope changes, and restarts. **Change artifact** opens a searchable picker, with unused images first and reuse counts shown. Artwork carries no scope or permission meaning.
+
+Define an item first, then optionally choose its scope: multiple projects, Global (all current and future projects), or no scope (dormant). Global and project scopes are mutually exclusive. Matching items enter new waifus' context. Dormant items remain discoverable and retrievable by every waifu; scope controls automatic context, not access permissions.
+
+Waifus can read the whole library. What a waifu creates, edits or deletes is not applied: it becomes a submission in the Dispatch Hall for you to approve or reject, and the library stays as it was until then. A session may have five submissions waiting. Reordering is applied directly. From your own shell, `waifu inventory submissions`, `approve ID` and `reject ID` do the same.
+
+Agents use `waifu inventory list` to discover the full library and `waifu inventory get ID` to retrieve an item. `create`, `edit`, `move`, and `delete` require the revision returned by list. Edits accept `global` and `projects` fields. File references never copy or delete actual files. Large applicable collections include retrieval hints when their bodies exceed the automatic context budget.
+
+After changes, **Broadcast update** explicitly notifies waifus in affected projects. Scope changes notify both previous and new projects; deletion retains the old audience. Any change involving global scope—including removal or changing away from global—reaches all current waifus. Dormant-only edits send no notification. Saving alone sends no messages. Failed deliveries remain pending with a report; changes made during delivery remain pending for the next broadcast. New sessions still receive their applicable items automatically. Older unbroadcast edits without scope history retain one conservative catch-up broadcast; all subsequent edits carry precise scope history.
+
+The library lives at `<WAIFU_HOME>/key-items/library.json`. On first access, old project inventories migrate: checked items retain their project scope and unchecked items become dormant. Old `instructions.md` content becomes global Key Items. Original files stay untouched as backups and are no longer active sources. Open inventory windows refresh external changes while no draft is being edited; conflicting drafts remain intact for reloading and merging.
+
+### Resonance flow
+
+Working project islands send cosmetic, biome-tinted packets to the Hearth Beacon.
+The Workshop toggle controls this separately from idle illumination; reduced motion
+hides gathering, travel and reception. No arrivals alter quests, rewards or progress.
+Actual working waifus drive a smoothed activity signal (four workers saturate it),
+with one emission every 12–3 seconds per visible island. Pauses discard timing debt.
+Sources gather for 0.55 seconds, follow stable world-space curves for 2–5 seconds,
+and produce a capped 0.8-second additive reception. Existing idle light stays intact.
+All 14 biome profiles and five Beacon receiving masks come from the handoffs;
+`scripts/import-resonance-flow.py` preserves source assets and writes checksums.
+
+Chat transcripts measure their own panel bounds and use the available width, reserving
+side padding, the waifu portrait and a Pin gutter. Resizing reflows cached rows.
+
+
+Waifu batch five added 21 waifus (93 at that release). Its import manifest is
+`art/character-batches/batch-five.json`; `src/roster/batch-five.ts` contains
+first-pass voices inferred from the supplied art and working-pose notes.
+Gilgamesh retains his existing identity with the supplied replacement portraits
+and 128×128 walking sprites. Delhitubbies preserves its authored 64×32 ensemble grid.
+The importer accepts independent frame width and height; generated display frames
+retain source pixels at 2× and use the same bounds for rendering and interaction.
+
+Waifu batch six adds 33 completed waifus, bringing the roster to 126. Its
+manifest is `art/character-batches/batch-six.json`; the first-pass voices in
+`src/roster/batch-six.ts` are inferred from supplied design and working-pose notes.
+All seven portrait states and four-direction walking atlases are imported unchanged,
+with authored registration, frame timing, and sizes. Small waifus retain their
+smaller footprint inside the supplied 32×32 cells. Insane Baby is not imported:
+the source manifest lists it as unfinished and supplies no complete package.
+
+All Hearth buildings use their opaque silhouettes for pointer interaction, allowing
+clicks and hover transitions through transparent overlapping corners.
+
+Contact shadows are centered on each drawn sprite’s feet using their scaled height,
+so large waifus such as Gilgamesh retain the same ground contact as the small cast.
+
+
+### Ecosystem art
+
+All fourteen biomes use the new ecosystem migration, explicit growth forms, optional rare landmarks, and registered idle masks. Existing roots remain fixed; unsafe larger replacements defer or use a smaller growth form. See [the integration and verification notes](ECOSYSTEM_ART_OVERHAUL.md).
+
+### Distant discoveries and exceptional skies
+
+Sky cycles now reveal distant ruins through moving cloud gaps, with different drift speeds for far haze, middle banks, and near wisps. Occasional moon, silver cloud-edge, or aurora events use the same world pause controls. They last three minutes, with a 20% selection chance during an eligible clearing and at least two ordinary cycles between events. Moon and aurora appear only at dusk or night. Events never depend on waifu activity or change local weather schedules. Turning sky cycles off hides them; reduced motion freezes their progression.
+
+The Waifudex uses a single-character stone medallion, distinct from Party. Chat-header actions stay inline above 540 logical pixels; narrower chats place them below the identity.

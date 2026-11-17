@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+  "growth": {
+    "ema_seconds": 6,
+    "promote": [
+      0.35,
+      0.72
+    ],
+    "demote": [
+      0.25,
+      0.58
+    ],
+    "minimum_dwell_seconds": 5,
+    "transition_seconds": 1.2
+  },
+  "whirlwind": {
+    "ema_seconds": 1.5,
+    "enter": 0.75,
+    "exit": 0.6,
+    "fade_seconds": 1.5,
+    "particles_idle": 0,
+    "particles_low": 3,
+    "particles_high": 18,
+    "maximum_per_island": 20,
+    "maximum_visible_global": 120,
+    "lifetime_seconds": 6.0,
+    "radius_px": [
+      22,
+      31
+    ],
+    "height_px": 82,
+    "ground_ellipse_ratio": 0.32,
+    "turns": 1.5,
+    "peak_opacity": 0.48,
+    "front_opacity_cap": 0.48,
+    "materials": [
+      "veil_scrap",
+      "grave_mote",
+      "mote"
+    ],
+    "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+  },
+  "lighting": {
+    "tint": "#95D9D9",
+    "idle_core_gain": 0.33,
+    "high_core_gain": 0.56,
+    "idle_ground_gain": 0.055,
+    "high_ground_gain": 0.08,
+    "ground_radii_px": [
+      33,
+      13
+    ]
+  },
+  "resonance": {
+    "max_departure_particles_per_event": 2,
+    "maximum_departure_rate_hz": 0.33,
+    "source": "existing confirmed energy-transfer event, not VFX timer",
+    "travel": "delegate to existing resonance flow system"
+  },
+  "reduced_motion": {
+    "whirlwind": false,
+    "core_static": true,
+    "stage_transition": "1.2s dissolve with fixed ground anchor"
+  }
+}

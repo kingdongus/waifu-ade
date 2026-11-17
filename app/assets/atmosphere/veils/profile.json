@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "status": "proposed art probes; not engine API",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "instances": [
+    {
+      "id": "nebula_hollow",
+      "layer": "behind_far",
+      "position": [
+        70,
+        -90
+      ],
+      "size": [
+        1080,
+        620
+      ],
+      "tint": "#3d354d",
+      "opacity": 0.065,
+      "amplitude": [
+        14,
+        6
+      ],
+      "phase": 0.2,
+      "period_seconds": 180
+    },
+    {
+      "id": "mineral_sweep",
+      "layer": "behind_far",
+      "position": [
+        940,
+        350
+      ],
+      "size": [
+        1000,
+        640
+      ],
+      "tint": "#304847",
+      "opacity": 0.045,
+      "amplitude": [
+        -11,
+        8
+      ],
+      "phase": 2.1,
+      "period_seconds": 180
+    },
+    {
+      "id": "crossing_fog",
+      "layer": "over_far",
+      "position": [
+        1030,
+        200
+      ],
+      "size": [
+        850,
+        310
+      ],
+      "tint": "#10121e",
+      "opacity": 0.32,
+      "amplitude": [
+        22,
+        7
+      ],
+      "phase": 4.0,
+      "period_seconds": 180
+    },
+    {
+      "id": "underside_wisp",
+      "layer": "behind_playable",
+      "position": [
+        300,
+        760
+      ],
+      "size": [
+        1000,
+        210
+      ],
+      "tint": "#34434b",
+      "opacity": 0.1,
+      "amplitude": [
+        -18,
+        5
+      ],
+      "phase": 1.2,
+      "period_seconds": 180
+    }
+  ],
+  "motion": "offset = amplitude * [sin(2pi*t/period + phase), sin(2pi*t/period + phase + 0.7)]",
+  "source_alpha_used": true,
+  "blend": "premultiplied source over; tint is fog scattering color, opacity*density is extinction coverage",
+  "baseline_layers": [
+    "00_void.png",
+    "10_far.png",
+    "20_middle.png",
+    "30_mist.png",
+    "40_playable_reference.png"
+  ],
+  "order": [
+    "00_void",
+    "behind_far",
+    "10_far",
+    "over_far",
+    "20_middle",
+    "30_mist",
+    "behind_playable",
+    "40_playable_reference"
+  ],
+  "over_far_alpha_cap": 0.35,
+  "all_new_combined_alpha_cap_probe": 0.4,
+  "runtime_protection": "background-only screen-space readable-region mask; same contract as previous handoff",
+  "reduced_motion": "freeze t at chosen phase; no autonomous movement",
+  "night_multiplier_probe": 0.65,
+  "review_animation": {
+    "cycle_seconds": 180,
+    "gif_frames": 60,
+    "gif_playback_seconds": 15,
+    "speed": 12,
+    "note": "GIF is accelerated motion inspection; HTML defaults to real time"
+  },
+  "workload_affects_atmosphere": false
+}

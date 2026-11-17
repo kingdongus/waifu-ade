@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "png_assets_and_reference_layers_checked": 11,
+  "active_runtime_coverage_assets": 5,
+  "asset_hash_dimensions_pivots_and_runtime_alpha": "passed",
+  "reviewed_renderer_equivalence_except_paths": "passed",
+  "profile_envelope_order_and_cycle_pacing": "passed",
+  "gallery_controls_and_document_links": "passed",
+  "checksummed_files_verified": 28,
+  "rust_controller_tests": 6,
+  "visual_review": "Reviewed source preview: cloud sea, traveling shadow and clearing; packaged render math unchanged",
+  "production_cycle_duration": "not finalized",
+  "live_engine_validation": "not performed"
+}

@@ -1,0 +1,39 @@
+{
+  "biome": "dreamscape",
+  "revised": [
+    "cloudcap_mushrooms_young",
+    "cloudcap_mushrooms_developing",
+    "cloudcap_mushrooms_mature",
+    "prism_bloom_young",
+    "prism_bloom_developing",
+    "prism_bloom_mature",
+    "dream_bell_flower",
+    "dream_seeds",
+    "crystal_leaves",
+    "moonlit_grass",
+    "mirror_lotus"
+  ],
+  "retained": [
+    {
+      "id": "landmark_moonbough_tree",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_folded_ribbon_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_moonstone",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "moon_cloud",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "cloud_tuft",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

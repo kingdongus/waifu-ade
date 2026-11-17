@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "sprite_count": 11,
+  "checks": [
+    {
+      "id": "tube_coral_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 29,
+      "target_height_px": 29
+    },
+    {
+      "id": "tube_coral_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 60,
+      "target_height_px": 60
+    },
+    {
+      "id": "tube_coral_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 96,
+      "target_height_px": 96
+    },
+    {
+      "id": "fan_coral_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 43,
+      "target_height_px": 43
+    },
+    {
+      "id": "fan_coral_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 89,
+      "target_height_px": 89
+    },
+    {
+      "id": "fan_coral_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 144,
+      "target_height_px": 144
+    },
+    {
+      "id": "anemone_bloom",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 72,
+      "target_height_px": 72
+    },
+    {
+      "id": "bioluminescent_shoots",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 64,
+      "target_height_px": 64
+    },
+    {
+      "id": "kelp_frond",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 112,
+      "target_height_px": 112
+    },
+    {
+      "id": "barnacle_colony",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 48,
+      "target_height_px": 48
+    },
+    {
+      "id": "feather_coral",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 64,
+      "target_height_px": 64
+    }
+  ],
+  "preview_200_percent_exact_nearest_double": true,
+  "engine_integration_tested": false
+}

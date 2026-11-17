@@ -1,0 +1,24 @@
+{
+  "library_root": "resonance_spires",
+  "asset": {
+    "id": "clockwork_garden",
+    "description": "Brass gyroscopic rune spire",
+    "colour": "#C5AE69",
+    "base": "sprites/base/clockwork_garden_spire_48x64.png",
+    "emission_mask": "sprites/emission_masks/clockwork_garden_emission_48x64.png",
+    "size": [
+      48,
+      64
+    ],
+    "ground_anchor": [
+      24,
+      63
+    ],
+    "wisp_origin": [
+      24,
+      34
+    ],
+    "collision": false,
+    "interactive": false
+  }
+}

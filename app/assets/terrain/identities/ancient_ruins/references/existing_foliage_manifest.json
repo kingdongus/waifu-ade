@@ -1,0 +1,1038 @@
+{
+  "version": "2.0",
+  "biome": "ancient_ruins",
+  "sprite_count": 20,
+  "size_rule": "width and height divisible by 16",
+  "geometry": "No rescaling; source artwork translated vertically to its intended attachment edge",
+  "atlas_file": "ATLAS_5x4_TRANSPARENT.png",
+  "atlas_size": [
+    720,
+    448
+  ],
+  "atlas_cell": [
+    144,
+    112
+  ],
+  "assets": [
+    {
+      "biome": "ancient_ruins",
+      "name": "01_ancient_column.png",
+      "source": "ancient_ruins/01_ancient_column.png",
+      "path": "sprites/01_ancient_column.png",
+      "sha256": "5a54aebc7f8bc7b57e1169642a45c09faf54bf2611a503988ed95132ff1546c7",
+      "original_size": [
+        64,
+        96
+      ],
+      "bbox_original": [
+        5,
+        14,
+        59,
+        91
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        33,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 33,
+        "y": 95,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        5,
+        19,
+        59,
+        96
+      ],
+      "atlas_rect": [
+        40,
+        15,
+        64,
+        96
+      ],
+      "atlas_cell": [
+        0,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "02_ivy_ruined_wall.png",
+      "source": "ancient_ruins/02_ivy_ruined_wall.png",
+      "path": "sprites/02_ivy_ruined_wall.png",
+      "sha256": "c9bac02761088174e95db25c0e2d70393086595a01ef838626fcc1ee029cb7e9",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        9,
+        14,
+        70,
+        85
+      ],
+      "original_bottom_padding": 11,
+      "shift_y": 11,
+      "attachment": "ground",
+      "anchor": [
+        41,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 41,
+        "y": 95,
+        "ellipse_width": 66,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        9,
+        25,
+        70,
+        96
+      ],
+      "atlas_rect": [
+        176,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        144,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "03_mossy_stone_arch.png",
+      "source": "ancient_ruins/03_mossy_stone_arch.png",
+      "path": "sprites/03_mossy_stone_arch.png",
+      "sha256": "155ced21dbfae16aace0da9fb2023e0f1ebcde697a0ed2b3de1103b8dff28097",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        10,
+        15,
+        70,
+        91
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        37,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 37,
+        "y": 95,
+        "ellipse_width": 70,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        20,
+        70,
+        96
+      ],
+      "atlas_rect": [
+        320,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        288,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "04_broken_limestone_pillar.png",
+      "source": "ancient_ruins/04_broken_limestone_pillar.png",
+      "path": "sprites/04_broken_limestone_pillar.png",
+      "sha256": "bfa43fa44d5a0f2dd35f34db86305c83a6c907d1a1142f32208b084ef5400fcf",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        16,
+        14,
+        68,
+        92
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        42,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 42,
+        "y": 95,
+        "ellipse_width": 48,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        16,
+        18,
+        68,
+        96
+      ],
+      "atlas_rect": [
+        464,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        432,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "05_rocky_fern.png",
+      "source": "ancient_ruins/05_rocky_fern.png",
+      "path": "sprites/05_rocky_fern.png",
+      "sha256": "e295cf9791204f3f4a2163ddcfe9cb7cd1cb5299329e147bcf472cdee5048952",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        7,
+        14,
+        74,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 79,
+        "ellipse_width": 60,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        7,
+        19,
+        74,
+        80
+      ],
+      "atlas_rect": [
+        608,
+        31,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        0,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "06_buried_stone_face.png",
+      "source": "ancient_ruins/06_buried_stone_face.png",
+      "path": "sprites/06_buried_stone_face.png",
+      "sha256": "131adedc97955b473fc0b900482f9dfd223c4f86bd9649325d4709883d746843",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        8,
+        14,
+        73,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        46,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 46,
+        "y": 79,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        8,
+        19,
+        73,
+        80
+      ],
+      "atlas_rect": [
+        32,
+        143,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "07_ivy_slab.png",
+      "source": "ancient_ruins/07_ivy_slab.png",
+      "path": "sprites/07_ivy_slab.png",
+      "sha256": "a774cad3c8bd12fffd122dbd11560b2a0c4bccb9f431e25ad6a6fe2a151d2029",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        12,
+        14,
+        74,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        46,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 46,
+        "y": 79,
+        "ellipse_width": 66,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        19,
+        74,
+        80
+      ],
+      "atlas_rect": [
+        176,
+        143,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        144,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "08_stone_block_cluster.png",
+      "source": "ancient_ruins/08_stone_block_cluster.png",
+      "path": "sprites/08_stone_block_cluster.png",
+      "sha256": "d5062c1b4b563006a01c4afb89f506c2b43b98fb6fc1b47450d406eef287f833",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        6,
+        15,
+        57,
+        58
+      ],
+      "original_bottom_padding": 22,
+      "shift_y": 22,
+      "attachment": "ground",
+      "anchor": [
+        31,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 31,
+        "y": 79,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        37,
+        57,
+        80
+      ],
+      "atlas_rect": [
+        328,
+        143,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "09_white_ruin_wildflowers.png",
+      "source": "ancient_ruins/09_white_ruin_wildflowers.png",
+      "path": "sprites/09_white_ruin_wildflowers.png",
+      "sha256": "7ced9f011b538bf8d915e3fe68cfa8bea1116a827e3776db4606aff9bd4799b7",
+      "original_size": [
+        64,
+        64
+      ],
+      "bbox_original": [
+        7,
+        14,
+        57,
+        60
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        36,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 36,
+        "y": 63,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        7,
+        18,
+        57,
+        64
+      ],
+      "atlas_rect": [
+        472,
+        159,
+        64,
+        64
+      ],
+      "atlas_cell": [
+        432,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "10_purple_ruin_heather.png",
+      "source": "ancient_ruins/10_purple_ruin_heather.png",
+      "path": "sprites/10_purple_ruin_heather.png",
+      "sha256": "6a63c06fc509655cf6b48d38250b1b1c625e2e56f92bccccf30fcd14c0c44891",
+      "original_size": [
+        64,
+        64
+      ],
+      "bbox_original": [
+        7,
+        14,
+        57,
+        59
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        31,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 31,
+        "y": 63,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        7,
+        19,
+        57,
+        64
+      ],
+      "atlas_rect": [
+        616,
+        159,
+        64,
+        64
+      ],
+      "atlas_cell": [
+        576,
+        112,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "11_ancient_fern.png",
+      "source": "ancient_ruins/11_ancient_fern.png",
+      "path": "sprites/11_ancient_fern.png",
+      "sha256": "298ba0c6fbac3620c22e6e24d119a27cae1c96afda8f2c6299a8d31e922724a7",
+      "original_size": [
+        80,
+        64
+      ],
+      "bbox_original": [
+        10,
+        14,
+        69,
+        60
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        35,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 35,
+        "y": 63,
+        "ellipse_width": 52,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        18,
+        69,
+        64
+      ],
+      "atlas_rect": [
+        32,
+        271,
+        80,
+        64
+      ],
+      "atlas_cell": [
+        0,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "12_fallen_masonry.png",
+      "source": "ancient_ruins/12_fallen_masonry.png",
+      "path": "sprites/12_fallen_masonry.png",
+      "sha256": "d167c4bc56fedf70cbea8d515527d009b80409f318fa1d27628551ef788cbf17",
+      "original_size": [
+        80,
+        64
+      ],
+      "bbox_original": [
+        11,
+        14,
+        69,
+        60
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        41,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 41,
+        "y": 63,
+        "ellipse_width": 60,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        18,
+        69,
+        64
+      ],
+      "atlas_rect": [
+        176,
+        271,
+        80,
+        64
+      ],
+      "atlas_cell": [
+        144,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "13_ruined_mossy_pedestal.png",
+      "source": "ancient_ruins/13_ruined_mossy_pedestal.png",
+      "path": "sprites/13_ruined_mossy_pedestal.png",
+      "sha256": "bde91bdc45a6108534d58f57dea569f9da21c5ec83399d199716adc5f36c445d",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        11,
+        14,
+        72,
+        68
+      ],
+      "original_bottom_padding": 12,
+      "shift_y": 12,
+      "attachment": "ground",
+      "anchor": [
+        44,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 44,
+        "y": 79,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        26,
+        72,
+        80
+      ],
+      "atlas_rect": [
+        320,
+        255,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        288,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "14_old_tree_roots.png",
+      "source": "ancient_ruins/14_old_tree_roots.png",
+      "path": "sprites/14_old_tree_roots.png",
+      "sha256": "a72c9a253e11dc6bf3e9b60c9dc5e20c824c31a6124683569267da7f07186db6",
+      "original_size": [
+        96,
+        80
+      ],
+      "bbox_original": [
+        20,
+        14,
+        86,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        56,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 56,
+        "y": 79,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        20,
+        19,
+        86,
+        80
+      ],
+      "atlas_rect": [
+        456,
+        255,
+        96,
+        80
+      ],
+      "atlas_cell": [
+        432,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "15_carved_stone_disc.png",
+      "source": "ancient_ruins/15_carved_stone_disc.png",
+      "path": "sprites/15_carved_stone_disc.png",
+      "sha256": "eab539d03636c5e74699f1539e97f249ad8510bd978371f369b2dfa3b10748f4",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        6,
+        14,
+        73,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        37,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 37,
+        "y": 79,
+        "ellipse_width": 54,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        6,
+        19,
+        73,
+        80
+      ],
+      "atlas_rect": [
+        608,
+        255,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        224,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "16_mossy_rubble.png",
+      "source": "ancient_ruins/16_mossy_rubble.png",
+      "path": "sprites/16_mossy_rubble.png",
+      "sha256": "045a28a995631f9f4e4b73b72548242a7b41e62ab106b1fa8e12597e23257c08",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        5,
+        15,
+        74,
+        67
+      ],
+      "original_bottom_padding": 13,
+      "shift_y": 13,
+      "attachment": "ground",
+      "anchor": [
+        33,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 33,
+        "y": 79,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        5,
+        28,
+        74,
+        80
+      ],
+      "atlas_rect": [
+        32,
+        367,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "17_ivy_pillar.png",
+      "source": "ancient_ruins/17_ivy_pillar.png",
+      "path": "sprites/17_ivy_pillar.png",
+      "sha256": "f3f87397099b457faf6408a638f138b8921a58c3fec4921b243896d53c7cda37",
+      "original_size": [
+        96,
+        96
+      ],
+      "bbox_original": [
+        33,
+        14,
+        91,
+        91
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        63,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 63,
+        "y": 95,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        33,
+        19,
+        91,
+        96
+      ],
+      "atlas_rect": [
+        168,
+        351,
+        96,
+        96
+      ],
+      "atlas_cell": [
+        144,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "18_marble_statue_head.png",
+      "source": "ancient_ruins/18_marble_statue_head.png",
+      "path": "sprites/18_marble_statue_head.png",
+      "sha256": "f536fe0aa9876e0c0b0a9642bcfbeaaf60357eaf1be5ed1b8b1f69bccbb1dd55",
+      "original_size": [
+        80,
+        64
+      ],
+      "bbox_original": [
+        10,
+        14,
+        69,
+        60
+      ],
+      "original_bottom_padding": 4,
+      "shift_y": 4,
+      "attachment": "ground",
+      "anchor": [
+        40,
+        63
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 40,
+        "y": 63,
+        "ellipse_width": 64,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        10,
+        18,
+        69,
+        64
+      ],
+      "atlas_rect": [
+        320,
+        383,
+        80,
+        64
+      ],
+      "atlas_cell": [
+        288,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "19_temple_daisies.png",
+      "source": "ancient_ruins/19_temple_daisies.png",
+      "path": "sprites/19_temple_daisies.png",
+      "sha256": "54c0ccd9487ed7da7c5c7839c49f00a2cb5717235c0fa8184de2cad01b51d4b0",
+      "original_size": [
+        128,
+        80
+      ],
+      "bbox_original": [
+        37,
+        15,
+        121,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        84,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 84,
+        "y": 79,
+        "ellipse_width": 76,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        37,
+        20,
+        121,
+        80
+      ],
+      "atlas_rect": [
+        440,
+        367,
+        128,
+        80
+      ],
+      "atlas_cell": [
+        432,
+        336,
+        144,
+        112
+      ]
+    },
+    {
+      "biome": "ancient_ruins",
+      "name": "20_crumbling_altar.png",
+      "source": "ancient_ruins/20_crumbling_altar.png",
+      "path": "sprites/20_crumbling_altar.png",
+      "sha256": "c8a1caa1518ec1e93b4bbdd041b167c74c57ed0dff6111d5422214bf2c1b28f3",
+      "original_size": [
+        128,
+        80
+      ],
+      "bbox_original": [
+        12,
+        15,
+        115,
+        75
+      ],
+      "original_bottom_padding": 5,
+      "shift_y": 5,
+      "attachment": "ground",
+      "anchor": [
+        60,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 60,
+        "y": 79,
+        "ellipse_width": 100,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        20,
+        115,
+        80
+      ],
+      "atlas_rect": [
+        584,
+        367,
+        128,
+        80
+      ],
+      "atlas_cell": [
+        576,
+        336,
+        144,
+        112
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "desert",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/desert_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        24.0,
+        32.51
+      ],
+      "tint": "#E9BB72",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "c813bbfb1918b0568ccabb54de40c0cd0be03c117e7bd361fe8e8a411524a3c7",
+      "mask_sha256": "919492f5708d0acf71252ecdbc0dbf63dff44b27baf9dffcf1213e702c3b3687",
+      "mask_nonzero_pixels": 136,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "14_stone_cairns.png",
+      "albedo": "assets/14_stone_cairns.png",
+      "emission_mask": "assets/14_stone_cairns_emission.png",
+      "size": [
+        96,
+        80
+      ],
+      "anchor": [
+        62,
+        79
+      ],
+      "light_origin_px": [
+        61.07,
+        38.14
+      ],
+      "tint": "#D3BC83",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "606550a9d07604db49f074256498450a0fc0be32c2f52d0d03337b706707d12c",
+      "mask_sha256": "7b35677143eab8637a1baf3939c0fc69e25a1966f9b24dccac52c6e9929478d0",
+      "mask_nonzero_pixels": 14,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "08_dune_flower.png",
+      "albedo": "assets/08_dune_flower.png",
+      "emission_mask": "assets/08_dune_flower_emission.png",
+      "size": [
+        64,
+        80
+      ],
+      "anchor": [
+        31,
+        79
+      ],
+      "light_origin_px": [
+        32.39,
+        37.11
+      ],
+      "tint": "#D9D0AC",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "d6d4c3cae76a08573ed152fd1022554674ff16e26412f4cfe9775a60682824f3",
+      "mask_sha256": "8f22ce97f6dbfee11ebfa192e46503224803ba7462dbd001bc88e349c30448af",
+      "mask_nonzero_pixels": 14,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

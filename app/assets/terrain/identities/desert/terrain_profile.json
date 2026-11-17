@@ -1,0 +1,65 @@
+{
+  "id": "desert_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "An eroded mesa with wind-carved shoulders, quiet sand pockets and readable sediment bands.",
+  "shape": "broad asymmetric mesa with a long windward shoulder, lee recess and one generous eroded notch",
+  "underside": "blunt layered sandstone terraces with offset undercuts and unequal lower terminations",
+  "palette_targets": [
+    "#2D2630",
+    "#624B40",
+    "#967049",
+    "#BD9662",
+    "#D6BA82",
+    "#816649",
+    "#A58E68",
+    "#697052"
+  ],
+  "feature_sequence": [
+    "Choose one stable wind direction per island; use exposure and lee shelter to classify sand pockets.",
+    "Build broad mesa lobes, erode a few large notches, and keep continuous sandstone under core and encounters.",
+    "Align sparse sand streaks with wind; use a persistent stratigraphic coordinate for cliff bands. Sand does not migrate with workload."
+  ],
+  "navigation_policy": "All sand, gravel and sandstone top surfaces are walkable. Do not add sinking sand, heat damage or forced sliding. Hoodoos and arches stay decorative under existing prop rules.",
+  "growth_policy": "Expose new mesa shoulders and fixed lee pockets; do not make dunes drift or change the wind direction as extent changes.",
+  "tuning_probes": {
+    "wind_axes": 1,
+    "primary_mesa_shoulders": [
+      2,
+      3
+    ],
+    "sand_pocket_fraction": [
+      0.15,
+      0.3
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

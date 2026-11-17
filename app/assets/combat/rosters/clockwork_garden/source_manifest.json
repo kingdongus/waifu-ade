@@ -1,0 +1,3422 @@
+{
+  "schema_version": 1,
+  "roster_version": "clockwork_garden_revision_2",
+  "biome": "clockwork_garden",
+  "enemy_count": 30,
+  "tier_count": 5,
+  "enemies_per_tier": 6,
+  "states": [
+    "normal",
+    "hit"
+  ],
+  "runtime_png_count": 60,
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#20272A",
+    "#3B4543",
+    "#5C6C5E",
+    "#87967B",
+    "#685638",
+    "#A68A50",
+    "#C4AB70",
+    "#4E776B",
+    "#C5AE69",
+    "#C4C4A1",
+    "#B4AB9E"
+  ],
+  "enemies": [
+    {
+      "id": "walking_vise",
+      "name": "Walking Vise",
+      "biome": "clockwork_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_walking_vise_normal.png",
+          "size_px": [
+            49,
+            39
+          ],
+          "anchor_px": [
+            27,
+            38
+          ],
+          "crop_origin_px": [
+            5,
+            7
+          ],
+          "logical_canvas_px": [
+            58,
+            53
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            45
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5c49503db9fce6c1c8504527fdb3bfd2db854669afdd866036c8728d4fa6bd15",
+          "source_file": "art/walking_vise_normal_source.png",
+          "source_sha256": "9acec59648e0d3e9d5e72833a9d3e5bc53db4afa4205df949f372b5d9d62110b",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_walking_vise_hit.png",
+          "size_px": [
+            49,
+            39
+          ],
+          "anchor_px": [
+            27,
+            38
+          ],
+          "crop_origin_px": [
+            5,
+            6
+          ],
+          "logical_canvas_px": [
+            58,
+            53
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            32,
+            44
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "45d639234b97cc61c8f5c34249180405c36a8a0e42cb2a7456ea3a770048ff97",
+          "source_file": "art/walking_vise_hit_source.png",
+          "source_sha256": "1b2dd3b06526c83023c45e82fb37cc7fe38861a01c9b73c8abdf2fee25ae715e",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        32,
+        45
+      ],
+      "source_to_logical_scale": 0.04424778761061947,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -38,
+        22,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -46
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -21
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          13,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "pressure_pod",
+      "name": "Pressure Pod",
+      "biome": "clockwork_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_pressure_pod_normal.png",
+          "size_px": [
+            43,
+            49
+          ],
+          "anchor_px": [
+            27,
+            48
+          ],
+          "crop_origin_px": [
+            7,
+            2
+          ],
+          "logical_canvas_px": [
+            58,
+            53
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            34,
+            50
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "34460b7b5d94c69bd364fb85fe955705cffe35fe57dee3a9499e64e2200bcbbb",
+          "source_file": "art/pressure_pod_normal_source.png",
+          "source_sha256": "e3e76988ea904843216b719a761fc0f30ed8a25227340742476cf615b597e4cd",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_pressure_pod_hit.png",
+          "size_px": [
+            45,
+            47
+          ],
+          "anchor_px": [
+            29,
+            46
+          ],
+          "crop_origin_px": [
+            5,
+            2
+          ],
+          "logical_canvas_px": [
+            58,
+            53
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            34,
+            48
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "282404c9d93573274435e86154d650b4d7c81b05c040aad9f9b76502fde2f333",
+          "source_file": "art/pressure_pod_hit_source.png",
+          "source_sha256": "75acaa47ae2e69eb5b5c3484222c145815aac04a8081e827c1e1d46dde0aba0a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        34,
+        50
+      ],
+      "source_to_logical_scale": 0.04395604395604396,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -29,
+        -48,
+        16,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -56
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -27
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          11,
+          4
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "recoil_block",
+      "name": "Recoil Block",
+      "biome": "clockwork_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_recoil_block_normal.png",
+          "size_px": [
+            46,
+            43
+          ],
+          "anchor_px": [
+            27,
+            42
+          ],
+          "crop_origin_px": [
+            7,
+            8
+          ],
+          "logical_canvas_px": [
+            62,
+            57
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            34,
+            50
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c78e70e046d7f7ed8f020af9e884116d128844350dfe9b5b0d05947fc55b24d7",
+          "source_file": "art/recoil_block_normal_source.png",
+          "source_sha256": "1645e20d6747802668477106cf415ef9026cf57f523da908ebba61deb7af40dc",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_recoil_block_hit.png",
+          "size_px": [
+            46,
+            44
+          ],
+          "anchor_px": [
+            27,
+            43
+          ],
+          "crop_origin_px": [
+            7,
+            7
+          ],
+          "logical_canvas_px": [
+            62,
+            57
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            34,
+            50
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f8c556c2e454293f4503f8c2906db5e217cae8d61f539ebb68b767db7a859985",
+          "source_file": "art/recoil_block_hit_source.png",
+          "source_sha256": "432423836b18cce5367ef055cbda591d6c2648a73aab1fcb9a8282f50f118e51",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        34,
+        50
+      ],
+      "source_to_logical_scale": 0.047619047619047616,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -27,
+        -43,
+        19,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          12,
+          5
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "aware_silt",
+      "name": "Aware Silt",
+      "biome": "clockwork_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_aware_silt_normal.png",
+          "size_px": [
+            105,
+            40
+          ],
+          "anchor_px": [
+            34,
+            39
+          ],
+          "crop_origin_px": [
+            4,
+            18
+          ],
+          "logical_canvas_px": [
+            113,
+            75
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            57
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d3e63ea3c8fda5856f98ed08f713d743c67152011de1633bf43b70fa9250b265",
+          "source_file": "art/aware_silt_normal_source.png",
+          "source_sha256": "a9c5e49a9c307ef27a8ba94334a52b82a7ee0594af30f340aae3275cd2279573",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_aware_silt_hit.png",
+          "size_px": [
+            103,
+            39
+          ],
+          "anchor_px": [
+            33,
+            38
+          ],
+          "crop_origin_px": [
+            5,
+            18
+          ],
+          "logical_canvas_px": [
+            113,
+            75
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            38,
+            56
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "770a2d3878436cf7c797a2e843ae7f7d47e2f725f6782ea5dda110ad87a1bf70",
+          "source_file": "art/aware_silt_hit_source.png",
+          "source_sha256": "b45a0cc3939783d6abfb90bceff3e377eaf2cdbb036c97529a8771ff61f72318",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        38,
+        57
+      ],
+      "source_to_logical_scale": 0.07366482504604052,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -34,
+        -39,
+        71,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -47
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -22
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          27,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "sump_blink",
+      "name": "Sump Blink",
+      "biome": "clockwork_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_sump_blink_normal.png",
+          "size_px": [
+            91,
+            44
+          ],
+          "anchor_px": [
+            39,
+            43
+          ],
+          "crop_origin_px": [
+            7,
+            13
+          ],
+          "logical_canvas_px": [
+            105,
+            70
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            46,
+            56
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "755dc0b2135a55b2cc0b6dcb0dae8e5b763b7156c38e5f2bf6f0206109b2c536",
+          "source_file": "art/sump_blink_normal_source.png",
+          "source_sha256": "655974c3c4fe800b06a947d81fa10d6500505966afbbad7c988d655a22fec0d0",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_sump_blink_hit.png",
+          "size_px": [
+            89,
+            43
+          ],
+          "anchor_px": [
+            38,
+            42
+          ],
+          "crop_origin_px": [
+            8,
+            13
+          ],
+          "logical_canvas_px": [
+            105,
+            70
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            46,
+            55
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d80b889a53a7bfac35dbd9b22b0601467d525fc7311aa8f4de0cf391b3841a12",
+          "source_file": "art/sump_blink_hit_source.png",
+          "source_sha256": "4a2136b25e148da575ce9d1ed39bf485983041de49c710bbc24f817177dec448",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        46,
+        56
+      ],
+      "source_to_logical_scale": 0.06821705426356589,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -39,
+        -43,
+        52,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -51
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -24
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "oil_whisper",
+      "name": "Oil Whisper",
+      "biome": "clockwork_garden",
+      "tier": 1,
+      "states": {
+        "normal": {
+          "path": "assets/t1_oil_whisper_normal.png",
+          "size_px": [
+            87,
+            40
+          ],
+          "anchor_px": [
+            34,
+            39
+          ],
+          "crop_origin_px": [
+            5,
+            13
+          ],
+          "logical_canvas_px": [
+            97,
+            65
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            39,
+            52
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "05e1d1e574b3c110a547355fc6ae41f8e87de5b388108d5f58aa822ad134632e",
+          "source_file": "art/oil_whisper_normal_source.png",
+          "source_sha256": "a005dda035fc49cf6f71c0440c730548de87a02afe09de05f84469a63f780b29",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t1_oil_whisper_hit.png",
+          "size_px": [
+            87,
+            42
+          ],
+          "anchor_px": [
+            34,
+            41
+          ],
+          "crop_origin_px": [
+            5,
+            11
+          ],
+          "logical_canvas_px": [
+            97,
+            65
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            39,
+            52
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "368ac9dad3cfa0272498d1be87234d64d681b7b44ffb1650f6f57db666160ba4",
+          "source_file": "art/oil_whisper_hit_source.png",
+          "source_sha256": "69f7dcb99a1c1658f59461af118309440358219d8554865a36b63cb5a58c7065",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        39,
+        52
+      ],
+      "source_to_logical_scale": 0.06329113924050633,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -34,
+        -41,
+        53,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -49
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -22
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "press_worker",
+      "name": "Press Worker",
+      "biome": "clockwork_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_press_worker_normal.png",
+          "size_px": [
+            94,
+            88
+          ],
+          "anchor_px": [
+            56,
+            87
+          ],
+          "crop_origin_px": [
+            5,
+            4
+          ],
+          "logical_canvas_px": [
+            104,
+            95
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            91
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "ce0457ad7a45b6af7358c9405cafb953fa21c33cb30738add4aa655e202596ad",
+          "source_file": "art/press_worker_normal_source.png",
+          "source_sha256": "3b591a594340a56585ebd32a7158ec407011b4674b28a8a36e1ad03e47fbb1be",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_press_worker_hit.png",
+          "size_px": [
+            93,
+            85
+          ],
+          "anchor_px": [
+            57,
+            84
+          ],
+          "crop_origin_px": [
+            4,
+            5
+          ],
+          "logical_canvas_px": [
+            104,
+            95
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            89
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4d4dfe64f335f4ea14a03e3bd875f3ec6dc4ef9946a548372599b96b4bb8d4ce",
+          "source_file": "art/press_worker_hit_source.png",
+          "source_sha256": "f1d4f59ec7a966fa892d9f5afdda4c1aac5ba492963b13a992b24fe4dec942db",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        61,
+        91
+      ],
+      "source_to_logical_scale": 0.07920792079207921,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -57,
+        -87,
+        38,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "steam_ram",
+      "name": "Steam Ram",
+      "biome": "clockwork_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_steam_ram_normal.png",
+          "size_px": [
+            135,
+            88
+          ],
+          "anchor_px": [
+            77,
+            87
+          ],
+          "crop_origin_px": [
+            4,
+            6
+          ],
+          "logical_canvas_px": [
+            145,
+            97
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            81,
+            93
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "25e584757688be18b03b395e19f82cc9bdf138cd9dc5a228a90d4c7d0f7ddabd",
+          "source_file": "art/steam_ram_normal_source.png",
+          "source_sha256": "64995ec4bcd83d4bbc7940066390c5c302fd5da1aea3695e4c0402c7f6537e2c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_steam_ram_hit.png",
+          "size_px": [
+            135,
+            91
+          ],
+          "anchor_px": [
+            77,
+            90
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            145,
+            97
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            81,
+            93
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d65a7be27f84c0d272f86b8d61cb1540171c3e8f9cb36f50403b89fd78d11b48",
+          "source_file": "art/steam_ram_hit_source.png",
+          "source_sha256": "96e7153e5770a2e17d3d8332d10e64f5664ce0be2648ee3a1e00ad02a94b67a1",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        81,
+        93
+      ],
+      "source_to_logical_scale": 0.09431939978563773,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -77,
+        -90,
+        58,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -98
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          35,
+          14
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "gun_stack",
+      "name": "Gun Stack",
+      "biome": "clockwork_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_gun_stack_normal.png",
+          "size_px": [
+            87,
+            96
+          ],
+          "anchor_px": [
+            48,
+            95
+          ],
+          "crop_origin_px": [
+            13,
+            3
+          ],
+          "logical_canvas_px": [
+            114,
+            101
+          ],
+          "source_canvas_px": [
+            1335,
+            1178
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            98
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "62d237eb3f89b166458f50d3b9bebef9581f29028308742b3bfc8e5915b54f7d",
+          "source_file": "art/gun_stack_normal_source.png",
+          "source_sha256": "006f1309e820a73ed75c0e236dd6a1d20128f20d1ae975f0aa15706e84ace74e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_gun_stack_hit.png",
+          "size_px": [
+            88,
+            94
+          ],
+          "anchor_px": [
+            49,
+            93
+          ],
+          "crop_origin_px": [
+            12,
+            3
+          ],
+          "logical_canvas_px": [
+            114,
+            101
+          ],
+          "source_canvas_px": [
+            1335,
+            1178
+          ],
+          "ground_in_logical_canvas_px": [
+            61,
+            96
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e014492a66fa7fe73380bc606a58d00184cff5e5461c25738d66f7c91008fc32",
+          "source_file": "art/gun_stack_hit_source.png",
+          "source_sha256": "65b101568a408693b1712d519f8e2dc75290d034481f39d2e6038426b48bc6a0",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        61,
+        98
+      ],
+      "source_to_logical_scale": 0.08563782337198929,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -49,
+        -95,
+        39,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -103
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -53
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "seized_vise",
+      "name": "Seized Vise",
+      "biome": "clockwork_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_seized_vise_normal.png",
+          "size_px": [
+            89,
+            80
+          ],
+          "anchor_px": [
+            47,
+            79
+          ],
+          "crop_origin_px": [
+            4,
+            3
+          ],
+          "logical_canvas_px": [
+            98,
+            87
+          ],
+          "source_canvas_px": [
+            1335,
+            1178
+          ],
+          "ground_in_logical_canvas_px": [
+            51,
+            82
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0dba4efd3acebba4f03c81b8c82c8bea649695d6ee16352d6a7bd93f71d3970b",
+          "source_file": "art/seized_vise_normal_source.png",
+          "source_sha256": "67ef07f9180c2c6397c0e545c19d409f1333cd18ffbbf4aa6e8cff4b9563d339",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_seized_vise_hit.png",
+          "size_px": [
+            88,
+            81
+          ],
+          "anchor_px": [
+            46,
+            80
+          ],
+          "crop_origin_px": [
+            5,
+            2
+          ],
+          "logical_canvas_px": [
+            98,
+            87
+          ],
+          "source_canvas_px": [
+            1335,
+            1178
+          ],
+          "ground_in_logical_canvas_px": [
+            51,
+            82
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "a6149a15a230c8e9ee1e3eb5fa66b445f432f4316910ceb39fd755e8e9020d9c",
+          "source_file": "art/seized_vise_hit_source.png",
+          "source_sha256": "04d23c9db7135c032576176b1ac585034517d0cc0addd4ce4fe8173f10fa4511",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        51,
+        82
+      ],
+      "source_to_logical_scale": 0.07359705611775529,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -47,
+        -80,
+        42,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -88
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -44
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          23,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "burst_sump",
+      "name": "Burst Sump",
+      "biome": "clockwork_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_burst_sump_normal.png",
+          "size_px": [
+            93,
+            88
+          ],
+          "anchor_px": [
+            63,
+            87
+          ],
+          "crop_origin_px": [
+            6,
+            4
+          ],
+          "logical_canvas_px": [
+            105,
+            95
+          ],
+          "source_canvas_px": [
+            1313,
+            1198
+          ],
+          "ground_in_logical_canvas_px": [
+            69,
+            91
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "79b13f6b4a2b35658553339bca892f20269ca7974472d4f85785605c8a993aa7",
+          "source_file": "art/burst_sump_normal_source.png",
+          "source_sha256": "46718293d41b58b6f61ddcb3974436aa07ddb8f54fd0245abbcad4a82bddb20c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_burst_sump_hit.png",
+          "size_px": [
+            88,
+            86
+          ],
+          "anchor_px": [
+            59,
+            85
+          ],
+          "crop_origin_px": [
+            10,
+            4
+          ],
+          "logical_canvas_px": [
+            105,
+            95
+          ],
+          "source_canvas_px": [
+            1313,
+            1198
+          ],
+          "ground_in_logical_canvas_px": [
+            69,
+            89
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "71f3aff8335bdd0469e570bb76bf833c63e9deab8d66ce53d23f1470eabed826",
+          "source_file": "art/burst_sump_hit_source.png",
+          "source_sha256": "3d293fda12407deda2320b5c095f737199eb7d0822f729e28a286e727de99af5",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        69,
+        91
+      ],
+      "source_to_logical_scale": 0.07971014492753623,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -63,
+        -87,
+        30,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          24,
+          9
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "dragged_battery",
+      "name": "Dragged Battery",
+      "biome": "clockwork_garden",
+      "tier": 2,
+      "states": {
+        "normal": {
+          "path": "assets/t2_dragged_battery_normal.png",
+          "size_px": [
+            97,
+            88
+          ],
+          "anchor_px": [
+            12,
+            87
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            105,
+            96
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            16,
+            91
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "42753d767a87aa2f2dc69b471f07fd5b60d1dbd4c149a9abb0874a855e8249bb",
+          "source_file": "art/dragged_battery_normal_source.png",
+          "source_sha256": "823a58cde9c9cbab61cbe5019d9bc11711385a3588618d079ac6a97672d4da3a",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t2_dragged_battery_hit.png",
+          "size_px": [
+            96,
+            85
+          ],
+          "anchor_px": [
+            11,
+            84
+          ],
+          "crop_origin_px": [
+            5,
+            5
+          ],
+          "logical_canvas_px": [
+            105,
+            96
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            16,
+            89
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "60fd459de9e6d085925dcf2a1e1b63070f8a8edad38edc4434bcf94e9642f2b4",
+          "source_file": "art/dragged_battery_hit_source.png",
+          "source_sha256": "736259abd84c2763c0554e3ff6b0e13afbd6907a8132d70e5f5f292cdb04554c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        16,
+        91
+      ],
+      "source_to_logical_scale": 0.07985480943738657,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -12,
+        -87,
+        85,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -95
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -48
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          25,
+          10
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "riveting_foreman",
+      "name": "Riveting Foreman",
+      "biome": "clockwork_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_riveting_foreman_normal.png",
+          "size_px": [
+            149,
+            144
+          ],
+          "anchor_px": [
+            72,
+            143
+          ],
+          "crop_origin_px": [
+            11,
+            5
+          ],
+          "logical_canvas_px": [
+            170,
+            155
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            83,
+            148
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "beb79199e571ed548a4aa9d2994d7fb85f56ace3f8329ca205df126d45692fe2",
+          "source_file": "art/riveting_foreman_normal_source.png",
+          "source_sha256": "1f1b665702cbd87798859cd906b9b98d5efe61e05a502cc955568ccf28fb7bcc",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_riveting_foreman_hit.png",
+          "size_px": [
+            149,
+            144
+          ],
+          "anchor_px": [
+            72,
+            143
+          ],
+          "crop_origin_px": [
+            11,
+            5
+          ],
+          "logical_canvas_px": [
+            170,
+            155
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            83,
+            148
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8e95ed6276f8aedc80898db74d40e0ba8ef80c9032b0461c62cd8c1392316b5f",
+          "source_file": "art/riveting_foreman_hit_source.png",
+          "source_sha256": "c98fbbf1653fff329fc1e953f5a86c77aab2f1b4e3e3e05b04e513bafcbe8488",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        83,
+        148
+      ],
+      "source_to_logical_scale": 0.12961296129612962,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -72,
+        -143,
+        77,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          39,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "walking_engine",
+      "name": "Walking Engine",
+      "biome": "clockwork_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_walking_engine_normal.png",
+          "size_px": [
+            185,
+            136
+          ],
+          "anchor_px": [
+            63,
+            135
+          ],
+          "crop_origin_px": [
+            14,
+            5
+          ],
+          "logical_canvas_px": [
+            218,
+            145
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            77,
+            140
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bd1a268440d72204eb6466e0da5fb0f56ec2a46511bcf4248b8c07190b03986b",
+          "source_file": "art/walking_engine_normal_source.png",
+          "source_sha256": "b184acc4c4a10f17de5b879cecfb4176b0cd61831355a0f71a44d1e7e45ffeea",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_walking_engine_hit.png",
+          "size_px": [
+            186,
+            135
+          ],
+          "anchor_px": [
+            65,
+            134
+          ],
+          "crop_origin_px": [
+            12,
+            5
+          ],
+          "logical_canvas_px": [
+            218,
+            145
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            77,
+            139
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6c35a43ec958532cd365447082d2926ae47f7a2b3712ede78948ebd32a2c7332",
+          "source_file": "art/walking_engine_hit_source.png",
+          "source_sha256": "3e5e2527745e648bd26ed663a3932c4d76f1f907bb3883ec61856a38419bc668",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        77,
+        140
+      ],
+      "source_to_logical_scale": 0.14181438998957246,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -65,
+        -135,
+        122,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -143
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          48,
+          18
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "siege_carriage",
+      "name": "Siege Carriage",
+      "biome": "clockwork_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_siege_carriage_normal.png",
+          "size_px": [
+            290,
+            143
+          ],
+          "anchor_px": [
+            193,
+            142
+          ],
+          "crop_origin_px": [
+            17,
+            9
+          ],
+          "logical_canvas_px": [
+            318,
+            159
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            210,
+            151
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "8ba893a6edd58b79eeb99a05eab6ffb14dea0ccd554e912985a23f0fd8abb112",
+          "source_file": "art/siege_carriage_normal_source.png",
+          "source_sha256": "2d37d3fe2eb6b680cd4a8ef5db8028f21c9caa225def7612cc928e7ac6c1d071",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_siege_carriage_hit.png",
+          "size_px": [
+            290,
+            144
+          ],
+          "anchor_px": [
+            193,
+            143
+          ],
+          "crop_origin_px": [
+            17,
+            9
+          ],
+          "logical_canvas_px": [
+            318,
+            159
+          ],
+          "source_canvas_px": [
+            1774,
+            887
+          ],
+          "ground_in_logical_canvas_px": [
+            210,
+            152
+          ],
+          "baseline_registration_px": -1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1696ba450fe080fd0d29e4fa67c32ce8846e184bcc6d6b68e186785471e4b33b",
+          "source_file": "art/siege_carriage_hit_source.png",
+          "source_sha256": "3e9b6471d9fd08b102f2f79993ff4bf91d4d479921dfe843049ad9792ea099f9",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        210,
+        151
+      ],
+      "source_to_logical_scale": 0.1793275217932752,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -193,
+        -143,
+        97,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -151
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -79
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          75,
+          29
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "misjoined_worker",
+      "name": "Misjoined Worker",
+      "biome": "clockwork_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_misjoined_worker_normal.png",
+          "size_px": [
+            148,
+            128
+          ],
+          "anchor_px": [
+            59,
+            127
+          ],
+          "crop_origin_px": [
+            7,
+            9
+          ],
+          "logical_canvas_px": [
+            161,
+            147
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            66,
+            136
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e7cd93d5cca98804ad546ee2ea52d7bed5745f7eaf9d8d62b3aedf0e353e09ad",
+          "source_file": "art/misjoined_worker_normal_source.png",
+          "source_sha256": "ce40f493af5f770488e2a988d88c879a80c5e08e1d391d3130322cbb92172fb9",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t3_misjoined_worker_hit.png",
+          "size_px": [
+            148,
+            127
+          ],
+          "anchor_px": [
+            59,
+            126
+          ],
+          "crop_origin_px": [
+            7,
+            9
+          ],
+          "logical_canvas_px": [
+            161,
+            147
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            66,
+            135
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b65604f5035f3549d55fe81b24d862f7bd686f881b5f1630d9de84d1e3dc552e",
+          "source_file": "art/misjoined_worker_hit_source.png",
+          "source_sha256": "d66897025cf5c20447891e4ada7ae1742df6011a3ca369fa84005e6790d1e896",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        66,
+        136
+      ],
+      "source_to_logical_scale": 0.12248803827751197,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -59,
+        -127,
+        89,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -135
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -70
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          38,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "fermenting_engine",
+      "name": "Fermenting Engine",
+      "biome": "clockwork_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_fermenting_engine_normal.png",
+          "size_px": [
+            159,
+            136
+          ],
+          "anchor_px": [
+            94,
+            135
+          ],
+          "crop_origin_px": [
+            7,
+            14
+          ],
+          "logical_canvas_px": [
+            173,
+            158
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            101,
+            149
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "dac85a0c68493f5846a8480a2b28ad54d885fd4979ab6dee4f0d6740886208b5",
+          "source_file": "art/fermenting_engine_normal_source.png",
+          "source_sha256": "2a0c85ba0a042723546b7becbb750fe53966963d8a6a2b16c0b39fccf2f34a33",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_fermenting_engine_hit.png",
+          "size_px": [
+            159,
+            134
+          ],
+          "anchor_px": [
+            94,
+            133
+          ],
+          "crop_origin_px": [
+            7,
+            15
+          ],
+          "logical_canvas_px": [
+            173,
+            158
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            101,
+            148
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e3c661bd3cb48d7f0ab650d7fe8402d0c9106ce7dc10206b373072ffa260ad3b",
+          "source_file": "art/fermenting_engine_hit_source.png",
+          "source_sha256": "d7b587412dea0cc2ff4d6397d3e09c8b49ffc01bb1540b6cb68ff2bef6fbf54c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        101,
+        149
+      ],
+      "source_to_logical_scale": 0.13191076624636275,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -94,
+        -135,
+        65,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -143
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -75
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          41,
+          16
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "crooked_battery",
+      "name": "Crooked Battery",
+      "biome": "clockwork_garden",
+      "tier": 3,
+      "states": {
+        "normal": {
+          "path": "assets/t3_crooked_battery_normal.png",
+          "size_px": [
+            154,
+            128
+          ],
+          "anchor_px": [
+            66,
+            127
+          ],
+          "crop_origin_px": [
+            4,
+            11
+          ],
+          "logical_canvas_px": [
+            165,
+            151
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            70,
+            138
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1207a7b0c1c70b110c6cd4154a7b9719b79f332ec73ab5c47c473477ca1afb94",
+          "source_file": "art/crooked_battery_normal_source.png",
+          "source_sha256": "8ff843e71d8b2b3bb72c9e535e5bdd1303b22b4479e126e736deffef9a301057",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t3_crooked_battery_hit.png",
+          "size_px": [
+            150,
+            126
+          ],
+          "anchor_px": [
+            61,
+            125
+          ],
+          "crop_origin_px": [
+            9,
+            13
+          ],
+          "logical_canvas_px": [
+            165,
+            151
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            70,
+            138
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "83060476e32eb070263b6f0e17c676df7a0cb835553c4d7688ce8d279b420edd",
+          "source_file": "art/crooked_battery_hit_source.png",
+          "source_sha256": "3d5c9ade47c3fea4a24f62efd598c7b2f0525454fe7febb21c0f6ef0ce8ea143",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        70,
+        138
+      ],
+      "source_to_logical_scale": 0.12610837438423644,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -66,
+        -127,
+        89,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -135
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -70
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          40,
+          15
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "assembly_marshal",
+      "name": "Assembly Marshal",
+      "biome": "clockwork_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_assembly_marshal_normal.png",
+          "size_px": [
+            210,
+            200
+          ],
+          "anchor_px": [
+            81,
+            199
+          ],
+          "crop_origin_px": [
+            10,
+            3
+          ],
+          "logical_canvas_px": [
+            227,
+            207
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            91,
+            202
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "3e2e22d6de08c1f22d55daf094b480316b48978abdcd03efe3373a4c9aefee5c",
+          "source_file": "art/assembly_marshal_normal_source.png",
+          "source_sha256": "823e476e379c268b6b32ed12ba30ccbf931ca775f474803da6b5f06f22dac8e0",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_assembly_marshal_hit.png",
+          "size_px": [
+            210,
+            201
+          ],
+          "anchor_px": [
+            81,
+            200
+          ],
+          "crop_origin_px": [
+            10,
+            2
+          ],
+          "logical_canvas_px": [
+            227,
+            207
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            91,
+            202
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "be49a753b20b602667878a8a4ae8694b436a068b6de2d391c6d820326cbecf05",
+          "source_file": "art/assembly_marshal_hit_source.png",
+          "source_sha256": "915c554353fcd9a464a415084182fa6a85c2e55fc51b8f369f31f7792969c598",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        91,
+        202
+      ],
+      "source_to_logical_scale": 0.17286084701815038,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -81,
+        -200,
+        129,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -208
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          55,
+          21
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "foundry_crawler",
+      "name": "Foundry Crawler",
+      "biome": "clockwork_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_foundry_crawler_normal.png",
+          "size_px": [
+            219,
+            192
+          ],
+          "anchor_px": [
+            20,
+            191
+          ],
+          "crop_origin_px": [
+            4,
+            6
+          ],
+          "logical_canvas_px": [
+            227,
+            208
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            24,
+            197
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "319398fb9e8e73296392bc710cf340a4f920a107e9ea0824fcb2f1ae7310f94f",
+          "source_file": "art/foundry_crawler_normal_source.png",
+          "source_sha256": "ef5352c320b4dee003f48e9d2c3407a6d68045ca644eda62d7eb34d759947fcb",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_foundry_crawler_hit.png",
+          "size_px": [
+            219,
+            193
+          ],
+          "anchor_px": [
+            20,
+            192
+          ],
+          "crop_origin_px": [
+            4,
+            5
+          ],
+          "logical_canvas_px": [
+            227,
+            208
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            24,
+            197
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "36a5ccbc53943ac60fa6cae634b1452d84bcbe8397ba82da15359721750b27c9",
+          "source_file": "art/foundry_crawler_hit_source.png",
+          "source_sha256": "3003a01dc7d181beab78c1e4017faebb37498b76bf165db797c9e103279955e7",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        24,
+        197
+      ],
+      "source_to_logical_scale": 0.17312894499549145,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -20,
+        -192,
+        199,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -200
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          57,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "battery_bastion",
+      "name": "Battery Bastion",
+      "biome": "clockwork_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_battery_bastion_normal.png",
+          "size_px": [
+            211,
+            207
+          ],
+          "anchor_px": [
+            101,
+            206
+          ],
+          "crop_origin_px": [
+            8,
+            3
+          ],
+          "logical_canvas_px": [
+            237,
+            217
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            109,
+            209
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "440eaee0ae46835161fafaded22b7ce17dc6448d35fcecec2f9d3743be1edcbc",
+          "source_file": "art/battery_bastion_normal_source.png",
+          "source_sha256": "4c3cfea725036753f7da6b1a82e378b19b555507ea33a46ec1765b86a42583d8",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_battery_bastion_hit.png",
+          "size_px": [
+            214,
+            208
+          ],
+          "anchor_px": [
+            106,
+            207
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            237,
+            217
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            109,
+            209
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "5f02ab56977fe50bb8337134e169c49bf37ee58d2277dc68d26290f7b0a3f552",
+          "source_file": "art/battery_bastion_hit_source.png",
+          "source_sha256": "6b827c9be6c5b5bb3b5fbf2676866144e839d73da646a8f3e3200ce35554657c",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        109,
+        209
+      ],
+      "source_to_logical_scale": 0.1808695652173913,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -106,
+        -207,
+        110,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -215
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -114
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          55,
+          21
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mold_marshal",
+      "name": "Mold Marshal",
+      "biome": "clockwork_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_mold_marshal_normal.png",
+          "size_px": [
+            208,
+            192
+          ],
+          "anchor_px": [
+            100,
+            191
+          ],
+          "crop_origin_px": [
+            5,
+            3
+          ],
+          "logical_canvas_px": [
+            218,
+            199
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            105,
+            194
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0c777a271ee824b6454b6be56742e17ea3828853711481e3550658dcf5011dbb",
+          "source_file": "art/mold_marshal_normal_source.png",
+          "source_sha256": "b3ffb5ffb9b2a1e2ea4586b1f274a34a3cbb78cf3e4c7573f4e1070b514589f0",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t4_mold_marshal_hit.png",
+          "size_px": [
+            212,
+            192
+          ],
+          "anchor_px": [
+            103,
+            191
+          ],
+          "crop_origin_px": [
+            2,
+            3
+          ],
+          "logical_canvas_px": [
+            218,
+            199
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            105,
+            194
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6bc67f762fd27a86de987612f22b95bed03e50c053d58ae6a7fb03e561b77f35",
+          "source_file": "art/mold_marshal_hit_source.png",
+          "source_sha256": "499fd2726cc410e29095c9a4bee1c35447cda846d192c632c2360b12274b455a",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        105,
+        194
+      ],
+      "source_to_logical_scale": 0.16623376623376623,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -103,
+        -191,
+        109,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -199
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          54,
+          21
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "sump_foundry",
+      "name": "Sump Foundry",
+      "biome": "clockwork_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_sump_foundry_normal.png",
+          "size_px": [
+            205,
+            200
+          ],
+          "anchor_px": [
+            51,
+            199
+          ],
+          "crop_origin_px": [
+            17,
+            8
+          ],
+          "logical_canvas_px": [
+            241,
+            221
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            207
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "d61977c6d1d30e9b2cbf23d032c1b4b524cf94f279db3b3437553b18f79edaa1",
+          "source_file": "art/sump_foundry_normal_source.png",
+          "source_sha256": "2a3090f6e35fa578592cc191296d8194fe96b530f18c75cca20416acd4a9677c",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_sump_foundry_hit.png",
+          "size_px": [
+            205,
+            198
+          ],
+          "anchor_px": [
+            51,
+            197
+          ],
+          "crop_origin_px": [
+            17,
+            8
+          ],
+          "logical_canvas_px": [
+            241,
+            221
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            68,
+            205
+          ],
+          "baseline_registration_px": 2,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "1dd72186ae795311a12dea4b2c04504fc459af868ccf29b01eed3e05e6096e6a",
+          "source_file": "art/sump_foundry_hit_source.png",
+          "source_sha256": "c426ebdb8353b7e65b87db4b9c64e42353c3c01b459db1fe4c5b1a4db4c47607",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        68,
+        207
+      ],
+      "source_to_logical_scale": 0.18399264029438822,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -51,
+        -199,
+        154,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -207
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -110
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          53,
+          20
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "derailed_bastion",
+      "name": "Derailed Bastion",
+      "biome": "clockwork_garden",
+      "tier": 4,
+      "states": {
+        "normal": {
+          "path": "assets/t4_derailed_bastion_normal.png",
+          "size_px": [
+            217,
+            192
+          ],
+          "anchor_px": [
+            54,
+            191
+          ],
+          "crop_origin_px": [
+            8,
+            12
+          ],
+          "logical_canvas_px": [
+            235,
+            215
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            62,
+            203
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "2234e0d499b471fb0bf18f3e902fd90e6fcb7bec33a2aa826215dc4b612f33b4",
+          "source_file": "art/derailed_bastion_normal_source.png",
+          "source_sha256": "15a7638be1e4c9da21c02260bd736be918650442d93f8070ba8866f3e334e4ac",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t4_derailed_bastion_hit.png",
+          "size_px": [
+            215,
+            192
+          ],
+          "anchor_px": [
+            52,
+            191
+          ],
+          "crop_origin_px": [
+            10,
+            12
+          ],
+          "logical_canvas_px": [
+            235,
+            215
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            62,
+            203
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4ef69d944a4d812f3122aae3455abf8e3ea791dff037e1903da6d6316e3405fc",
+          "source_file": "art/derailed_bastion_hit_source.png",
+          "source_sha256": "439e01e4868d99d08350a622625209764cc98a1819b891e4f5f61fdb5c9440d4",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        62,
+        203
+      ],
+      "source_to_logical_scale": 0.17893755824790308,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -54,
+        -191,
+        163,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -199
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -106
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          56,
+          22
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "prime_assembler",
+      "name": "Prime Assembler",
+      "biome": "clockwork_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_prime_assembler_normal.png",
+          "size_px": [
+            327,
+            304
+          ],
+          "anchor_px": [
+            145,
+            303
+          ],
+          "crop_origin_px": [
+            10,
+            4
+          ],
+          "logical_canvas_px": [
+            347,
+            317
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            155,
+            307
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "b3e62c53c038eb40b3f8f9d39af976379c0980a4341e8ca1dab42e68601a903c",
+          "source_file": "art/prime_assembler_normal_source.png",
+          "source_sha256": "6a04b00aefed4d1ee607da75268558e6b07f879dc1a61380ca29ff46aa0b9c7e",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_prime_assembler_hit.png",
+          "size_px": [
+            328,
+            304
+          ],
+          "anchor_px": [
+            144,
+            303
+          ],
+          "crop_origin_px": [
+            11,
+            4
+          ],
+          "logical_canvas_px": [
+            347,
+            317
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            155,
+            307
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6b103148adb763f72970ef235e0b1e58975e7f909482813b3694e396a05ffd50",
+          "source_file": "art/prime_assembler_hit_source.png",
+          "source_sha256": "6a9e1d0ad077c45555e12a872d3f05d869430e2d7cc93f965d3c3115c7299391",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        155,
+        307
+      ],
+      "source_to_logical_scale": 0.2643478260869565,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -145,
+        -303,
+        184,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          85,
+          33
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "mobile_manufactory",
+      "name": "Mobile Manufactory",
+      "biome": "clockwork_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_mobile_manufactory_normal.png",
+          "size_px": [
+            315,
+            288
+          ],
+          "anchor_px": [
+            31,
+            287
+          ],
+          "crop_origin_px": [
+            8,
+            2
+          ],
+          "logical_canvas_px": [
+            327,
+            298
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            39,
+            289
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "f33c792b3f6647cc9c21af33d15cc86bc3448e4e767b46893c25208fa9e98c5b",
+          "source_file": "art/mobile_manufactory_normal_source.png",
+          "source_sha256": "ec39fbab1726a2a6a3be188945af35a74c0bc608d7af1eeb400f59ad3ee60c2b",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_mobile_manufactory_hit.png",
+          "size_px": [
+            317,
+            288
+          ],
+          "anchor_px": [
+            31,
+            287
+          ],
+          "crop_origin_px": [
+            8,
+            2
+          ],
+          "logical_canvas_px": [
+            327,
+            298
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            39,
+            289
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "0ccc64ab1be17bc9307e504b56846d66fde93327369d6c59280d77b4e2c1bf10",
+          "source_file": "art/mobile_manufactory_hit_source.png",
+          "source_sha256": "4f979dc86721630167c32d90a288fcfe558cd360cae8f702dde49f7048d866ea",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        39,
+        289
+      ],
+      "source_to_logical_scale": 0.24891961970613655,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -31,
+        -287,
+        286,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -295
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -158
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          82,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "walking_arsenal",
+      "name": "Walking Arsenal",
+      "biome": "clockwork_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_walking_arsenal_normal.png",
+          "size_px": [
+            459,
+            304
+          ],
+          "anchor_px": [
+            96,
+            303
+          ],
+          "crop_origin_px": [
+            8,
+            7
+          ],
+          "logical_canvas_px": [
+            474,
+            316
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            104,
+            310
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "cf453ea04118887f2db73557b0e69ad4c56ae52c6cc2dc625105c7b4def8305e",
+          "source_file": "art/walking_arsenal_normal_source.png",
+          "source_sha256": "783c92dfc5315e0d5778bf29e3b69c0665b7c727115cb94ab9897936281b57f4",
+          "removed_isolated_pixels": 0
+        },
+        "hit": {
+          "path": "assets/t5_walking_arsenal_hit.png",
+          "size_px": [
+            459,
+            301
+          ],
+          "anchor_px": [
+            96,
+            300
+          ],
+          "crop_origin_px": [
+            8,
+            10
+          ],
+          "logical_canvas_px": [
+            474,
+            316
+          ],
+          "source_canvas_px": [
+            1536,
+            1024
+          ],
+          "ground_in_logical_canvas_px": [
+            104,
+            310
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "e1ffe0eee277bbd6fc8aaa9202ec0f5f2bebef397ca452a3d01558fa165b5a65",
+          "source_file": "art/walking_arsenal_hit_source.png",
+          "source_sha256": "34b7d4ac8ee4578f00b868248e0c5625c4faf9ac9ffea6187701eb9ce72c9407",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        104,
+        310
+      ],
+      "source_to_logical_scale": 0.3086294416243655,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "sentient",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -96,
+        -303,
+        363,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          119,
+          46
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "misassembly_colossus",
+      "name": "Misassembly Colossus",
+      "biome": "clockwork_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_misassembly_colossus_normal.png",
+          "size_px": [
+            316,
+            288
+          ],
+          "anchor_px": [
+            137,
+            287
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            322,
+            294
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            140,
+            289
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "4e4c4b11cfc4a6fe6ef7315e82131e799c404815903b71ceb8de7351b26f64d5",
+          "source_file": "art/misassembly_colossus_normal_source.png",
+          "source_sha256": "13bd56f34255d10de4b472a865088d5938db6cedf433f2751276122211f1f8ba",
+          "removed_isolated_pixels": 4
+        },
+        "hit": {
+          "path": "assets/t5_misassembly_colossus_hit.png",
+          "size_px": [
+            310,
+            287
+          ],
+          "anchor_px": [
+            137,
+            286
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            322,
+            294
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            140,
+            288
+          ],
+          "baseline_registration_px": 1,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "64801da922b187c8fe9ba67313554bc56eda50089c8a8fb51939abeacd9cc781",
+          "source_file": "art/misassembly_colossus_hit_source.png",
+          "source_sha256": "5284481db4ce49bb6a1f00add7021ee35bacaf23cfa3060582fb4ee46854a603",
+          "removed_isolated_pixels": 8
+        }
+      },
+      "reference_ground_px": [
+        140,
+        289
+      ],
+      "source_to_logical_scale": 0.2453151618398637,
+      "facing": "oblique",
+      "family": "clamp",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -137,
+        -287,
+        179,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -295
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -158
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          82,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "fermentation_works",
+      "name": "Fermentation Works",
+      "biome": "clockwork_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_fermentation_works_normal.png",
+          "size_px": [
+            331,
+            303
+          ],
+          "anchor_px": [
+            83,
+            302
+          ],
+          "crop_origin_px": [
+            3,
+            2
+          ],
+          "logical_canvas_px": [
+            336,
+            307
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            86,
+            304
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "bafe322a75f88b0e29aafed25c13d83cb9715284f5334377a6a8acf37c38a468",
+          "source_file": "art/fermentation_works_normal_source.png",
+          "source_sha256": "a8c72f8aa2afd49cb5235d574898c6a84d0aeaa0e8411c3790acb80e03258ebb",
+          "removed_isolated_pixels": 1
+        },
+        "hit": {
+          "path": "assets/t5_fermentation_works_hit.png",
+          "size_px": [
+            331,
+            304
+          ],
+          "anchor_px": [
+            83,
+            303
+          ],
+          "crop_origin_px": [
+            3,
+            1
+          ],
+          "logical_canvas_px": [
+            336,
+            307
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            86,
+            304
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "6eb127f964ccadcc76bcb1dd067a8df59efcb279666f3c73fe6c4cf1e94a3deb",
+          "source_file": "art/fermentation_works_hit_source.png",
+          "source_sha256": "80924fa7e19868a25bc3d41af251f302b46b3fa219512c1f65ed0c7def597efc",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        86,
+        304
+      ],
+      "source_to_logical_scale": 0.2558922558922559,
+      "facing": "oblique",
+      "family": "boiler",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -83,
+        -303,
+        248,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -311
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -167
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          86,
+          33
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    },
+    {
+      "id": "terminal_conglomerate",
+      "name": "Terminal Conglomerate",
+      "biome": "clockwork_garden",
+      "tier": 5,
+      "states": {
+        "normal": {
+          "path": "assets/t5_terminal_conglomerate_normal.png",
+          "size_px": [
+            325,
+            296
+          ],
+          "anchor_px": [
+            153,
+            295
+          ],
+          "crop_origin_px": [
+            4,
+            4
+          ],
+          "logical_canvas_px": [
+            334,
+            305
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            157,
+            299
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "797a1bedcb7a69760110b170911c34110241367c0cc530de05919ba5de4e0813",
+          "source_file": "art/terminal_conglomerate_normal_source.png",
+          "source_sha256": "b2f60289d18f5891f42ddd8d18d7cab60dfc1c3809fcfd4d5276e33a426bb3bd",
+          "removed_isolated_pixels": 3
+        },
+        "hit": {
+          "path": "assets/t5_terminal_conglomerate_hit.png",
+          "size_px": [
+            328,
+            291
+          ],
+          "anchor_px": [
+            154,
+            290
+          ],
+          "crop_origin_px": [
+            3,
+            9
+          ],
+          "logical_canvas_px": [
+            334,
+            305
+          ],
+          "source_canvas_px": [
+            1312,
+            1199
+          ],
+          "ground_in_logical_canvas_px": [
+            157,
+            299
+          ],
+          "baseline_registration_px": 0,
+          "bottom_padding_px": 0,
+          "alpha": "binary straight RGBA",
+          "sha256": "c2914596816b98fd0933861fcb0d8b50a45e5bb9f62811edea0adecc349730b3",
+          "source_file": "art/terminal_conglomerate_hit_source.png",
+          "source_sha256": "682f4e5ae0dc1e85b745ffc6c4685c31f62c019be254cf1ceef1d89de46cb334",
+          "removed_isolated_pixels": 0
+        }
+      },
+      "reference_ground_px": [
+        157,
+        299
+      ],
+      "source_to_logical_scale": 0.2547332185886403,
+      "facing": "oblique",
+      "family": "gun",
+      "strain": "corrupted",
+      "presentation": "grounded",
+      "hover_clearance_px": 0,
+      "stable_visual_bounds_from_ground_px": [
+        -154,
+        -295,
+        174,
+        1
+      ],
+      "label_anchor_from_ground_px": [
+        0,
+        -303
+      ],
+      "impact_anchor_from_ground_px": [
+        0,
+        -163
+      ],
+      "support_probe": {
+        "shape": "ellipse",
+        "radii_native_art_units": [
+          84,
+          32
+        ],
+        "status": "proposed visual support only; preserve authoritative actor collider and path rules"
+      },
+      "hit_duration_ms": 160,
+      "reduced_motion_duration_ms": 120,
+      "tier_is_art_classification": true,
+      "native_scale": 1,
+      "filter": "nearest"
+    }
+  ]
+}

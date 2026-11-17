@@ -1,0 +1,1038 @@
+{
+  "version": "2.0",
+  "biome": "forest",
+  "sprite_count": 20,
+  "size_rule": "width and height divisible by 16",
+  "geometry": "No rescaling; source artwork translated vertically to its intended attachment edge",
+  "atlas_file": "ATLAS_5x4_TRANSPARENT.png",
+  "atlas_size": [
+    480,
+    448
+  ],
+  "atlas_cell": [
+    96,
+    112
+  ],
+  "assets": [
+    {
+      "biome": "forest",
+      "name": "01_cherry_blossom_tree.png",
+      "source": "foliage/01_cherry_blossom_tree.png",
+      "path": "sprites/01_cherry_blossom_tree.png",
+      "sha256": "56a228e438f027c74eaf656eb570403c8cad5e90347106e3b9e87c8712b91ae6",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        2,
+        30,
+        78,
+        95
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        35,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 35,
+        "y": 95,
+        "ellipse_width": 54,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        31,
+        78,
+        96
+      ],
+      "atlas_rect": [
+        8,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        0,
+        0,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "02_golden_autumn_tree.png",
+      "source": "foliage/02_golden_autumn_tree.png",
+      "path": "sprites/02_golden_autumn_tree.png",
+      "sha256": "602bc9bdc162ffaa82ad5d294014bc93efa9dd406bcba1daa73d03149def63b9",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        2,
+        24,
+        78,
+        95
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 95,
+        "ellipse_width": 54,
+        "ellipse_height": 11,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        25,
+        78,
+        96
+      ],
+      "atlas_rect": [
+        104,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        96,
+        0,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "03_ancient_oak_tree.png",
+      "source": "foliage/03_ancient_oak_tree.png",
+      "path": "sprites/03_ancient_oak_tree.png",
+      "sha256": "82d795bde1c1708283baa99ee3150d21f0cf6fdfc333185259139dff96ec1470",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        2,
+        25,
+        78,
+        95
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        38,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 38,
+        "y": 95,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        26,
+        78,
+        96
+      ],
+      "atlas_rect": [
+        200,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        192,
+        0,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "04_weeping_willow_tree.png",
+      "source": "foliage/04_weeping_willow_tree.png",
+      "path": "sprites/04_weeping_willow_tree.png",
+      "sha256": "c427ecdef6da1b603482d76e74517aa883d87fba912601bb148874189ae4bcab",
+      "original_size": [
+        80,
+        96
+      ],
+      "bbox_original": [
+        2,
+        22,
+        78,
+        95
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        40,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 40,
+        "y": 95,
+        "ellipse_width": 42,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        23,
+        78,
+        96
+      ],
+      "atlas_rect": [
+        296,
+        15,
+        80,
+        96
+      ],
+      "atlas_cell": [
+        288,
+        0,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "05_dark_pine_tree.png",
+      "source": "foliage/05_dark_pine_tree.png",
+      "path": "sprites/05_dark_pine_tree.png",
+      "sha256": "7b6f7752d857aeba6aaf079f5cfc4f0246f245ad5972e8a2853d62f6b3e86f9c",
+      "original_size": [
+        64,
+        96
+      ],
+      "bbox_original": [
+        2,
+        24,
+        62,
+        95
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        32,
+        95
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 32,
+        "y": 95,
+        "ellipse_width": 46,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        25,
+        62,
+        96
+      ],
+      "atlas_rect": [
+        400,
+        15,
+        64,
+        96
+      ],
+      "atlas_cell": [
+        384,
+        0,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "06_silver_birch_tree.png",
+      "source": "foliage/06_silver_birch_tree.png",
+      "path": "sprites/06_silver_birch_tree.png",
+      "sha256": "75fca92610c288150c4448c124f9fbda2f4897d3d7fddf1b4a8348ea8c7d6dec",
+      "original_size": [
+        64,
+        80
+      ],
+      "bbox_original": [
+        2,
+        22,
+        62,
+        79
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        36,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 36,
+        "y": 79,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        23,
+        62,
+        80
+      ],
+      "atlas_rect": [
+        16,
+        143,
+        64,
+        80
+      ],
+      "atlas_cell": [
+        0,
+        112,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "07_mossy_deadwood_tree.png",
+      "source": "foliage/07_mossy_deadwood_tree.png",
+      "path": "sprites/07_mossy_deadwood_tree.png",
+      "sha256": "0593b059cb7a479ec5b56c8ca395f85e0b60d2a164edb2739ccb0916ab45eff0",
+      "original_size": [
+        80,
+        80
+      ],
+      "bbox_original": [
+        2,
+        17,
+        78,
+        79
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        36,
+        79
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 36,
+        "y": 79,
+        "ellipse_width": 66,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        18,
+        78,
+        80
+      ],
+      "atlas_rect": [
+        104,
+        143,
+        80,
+        80
+      ],
+      "atlas_cell": [
+        96,
+        112,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "08_white_blossom_bush.png",
+      "source": "foliage/08_white_blossom_bush.png",
+      "path": "sprites/08_white_blossom_bush.png",
+      "sha256": "37ed8ec5c67c642844f9c7ff44fca69f392b55f72a215935b6aa6914d2034b92",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        17,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        24,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 24,
+        "y": 47,
+        "ellipse_width": 40,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        18,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        216,
+        175,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        192,
+        112,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "09_red_rose_bush.png",
+      "source": "foliage/09_red_rose_bush.png",
+      "path": "sprites/09_red_rose_bush.png",
+      "sha256": "836df72af5715fc569225285258925a2027a4f61f608dce6e2c6f228b7b077be",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        7,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        28,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 28,
+        "y": 47,
+        "ellipse_width": 16,
+        "ellipse_height": 3,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        8,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        312,
+        175,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        288,
+        112,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "10_purple_hydrangea_bush.png",
+      "source": "foliage/10_purple_hydrangea_bush.png",
+      "path": "sprites/10_purple_hydrangea_bush.png",
+      "sha256": "824faefa8be3370f901d41b239b3694cc6086b16f49149f468d2605022c7d06b",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        19,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        23,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 23,
+        "y": 47,
+        "ellipse_width": 40,
+        "ellipse_height": 8,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        20,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        408,
+        175,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        384,
+        112,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "11_fern_cluster.png",
+      "source": "foliage/11_fern_cluster.png",
+      "path": "sprites/11_fern_cluster.png",
+      "sha256": "478837ee4841f6c2b9008ed3213e30735afe1db889369c04e156b2e5f0f17dca",
+      "original_size": [
+        48,
+        32
+      ],
+      "bbox_original": [
+        2,
+        7,
+        46,
+        31
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        26,
+        31
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 26,
+        "y": 31,
+        "ellipse_width": 36,
+        "ellipse_height": 7,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        8,
+        46,
+        32
+      ],
+      "atlas_rect": [
+        24,
+        303,
+        48,
+        32
+      ],
+      "atlas_cell": [
+        0,
+        224,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "12_variegated_leaf_plant.png",
+      "source": "foliage/12_variegated_leaf_plant.png",
+      "path": "sprites/12_variegated_leaf_plant.png",
+      "sha256": "8e8020ed91f4ebb50e3f23877b58185de82462a4cc57f5949b679700d13945d0",
+      "original_size": [
+        48,
+        32
+      ],
+      "bbox_original": [
+        2,
+        6,
+        46,
+        31
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        23,
+        31
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 23,
+        "y": 31,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        7,
+        46,
+        32
+      ],
+      "atlas_rect": [
+        120,
+        303,
+        48,
+        32
+      ],
+      "atlas_cell": [
+        96,
+        224,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "13_tall_meadow_grass.png",
+      "source": "foliage/13_tall_meadow_grass.png",
+      "path": "sprites/13_tall_meadow_grass.png",
+      "sha256": "972eb357b0e788c71401a73640a32e3ee2351845b686a47a6a72c2b3513f36e7",
+      "original_size": [
+        48,
+        32
+      ],
+      "bbox_original": [
+        7,
+        2,
+        41,
+        31
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        25,
+        31
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 25,
+        "y": 31,
+        "ellipse_width": 18,
+        "ellipse_height": 4,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        7,
+        3,
+        41,
+        32
+      ],
+      "atlas_rect": [
+        216,
+        303,
+        48,
+        32
+      ],
+      "atlas_cell": [
+        192,
+        224,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "14_cattail_reeds.png",
+      "source": "foliage/14_cattail_reeds.png",
+      "path": "sprites/14_cattail_reeds.png",
+      "sha256": "ab2d0deb9f9f207ece3ddb2f1b3decbd4ee12081ca9c3757eb1ac4282b8926f7",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        10,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        16,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 16,
+        "y": 47,
+        "ellipse_width": 36,
+        "ellipse_height": 7,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        11,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        312,
+        287,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        288,
+        224,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "15_white_daisy_patch.png",
+      "source": "foliage/15_white_daisy_patch.png",
+      "path": "sprites/15_white_daisy_patch.png",
+      "sha256": "b4d6728996c4c852ec4707899acc0f7296f67f6fef0e8a30276737433aa40022",
+      "original_size": [
+        48,
+        32
+      ],
+      "bbox_original": [
+        2,
+        3,
+        46,
+        31
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        24,
+        31
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 24,
+        "y": 31,
+        "ellipse_width": 20,
+        "ellipse_height": 4,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        4,
+        46,
+        32
+      ],
+      "atlas_rect": [
+        408,
+        303,
+        48,
+        32
+      ],
+      "atlas_cell": [
+        384,
+        224,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "16_red_toadstools.png",
+      "source": "foliage/16_red_toadstools.png",
+      "path": "sprites/16_red_toadstools.png",
+      "sha256": "138b26644704788bfa149297bb53854f5f6f490e787a72c87b1470ad8552e4eb",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        13,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        23,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 23,
+        "y": 47,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        14,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        24,
+        399,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        0,
+        336,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "17_glowing_blue_mushrooms.png",
+      "source": "foliage/17_glowing_blue_mushrooms.png",
+      "path": "sprites/17_glowing_blue_mushrooms.png",
+      "sha256": "ee169e5de4c09961a9a03f1f8678d721de6a9292c6633cf0182b0d34f6afd8ac",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        13,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        23,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 23,
+        "y": 47,
+        "ellipse_width": 44,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        14,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        120,
+        399,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        96,
+        336,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "18_mushroom_covered_stump.png",
+      "source": "foliage/18_mushroom_covered_stump.png",
+      "path": "sprites/18_mushroom_covered_stump.png",
+      "sha256": "a116067d0e89b2c6926558c4951147ca59984808c3191a0aa76f04318aa29083",
+      "original_size": [
+        64,
+        48
+      ],
+      "bbox_original": [
+        2,
+        9,
+        62,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        29,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 29,
+        "y": 47,
+        "ellipse_width": 62,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        10,
+        62,
+        48
+      ],
+      "atlas_rect": [
+        208,
+        399,
+        64,
+        48
+      ],
+      "atlas_cell": [
+        192,
+        336,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "19_mossy_fallen_log.png",
+      "source": "foliage/19_mossy_fallen_log.png",
+      "path": "sprites/19_mossy_fallen_log.png",
+      "sha256": "38147e5221715db7f9dc4164908433f4da93cf9a04dbae7bd648cff327740064",
+      "original_size": [
+        64,
+        48
+      ],
+      "bbox_original": [
+        2,
+        12,
+        62,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        28,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 28,
+        "y": 47,
+        "ellipse_width": 58,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        13,
+        62,
+        48
+      ],
+      "atlas_rect": [
+        304,
+        399,
+        64,
+        48
+      ],
+      "atlas_cell": [
+        288,
+        336,
+        96,
+        112
+      ]
+    },
+    {
+      "biome": "forest",
+      "name": "20_moss_covered_boulders.png",
+      "source": "foliage/20_moss_covered_boulders.png",
+      "path": "sprites/20_moss_covered_boulders.png",
+      "sha256": "a3d34b4a03c8360f5c17c52a59704c15289b079218e109d034075e6277dbb70f",
+      "original_size": [
+        48,
+        48
+      ],
+      "bbox_original": [
+        2,
+        21,
+        46,
+        47
+      ],
+      "original_bottom_padding": 1,
+      "shift_y": 1,
+      "attachment": "ground",
+      "anchor": [
+        24,
+        47
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 24,
+        "y": 47,
+        "ellipse_width": 46,
+        "ellipse_height": 9,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        2,
+        22,
+        46,
+        48
+      ],
+      "atlas_rect": [
+        408,
+        399,
+        48,
+        48
+      ],
+      "atlas_cell": [
+        384,
+        336,
+        96,
+        112
+      ]
+    }
+  ]
+}

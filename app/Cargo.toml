@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor/gpui-pre", "vendor/gpui-pre-apple"]
+
+# Scoped Metal world-lighting extension; see vendor/README.md.
+[patch.crates-io]
+gpui-pre = { path = "vendor/gpui-pre" }
+gpui-pre-apple = { path = "vendor/gpui-pre-apple" }
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+# Dev builds keep our crates unoptimised (fast incremental builds) but optimise the dependencies:
+# GPUI, text shaping and the terminal emulator are where a debug build spends its time (a keystroke
+# cost 50 ms in a plain debug build against 6 ms in release).
+[profile.dev.package."*"]
+opt-level = 2
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"

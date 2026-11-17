@@ -1,0 +1,166 @@
+{
+  "biome": "forest",
+  "title": "Rootbound Reliquary",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        48
+      ],
+      "anchor_px": [
+        32,
+        47
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        47
+      ],
+      "foundation_offset_px": [
+        4,
+        30
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        32.5,
+        15.0
+      ],
+      "emission_pixels": 2,
+      "sha256": "644aeed1b3ef0f6dd94b8965da0535ee99db9478394c96131c27c843784c289e",
+      "emission_sha256": "1effba1755fc08b3ff0cfaae323b513580f4efaa202866bda6e02e97402b2001"
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        81
+      ],
+      "anchor_px": [
+        32,
+        80
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        80
+      ],
+      "foundation_offset_px": [
+        4,
+        63
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        32.25,
+        29.38
+      ],
+      "emission_pixels": 8,
+      "sha256": "c2444ee8b906c24c1d0bdc1a405a1c7e66e82c96d0a03da01a1a0f5e34709e8e",
+      "emission_sha256": "ef2683df487b31e25323cd12afef73f3230803122415caf0228c1db55d53f436"
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        111
+      ],
+      "anchor_px": [
+        32,
+        110
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        32,
+        110
+      ],
+      "foundation_offset_px": [
+        4,
+        93
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        33.5,
+        43.0
+      ],
+      "emission_pixels": 6,
+      "sha256": "9f41bffa592a132eee53943442713b51d1d4e7eab696f98dfae0cd1ee29a25ee",
+      "emission_sha256": "28c362ef4cc73078500976fece6af7739a25b5d3af0916e57eae28ec42b041a4"
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "leaf",
+      "path": "assets/particles/leaf.png",
+      "size_px": [
+        9,
+        9
+      ],
+      "pivot_px": [
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "id": "seed",
+      "path": "assets/particles/seed.png",
+      "size_px": [
+        5,
+        6
+      ],
+      "pivot_px": [
+        2.0,
+        2.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#354B49",
+    "#71877B",
+    "#70B7AD",
+    "#E3D7A3",
+    "#1D1D2E",
+    "#3D3C53",
+    "#6B6881",
+    "#2F3943",
+    "#536962",
+    "#709F94",
+    "#A9C7A8",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

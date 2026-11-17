@@ -1,0 +1,30 @@
+{
+  "width": 768,
+  "height": 512,
+  "effectHeight": 700,
+  "pulsePeriod": 5.6,
+  "pulseAlpha": [
+    0.1,
+    0.28
+  ],
+  "hoverTau": 0.16,
+  "anchors": [
+    [
+      278,
+      397
+    ],
+    [
+      351,
+      435
+    ]
+  ],
+  "cycle": 4.6,
+  "fallSeconds": 3.1,
+  "fallDistance": 145,
+  "hoverColor": "#eee0b1",
+  "pulseColor": "#edbce6",
+  "particleColor": "#f7e3f4",
+  "blend": "normal alpha",
+  "reducedMotion": "steady pulse alpha .19, zero particles, immediate hover",
+  "pauseWhenHidden": true
+}

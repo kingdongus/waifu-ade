@@ -1,0 +1,66 @@
+[
+  {
+    "id": "silver_agave_compact",
+    "h": 36,
+    "old": "silver_agave_young",
+    "subject": "Compact five-leaf silver-sage agave rosette",
+    "prompt": "Use case: stylized-concept. One single isolated silver-sage desert agave plant sprite, genuinely transparent background. Production pixel art for a ruined magical floating-island RPG. Compact five-leaf rosette with thick broad fleshy angular leaves, solid dark plum interior and coherent muted olive midtone masses. Asymmetrical, three-quarter RPG view looking down about 30 degrees. ONLY 5 to 7 broad color clusters per leaf, not tiny spines or vein texture. NO thin cream outlines, NO noise, NO dithering, NO scattered pixels, NO ground, NO shadow, NO label, NO particles. Designed as a 36-pixel-tall native sprite, shown enlarged with hard square pixel edges: chunky pixel art, not a painting reduced later. Restricted colors #2D2630 #515169 #697052 #A58E68 #D9D0AC, dark base and very sparing light at upper-left leaf tips. One plant, complete rooted base, all leaves within canvas. No decorative stones. Center with transparent margin for cropping.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-0ceecbb3-95fb-4108-8f5a-e4f8e92a4f94.png"
+  },
+  {
+    "id": "silver_agave_spread",
+    "h": 50,
+    "old": "silver_agave_developing",
+    "subject": "One wide low asymmetric agave rosette, seven chunky broad curved spear-shaped leaves, two leaves sweep sideways, deep plum central leaf overlaps; silver-sage olive green planes.",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game sprite on genuinely transparent background. One wide low asymmetric agave rosette, seven chunky broad curved spear-shaped leaves, two leaves sweep sideways, deep plum central leaf overlaps; silver-sage olive green planes. Production pixel art for restrained ruined magical desert. Three-quarter RPG view looking down about 30 degrees. Designed at 50 pixels tall, presented enlarged: use hard square steps and BIG coherent color clusters. Solid volumes and readable dark interior mass. Each leaf or blade has only 2-3 broad planes. Palette ONLY #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC. Dark muted olive/brown dominates, ivory limited to a few tips. Neutral upper-left light. Complete rooted base. No thin bright outlines, no hairline details, no noise, no dithering, no painted texture, no ground disk, no stones, no cast shadow, no labels, no other plants, no particles. Transparent safety margin for trimming.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-ee9f66e5-713a-4216-9026-e36872672d5d.png"
+  },
+  {
+    "id": "sunbaked_grass_compact",
+    "h": 28,
+    "old": "sunbaked_grass",
+    "subject": "One compact dry grass tussock. Five thick folded straw leaf ribbons emerging from one chunky dark brown basal mass, one bent left blade. Muted olive-gold. Broad solid blades, not thin individual hairs.",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game sprite on genuinely transparent background. One compact dry grass tussock. Five thick folded straw leaf ribbons emerging from one chunky dark brown basal mass, one bent left blade. Muted olive-gold. Broad solid blades, not thin individual hairs. Production pixel art for restrained ruined magical desert. Three-quarter RPG view looking down about 30 degrees. Designed at 28 pixels tall, presented enlarged: use hard square steps and BIG coherent color clusters. Solid volumes and readable dark interior mass. Each leaf or blade has only 2-3 broad planes. Palette ONLY #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC. Dark muted olive/brown dominates, ivory limited to a few tips. Neutral upper-left light. Complete rooted base. No thin bright outlines, no hairline details, no noise, no dithering, no painted texture, no ground disk, no stones, no cast shadow, no labels, no other plants, no particles. Transparent safety margin for trimming.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-47d02bf5-17a7-4de9-a9ea-80effeba8e2d.png"
+  },
+  {
+    "id": "sunbaked_grass_windswept",
+    "h": 32,
+    "old": "sunbaked_grass",
+    "subject": "One wide windswept dry grass tussock. Six broad thick curved straw leaf ribbons all leaning right, three coherent olive-brown overlapping masses; dense dark basal collar. No fine hairlike strands.",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game sprite on genuinely transparent background. One wide windswept dry grass tussock. Six broad thick curved straw leaf ribbons all leaning right, three coherent olive-brown overlapping masses; dense dark basal collar. No fine hairlike strands. Production pixel art for restrained ruined magical desert. Three-quarter RPG view looking down about 30 degrees. Designed at 32 pixels tall, presented enlarged: use hard square steps and BIG coherent color clusters. Solid volumes and readable dark interior mass. Each leaf or blade has only 2-3 broad planes. Palette ONLY #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC. Dark muted olive/brown dominates, ivory limited to a few tips. Neutral upper-left light. Complete rooted base. No thin bright outlines, no hairline details, no noise, no dithering, no painted texture, no ground disk, no stones, no cast shadow, no labels, no other plants, no particles. Transparent safety margin for trimming.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-5cebedd9-96c7-4bf6-8f6b-513cd5946f59.png"
+  },
+  {
+    "id": "dry_brush_forked",
+    "h": 48,
+    "old": "dry_brush",
+    "subject": "One gnarled dry desert shrub with a thick short twisted trunk and only FIVE stout branches with blunt broken ends. Three small solid muted olive seed-leaf clumps near ends. Strong asymmetric silhouette, dark plum recesses and brown broad lit planes. No thin twig spray or loose specks.",
+    "prompt": "Use case: stylized-concept. ONE isolated individual One gnarled dry desert shrub with a thick short twisted trunk and only FIVE stout branches with blunt broken ends. Three small solid muted olive seed-leaf clumps near ends. Strong asymmetric silhouette, dark plum recesses and brown broad lit planes. No thin twig spray or loose specks. Game sprite, genuinely transparent background, ZERO glow or haze or halo, ZERO cast shadow. Sharp flat pixel art with hard opaque edges. Three-quarter RPG camera about 30 degrees downward. Intended native height 48px, enlarged for delivery. Build from broad connected color clusters and thick solid volumes. No noisy texture, no dithering, no one-pixel pale outlines, no thin scribbly branches, no scattered dots. Dark muted olive/brown body, small highlight patches. Restrained palette #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC #624B40. Neutral upper-left light only. Complete centered sprite with visible grounded base, transparent margin, no ground disk, no stones, no additional plants, no text. Not photorealistic, not painted.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-e670337f-26d4-496c-97a9-0ec0479a15ab.png"
+  },
+  {
+    "id": "dry_brush_windswept",
+    "h": 52,
+    "old": "dry_brush",
+    "subject": "One low spreading wind-shaped desert shrub leaning left. Thick twisted brown trunk, FOUR thick branching limbs, two dense small muted olive leaf clumps and short blunt branch tips. Clean negative spaces. No fine twigs, no veins, no stippled leaves.",
+    "prompt": "Use case: stylized-concept. ONE isolated individual One low spreading wind-shaped desert shrub leaning left. Thick twisted brown trunk, FOUR thick branching limbs, two dense small muted olive leaf clumps and short blunt branch tips. Clean negative spaces. No fine twigs, no veins, no stippled leaves. Game sprite, genuinely transparent background, ZERO glow or haze or halo, ZERO cast shadow. Sharp flat pixel art with hard opaque edges. Three-quarter RPG camera about 30 degrees downward. Intended native height 52px, enlarged for delivery. Build from broad connected color clusters and thick solid volumes. No noisy texture, no dithering, no one-pixel pale outlines, no thin scribbly branches, no scattered dots. Dark muted olive/brown body, small highlight patches. Restrained palette #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC #624B40. Neutral upper-left light only. Complete centered sprite with visible grounded base, transparent margin, no ground disk, no stones, no additional plants, no text. Not photorealistic, not painted.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-20724fcf-87b5-44e1-b7f0-b6379bef9c53.png"
+  },
+  {
+    "id": "barrel_cactus_round",
+    "h": 56,
+    "old": "barrel_cactus",
+    "subject": "One squat rounded barrel cactus, dark sage olive green, FOUR thick broad ribs forming simple solid planes. Two small ivory flowers grouped at upper left, no fine needles or spines. Dark plum lower interior. No rocks or surrounding grass.",
+    "prompt": "Use case: stylized-concept. ONE isolated individual One squat rounded barrel cactus, dark sage olive green, FOUR thick broad ribs forming simple solid planes. Two small ivory flowers grouped at upper left, no fine needles or spines. Dark plum lower interior. No rocks or surrounding grass. Game sprite, genuinely transparent background, ZERO glow or haze or halo, ZERO cast shadow. Sharp flat pixel art with hard opaque edges. Three-quarter RPG camera about 30 degrees downward. Intended native height 56px, enlarged for delivery. Build from broad connected color clusters and thick solid volumes. No noisy texture, no dithering, no one-pixel pale outlines, no thin scribbly branches, no scattered dots. Dark muted olive/brown body, small highlight patches. Restrained palette #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC #624B40. Neutral upper-left light only. Complete centered sprite with visible grounded base, transparent margin, no ground disk, no stones, no additional plants, no text. Not photorealistic, not painted.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-d58573b0-fdd8-409c-8f29-64f6177959fb.png"
+  },
+  {
+    "id": "barrel_cactus_leaning",
+    "h": 64,
+    "old": "barrel_cactus",
+    "subject": "One slightly taller asymmetric barrel cactus leaning gently right, dark sage olive green, FIVE broad thick ribs with deep plum recesses. A single small ivory flower cluster near left shoulder. No fine needles or spines, no rocks or surrounding grass.",
+    "prompt": "Use case: stylized-concept. ONE isolated individual One slightly taller asymmetric barrel cactus leaning gently right, dark sage olive green, FIVE broad thick ribs with deep plum recesses. A single small ivory flower cluster near left shoulder. No fine needles or spines, no rocks or surrounding grass. Game sprite, genuinely transparent background, ZERO glow or haze or halo, ZERO cast shadow. Sharp flat pixel art with hard opaque edges. Three-quarter RPG camera about 30 degrees downward. Intended native height 64px, enlarged for delivery. Build from broad connected color clusters and thick solid volumes. No noisy texture, no dithering, no one-pixel pale outlines, no thin scribbly branches, no scattered dots. Dark muted olive/brown body, small highlight patches. Restrained palette #2D2630 #515169 #697052 #816649 #A58E68 #D9D0AC #624B40. Neutral upper-left light only. Complete centered sprite with visible grounded base, transparent margin, no ground disk, no stones, no additional plants, no text. Not photorealistic, not painted.",
+    "source": "~/.codex/generated_images/01a1d3a6-6cfb-7702-9d44-635fbd021448/exec-f17d7557-3d13-44b4-ac8f-6d8146451ae1.png"
+  }
+]

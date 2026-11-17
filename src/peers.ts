@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {Herdr,findBin,type HcTerminal} from './herdr.ts';
 import {LABEL} from './paths.ts';
 import {findCharacter} from './roster/characters.ts';
+import {companionStatus} from './store.ts';
 
 export const PEER_INSTRUCTIONS = `\n\nCompanion directory:\nOther companion terminals may share your worktree. At the start of each user task, run \`waifu peers\` to discover their character names, exact Herdr terminal addresses, agent backends and current states. Run it again before contacting someone: companions can join, leave or restart. \`waifu peers --project\` also lists companions in other worktrees of this project, clearly identified by worktree. Claude's cross-session names are not character names; do not guess identities from them or broadcast to find someone. To contact a discovered companion when requested or needed for the assigned task, use \`hc send <terminal> <message>\` with the exact listed terminal address and a shell-quoted message. Recheck the directory if delivery fails. Do not assume delivery means a reply, send unrequested greetings, or start acknowledgement loops. Sharing a worktree means sharing files; coordinate edits rather than overwriting one another.`;
 
@@ -27,7 +28,7 @@ export function peerDirectory(terminal=process.env.HC_TERMINAL_ID,projectScope=f
  const cache=new Map<string,ReturnType<typeof workspace>>();
  const locate=(t:HcTerminal)=>{const key=JSON.stringify([t.labels[LABEL.worktree],t.labels[LABEL.project],t.cwd]);if(!cache.has(key))cache.set(key,workspace(t,deadline));return cache.get(key);};
  const own=locate(self);if(!own)throw Error('This companion has no known worktree.');
- const describe=(t:HcTerminal,w:NonNullable<ReturnType<typeof workspace>>)=>({terminal:t.address,spawn:t.labels[LABEL.spawn],character:t.labels[LABEL.character],name:findCharacter(t.labels[LABEL.character])!.name,agent:t.labels[LABEL.agent]||'unknown',status:typeof t.status==='string'?t.status:t.status?.state||'unknown',...w});
+ const describe=(t:HcTerminal,w:NonNullable<ReturnType<typeof workspace>>)=>({terminal:t.address,spawn:t.labels[LABEL.spawn],character:t.labels[LABEL.character],name:findCharacter(t.labels[LABEL.character])!.name,agent:t.labels[LABEL.agent]||'unknown',status:companionStatus(t)||'unknown',...w});
  const peers=live.filter(t=>t.address!==terminal).flatMap(t=>{const w=locate(t);return w&&(projectScope?w.project===own.project:w.worktree===own.worktree)?[describe(t,w)]:[];}).sort((a,b)=>a.name.localeCompare(b.name)||a.terminal.localeCompare(b.terminal));
  return {scope:projectScope?'project':'worktree',self:describe(self,own),peers};
 }

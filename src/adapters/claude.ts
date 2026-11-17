@@ -39,6 +39,8 @@ export function hookSettings(ctx: LaunchContext): object {
       UserPromptSubmit: hook(tap("prompt")),
       MessageDisplay: hook(["/bin/sh", MD_HOOK, join(stateDir(), "spool"), ...tap("say")], 5),
       Stop: hook(tap("stop")),
+      StopFailure: hook(tap("failure")),
+      PostToolUseFailure: hook(tap("tool-failure")),
       SubagentStart: hook(tap("child-start")),
       SubagentStop: hook(tap("child-stop")),
       PermissionRequest: hook(tap("ask"), ASK_TIMEOUT_S + 30),
@@ -224,7 +226,7 @@ export const claude: Adapter = {
     preserveStatusLine(configured, settings, ctx.spawn, ctx.cwd);
     writeFileSync(settingsFile, JSON.stringify(configured, null, 2) + "\n", { mode: 0o600 });
     return {
-      argv: ["claude", "--append-system-prompt", companionPrompt(ctx.character), "--settings", settingsFile, ...ctx.extra, ...(ctx.initialTask ? [ctx.initialTask] : [])],
+      argv: ["claude", "--append-system-prompt", companionPrompt(ctx.character, ctx.project ?? ctx.cwd), "--settings", settingsFile, ...ctx.extra, ...(ctx.initialTask ? [ctx.initialTask] : [])],
       settingsFile,
     };
   },
@@ -232,6 +234,10 @@ export const claude: Adapter = {
   tap({ event, stdin, terminal }: TapInput): TapResult {
     let input: any = {};
     try { input = JSON.parse(stdin || "{}"); } catch { return {}; }
+    if (event === "failure" && !input.agent_id) return { status: "error", episode: { state: "failed" }, end: {} };
+    if (event === "tool-failure" && !input.agent_id && input.tool_use_id) return {
+      episode: { state: "working", cue: { id: String(input.tool_use_id), kind: "tool_error" } },
+    };
     if (event === "prompt") {
       const text = typeof input.prompt === "string" ? input.prompt : "";
       if (!text.trim()) return { status: "working" };
@@ -265,7 +271,9 @@ export const claude: Adapter = {
       const steered = queuedPrompts(entries, terminal);
       let text: string | null = typeof input.last_assistant_message === "string" ? input.last_assistant_message : null;
       if (!text && entries.length) text = lastAssistantText(entries);
-      return { status: "done", end: { text: text ?? undefined }, ...(activity.length ? { activity } : {}), ...(steered.length ? { steered } : {}) };
+      // Stop attests a completed response; API errors use StopFailure and
+      // interrupts do not fire Stop. Neither idle nor tool results imply this.
+      return { status: "done", episode: { state: "succeeded" }, end: { text: text ?? undefined }, ...(activity.length ? { activity } : {}), ...(steered.length ? { steered } : {}) };
     }
     return {};
   },

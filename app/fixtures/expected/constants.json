@@ -1,0 +1,15 @@
+{
+  "ALIVE_MS": 6000,
+  "ASK_TIMEOUT_S": 300,
+  "KEEP_ITEMS": 80,
+  "MAX_LOG_BYTES": 716800,
+  "LABEL": {
+    "character": "companion.character",
+    "spawn": "companion.spawn",
+    "agent": "companion.agent",
+    "worktree": "companion.worktree",
+    "project": "companion.project",
+    "branch": "companion.branch",
+    "parent": "companion.parent"
+  }
+}

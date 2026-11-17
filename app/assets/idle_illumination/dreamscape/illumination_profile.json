@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "dreamscape",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/dreamscape_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        23.98,
+        26.49
+      ],
+      "tint": "#D5A7F5",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "cba2b3a6c47524d3f873709467a28f80954bdc510cba42dde0b45a059ebc4c44",
+      "mask_sha256": "51dbeddb77edf5502b81143f71340dbd2b16a2defd7ca49fd781410ebeaffa11",
+      "mask_nonzero_pixels": 170,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "19_dream_bell_flower.png",
+      "albedo": "assets/19_dream_bell_flower.png",
+      "emission_mask": "assets/19_dream_bell_flower_emission.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        127
+      ],
+      "light_origin_px": [
+        63.99,
+        54.24
+      ],
+      "tint": "#D5A7F5",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "809a651fbb76d996560b40a1788d74e34c6c27ddfa1eb6a731096ae6ac0cad06",
+      "mask_sha256": "991084b8a439e50c9e8e6ec3e2c2bd413884a1aa35eb2fbc9bbcb0088a507db5",
+      "mask_nonzero_pixels": 41,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "17_moon_cloud.png",
+      "albedo": "assets/17_moon_cloud.png",
+      "emission_mask": "assets/17_moon_cloud_emission.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        59,
+        127
+      ],
+      "light_origin_px": [
+        38.42,
+        65.01
+      ],
+      "tint": "#C6C4DB",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "a206ad1053ba7cceff562d83069c9e0544f5a188d9580cf580fdcad81b5768bf",
+      "mask_sha256": "44af53ebe381244c126a62577a27b167606380430e351732436d297ade2fb513",
+      "mask_nonzero_pixels": 38,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

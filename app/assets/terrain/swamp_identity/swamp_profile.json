@@ -1,0 +1,87 @@
+{
+  "profile_id": "poison_swamp_terrain_identity_v1",
+  "status": "proposed_review_defaults_not_engine_schema",
+  "projection": "inherit_shared_satellite_projection",
+  "units": {
+    "extent": "existing normalized workload-derived extent; do not replace accounting",
+    "actor_radius": "maximum supported ground-worker collision radius in island-local units",
+    "ground_unit": "existing logical ground pixel before projection",
+    "fractions": "fraction of visible top area unless stated"
+  },
+  "priority": [
+    "occupied support and escape routes",
+    "core and encounter clearance",
+    "connected dry spine",
+    "stable basin identity",
+    "composition targets",
+    "cosmetic detail"
+  ],
+  "landform": {
+    "family": "bent_shelf",
+    "lobe_count_range": [
+      2,
+      4
+    ],
+    "broad_cut_count_range": [
+      1,
+      2
+    ],
+    "underside_mass_count_range": [
+      3,
+      5
+    ],
+    "termination": "unequal_blunt_shale_faces",
+    "growth": "persistent_birth_extent_field"
+  },
+  "clearance": {
+    "core_radius_ground_units_probe": [
+      40,
+      60
+    ],
+    "core_radius_rule": "max(probe, measured encounter and worker capacity requirement)",
+    "route_min_width_rule": "2 * max_actor_radius + 8 ground units; expand for traffic and encounter needs",
+    "route_extra_clearance_ground_units_probe": 8
+  },
+  "basins": {
+    "main_basin_count_medium_probe": [
+      2,
+      3
+    ],
+    "water_fraction_medium_large_target": [
+      0.2,
+      0.3
+    ],
+    "water_fraction_review_max": 0.35,
+    "small_extent": "allow lower water coverage to preserve safe core",
+    "wet_margin_width_ground_units_probe": [
+      4,
+      10
+    ],
+    "exclusions": [
+      "core",
+      "dry_spine_with_clearance",
+      "encounter_reservations"
+    ],
+    "extent_behavior": "fixed basins intersect revealed land, with retaining cut face at outer edge"
+  },
+  "decoration": {
+    "eligibility": "habitat AND complete support AND route clearance",
+    "front_edge_detail_coverage_target": [
+      0.15,
+      0.3
+    ],
+    "coverage_units": "fraction of eligible exposed front cliff length",
+    "keep_existing_anchors": true,
+    "disable_generic_pool_prop_scatter": [
+      "14_bubbling_acid_pool",
+      "18_smoky_pool",
+      "19_toxic_spring"
+    ]
+  },
+  "effects": {
+    "water": "opaque, sparse low contrast ripples",
+    "ambient": "bounded damp-habitat spores, distinct from work transfers",
+    "reduced_motion": "static water and no ambient drift; preserve work-state readability"
+  },
+  "asset_contract": "asset_manifest.json"
+}

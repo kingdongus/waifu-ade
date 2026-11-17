@@ -1,0 +1,919 @@
+{
+  "version": 1,
+  "biome": "desert",
+  "assets": [
+    {
+      "id": "flowering_saguaro_young",
+      "path": "assets/flowering_saguaro_young.png",
+      "role": "growth",
+      "size_px": [
+        25,
+        53
+      ],
+      "anchor_px": [
+        9,
+        52
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/flowering_saguaro_young_source.png",
+      "source_sha256": "7190bd600fe48fe5ffd3f1c91ab073f1daf3a91a7983b3071861ce73e418d3c4",
+      "sha256": "919974cbabc8c9b431bb728f1c6ec0f0c5ff29ba9933deceedf3dd8d46d55a7f",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          8,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "flowering_saguaro_developing",
+      "path": "assets/flowering_saguaro_developing.png",
+      "role": "growth",
+      "size_px": [
+        58,
+        109
+      ],
+      "anchor_px": [
+        27,
+        108
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/flowering_saguaro_developing_source.png",
+      "source_sha256": "1a32f220894deb326299ee88e4df1ef2dd0e81d6ca149138bc686be9cc90ef12",
+      "sha256": "9ee6274a66f494e6f65e180cd17457f802a53fc43f2ff48c69880f2dbae1e4c0",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -3
+        ],
+        "radii_px": [
+          17,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "flowering_saguaro_mature",
+      "path": "assets/flowering_saguaro_mature.png",
+      "role": "principal",
+      "size_px": [
+        98,
+        176
+      ],
+      "anchor_px": [
+        40,
+        175
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/flowering_saguaro_mature_source.png",
+      "source_sha256": "4ebb3d139917d07bc13debd006640f1e2ee1b86afb388ee86835ec30a5b57d2a",
+      "sha256": "7f700f571a553a64f6fb1e2d7834aee9a0948f5068099d7c8331d43c8796b837",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          29,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 1,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "silver_agave_young",
+      "path": "assets/silver_agave_young.png",
+      "role": "growth",
+      "size_px": [
+        28,
+        24
+      ],
+      "anchor_px": [
+        15,
+        23
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/silver_agave_young_source.png",
+      "source_sha256": "c78157a4cecabdbbaf683b5065ef53249382a67338ebc80164bead007ff07855",
+      "sha256": "0d4c981c5f66f13abef677ea7f9c8c4fe9856952a44149e341f80e26d355d19d",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          8,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "silver_agave_developing",
+      "path": "assets/silver_agave_developing.png",
+      "role": "growth",
+      "size_px": [
+        51,
+        50
+      ],
+      "anchor_px": [
+        23,
+        49
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/silver_agave_developing_source.png",
+      "source_sha256": "dc8db0d0a78d8f2d0549cdd103b01b9dafc669efd4614a37d231b7039bb7fa49",
+      "sha256": "f82b06f5b1859c195312fc9bd12176c0b5db6961cb9956c9cacfa4c56096cf78",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          15,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "silver_agave_mature",
+      "path": "assets/silver_agave_mature.png",
+      "role": "principal",
+      "size_px": [
+        85,
+        80
+      ],
+      "anchor_px": [
+        36,
+        79
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/silver_agave_mature_source.png",
+      "source_sha256": "12d8f9e4ecb66023033d900ddc1ad6ae3fd86ea3b532c4687f26007001313376",
+      "sha256": "ee8caf17e92351b88e60c1066f6950dbff2ed5088b6edadd577edf0a60dc085f",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          26,
+          9
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 3,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_wind_hoodoo",
+      "path": "assets/landmark_wind_hoodoo.png",
+      "role": "landmark",
+      "size_px": [
+        327,
+        320
+      ],
+      "anchor_px": [
+        123,
+        319
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_wind_hoodoo_source.png",
+      "source_sha256": "a0ec4a1e3af9d42d642f3dba296885d9d21ad59936b2d048aad2ab189f794aa4",
+      "sha256": "0b209912754fa588bf21133822b8b0dcd1b1a53b36c656f7fe3d6a9fe700b080",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -8
+        ],
+        "radii_px": [
+          98,
+          36
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 9,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_sandstone_arch",
+      "path": "assets/landmark_sandstone_arch.png",
+      "role": "landmark",
+      "size_px": [
+        376,
+        240
+      ],
+      "anchor_px": [
+        66,
+        239
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_sandstone_arch_source.png",
+      "source_sha256": "f374df17702d7149e147e04a8a11a4c1f4c6cd5094803425036580c9a0ef77a4",
+      "sha256": "102359bd8742e61c24e63c9c76ab1d52219b8c9dba8106c8b7b6426741a8b42d",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "two_support_ellipses",
+        "centers_from_anchor_px": [
+          [
+            -120,
+            -4
+          ],
+          [
+            128,
+            -4
+          ]
+        ],
+        "radii_px": [
+          [
+            68,
+            20
+          ],
+          [
+            49,
+            16
+          ]
+        ],
+        "opening": "visual only; no walk-through promise; placement requires both feet supported"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 7,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "landmark_petrified_tree",
+      "path": "assets/landmark_petrified_tree.png",
+      "role": "landmark",
+      "size_px": [
+        146,
+        280
+      ],
+      "anchor_px": [
+        63,
+        279
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/landmark_petrified_tree_source.png",
+      "source_sha256": "cdb0ca49559a149b89485b0a48f83da947320cda2c4c0115115469ad87b2d2de",
+      "sha256": "c793b88606486dcb65193e76d46b8e4429d0e7ee4dccc355f62d67fb758bc3df",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -7
+        ],
+        "radii_px": [
+          44,
+          16
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": true,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "stone_cairns",
+      "path": "assets/stone_cairns.png",
+      "role": "accent",
+      "size_px": [
+        70,
+        72
+      ],
+      "anchor_px": [
+        31,
+        71
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/stone_cairns_source.png",
+      "source_sha256": "816a4bcd50254983675d88cf3d312250abce0a593f4a5901d4d0583f3439c99f",
+      "sha256": "6c90411d07d3a8166b0e3ff0a9b31eb4006a3fdbaa92b60aa9911dd2e020360f",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          21,
+          8
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 1,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/stone_cairns_emission.png"
+    },
+    {
+      "id": "dune_flower",
+      "path": "assets/dune_flower.png",
+      "role": "accent",
+      "size_px": [
+        23,
+        32
+      ],
+      "anchor_px": [
+        10,
+        31
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/dune_flower_source.png",
+      "source_sha256": "149b8ce5d2df20ac6526f57de6f98c5469fc4e5b5b79bbeeafca0c5efbe879bf",
+      "sha256": "1a35ab3a1ff19d588c3f2ba76e1d98c025a6d1d7b5e380f09a30012aab1d1583",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          7,
+          3
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": "emission/dune_flower_emission.png"
+    },
+    {
+      "id": "sandstone_boulders",
+      "path": "assets/sandstone_boulders.png",
+      "role": "structure",
+      "size_px": [
+        135,
+        88
+      ],
+      "anchor_px": [
+        64,
+        87
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/sandstone_boulders_source.png",
+      "source_sha256": "e24e2131193d6fa303fcde28a3002dc867532f77f85d7dd94386368aa24d47cf",
+      "sha256": "fcef45e4b6714a182564695176bbe2790ff2ec593b87b13b4b7493a3523d43ed",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          40,
+          15
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 1,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "dry_brush",
+      "path": "assets/dry_brush.png",
+      "role": "ground",
+      "size_px": [
+        51,
+        48
+      ],
+      "anchor_px": [
+        19,
+        47
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/dry_brush_source.png",
+      "source_sha256": "2f5de7cceaaead1e392f6d356ca050218c1cd67e48c372ba7925648119edd7db",
+      "sha256": "433a5924a039660c37a0e0ab6194c52b1d9395f888454425d1c9dca28d03ed1c",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          15,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 3,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "sunbaked_grass",
+      "path": "assets/sunbaked_grass.png",
+      "role": "ground",
+      "size_px": [
+        34,
+        32
+      ],
+      "anchor_px": [
+        17,
+        31
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/sunbaked_grass_source.png",
+      "source_sha256": "2e662f6a58fffd92e3201656b325c28f0d11db71da2ec740f82ec0e29ba4cc99",
+      "sha256": "24cdde8228ca08abb72fb9c6c7769a22a6fee724925734fc19074803739ebcf0",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          10,
+          4
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "desert_dead_tree",
+      "path": "assets/desert_dead_tree.png",
+      "role": "structure",
+      "size_px": [
+        98,
+        144
+      ],
+      "anchor_px": [
+        41,
+        143
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/desert_dead_tree_source.png",
+      "source_sha256": "a42060f6a19dc11796f246e7df1dc43f2654a0e971aaf08dca3d33c7d7a287ca",
+      "sha256": "1b119f1b90259033feac46b2f727556347efee383f6082080272228cb00e8b20",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -4
+        ],
+        "radii_px": [
+          29,
+          11
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 4,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    },
+    {
+      "id": "barrel_cactus",
+      "path": "assets/barrel_cactus.png",
+      "role": "structure",
+      "size_px": [
+        55,
+        56
+      ],
+      "anchor_px": [
+        24,
+        55
+      ],
+      "baseline": "last occupied image row; no transparent padding below",
+      "source_file": "art/barrel_cactus_source.png",
+      "source_sha256": "c02488ae24a775e8ac362ece5dd93afb179d2cf95549fdc6805845255a5bec41",
+      "sha256": "d83c2a68b8a76ddf2a57be135385cff9bdeeabbe1b4d953521805f1e36b59d4b",
+      "palette": [
+        "#11121F",
+        "#29283E",
+        "#515169",
+        "#858099",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "native_scale": 1,
+      "allow_random_scaling": false,
+      "footprint": {
+        "type": "ellipse",
+        "center_from_anchor_px": [
+          0,
+          -2
+        ],
+        "radii_px": [
+          16,
+          6
+        ],
+        "meaning": "proposed decorative support reservation, not automatic navigation collision"
+      },
+      "alpha_encoding": "binary 0/255, straight RGBA",
+      "filter": "nearest",
+      "removed_isolated_pixels": 0,
+      "landmark": false,
+      "bottom_padding_px": 0,
+      "navigation_collision": "unchanged; decorative reservation only",
+      "emission_mask": null
+    }
+  ],
+  "notes": [
+    "16 individual albedo PNGs; no runtime atlas/sheet supplied",
+    "Native logical world art pixels; calibrate global art unit once",
+    "No bottom padding; image dimensions need not be multiples of 16"
+  ]
+}

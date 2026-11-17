@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "catalog": "artifact_catalog.json",
+  "artifact_png_count": 512,
+  "row_size_dp": 40,
+  "detail_size_dp": 48,
+  "encoding": "straight-alpha sRGB",
+  "ui": [
+    {
+      "id": "button_light_ivory",
+      "path": "assets/ui/button_light_ivory.png",
+      "size_px": [
+        272,
+        72
+      ],
+      "slice_px_trbl": [
+        16,
+        18,
+        16,
+        18
+      ],
+      "border_dp": 10
+    },
+    {
+      "id": "button_stone",
+      "path": "assets/ui/button_stone.png",
+      "size_px": [
+        272,
+        72
+      ],
+      "slice_px_trbl": [
+        16,
+        18,
+        16,
+        18
+      ],
+      "border_dp": 10
+    },
+    {
+      "id": "frame_light",
+      "path": "assets/ui/frame_light.png",
+      "size_px": [
+        344,
+        200
+      ],
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "border_dp": 8
+    },
+    {
+      "id": "key_items",
+      "path": "assets/ui/key_items.png",
+      "size_px": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "panel_recess",
+      "path": "assets/ui/panel_recess.png",
+      "size_px": [
+        344,
+        200
+      ],
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "border_dp": 8
+    },
+    {
+      "id": "selection_inlay",
+      "path": "assets/ui/selection_inlay.png",
+      "size_px": [
+        6,
+        24
+      ]
+    }
+  ]
+}

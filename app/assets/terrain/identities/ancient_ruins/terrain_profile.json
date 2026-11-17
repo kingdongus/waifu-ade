@@ -1,0 +1,62 @@
+{
+  "id": "ancient_ruins_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A broken archaeological terrace where buried geometry interrupts soil and encroaching vegetation.",
+  "shape": "offset rectilinear terrace fragments softened by erosion, with one missing corner and a broad soil connection",
+  "underside": "weathered limestone foundation courses broken into unequal masses with roots in seams",
+  "palette_targets": [
+    "#242832",
+    "#4D5352",
+    "#7B8174",
+    "#ACAB92",
+    "#5B654B",
+    "#374B43",
+    "#6E5D4D",
+    "#88A395"
+  ],
+  "feature_sequence": [
+    "Lay down a persistent rotated coarse terrace grid, then remove contiguous block groups; do not make a checkerboard.",
+    "Union terrace fragments with broad soil connections around the core; use erosion distance to soften outer grid boundaries.",
+    "Assign buried soil, exposed slabs and rubble from burial depth and block-break masks. Plants follow cracks and accumulated soil."
+  ],
+  "navigation_policy": "Existing columns, arches and altar props are scenery, not new functional buildings. Keep surface terraces planar for gameplay; implied steps are shallow shading, not unimplemented vertical navigation.",
+  "growth_policy": "Reveal peripheral terrace fragments via rooted soil connections; never slide the grid or rerandomize missing blocks.",
+  "tuning_probes": {
+    "terrace_orientation_count": 1,
+    "large_exposed_slab_groups": [
+      3,
+      5
+    ],
+    "soil_connector_min_width": "2 * max_actor_radius + 8"
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

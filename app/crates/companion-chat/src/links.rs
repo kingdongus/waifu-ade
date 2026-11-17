@@ -1,0 +1,241 @@
+//! Links a person can open: where a chat link points, and URLs in a terminal's text.
+//!
+//! The chat's rich text keeps a link's words but not its target (src/rich.ts: a markdown link becomes
+//! its text, a bare URL itself), so the target is found again in the message as written. The terminal
+//! finds bare URLs in a logical line (soft-wrapped rows joined); OSC 8 links come from the emulator.
+
+use fancy_regex::Regex;
+use std::sync::LazyLock;
+
+/// rich.ts's bare URL, so the chat and the parser agree on where one ends.
+static BARE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"https?://[^\s)<>]+[^\s)<>.,;:!?'"]"#).unwrap());
+/// `[text](target "title")`; images (`![…](…)`) are left out by the caller.
+static MARKDOWN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"(!?)\[([^\]]+)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)"#).unwrap());
+
+/// Web pages and mail. (Local files go through `resolve`, which checks them.)
+pub fn openable(url: &str) -> bool {
+    let lower = url.trim().to_ascii_lowercase();
+    (lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:")) && !url.chars().any(char::is_whitespace)
+}
+
+/// Kinds of file that run something when opened: never opened from a link.
+const RUNS: [&str; 16] = [
+    "app",
+    "command",
+    "sh",
+    "zsh",
+    "bash",
+    "tool",
+    "terminal",
+    "scpt",
+    "applescript",
+    "workflow",
+    "pkg",
+    "mpkg",
+    "jar",
+    "action",
+    "py",
+    "rb",
+];
+
+/// What the system is asked to open for a link target, or nothing: a web or mail link as it is; an
+/// absolute path (or `file://` URL) to something that exists and does not run when opened, as a
+/// `file://` URL (a `#fragment` kept); anything else (relative paths, `javascript:`) not at all.
+pub fn resolve(target: &str) -> Option<String> {
+    let target = target.trim();
+    if openable(target) {
+        return Some(target.to_string());
+    }
+    // `file://host/path` (`ls --hyperlink` names the machine) and `file:///path`; the terminals here are
+    // this Mac's, so the path is looked up here, and only opened if it exists.
+    let path = match target.strip_prefix("file://") {
+        Some(rest) => &rest[rest.find('/')?..],
+        None => target,
+    };
+    if !path.starts_with('/') {
+        return None;
+    }
+    let (path, fragment) = match path.split_once('#') {
+        Some((p, f)) => (p, Some(f)),
+        None => (path, None),
+    };
+    let decoded = percent_decode(path)?;
+    let path = decoded.as_str();
+    let meta = std::fs::metadata(path).ok()?;
+    let ext = std::path::Path::new(path).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    if RUNS.contains(&ext.as_str()) {
+        return None;
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if meta.is_file() && meta.permissions().mode() & 0o111 != 0 {
+            return None;
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = meta;
+    let mut url = String::from("file://");
+    for b in path.bytes() {
+        if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) {
+            url.push(b as char);
+        } else {
+            url.push_str(&format!("%{b:02X}"));
+        }
+    }
+    if let Some(f) = fragment {
+        url.push('#');
+        url.push_str(f);
+    }
+    Some(url)
+}
+
+/// `%XX` escapes decoded (a URL's path); `None` when they do not make UTF-8.
+fn percent_decode(s: &str) -> Option<String> {
+    let b = s.as_bytes();
+    let mut out = Vec::with_capacity(b.len());
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'%'
+            && let Some(v) = s.get(i + 1..i + 3).and_then(|h| u8::from_str_radix(h, 16).ok())
+        {
+            out.push(v);
+            i += 3;
+            continue;
+        }
+        out.push(b[i]);
+        i += 1;
+    }
+    String::from_utf8(out).ok()
+}
+
+/// Byte ranges of the bare URLs in `text`.
+pub fn bare_urls(text: &str) -> Vec<(usize, usize)> {
+    BARE.find_iter(text).filter_map(Result::ok).map(|m| (m.start(), m.end())).collect()
+}
+
+/// Where a chat link with the words `shown` points, given the message as the agent wrote it (a target
+/// for `resolve`). A markdown link with those words wins, then one whose words contain them (inline
+/// code splits a link's words into pieces); then the bare URL containing them (a long URL is split
+/// across lines, each piece its own segment); then the words themselves when they are a URL.
+pub fn link_target(shown: &str, raw: &str) -> Option<String> {
+    let shown = shown.trim();
+    if shown.is_empty() {
+        return None;
+    }
+    let links: Vec<(String, String)> = MARKDOWN
+        .captures_iter(raw)
+        .filter_map(Result::ok)
+        .filter(|c| c.get(1).is_none_or(|m| m.as_str().is_empty()))
+        .filter_map(|c| Some((c.get(2)?.as_str().trim().to_string(), c.get(3)?.as_str().to_string())))
+        .collect();
+    // Only links that can open count, so one that cannot does not hide another with the same words.
+    let links: Vec<(String, String)> = links.into_iter().filter(|(_, t)| resolve(t).is_some()).collect();
+    let words = |w: &str| w.replace('`', "");
+    if let Some((_, target)) = links.iter().find(|(w, _)| words(w) == shown) {
+        return Some(target.clone());
+    }
+    // Bare URLs as the parser finds them: in the text outside markdown links.
+    let plain = MARKDOWN.replace_all(raw, " ");
+    if let Some(url) = bare_urls(&plain).into_iter().map(|(a, b)| &plain[a..b]).find(|u| u.contains(shown)) {
+        return Some(url.to_string());
+    }
+    // A piece of a link's words (split by inline code): last, and only for pieces long enough to tell.
+    if shown.chars().count() >= 3
+        && let Some((_, target)) = links.iter().find(|(w, _)| words(w).contains(shown))
+    {
+        return Some(target.clone());
+    }
+    openable(shown).then(|| shown.to_string())
+}
+
+/// The URL covering cell `at` of a logical terminal line (`cells`: one string per cell, wide characters'
+/// spacers as their own cells), and the cells it covers.
+pub fn url_at(cells: &[String], at: usize) -> Option<(String, std::ops::Range<usize>)> {
+    let mut text = String::new();
+    let mut starts = Vec::with_capacity(cells.len() + 1);
+    for c in cells {
+        starts.push(text.len());
+        text.push_str(c);
+    }
+    starts.push(text.len());
+    let cell_of = |byte: usize| starts.partition_point(|&s| s <= byte).saturating_sub(1);
+    bare_urls(&text).into_iter().find_map(|(a, b)| {
+        let (first, last) = (cell_of(a), cell_of(b - 1));
+        (first..=last).contains(&at).then(|| (text[a..b].to_string(), first..last + 1))
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cells(s: &str) -> Vec<String> {
+        s.chars().map(String::from).collect()
+    }
+
+    #[test]
+    fn markdown_links_point_where_they_were_written() {
+        let raw = "See [the docs](https://example.com/docs \"Docs\") and ![a picture](https://img.example/x.png).";
+        assert_eq!(link_target("the docs", raw).as_deref(), Some("https://example.com/docs"));
+        assert_eq!(link_target("a picture", raw), None, "images are not links");
+        // Inline code splits a link's words; each piece finds the link.
+        let split = "GitHub [retired `macos-14`](https://github.blog/changelog/x) runners";
+        assert_eq!(link_target("retired ", split).as_deref(), Some("https://github.blog/changelog/x"));
+        assert_eq!(link_target("macos-14", split).as_deref(), Some("https://github.blog/changelog/x"));
+    }
+
+    #[test]
+    fn local_files_open_as_file_urls_unless_they_run() {
+        let dir = std::env::temp_dir().join(format!("links-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let report = dir.join("triage report.html");
+        std::fs::write(&report, "<p>").unwrap();
+        let script = dir.join("go.command");
+        std::fs::write(&script, "echo").unwrap();
+        let p = report.to_string_lossy().to_string();
+        assert_eq!(resolve(&format!("{p}#top")), Some(format!("file://{}#top", p.replace(' ', "%20"))));
+        assert_eq!(resolve(&format!("file://{p}")).map(|u| u.starts_with("file://")), Some(true));
+        // `ls --hyperlink`: a host before the path, and escapes in it.
+        let escaped = format!("file://my-mac.local{}", p.replace(' ', "%20"));
+        assert_eq!(resolve(&escaped), resolve(&p));
+        assert_eq!(resolve(&script.to_string_lossy()), None, "scripts never open");
+        assert_eq!(resolve(&dir.join("missing.html").to_string_lossy()), None);
+        assert_eq!(resolve("relative/file.md"), None);
+        assert_eq!(resolve("https://example.com").as_deref(), Some("https://example.com"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_bare_url_split_across_lines_opens_whole() {
+        let raw = "Open https://github.com/kingdongus/herdr-companions/pull/12, then reply.";
+        let whole = Some("https://github.com/kingdongus/herdr-companions/pull/12".to_string());
+        assert_eq!(link_target("https://github.com/kingdongus/", raw), whole);
+        assert_eq!(link_target("herdr-companions/pull/12", raw), whole);
+        assert_eq!(link_target("https://example.org/a", "no raw text here"), Some("https://example.org/a".into()));
+    }
+
+    #[test]
+    fn only_web_and_mail_links_open() {
+        assert!(openable("https://example.com") && openable("HTTP://x.y") && openable("mailto:a@b.c"));
+        assert!(!openable("javascript:alert(1)") && !openable("file:///etc/passwd") && !openable("./README.md"));
+        assert_eq!(link_target("readme", "[readme](./README.md)").and_then(|t| resolve(&t)), None);
+        // A link that cannot open does not hide a URL with the same words; a short piece matches no link.
+        assert_eq!(link_target("https://x.io/a", "[https://x.io/a](./a.md) or https://x.io/a").as_deref(), Some("https://x.io/a"));
+        assert_eq!(link_target("a", "[a b](https://one.io) [c](https://two.io)"), None);
+    }
+
+    #[test]
+    fn terminal_urls_are_found_by_cell_and_stop_like_the_chat() {
+        let line = cells("see https://example.com/a?b=1. next");
+        let (url, span) = url_at(&line, 10).expect("a URL under cell 10");
+        assert_eq!(url, "https://example.com/a?b=1");
+        assert_eq!(span, 4..29);
+        assert!(url_at(&line, 2).is_none());
+        assert!(url_at(&line, 29).is_none(), "the full stop is not part of it");
+        // A wide character's spacer is its own (empty) cell and does not shift the columns.
+        let mut wide = vec!["日".to_string(), String::new()];
+        wide.extend(cells(" http://a.io"));
+        assert_eq!(url_at(&wide, 5).map(|(_, s)| s), Some(3..14));
+    }
+}

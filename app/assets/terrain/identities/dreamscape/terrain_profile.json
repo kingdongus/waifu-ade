@@ -1,0 +1,62 @@
+{
+  "id": "dreamscape_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A solid moonstone ribbon suspended in quiet cloud terraces, with impossible details confined to scenery.",
+  "shape": "bent crescent-like ribbon with unequal broad pads and one open-sided recess; no closed donut",
+  "underside": "unequal layered moonstone ledges fading into small detached decorative cloud wisps below, not supporting gameplay",
+  "palette_targets": [
+    "#27283F",
+    "#53536F",
+    "#807D9D",
+    "#A8A4BB",
+    "#D2C9CE",
+    "#AD8BB0",
+    "#718D9D",
+    "#C6B9A2"
+  ],
+  "feature_sequence": [
+    "Use a persistent curved medial spine with unequal broad pads; keep its concavity open to the exterior rather than making a ring.",
+    "Assign solid moonstone to the spine and cloud silt to peripheral pads; reserve broad worker zones before ornamental edge breakups.",
+    "Use sparse fixed mirror-dust patches and rose mineral seams. Decorative orbiting fragments never count as navigable support."
+  ],
+  "navigation_policy": "Solid visible support must stay stable and opaque enough to read. No floating worker platforms, gravity changes, moving bridges or new teleport mechanics. Cloud wisps are cosmetic only.",
+  "growth_policy": "Extend the fixed ribbon at connected ends and reveal peripheral pads; never rotate the whole island or slide actors along a moving curve.",
+  "tuning_probes": {
+    "medial_spine_count": 1,
+    "connected_pad_count": [
+      3,
+      5
+    ],
+    "navigable_orbiting_fragments": false
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

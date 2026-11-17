@@ -1,0 +1,345 @@
+{
+  "baseline_commit": "7940d11",
+  "date": "2026-11-12",
+  "platform": "macOS Metal, 2x display scale",
+  "seconds_per_workload": 15,
+  "stress_settings": {
+    "logical_window": [
+      1600,
+      1000
+    ],
+    "lightmap_resolution_percent": 50,
+    "light_budget": 128,
+    "particle_density_percent": 400,
+    "stationary_companions": 48,
+    "panning_companions": 36
+  },
+  "production": {
+    "before": {
+      "chat-1000": {
+        "real": 15.53,
+        "user": 1.08,
+        "sys": 0.35,
+        "cpu_seconds": 1.43,
+        "peak_rss_mb": 250.3,
+        "lights": 9,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 157,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 1.081
+      },
+      "hub-crowded": {
+        "real": 15.52,
+        "user": 2.59,
+        "sys": 0.59,
+        "cpu_seconds": 3.18,
+        "peak_rss_mb": 246.9,
+        "lights": 1,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 991,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.387
+      },
+      "hub-pan": {
+        "real": 15.49,
+        "user": 2.57,
+        "sys": 0.58,
+        "cpu_seconds": 3.15,
+        "peak_rss_mb": 245.6,
+        "lights": 32,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 993,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 1.789
+      },
+      "journal": {
+        "real": 15.55,
+        "user": 3.27,
+        "sys": 0.71,
+        "cpu_seconds": 3.98,
+        "peak_rss_mb": 337.9,
+        "lights": 14,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 972,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 1.401
+      },
+      "hub-effects": {
+        "real": 15.52,
+        "user": 4.51,
+        "sys": 0.54,
+        "cpu_seconds": 5.05,
+        "peak_rss_mb": 297.2,
+        "lights": 118,
+        "particles": 451,
+        "sprites": 295,
+        "field_renders": 953,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 7.214
+      },
+      "hub-effects-pan": {
+        "real": 15.61,
+        "user": 4.46,
+        "sys": 0.6,
+        "cpu_seconds": 5.06,
+        "peak_rss_mb": 304.7,
+        "lights": 54,
+        "particles": 427,
+        "sprites": 160,
+        "field_renders": 961,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 4.378
+      }
+    },
+    "after": {
+      "chat-1000": {
+        "real": 16.46,
+        "user": 1.31,
+        "sys": 0.41,
+        "cpu_seconds": 1.72,
+        "peak_rss_mb": 250.5,
+        "lights": 9,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 162,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.47
+      },
+      "hub-crowded": {
+        "real": 15.47,
+        "user": 2.81,
+        "sys": 0.63,
+        "cpu_seconds": 3.44,
+        "peak_rss_mb": 246.9,
+        "lights": 1,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 1034,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.366
+      },
+      "hub-pan": {
+        "real": 15.48,
+        "user": 3.01,
+        "sys": 0.63,
+        "cpu_seconds": 3.64,
+        "peak_rss_mb": 244.1,
+        "lights": 32,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 1036,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.505
+      },
+      "journal": {
+        "real": 15.6,
+        "user": 3.54,
+        "sys": 0.7,
+        "cpu_seconds": 4.24,
+        "peak_rss_mb": 333.0,
+        "lights": 14,
+        "particles": 0,
+        "sprites": 0,
+        "field_renders": 1037,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.53
+      },
+      "hub-effects": {
+        "real": 15.55,
+        "user": 4.31,
+        "sys": 0.52,
+        "cpu_seconds": 4.83,
+        "peak_rss_mb": 300.5,
+        "lights": 118,
+        "particles": 455,
+        "sprites": 293,
+        "field_renders": 897,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.983
+      },
+      "hub-effects-pan": {
+        "real": 15.54,
+        "user": 3.91,
+        "sys": 0.54,
+        "cpu_seconds": 4.45,
+        "peak_rss_mb": 308.0,
+        "lights": 54,
+        "particles": 424,
+        "sprites": 169,
+        "field_renders": 615,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.505
+      }
+    }
+  },
+  "profiled": {
+    "before": {
+      "hub-effects": {
+        "real": 17.1,
+        "user": 4.51,
+        "sys": 0.55,
+        "cpu_seconds": 5.06,
+        "peak_rss_mb": 305.3,
+        "lights": 118,
+        "particles": 447,
+        "sprites": 295,
+        "field_renders": 947,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 6.146,
+        "draw": {
+          "samples": 947,
+          "p50_ms": 3.756,
+          "p95_ms": 4.575,
+          "p99_ms": 7.913
+        },
+        "present_interval": {
+          "samples": 4,
+          "p50_ms": 5.083,
+          "p95_ms": 46.793,
+          "p99_ms": 46.793
+        },
+        "dirty_to_present": {
+          "samples": 829,
+          "p50_ms": 12.026,
+          "p95_ms": 18.203,
+          "p99_ms": 24.592
+        }
+      },
+      "hub-effects-pan": {
+        "real": 15.84,
+        "user": 4.16,
+        "sys": 0.59,
+        "cpu_seconds": 4.75,
+        "peak_rss_mb": 312.1,
+        "lights": 54,
+        "particles": 423,
+        "sprites": 170,
+        "field_renders": 964,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 4.592,
+        "draw": {
+          "samples": 964,
+          "p50_ms": 3.248,
+          "p95_ms": 4.272,
+          "p99_ms": 7.893
+        },
+        "present_interval": {
+          "samples": 19,
+          "p50_ms": 16.212,
+          "p95_ms": 27.525,
+          "p99_ms": 27.525
+        },
+        "dirty_to_present": {
+          "samples": 842,
+          "p50_ms": 11.321,
+          "p95_ms": 16.679,
+          "p99_ms": 20.824
+        }
+      }
+    },
+    "after": {
+      "hub-effects": {
+        "real": 15.51,
+        "user": 4.34,
+        "sys": 0.48,
+        "cpu_seconds": 4.82,
+        "peak_rss_mb": 304.3,
+        "lights": 118,
+        "particles": 452,
+        "sprites": 293,
+        "field_renders": 1024,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 1.211,
+        "draw": {
+          "samples": 1024,
+          "p50_ms": 3.416,
+          "p95_ms": 3.879,
+          "p99_ms": 4.743
+        },
+        "present_interval": {
+          "samples": 882,
+          "p50_ms": 16.687,
+          "p95_ms": 17.334,
+          "p99_ms": 23.888
+        },
+        "dirty_to_present": {
+          "samples": 882,
+          "p50_ms": 3.613,
+          "p95_ms": 4.102,
+          "p99_ms": 6.111
+        }
+      },
+      "hub-effects-pan": {
+        "real": 15.85,
+        "user": 4.02,
+        "sys": 0.53,
+        "cpu_seconds": 4.55,
+        "peak_rss_mb": 313.8,
+        "lights": 54,
+        "particles": 423,
+        "sprites": 173,
+        "field_renders": 1020,
+        "world_preparations": 3,
+        "light_allocs": 1,
+        "light_reused": 0,
+        "lighting_gpu_mean_ms": 0.712,
+        "draw": {
+          "samples": 1020,
+          "p50_ms": 3.009,
+          "p95_ms": 4.039,
+          "p99_ms": 7.721
+        },
+        "present_interval": {
+          "samples": 878,
+          "p50_ms": 16.671,
+          "p95_ms": 18.76,
+          "p99_ms": 23.773
+        },
+        "dirty_to_present": {
+          "samples": 878,
+          "p50_ms": 3.228,
+          "p95_ms": 4.575,
+          "p99_ms": 15.163
+        }
+      }
+    }
+  },
+  "notes": [
+    "Process CPU and RSS include startup. Separate profiler builds report CPU draw and presentation histograms.",
+    "Before presentation-interval histograms have too few samples: the old timer rarely marks consecutive GPUI frames as animations. Do not infer a before/after FPS comparison.",
+    "Field render counts are construction counts, not presentation FPS. One 36-companion production run had fewer draws; the profiled repeat had 1020 draws and 878 presentation-interval samples.",
+    "CPU totals did not uniformly fall in the lighter workloads. GPU lighting fell without reducing map resolution, light budget or particles."
+  ],
+  "validation": {
+    "metal_reference_cases": 39,
+    "maximum_channel_error_255": 1,
+    "before_after_world_and_toolbar_regions_identical": true,
+    "cached_world_preparations": 3
+  }
+}

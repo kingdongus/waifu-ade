@@ -1,0 +1,677 @@
+[
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "plain text"
+      }
+    ],
+    "kind": "you",
+    "id": "p0-claude",
+    "agent": "claude",
+    "raw": "plain text",
+    "text": "plain text"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "plain text"
+      }
+    ],
+    "kind": "you",
+    "id": "p0-codex",
+    "agent": "codex",
+    "raw": "plain text",
+    "text": "plain text"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "line one\nline two\nthree"
+      }
+    ],
+    "kind": "you",
+    "id": "p1-claude",
+    "agent": "claude",
+    "raw": "line one\nline two\nthree",
+    "text": "line one\nline two\nthree"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "line one\nline two\nthree"
+      }
+    ],
+    "kind": "you",
+    "id": "p1-codex",
+    "agent": "codex",
+    "raw": "line one\nline two\nthree",
+    "text": "line one\nline two\nthree"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "Hello from Miso"
+      }
+    ],
+    "kind": "you",
+    "id": "p2-claude",
+    "agent": "claude",
+    "raw": "Hello from Miso",
+    "text": "Hello from Miso",
+    "sender": {
+      "terminal": "t1h"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "Hello from Miso"
+      }
+    ],
+    "kind": "you",
+    "id": "p2-codex",
+    "agent": "codex",
+    "raw": "Hello from Miso",
+    "text": "Hello from Miso",
+    "sender": {
+      "terminal": "t1h"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "remote"
+      }
+    ],
+    "kind": "you",
+    "id": "p3-claude",
+    "agent": "claude",
+    "raw": "remote",
+    "text": "remote",
+    "sender": {
+      "terminal": "vps/t7"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "remote"
+      }
+    ],
+    "kind": "you",
+    "id": "p3-codex",
+    "agent": "codex",
+    "raw": "remote",
+    "text": "remote",
+    "sender": {
+      "terminal": "vps/t7"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "nested"
+      }
+    ],
+    "kind": "you",
+    "id": "p4-claude",
+    "agent": "claude",
+    "raw": "nested",
+    "text": "nested",
+    "sender": {
+      "terminal": "t1h"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "nested"
+      }
+    ],
+    "kind": "you",
+    "id": "p4-codex",
+    "agent": "codex",
+    "raw": "nested",
+    "text": "nested",
+    "sender": {
+      "terminal": "t1h"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>"
+      }
+    ],
+    "kind": "you",
+    "id": "p5-claude",
+    "agent": "claude",
+    "raw": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>",
+    "text": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>"
+      }
+    ],
+    "kind": "you",
+    "id": "p5-codex",
+    "agent": "codex",
+    "raw": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>",
+    "text": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<hc from=\"../t1\">bad address</hc>"
+      }
+    ],
+    "kind": "you",
+    "id": "p6-claude",
+    "agent": "claude",
+    "raw": "<hc from=\"../t1\">bad address</hc>",
+    "text": "<hc from=\"../t1\">bad address</hc>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<hc from=\"../t1\">bad address</hc>"
+      }
+    ],
+    "kind": "you",
+    "id": "p6-codex",
+    "agent": "codex",
+    "raw": "<hc from=\"../t1\">bad address</hc>",
+    "text": "<hc from=\"../t1\">bad address</hc>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "hi there"
+      }
+    ],
+    "kind": "you",
+    "id": "p7-claude",
+    "agent": "claude",
+    "raw": "hi there",
+    "text": "hi there",
+    "sender": {
+      "terminal": "sess-1",
+      "source": "sess-1",
+      "name": "Planner"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "hi there"
+      }
+    ],
+    "kind": "you",
+    "id": "p7-codex",
+    "agent": "codex",
+    "raw": "hi there",
+    "text": "hi there",
+    "sender": {
+      "terminal": "sess-1",
+      "source": "sess-1",
+      "name": "Planner"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<cross-session-message from='a' from='b'>dup</cross-session-message>"
+      }
+    ],
+    "kind": "you",
+    "id": "p8-claude",
+    "agent": "claude",
+    "raw": "<cross-session-message from='a' from='b'>dup</cross-session-message>",
+    "text": "<cross-session-message from='a' from='b'>dup</cross-session-message>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<cross-session-message from='a' from='b'>dup</cross-session-message>"
+      }
+    ],
+    "kind": "you",
+    "id": "p8-codex",
+    "agent": "codex",
+    "raw": "<cross-session-message from='a' from='b'>dup</cross-session-message>",
+    "text": "<cross-session-message from='a' from='b'>dup</cross-session-message>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<cross-session-message to=\"x\">no from</cross-session-message>"
+      }
+    ],
+    "kind": "you",
+    "id": "p9-claude",
+    "agent": "claude",
+    "raw": "<cross-session-message to=\"x\">no from</cross-session-message>",
+    "text": "<cross-session-message to=\"x\">no from</cross-session-message>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<cross-session-message to=\"x\">no from</cross-session-message>"
+      }
+    ],
+    "kind": "you",
+    "id": "p9-codex",
+    "agent": "codex",
+    "raw": "<cross-session-message to=\"x\">no from</cross-session-message>",
+    "text": "<cross-session-message to=\"x\">no from</cross-session-message>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "only paste"
+      }
+    ],
+    "kind": "you",
+    "id": "p10-claude",
+    "agent": "claude",
+    "raw": "only paste",
+    "text": "only paste"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "<pasted_content id=\"ab12\">\nonly paste\n</pasted_content>"
+      }
+    ],
+    "kind": "you",
+    "id": "p10-codex",
+    "agent": "codex",
+    "raw": "<pasted_content id=\"ab12\">\nonly paste\n</pasted_content>",
+    "text": "<pasted_content id=\"ab12\">\nonly paste\n</pasted_content>"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "before\npasted\nafter"
+      }
+    ],
+    "kind": "you",
+    "id": "p11-claude",
+    "agent": "claude",
+    "raw": "before\npasted\nafter",
+    "text": "before\npasted\nafter"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "before\n<pasted_content id=\"ab12\">\npasted\n</pasted_content>\nafter"
+      }
+    ],
+    "kind": "you",
+    "id": "p11-codex",
+    "agent": "codex",
+    "raw": "before\n<pasted_content id=\"ab12\">\npasted\n</pasted_content>\nafter",
+    "text": "before\n<pasted_content id=\"ab12\">\npasted\n</pasted_content>\nafter"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">"
+      }
+    ],
+    "kind": "you",
+    "id": "p12-claude",
+    "agent": "claude",
+    "raw": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">",
+    "text": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">"
+      }
+    ],
+    "kind": "you",
+    "id": "p12-codex",
+    "agent": "codex",
+    "raw": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">",
+    "text": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "look"
+      }
+    ],
+    "kind": "you",
+    "id": "p13-claude",
+    "agent": "claude",
+    "raw": "look\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)",
+    "text": "look",
+    "attachments": [
+      {
+        "path": "/s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png",
+        "preview": "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "look"
+      }
+    ],
+    "kind": "you",
+    "id": "p13-codex",
+    "agent": "codex",
+    "raw": "look\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)",
+    "text": "look",
+    "attachments": [
+      {
+        "path": "/s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png",
+        "preview": "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "What does this image show?"
+      }
+    ],
+    "kind": "you",
+    "id": "p14-claude",
+    "agent": "claude",
+    "raw": "What does this image show?\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)\n![Attached image](</s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png>)",
+    "text": "What does this image show?",
+    "attachments": [
+      {
+        "path": "/s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png",
+        "preview": "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png"
+      },
+      {
+        "path": "/s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png",
+        "preview": "attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "What does this image show?"
+      }
+    ],
+    "kind": "you",
+    "id": "p14-codex",
+    "agent": "codex",
+    "raw": "What does this image show?\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)\n![Attached image](</s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png>)",
+    "text": "What does this image show?",
+    "attachments": [
+      {
+        "path": "/s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png",
+        "preview": "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png"
+      },
+      {
+        "path": "/s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png",
+        "preview": "attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png"
+      }
+    ]
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)"
+      }
+    ],
+    "kind": "you",
+    "id": "p15-claude",
+    "agent": "claude",
+    "raw": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)",
+    "text": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)"
+      }
+    ],
+    "kind": "you",
+    "id": "p15-codex",
+    "agent": "codex",
+    "raw": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)",
+    "text": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)"
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "x"
+      }
+    ],
+    "kind": "you",
+    "id": "with-sender",
+    "agent": "claude",
+    "raw": "x",
+    "text": "x",
+    "sender": {
+      "terminal": "t2",
+      "character": "mina"
+    }
+  },
+  {
+    "v": 2,
+    "ts": 1,
+    "terminal": "t1",
+    "character": "miso",
+    "spawn": "s",
+    "parts": [
+      {
+        "t": "say",
+        "s": "a reply"
+      }
+    ],
+    "kind": "say",
+    "id": "say",
+    "agent": "claude",
+    "text": "a reply"
+  }
+]

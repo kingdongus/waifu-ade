@@ -1,0 +1,19 @@
+{
+  "pixelWorldSize": 2,
+  "materials": {
+    "hearth": "Hearth",
+    "desert": "Desert",
+    "crystal_cavern": "Crystal_Cavern",
+    "ancient_ruins": "Ancient_Ruins",
+    "cave": "Cave",
+    "cyberpunk_city": "Cyberpunk_City",
+    "abyssal_seafloor": "Abyssal_Seafloor",
+    "ashen_cathedral": "Ashen_Cathedral",
+    "clockwork_garden": "Clockwork_Garden",
+    "crypt": "Crypt",
+    "dreamscape": "Dreamscape",
+    "flesh_garden": "Flesh_Garden",
+    "poison_swamp": "Poison_Swamp",
+    "volcano": "Volcano"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "bestiary",
+  "version": 1,
+  "name": "Stone skull",
+  "sizesDp": [
+    28,
+    32
+  ],
+  "densities": [
+    1,
+    2
+  ],
+  "defaultSizeDp": 32,
+  "hitTargetDp": 44,
+  "states": {
+    "normal": {
+      "28": {
+        "1": "assets/icons/bestiary_skull_normal_28.png",
+        "2": "assets/icons/bestiary_skull_normal_28@2x.png"
+      },
+      "32": {
+        "1": "assets/icons/bestiary_skull_normal_32.png",
+        "2": "assets/icons/bestiary_skull_normal_32@2x.png"
+      }
+    },
+    "hover": {
+      "28": {
+        "1": "assets/icons/bestiary_skull_hover_28.png",
+        "2": "assets/icons/bestiary_skull_hover_28@2x.png"
+      },
+      "32": {
+        "1": "assets/icons/bestiary_skull_hover_32.png",
+        "2": "assets/icons/bestiary_skull_hover_32@2x.png"
+      }
+    }
+  },
+  "hover": "Same geometry; ivory-gold upper bevel and lighter face. Use hover on keyboard focus plus separate visible focus outline.",
+  "scope": "Bestiary access icon and window header. Existing smaller difficulty skulls remain unchanged."
+}

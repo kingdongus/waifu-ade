@@ -1,0 +1,3 @@
+- cheers replaces biscuit
+- new sprites and portraits for Maurice
+- new sprites and portraits for Gilgamesh

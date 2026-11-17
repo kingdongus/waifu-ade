@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "status": "art and reference implementation; native integration pending",
+  "assets": [
+    {
+      "id": "ground_sigil",
+      "path": "assets/effects/ground_sigil.png",
+      "vector": "assets/effects/ground_sigil.svg",
+      "size_px": [
+        256,
+        128
+      ],
+      "anchor_px": [
+        128,
+        64
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Ground-plane ring; anchor at feet; tint crimson, bright core in separate pass."
+    },
+    {
+      "id": "sigil_core",
+      "path": "assets/effects/sigil_core.png",
+      "vector": "assets/effects/sigil_core.svg",
+      "size_px": [
+        256,
+        128
+      ],
+      "anchor_px": [
+        128.0,
+        64.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Sparse pale ivory accents; same geometry/anchor as ground_sigil."
+    },
+    {
+      "id": "aura_arcs",
+      "path": "assets/effects/aura_arcs.png",
+      "vector": "assets/effects/aura_arcs.svg",
+      "size_px": [
+        128,
+        192
+      ],
+      "anchor_px": [
+        64,
+        182
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Sparse character-side arcs; render behind sprite; bounded opacity, no rotation of character art."
+    },
+    {
+      "id": "particle_shard",
+      "path": "assets/effects/particle_shard.png",
+      "vector": "assets/effects/particle_shard.svg",
+      "size_px": [
+        12,
+        16
+      ],
+      "anchor_px": [
+        6.0,
+        8.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Small angular rising particle; 4\u20138 logical px in preview."
+    },
+    {
+      "id": "particle_ember",
+      "path": "assets/effects/particle_ember.png",
+      "vector": "assets/effects/particle_ember.svg",
+      "size_px": [
+        4,
+        12
+      ],
+      "anchor_px": [
+        2.0,
+        6.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Thin rising ember; source alpha multiplied by lifetime envelope."
+    },
+    {
+      "id": "awake_sigil",
+      "path": "assets/ui/awake_sigil.png",
+      "vector": "assets/ui/awake_sigil.svg",
+      "size_px": [
+        48,
+        48
+      ],
+      "anchor_px": [
+        24.0,
+        24.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Awake plaque icon; same broken-ring/diamond vocabulary as floor sigil."
+    },
+    {
+      "id": "awake_seam",
+      "path": "assets/ui/awake_seam.png",
+      "vector": "assets/ui/awake_seam.svg",
+      "size_px": [
+        344,
+        200
+      ],
+      "anchor_px": [
+        172.0,
+        100.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Crimson overlay; use same nine-slice as awake_panel (16px source insets, 8dp destination border)."
+    },
+    {
+      "id": "lightning_01",
+      "path": "assets/effects/lightning_01.png",
+      "vector": "assets/effects/lightning_01.svg",
+      "size_px": [
+        512,
+        256
+      ],
+      "anchor_px": [
+        256.0,
+        128.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Distant void layer only; tint crimson with sparse pale core; smooth 1.2s envelope, max one event per 6s."
+    },
+    {
+      "id": "lightning_02",
+      "path": "assets/effects/lightning_02.png",
+      "vector": "assets/effects/lightning_02.svg",
+      "size_px": [
+        512,
+        256
+      ],
+      "anchor_px": [
+        256.0,
+        128.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Distant void layer only; tint crimson with sparse pale core; smooth 1.2s envelope, max one event per 6s."
+    },
+    {
+      "id": "lightning_03",
+      "path": "assets/effects/lightning_03.png",
+      "vector": "assets/effects/lightning_03.svg",
+      "size_px": [
+        512,
+        256
+      ],
+      "anchor_px": [
+        256.0,
+        128.0
+      ],
+      "encoding": "white RGB with alpha coverage; tint at draw time",
+      "usage": "Distant void layer only; tint crimson with sparse pale core; smooth 1.2s envelope, max one event per 6s."
+    },
+    {
+      "id": "ground_spill",
+      "path": "assets/effects/ground_spill.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "anchor_px": [
+        128,
+        64
+      ],
+      "encoding": "white RGB with alpha coverage; tint crimson",
+      "usage": "Local ground receiver mask required"
+    },
+    {
+      "id": "bottom_glow",
+      "path": "assets/effects/bottom_glow.png",
+      "size_px": [
+        256,
+        128
+      ],
+      "anchor_px": [
+        128,
+        128
+      ],
+      "encoding": "white RGB with alpha coverage; tint crimson",
+      "usage": "Stretch across viewport bottom; height bounded to 18% of viewport; exclude UI text"
+    },
+    {
+      "id": "awake_panel",
+      "path": "assets/ui/awake_panel.png",
+      "size_px": [
+        344,
+        200
+      ],
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 8,
+      "encoding": "sRGB straight alpha",
+      "usage": "Filled nine-slice; live text and icon above it"
+    },
+    {
+      "id": "awake_seam_crimson",
+      "path": "assets/ui/awake_seam_crimson.png",
+      "size_px": [
+        344,
+        200
+      ],
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 8,
+      "encoding": "sRGB straight alpha",
+      "usage": "Pre-tinted seam alternative; do not also draw white seam"
+    }
+  ]
+}

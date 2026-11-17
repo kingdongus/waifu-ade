@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "cave",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/cave_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        23.8,
+        31.4
+      ],
+      "tint": "#76D8EC",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "73323f3325d84c9605bf5e71a93f895fd83b74d0c4afda2de52a188e90a2946a",
+      "mask_sha256": "65e719e0c4121a52b1bda4a77745a2010930cc71bb5c81a54f0c8e436bfbb2bf",
+      "mask_nonzero_pixels": 72,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "11_azure_cave_fungi.png",
+      "albedo": "assets/11_azure_cave_fungi.png",
+      "emission_mask": "assets/11_azure_cave_fungi_emission.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        63
+      ],
+      "light_origin_px": [
+        28.99,
+        28.67
+      ],
+      "tint": "#76D8EC",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "466b9f64090ac9da7b603dd530098947c0287ce9698b8daf726f01683991a692",
+      "mask_sha256": "e984995839014049115e0bf432348b7efcc83a1f807f0fc703f66a92a8ef5249",
+      "mask_nonzero_pixels": 42,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "19_blue_cave_crystals.png",
+      "albedo": "assets/19_blue_cave_crystals.png",
+      "emission_mask": "assets/19_blue_cave_crystals_emission.png",
+      "size": [
+        112,
+        80
+      ],
+      "anchor": [
+        58,
+        79
+      ],
+      "light_origin_px": [
+        64.64,
+        32.0
+      ],
+      "tint": "#819DC1",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "5d180da3a51765615ea4a5c9138fbd0576297eaad6da91b6250a597cdb16aada",
+      "mask_sha256": "ed9107633cee9bd8f3ecb709936c78958852a76c21eb4abcd8bd2ae295deb809",
+      "mask_nonzero_pixels": 22,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

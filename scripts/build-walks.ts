@@ -3,21 +3,18 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROSTER} from '../src/roster/characters.ts';
 import {decodePng,encodePng} from '../src/png.ts';
+import {registerWalks,walkingFrame} from '../src/walks.ts';
 const root=join(import.meta.dirname,'..'),check=process.argv.includes('--check');
 let stale=false;
 const bounds:Record<string,Record<string,number[]>>={};
 for(const c of ROSTER){
  bounds[c.id]={};
  const dir=join(root,'art/walks',c.id),meta=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8')),sheet=decodePng(readFileSync(join(dir,'sheet.png')));
- if(sheet.width!==meta.imageWidth||sheet.height!==meta.imageHeight||meta.framesPerDirection!==4)throw Error(`Invalid atlas: ${c.id}`);
+ const registration=registerWalks(sheet,meta);
+ if(registration.corrected&&!check)console.log(`${c.id}: corrected ${registration.drift.toFixed(1)}px source packing drift`);
  for(const direction of ['down','left','right','up'])for(let frame=0;frame<4;frame++){
   // Common padded canvas; preserve relative sizes (Maurice 16px, cast 32px, Gilgamesh 64px).
-  const size=144,scale=2,side=meta.frameWidth*scale,offset=Math.floor((size-side)/2);
-  const data=new Uint8Array(size*size*4);
-  for(let y=0;y<side;y++)for(let x=0;x<side;x++){
-   const src=((meta.directionRows[direction]*meta.frameHeight+Math.floor(y/scale))*sheet.width+frame*meta.frameWidth+Math.floor(x/scale))*4;
-   data.set(sheet.data.subarray(src,src+4),((y+offset)*size+x+offset)*4);
-  }
+  const {width:size,data}=walkingFrame(sheet,meta,registration,direction,frame);
   let left=size,top=size,right=0,bottom=0;
   for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(data[(y*size+x)*4+3]){left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x+1);bottom=Math.max(bottom,y+1);}
   bounds[c.id][`${direction}-${frame}`]=[left/2,top/2,(right-left)/2,(bottom-top)/2];

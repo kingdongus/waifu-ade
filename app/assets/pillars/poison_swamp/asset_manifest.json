@@ -1,0 +1,159 @@
+{
+  "biome": "poison_swamp",
+  "title": "Mire Vessel",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        41
+      ],
+      "anchor_px": [
+        32,
+        40
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        40
+      ],
+      "foundation_offset_px": [
+        4,
+        23
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        31.67,
+        15.67
+      ],
+      "emission_pixels": 3
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        61
+      ],
+      "anchor_px": [
+        32,
+        60
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        60
+      ],
+      "foundation_offset_px": [
+        4,
+        43
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        30.67,
+        21.67
+      ],
+      "emission_pixels": 3
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        86
+      ],
+      "anchor_px": [
+        32,
+        85
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        32,
+        85
+      ],
+      "foundation_offset_px": [
+        4,
+        68
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        32.6,
+        38.2
+      ],
+      "emission_pixels": 5
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "spore_cap",
+      "path": "assets/particles/spore_cap.png",
+      "size_px": [
+        9,
+        7
+      ],
+      "pivot_px": [
+        4.0,
+        3.0
+      ]
+    },
+    {
+      "id": "reed_fragment",
+      "path": "assets/particles/reed_fragment.png",
+      "size_px": [
+        6,
+        8
+      ],
+      "pivot_px": [
+        2.5,
+        3.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#15201F",
+    "#293C30",
+    "#4B6041",
+    "#849060",
+    "#594638",
+    "#7F6750",
+    "#4E5460",
+    "#AAC09A",
+    "#87D4AA",
+    "#A9BC85",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

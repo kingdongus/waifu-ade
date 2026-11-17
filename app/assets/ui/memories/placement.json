@@ -1,0 +1,42 @@
+{
+  "revision": 4,
+  "coordinateSpace": "768x512 untrimmed source sprite",
+  "attachmentAnchor": [
+    337,
+    112
+  ],
+  "effectBounds": [
+    0,
+    0,
+    768,
+    700
+  ],
+  "hitEllipse": {
+    "cx": 385,
+    "cy": 230,
+    "rx": 180,
+    "ry": 120
+  },
+  "artworkBounds": [
+    194,
+    84,
+    368,
+    356
+  ],
+  "approvedConcept": {
+    "path": "references/approved_concept.png",
+    "size": [
+      1625,
+      968
+    ],
+    "approximateRootmindRect": [
+      280,
+      695,
+      100,
+      100
+    ]
+  },
+  "placement": "Small growth on LEFT underside below tree/arcade. No stone included. Existing cool slate cliff occludes upper roots. Never center.",
+  "scaleRule": "Visible brain width = 5–6% of island visible width; root silhouette <= 7%. Brain occupies approximately 340 of the 768 source units. scale = islandWidth * 0.055 / 340. Entire canvas width is NOT visible brain width.",
+  "nativeTransform": "worldPosition = islandTransform * (attachmentWorld + scale * (spritePoint - attachmentAnchor))"
+}

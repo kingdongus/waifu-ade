@@ -1,0 +1,72 @@
+{
+  "hearth-sanctuary": {
+    "real": 12.59,
+    "user": 2.14,
+    "sys": 0.45,
+    "cpu_seconds": 2.59,
+    "peak_rss_mb": 276.4,
+    "lights": 23,
+    "particles": 0,
+    "sprites": 0,
+    "field_renders": 819,
+    "hearth_renders": 8,
+    "hearth_ground_renders": 8,
+    "world_preparations": 3,
+    "light_allocs": 1,
+    "light_reused": 0,
+    "lighting_gpu_mean_ms": 1.048,
+    "draw": {
+      "samples": 819,
+      "p50_ms": 1.774,
+      "p95_ms": 2.56,
+      "p99_ms": 4.272
+    },
+    "present_interval": {
+      "samples": 703,
+      "p50_ms": 16.679,
+      "p95_ms": 18.383,
+      "p99_ms": 22.168
+    },
+    "dirty_to_present": {
+      "samples": 703,
+      "p50_ms": 1.976,
+      "p95_ms": 2.849,
+      "p99_ms": 4.633
+    }
+  },
+  "hearth-sanctuary-pan": {
+    "real": 12.6,
+    "user": 1.92,
+    "sys": 0.4,
+    "cpu_seconds": 2.32,
+    "peak_rss_mb": 291.5,
+    "lights": 23,
+    "particles": 0,
+    "sprites": 0,
+    "field_renders": 501,
+    "hearth_renders": 40,
+    "hearth_ground_renders": 40,
+    "world_preparations": 3,
+    "light_allocs": 1,
+    "light_reused": 0,
+    "lighting_gpu_mean_ms": 0.745,
+    "draw": {
+      "samples": 501,
+      "p50_ms": 2.251,
+      "p95_ms": 5.951,
+      "p99_ms": 9.322
+    },
+    "present_interval": {
+      "samples": 74,
+      "p50_ms": 16.622,
+      "p95_ms": 53.903,
+      "p99_ms": 151.126
+    },
+    "dirty_to_present": {
+      "samples": 384,
+      "p50_ms": 2.548,
+      "p95_ms": 9.29,
+      "p99_ms": 32.834
+    }
+  }
+}

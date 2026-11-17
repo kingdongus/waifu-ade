@@ -16,6 +16,8 @@ export interface LaunchContext {
 
 export interface Launch {
   argv: string[];
+  /** An exec wrapper around the resolved harness executable. */
+  prefix?: string[];
   /** A generated file the launch depends on (removed with the spawn). */
   settingsFile?: string;
 }
@@ -26,6 +28,9 @@ export interface Said { id: string; turn?: string; text: string; face: Face; ts?
 
 /** What a hook invocation told us. Every field is optional. */
 export interface TapResult {
+  /** Authoritative turn lifecycle, separate from the UI's inferred status. */
+  episode?: import("../episodes.ts").EpisodeSignal;
+  sessionId?: string;
   status?: AgentStatus;
   activity?: import("../activity.ts").ToolActivity[];
   /** A prompt started a turn. A `sender` marks one the user did not type (a background task waking the agent). */
@@ -52,7 +57,7 @@ export interface TapInput {
 }
 
 export interface Adapter {
-  id: "claude" | "codex";
+  id: "claude" | "codex" | "opencode";
   /** The executable started in the terminal. */
   program: string;
   /** Runs before the terminal starts; returns warnings for the user. Failures must not block the launch. */

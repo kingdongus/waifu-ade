@@ -1,0 +1,133 @@
+{
+  "id": "chat_uber_frame",
+  "trigger": "actor.uberEnabled",
+  "particleCount": 64,
+  "color": "#8e2948",
+  "highlight": "#bd5872",
+  "reducedMotion": "static frame, no particles",
+  "pointerEvents": "none",
+  "pauseWhenHidden": true,
+  "pauseWhenOffscreen": true,
+  "region": "external window decoration only",
+  "emitters": {
+    "left": 24,
+    "right": 24,
+    "bottom": 16
+  },
+  "widthRange": [
+    2.5,
+    6.5
+  ],
+  "aspectRatioRange": [
+    2.4,
+    2.9
+  ],
+  "lifetimeSeconds": [
+    1.6,
+    4.4
+  ],
+  "sideVelocityPxPerSecond": [
+    8,
+    28
+  ],
+  "bottomVelocityPxPerSecond": [
+    2,
+    6
+  ],
+  "restSeconds": [
+    0.15,
+    0.8
+  ],
+  "randomize": "independent parameters on every respawn",
+  "motion": "linear velocity, lifetime and exterior-bound fade",
+  "poolSize": 64,
+  "schemaVersion": 2,
+  "units": {
+    "distance": "CSS pixels at 1x; scale consistently with window UI",
+    "time": "seconds",
+    "angles": "degrees",
+    "opacity": "0\u20131"
+  },
+  "assets": {
+    "frame": "assets/ui/frame_light.png",
+    "particleVector": "assets/effects/wine_drop.svg",
+    "particleRaster": "assets/effects/wine_drop.png",
+    "sampler": "previews/particle_model.js",
+    "referenceController": "previews/uber.js",
+    "referenceStyles": "previews/uber.css"
+  },
+  "peakOpacityRange": [
+    0.5,
+    0.9
+  ],
+  "fade": {
+    "inLifeFraction": 0.12,
+    "outLifeFraction": 0.35,
+    "boundaryDistancePx": 6,
+    "combine": "multiply life envelope by boundary fade and peak opacity"
+  },
+  "frame": {
+    "insetPx": -7,
+    "borderWidthPx": 7,
+    "sourceSlicePx": 16,
+    "repeat": "stretch",
+    "cssFilter": "sepia(.85) saturate(2.5) hue-rotate(298deg) brightness(.75)",
+    "cssBoxShadow": "0 0 0 1px #70263e, 0 0 12px 1px #6a1f374d",
+    "zIndex": 2,
+    "animation": "none; immediate state change"
+  },
+  "placement": {
+    "leftTopPercent": {
+      "start": 3,
+      "step": 3.8,
+      "count": 24
+    },
+    "rightTopPercent": {
+      "start": 4.4,
+      "step": 3.8,
+      "count": 24
+    },
+    "bottomLeftPercent": {
+      "start": 4,
+      "step": 6.1,
+      "count": 16
+    },
+    "sideOffsetPx": -11,
+    "bottomOffsetPx": 4,
+    "clipExpansionPx": {
+      "top": 2,
+      "right": 16,
+      "bottom": 20,
+      "left": 16
+    },
+    "sideMaxTravelFormula": "frameHeight * (1 - positionPercent / 100) + 12 - particleHeight",
+    "bottomMaxTravelFormula": "20 - particleHeight"
+  },
+  "particleRendering": {
+    "zIndex": 3,
+    "blendMode": "normal",
+    "cssFilter": "drop-shadow(0 0 2px #982d4c80)",
+    "rotationDegrees": 0,
+    "horizontalVelocity": 0,
+    "acceleration": 0
+  },
+  "random": {
+    "distribution": "uniform; independent draws for width, aspect ratio, velocity, life, rest and peak",
+    "seed": "fresh unsigned 32-bit session seed from crypto.getRandomValues",
+    "algorithm": "LCG uint32: state = (1664525 * state + 1013904223) mod 2^32; value = state / 2^32",
+    "initialAge": "uniform from 0 to life + rest",
+    "respawn": "sample all parameters again; set age = 0 after age >= life + rest"
+  },
+  "clock": {
+    "maxDeltaSeconds": 0.05,
+    "model": "one requestAnimationFrame clock for the bounded pool",
+    "resume": "keep particle ages; reset timestamp; no catch-up",
+    "off": "hide immediately and pause; retain ages for re-enable"
+  },
+  "integration": {
+    "authoritativeState": "actor.uberEnabled, independent of actor work status",
+    "reducedEffects": "OS reduced motion OR application reduced effects: static frame only",
+    "teardown": "cancel animation frame; disconnect IntersectionObserver and ResizeObserver; remove all event listeners and effect layer",
+    "input": "aria-hidden decoration, pointer-events:none; resize handles and higher windows above effects"
+  }
+}

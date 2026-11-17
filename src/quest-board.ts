@@ -3,7 +3,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { basename, dirname, join } from "node:path";
-import { ROSTER } from "./roster/characters.ts";
+import { findCharacter } from "./roster/characters.ts";
 import { stateDir } from "./paths.ts";
 import { readSpawn } from "./store.ts";
 
@@ -11,6 +11,8 @@ export type QuestEstimate = 1 | 2 | 3 | 4 | 5 | "unknown";
 export type QuestState = "open" | "starting" | "active" | "completed" | "failed";
 export interface SessionRef { terminal: string; spawn: string }
 export interface Attempt {
+  /** A deliberate inn restart: retain the attempt while its terminal is replaced. */
+  restUntil?: number;
   id: string; spawn: string; character: string; worktree: string; name: string;
   ts: number; terminal?: string; gatePid?: number; ready?: boolean; claimed?: boolean; pid?: number;
   /** The sessions above the performer in its lineage when the attempt began, nearest first: they may report it too. */
@@ -89,13 +91,14 @@ export function reserveQuest(id: string, revision: number, character: string): Q
   return editBoard(b => {
     const q = b.quests.find(q => q.id === id && !q.dismissed);
     if (!q || q.revision !== revision || !["open", "failed"].includes(q.state)) throw new Error("Quest changed or already accepted. Refresh the board.");
-    if (!ROSTER.some(c => c.id === character)) throw new Error(`Unknown quest character: ${character}`);
+    const selected = findCharacter(character);
+    if (!selected) throw new Error(`Unknown quest character: ${character}`);
     const spawn = randomBytes(4).toString("hex");
     const slug = q.title.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").slice(0, 48).replace(/^-+|-+$/g, "") || "task";
     const name = `quest-${slug}-${spawn}`;
     // The performer is launched as the poster's child: its supervisors are the poster and those above it.
-    q.attempts.push({ id: randomUUID(), spawn, character, name, ts: Date.now(), worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name), supervisors: lineage(q.parent, b) });
+    q.attempts.push({ id: randomUUID(), spawn, character: selected.id, name, ts: Date.now(), worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name), supervisors: lineage(q.parent, b) });
     q.state = "starting"; q.reason = undefined; changed(q); return q;
   });
 }
@@ -119,8 +122,8 @@ export function updateAttempt(id: string, token: string, fn: (q: Quest, a: Attem
     fn(q, a); changed(q); return true;
   });
 }
-export function failQuest(id: string, token: string, reason: string): boolean {
-  return updateAttempt(id, token, q => { q.state = "failed"; q.reason = reason.slice(0, 2000); });
+export function failQuest(id: string, token: string, reason: string, expected?: SessionRef): boolean {
+  return updateAttempt(id, token, (q, a) => { if ((a.restUntil ?? 0) > Date.now() || (expected && (a.terminal !== expected.terminal || a.spawn !== expected.spawn))) return; q.state = "failed"; q.reason = reason.slice(0, 2000); });
 }
 const same = (a: SessionRef, b: SessionRef) => a.terminal === b.terminal && a.spawn === b.spawn;
 /**

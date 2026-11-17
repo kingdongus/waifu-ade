@@ -1,0 +1,54 @@
+{
+  "biome": "desert",
+  "revised": [
+    "flowering_saguaro_young",
+    "flowering_saguaro_developing",
+    "flowering_saguaro_mature",
+    "silver_agave_mature",
+    "dune_flower",
+    "desert_dead_tree"
+  ],
+  "retained": [
+    {
+      "id": "silver_agave_young",
+      "reason": "Already covered by the prior desert flora pass"
+    },
+    {
+      "id": "silver_agave_developing",
+      "reason": "Already covered by the prior desert flora pass"
+    },
+    {
+      "id": "landmark_wind_hoodoo",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_sandstone_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_petrified_tree",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "stone_cairns",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "sandstone_boulders",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "dry_brush",
+      "reason": "Already covered by the prior desert flora pass"
+    },
+    {
+      "id": "sunbaked_grass",
+      "reason": "Already covered by the prior desert flora pass"
+    },
+    {
+      "id": "barrel_cactus",
+      "reason": "Already covered by the prior desert flora pass"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

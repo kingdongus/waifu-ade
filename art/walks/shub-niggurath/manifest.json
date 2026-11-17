@@ -1,0 +1,31 @@
+{
+  "id": "shub-niggurath",
+  "source": "characters_batch_4/cosmic_six/shub_niggurath/walking/walk_4x4_128.png",
+  "atlas": "sheet.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "imageWidth": 512,
+  "imageHeight": 512,
+  "columns": 4,
+  "rows": 4,
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 180,
+  "filtering": "nearest-neighbor",
+  "anchor": {
+    "x": 64,
+    "y": 124
+  },
+  "registration": "authored"
+}

@@ -1,0 +1,14 @@
+{
+  "terminal": "t1",
+  "character": "miso",
+  "agent": "claude",
+  "spawn": "s-miso",
+  "space": "sp1",
+  "tab": "tab1",
+  "modPane": "p1",
+  "cwd": "/w/proj",
+  "worktree": "/w/.proj-companions/miso-1",
+  "branch": "companion/miso-1",
+  "ts": 1794000000000,
+  "settingsFile": "/state/settings/s-miso.json"
+}

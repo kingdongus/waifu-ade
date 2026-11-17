@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_ashen_dead_tree.png",
+      "new_asset_id": "scorched_branches",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_magma_needle_spires.png",
+      "new_asset_id": "crust_column",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_charred_ember_tree.png",
+      "new_asset_id": "scorched_branches",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_scorched_branches.png",
+      "new_asset_id": "scorched_branches",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "05_ember_flower_cluster.png",
+      "new_asset_id": "ember_flower_cluster_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_crimson_lava_brush.png",
+      "new_asset_id": "crimson_lava_brush_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_flame_colored_herbs.png",
+      "new_asset_id": "ash_grasses",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_orange_lava_reeds.png",
+      "new_asset_id": "ash_stalks",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_cracked_magma_rock.png",
+      "new_asset_id": "cracked_magma_rock",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_burning_shrub.png",
+      "new_asset_id": "crimson_lava_brush_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_red_ash_stalks.png",
+      "new_asset_id": "ash_stalks",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_molten_boulder.png",
+      "new_asset_id": "cracked_magma_rock",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_lava_crust_column.png",
+      "new_asset_id": "crust_column",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_black_magma_boulder.png",
+      "new_asset_id": "cracked_magma_rock",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_lava_slab.png",
+      "new_asset_id": "obsidian_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_obsidian_rubble.png",
+      "new_asset_id": "obsidian_rubble",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_flame_crystals.png",
+      "new_asset_id": "crust_column",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_ember_bloom.png",
+      "new_asset_id": "ember_bloom",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_molten_mushroom.png",
+      "new_asset_id": "ember_flower_cluster_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_lava_fall.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

@@ -1,0 +1,153 @@
+{
+  "sources": [
+    {
+      "asset_id": "brass_lantern_plant",
+      "path": "emission/brass_lantern_plant_emission.png",
+      "size_px": [
+        38,
+        72
+      ],
+      "anchor_px": [
+        19,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          19,
+          15
+        ],
+        [
+          20,
+          15
+        ],
+        [
+          18,
+          15
+        ],
+        [
+          22,
+          30
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          29,
+          18
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.08,
+        0.9,
+        0.55
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#C5AE69",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "lantern_sprigs",
+      "path": "emission/lantern_sprigs_emission.png",
+      "size_px": [
+        32,
+        48
+      ],
+      "anchor_px": [
+        15,
+        47
+      ],
+      "selected_source_pixels": [
+        [
+          23,
+          23
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          5,
+          16
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.06,
+        0.9,
+        0.55
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#C4C4A1",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

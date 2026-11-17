@@ -1,0 +1,6060 @@
+[
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "idle"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": null,
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "idle"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "idle"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "idle"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "idle",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "working",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "blocked",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "done",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "error",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "error"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "idle"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": null,
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "working"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "working",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "blocked",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": null,
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "working",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": false,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": false,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": false,
+    "out": "done"
+  },
+  {
+    "word": "unknown",
+    "agent": "done",
+    "fileStatus": "error",
+    "typing": true,
+    "linger": true,
+    "asking": true,
+    "out": "blocked"
+  },
+  {
+    "word": "idle",
+    "report": "error",
+    "agent": null,
+    "fileStatus": null,
+    "typing": false,
+    "linger": false,
+    "asking": false,
+    "out": "error"
+  }
+]

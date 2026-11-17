@@ -1,0 +1,50 @@
+{
+  "sky-event-moon": {
+    "real": 11.61,
+    "user": 3.92,
+    "sys": 0.58,
+    "cpu_seconds": 4.5,
+    "peak_rss_mb": 440.8,
+    "particles": 311,
+    "sprites": 227,
+    "field_renders": 544,
+    "hearth_renders": 33,
+    "hearth_ground_renders": 33,
+    "world_preparations": 7,
+    "light_allocs": 1,
+    "light_reused": 329,
+    "lighting_gpu_mean_ms": 1.283
+  },
+  "sky-event-silver": {
+    "real": 12.59,
+    "user": 3.68,
+    "sys": 0.45,
+    "cpu_seconds": 4.13,
+    "peak_rss_mb": 442.2,
+    "particles": 314,
+    "sprites": 234,
+    "field_renders": 306,
+    "hearth_renders": 34,
+    "hearth_ground_renders": 34,
+    "world_preparations": 7,
+    "light_allocs": 1,
+    "light_reused": 171,
+    "lighting_gpu_mean_ms": 0.788
+  },
+  "sky-event-aurora": {
+    "real": 10.9,
+    "user": 2.71,
+    "sys": 0.34,
+    "cpu_seconds": 3.05,
+    "peak_rss_mb": 397.3,
+    "particles": 306,
+    "sprites": 230,
+    "field_renders": 89,
+    "hearth_renders": 22,
+    "hearth_ground_renders": 22,
+    "world_preparations": 5,
+    "light_allocs": 1,
+    "light_reused": 33,
+    "lighting_gpu_mean_ms": 0.819
+  }
+}

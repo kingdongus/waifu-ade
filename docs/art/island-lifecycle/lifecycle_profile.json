@@ -1,0 +1,35 @@
+{
+  "seed": 61017,
+  "biomes": [
+    "forest",
+    "crystal"
+  ],
+  "clips": [
+    "emergence",
+    "growth",
+    "contraction",
+    "dissolution"
+  ],
+  "clip_seconds": 12,
+  "fps": 12,
+  "frame_count": 144,
+  "world_anchor_invariant": true,
+  "sprite_scale_invariant": true,
+  "protected_core": "union of central encounter reservation, existing landmark support footprints plus safety margin; cannot contract below this core",
+  "demand_smoothing_seconds": 8,
+  "target_deadband": 0.06,
+  "target_dwell_seconds": 4,
+  "shrink_grace_seconds": 20,
+  "runtime_transition_seconds": {
+    "growth": 8,
+    "contraction": 12,
+    "emergence": 8,
+    "dissolution": 10
+  },
+  "max_edge_fragments_per_island": 12,
+  "scene_edge_fragment_cap": 48,
+  "edge_trace_alpha_cap": 0.16,
+  "fragment_alpha_cap": 0.2,
+  "reduced_motion": "no moving fragments or animated edge traces; slow opacity crossfade with stable anchors",
+  "preview": "art timing studies, not activity-driven simulation; no gameplay actors or live lighting"
+}

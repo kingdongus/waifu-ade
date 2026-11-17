@@ -1,0 +1,114 @@
+{
+  "forest": {
+    "biome": "forest",
+    "tint": "#71C49A",
+    "packet": "forest.png",
+    "drift": 0.65,
+    "cycles": 2,
+    "trail_spacing": 0.018
+  },
+  "crystal_cavern": {
+    "biome": "crystal_cavern",
+    "tint": "#B6A3FA",
+    "packet": "crystal_cavern.png",
+    "drift": 0,
+    "cycles": 2,
+    "trail_spacing": 0.018
+  },
+  "clockwork_garden": {
+    "biome": "clockwork_garden",
+    "tint": "#C5AE69",
+    "packet": "clockwork_garden.png",
+    "drift": 0,
+    "cycles": 2,
+    "trail_spacing": 0.018
+  },
+  "abyssal_seafloor": {
+    "biome": "abyssal_seafloor",
+    "tint": "#5ED4E2",
+    "packet": "abyssal_seafloor.png",
+    "drift": 1.6,
+    "cycles": 1,
+    "trail_spacing": 0.022
+  },
+  "ancient_ruins": {
+    "biome": "ancient_ruins",
+    "tint": "#7FC9BC",
+    "packet": "ancient_ruins.png",
+    "drift": 0,
+    "cycles": 0,
+    "trail_spacing": 0.018
+  },
+  "ashen_cathedral": {
+    "biome": "ashen_cathedral",
+    "tint": "#B7D5EA",
+    "packet": "ashen_cathedral.png",
+    "drift": 0.7,
+    "cycles": 1,
+    "trail_spacing": 0.018
+  },
+  "cave": {
+    "biome": "cave",
+    "tint": "#76D8EC",
+    "packet": "cave.png",
+    "drift": 0.6,
+    "cycles": 3,
+    "trail_spacing": 0.018
+  },
+  "crypt": {
+    "biome": "crypt",
+    "tint": "#95D9D9",
+    "packet": "crypt.png",
+    "drift": 1.3,
+    "cycles": 2,
+    "trail_spacing": 0.018
+  },
+  "cyberpunk_city": {
+    "biome": "cyberpunk_city",
+    "tint": "#4BD5F5",
+    "packet": "cyberpunk_city.png",
+    "drift": 0,
+    "cycles": 0,
+    "trail_spacing": 0.014
+  },
+  "desert": {
+    "biome": "desert",
+    "tint": "#E9BB72",
+    "packet": "desert.png",
+    "drift": 1.1,
+    "cycles": 2,
+    "trail_spacing": 0.022
+  },
+  "dreamscape": {
+    "biome": "dreamscape",
+    "tint": "#D5A7F5",
+    "packet": "dreamscape.png",
+    "drift": 1.8,
+    "cycles": 1,
+    "trail_spacing": 0.018
+  },
+  "flesh_garden": {
+    "biome": "flesh_garden",
+    "tint": "#E885A5",
+    "packet": "flesh_garden.png",
+    "drift": 0.65,
+    "cycles": 2,
+    "trail_spacing": 0.018
+  },
+  "poison_swamp": {
+    "biome": "poison_swamp",
+    "tint": "#87D4AA",
+    "packet": "poison_swamp.png",
+    "drift": 1.4,
+    "cycles": 3,
+    "trail_spacing": 0.018
+  },
+  "volcano": {
+    "biome": "volcano",
+    "tint": "#F69A4D",
+    "packet": "volcano.png",
+    "drift": 0.8,
+    "cycles": 2,
+    "trail_spacing": 0.018
+  }
+}

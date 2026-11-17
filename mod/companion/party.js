@@ -1,12 +1,12 @@
 // The party HUD: every live companion grouped by project and worktree, with
-// add, dismiss, worktree rename/nuke and the shared instructions editor.
+// add, dismiss, worktree rename/nuke.
 // The methods are mixed into the Companion view (they use its pane size, zoom,
 // state folder and props through `this`); initParty sets up their state.
 
 import { div } from "gpui-kit";
 import { h_flex, v_flex, TextareaState, Textarea, Popover } from "gpui-base";
-import { terminals, agents, shared, setShared, exec, readTextFile, writeTextFile, run, notify as toast } from "herdr";
-import { helper, waifuHome } from "./waifu-home.js";
+import { terminals, agents, shared, setShared, exec, readTextFile, run, notify as toast } from "herdr";
+import { helper } from "./waifu-home.js";
 import { refreshBoard, boardBudget } from "./quest-board.js";
 import { openBattleChat, stateLabel, worktreeLabel } from "./battlefield.js";
 import { resourceMeters } from "./vitals.js";
@@ -56,10 +56,6 @@ export function initParty(owner, cx) {
     cx.notify();
   });
   owner.worktreeText.on("submit", (_e,cx) => { if (owner.worktreeEditor?.mode === "rename") cx.spawn(cx => owner.saveWorktreeName(cx)); });
-  owner.instructionsText = TextareaState.new({ placeholder: "Rules for every new companion, across projects and agent types…", rows: 6 });
-  owner.instructionsText.on("change", (_e, cx) => { owner.instructionsNotice = "Unsaved changes"; cx.notify(); });
-  owner.instructionsText.on("submit", (e, cx) => { if (!e?.shift) owner.instructionsText.replace("\n"); cx.notify(); });
-  owner.instructionsFocus = { open: cx.focus_handle(), save: cx.focus_handle(), close: cx.focus_handle() };
 }
 
 export const partyMethods = {
@@ -175,63 +171,6 @@ export const partyMethods = {
       setShared(key, { busy: false, message: String(e?.message || e) });
     }
     cx.notify();
-  },
-
-  instructionsPath() { return `${waifuHome()}/instructions.md`; },
-
-  async openInstructions(cx) {
-    if (this.instructionsOpen) { if (this.instructionsLoaded) this.instructionsText.focus(); return; }
-    if (this.instructionsSaving || this.instructionsLoading) return;
-    this.instructionsOpen = true;
-    this.instructionsLoaded = false;
-    this.instructionsLoading = true;
-    this.instructionsNotice = "Loading…";
-    cx.notify();
-    try {
-      this.instructionsSaved = await readTextFile(this.instructionsPath());
-      this.instructionsText.set_value(this.instructionsSaved ?? "");
-      this.instructionsLoaded = true;
-      this.instructionsNotice = "";
-      this.instructionsText.focus();
-    } catch (e) { this.instructionsNotice = `Could not load instructions: ${String(e?.message || e)}`; }
-    finally { this.instructionsLoading = false; cx.notify(); }
-  },
-
-  async saveInstructions(cx) {
-    if (!this.instructionsLoaded || this.instructionsSaving) return;
-    const text = this.instructionsText.value();
-    if (text.length > 32000) { this.instructionsNotice = "Keep shared instructions under 32,000 characters."; cx.notify(); return; }
-    this.instructionsSaving = true;
-    this.instructionsNotice = "Saving…";
-    cx.notify();
-    try {
-      // Compare against the opened version: another companion's editor must
-      // never silently overwrite this editor (or vice versa).
-      await writeTextFile(this.instructionsPath(), text, this.instructionsSaved);
-      this.instructionsSaved = text;
-      this.instructionsNotice = this.instructionsText.value() === text ? "Saved · applies to new companions" : "Saved · you have unsaved edits";
-    } catch (e) {
-      this.instructionsNotice = `Could not save. Your draft is kept. If edited elsewhere, reload the saved version (or close and reopen the classic editor). ${String(e?.message || e)}`;
-    } finally { this.instructionsSaving = false; cx.notify(); }
-  },
-
-  instructionsPanel({height=0,overlay=false} = {}) {
-    if (!this.instructionsOpen) return null;
-    const button = (key, label, action) => div().id(`instructions-${key}`).px(8).py(4).border(1).border_color(COLORS.dark)
-      .role("button").accessibility_label(label).track_focus(this.instructionsFocus[key]).tab_stop(true)
-      .on_click((_e, cx) => { cx.stop_propagation(); action(cx); })
-      .on_key_down((e, cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); action(cx); } }).child(label);
-    return v_flex().id("shared-instructions-editor").w_full().min_w(0).flex_none().when(!overlay,el=>el.max_h(Math.max(130, Math.min(320, (this.paneH || 600) * 0.45))))
-      .overflow_y_scroll().gap(6).p(8).bg(COLORS.fill).border(1).border_color(COLORS.dark).text_size(13).text_color(COLORS.light)
-      .key_context("CompanionInstructions")
-      .child(div().child("Shared instructions"))
-      .child(div().text_color(COLORS.dim).child("For all new Claude and Codex companions, including +. Existing sessions keep their original instructions. Saved across restarts."))
-      .when(this.instructionsLoaded === true, el => el.child(Textarea.new(this.instructionsText).w_full().min_w(0).h(overlay?Math.max(150,height-160):150).text_size(14).bg(COLORS.you)))
-      .child(h_flex().flex_wrap().gap(8)
-        .child(button("save", this.instructionsSaving ? "Saving…" : "Save", cx => cx.spawn(async cx => this.saveInstructions(cx))))
-        .when(overlay,el=>el.child(button("close", this.instructionsLoaded && this.instructionsText.value() !== (this.instructionsSaved ?? "") ? "Discard draft & reload" : "Reload saved", cx => { if (!this.instructionsSaving && !this.instructionsLoading) { this.instructionsOpen=false;cx.spawn(cx=>this.openInstructions(cx)); } })))
-        .when(!overlay,el=>el.child(button("close", this.instructionsLoaded && this.instructionsText.value() !== (this.instructionsSaved ?? "") ? "Discard changes" : "Close", cx => { if (!this.instructionsSaving && !this.instructionsLoading) { this.instructionsOpen = false; cx.notify(); } }))))
-      .when(Boolean(this.instructionsNotice), el => el.child(div().child(this.instructionsNotice)));
   },
 
   editWorktree(member, mode, cx) {
@@ -412,13 +351,7 @@ export const partyMethods = {
       .on_key_down((e, cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); toggleParty(); } })
       .child(hidden ? `Party · ${members.length} · ${summary(members)} ▸` : "Party ▾")
       .on_click((_e, cx) => { cx.stop_propagation(); toggleParty(); cx.notify(); });
-    const openInstructions = cx => cx.spawn(async cx => this.openInstructions(cx));
-    const header = h_flex().w_full().min_w(0).flex_none().flex_wrap().gap(8).items_center().child(toggle)
-      .child(div().id("shared-instructions-open").px(6).py(4).text_size(12).text_color(COLORS.light)
-        .role("button").accessibility_label("Edit shared instructions").track_focus(this.instructionsFocus.open).tab_stop(true)
-        .on_click((_e, cx) => { cx.stop_propagation(); openInstructions(cx); })
-        .on_key_down((e, cx) => { if (e.key === "enter" || e.key === "space") { cx.stop_propagation(); openInstructions(cx); } })
-        .child("Shared instructions"));
+    const header = h_flex().w_full().min_w(0).flex_none().flex_wrap().gap(8).items_center().child(toggle);
     const dismissNotice = shared("companion.dismiss.notice");
     const notice = dismissNotice ? div().text_size(11).text_color(COLORS.light).child(dismissNotice)
       .on_click((_e,cx) => { setShared("companion.dismiss.notice",""); cx.notify(); }) : null;

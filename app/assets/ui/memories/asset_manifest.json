@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "coordinateSpace": [
+    768,
+    512
+  ],
+  "effectBounds": [
+    768,
+    700
+  ],
+  "files": [
+    {
+      "path": "assets/droplet.png",
+      "sha256": "5d6e872d48383b8e7abf32e460eeb044c46ee25007f01893cbe1e1d64b26158e",
+      "size": [
+        16,
+        24
+      ]
+    },
+    {
+      "path": "assets/droplet.svg",
+      "sha256": "0baf87b461e42885dcccc2929dd11030f028ea2e3d4f1eb0aea5fae8c32e48c2"
+    },
+    {
+      "path": "assets/hover_roots.png",
+      "sha256": "c31af3b7a5844089d6b3bdc7f6c21b72cef58f2f2ca812842ae430a469734354",
+      "size": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "assets/hover_roots.svg",
+      "sha256": "242de38b35d8a5ee6ea4155c19f2c4a81a7e628ce3cb9ce6263830183d239b15"
+    },
+    {
+      "path": "assets/icons/memories_20.png",
+      "sha256": "b8c08372c79a302a6bf368e4e40567616db096030dc629bc0922a7ab06930422",
+      "size": [
+        20,
+        20
+      ]
+    },
+    {
+      "path": "assets/icons/memories_20@2x.png",
+      "sha256": "baceb9576312df000537c7ca3445ae4aff8dceb2e702affc824497632dd2c912",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "path": "assets/icons/memories_24.png",
+      "sha256": "a2baf0c658b3ce00304c52805c256c6b81f7ce008043f6f0f435923ebccde15d",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "path": "assets/icons/memories_24@2x.png",
+      "sha256": "768ad37358352dbd1ce9d4c58679bf45aeffde179f54520a7df6b0fd2cf19ec0",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "path": "assets/icons/memories_28.png",
+      "sha256": "a0ec3b9b4e89766fef02bc50577b6c18aeb3dd6b78d78a7f1e80db466c47e96a",
+      "size": [
+        28,
+        28
+      ]
+    },
+    {
+      "path": "assets/icons/memories_28@2x.png",
+      "sha256": "a631854eaf16c669460942419d0b7155b0e4db01cfa2a2dfd9b069ad86fc76f7",
+      "size": [
+        56,
+        56
+      ]
+    },
+    {
+      "path": "assets/icons/memories_32.png",
+      "sha256": "503f1dec69378e648d6c86af479ff27a1c8472385e226415848161bd119508c0",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "assets/icons/memories_32@2x.png",
+      "sha256": "0e5a643757b18f91a77a1f7c6097f3de8913d34b60a93bcad9b50fe2211ed365",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "assets/icons/memories_40.png",
+      "sha256": "baceb9576312df000537c7ca3445ae4aff8dceb2e702affc824497632dd2c912",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "path": "assets/icons/memories_40@2x.png",
+      "sha256": "0ad226e77ae86806a3eca8a817aa5d8b31ec4648e4d448ee96aa740c101bf152",
+      "size": [
+        80,
+        80
+      ]
+    },
+    {
+      "path": "assets/icons/memories_48.png",
+      "sha256": "768ad37358352dbd1ce9d4c58679bf45aeffde179f54520a7df6b0fd2cf19ec0",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "path": "assets/icons/memories_48@2x.png",
+      "sha256": "353dc9d948ee63e204f7aeb1ac17209d4b129c193c84ba4f70cf0531054ab2b0",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "path": "assets/icons/memories_master_128.png",
+      "sha256": "a09eb23742da9c018507d9849cf5a11d145f305e9dd695bbeffe8a501e7ffacb",
+      "size": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "assets/mote.png",
+      "sha256": "64320b562bebbf239da171d70e7c59c5449e46e047434695a0a3ec3c4be5c780",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "path": "assets/mote.svg",
+      "sha256": "fc28ee3684d5257b053e4495e79f5d1d10721e5054a55a8a5d1d9b198c3bded4"
+    },
+    {
+      "path": "assets/pulse_paths.png",
+      "sha256": "5ec7a428bb9641aa625ea383dc996b793299c09dc72fb067f7ff613588774e07",
+      "size": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "assets/pulse_paths.svg",
+      "sha256": "0ce4e6b88612e0dfced19ba8270538628b8b0c83aed87940e3b03cfd8429cded"
+    },
+    {
+      "path": "assets/rootmind_1536.png",
+      "sha256": "b0a08750392c4e4c9a81e93a6f3db68157dae6f9970babe41ae1f96584d84067",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "assets/rootmind_384.png",
+      "sha256": "d8a37b3cd79ed62a3e28da4890addfbee91887f674c423cf39141320ee813f07",
+      "size": [
+        384,
+        256
+      ]
+    },
+    {
+      "path": "assets/rootmind_768.png",
+      "sha256": "6a1ffcc8501fd7b61c30ea61d0bc6d85ea6a519afcade274d96ff13668c494aa",
+      "size": [
+        768,
+        512
+      ]
+    },
+    {
+      "path": "assets/ui/button_light_ivory.png",
+      "sha256": "eb1af76b192b30d7c36d165bcc1dabea82c32c1d825e788bc9b5d7c567b9b42d",
+      "size": [
+        272,
+        72
+      ],
+      "slicePxTRBL": [
+        16,
+        18,
+        16,
+        18
+      ],
+      "borderDp": 10
+    },
+    {
+      "path": "assets/ui/button_stone.png",
+      "sha256": "017f1e06b9639ee9cc2d96926c58283d83101a78dda5c66cfe7dac2298658508",
+      "size": [
+        272,
+        72
+      ],
+      "slicePxTRBL": [
+        16,
+        18,
+        16,
+        18
+      ],
+      "borderDp": 10
+    },
+    {
+      "path": "assets/ui/frame_light.png",
+      "sha256": "84925d8f7960dd48efadf0f972a5aade1a809e8a2ff078ce8579cc962fae253c",
+      "size": [
+        344,
+        200
+      ],
+      "slicePxTRBL": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "borderDp": 8
+    },
+    {
+      "path": "assets/ui/panel_recess.png",
+      "sha256": "cb570b00538b0b5e66d2302726a9ab367a6063d0ea641ba25fba42aca790e435",
+      "size": [
+        344,
+        200
+      ],
+      "slicePxTRBL": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "borderDp": 8
+    }
+  ],
+  "menuLayout": "menu/layout_profile.json",
+  "memoryIcon": "memory_icon.json"
+}

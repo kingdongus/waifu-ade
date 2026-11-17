@@ -1,0 +1,65 @@
+{
+  "id": "crystal_cavern_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A fractured mineral plate whose crystals grow from a directional seam network.",
+  "shape": "angular offset plates with two unequal stepped shoulders and a broad diagonal cleft",
+  "underside": "interlocking blunt amethyst and indigo facets with occasional short prism terminations",
+  "palette_targets": [
+    "#17172B",
+    "#2A2948",
+    "#43416B",
+    "#676391",
+    "#967EB5",
+    "#3E667D",
+    "#7AB5C5",
+    "#C397C4"
+  ],
+  "feature_sequence": [
+    "Seed a sparse planar fracture graph with two dominant orientations; protect a connected host-rock corridor before opening clefts.",
+    "Assign stable plates from fracture cells, bevel only selected edges, and classify mineral seams by graph distance.",
+    "Bias crystals toward seam junctions and outward-facing plate margins. Keep broad quiet host-rock zones between growth clusters."
+  ],
+  "navigation_policy": "Fine mineral seams are walkable texture. Only explicitly opened clefts are void obstacles. Never infer collision from bright cyan pixels.",
+  "growth_policy": "Reveal peripheral plate cells in parent-connected order; seam coordinates never rotate or shift. Cleft repairs are fixed across extents.",
+  "tuning_probes": {
+    "dominant_fracture_axes": 2,
+    "primary_plate_count": [
+      3,
+      6
+    ],
+    "seam_band_width_ground_units": [
+      2,
+      5
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

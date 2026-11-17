@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "status": "proposed tuning, not engine API",
+  "idle_enable_rule": "owner visible and source installed; independent of busy count, occupancy, last success and completed work",
+  "colors_srgb": {
+    "beacon_core": "#E3D7A3",
+    "beacon_spill": "#70B7AD",
+    "windows": "#E3D7A3",
+    "devices": "#70B7AD",
+    "lichen": "#709F94"
+  },
+  "intensity_units": "dimensionless linear gains; calibrate with existing renderer, never raw sRGB additions",
+  "work_response": "gain=idle_gain + smoothed_activity*optional_extra; idle floor never multiplied by activity",
+  "sources": [
+    {
+      "id": "hearth_beacon_idle",
+      "bind": "existing beacon logical source, do not duplicate",
+      "idle_emission": 0.35,
+      "idle_spill": 0.55,
+      "radius_ground_units": 36,
+      "max_active_spill_probe": 0.85,
+      "max_active_radius_probe": 56,
+      "ground_origin": "existing fixed Beacon ground origin",
+      "core_origin": "current stage core_px",
+      "stages": [
+        {
+          "index": 0,
+          "name": "dormant",
+          "size_px": [
+            128,
+            256
+          ],
+          "anchor_px": [
+            64,
+            244
+          ],
+          "core_px": [
+            66,
+            196
+          ],
+          "mask": "assets/beacon_emission/00_dormant_emission.png",
+          "reference_sprite": "references/beacon_stages/00_dormant.png"
+        },
+        {
+          "index": 1,
+          "name": "stirring",
+          "size_px": [
+            128,
+            256
+          ],
+          "anchor_px": [
+            64,
+            244
+          ],
+          "core_px": [
+            64,
+            166
+          ],
+          "mask": "assets/beacon_emission/01_stirring_emission.png",
+          "reference_sprite": "references/beacon_stages/01_stirring.png"
+        },
+        {
+          "index": 2,
+          "name": "gathering",
+          "size_px": [
+            128,
+            256
+          ],
+          "anchor_px": [
+            64,
+            244
+          ],
+          "core_px": [
+            66,
+            148
+          ],
+          "mask": "assets/beacon_emission/02_gathering_emission.png",
+          "reference_sprite": "references/beacon_stages/02_gathering.png"
+        },
+        {
+          "index": 3,
+          "name": "resonant",
+          "size_px": [
+            128,
+            256
+          ],
+          "anchor_px": [
+            64,
+            244
+          ],
+          "core_px": [
+            64,
+            98
+          ],
+          "mask": "assets/beacon_emission/03_resonant_emission.png",
+          "reference_sprite": "references/beacon_stages/03_resonant.png"
+        },
+        {
+          "index": 4,
+          "name": "ascendant",
+          "size_px": [
+            128,
+            256
+          ],
+          "anchor_px": [
+            64,
+            244
+          ],
+          "core_px": [
+            63,
+            72
+          ],
+          "mask": "assets/beacon_emission/04_ascendant_emission.png",
+          "reference_sprite": "references/beacon_stages/04_ascendant.png"
+        }
+      ]
+    },
+    {
+      "id": "archive_windows_idle",
+      "asset_id": "archive_of_echoes",
+      "emission_mask": "assets/archive_windows_emission.png",
+      "source_pixels": [
+        [
+          70,
+          115
+        ],
+        [
+          121,
+          115
+        ]
+      ],
+      "idle_emission": 0.22,
+      "idle_spill_per_aperture": 0.14,
+      "radius_ground_units": 16,
+      "receivers": "selected adjacent facade and sill; modest entry paving, not roof hole"
+    },
+    {
+      "id": "left_arcade_window_idle",
+      "asset_id": "refectory_of_returning_workers",
+      "emission_mask": "assets/refectory_window_emission.png",
+      "source_pixels": [
+        [
+          184,
+          82
+        ]
+      ],
+      "idle_emission": 0.2,
+      "idle_spill": 0.18,
+      "radius_ground_units": 18,
+      "receivers": "right-side sill/lower facade and adjacent path"
+    },
+    {
+      "id": "stair_lantern_idle",
+      "asset_id": "cracked_teal_lantern",
+      "idle_emission": 0.18,
+      "idle_spill": 0.2,
+      "radius_ground_units": 18,
+      "placement": "supported side of central stair landing; outside clear stairs and route"
+    },
+    {
+      "id": "lower_path_bowl_idle",
+      "asset_id": "resonance_bowl",
+      "idle_emission": 0.16,
+      "idle_spill": 0.16,
+      "radius_ground_units": 16,
+      "placement": "lower-left path margin beside rubble, not on action markers"
+    },
+    {
+      "id": "root_lichen_idle",
+      "asset_id": "luminous_lichen",
+      "idle_emission": 0.1,
+      "idle_spill": 0.06,
+      "radius_ground_units": 9,
+      "placement": "one sheltered root/stone pocket on the Hearth right edge; omit if support or clearance fails"
+    }
+  ],
+  "optional_variant": {
+    "asset_id": "ivory_lens_lantern",
+    "rule": "replacement for stair lantern, not an additional source; use ivory-gold source tint"
+  },
+  "source_budget": {
+    "default_logical_groups": 6,
+    "max_point_spill_emitters": 7,
+    "archive_apertures_share_budget": true
+  },
+  "falloff": "max(0,1-(distance_ground/radius)^2)^2",
+  "receiver_policy": "source-owner visible surfaces; explicit ground/facade participation, silhouette and occlusion protection",
+  "bloom": "optional, disabled for first acceptance pass",
+  "idle_animation": "steady; no beam, success motes, flicker or activity pulses",
+  "clock": "reuse restored ambient/time system; day/night must not remove idle floor",
+  "lifecycle": "owner opacity applied once; stage weights sum to one; do not create two full beacon lights during blend",
+  "collision": "new decorative props do not add colliders by default; preserve existing policy",
+  "growth": "new device positions persist; workload does not scatter or remove them"
+}

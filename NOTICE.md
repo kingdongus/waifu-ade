@@ -19,6 +19,10 @@ notices remain applicable:
   assertion of ownership of Herdr. See [the reference notes](reference/README.md).
 - Node.js development dependencies retain their own licenses. `node_modules`
   is not included in the repository or source release.
+- `app/vendor/gpui-pre` and `app/vendor/gpui-pre-apple` contain GPUI 0.3.12
+  upstream code under Apache-2.0, with a local world-lighting extension. Their
+  original licensing is preserved; this code is not covered by the AI-generation
+  statement above. Other Rust dependencies retain their respective licenses.
 
 Herdr, Claude Code, Codex, and character/franchise names remain associated with
 their respective owners. This is an independent community project. The project

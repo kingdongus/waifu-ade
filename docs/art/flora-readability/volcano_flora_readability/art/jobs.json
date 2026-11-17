@@ -1,0 +1,342 @@
+[
+  {
+    "biome": "volcano",
+    "id": "crimson_lava_brush_young",
+    "h": 29,
+    "old_size": [
+      31,
+      29
+    ],
+    "old_anchor": [
+      18,
+      28
+    ],
+    "role": "growth",
+    "subject": "low irregular heat-adapted brush with dark burgundy leaves, charcoal woody stems and a few muted rust tips, no flames. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: low irregular heat-adapted brush with dark burgundy leaves, charcoal woody stems and a few muted rust tips, no flames. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 29 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "crimson_lava_brush_developing",
+    "h": 60,
+    "old_size": [
+      51,
+      60
+    ],
+    "old_anchor": [
+      26,
+      59
+    ],
+    "role": "growth",
+    "subject": "low irregular heat-adapted brush with dark burgundy leaves, charcoal woody stems and a few muted rust tips, no flames. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: low irregular heat-adapted brush with dark burgundy leaves, charcoal woody stems and a few muted rust tips, no flames. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 60 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "crimson_lava_brush_mature",
+    "h": 96,
+    "old_size": [
+      109,
+      96
+    ],
+    "old_anchor": [
+      49,
+      95
+    ],
+    "role": "principal",
+    "subject": "low irregular heat-adapted brush with dark burgundy leaves, charcoal woody stems and a few muted rust tips, no flames. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: low irregular heat-adapted brush with dark burgundy leaves, charcoal woody stems and a few muted rust tips, no flames. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 96 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "ember_flower_cluster_young",
+    "h": 24,
+    "old_size": [
+      15,
+      24
+    ],
+    "old_anchor": [
+      7,
+      23
+    ],
+    "role": "growth",
+    "subject": "small cluster of charcoal-stemmed ember flowers with matte rust petals and tiny muted gold centers. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small cluster of charcoal-stemmed ember flowers with matte rust petals and tiny muted gold centers. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 24 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "ember_flower_cluster_developing",
+    "h": 30,
+    "old_size": [
+      21,
+      30
+    ],
+    "old_anchor": [
+      11,
+      29
+    ],
+    "role": "growth",
+    "subject": "small cluster of charcoal-stemmed ember flowers with matte rust petals and tiny muted gold centers. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small cluster of charcoal-stemmed ember flowers with matte rust petals and tiny muted gold centers. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 30 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "ember_flower_cluster_mature",
+    "h": 48,
+    "old_size": [
+      45,
+      48
+    ],
+    "old_anchor": [
+      23,
+      47
+    ],
+    "role": "principal",
+    "subject": "small cluster of charcoal-stemmed ember flowers with matte rust petals and tiny muted gold centers. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small cluster of charcoal-stemmed ember flowers with matte rust petals and tiny muted gold centers. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "ember_bloom",
+    "h": 56,
+    "old_size": [
+      40,
+      56
+    ],
+    "old_anchor": [
+      22,
+      55
+    ],
+    "role": "accent",
+    "subject": "one low ember flower with dark folded petals and a small muted orange-gold core",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one low ember flower with dark folded petals and a small muted orange-gold core\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 56 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "ash_stalks",
+    "h": 48,
+    "old_size": [
+      28,
+      48
+    ],
+    "old_anchor": [
+      12,
+      47
+    ],
+    "role": "ground",
+    "subject": "small cluster of stiff ash-gray stalks with a few desaturated rust seed tips",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small cluster of stiff ash-gray stalks with a few desaturated rust seed tips\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "scorched_branches",
+    "h": 104,
+    "old_size": [
+      114,
+      104
+    ],
+    "old_anchor": [
+      61,
+      103
+    ],
+    "role": "structure",
+    "subject": "one grounded broken tangle of charred limbs, readable sparse silhouette",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one grounded broken tangle of charred limbs, readable sparse silhouette\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 104 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "volcano",
+    "id": "ash_grasses",
+    "h": 24,
+    "old_size": [
+      21,
+      24
+    ],
+    "old_anchor": [
+      10,
+      23
+    ],
+    "role": "ground",
+    "subject": "one tiny coarse gray volcanic grass tuft with curled burnt ends",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "package": "volcano_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one tiny coarse gray volcanic grass tuft with curled burnt ends\nReadability overhaul for volcano in an ancient ruined magical island RPG. Native intended height 24 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #181820, #303039, #4C4650, #716566, #51443D, #8B5740, #C37B45, #E4B96D, #F69A4D, #D89565, #CF9B7B, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  }
+]

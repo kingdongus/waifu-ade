@@ -1,0 +1,330 @@
+{
+  "version": 2,
+  "status": "art and executable reference; app integration pending",
+  "assets": [
+    {
+      "id": "button_light_ivory",
+      "path": "assets/button_light_ivory.png",
+      "size_px": [
+        272,
+        72
+      ],
+      "encoding": "sRGB straight alpha",
+      "slice_px_trbl": [
+        16,
+        18,
+        16,
+        18
+      ],
+      "destination_border_dp": 10
+    },
+    {
+      "id": "button_stone",
+      "path": "assets/button_stone.png",
+      "size_px": [
+        272,
+        72
+      ],
+      "encoding": "sRGB straight alpha",
+      "slice_px_trbl": [
+        16,
+        18,
+        16,
+        18
+      ],
+      "destination_border_dp": 10
+    },
+    {
+      "id": "frame_light",
+      "path": "assets/frame_light.png",
+      "size_px": [
+        344,
+        200
+      ],
+      "encoding": "sRGB straight alpha",
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 8
+    },
+    {
+      "id": "heart_empty",
+      "path": "assets/heart_empty.png",
+      "size_px": [
+        22,
+        20
+      ],
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "heart_empty@2x",
+      "path": "assets/heart_empty@2x.png",
+      "size_px": [
+        44,
+        40
+      ],
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "heart_full",
+      "path": "assets/heart_full.png",
+      "size_px": [
+        22,
+        20
+      ],
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "heart_full@2x",
+      "path": "assets/heart_full@2x.png",
+      "size_px": [
+        44,
+        40
+      ],
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "panel_recess",
+      "path": "assets/panel_recess.png",
+      "size_px": [
+        344,
+        200
+      ],
+      "encoding": "sRGB straight alpha",
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 8
+    },
+    {
+      "id": "party",
+      "path": "assets/party.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "uber_inlay",
+      "path": "assets/uber_inlay.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "encoding": "sRGB straight alpha",
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 16
+    },
+    {
+      "id": "uber_sigil",
+      "path": "assets/uber_sigil.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "card_shell",
+      "path": "assets/card_shell.png",
+      "size_px": [
+        300,
+        596
+      ],
+      "density": 1,
+      "slice_px_trbl": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "destination_border_dp": 12,
+      "center": "filled",
+      "source": "art/source_panel_recess.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "card_shell@2x",
+      "path": "assets/card_shell@2x.png",
+      "size_px": [
+        600,
+        1192
+      ],
+      "density": 2,
+      "slice_px_trbl": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "destination_border_dp": 12,
+      "center": "filled",
+      "source": "art/source_panel_recess.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "nameplate",
+      "path": "assets/nameplate.png",
+      "size_px": [
+        300,
+        60
+      ],
+      "density": 1,
+      "slice_px_trbl": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "destination_border_dp": 10,
+      "center": "filled",
+      "source": "art/source_button_stone.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "nameplate@2x",
+      "path": "assets/nameplate@2x.png",
+      "size_px": [
+        600,
+        120
+      ],
+      "density": 2,
+      "slice_px_trbl": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "destination_border_dp": 10,
+      "center": "filled",
+      "source": "art/source_button_stone.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "portrait_surround",
+      "path": "assets/portrait_surround.png",
+      "size_px": [
+        300,
+        300
+      ],
+      "density": 1,
+      "slice_px_trbl": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "destination_border_dp": 10,
+      "center": "transparent",
+      "source": "art/source_frame_light.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "portrait_surround@2x",
+      "path": "assets/portrait_surround@2x.png",
+      "size_px": [
+        600,
+        600
+      ],
+      "density": 2,
+      "slice_px_trbl": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "destination_border_dp": 10,
+      "center": "transparent",
+      "source": "art/source_frame_light.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "card_action",
+      "path": "assets/card_action.png",
+      "size_px": [
+        128,
+        44
+      ],
+      "density": 1,
+      "slice_px_trbl": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "destination_border_dp": 8,
+      "center": "filled",
+      "source": "art/source_button_stone.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "card_action@2x",
+      "path": "assets/card_action@2x.png",
+      "size_px": [
+        256,
+        88
+      ],
+      "density": 2,
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 8,
+      "center": "filled",
+      "source": "art/source_button_stone.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "card_action_light",
+      "path": "assets/card_action_light.png",
+      "size_px": [
+        128,
+        44
+      ],
+      "density": 1,
+      "slice_px_trbl": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "destination_border_dp": 8,
+      "center": "transparent",
+      "source": "art/source_button_light_ivory.png",
+      "encoding": "sRGB straight alpha"
+    },
+    {
+      "id": "card_action_light@2x",
+      "path": "assets/card_action_light@2x.png",
+      "size_px": [
+        256,
+        88
+      ],
+      "density": 2,
+      "slice_px_trbl": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "destination_border_dp": 8,
+      "center": "transparent",
+      "source": "art/source_button_light_ivory.png",
+      "encoding": "sRGB straight alpha"
+    }
+  ]
+}

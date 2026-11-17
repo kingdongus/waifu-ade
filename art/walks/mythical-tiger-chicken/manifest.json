@@ -1,0 +1,31 @@
+{
+  "id": "mythical-tiger-chicken",
+  "source": "characters/batch6/mythical_tiger_chicken/package/sprites/mythical_tiger_chicken_walk_4x4_64x64.png",
+  "atlas": "sheet.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "imageWidth": 256,
+  "imageHeight": 256,
+  "columns": 4,
+  "rows": 4,
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRows": {
+    "down": 0,
+    "left": 1,
+    "right": 2,
+    "up": 3
+  },
+  "framesPerDirection": 4,
+  "durationMs": 160,
+  "filtering": "nearest-neighbor",
+  "anchor": {
+    "x": 32,
+    "y": 63
+  },
+  "registration": "authored"
+}

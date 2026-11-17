@@ -1,0 +1,12 @@
+{
+ "version":1,"status":"coordinated visual tuning defaults; not an engine API",
+ "colors":{"crimson":"#D84659","deep":"#731B34","hot":"#F0DFC2"},
+ "timeline":{"duration_s":18,"activation_at_s":2,"ramp_in_s":1.4,"deactivation_at_s":13,"ramp_out_s":2,"loop_gap_s":3},
+ "global":{"aggregation":"boolean OR of live eligible Uber characters; never sum intensity","retarget":"start transition from current visual strength","visibility":"render culling/offscreen does not remove a live source","bottom_height_fraction":0.18,"bottom_opacity":0.58,"corner_boost":0.18,"edge_seam_px":2},
+ "lightning":{"interval_s":6,"envelope_s":1.2,"peak_opacity":0.82,"max_simultaneous_branches":2,"layer":"distant void behind islands and UI","suppression":"no lightning during release or reduced motion; no full-screen flash"},
+ "character":{"sigil_size":[144,72],"spill_size":[180,90],"arcs_size":[128,192],"particle_max_per_source":18,"particle_lifetime_s":2.6,"particle_rise_px":148,"particle_width_px":4,"rim":"narrow alpha-derived crimson edge; preserve sprite interior","anchor":"actual character feet; source Cthuga reference is (64,124) on 128x128 canvas"},
+ "budgets":{"global_particle_cap":48,"visible_aura_cap":8,"lightning_draws":2,"offscreen":"no local sprites/particles, keep global state and Awake indicator"},
+ "awake":{"minimum_size":[240,84],"panel_source_slice_trbl":[16,16,16,16],"panel_border_dp":8,"icon_size":40,"text":"AWAKE / System sleep prevented / focused source name","action":"center camera on an eligible source; never disables Uber","multiple":"stable source order; repeated activation cycles sources; retain current target while valid","last_source_removed":"hide Awake immediately; residual scene VFX may fade for 2 seconds","authority":"show sleep-prevented wording only when the existing power manager confirms it"},
+ "reduced_motion":{"lightning":false,"traveling_particles":false,"arc_motion":false,"steady_sigil":true,"steady_bottom_light":true,"transition_s":0},
+ "render":{"color":"sRGB artwork; convert colors correctly for renderer blending","alpha":"straight PNG; white effect RGB is coverage, not white light","ui_light":"independent of world ambient/exposure","spill":"clip to owning visible ground/facade receivers; never void or labels","timing":"monotonic time; no per-frame randomness"}
+}

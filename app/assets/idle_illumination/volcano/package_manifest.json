@@ -1,0 +1,139 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "2da4e571e96ea0b712797da6738c8f183c5d0b81ecd4381a1311dcdd2f56201d",
+      "bytes": 1550
+    },
+    {
+      "path": "art/local_primary_placement.png",
+      "sha256": "ad08ad6e446a7b0014a2586b759746f8f0e1f59ba4c822c56dcc0811150d5b47",
+      "bytes": 3817
+    },
+    {
+      "path": "art/local_secondary_placement.png",
+      "sha256": "c55a7f218bf68073669109816d1490c2538a0155a2bb95889e2da5752943aba0",
+      "bytes": 12154
+    },
+    {
+      "path": "art/mask_registration.png",
+      "sha256": "27a0a86c6a62a0698fd1301dd5db61ff12fe5d2640786ae4eae1e71137f3ab43",
+      "bytes": 59087
+    },
+    {
+      "path": "art/source_review.png",
+      "sha256": "2f71bca033a2f365a4899c01962452b43c546dd96a3c5615efe0b12963c01efe",
+      "bytes": 38972
+    },
+    {
+      "path": "asset_validation.json",
+      "sha256": "20cc65837b173e60f090930b1d94c64b231e649b97eb3822f11b90ac82418d42",
+      "bytes": 272
+    },
+    {
+      "path": "assets/09_cracked_magma_rock.png",
+      "sha256": "9ddd95be3c484543d282e8b2c5304a3da1bfad7862c35cf7630679b7cb82a566",
+      "bytes": 3572
+    },
+    {
+      "path": "assets/09_cracked_magma_rock_emission.png",
+      "sha256": "f784b4230e7df6d61cb81dedb390980e9ad1f81161e0317b1d6b031f9ccc2490",
+      "bytes": 292
+    },
+    {
+      "path": "assets/18_ember_bloom.png",
+      "sha256": "a343be8c48ee2aa46800b203ce139f4f488a624eb45498992687c6eaaca1eb0e",
+      "bytes": 11818
+    },
+    {
+      "path": "assets/18_ember_bloom_emission.png",
+      "sha256": "a8dac568f481dd89b63ee3b36d066a3df67f1eba86bc6b83409ef2c2304ce887",
+      "bytes": 306
+    },
+    {
+      "path": "assets/spire_base.png",
+      "sha256": "20676609e7f1ae71d06c3f677e069530a00a31cd51359ec263441bf11dbb94bf",
+      "bytes": 4843
+    },
+    {
+      "path": "assets/spire_emission.png",
+      "sha256": "14860ecb1e116fa38128b311b9f3ffc04e233ea3e6ab87b4cf4a8a8243d6d48f",
+      "bytes": 356
+    },
+    {
+      "path": "docs/ART_DIRECTION.md",
+      "sha256": "1125886603aa6daabcdee4e405893bd805c804f8a2b1e7aab49271fc747efdf3",
+      "bytes": 1957
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "sha256": "bfca0d3e4f64e570dac4098627edc96001745a8fe10b74a23dfedc31f94659cf",
+      "bytes": 6904
+    },
+    {
+      "path": "docs/PREVIEWS.md",
+      "sha256": "5a5d7eec2df4174bdc188fe4b779b409973974b128462efc6c216cecd913717f",
+      "bytes": 1652
+    },
+    {
+      "path": "docs/SOURCE_AUDIT.md",
+      "sha256": "7ed525de162ecdf789368e38cfdd59986b5c85e792944f64156a6d8d46735ad9",
+      "bytes": 1732
+    },
+    {
+      "path": "illumination_profile.json",
+      "sha256": "afae296dabeea33ba68840b7009378a3285f887e4ee56bcf2d8fd3b8dc9dc5db",
+      "bytes": 3605
+    },
+    {
+      "path": "previews/after.png",
+      "sha256": "98051aa8843cbd93ce431719bc7f14e2f07d6919e016e42d2afcaad0ef88e7da",
+      "bytes": 24251
+    },
+    {
+      "path": "previews/before.png",
+      "sha256": "48588c3403b0a017f47148b77e00adb1e30178124d688f0441d4232d7e1d513f",
+      "bytes": 21837
+    },
+    {
+      "path": "previews/before_after.png",
+      "sha256": "8f6fe1e40dbbe0b87f4cacaeb599efd74323a8067e9b4078443c0a7d74378d6b",
+      "bytes": 89512
+    },
+    {
+      "path": "previews/emission_only.png",
+      "sha256": "e55ebd8f67f1fc736545f77287af910813ed29a1740858b92d753092842b33b6",
+      "bytes": 21990
+    },
+    {
+      "path": "previews/spill_only.png",
+      "sha256": "2aa016d844298e83501e07a5a82946aba0a334527d08a3c6bc22dc47daa55daf",
+      "bytes": 24120
+    },
+    {
+      "path": "references/design_config.json",
+      "sha256": "275a79cade51bb81898ba454d67ff4c3d45ee3e8dd5718cabab83bc33285f46e",
+      "bytes": 2824
+    },
+    {
+      "path": "references/existing_foliage_manifest.json",
+      "sha256": "57192d0ae9b0c41556a6110e851700dc17e41d29df8b104fcd163c893e8613ac",
+      "bytes": 20164
+    },
+    {
+      "path": "references/spire_original_emission.png",
+      "sha256": "d280397f8ca2422171bd24930124dc3f1b8a70dbf7b483cbe0c54211479b96a8",
+      "bytes": 228
+    },
+    {
+      "path": "references/terrain_profile.json",
+      "sha256": "aad04e22131fc465a0e907e62e1656a40a4009049e90c806caba83f259fb0978",
+      "bytes": 2526
+    },
+    {
+      "path": "tools/validate_assets.py",
+      "sha256": "414f546afb6c4e88a3d5036897393f9d9adefd51ef15d560d41e9fdc5a60ff43",
+      "bytes": 897
+    }
+  ]
+}

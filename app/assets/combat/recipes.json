@@ -1,0 +1,204 @@
+{
+  "melee_lunge": {
+    "duration_ms": 580,
+    "loop": false,
+    "motion_unit": "native sprite pixels at 1x",
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.16,
+        "dx": -2,
+        "dy": 0
+      },
+      {
+        "t": 0.36,
+        "dx": 5,
+        "dy": -1,
+        "cue": "melee_slash"
+      },
+      {
+        "t": 0.57,
+        "dx": 7,
+        "dy": 0,
+        "cue": "impact_spark"
+      },
+      {
+        "t": 0.82,
+        "dx": 1,
+        "dy": 0
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "caster_action": {
+    "duration_ms": 720,
+    "loop": false,
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.2,
+        "dx": 0,
+        "dy": -2,
+        "cue": "charge_glyph"
+      },
+      {
+        "t": 0.45,
+        "dx": 0,
+        "dy": -1,
+        "cue": "arcane_bolt"
+      },
+      {
+        "t": 0.8,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "ranged_action": {
+    "duration_ms": 650,
+    "loop": false,
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.25,
+        "dx": -2,
+        "dy": 0
+      },
+      {
+        "t": 0.44,
+        "dx": 0,
+        "dy": 0,
+        "cue": "arcane_bolt"
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "take_hit": {
+    "duration_ms": 270,
+    "loop": false,
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.22,
+        "dx": -3,
+        "dy": 0,
+        "cue": "enemy_recoil_flash"
+      },
+      {
+        "t": 0.65,
+        "dx": 2,
+        "dy": 0
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "dodge": {
+    "duration_ms": 440,
+    "loop": false,
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.3,
+        "dx": -5,
+        "dy": 0,
+        "cue": "dodge_afterimage"
+      },
+      {
+        "t": 0.7,
+        "dx": -2,
+        "dy": 0
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "wait": {
+    "duration_ms": 1000,
+    "loop": true,
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.5,
+        "dx": 0,
+        "dy": -1
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "success": {
+    "duration_ms": 900,
+    "loop": false,
+    "keyframes": [
+      {
+        "t": 0,
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "t": 0.2,
+        "dx": 0,
+        "dy": -2,
+        "cue": "enemy_defeat"
+      },
+      {
+        "t": 0.6,
+        "dx": 0,
+        "dy": -3,
+        "cue": "victory_sparkle"
+      },
+      {
+        "t": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  }
+}

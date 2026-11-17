@@ -1,0 +1,430 @@
+{
+  "biome": "crystal_cavern",
+  "assets": [
+    {
+      "id": "cyan_crystal_tree_young",
+      "path": "assets/cyan_crystal_tree_young.png",
+      "size_px": [
+        37,
+        53
+      ],
+      "anchor_px": [
+        15,
+        52
+      ],
+      "old_anchor_px": [
+        14,
+        52
+      ],
+      "old_size_px": [
+        29,
+        53
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          10,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "2a88bf07877340630837426349b687979f82cc9b7f618135c305c3c711f852c0",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cyan_crystal_tree_developing",
+      "path": "assets/cyan_crystal_tree_developing.png",
+      "size_px": [
+        99,
+        109
+      ],
+      "anchor_px": [
+        44,
+        108
+      ],
+      "old_anchor_px": [
+        38,
+        108
+      ],
+      "old_size_px": [
+        76,
+        109
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          28,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "79b0eb7c6c66523b71a36e5def5f2debb431a700fa03dff9d4b2e805da71fb26",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "cyan_crystal_tree_mature",
+      "path": "assets/cyan_crystal_tree_mature.png",
+      "size_px": [
+        179,
+        176
+      ],
+      "anchor_px": [
+        77,
+        175
+      ],
+      "old_anchor_px": [
+        47,
+        175
+      ],
+      "old_size_px": [
+        101,
+        176
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          50,
+          16
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "6c6342138e6230c8bacc30b38eca662b91773132a47b1bdb772ce26a59c8137a",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "pink_crystal_tree_young",
+      "path": "assets/pink_crystal_tree_young.png",
+      "size_px": [
+        30,
+        48
+      ],
+      "anchor_px": [
+        17,
+        47
+      ],
+      "old_anchor_px": [
+        11,
+        47
+      ],
+      "old_size_px": [
+        24,
+        48
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          8,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "4ade2d012e48b3aa647b491dda003f4e6452378bbf41d4ca6461f51b006a4bff",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "pink_crystal_tree_developing",
+      "path": "assets/pink_crystal_tree_developing.png",
+      "size_px": [
+        79,
+        99
+      ],
+      "anchor_px": [
+        35,
+        98
+      ],
+      "old_anchor_px": [
+        27,
+        98
+      ],
+      "old_size_px": [
+        62,
+        99
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          22,
+          7
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "bd4dbde8731cef57fb37d7aebd0a8c5cd0458c98742eec7267deb4717dfd30d8",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "pink_crystal_tree_mature",
+      "path": "assets/pink_crystal_tree_mature.png",
+      "size_px": [
+        173,
+        160
+      ],
+      "anchor_px": [
+        75,
+        159
+      ],
+      "old_anchor_px": [
+        40,
+        159
+      ],
+      "old_size_px": [
+        95,
+        160
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          48,
+          16
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "9e15e67637fc4a679739ef3a28c9eaa5db1dc707e8f0c888de824622a86578e6",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "glowbells",
+      "path": "assets/glowbells.png",
+      "size_px": [
+        53,
+        56
+      ],
+      "anchor_px": [
+        27,
+        55
+      ],
+      "old_anchor_px": [
+        17,
+        55
+      ],
+      "old_size_px": [
+        45,
+        56
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "c7c074d2b8d1bc418018c9c85da598ff19abbac99bbf6c304416039e06850de5",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "crystal_fossil_fern",
+      "path": "assets/crystal_fossil_fern.png",
+      "size_px": [
+        68,
+        72
+      ],
+      "anchor_px": [
+        27,
+        71
+      ],
+      "old_anchor_px": [
+        34,
+        71
+      ],
+      "old_size_px": [
+        73,
+        72
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          19,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "a6b286f1fa256eaca961a703242a0d107acd8dcdf21d239a82ba235962a8ea30",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "mineral_shrub",
+      "path": "assets/mineral_shrub.png",
+      "size_px": [
+        69,
+        64
+      ],
+      "anchor_px": [
+        34,
+        63
+      ],
+      "old_anchor_px": [
+        30,
+        63
+      ],
+      "old_size_px": [
+        66,
+        64
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#17172B",
+        "#2A2948",
+        "#43416B",
+        "#676391",
+        "#967EB5",
+        "#3E667D",
+        "#7AB5C5",
+        "#C397C4",
+        "#B6A3FA",
+        "#86C5D6",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          19,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "4810f406aea89b23df4afebda7da45e7299c2e21b97e685bced5401e0623d5ca",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

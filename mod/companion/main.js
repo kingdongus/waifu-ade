@@ -1121,8 +1121,7 @@ export default class Companion extends View {
     const party = this.detachedChat() ? null : this.partyHud(cx);
     const resources = shared("companion.children");
     const resourceRow = childrenFresh(resources) ? resources.rows.find(r => r.terminal === this.contextProps()?.terminal && r.spawn === this.contextProps()?.spawn) : null;
-    const instructions = this.instructionsPanel();
-    return root.when(Boolean(party), el => el.child(party)).when(Boolean(instructions), el => el.child(instructions)).child(this.worktreePanel()).child(resourceMeters(resourceRow?.vitals, false, "companion-vitals")).child(list).child(this.questLog(resourceRow?.quests, ch)).when(Boolean(ask), (el) => el.child(ask)).when(Boolean(actions), (el) => el.child(actions)).child(this.inputRow(t, ch, term, ended));
+    return root.when(Boolean(party), el => el.child(party)).child(this.worktreePanel()).child(resourceMeters(resourceRow?.vitals, false, "companion-vitals")).child(list).child(this.questLog(resourceRow?.quests, ch)).when(Boolean(ask), (el) => el.child(ask)).when(Boolean(actions), (el) => el.child(actions)).child(this.inputRow(t, ch, term, ended));
   }
 
   /**
@@ -1477,5 +1476,5 @@ export default class Companion extends View {
 
   async close(_cx) {this.dispose();}
 }
-// The party HUD, worktree editor and shared instructions editor (party.js).
+// The party HUD and worktree editor (party.js).
 Object.assign(Companion.prototype, partyMethods);

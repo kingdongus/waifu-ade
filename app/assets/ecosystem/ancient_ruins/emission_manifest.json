@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "carved_stone_disc",
+      "path": "emission/carved_stone_disc_emission.png",
+      "size_px": [
+        118,
+        96
+      ],
+      "anchor_px": [
+        54,
+        95
+      ],
+      "selected_source_pixels": [
+        [
+          60,
+          45
+        ],
+        [
+          59,
+          44
+        ],
+        [
+          61,
+          45
+        ],
+        [
+          60,
+          44
+        ],
+        [
+          61,
+          44
+        ],
+        [
+          62,
+          45
+        ],
+        [
+          59,
+          43
+        ],
+        [
+          58,
+          43
+        ],
+        [
+          60,
+          43
+        ],
+        [
+          62,
+          44
+        ],
+        [
+          61,
+          43
+        ],
+        [
+          62,
+          43
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.3,
+        0.3,
+        0.7,
+        0.65
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#7FC9BC",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "ivy_pillar",
+      "path": "emission/ivy_pillar_emission.png",
+      "size_px": [
+        69,
+        144
+      ],
+      "anchor_px": [
+        34,
+        143
+      ],
+      "selected_source_pixels": [
+        [
+          28,
+          28
+        ],
+        [
+          27,
+          24
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          28,
+          9
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          24,
+          29
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.12,
+        0.05,
+        0.88,
+        0.3
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#9DAF91",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

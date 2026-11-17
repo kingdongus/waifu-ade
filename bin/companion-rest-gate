@@ -1,0 +1,12 @@
+#!/bin/sh
+# Bind the replacement's identity, messages and quests before the harness starts.
+ready=$1
+shift
+n=0
+while [ ! -f "$ready" ]; do
+  n=$((n + 1))
+  [ "$n" -lt 300 ] || exit 1
+  sleep 0.1
+done
+rm -f "$ready"
+exec "$@"

@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "heart_lanterns",
+      "path": "emission/heart_lanterns_emission.png",
+      "size_px": [
+        46,
+        72
+      ],
+      "anchor_px": [
+        24,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          25,
+          25
+        ],
+        [
+          27,
+          24
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          31,
+          13
+        ],
+        [
+          33,
+          17
+        ],
+        [
+          33,
+          16
+        ],
+        [
+          33,
+          31
+        ],
+        [
+          32,
+          13
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          17,
+          39
+        ],
+        [
+          34,
+          31
+        ],
+        [
+          16,
+          39
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.1,
+        0.9,
+        0.55
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#D8A0B6",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "blood_pods",
+      "path": "emission/blood_pods_emission.png",
+      "size_px": [
+        41,
+        64
+      ],
+      "anchor_px": [
+        19,
+        63
+      ],
+      "selected_source_pixels": [
+        [
+          25,
+          16
+        ],
+        [
+          24,
+          15
+        ],
+        [
+          25,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          21,
+          30
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          21,
+          31
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          20,
+          32
+        ],
+        [
+          22,
+          27
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.3,
+        0.22,
+        0.7,
+        0.7
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#BDA8BA",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

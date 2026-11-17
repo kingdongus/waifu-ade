@@ -1,0 +1,203 @@
+{
+  "schema": "hub_sky_assets/1",
+  "assets": [
+    {
+      "id": "00_void",
+      "path": "references/layers/00_void.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "pivot_px": [
+        960.0,
+        540.0
+      ],
+      "sha256": "499d1f15c448dd28511477689a56d3b7c9fec2600241a7208fffc20876d53877",
+      "role": "composition reference only",
+      "runtime_required": false,
+      "encoding": "precomposited RGBA scene layer",
+      "filter": "preserve existing pixel-art sampling",
+      "tileable": false
+    },
+    {
+      "id": "10_far",
+      "path": "references/layers/10_far.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "pivot_px": [
+        960.0,
+        540.0
+      ],
+      "sha256": "d5f74ab39f600b22461d9a760620ca248ed24b2bcfe589f1e45f9858dcac39db",
+      "role": "composition reference only",
+      "runtime_required": false,
+      "encoding": "precomposited RGBA scene layer",
+      "filter": "preserve existing pixel-art sampling",
+      "tileable": false
+    },
+    {
+      "id": "20_middle",
+      "path": "references/layers/20_middle.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "pivot_px": [
+        960.0,
+        540.0
+      ],
+      "sha256": "ef11edf3e0bfef34053c2f2653076a8341bb481947423256ab35a3b63e4ce2e2",
+      "role": "composition reference only",
+      "runtime_required": false,
+      "encoding": "precomposited RGBA scene layer",
+      "filter": "preserve existing pixel-art sampling",
+      "tileable": false
+    },
+    {
+      "id": "30_mist",
+      "path": "references/layers/30_mist.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "pivot_px": [
+        960.0,
+        540.0
+      ],
+      "sha256": "974d313fece56cf80c852d88a3d36ae82c0cd4c9f855edfa6c6f2a1db3182647",
+      "role": "composition reference only",
+      "runtime_required": false,
+      "encoding": "precomposited RGBA scene layer",
+      "filter": "preserve existing pixel-art sampling",
+      "tileable": false
+    },
+    {
+      "id": "40_playable_reference",
+      "path": "references/layers/40_playable_reference.png",
+      "size_px": [
+        1920,
+        1080
+      ],
+      "pivot_px": [
+        960.0,
+        540.0
+      ],
+      "sha256": "00106ac442fed6d456d5d84a3e4fc28fe2cce596cd21ad085d848c89c1fe6d46",
+      "role": "composition reference only",
+      "runtime_required": false,
+      "encoding": "precomposited RGBA scene layer",
+      "filter": "preserve existing pixel-art sampling",
+      "tileable": false
+    },
+    {
+      "id": "crossing_fog",
+      "path": "assets/crossing_fog.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "pivot_px": [
+        256.0,
+        171.0
+      ],
+      "sha256": "8d4cb43c1d352cdd54e3308828eb6da9926a53935aa0af854453616ef05a3eb2",
+      "role": "runtime cloud coverage",
+      "runtime_required": true,
+      "encoding": "straight RGBA white RGB with scalar coverage alpha",
+      "filter": "linear; clamp to transparent border",
+      "tileable": false
+    },
+    {
+      "id": "mineral_sweep",
+      "path": "assets/mineral_sweep.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "pivot_px": [
+        256.0,
+        171.0
+      ],
+      "sha256": "a2c74cf500d79a6ee21b4beb8031a4897cb17178c6625c75c62f31f28e0dd4d6",
+      "role": "runtime cloud coverage",
+      "runtime_required": true,
+      "encoding": "straight RGBA white RGB with scalar coverage alpha",
+      "filter": "linear; clamp to transparent border",
+      "tileable": false
+    },
+    {
+      "id": "mist_broken_ribbon",
+      "path": "assets/mist_broken_ribbon.png",
+      "size_px": [
+        768,
+        91
+      ],
+      "pivot_px": [
+        384.0,
+        45.5
+      ],
+      "sha256": "a33a0932ba3b95ea68e2a90757cb78656ef01efa662fc43f0dbb4bb5001aa6d2",
+      "role": "legacy loaded reference; unused by new sky draw",
+      "runtime_required": false,
+      "encoding": "straight RGBA white RGB with scalar coverage alpha",
+      "filter": "linear; clamp to transparent border",
+      "tileable": false
+    },
+    {
+      "id": "mist_low_bank",
+      "path": "assets/mist_low_bank.png",
+      "size_px": [
+        768,
+        91
+      ],
+      "pivot_px": [
+        384.0,
+        45.5
+      ],
+      "sha256": "12d99547d7bffd5ffc6615dcdc88e61f96625d1c84d676f53d7f9de2feac530a",
+      "role": "runtime cloud coverage",
+      "runtime_required": true,
+      "encoding": "straight RGBA white RGB with scalar coverage alpha",
+      "filter": "linear; clamp to transparent border",
+      "tileable": false
+    },
+    {
+      "id": "nebula_hollow",
+      "path": "assets/nebula_hollow.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "pivot_px": [
+        256.0,
+        171.0
+      ],
+      "sha256": "8dca4fe9cf1ee0bb4fb8aeb39ac10bc87046ebbba239644e3707b0e7a01c413f",
+      "role": "runtime cloud coverage",
+      "runtime_required": true,
+      "encoding": "straight RGBA white RGB with scalar coverage alpha",
+      "filter": "linear; clamp to transparent border",
+      "tileable": false
+    },
+    {
+      "id": "underside_wisp",
+      "path": "assets/underside_wisp.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "pivot_px": [
+        256.0,
+        171.0
+      ],
+      "sha256": "6f3d3e14c4b82a94fb477c680d279934bd165f1e0385801f273b7e4879a13cd4",
+      "role": "runtime cloud coverage",
+      "runtime_required": true,
+      "encoding": "straight RGBA white RGB with scalar coverage alpha",
+      "filter": "linear; clamp to transparent border",
+      "tileable": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "depth/mid_rooted_fragment.png": "4adfecf631f4b211f3121771baf5264a20478e1c861c98dd612455ec17083fe2",
+  "depth/mid_stone_shelf.png": "9296063635412997efa8409daadd3733f8264d5c529a561596ecc886bd48a548",
+  "depth/far_hanging_escarpment.png": "12cc264a2c19df6d2f7a87e928f0de23ba0cfe3ecef54d391254fac0d127c3d5",
+  "depth/far_broken_aqueduct.png": "d9c0e06cb1a7ff3ad424fc71a5328498ae705ed6db4b5756f566d749db5bcfa8",
+  "depth/mist_low_bank.png": "12d99547d7bffd5ffc6615dcdc88e61f96625d1c84d676f53d7f9de2feac530a",
+  "depth/mist_broken_ribbon.png": "a33a0932ba3b95ea68e2a90757cb78656ef01efa662fc43f0dbb4bb5001aa6d2",
+  "veils/underside_wisp_coverage.png": "6f3d3e14c4b82a94fb477c680d279934bd165f1e0385801f273b7e4879a13cd4",
+  "veils/nebula_hollow_coverage.png": "8dca4fe9cf1ee0bb4fb8aeb39ac10bc87046ebbba239644e3707b0e7a01c413f",
+  "veils/mineral_sweep_coverage.png": "a2c74cf500d79a6ee21b4beb8031a4897cb17178c6625c75c62f31f28e0dd4d6",
+  "veils/crossing_fog_coverage.png": "8d4cb43c1d352cdd54e3308828eb6da9926a53935aa0af854453616ef05a3eb2"
+}

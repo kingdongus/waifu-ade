@@ -1,0 +1,398 @@
+[
+  {
+    "biome": "poison_swamp",
+    "id": "tangled_mangrove_young",
+    "h": 58,
+    "old_size": [
+      47,
+      58
+    ],
+    "old_anchor": [
+      24,
+      57
+    ],
+    "role": "growth",
+    "subject": "old mangrove with asymmetric dark sage crown, thick tangled grounded buttress roots and hollow gaps. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: old mangrove with asymmetric dark sage crown, thick tangled grounded buttress roots and hollow gaps. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 58 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "tangled_mangrove_developing",
+    "h": 119,
+    "old_size": [
+      99,
+      119
+    ],
+    "old_anchor": [
+      48,
+      118
+    ],
+    "role": "growth",
+    "subject": "old mangrove with asymmetric dark sage crown, thick tangled grounded buttress roots and hollow gaps. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: old mangrove with asymmetric dark sage crown, thick tangled grounded buttress roots and hollow gaps. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 119 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "tangled_mangrove_mature",
+    "h": 192,
+    "old_size": [
+      199,
+      192
+    ],
+    "old_anchor": [
+      96,
+      191
+    ],
+    "role": "principal",
+    "subject": "old mangrove with asymmetric dark sage crown, thick tangled grounded buttress roots and hollow gaps. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: old mangrove with asymmetric dark sage crown, thick tangled grounded buttress roots and hollow gaps. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 192 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "acid_cap_mushrooms_young",
+    "h": 24,
+    "old_size": [
+      21,
+      24
+    ],
+    "old_anchor": [
+      9,
+      23
+    ],
+    "role": "growth",
+    "subject": "one connected colony of broad muted olive and sage mushroom caps, thick rooted stems, no dripping acid. EARLY growth: one small newly established form with very few branches or caps, an immature silhouette, not a shrunken adult",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Create ONE individual transparent pixel-art game sprite: one small button mushroom and one tiny bud. All share a small connected mycelium base. These are unmistakable TOADSTOOLS, rounded smooth umbrella caps with curved downward rims, pale visible radial GILLS below caps, thick pale unbranching individual cylindrical stalks. Muted olive green caps, beige sage stalks, deep plum shadows. NO trees, NO branches, NO foliage, NO woody trunk, NO tree roots. Swamp biome, ancient magical world. 3/4 RPG view 30 degrees down. Intended native height 24px; enlarged art built from simple broad solid pixel clusters, no texture noise. Palette #29283E,#515169,#15201F,#293C30,#4B6041,#849060,#594638,#7F6750,#4E5460,#AAC09A,#87D4AA,#A9BC85,#B4AB9E. Upper left light, 3 broad shades per material. Whole object visible. Transparent background, no ground disk, shadow, glow or halo, no outline tracing highlights, no labels. Hard opaque pixel edges.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "acid_cap_mushrooms_developing",
+    "h": 45,
+    "old_size": [
+      47,
+      45
+    ],
+    "old_anchor": [
+      21,
+      44
+    ],
+    "role": "growth",
+    "subject": "one connected colony of broad muted olive and sage mushroom caps, thick rooted stems, no dripping acid. DEVELOPING growth: a few asymmetric branches, leaves or caps, visibly intermediate and not as dense as mature",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Create ONE individual transparent pixel-art game sprite: three mushrooms at different heights, medium colony. All share a small connected mycelium base. These are unmistakable TOADSTOOLS, rounded smooth umbrella caps with curved downward rims, pale visible radial GILLS below caps, thick pale unbranching individual cylindrical stalks. Muted olive green caps, beige sage stalks, deep plum shadows. NO trees, NO branches, NO foliage, NO woody trunk, NO tree roots. Swamp biome, ancient magical world. 3/4 RPG view 30 degrees down. Intended native height 45px; enlarged art built from simple broad solid pixel clusters, no texture noise. Palette #29283E,#515169,#15201F,#293C30,#4B6041,#849060,#594638,#7F6750,#4E5460,#AAC09A,#87D4AA,#A9BC85,#B4AB9E. Upper left light, 3 broad shades per material. Whole object visible. Transparent background, no ground disk, shadow, glow or halo, no outline tracing highlights, no labels. Hard opaque pixel edges.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "acid_cap_mushrooms_mature",
+    "h": 72,
+    "old_size": [
+      74,
+      72
+    ],
+    "old_anchor": [
+      35,
+      71
+    ],
+    "role": "principal",
+    "subject": "one connected colony of broad muted olive and sage mushroom caps, thick rooted stems, no dripping acid. MATURE growth: full established asymmetrical form, strong principal silhouette and clear negative spaces",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Create ONE individual transparent pixel-art game sprite: five mushrooms at different heights, full mature colony. All share a small connected mycelium base. These are unmistakable TOADSTOOLS, rounded smooth umbrella caps with curved downward rims, pale visible radial GILLS below caps, thick pale unbranching individual cylindrical stalks. Muted olive green caps, beige sage stalks, deep plum shadows. NO trees, NO branches, NO foliage, NO woody trunk, NO tree roots. Swamp biome, ancient magical world. 3/4 RPG view 30 degrees down. Intended native height 72px; enlarged art built from simple broad solid pixel clusters, no texture noise. Palette #29283E,#515169,#15201F,#293C30,#4B6041,#849060,#594638,#7F6750,#4E5460,#AAC09A,#87D4AA,#A9BC85,#B4AB9E. Upper left light, 3 broad shades per material. Whole object visible. Transparent background, no ground disk, shadow, glow or halo, no outline tracing highlights, no labels. Hard opaque pixel edges.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "glowing_mushrooms",
+    "h": 48,
+    "old_size": [
+      41,
+      48
+    ],
+    "old_anchor": [
+      20,
+      47
+    ],
+    "role": "accent",
+    "subject": "small connected colony of olive-green mushrooms with tiny pale green gill marks, no bloom",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: small connected colony of olive-green mushrooms with tiny pale green gill marks, no bloom\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 48 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "sealed_bog_pod",
+    "h": 64,
+    "old_size": [
+      55,
+      64
+    ],
+    "old_anchor": [
+      24,
+      63
+    ],
+    "role": "accent",
+    "subject": "one closed knobbly bog pod with a small pale green aperture and a grounded root base, no radiation symbol",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one closed knobbly bog pod with a small pale green aperture and a grounded root base, no radiation symbol\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 64 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "bog_lotus",
+    "h": 40,
+    "old_size": [
+      44,
+      40
+    ],
+    "old_anchor": [
+      21,
+      39
+    ],
+    "role": "ground",
+    "subject": "one low matte violet bog lotus with thick leaves, root foot visible, no water disk",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one low matte violet bog lotus with thick leaves, root foot visible, no water disk\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 40 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "marsh_reeds",
+    "h": 56,
+    "old_size": [
+      45,
+      56
+    ],
+    "old_anchor": [
+      21,
+      55
+    ],
+    "role": "ground",
+    "subject": "one coarse uneven clump of muted sage reeds with two dry seed heads",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one coarse uneven clump of muted sage reeds with two dry seed heads\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 56 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "mire_stump",
+    "h": 104,
+    "old_size": [
+      118,
+      104
+    ],
+    "old_anchor": [
+      57,
+      103
+    ],
+    "role": "structure",
+    "subject": "one hollow old mire stump, moss on jagged rim and broad twisted root feet",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one hollow old mire stump, moss on jagged rim and broad twisted root feet\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 104 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  },
+  {
+    "biome": "poison_swamp",
+    "id": "pitcher_plant",
+    "h": 64,
+    "old_size": [
+      54,
+      64
+    ],
+    "old_anchor": [
+      23,
+      63
+    ],
+    "role": "structure",
+    "subject": "one small rooted cluster of three closed or partly open muted violet pitcher plants, botanical no teeth",
+    "palette": [
+      "#29283E",
+      "#515169",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "package": "poison_swamp_flora_readability",
+    "prompt": "Use case: stylized-concept. Generate ONE isolated individual game flora sprite on genuinely transparent background. Subject: one small rooted cluster of three closed or partly open muted violet pitcher plants, botanical no teeth\nReadability overhaul for poison swamp in an ancient ruined magical island RPG. Native intended height 64 pixels: render enlarged but build it from big coherent pixel clusters. Thick leaf/frond/branch groups, solid connected stems, dark interior masses and simple clear negative spaces. Each leaf/cap/limb has 2\u20133 broad material planes. Large canopies use 3\u20135 solid foliage masses, not individual leaves. Groundcover uses 3\u20137 broad blades/caps, never hairline strands. Preserve the named growth stage: juveniles are simpler and structurally younger, mature forms genuinely branch more. Three-quarter RPG view about 30 degrees down, upright with shallow top surfaces. Full rooted base visible, one connected plant/colony only. Neutral upper-left material light. Restricted muted palette: #29283E, #515169, #15201F, #293C30, #4B6041, #849060, #594638, #7F6750, #4E5460, #AAC09A, #87D4AA, #A9BC85, #B4AB9E. Choose 6\u20138 of these colors coherently. Highlight only selected top planes, not every contour. NO thin pale outlines, no stippling, no dither, no noise, no scattered one-pixel specks, no photoreal texture, no blur, NO glow, NO halo, NO cast shadow, no ground disk, no label, no sheet, no scenery or extra objects. Hard square pixel-art edges, solid opaque body and transparent exterior. Keep a small transparent safety margin for cropping. Botanical and mineral fantasy, no gore or human remains.",
+    "status": "complete"
+  }
+]

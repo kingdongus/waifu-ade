@@ -1,0 +1,36 @@
+{
+  "biome": "cyberpunk_city",
+  "title": "Cyberpunk City Weather & Surface Response",
+  "states": [
+    "calm",
+    "street_haze",
+    "fine_rain"
+  ],
+  "motion": "rain",
+  "tint": "#6C777F",
+  "vision": "Fine slanted drizzle and low street haze; inherited lights remain the only illumination sources.",
+  "surface_response": "Restrict brief wet reflections to exposed paving/metal, excluding vegetation, signage and windows.",
+  "seed": 61017,
+  "activity_independent": true,
+  "reference_epoch_seconds": 900,
+  "transition_seconds": 45,
+  "state_probability": [
+    0.6,
+    0.25,
+    0.15
+  ],
+  "particle_count": 48,
+  "particle_alpha": 0.23,
+  "mist_alpha_cap": 0.105,
+  "foreground_mist_cap": 0.026,
+  "response_max": 0.24,
+  "response_rise_seconds": 80,
+  "response_decay_seconds": 240,
+  "gif_seconds": 8,
+  "gif_frames": 96,
+  "gif_fps": 12,
+  "mist_period_seconds": 48,
+  "preview_light_multiplier": 0.72,
+  "production_receiver_masks_required": true,
+  "water_rings_included": false
+}

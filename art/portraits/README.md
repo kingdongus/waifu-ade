@@ -33,6 +33,57 @@ settings.json), which is exactly 1:1 on a 2x display.
 
 ## Current roster sources
 
+The `characters_batch_3` import adds nine characters, taking the cast to 41:
+Chad, Virgin, Harambe, Handsome Starfish, Bee Pepe, Chad Pepe, Gold Pepe,
+Ugandan Pepe, and Blobfish. First-pass voices are in `src/roster/batch-three.ts`.
+Ugandan Knuckles receives all seven new portraits while retaining his identity
+and personality. Sixteen existing companions receive walking art only.
+`art/character-batches/batch-three.json` records the exact mapping; source PNGs
+are copied unchanged. Bogdanoff maps to Boggi, Pepe Italy to Pepe, Joseph to
+Tequila J (`joseph`), and The Archivist to `the-archivist`.
+
+Harambe, Chad Pepe and Gigachad use 64px walking cells. Blobfish and Ugandan
+Pepe use the supplied 16px versions; everyone else in this batch uses 32px,
+including Knuckles to preserve his existing world size. Optional variants are
+retained in `art/walks/<id>/variants/` but are not loaded by the app.
+
+Reimport and regenerate the Rust app's shared art and metadata with:
+
+```sh
+node scripts/import-character-batch.ts art/character-batches/batch-three.json /path/to/characters_batch_3
+npm run sprites
+npm run walks
+node scripts/build-chat-goldens.ts
+node scripts/build-hub-goldens.ts
+```
+
+The importer validates the complete batch before copying and supports `--check`
+for a byte-for-byte source audit. Restart the Rust GUI to load the new roster.
+
+The advertised 4×4 dimensions do not guarantee correctly spaced animation
+frames: 28 current sheets have compressed horizontal spacing. `build-walks.ts`
+registers these with `src/walks.ts`: find the four bodies in each row, split in
+transparent gaps, remove the consistent column drift, and align the directional
+ground lines. It preserves every visible source pixel and the within-cycle
+vertical motion. Regular sheets retain their original slicing. Source PNGs
+remain untouched; regenerated bounds follow the corrected display frames.
+Miso also has an explicit `rowCuts` override in the batch manifest: her upward
+ear tips begin above the nominal fourth row. Keep them with that row so they
+cannot be mistaken for feet beneath the right-facing frames.
+
+The `characters_batch_2` import adds twelve characters and refreshes Cheems,
+Maurice, and Gilgamesh. Its exact source mapping is recorded in
+`art/character-batches/batch-two.json`; all source PNGs are copied unchanged.
+New voices are in `src/roster/batch-two.ts`.
+
+Cheems replaces Biscuit's appearance and persona while retaining the `biscuit`
+storage key for existing sessions and quests. `--character cheems` is an alias
+for that same roster entry. The source note's “cheers” refers to Cheems.
+Phrongo and James use the supplied 32px walking variants; Big Cheese and
+Maurice use 16px, and Gilgamesh uses 64px. The two Maurice sets in the batch
+are identical. The unused bunny sheet is saved in
+`art/unreleased/overweight-bunny`, pending a future character and portraits.
+
 The eleven `ch_*` Downloads sets were copied here without modifying their
 original PNGs. `ch_the_archivist` maps to `the-archivist`, and `ch_joseph`
 to `joseph`. Soleil uses the primary warm set, not the bonus dark set.

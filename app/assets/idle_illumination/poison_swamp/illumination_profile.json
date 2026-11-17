@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "poison_swamp",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/poison_swamp_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        23.98,
+        31.55
+      ],
+      "tint": "#87D4AA",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "aecfdd33994721cc18e8414722cb0fd82021489b1038dacbb24a0ca92198f5a0",
+      "mask_sha256": "866d48f346976946b285acfca6aae9fc9363d1c2a979abb23848b1e702ef8d6e",
+      "mask_nonzero_pixels": 147,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "20_glowing_mushrooms.png",
+      "albedo": "assets/20_glowing_mushrooms.png",
+      "emission_mask": "assets/20_glowing_mushrooms_emission.png",
+      "size": [
+        80,
+        80
+      ],
+      "anchor": [
+        47,
+        79
+      ],
+      "light_origin_px": [
+        39.5,
+        54.33
+      ],
+      "tint": "#87D4AA",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "7763506ea609213d499a67d8cd932961363426e2a3d5ac66c618db511f82a86d",
+      "mask_sha256": "e673c4faa2bd6ca2a84cb2db53220b0b0b68146a044f36c6f341eeb27ef3dafa",
+      "mask_nonzero_pixels": 24,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "11_radioactive_pod.png",
+      "albedo": "assets/11_radioactive_pod.png",
+      "emission_mask": "assets/11_radioactive_pod_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        27,
+        63
+      ],
+      "light_origin_px": [
+        28.0,
+        40.0
+      ],
+      "tint": "#A9BC85",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "e22bc34e09640ca2f0514daead688e078c7eafa27add61d92c4d8720be134b1a",
+      "mask_sha256": "c2080fa4dfa03dcd1ff73851c81f3f6882aeddc6b978db06e3e069084f930a92",
+      "mask_nonzero_pixels": 5,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

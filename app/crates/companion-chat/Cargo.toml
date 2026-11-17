@@ -1,0 +1,17 @@
+[package]
+name = "companion-chat"
+version = "0.1.0"
+description = "The companion chat's logic, ported from the mod: prompt display, rich-text layout, portraits, effects"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+fancy-regex = "0.14"
+companion-state = { path = "../companion-state" }
+
+[lints]
+workspace = true

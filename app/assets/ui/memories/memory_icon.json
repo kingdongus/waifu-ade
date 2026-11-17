@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "id": "memories",
+  "label": "Memories",
+  "identity": "Lavender side-profile brain with three descending roots",
+  "minimumLogicalSize": 20,
+  "exports": [
+    {
+      "path": "assets/icons/memories_20.png",
+      "logicalSize": 20,
+      "density": 1,
+      "sizePx": [
+        20,
+        20
+      ]
+    },
+    {
+      "path": "assets/icons/memories_20@2x.png",
+      "logicalSize": 20,
+      "density": 2,
+      "sizePx": [
+        40,
+        40
+      ]
+    },
+    {
+      "path": "assets/icons/memories_24.png",
+      "logicalSize": 24,
+      "density": 1,
+      "sizePx": [
+        24,
+        24
+      ]
+    },
+    {
+      "path": "assets/icons/memories_24@2x.png",
+      "logicalSize": 24,
+      "density": 2,
+      "sizePx": [
+        48,
+        48
+      ]
+    },
+    {
+      "path": "assets/icons/memories_28.png",
+      "logicalSize": 28,
+      "density": 1,
+      "sizePx": [
+        28,
+        28
+      ]
+    },
+    {
+      "path": "assets/icons/memories_28@2x.png",
+      "logicalSize": 28,
+      "density": 2,
+      "sizePx": [
+        56,
+        56
+      ]
+    },
+    {
+      "path": "assets/icons/memories_32.png",
+      "logicalSize": 32,
+      "density": 1,
+      "sizePx": [
+        32,
+        32
+      ]
+    },
+    {
+      "path": "assets/icons/memories_32@2x.png",
+      "logicalSize": 32,
+      "density": 2,
+      "sizePx": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "assets/icons/memories_40.png",
+      "logicalSize": 40,
+      "density": 1,
+      "sizePx": [
+        40,
+        40
+      ]
+    },
+    {
+      "path": "assets/icons/memories_40@2x.png",
+      "logicalSize": 40,
+      "density": 2,
+      "sizePx": [
+        80,
+        80
+      ]
+    },
+    {
+      "path": "assets/icons/memories_48.png",
+      "logicalSize": 48,
+      "density": 1,
+      "sizePx": [
+        48,
+        48
+      ]
+    },
+    {
+      "path": "assets/icons/memories_48@2x.png",
+      "logicalSize": 48,
+      "density": 2,
+      "sizePx": [
+        96,
+        96
+      ]
+    }
+  ],
+  "roles": {
+    "toolbar": {
+      "logicalSize": 28,
+      "alternateSize": 32,
+      "group": "center",
+      "after": "key_items"
+    },
+    "card_action": {
+      "logicalSize": 20,
+      "label": "Memories"
+    },
+    "chat_action": {
+      "logicalSize": 20,
+      "label": "Memories"
+    },
+    "window_title": {
+      "logicalSize": 32
+    },
+    "rootmind_tooltip": {
+      "logicalSize": 20
+    }
+  },
+  "action": {
+    "general": "memories.open({actorId:null})",
+    "actor_context": "memories.open({actorId:stableActorId})"
+  },
+  "states": {
+    "normal": "Original lavender artwork",
+    "hover": "Unchanged icon on shared ivory-lit stone control",
+    "focus": "Same artwork plus visible control outline",
+    "disabled": "Same artwork at 40% opacity; only when action truly unavailable"
+  },
+  "doNotUse": [
+    "key glyph",
+    "lightning",
+    "generic document",
+    "emoji brain",
+    "miniature world Rootmind sprite"
+  ]
+}

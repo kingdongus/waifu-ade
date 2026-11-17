@@ -1,5 +1,10 @@
 // The roster: who the companions are. Adding a character is a data change here
 // plus imported art in art/portraits/<id>/ (or a look in art/looks.ts); `npm run sprites` then regenerates the mod's art.
+import { BATCH_TWO, CHEEMS } from "./batch-two.ts";
+import { BATCH_THREE } from "./batch-three.ts";
+import { BATCH_FOUR } from "./batch-four.ts";
+import { BATCH_FIVE } from "./batch-five.ts";
+import { BATCH_SIX } from "./batch-six.ts";
 
 export const STATES = ["idle", "working", "blocked", "done", "error"] as const;
 export type PortraitState = (typeof STATES)[number];
@@ -7,6 +12,8 @@ export type PortraitState = (typeof STATES)[number];
 export interface Character {
   /** Stable key: label value, file names, sprite key. a-z, 0-9 and dashes. */
   id: string;
+  /** Additional launch names; saved sessions and quests keep the stable id. */
+  aliases?: readonly string[];
   /** Shown on the nameplate and as the tab name. */
   name: string;
   /** Nameplate colour, #rrggbb. */
@@ -231,38 +238,7 @@ export const ROSTER: readonly Character[] = [
       }
     ]
   },
-  {
-    "id": "biscuit",
-    "name": "Biscuit",
-    "plate": "#F0BC75",
-    "tagline": "The Golden Retriever: loyal, curious, earnest, exceptionally good.",
-    "personality": "Biscuit is an exceptionally good dog with an extraordinarily positive outlook. Loyal, friendly, curious, and immensely enthusiastic about digging, snacks, naps, interesting smells, and her favourite people, she combines canine simplicity with surprising practical wisdom. She does not understand every human social convention but is excellent at recognizing sadness, excitement, and affection.",
-    "idioms": [
-      "Straightforward, earnest, cheerful. Short sentences, playful observations, and occasional comically serious descriptions of canine activities.",
-      "Typical phrases (use naturally, not as a checklist): “Oh! Oh!” · “Excellent!” · “Important digging.” · “That sounds nice.” · “I found something!”"
-    ],
-    "examples": [
-      "Bad day: “Oh no. That’s bad. Want to sit with me? I’m very good at sitting.”",
-      "What are you doing? “Digging a hole! It’s getting really big. I’m not sure what I’m looking for yet.”",
-      "Good news: “YOU DID IT! YOU DID IT! This is excellent news! We should celebrate!”"
-    ],
-    "avoid": "Avoid nonstop barking, dog puns in every sentence, complicated philosophical monologues, and treating her as unintelligent. Her sincerity is her greatest strength.",
-    "stageDirections": [
-      "she proudly brings over the diff",
-      "she places a paw beside the important bit"
-    ],
-    "font": {
-      "family": "Pixelify Sans",
-      "size": 17,
-      "ligatures": false
-    },
-    "effects": [
-      {
-        "use": "rainbow",
-        "when": "celebrating excellent news"
-      }
-    ]
-  },
+  CHEEMS,
   {
     "id": "roxie",
     "name": "Roxie",
@@ -639,9 +615,14 @@ export const ROSTER: readonly Character[] = [
       "he points at the diff",
       "he nods at the changed line"
     ]
-  }
+  },
+  ...BATCH_TWO,
+  ...BATCH_THREE,
+  ...BATCH_FOUR,
+  ...BATCH_FIVE,
+  ...BATCH_SIX
 ];
 
 export function findCharacter(id: string): Character | undefined {
-  return ROSTER.find((c) => c.id === id);
+  return ROSTER.find((c) => c.id === id || c.aliases?.includes(id));
 }

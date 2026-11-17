@@ -1,0 +1,563 @@
+{
+  "source": "characters/batch6",
+  "portraits": {
+    "01_idle_closed.png": "idle",
+    "02_working.png": "working",
+    "03_worried_waiting.png": "blocked",
+    "04_happy.png": "done",
+    "05_devastated.png": "error",
+    "06_idle_talking.png": "talk",
+    "07_idle_blink.png": "blink"
+  },
+  "characters": [
+    {
+      "id": "tobacco-baby",
+      "change": "new",
+      "portraits": "tobacco_baby/package/portraits",
+      "sheet": "tobacco_baby/package/sprites/tobacco_baby_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "small",
+      "packageChecksumsSha256": "7755b517e541d7f954b83e7b369540354068d594072255ce3e2396d3a55fcd36"
+    },
+    {
+      "id": "piggofant",
+      "change": "new",
+      "portraits": "piggofant/package/portraits",
+      "sheet": "piggofant/package/sprites/piggofant_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "892da3b66d04ebaf657149bf97d7d872a22ace80bb59475c15bb548d05877b48"
+    },
+    {
+      "id": "amor",
+      "change": "new",
+      "portraits": "amor/package/portraits",
+      "sheet": "amor/package/sprites/amor_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "5ebdb8a05d6b738429f40d2b460f2a5dc79417545373ddb2705337e7ffab85d3"
+    },
+    {
+      "id": "sexy-tomato-man",
+      "change": "new",
+      "portraits": "sexy_tomato_man/package/portraits",
+      "sheet": "sexy_tomato_man/package/sprites/sexy_tomato_man_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "5a097184c0a98537486c6815e3160a3b20ef457129aa6b52cefc9e9a9e902086"
+    },
+    {
+      "id": "stylish-bug",
+      "change": "new",
+      "portraits": "stylish_bug/package/portraits",
+      "sheet": "stylish_bug/package/sprites/stylish_bug_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "fc0419479a9085c690a331cb60ed1179cd99548cb451d0078202e7391124ab97"
+    },
+    {
+      "id": "pilates-hippo",
+      "change": "new",
+      "portraits": "pilates_hippo/package/portraits",
+      "sheet": "pilates_hippo/package/sprites/pilates_hippo_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "06b55482ce2ea24307b53d8ea554193b085534900773c8407ceed1b73eab4a5e"
+    },
+    {
+      "id": "oda-madara",
+      "change": "new",
+      "portraits": "oda_madara/package/portraits",
+      "sheet": "oda_madara/package/sprites/oda_madara_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "7a5f4326e4d01801aed8cfe94f35753cc3159ec1ee401b8553048f117a69666f"
+    },
+    {
+      "id": "egg-shaped-man",
+      "change": "new",
+      "portraits": "egg_shaped_man/package/portraits",
+      "sheet": "egg_shaped_man/package/sprites/egg_shaped_man_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "4e7d7acfd1626522c77720baea5c755e9bfe24e4beae0c486b0afda9eee05081"
+    },
+    {
+      "id": "balaclava-titan",
+      "change": "new",
+      "portraits": "balaclava_titan/package/portraits",
+      "sheet": "balaclava_titan/package/sprites/balaclava_titan_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "e879409a5884c995383033f057a3f6bfdba1fe68faccd1db9969ef9bb3c1c952"
+    },
+    {
+      "id": "grumpy-bird",
+      "change": "new",
+      "portraits": "grumpy_bird/package/portraits",
+      "sheet": "grumpy_bird/package/sprites/grumpy_bird_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "small",
+      "packageChecksumsSha256": "f59599b31cb745f4cf2170d68a2d5b183726ff75cab32f3fb4ae85065edcbec5"
+    },
+    {
+      "id": "hensen-juang",
+      "change": "new",
+      "portraits": "hensen_juang/package/portraits",
+      "sheet": "hensen_juang/package/sprites/hensen_juang_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "d800cdc9d8e664f28f1f5dc74d638f2569d3f6b6e60788dfd33c3f04a327e57b"
+    },
+    {
+      "id": "uchinga-modara",
+      "change": "new",
+      "portraits": "uchinga_modara/package/portraits",
+      "sheet": "uchinga_modara/package/sprites/uchinga_modara_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "012e41756ae5676f6555ae7579f02481773fc9666bf47505a6905f1f09f63e2c"
+    },
+    {
+      "id": "booty-ghost-man",
+      "change": "new",
+      "portraits": "booty_ghost_man/package/portraits",
+      "sheet": "booty_ghost_man/package/sprites/booty_ghost_man_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "749628c2efb6ff7c84389ac8174c51b9bbb6e7a93e72d5ba54b2594e7e926ad5"
+    },
+    {
+      "id": "chad-cat",
+      "change": "new",
+      "portraits": "chad_cat/package/portraits",
+      "sheet": "chad_cat/package/sprites/chad_cat_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "8b3028c6959c7e71e452196280de1deb05bff8cd30ed17445448e84b4d2536ab"
+    },
+    {
+      "id": "round-horse",
+      "change": "new",
+      "portraits": "round_horse/package/portraits",
+      "sheet": "round_horse/package/sprites/round_horse_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "cd3aceedb4feb4aee395509df6cd99e70ece4b53f9cefc1f1d6838b6767d21e8"
+    },
+    {
+      "id": "potato-kid",
+      "change": "new",
+      "portraits": "potato_kid/package/portraits",
+      "sheet": "potato_kid/package/sprites/potato_kid_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "small",
+      "packageChecksumsSha256": "d98928a79392be3411176092529d4c9c857b5ad3d38ff2e69eeae3bee96ab5ee"
+    },
+    {
+      "id": "mythical-tiger-chicken",
+      "change": "new",
+      "portraits": "mythical_tiger_chicken/package/portraits",
+      "sheet": "mythical_tiger_chicken/package/sprites/mythical_tiger_chicken_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "f1c486c534133d6e95df568350d6ace5831bdcdbe53ae73dbd6ed1c4f51c81cb"
+    },
+    {
+      "id": "deadliest-cat",
+      "change": "new",
+      "portraits": "deadliest_cat/package/portraits",
+      "sheet": "deadliest_cat/package/sprites/deadliest_cat_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "2cbc7a0e80bb48f077db69afdb80a9d66e257dadc94a6c0f82ce3c0093815ffd"
+    },
+    {
+      "id": "knowing-moon",
+      "change": "new",
+      "portraits": "knowing_moon/package/portraits",
+      "sheet": "knowing_moon/package/sprites/knowing_moon_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "fed622b6e14eac34e6ef96f7ca82f450caa969253c06ec4631ab13617c26dac7"
+    },
+    {
+      "id": "white-buff-rabbit",
+      "change": "new",
+      "portraits": "white_buff_rabbit/package/portraits",
+      "sheet": "white_buff_rabbit/package/sprites/white_buff_rabbit_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "ba778cf2937fa7de5da24ee24921d7080d0f3b78cf178bfd47f6c5ce74026c58"
+    },
+    {
+      "id": "peachy-seel",
+      "change": "new",
+      "portraits": "peachy_seel/package/portraits",
+      "sheet": "peachy_seel/package/sprites/peachy_seel_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "5a697e3dde5390df30fc294baa8e1049417640954482c0c35e02fd09d81cd133"
+    },
+    {
+      "id": "daveed-tamer-of-worlds",
+      "change": "new",
+      "portraits": "daveed_tamer_of_worlds/package/portraits",
+      "sheet": "daveed_tamer_of_worlds/package/sprites/daveed_tamer_of_worlds_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "9b3aa9f92ab3a2403f9ff1cb5a5b7603c310abb68f7b42312fa42bad4a47dbd1"
+    },
+    {
+      "id": "comfy-egg",
+      "change": "new",
+      "portraits": "comfy_egg/package/portraits",
+      "sheet": "comfy_egg/package/sprites/comfy_egg_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "b0192687e307288526eca13cb003a4b5c9ab7daeb0b39dc197be6cc4b8afef85"
+    },
+    {
+      "id": "bunny-princess-man",
+      "change": "new",
+      "portraits": "bunny_princess_man/package/portraits",
+      "sheet": "bunny_princess_man/package/sprites/bunny_princess_man_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "31b7fb8b88eb5bfa8187764930a440686ca091455915addb8d09f98cd57517e9"
+    },
+    {
+      "id": "esoteric-egg",
+      "change": "new",
+      "portraits": "esoteric_egg/package/portraits",
+      "sheet": "esoteric_egg/package/sprites/esoteric_egg_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "small",
+      "packageChecksumsSha256": "f4d2c1caf4028dddffaea7a5016e76349035be5157aaabe8e56b473467d5d1e6"
+    },
+    {
+      "id": "lunk",
+      "change": "new",
+      "portraits": "lunk/package/portraits",
+      "sheet": "lunk/package/sprites/lunk_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "84dbcd31dfd010697b71d2053c6cba5e6697b7a1d328cb6b0f74f7acc4eb3d47"
+    },
+    {
+      "id": "darth-frog",
+      "change": "new",
+      "portraits": "darth_frog/package/portraits",
+      "sheet": "darth_frog/package/sprites/darth_frog_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "f89041fac50d7f689e1137d8456122e9cbf870efdad1530dbc17ed8de8b02b36"
+    },
+    {
+      "id": "shrek-shirt-magician",
+      "change": "new",
+      "portraits": "shrek_shirt_magician/package/portraits",
+      "sheet": "shrek_shirt_magician/package/sprites/shrek_shirt_magician_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "cfefb6eff7dbf62885faa2a9a1f28578c8ef2964b12720a0ecae7a029ed59796"
+    },
+    {
+      "id": "thicc-goth-gf",
+      "change": "new",
+      "portraits": "thicc_goth_gf/package/portraits",
+      "sheet": "thicc_goth_gf/package/sprites/thicc_goth_gf_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "normal",
+      "packageChecksumsSha256": "e2e70637f5402f30fe25fd00b0ec619698c2046a3cb20859e91ee8c96e68fbfa"
+    },
+    {
+      "id": "buff-peter",
+      "change": "new",
+      "portraits": "buff_peter/package/portraits",
+      "sheet": "buff_peter/package/sprites/buff_peter_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "af4cad8aedc806e3e67ee66ced6a1e21717cd56309f8df78a03b95a6fb32739f"
+    },
+    {
+      "id": "griffigo",
+      "change": "new",
+      "portraits": "griffigo/package/portraits",
+      "sheet": "griffigo/package/sprites/griffigo_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "medium",
+      "packageChecksumsSha256": "c5fb051e555b1e7b0a72c76729a71bb17b64c1e1f53d0cffd59148555e70204f"
+    },
+    {
+      "id": "tiger-belly-man",
+      "change": "new",
+      "portraits": "tiger_belly_man/package/portraits",
+      "sheet": "tiger_belly_man/package/sprites/tiger_belly_man_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160,
+      "size": "medium",
+      "packageChecksumsSha256": "166fa07a41a1e8238ec5b09d09914c9df7c4784bbe298fcec54eb4ad06c567d2"
+    },
+    {
+      "id": "gluttony",
+      "change": "new",
+      "portraits": "gluttony/package/portraits",
+      "sheet": "gluttony/package/sprites/gluttony_walk_4x4_64x64.png",
+      "cell": 64,
+      "height": 64,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 63
+      },
+      "durationMs": 160,
+      "size": "large",
+      "packageChecksumsSha256": "3dc6564f3f80e762653259caecb9a3e53833f53721e39cc109abd762169b4c34"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "insane-baby",
+      "reason": "Source manifest is unfinished; no complete package supplied."
+    }
+  ],
+  "verification": {
+    "completedPackages": 33,
+    "packageFileHashesVerified": 1254,
+    "sourceManifestSha256": "53cca367a65322987d9eaf1d9ea4da43452265f41d1c0d892308d665c5706205",
+    "sourceArt": "Imported byte-for-byte; generated display frames use the existing pipeline.",
+    "voices": "First-pass interpretation of design and working-pose notes.",
+    "integrationChecks": [
+      "TypeScript typecheck",
+      "9 portrait tests",
+      "7 walking and registration tests",
+      "Generated runtime roster check",
+      "Byte-for-byte source import check",
+      "12 native Hub, chat and Waifudex smoke cases"
+    ]
+  }
+}

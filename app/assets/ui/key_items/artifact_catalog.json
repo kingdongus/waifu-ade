@@ -1,0 +1,2950 @@
+{
+  "version": 1,
+  "count": 128,
+  "artifacts": [
+    {
+      "id": "artifact_001",
+      "name": "Cracked ivory tablet",
+      "archived_master": "assets/artifacts/artifact_001_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_001_40.png",
+        "row_2x": "assets/artifacts/artifact_001_80.png",
+        "detail_1x": "assets/artifacts/artifact_001_48.png",
+        "detail_2x": "assets/artifacts/artifact_001_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_002",
+      "name": "Crescent brass lens on a stand",
+      "archived_master": "assets/artifacts/artifact_002_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_002_40.png",
+        "row_2x": "assets/artifacts/artifact_002_80.png",
+        "detail_1x": "assets/artifacts/artifact_002_48.png",
+        "detail_2x": "assets/artifacts/artifact_002_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          222,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_003",
+      "name": "Green wax seal",
+      "archived_master": "assets/artifacts/artifact_003_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_003_40.png",
+        "row_2x": "assets/artifacts/artifact_003_80.png",
+        "detail_1x": "assets/artifacts/artifact_003_48.png",
+        "detail_2x": "assets/artifacts/artifact_003_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          444,
+          0,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_004",
+      "name": "Folded parchment map",
+      "archived_master": "assets/artifacts/artifact_004_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_004_40.png",
+        "row_2x": "assets/artifacts/artifact_004_80.png",
+        "detail_1x": "assets/artifacts/artifact_004_48.png",
+        "detail_2x": "assets/artifacts/artifact_004_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          665,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_005",
+      "name": "Violet crystal key",
+      "archived_master": "assets/artifacts/artifact_005_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_005_40.png",
+        "row_2x": "assets/artifacts/artifact_005_80.png",
+        "detail_1x": "assets/artifacts/artifact_005_48.png",
+        "detail_2x": "assets/artifacts/artifact_005_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          326,
+          330
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_006",
+      "name": "Bronze armillary sphere",
+      "archived_master": "assets/artifacts/artifact_006_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_006_40.png",
+        "row_2x": "assets/artifacts/artifact_006_80.png",
+        "detail_1x": "assets/artifacts/artifact_006_48.png",
+        "detail_2x": "assets/artifacts/artifact_006_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          326,
+          0,
+          313,
+          330
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_007",
+      "name": "Chained dark book",
+      "archived_master": "assets/artifacts/artifact_007_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_007_40.png",
+        "row_2x": "assets/artifacts/artifact_007_80.png",
+        "detail_1x": "assets/artifacts/artifact_007_48.png",
+        "detail_2x": "assets/artifacts/artifact_007_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 0,
+        "column": 6,
+        "rect": [
+          1330,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_008",
+      "name": "Small silver bell",
+      "archived_master": "assets/artifacts/artifact_008_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_008_40.png",
+        "row_2x": "assets/artifacts/artifact_008_80.png",
+        "detail_1x": "assets/artifacts/artifact_008_48.png",
+        "detail_2x": "assets/artifacts/artifact_008_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 0,
+        "column": 7,
+        "rect": [
+          1552,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_009",
+      "name": "Round brass compass",
+      "archived_master": "assets/artifacts/artifact_009_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_009_40.png",
+        "row_2x": "assets/artifacts/artifact_009_80.png",
+        "detail_1x": "assets/artifacts/artifact_009_48.png",
+        "detail_2x": "assets/artifacts/artifact_009_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_010",
+      "name": "Stoppered charcoal glass vial",
+      "archived_master": "assets/artifacts/artifact_010_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_010_40.png",
+        "row_2x": "assets/artifacts/artifact_010_80.png",
+        "detail_1x": "assets/artifacts/artifact_010_48.png",
+        "detail_2x": "assets/artifacts/artifact_010_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          222,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_011",
+      "name": "Broken stone crown",
+      "archived_master": "assets/artifacts/artifact_011_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_011_40.png",
+        "row_2x": "assets/artifacts/artifact_011_80.png",
+        "detail_1x": "assets/artifacts/artifact_011_48.png",
+        "detail_2x": "assets/artifacts/artifact_011_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          444,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_012",
+      "name": "Ivory quill with inkwell",
+      "archived_master": "assets/artifacts/artifact_012_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_012_40.png",
+        "row_2x": "assets/artifacts/artifact_012_80.png",
+        "detail_1x": "assets/artifacts/artifact_012_48.png",
+        "detail_2x": "assets/artifacts/artifact_012_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          639,
+          0,
+          322,
+          330
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_013",
+      "name": "Rolled scroll tied with sage ribbon",
+      "archived_master": "assets/artifacts/artifact_013_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_013_40.png",
+        "row_2x": "assets/artifacts/artifact_013_80.png",
+        "detail_1x": "assets/artifacts/artifact_013_48.png",
+        "detail_2x": "assets/artifacts/artifact_013_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 4,
+        "rect": [
+          887,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_014",
+      "name": "Triangular rune stone",
+      "archived_master": "assets/artifacts/artifact_014_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_014_40.png",
+        "row_2x": "assets/artifacts/artifact_014_80.png",
+        "detail_1x": "assets/artifacts/artifact_014_48.png",
+        "detail_2x": "assets/artifacts/artifact_014_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 5,
+        "rect": [
+          1109,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_015",
+      "name": "Bronze hourglass",
+      "archived_master": "assets/artifacts/artifact_015_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_015_40.png",
+        "row_2x": "assets/artifacts/artifact_015_80.png",
+        "detail_1x": "assets/artifacts/artifact_015_48.png",
+        "detail_2x": "assets/artifacts/artifact_015_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 6,
+        "rect": [
+          1330,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_016",
+      "name": "Small iron lantern",
+      "archived_master": "assets/artifacts/artifact_016_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_016_40.png",
+        "row_2x": "assets/artifacts/artifact_016_80.png",
+        "detail_1x": "assets/artifacts/artifact_016_48.png",
+        "detail_2x": "assets/artifacts/artifact_016_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 1,
+        "column": 7,
+        "rect": [
+          1552,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_017",
+      "name": "Carved bone whistle",
+      "archived_master": "assets/artifacts/artifact_017_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_017_40.png",
+        "row_2x": "assets/artifacts/artifact_017_80.png",
+        "detail_1x": "assets/artifacts/artifact_017_48.png",
+        "detail_2x": "assets/artifacts/artifact_017_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_018",
+      "name": "Silver feather brooch",
+      "archived_master": "assets/artifacts/artifact_018_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_018_40.png",
+        "row_2x": "assets/artifacts/artifact_018_80.png",
+        "detail_1x": "assets/artifacts/artifact_018_48.png",
+        "detail_2x": "assets/artifacts/artifact_018_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          961,
+          0,
+          303,
+          330
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_019",
+      "name": "Square brass puzzle box",
+      "archived_master": "assets/artifacts/artifact_019_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_019_40.png",
+        "row_2x": "assets/artifacts/artifact_019_80.png",
+        "detail_1x": "assets/artifacts/artifact_019_48.png",
+        "detail_2x": "assets/artifacts/artifact_019_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          444,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_020",
+      "name": "Obsidian mirror",
+      "archived_master": "assets/artifacts/artifact_020_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_020_40.png",
+        "row_2x": "assets/artifacts/artifact_020_80.png",
+        "detail_1x": "assets/artifacts/artifact_020_48.png",
+        "detail_2x": "assets/artifacts/artifact_020_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          330,
+          326,
+          310
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_021",
+      "name": "Three linked iron rings",
+      "archived_master": "assets/artifacts/artifact_021_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_021_40.png",
+        "row_2x": "assets/artifacts/artifact_021_80.png",
+        "detail_1x": "assets/artifacts/artifact_021_48.png",
+        "detail_2x": "assets/artifacts/artifact_021_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          326,
+          330,
+          313,
+          310
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_022",
+      "name": "Ancient copper coin",
+      "archived_master": "assets/artifacts/artifact_022_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_022_40.png",
+        "row_2x": "assets/artifacts/artifact_022_80.png",
+        "detail_1x": "assets/artifacts/artifact_022_48.png",
+        "detail_2x": "assets/artifacts/artifact_022_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 2,
+        "column": 5,
+        "rect": [
+          1109,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_023",
+      "name": "Ceramic oil lamp",
+      "archived_master": "assets/artifacts/artifact_023_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_023_40.png",
+        "row_2x": "assets/artifacts/artifact_023_80.png",
+        "detail_1x": "assets/artifacts/artifact_023_48.png",
+        "detail_2x": "assets/artifacts/artifact_023_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 2,
+        "column": 6,
+        "rect": [
+          1330,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_024",
+      "name": "Forked crystal tuning rod",
+      "archived_master": "assets/artifacts/artifact_024_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_024_40.png",
+        "row_2x": "assets/artifacts/artifact_024_80.png",
+        "detail_1x": "assets/artifacts/artifact_024_48.png",
+        "detail_2x": "assets/artifacts/artifact_024_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          639,
+          330,
+          322,
+          310
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_025",
+      "name": "Knotted green cord",
+      "archived_master": "assets/artifacts/artifact_025_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_025_40.png",
+        "row_2x": "assets/artifacts/artifact_025_80.png",
+        "detail_1x": "assets/artifacts/artifact_025_48.png",
+        "detail_2x": "assets/artifacts/artifact_025_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          961,
+          330,
+          303,
+          310
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_026",
+      "name": "Bronze hand sundial",
+      "archived_master": "assets/artifacts/artifact_026_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_026_40.png",
+        "row_2x": "assets/artifacts/artifact_026_80.png",
+        "detail_1x": "assets/artifacts/artifact_026_48.png",
+        "detail_2x": "assets/artifacts/artifact_026_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          222,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_027",
+      "name": "Tiny stone arch fragment",
+      "archived_master": "assets/artifacts/artifact_027_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_027_40.png",
+        "row_2x": "assets/artifacts/artifact_027_80.png",
+        "detail_1x": "assets/artifacts/artifact_027_48.png",
+        "detail_2x": "assets/artifacts/artifact_027_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          444,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_028",
+      "name": "Sealed parchment envelope",
+      "archived_master": "assets/artifacts/artifact_028_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_028_40.png",
+        "row_2x": "assets/artifacts/artifact_028_80.png",
+        "detail_1x": "assets/artifacts/artifact_028_48.png",
+        "detail_2x": "assets/artifacts/artifact_028_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          665,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_029",
+      "name": "Ornate silver bookmark",
+      "archived_master": "assets/artifacts/artifact_029_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_029_40.png",
+        "row_2x": "assets/artifacts/artifact_029_80.png",
+        "detail_1x": "assets/artifacts/artifact_029_48.png",
+        "detail_2x": "assets/artifacts/artifact_029_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          640,
+          326,
+          296
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_030",
+      "name": "Ivory chess knight",
+      "archived_master": "assets/artifacts/artifact_030_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_030_40.png",
+        "row_2x": "assets/artifacts/artifact_030_80.png",
+        "detail_1x": "assets/artifacts/artifact_030_48.png",
+        "detail_2x": "assets/artifacts/artifact_030_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 3,
+        "column": 5,
+        "rect": [
+          1109,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_031",
+      "name": "Jade scarab",
+      "archived_master": "assets/artifacts/artifact_031_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_031_40.png",
+        "row_2x": "assets/artifacts/artifact_031_80.png",
+        "detail_1x": "assets/artifacts/artifact_031_48.png",
+        "detail_2x": "assets/artifacts/artifact_031_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 3,
+        "column": 6,
+        "rect": [
+          1330,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_032",
+      "name": "Weathered brass telescope",
+      "archived_master": "assets/artifacts/artifact_032_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_032_40.png",
+        "row_2x": "assets/artifacts/artifact_032_80.png",
+        "detail_1x": "assets/artifacts/artifact_032_48.png",
+        "detail_2x": "assets/artifacts/artifact_032_96.png"
+      },
+      "source": "art/sheets/sheet_01.png",
+      "source_cell": {
+        "row": 3,
+        "column": 7,
+        "rect": [
+          1552,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_033",
+      "name": "Spiral fossil",
+      "archived_master": "assets/artifacts/artifact_033_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_033_40.png",
+        "row_2x": "assets/artifacts/artifact_033_80.png",
+        "detail_1x": "assets/artifacts/artifact_033_48.png",
+        "detail_2x": "assets/artifacts/artifact_033_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_034",
+      "name": "Red-brown clay amphora",
+      "archived_master": "assets/artifacts/artifact_034_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_034_40.png",
+        "row_2x": "assets/artifacts/artifact_034_80.png",
+        "detail_1x": "assets/artifacts/artifact_034_48.png",
+        "detail_2x": "assets/artifacts/artifact_034_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          222,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_035",
+      "name": "Crescent moon medallion",
+      "archived_master": "assets/artifacts/artifact_035_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_035_40.png",
+        "row_2x": "assets/artifacts/artifact_035_80.png",
+        "detail_1x": "assets/artifacts/artifact_035_48.png",
+        "detail_2x": "assets/artifacts/artifact_035_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          444,
+          0,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_036",
+      "name": "Wooden rune die",
+      "archived_master": "assets/artifacts/artifact_036_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_036_40.png",
+        "row_2x": "assets/artifacts/artifact_036_80.png",
+        "detail_1x": "assets/artifacts/artifact_036_48.png",
+        "detail_2x": "assets/artifacts/artifact_036_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          665,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_037",
+      "name": "Bronze mechanical beetle",
+      "archived_master": "assets/artifacts/artifact_037_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_037_40.png",
+        "row_2x": "assets/artifacts/artifact_037_80.png",
+        "detail_1x": "assets/artifacts/artifact_037_48.png",
+        "detail_2x": "assets/artifacts/artifact_037_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 4,
+        "rect": [
+          887,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_038",
+      "name": "Blue glass prism",
+      "archived_master": "assets/artifacts/artifact_038_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_038_40.png",
+        "row_2x": "assets/artifacts/artifact_038_80.png",
+        "detail_1x": "assets/artifacts/artifact_038_48.png",
+        "detail_2x": "assets/artifacts/artifact_038_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 5,
+        "rect": [
+          1109,
+          0,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_039",
+      "name": "Iron horseshoe",
+      "archived_master": "assets/artifacts/artifact_039_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_039_40.png",
+        "row_2x": "assets/artifacts/artifact_039_80.png",
+        "detail_1x": "assets/artifacts/artifact_039_48.png",
+        "detail_2x": "assets/artifacts/artifact_039_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 6,
+        "rect": [
+          1330,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_040",
+      "name": "Small carved wooden flute",
+      "archived_master": "assets/artifacts/artifact_040_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_040_40.png",
+        "row_2x": "assets/artifacts/artifact_040_80.png",
+        "detail_1x": "assets/artifacts/artifact_040_48.png",
+        "detail_2x": "assets/artifacts/artifact_040_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 0,
+        "column": 7,
+        "rect": [
+          1552,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_041",
+      "name": "Silver raven pin",
+      "archived_master": "assets/artifacts/artifact_041_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_041_40.png",
+        "row_2x": "assets/artifacts/artifact_041_80.png",
+        "detail_1x": "assets/artifacts/artifact_041_48.png",
+        "detail_2x": "assets/artifacts/artifact_041_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_042",
+      "name": "Stack of three stone disks",
+      "archived_master": "assets/artifacts/artifact_042_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_042_40.png",
+        "row_2x": "assets/artifacts/artifact_042_80.png",
+        "detail_1x": "assets/artifacts/artifact_042_48.png",
+        "detail_2x": "assets/artifacts/artifact_042_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          222,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_043",
+      "name": "Ivory comb",
+      "archived_master": "assets/artifacts/artifact_043_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_043_40.png",
+        "row_2x": "assets/artifacts/artifact_043_80.png",
+        "detail_1x": "assets/artifacts/artifact_043_48.png",
+        "detail_2x": "assets/artifacts/artifact_043_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          444,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_044",
+      "name": "Split geode",
+      "archived_master": "assets/artifacts/artifact_044_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_044_40.png",
+        "row_2x": "assets/artifacts/artifact_044_80.png",
+        "detail_1x": "assets/artifacts/artifact_044_48.png",
+        "detail_2x": "assets/artifacts/artifact_044_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          665,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_045",
+      "name": "Bronze weighing scales",
+      "archived_master": "assets/artifacts/artifact_045_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_045_40.png",
+        "row_2x": "assets/artifacts/artifact_045_80.png",
+        "detail_1x": "assets/artifacts/artifact_045_48.png",
+        "detail_2x": "assets/artifacts/artifact_045_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          326,
+          640,
+          313,
+          296
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_046",
+      "name": "Sage glass bottle with long neck",
+      "archived_master": "assets/artifacts/artifact_046_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_046_40.png",
+        "row_2x": "assets/artifacts/artifact_046_80.png",
+        "detail_1x": "assets/artifacts/artifact_046_48.png",
+        "detail_2x": "assets/artifacts/artifact_046_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 5,
+        "rect": [
+          1109,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_047",
+      "name": "Rusted skeleton key",
+      "archived_master": "assets/artifacts/artifact_047_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_047_40.png",
+        "row_2x": "assets/artifacts/artifact_047_80.png",
+        "detail_1x": "assets/artifacts/artifact_047_48.png",
+        "detail_2x": "assets/artifacts/artifact_047_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 6,
+        "rect": [
+          1330,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_048",
+      "name": "Tiny ship in a bottle",
+      "archived_master": "assets/artifacts/artifact_048_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_048_40.png",
+        "row_2x": "assets/artifacts/artifact_048_80.png",
+        "detail_1x": "assets/artifacts/artifact_048_48.png",
+        "detail_2x": "assets/artifacts/artifact_048_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 1,
+        "column": 7,
+        "rect": [
+          1552,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_049",
+      "name": "Folding brass fan",
+      "archived_master": "assets/artifacts/artifact_049_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_049_40.png",
+        "row_2x": "assets/artifacts/artifact_049_80.png",
+        "detail_1x": "assets/artifacts/artifact_049_48.png",
+        "detail_2x": "assets/artifacts/artifact_049_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          639,
+          640,
+          322,
+          296
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_050",
+      "name": "Stone sundial slab",
+      "archived_master": "assets/artifacts/artifact_050_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_050_40.png",
+        "row_2x": "assets/artifacts/artifact_050_80.png",
+        "detail_1x": "assets/artifacts/artifact_050_48.png",
+        "detail_2x": "assets/artifacts/artifact_050_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          222,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_051",
+      "name": "Black feather in silver clasp",
+      "archived_master": "assets/artifacts/artifact_051_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_051_40.png",
+        "row_2x": "assets/artifacts/artifact_051_80.png",
+        "detail_1x": "assets/artifacts/artifact_051_48.png",
+        "detail_2x": "assets/artifacts/artifact_051_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          444,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_052",
+      "name": "Copper acorn pendant",
+      "archived_master": "assets/artifacts/artifact_052_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_052_40.png",
+        "row_2x": "assets/artifacts/artifact_052_80.png",
+        "detail_1x": "assets/artifacts/artifact_052_48.png",
+        "detail_2x": "assets/artifacts/artifact_052_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          665,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_053",
+      "name": "Rolled star chart",
+      "archived_master": "assets/artifacts/artifact_053_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_053_40.png",
+        "row_2x": "assets/artifacts/artifact_053_80.png",
+        "detail_1x": "assets/artifacts/artifact_053_48.png",
+        "detail_2x": "assets/artifacts/artifact_053_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 4,
+        "rect": [
+          887,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_054",
+      "name": "Mossy stone cube",
+      "archived_master": "assets/artifacts/artifact_054_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_054_40.png",
+        "row_2x": "assets/artifacts/artifact_054_80.png",
+        "detail_1x": "assets/artifacts/artifact_054_48.png",
+        "detail_2x": "assets/artifacts/artifact_054_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 5,
+        "rect": [
+          1109,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_055",
+      "name": "Ornate empty picture frame",
+      "archived_master": "assets/artifacts/artifact_055_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_055_40.png",
+        "row_2x": "assets/artifacts/artifact_055_80.png",
+        "detail_1x": "assets/artifacts/artifact_055_48.png",
+        "detail_2x": "assets/artifacts/artifact_055_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 6,
+        "rect": [
+          1330,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_056",
+      "name": "Silver thimble",
+      "archived_master": "assets/artifacts/artifact_056_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_056_40.png",
+        "row_2x": "assets/artifacts/artifact_056_80.png",
+        "detail_1x": "assets/artifacts/artifact_056_48.png",
+        "detail_2x": "assets/artifacts/artifact_056_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 2,
+        "column": 7,
+        "rect": [
+          1552,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_057",
+      "name": "Bronze coiled spring",
+      "archived_master": "assets/artifacts/artifact_057_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_057_40.png",
+        "row_2x": "assets/artifacts/artifact_057_80.png",
+        "detail_1x": "assets/artifacts/artifact_057_48.png",
+        "detail_2x": "assets/artifacts/artifact_057_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_058",
+      "name": "Carved dragon tooth",
+      "archived_master": "assets/artifacts/artifact_058_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_058_40.png",
+        "row_2x": "assets/artifacts/artifact_058_80.png",
+        "detail_1x": "assets/artifacts/artifact_058_48.png",
+        "detail_2x": "assets/artifacts/artifact_058_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          222,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_059",
+      "name": "Green ceramic chalice",
+      "archived_master": "assets/artifacts/artifact_059_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_059_40.png",
+        "row_2x": "assets/artifacts/artifact_059_80.png",
+        "detail_1x": "assets/artifacts/artifact_059_48.png",
+        "detail_2x": "assets/artifacts/artifact_059_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          444,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_060",
+      "name": "Old leather journal",
+      "archived_master": "assets/artifacts/artifact_060_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_060_40.png",
+        "row_2x": "assets/artifacts/artifact_060_80.png",
+        "detail_1x": "assets/artifacts/artifact_060_48.png",
+        "detail_2x": "assets/artifacts/artifact_060_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          665,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_061",
+      "name": "Bone-handled magnifier",
+      "archived_master": "assets/artifacts/artifact_061_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_061_40.png",
+        "row_2x": "assets/artifacts/artifact_061_80.png",
+        "detail_1x": "assets/artifacts/artifact_061_48.png",
+        "detail_2x": "assets/artifacts/artifact_061_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          961,
+          640,
+          303,
+          296
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_062",
+      "name": "Chain with a stone weight",
+      "archived_master": "assets/artifacts/artifact_062_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_062_40.png",
+        "row_2x": "assets/artifacts/artifact_062_80.png",
+        "detail_1x": "assets/artifacts/artifact_062_48.png",
+        "detail_2x": "assets/artifacts/artifact_062_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 5,
+        "rect": [
+          1109,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_063",
+      "name": "Golden knot ornament",
+      "archived_master": "assets/artifacts/artifact_063_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_063_40.png",
+        "row_2x": "assets/artifacts/artifact_063_80.png",
+        "detail_1x": "assets/artifacts/artifact_063_48.png",
+        "detail_2x": "assets/artifacts/artifact_063_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 6,
+        "rect": [
+          1330,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_064",
+      "name": "Hourglass-shaped purple crystal",
+      "archived_master": "assets/artifacts/artifact_064_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_064_40.png",
+        "row_2x": "assets/artifacts/artifact_064_80.png",
+        "detail_1x": "assets/artifacts/artifact_064_48.png",
+        "detail_2x": "assets/artifacts/artifact_064_96.png"
+      },
+      "source": "art/sheets/sheet_02.png",
+      "source_cell": {
+        "row": 3,
+        "column": 7,
+        "rect": [
+          1552,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_065",
+      "name": "Broken marble hand",
+      "archived_master": "assets/artifacts/artifact_065_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_065_40.png",
+        "row_2x": "assets/artifacts/artifact_065_80.png",
+        "detail_1x": "assets/artifacts/artifact_065_48.png",
+        "detail_2x": "assets/artifacts/artifact_065_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_066",
+      "name": "Brass sextant",
+      "archived_master": "assets/artifacts/artifact_066_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_066_40.png",
+        "row_2x": "assets/artifacts/artifact_066_80.png",
+        "detail_1x": "assets/artifacts/artifact_066_48.png",
+        "detail_2x": "assets/artifacts/artifact_066_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 1,
+        "rect": [
+          222,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_067",
+      "name": "Small blue ceramic teapot",
+      "archived_master": "assets/artifacts/artifact_067_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_067_40.png",
+        "row_2x": "assets/artifacts/artifact_067_80.png",
+        "detail_1x": "assets/artifacts/artifact_067_48.png",
+        "detail_2x": "assets/artifacts/artifact_067_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          444,
+          0,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_068",
+      "name": "Ivory horn",
+      "archived_master": "assets/artifacts/artifact_068_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_068_40.png",
+        "row_2x": "assets/artifacts/artifact_068_80.png",
+        "detail_1x": "assets/artifacts/artifact_068_48.png",
+        "detail_2x": "assets/artifacts/artifact_068_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          665,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_069",
+      "name": "Black iron padlock",
+      "archived_master": "assets/artifacts/artifact_069_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_069_40.png",
+        "row_2x": "assets/artifacts/artifact_069_80.png",
+        "detail_1x": "assets/artifacts/artifact_069_48.png",
+        "detail_2x": "assets/artifacts/artifact_069_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 4,
+        "rect": [
+          887,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_070",
+      "name": "Red wax stamp tool",
+      "archived_master": "assets/artifacts/artifact_070_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_070_40.png",
+        "row_2x": "assets/artifacts/artifact_070_80.png",
+        "detail_1x": "assets/artifacts/artifact_070_48.png",
+        "detail_2x": "assets/artifacts/artifact_070_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 5,
+        "rect": [
+          1109,
+          0,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_071",
+      "name": "Silver crescent dagger relic",
+      "archived_master": "assets/artifacts/artifact_071_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_071_40.png",
+        "row_2x": "assets/artifacts/artifact_071_80.png",
+        "detail_1x": "assets/artifacts/artifact_071_48.png",
+        "detail_2x": "assets/artifacts/artifact_071_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 6,
+        "rect": [
+          1330,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_072",
+      "name": "Carved wooden owl",
+      "archived_master": "assets/artifacts/artifact_072_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_072_40.png",
+        "row_2x": "assets/artifacts/artifact_072_80.png",
+        "detail_1x": "assets/artifacts/artifact_072_48.png",
+        "detail_2x": "assets/artifacts/artifact_072_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 0,
+        "column": 7,
+        "rect": [
+          1552,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_073",
+      "name": "Round stone labyrinth",
+      "archived_master": "assets/artifacts/artifact_073_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_073_40.png",
+        "row_2x": "assets/artifacts/artifact_073_80.png",
+        "detail_1x": "assets/artifacts/artifact_073_48.png",
+        "detail_2x": "assets/artifacts/artifact_073_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_074",
+      "name": "Brass whistle",
+      "archived_master": "assets/artifacts/artifact_074_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_074_40.png",
+        "row_2x": "assets/artifacts/artifact_074_80.png",
+        "detail_1x": "assets/artifacts/artifact_074_48.png",
+        "detail_2x": "assets/artifacts/artifact_074_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          222,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_075",
+      "name": "Three-pointed bronze star",
+      "archived_master": "assets/artifacts/artifact_075_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_075_40.png",
+        "row_2x": "assets/artifacts/artifact_075_80.png",
+        "detail_1x": "assets/artifacts/artifact_075_48.png",
+        "detail_2x": "assets/artifacts/artifact_075_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          444,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_076",
+      "name": "Tied bundle of blank parchment",
+      "archived_master": "assets/artifacts/artifact_076_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_076_40.png",
+        "row_2x": "assets/artifacts/artifact_076_80.png",
+        "detail_1x": "assets/artifacts/artifact_076_48.png",
+        "detail_2x": "assets/artifacts/artifact_076_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          665,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_077",
+      "name": "Small green crystal tree",
+      "archived_master": "assets/artifacts/artifact_077_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_077_40.png",
+        "row_2x": "assets/artifacts/artifact_077_80.png",
+        "detail_1x": "assets/artifacts/artifact_077_48.png",
+        "detail_2x": "assets/artifacts/artifact_077_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 4,
+        "rect": [
+          887,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_078",
+      "name": "Iron arrowhead",
+      "archived_master": "assets/artifacts/artifact_078_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_078_40.png",
+        "row_2x": "assets/artifacts/artifact_078_80.png",
+        "detail_1x": "assets/artifacts/artifact_078_48.png",
+        "detail_2x": "assets/artifacts/artifact_078_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 5,
+        "rect": [
+          1109,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_079",
+      "name": "Ancient bronze mask",
+      "archived_master": "assets/artifacts/artifact_079_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_079_40.png",
+        "row_2x": "assets/artifacts/artifact_079_80.png",
+        "detail_1x": "assets/artifacts/artifact_079_48.png",
+        "detail_2x": "assets/artifacts/artifact_079_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 6,
+        "rect": [
+          1330,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_080",
+      "name": "Glass sphere in a claw stand",
+      "archived_master": "assets/artifacts/artifact_080_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_080_40.png",
+        "row_2x": "assets/artifacts/artifact_080_80.png",
+        "detail_1x": "assets/artifacts/artifact_080_48.png",
+        "detail_2x": "assets/artifacts/artifact_080_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 1,
+        "column": 7,
+        "rect": [
+          1552,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_081",
+      "name": "Knotted leather pouch",
+      "archived_master": "assets/artifacts/artifact_081_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_081_40.png",
+        "row_2x": "assets/artifacts/artifact_081_80.png",
+        "detail_1x": "assets/artifacts/artifact_081_48.png",
+        "detail_2x": "assets/artifacts/artifact_081_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_082",
+      "name": "Carved ivory cylinder",
+      "archived_master": "assets/artifacts/artifact_082_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_082_40.png",
+        "row_2x": "assets/artifacts/artifact_082_80.png",
+        "detail_1x": "assets/artifacts/artifact_082_48.png",
+        "detail_2x": "assets/artifacts/artifact_082_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          222,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_083",
+      "name": "Broken clock face",
+      "archived_master": "assets/artifacts/artifact_083_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_083_40.png",
+        "row_2x": "assets/artifacts/artifact_083_80.png",
+        "detail_1x": "assets/artifacts/artifact_083_48.png",
+        "detail_2x": "assets/artifacts/artifact_083_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          444,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_084",
+      "name": "Silver sea shell",
+      "archived_master": "assets/artifacts/artifact_084_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_084_40.png",
+        "row_2x": "assets/artifacts/artifact_084_80.png",
+        "detail_1x": "assets/artifacts/artifact_084_48.png",
+        "detail_2x": "assets/artifacts/artifact_084_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          665,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_085",
+      "name": "Copper compass rose plate",
+      "archived_master": "assets/artifacts/artifact_085_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_085_40.png",
+        "row_2x": "assets/artifacts/artifact_085_80.png",
+        "detail_1x": "assets/artifacts/artifact_085_48.png",
+        "detail_2x": "assets/artifacts/artifact_085_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 4,
+        "rect": [
+          887,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_086",
+      "name": "Small purple stone obelisk",
+      "archived_master": "assets/artifacts/artifact_086_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_086_40.png",
+        "row_2x": "assets/artifacts/artifact_086_80.png",
+        "detail_1x": "assets/artifacts/artifact_086_48.png",
+        "detail_2x": "assets/artifacts/artifact_086_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 5,
+        "rect": [
+          1109,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_087",
+      "name": "Wooden spool with gold thread",
+      "archived_master": "assets/artifacts/artifact_087_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_087_40.png",
+        "row_2x": "assets/artifacts/artifact_087_80.png",
+        "detail_1x": "assets/artifacts/artifact_087_48.png",
+        "detail_2x": "assets/artifacts/artifact_087_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 2,
+        "column": 6,
+        "rect": [
+          1330,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_088",
+      "name": "Bronze openwork cage",
+      "archived_master": "assets/artifacts/artifact_088_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_088_40.png",
+        "row_2x": "assets/artifacts/artifact_088_80.png",
+        "detail_1x": "assets/artifacts/artifact_088_48.png",
+        "detail_2x": "assets/artifacts/artifact_088_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          936,
+          326,
+          308
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_089",
+      "name": "Sealed ceramic urn",
+      "archived_master": "assets/artifacts/artifact_089_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_089_40.png",
+        "row_2x": "assets/artifacts/artifact_089_80.png",
+        "detail_1x": "assets/artifacts/artifact_089_48.png",
+        "detail_2x": "assets/artifacts/artifact_089_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_090",
+      "name": "Small iron anvil",
+      "archived_master": "assets/artifacts/artifact_090_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_090_40.png",
+        "row_2x": "assets/artifacts/artifact_090_80.png",
+        "detail_1x": "assets/artifacts/artifact_090_48.png",
+        "detail_2x": "assets/artifacts/artifact_090_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          222,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_091",
+      "name": "Sage ribbon rosette",
+      "archived_master": "assets/artifacts/artifact_091_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_091_40.png",
+        "row_2x": "assets/artifacts/artifact_091_80.png",
+        "detail_1x": "assets/artifacts/artifact_091_48.png",
+        "detail_2x": "assets/artifacts/artifact_091_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          444,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_092",
+      "name": "Folded metal wing",
+      "archived_master": "assets/artifacts/artifact_092_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_092_40.png",
+        "row_2x": "assets/artifacts/artifact_092_80.png",
+        "detail_1x": "assets/artifacts/artifact_092_48.png",
+        "detail_2x": "assets/artifacts/artifact_092_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          665,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_093",
+      "name": "Engraved silver cup",
+      "archived_master": "assets/artifacts/artifact_093_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_093_40.png",
+        "row_2x": "assets/artifacts/artifact_093_80.png",
+        "detail_1x": "assets/artifacts/artifact_093_48.png",
+        "detail_2x": "assets/artifacts/artifact_093_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 4,
+        "rect": [
+          887,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_094",
+      "name": "Stone door fragment",
+      "archived_master": "assets/artifacts/artifact_094_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_094_40.png",
+        "row_2x": "assets/artifacts/artifact_094_80.png",
+        "detail_1x": "assets/artifacts/artifact_094_48.png",
+        "detail_2x": "assets/artifacts/artifact_094_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 5,
+        "rect": [
+          1109,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_095",
+      "name": "Brass gear with missing tooth",
+      "archived_master": "assets/artifacts/artifact_095_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_095_40.png",
+        "row_2x": "assets/artifacts/artifact_095_80.png",
+        "detail_1x": "assets/artifacts/artifact_095_48.png",
+        "detail_2x": "assets/artifacts/artifact_095_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 6,
+        "rect": [
+          1330,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_096",
+      "name": "Red-brown polished seed pod",
+      "archived_master": "assets/artifacts/artifact_096_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_096_40.png",
+        "row_2x": "assets/artifacts/artifact_096_80.png",
+        "detail_1x": "assets/artifacts/artifact_096_48.png",
+        "detail_2x": "assets/artifacts/artifact_096_96.png"
+      },
+      "source": "art/sheets/sheet_03.png",
+      "source_cell": {
+        "row": 3,
+        "column": 7,
+        "rect": [
+          1552,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_097",
+      "name": "Double-ended bronze key",
+      "archived_master": "assets/artifacts/artifact_097_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_097_40.png",
+        "row_2x": "assets/artifacts/artifact_097_80.png",
+        "detail_1x": "assets/artifacts/artifact_097_48.png",
+        "detail_2x": "assets/artifacts/artifact_097_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 0,
+        "column": 0,
+        "rect": [
+          0,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_098",
+      "name": "Silver rain chime",
+      "archived_master": "assets/artifacts/artifact_098_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_098_40.png",
+        "row_2x": "assets/artifacts/artifact_098_80.png",
+        "detail_1x": "assets/artifacts/artifact_098_48.png",
+        "detail_2x": "assets/artifacts/artifact_098_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          326,
+          936,
+          313,
+          308
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_099",
+      "name": "White crystal cluster",
+      "archived_master": "assets/artifacts/artifact_099_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_099_40.png",
+        "row_2x": "assets/artifacts/artifact_099_80.png",
+        "detail_1x": "assets/artifacts/artifact_099_48.png",
+        "detail_2x": "assets/artifacts/artifact_099_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 0,
+        "column": 2,
+        "rect": [
+          444,
+          0,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_100",
+      "name": "Carved stone eye",
+      "archived_master": "assets/artifacts/artifact_100_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_100_40.png",
+        "row_2x": "assets/artifacts/artifact_100_80.png",
+        "detail_1x": "assets/artifacts/artifact_100_48.png",
+        "detail_2x": "assets/artifacts/artifact_100_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 0,
+        "column": 3,
+        "rect": [
+          665,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_101",
+      "name": "Black ceramic incense burner",
+      "archived_master": "assets/artifacts/artifact_101_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_101_40.png",
+        "row_2x": "assets/artifacts/artifact_101_80.png",
+        "detail_1x": "assets/artifacts/artifact_101_48.png",
+        "detail_2x": "assets/artifacts/artifact_101_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 0,
+        "column": 4,
+        "rect": [
+          887,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_102",
+      "name": "Bronze dragonfly pin",
+      "archived_master": "assets/artifacts/artifact_102_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_102_40.png",
+        "row_2x": "assets/artifacts/artifact_102_80.png",
+        "detail_1x": "assets/artifacts/artifact_102_48.png",
+        "detail_2x": "assets/artifacts/artifact_102_96.png"
+      },
+      "source": "art/sheets/readability.png",
+      "source_cell": {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          639,
+          936,
+          322,
+          308
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_103",
+      "name": "Green glass triangle",
+      "archived_master": "assets/artifacts/artifact_103_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_103_40.png",
+        "row_2x": "assets/artifacts/artifact_103_80.png",
+        "detail_1x": "assets/artifacts/artifact_103_48.png",
+        "detail_2x": "assets/artifacts/artifact_103_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 0,
+        "column": 6,
+        "rect": [
+          1330,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_104",
+      "name": "Wooden abacus",
+      "archived_master": "assets/artifacts/artifact_104_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_104_40.png",
+        "row_2x": "assets/artifacts/artifact_104_80.png",
+        "detail_1x": "assets/artifacts/artifact_104_48.png",
+        "detail_2x": "assets/artifacts/artifact_104_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 0,
+        "column": 7,
+        "rect": [
+          1552,
+          0,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_105",
+      "name": "Rolled leather tool wrap",
+      "archived_master": "assets/artifacts/artifact_105_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_105_40.png",
+        "row_2x": "assets/artifacts/artifact_105_80.png",
+        "detail_1x": "assets/artifacts/artifact_105_48.png",
+        "detail_2x": "assets/artifacts/artifact_105_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 0,
+        "rect": [
+          0,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_106",
+      "name": "Ivory fish carving",
+      "archived_master": "assets/artifacts/artifact_106_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_106_40.png",
+        "row_2x": "assets/artifacts/artifact_106_80.png",
+        "detail_1x": "assets/artifacts/artifact_106_48.png",
+        "detail_2x": "assets/artifacts/artifact_106_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 1,
+        "rect": [
+          222,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_107",
+      "name": "Crescent stone bowl",
+      "archived_master": "assets/artifacts/artifact_107_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_107_40.png",
+        "row_2x": "assets/artifacts/artifact_107_80.png",
+        "detail_1x": "assets/artifacts/artifact_107_48.png",
+        "detail_2x": "assets/artifacts/artifact_107_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 2,
+        "rect": [
+          444,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_108",
+      "name": "Small copper cauldron",
+      "archived_master": "assets/artifacts/artifact_108_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_108_40.png",
+        "row_2x": "assets/artifacts/artifact_108_80.png",
+        "detail_1x": "assets/artifacts/artifact_108_48.png",
+        "detail_2x": "assets/artifacts/artifact_108_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 3,
+        "rect": [
+          665,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_109",
+      "name": "Purple wax seal with triangle",
+      "archived_master": "assets/artifacts/artifact_109_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_109_40.png",
+        "row_2x": "assets/artifacts/artifact_109_80.png",
+        "detail_1x": "assets/artifacts/artifact_109_48.png",
+        "detail_2x": "assets/artifacts/artifact_109_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 4,
+        "rect": [
+          887,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_110",
+      "name": "Engraved iron gauntlet fragment",
+      "archived_master": "assets/artifacts/artifact_110_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_110_40.png",
+        "row_2x": "assets/artifacts/artifact_110_80.png",
+        "detail_1x": "assets/artifacts/artifact_110_48.png",
+        "detail_2x": "assets/artifacts/artifact_110_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 5,
+        "rect": [
+          1109,
+          222,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_111",
+      "name": "Silver spiral pendant",
+      "archived_master": "assets/artifacts/artifact_111_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_111_40.png",
+        "row_2x": "assets/artifacts/artifact_111_80.png",
+        "detail_1x": "assets/artifacts/artifact_111_48.png",
+        "detail_2x": "assets/artifacts/artifact_111_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 6,
+        "rect": [
+          1330,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_112",
+      "name": "Brass folding ruler",
+      "archived_master": "assets/artifacts/artifact_112_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_112_40.png",
+        "row_2x": "assets/artifacts/artifact_112_80.png",
+        "detail_1x": "assets/artifacts/artifact_112_48.png",
+        "detail_2x": "assets/artifacts/artifact_112_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 1,
+        "column": 7,
+        "rect": [
+          1552,
+          222,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_113",
+      "name": "Carved antler fork",
+      "archived_master": "assets/artifacts/artifact_113_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_113_40.png",
+        "row_2x": "assets/artifacts/artifact_113_80.png",
+        "detail_1x": "assets/artifacts/artifact_113_48.png",
+        "detail_2x": "assets/artifacts/artifact_113_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 0,
+        "rect": [
+          0,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_114",
+      "name": "Moss-covered stone mushroom",
+      "archived_master": "assets/artifacts/artifact_114_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_114_40.png",
+        "row_2x": "assets/artifacts/artifact_114_80.png",
+        "detail_1x": "assets/artifacts/artifact_114_48.png",
+        "detail_2x": "assets/artifacts/artifact_114_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 1,
+        "rect": [
+          222,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_115",
+      "name": "Small blue enamel shield",
+      "archived_master": "assets/artifacts/artifact_115_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_115_40.png",
+        "row_2x": "assets/artifacts/artifact_115_80.png",
+        "detail_1x": "assets/artifacts/artifact_115_48.png",
+        "detail_2x": "assets/artifacts/artifact_115_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 2,
+        "rect": [
+          444,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_116",
+      "name": "Wooden miniature bridge",
+      "archived_master": "assets/artifacts/artifact_116_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_116_40.png",
+        "row_2x": "assets/artifacts/artifact_116_80.png",
+        "detail_1x": "assets/artifacts/artifact_116_48.png",
+        "detail_2x": "assets/artifacts/artifact_116_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 3,
+        "rect": [
+          665,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_117",
+      "name": "Bronze circular lock",
+      "archived_master": "assets/artifacts/artifact_117_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_117_40.png",
+        "row_2x": "assets/artifacts/artifact_117_80.png",
+        "detail_1x": "assets/artifacts/artifact_117_48.png",
+        "detail_2x": "assets/artifacts/artifact_117_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 4,
+        "rect": [
+          887,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_118",
+      "name": "Gold thread tassel",
+      "archived_master": "assets/artifacts/artifact_118_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_118_40.png",
+        "row_2x": "assets/artifacts/artifact_118_80.png",
+        "detail_1x": "assets/artifacts/artifact_118_48.png",
+        "detail_2x": "assets/artifacts/artifact_118_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 5,
+        "rect": [
+          1109,
+          444,
+          221,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_119",
+      "name": "Charcoal stone pyramid",
+      "archived_master": "assets/artifacts/artifact_119_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_119_40.png",
+        "row_2x": "assets/artifacts/artifact_119_80.png",
+        "detail_1x": "assets/artifacts/artifact_119_48.png",
+        "detail_2x": "assets/artifacts/artifact_119_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 6,
+        "rect": [
+          1330,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_120",
+      "name": "Small silver torch relic",
+      "archived_master": "assets/artifacts/artifact_120_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_120_40.png",
+        "row_2x": "assets/artifacts/artifact_120_80.png",
+        "detail_1x": "assets/artifacts/artifact_120_48.png",
+        "detail_2x": "assets/artifacts/artifact_120_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 2,
+        "column": 7,
+        "rect": [
+          1552,
+          444,
+          222,
+          221
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_121",
+      "name": "Tall stoppered ivory bottle",
+      "archived_master": "assets/artifacts/artifact_121_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_121_40.png",
+        "row_2x": "assets/artifacts/artifact_121_80.png",
+        "detail_1x": "assets/artifacts/artifact_121_48.png",
+        "detail_2x": "assets/artifacts/artifact_121_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 0,
+        "rect": [
+          0,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_122",
+      "name": "Green stone leaf carving",
+      "archived_master": "assets/artifacts/artifact_122_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_122_40.png",
+        "row_2x": "assets/artifacts/artifact_122_80.png",
+        "detail_1x": "assets/artifacts/artifact_122_48.png",
+        "detail_2x": "assets/artifacts/artifact_122_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 1,
+        "rect": [
+          222,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_123",
+      "name": "Bronze lattice sphere",
+      "archived_master": "assets/artifacts/artifact_123_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_123_40.png",
+        "row_2x": "assets/artifacts/artifact_123_80.png",
+        "detail_1x": "assets/artifacts/artifact_123_48.png",
+        "detail_2x": "assets/artifacts/artifact_123_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 2,
+        "rect": [
+          444,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_124",
+      "name": "Ancient ceramic tile",
+      "archived_master": "assets/artifacts/artifact_124_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_124_40.png",
+        "row_2x": "assets/artifacts/artifact_124_80.png",
+        "detail_1x": "assets/artifacts/artifact_124_48.png",
+        "detail_2x": "assets/artifacts/artifact_124_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 3,
+        "rect": [
+          665,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_125",
+      "name": "Small brass balance weight",
+      "archived_master": "assets/artifacts/artifact_125_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_125_40.png",
+        "row_2x": "assets/artifacts/artifact_125_80.png",
+        "detail_1x": "assets/artifacts/artifact_125_48.png",
+        "detail_2x": "assets/artifacts/artifact_125_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 4,
+        "rect": [
+          887,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_126",
+      "name": "Copper ring with square gemstone",
+      "archived_master": "assets/artifacts/artifact_126_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_126_40.png",
+        "row_2x": "assets/artifacts/artifact_126_80.png",
+        "detail_1x": "assets/artifacts/artifact_126_48.png",
+        "detail_2x": "assets/artifacts/artifact_126_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 5,
+        "rect": [
+          1109,
+          665,
+          221,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_127",
+      "name": "Knotted silver chain",
+      "archived_master": "assets/artifacts/artifact_127_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_127_40.png",
+        "row_2x": "assets/artifacts/artifact_127_80.png",
+        "detail_1x": "assets/artifacts/artifact_127_48.png",
+        "detail_2x": "assets/artifacts/artifact_127_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 6,
+        "rect": [
+          1330,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    },
+    {
+      "id": "artifact_128",
+      "name": "Stone sun medallion",
+      "archived_master": "assets/artifacts/artifact_128_128.png",
+      "images": {
+        "row_1x": "assets/artifacts/artifact_128_40.png",
+        "row_2x": "assets/artifacts/artifact_128_80.png",
+        "detail_1x": "assets/artifacts/artifact_128_48.png",
+        "detail_2x": "assets/artifacts/artifact_128_96.png"
+      },
+      "source": "art/sheets/sheet_04.png",
+      "source_cell": {
+        "row": 3,
+        "column": 7,
+        "rect": [
+          1552,
+          665,
+          222,
+          222
+        ]
+      },
+      "scope_independent": true
+    }
+  ]
+}

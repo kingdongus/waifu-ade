@@ -1,0 +1,104 @@
+{
+  "version": "1",
+  "authority": "Agent harness session/episode state is authoritative; questId optional",
+  "event_maps": [
+    {
+      "event": "episode_started",
+      "vfx": "spawn_rift",
+      "action": "spawn one enemy in clear island location",
+      "semantics": "Do not require questId"
+    },
+    {
+      "event": "agent_thinking",
+      "vfx": "charge_glyph",
+      "action": "combat idle/casting loop",
+      "semantics": "Cosmetic, no progress implied"
+    },
+    {
+      "event": "tool_started",
+      "vfx": "melee_slash or arcane_bolt",
+      "action": "enqueue at most one cosmetic attack per cooldown",
+      "semantics": "Tool execution is not work completion"
+    },
+    {
+      "event": "tool_result_success",
+      "vfx": "impact_spark",
+      "action": "small impact reaction if visible",
+      "semantics": "Successful tool call is not successful episode"
+    },
+    {
+      "event": "tool_result_failure",
+      "vfx": "tool_error",
+      "action": "small recoil then resume or wait",
+      "semantics": "Tool error is not failed episode"
+    },
+    {
+      "event": "waiting_for_tool",
+      "vfx": "waiting_hourglass",
+      "action": "pause attacks, maintain enemy stance"
+    },
+    {
+      "event": "needs_user_input",
+      "vfx": "needs_user_input",
+      "action": "pause attacks; character click opens terminal"
+    },
+    {
+      "event": "activity_resumed",
+      "vfx": "none",
+      "action": "remove attention marker; allow ambient attacks to resume",
+      "semantics": "Do not treat resumption as a new episode"
+    },
+    {
+      "event": "agent_message_sent",
+      "vfx": "message_sent",
+      "action": "brief bubble above sender; no content in world"
+    },
+    {
+      "event": "agent_to_agent_message",
+      "vfx": "agent_signal",
+      "action": "small message signal between companion positions"
+    },
+    {
+      "event": "blocked",
+      "vfx": "blocked_lock",
+      "action": "freeze attacks and show lock marker"
+    },
+    {
+      "event": "retry",
+      "vfx": "retry_spiral",
+      "action": "small recovery; never extra enemy spawn"
+    },
+    {
+      "event": "confirmed_milestone",
+      "vfx": "milestone_pulse",
+      "action": "only from an authoritative milestone event"
+    },
+    {
+      "event": "confirmed_test_pass",
+      "vfx": "test_pass",
+      "action": "test celebration, not victory unless episode also completed"
+    },
+    {
+      "event": "episode_succeeded",
+      "vfx": "enemy_defeat + victory_sparkle",
+      "action": "resolve one encounter and use existing completion wisp once",
+      "semantics": "Success must be explicit and deduplicated"
+    },
+    {
+      "event": "episode_failed",
+      "vfx": "tool_error",
+      "action": "character retreat, enemy remains victorious then despawns",
+      "semantics": "Never emit success wisp"
+    },
+    {
+      "event": "episode_cancelled",
+      "vfx": "neutral_dissolve",
+      "action": "neutral visual cleanup; never emit success wisp"
+    },
+    {
+      "event": "episode_ended_unknown",
+      "vfx": "neutral_dissolve",
+      "action": "no success or failure claim"
+    }
+  ]
+}

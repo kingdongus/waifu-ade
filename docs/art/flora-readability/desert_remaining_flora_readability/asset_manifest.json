@@ -1,0 +1,295 @@
+{
+  "biome": "desert",
+  "assets": [
+    {
+      "id": "flowering_saguaro_young",
+      "path": "assets/flowering_saguaro_young.png",
+      "size_px": [
+        25,
+        53
+      ],
+      "anchor_px": [
+        9,
+        52
+      ],
+      "old_anchor_px": [
+        9,
+        52
+      ],
+      "old_size_px": [
+        25,
+        53
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          7,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "585ab52755c46085672e03519f3be272e234f8ab4a13232873239041936ec3e9",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "flowering_saguaro_developing",
+      "path": "assets/flowering_saguaro_developing.png",
+      "size_px": [
+        71,
+        109
+      ],
+      "anchor_px": [
+        35,
+        108
+      ],
+      "old_anchor_px": [
+        27,
+        108
+      ],
+      "old_size_px": [
+        58,
+        109
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          20,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "9f3fa91ef6b8e060629f9276bdd0891526dfc1ed3576e622d1f32067ecce5c3b",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "flowering_saguaro_mature",
+      "path": "assets/flowering_saguaro_mature.png",
+      "size_px": [
+        85,
+        176
+      ],
+      "anchor_px": [
+        38,
+        175
+      ],
+      "old_anchor_px": [
+        40,
+        175
+      ],
+      "old_size_px": [
+        98,
+        176
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          24,
+          8
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "46ce58ee43ec0c5861eb916f7a831d3fcff4c8a5f13f808a02ccef623fa0f5cd",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "silver_agave_mature",
+      "path": "assets/silver_agave_mature.png",
+      "size_px": [
+        95,
+        80
+      ],
+      "anchor_px": [
+        41,
+        79
+      ],
+      "old_anchor_px": [
+        36,
+        79
+      ],
+      "old_size_px": [
+        85,
+        80
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          27,
+          9
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "c88102d2ca58bf808d8151dd1806a0e0c7b14edb6587b32cdcb16c0bf5620067",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "dune_flower",
+      "path": "assets/dune_flower.png",
+      "size_px": [
+        28,
+        32
+      ],
+      "anchor_px": [
+        16,
+        31
+      ],
+      "old_anchor_px": [
+        10,
+        31
+      ],
+      "old_size_px": [
+        23,
+        32
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          8,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "15b22f837ad0ec50706ea1d1c7e8f3f81d4c02a3ab28a5350aa44bd3584d130c",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "desert_dead_tree",
+      "path": "assets/desert_dead_tree.png",
+      "size_px": [
+        153,
+        144
+      ],
+      "anchor_px": [
+        73,
+        143
+      ],
+      "old_anchor_px": [
+        41,
+        143
+      ],
+      "old_size_px": [
+        98,
+        144
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#2D2630",
+        "#624B40",
+        "#967049",
+        "#BD9662",
+        "#D6BA82",
+        "#816649",
+        "#A58E68",
+        "#697052",
+        "#E9BB72",
+        "#D3BC83",
+        "#D9D0AC",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          43,
+          14
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "e30a1e0eed4c5017b63ccea61a523b01219752997db3dba4b5a21094f398aa7f",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

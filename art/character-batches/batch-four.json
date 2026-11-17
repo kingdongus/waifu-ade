@@ -1,0 +1,323 @@
+{
+  "source": "characters_batch_4",
+  "portraits": {
+    "01_idle_closed.png": "idle",
+    "02_working.png": "working",
+    "03_worried_waiting.png": "blocked",
+    "04_happy.png": "done",
+    "05_devastated.png": "error",
+    "06_idle_talking.png": "talk",
+    "07_idle_blink.png": "blink"
+  },
+  "characters": [
+    {
+      "id": "communist-cat",
+      "change": "new",
+      "portraits": "Communist_Cat/portraits",
+      "sheet": "Communist_Cat/sprites/communist_cat_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored",
+      "durationMs": 155
+    },
+    {
+      "id": "pink-smoking-man",
+      "change": "new",
+      "portraits": "Pink_Smoking_Man/portraits",
+      "sheet": "Pink_Smoking_Man/sprites/pink_smoking_man_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored",
+      "durationMs": 155
+    },
+    {
+      "id": "slav-boss",
+      "change": "new",
+      "portraits": "Slav_Boss/portraits",
+      "sheet": "Slav_Boss/sprites/slav_boss_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored",
+      "durationMs": 155
+    },
+    {
+      "id": "slav-cat",
+      "change": "new",
+      "portraits": "Slav_Cat/portraits",
+      "sheet": "Slav_Cat/sprites/slav_cat_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored",
+      "durationMs": 155
+    },
+    {
+      "id": "atlantic-ocean",
+      "change": "new",
+      "portraits": "all_four_expression_packs/atlantic_ocean",
+      "sheet": "all_four_walking_sprites/atlantic_ocean/atlantic_ocean_walk_4x4_64.png",
+      "cell": 64,
+      "registration": "authored",
+      "variants": [
+        {
+          "sheet": "all_four_walking_sprites/atlantic_ocean/atlantic_ocean_walk_4x4_32.png",
+          "cell": 32
+        }
+      ]
+    },
+    {
+      "id": "bender-welder",
+      "change": "new",
+      "portraits": "all_four_expression_packs/bender_welder",
+      "sheet": "all_four_walking_sprites/bender_welder/bender_welder_walk_4x4_64.png",
+      "cell": 64,
+      "registration": "authored",
+      "variants": [
+        {
+          "sheet": "all_four_walking_sprites/bender_welder/bender_welder_walk_4x4_32.png",
+          "cell": 32
+        }
+      ]
+    },
+    {
+      "id": "mermaid-pepe",
+      "change": "new",
+      "portraits": "all_four_expression_packs/mermaid_pepe",
+      "sheet": "all_four_walking_sprites/mermaid_pepe/mermaid_pepe_walk_4x4_64.png",
+      "cell": 64,
+      "registration": "authored",
+      "variants": [
+        {
+          "sheet": "all_four_walking_sprites/mermaid_pepe/mermaid_pepe_walk_4x4_32.png",
+          "cell": 32
+        }
+      ]
+    },
+    {
+      "id": "mysterious-art-pepe",
+      "change": "new",
+      "portraits": "all_four_expression_packs/mysterious_art_pepe",
+      "sheet": "all_four_walking_sprites/mysterious_art_pepe/mysterious_art_pepe_walk_4x4_64.png",
+      "cell": 64,
+      "registration": "authored",
+      "variants": [
+        {
+          "sheet": "all_four_walking_sprites/mysterious_art_pepe/mysterious_art_pepe_walk_4x4_32.png",
+          "cell": 32
+        }
+      ]
+    },
+    {
+      "id": "nyalathotep",
+      "change": "new",
+      "portraits": "cosmic_six/nyalathotep/portraits",
+      "sheet": "cosmic_six/nyalathotep/walking/walk_4x4_128.png",
+      "cell": 128,
+      "registration": "authored",
+      "anchor": {
+        "x": 64,
+        "y": 124
+      }
+    },
+    {
+      "id": "shub-niggurath",
+      "change": "new",
+      "portraits": "cosmic_six/shub_niggurath/portraits",
+      "sheet": "cosmic_six/shub_niggurath/walking/walk_4x4_128.png",
+      "cell": 128,
+      "registration": "authored",
+      "anchor": {
+        "x": 64,
+        "y": 124
+      }
+    },
+    {
+      "id": "azathoth",
+      "change": "new",
+      "portraits": "cosmic_six/azathoth/portraits",
+      "sheet": "cosmic_six/azathoth/walking/walk_4x4_128.png",
+      "cell": 128,
+      "registration": "authored",
+      "anchor": {
+        "x": 64,
+        "y": 124
+      }
+    },
+    {
+      "id": "yog-sothoth",
+      "change": "new",
+      "portraits": "cosmic_six/yog_sothoth/portraits",
+      "sheet": "cosmic_six/yog_sothoth/walking/walk_4x4_128.png",
+      "cell": 128,
+      "registration": "authored",
+      "anchor": {
+        "x": 64,
+        "y": 124
+      }
+    },
+    {
+      "id": "cthuga",
+      "change": "new",
+      "portraits": "cosmic_six/cthuga/portraits",
+      "sheet": "cosmic_six/cthuga/walking/walk_4x4_128.png",
+      "cell": 128,
+      "registration": "authored",
+      "anchor": {
+        "x": 64,
+        "y": 124
+      }
+    },
+    {
+      "id": "gathanothoa",
+      "change": "new",
+      "portraits": "cosmic_six/gathanothoa/portraits",
+      "sheet": "cosmic_six/gathanothoa/walking/walk_4x4_128.png",
+      "cell": 128,
+      "registration": "authored",
+      "anchor": {
+        "x": 64,
+        "y": 124
+      }
+    },
+    {
+      "id": "diego-brando",
+      "change": "new",
+      "portraits": "jojo_five_available_assets/diego_brando",
+      "sheet": "jojo_five_available_assets/diego_brando/diego_brando_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "wojak-kujo-pepe-platinum",
+      "change": "new",
+      "portraits": "jojo_five_available_assets/wojak_kujo_pepe_platinum",
+      "sheet": "jojo_five_available_assets/wojak_kujo_pepe_platinum/wojak_kujo_pepe_platinum_walk_4x4_64.png",
+      "cell": 64,
+      "registration": "authored"
+    },
+    {
+      "id": "grenade-dog",
+      "change": "new",
+      "portraits": "jojo_five_available_assets/grenade_dog",
+      "sheet": "jojo_five_available_assets/grenade_dog/grenade_dog_walk_4x4_16.png",
+      "cell": 16,
+      "registration": "authored"
+    },
+    {
+      "id": "patrick-kujo",
+      "change": "new",
+      "portraits": "jojo_five_available_assets/patrick_kujo",
+      "sheet": "jojo_five_available_assets/patrick_kujo/patrick_kujo_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored",
+      "portraitFiles": {
+        "blink": "01_idle_closed.png",
+        "done": "01_idle_closed.png",
+        "working": "01_idle_closed.png"
+      }
+    },
+    {
+      "id": "giorno-bobsponga-patrik-requiem",
+      "change": "new",
+      "portraits": "jojo_five_available_assets/giorno_bobsponga_patrik_requiem",
+      "sheet": "jojo_five_available_assets/giorno_bobsponga_patrik_requiem/giorno_bobsponga_patrik_requiem_walk_4x4_64.png",
+      "cell": 64,
+      "registration": "authored",
+      "portraitFiles": {
+        "done": "01_idle_closed.png",
+        "error": "03_worried_waiting.png"
+      }
+    },
+    {
+      "id": "mcsquirtle",
+      "change": "new",
+      "portraits": "mcsquirtle_complete/mcsquirtle",
+      "sheet": "mcsquirtle_complete/mcsquirtle/mcsquirtle_walk_4x4_16.png",
+      "cell": 16,
+      "registration": "authored"
+    },
+    {
+      "id": "aws-owo",
+      "change": "new",
+      "portraits": "meme_six_complete/aws_owo",
+      "sheet": "meme_six_complete/aws_owo/aws_owo_walk_4x4_16.png",
+      "cell": 16,
+      "registration": "authored"
+    },
+    {
+      "id": "friendly-brown-pig",
+      "change": "new",
+      "portraits": "meme_six_complete/friendly_brown_pig",
+      "sheet": "meme_six_complete/friendly_brown_pig/friendly_brown_pig_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "green-m",
+      "change": "new",
+      "portraits": "meme_six_complete/green_m",
+      "sheet": "meme_six_complete/green_m/green_m_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "kadane",
+      "change": "new",
+      "portraits": "meme_six_complete/kadane",
+      "sheet": "meme_six_complete/kadane/kadane_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "turret-frog",
+      "change": "new",
+      "portraits": "meme_six_complete/turret_frog",
+      "sheet": "meme_six_complete/turret_frog/turret_frog_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "worm-fushiguro",
+      "change": "new",
+      "portraits": "meme_six_complete/worm_fushiguro",
+      "sheet": "meme_six_complete/worm_fushiguro/worm_fushiguro_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "gojo-petero",
+      "change": "new",
+      "portraits": "peter_quartet_complete/gojo_petero",
+      "sheet": "peter_quartet_complete/gojo_petero/gojo_petero_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "peter-fushiguro",
+      "change": "new",
+      "portraits": "peter_quartet_complete/peter_fushiguro",
+      "sheet": "peter_quartet_complete/peter_fushiguro/peter_fushiguro_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "peterkuna",
+      "change": "new",
+      "portraits": "peter_quartet_complete/peterkuna",
+      "sheet": "peter_quartet_complete/peterkuna/peterkuna_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "suguru-peter",
+      "change": "new",
+      "portraits": "peter_quartet_complete/suguru_peter",
+      "sheet": "peter_quartet_complete/suguru_peter/suguru_peter_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    },
+    {
+      "id": "prince-of-sayans",
+      "change": "new",
+      "portraits": "prince_of_sayans/portraits",
+      "sheet": "prince_of_sayans/walking/prince_of_sayans_walk_4x4_32.png",
+      "cell": 32,
+      "registration": "authored"
+    }
+  ]
+}

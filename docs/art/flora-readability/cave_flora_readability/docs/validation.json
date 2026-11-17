@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "sprite_count": 8,
+  "checks": [
+    {
+      "id": "pale_cave_fungi_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 24,
+      "target_height_px": 24
+    },
+    {
+      "id": "pale_cave_fungi_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 40,
+      "target_height_px": 40
+    },
+    {
+      "id": "pale_cave_fungi_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 64,
+      "target_height_px": 64
+    },
+    {
+      "id": "azure_cave_fungi_young",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 24,
+      "target_height_px": 24
+    },
+    {
+      "id": "azure_cave_fungi_developing",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 45,
+      "target_height_px": 45
+    },
+    {
+      "id": "azure_cave_fungi_mature",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 72,
+      "target_height_px": 72
+    },
+    {
+      "id": "dry_root_fan",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 80,
+      "target_height_px": 80
+    },
+    {
+      "id": "ochre_fungi_tuft",
+      "tight_crop": true,
+      "bottom_padding_px": 0,
+      "binary_alpha": true,
+      "palette_exact": true,
+      "solid_ground_anchor": true,
+      "height_px": 40,
+      "target_height_px": 40
+    }
+  ],
+  "preview_200_percent_exact_nearest_double": true,
+  "engine_integration_tested": false
+}

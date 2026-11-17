@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "dream_bell_flower",
+      "path": "emission/dream_bell_flower_emission.png",
+      "size_px": [
+        54,
+        64
+      ],
+      "anchor_px": [
+        22,
+        63
+      ],
+      "selected_source_pixels": [
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          27,
+          30
+        ],
+        [
+          32,
+          25
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          33,
+          24
+        ],
+        [
+          33,
+          23
+        ],
+        [
+          33,
+          22
+        ],
+        [
+          33,
+          21
+        ],
+        [
+          33,
+          20
+        ],
+        [
+          33,
+          28
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.2,
+        0.15,
+        0.8,
+        0.6
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#D5A7F5",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "moon_cloud",
+      "path": "emission/moon_cloud_emission.png",
+      "size_px": [
+        101,
+        96
+      ],
+      "anchor_px": [
+        53,
+        95
+      ],
+      "selected_source_pixels": [
+        [
+          36,
+          37
+        ],
+        [
+          35,
+          38
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          34,
+          38
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          36,
+          39
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          33,
+          39
+        ],
+        [
+          35,
+          40
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.1,
+        0.12,
+        0.6,
+        0.65
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#C6C4DB",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

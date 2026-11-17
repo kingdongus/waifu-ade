@@ -1,0 +1,3324 @@
+{
+  "abyssal_seafloor": {
+    "biome": "abyssal_seafloor",
+    "title": "Drowned Tideheart",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          45
+        ],
+        "anchor_px": [
+          32,
+          44
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          44
+        ],
+        "foundation_offset_px": [
+          4,
+          27
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          33.5,
+          20.0
+        ],
+        "emission_pixels": 2,
+        "body_size_px": [
+          64,
+          32
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          66
+        ],
+        "anchor_px": [
+          32,
+          65
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          65
+        ],
+        "foundation_offset_px": [
+          4,
+          48
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          35.0,
+          32.71
+        ],
+        "emission_pixels": 7,
+        "body_size_px": [
+          64,
+          53
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          87
+        ],
+        "anchor_px": [
+          32,
+          86
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          86
+        ],
+        "foundation_offset_px": [
+          4,
+          69
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          35.56,
+          53.22
+        ],
+        "emission_pixels": 9,
+        "body_size_px": [
+          64,
+          74
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "shell_flake",
+        "path": "assets/particles/shell_flake.png",
+        "size_px": [
+          9,
+          7
+        ],
+        "pivot_px": [
+          4.0,
+          3.0
+        ]
+      },
+      {
+        "id": "brine_bead",
+        "path": "assets/particles/brine_bead.png",
+        "size_px": [
+          5,
+          7
+        ],
+        "pivot_px": [
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#111F2D",
+      "#233B4C",
+      "#3D5964",
+      "#71868A",
+      "#A4B8AC",
+      "#46527B",
+      "#6C759B",
+      "#65AFBC",
+      "#5ED4E2",
+      "#94BFC7",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.8,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "shell_flake",
+          "brine_bead",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#5ED4E2",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "ancient_ruins": {
+    "biome": "ancient_ruins",
+    "title": "Oathstone Remnant",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          50
+        ],
+        "anchor_px": [
+          32,
+          49
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          49
+        ],
+        "foundation_offset_px": [
+          4,
+          32
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          30.5,
+          16.0
+        ],
+        "emission_pixels": 2,
+        "body_size_px": [
+          64,
+          37
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          72
+        ],
+        "anchor_px": [
+          32,
+          71
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          71
+        ],
+        "foundation_offset_px": [
+          4,
+          54
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          29.0,
+          36.0
+        ],
+        "emission_pixels": 3,
+        "body_size_px": [
+          64,
+          59
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          96
+        ],
+        "anchor_px": [
+          32,
+          95
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          95
+        ],
+        "foundation_offset_px": [
+          4,
+          78
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          30.5,
+          53.0
+        ],
+        "emission_pixels": 6,
+        "body_size_px": [
+          64,
+          83
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "rune_chip",
+        "path": "assets/particles/rune_chip.png",
+        "size_px": [
+          7,
+          7
+        ],
+        "pivot_px": [
+          3.0,
+          3.0
+        ]
+      },
+      {
+        "id": "moss_seed",
+        "path": "assets/particles/moss_seed.png",
+        "size_px": [
+          6,
+          7
+        ],
+        "pivot_px": [
+          2.5,
+          3.0
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#242832",
+      "#4D5352",
+      "#7B8174",
+      "#ACAB92",
+      "#5B654B",
+      "#374B43",
+      "#6E5D4D",
+      "#88A395",
+      "#7FC9BC",
+      "#9DAF91",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.4,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "rune_chip",
+          "moss_seed",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#7FC9BC",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "ashen_cathedral": {
+    "biome": "ashen_cathedral",
+    "title": "Vesper Censer",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          54
+        ],
+        "anchor_px": [
+          32,
+          53
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          53
+        ],
+        "foundation_offset_px": [
+          4,
+          36
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          32.0,
+          13.0
+        ],
+        "emission_pixels": 1,
+        "body_size_px": [
+          64,
+          41
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          87
+        ],
+        "anchor_px": [
+          32,
+          86
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          86
+        ],
+        "foundation_offset_px": [
+          4,
+          69
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          31.25,
+          41.0
+        ],
+        "emission_pixels": 4,
+        "body_size_px": [
+          64,
+          74
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          105
+        ],
+        "anchor_px": [
+          32,
+          104
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          104
+        ],
+        "foundation_offset_px": [
+          4,
+          87
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          31.0,
+          56.0
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          92
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "ash_flake",
+        "path": "assets/particles/ash_flake.png",
+        "size_px": [
+          8,
+          5
+        ],
+        "pivot_px": [
+          3.5,
+          2.0
+        ]
+      },
+      {
+        "id": "cinder_petal",
+        "path": "assets/particles/cinder_petal.png",
+        "size_px": [
+          7,
+          8
+        ],
+        "pivot_px": [
+          3.0,
+          3.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#20212D",
+      "#3D3D49",
+      "#62616A",
+      "#99958F",
+      "#C3BDB0",
+      "#807477",
+      "#644853",
+      "#9C7278",
+      "#B7D5EA",
+      "#D2B9BF",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 6.0,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "ash_flake",
+          "cinder_petal",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#B7D5EA",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "cave": {
+    "biome": "cave",
+    "title": "Hollow Geode Well",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          51
+        ],
+        "anchor_px": [
+          32,
+          50
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          50
+        ],
+        "foundation_offset_px": [
+          4,
+          33
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          33.33,
+          14.33
+        ],
+        "emission_pixels": 3,
+        "body_size_px": [
+          64,
+          38
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          67
+        ],
+        "anchor_px": [
+          32,
+          66
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          66
+        ],
+        "foundation_offset_px": [
+          4,
+          49
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          32.83,
+          22.67
+        ],
+        "emission_pixels": 6,
+        "body_size_px": [
+          64,
+          54
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          82
+        ],
+        "anchor_px": [
+          32,
+          81
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          81
+        ],
+        "foundation_offset_px": [
+          4,
+          64
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          33.6,
+          40.8
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          69
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "stone_chip",
+        "path": "assets/particles/stone_chip.png",
+        "size_px": [
+          8,
+          8
+        ],
+        "pivot_px": [
+          3.5,
+          3.5
+        ]
+      },
+      {
+        "id": "mineral_dust",
+        "path": "assets/particles/mineral_dust.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#171B25",
+      "#303440",
+      "#55545A",
+      "#8A8176",
+      "#B0A28B",
+      "#51463D",
+      "#35515B",
+      "#71949A",
+      "#76D8EC",
+      "#819DC1",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.2,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "stone_chip",
+          "mineral_dust",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#76D8EC",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "clockwork_garden": {
+    "biome": "clockwork_garden",
+    "title": "Silent Orrery",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          52
+        ],
+        "anchor_px": [
+          32,
+          51
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          51
+        ],
+        "foundation_offset_px": [
+          4,
+          34
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          32.0,
+          9.0
+        ],
+        "emission_pixels": 1,
+        "sha256": "9dbcad71b957711e87f6b4566893f64dca059b393d2759baf54738b6e98bf628",
+        "emission_sha256": "bb43682c84b28e520d2573decb6f885fa0e457c5e4fcb2c9ce2cecd0c3c74fcd",
+        "body_size_px": [
+          64,
+          39
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          56,
+          88
+        ],
+        "anchor_px": [
+          28,
+          87
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          27,
+          87
+        ],
+        "foundation_offset_px": [
+          0,
+          70
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          28.2,
+          27.6
+        ],
+        "emission_pixels": 5,
+        "sha256": "125145cfc0724a4073b685f48837f06e788df377e738905ca362c76b99b687e8",
+        "emission_sha256": "ec321b02a57ca44d5fb5e88cb3014a3f0dfa78d8c271bda6927ae661211eb519",
+        "body_size_px": [
+          53,
+          75
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          62,
+          112
+        ],
+        "anchor_px": [
+          31,
+          111
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          31,
+          111
+        ],
+        "foundation_offset_px": [
+          3,
+          94
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          29.67,
+          46.33
+        ],
+        "emission_pixels": 3,
+        "sha256": "d160bbc82ad64ab08aead30229b2467de3ca88d58f5293085ad928d17b7c5061",
+        "emission_sha256": "a2d458433012b3c96700992c08af5a256c70637cd51d39373e34e37a55b9bbb2",
+        "body_size_px": [
+          62,
+          99
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "filing",
+        "path": "assets/particles/filing.png",
+        "size_px": [
+          8,
+          5
+        ],
+        "pivot_px": [
+          3.5,
+          2.0
+        ]
+      },
+      {
+        "id": "tooth",
+        "path": "assets/particles/tooth.png",
+        "size_px": [
+          6,
+          6
+        ],
+        "pivot_px": [
+          2.5,
+          2.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#20272A",
+      "#3B4543",
+      "#5C6C5E",
+      "#87967B",
+      "#685638",
+      "#A68A50",
+      "#C4AB70",
+      "#4E776B",
+      "#C5AE69",
+      "#C4C4A1",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 4.5,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48
+      },
+      "lighting": {
+        "tint": "#C4C4A1",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "crypt": {
+    "biome": "crypt",
+    "title": "Sepulchral Lantern",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          56,
+          64
+        ],
+        "anchor_px": [
+          28,
+          63
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          22,
+          63
+        ],
+        "foundation_offset_px": [
+          0,
+          46
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          26.0,
+          20.0
+        ],
+        "emission_pixels": 1,
+        "body_size_px": [
+          44,
+          51
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          56,
+          88
+        ],
+        "anchor_px": [
+          28,
+          87
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          27,
+          87
+        ],
+        "foundation_offset_px": [
+          0,
+          70
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          26.5,
+          31.5
+        ],
+        "emission_pixels": 4,
+        "body_size_px": [
+          54,
+          75
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          56,
+          112
+        ],
+        "anchor_px": [
+          28,
+          111
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          23,
+          111
+        ],
+        "foundation_offset_px": [
+          0,
+          94
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          27.0,
+          51.5
+        ],
+        "emission_pixels": 6,
+        "body_size_px": [
+          46,
+          99
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "veil_scrap",
+        "path": "assets/particles/veil_scrap.png",
+        "size_px": [
+          7,
+          8
+        ],
+        "pivot_px": [
+          3.0,
+          3.5
+        ]
+      },
+      {
+        "id": "grave_mote",
+        "path": "assets/particles/grave_mote.png",
+        "size_px": [
+          5,
+          6
+        ],
+        "pivot_px": [
+          2.0,
+          2.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#171D28",
+      "#303643",
+      "#53575C",
+      "#7B817A",
+      "#A9B3A3",
+      "#504451",
+      "#6D5A75",
+      "#608C8C",
+      "#95D9D9",
+      "#D8D1AF",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 6.0,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "veil_scrap",
+          "grave_mote",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#95D9D9",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "crystal_cavern": {
+    "biome": "crystal_cavern",
+    "title": "Prismatic Reliquary",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          62
+        ],
+        "anchor_px": [
+          32,
+          61
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          61
+        ],
+        "foundation_offset_px": [
+          4,
+          44
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          33.0,
+          15.0
+        ],
+        "emission_pixels": 3,
+        "sha256": "d98cc719f6c9e184c027da545c5b2647a33b75a578f0544629bea5f72f93de06",
+        "emission_sha256": "5f0be4253d5e5a73d01fc941105aa666432e326bced68cd54377427e746dcf36",
+        "body_size_px": [
+          64,
+          49
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          85
+        ],
+        "anchor_px": [
+          32,
+          84
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          84
+        ],
+        "foundation_offset_px": [
+          4,
+          67
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          30.44,
+          23.61
+        ],
+        "emission_pixels": 18,
+        "sha256": "f033a7200b8461742dbe8a698ec20c1cb9132ce412f0b92cadccd7dd7db5cfd0",
+        "emission_sha256": "7b1fe43df7b00399a6f9a26b34965927212f1b6d2d9ee1adcc958d9584251673",
+        "body_size_px": [
+          64,
+          72
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          56,
+          112
+        ],
+        "anchor_px": [
+          28,
+          111
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          28,
+          111
+        ],
+        "foundation_offset_px": [
+          0,
+          94
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          28.0,
+          42.0
+        ],
+        "emission_pixels": 9,
+        "sha256": "196a55c0cdbd6d507872e8de65ff60e3b4d3706608971bcd638d402aa2fdaddb",
+        "emission_sha256": "f8ac50755b744a7edcf4b4a24ff9f3d2191cc3a5d80b30f2662e8574b98fed94",
+        "body_size_px": [
+          56,
+          99
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "facet",
+        "path": "assets/particles/facet.png",
+        "size_px": [
+          7,
+          11
+        ],
+        "pivot_px": [
+          3.0,
+          5.0
+        ]
+      },
+      {
+        "id": "splinter",
+        "path": "assets/particles/splinter.png",
+        "size_px": [
+          5,
+          8
+        ],
+        "pivot_px": [
+          2.0,
+          3.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#17172B",
+      "#2A2948",
+      "#43416B",
+      "#676391",
+      "#967EB5",
+      "#3E667D",
+      "#7AB5C5",
+      "#C397C4",
+      "#B6A3FA",
+      "#86C5D6",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 4.5,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48
+      },
+      "lighting": {
+        "tint": "#86C5D6",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "cyberpunk_city": {
+    "biome": "cyberpunk_city",
+    "title": "Forgotten Relay",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          53
+        ],
+        "anchor_px": [
+          32,
+          52
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          52
+        ],
+        "foundation_offset_px": [
+          4,
+          35
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          37.0,
+          15.0
+        ],
+        "emission_pixels": 3,
+        "body_size_px": [
+          64,
+          40
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          78
+        ],
+        "anchor_px": [
+          32,
+          77
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          77
+        ],
+        "foundation_offset_px": [
+          4,
+          60
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          37.0,
+          29.5
+        ],
+        "emission_pixels": 4,
+        "body_size_px": [
+          64,
+          65
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          93
+        ],
+        "anchor_px": [
+          32,
+          92
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          92
+        ],
+        "foundation_offset_px": [
+          4,
+          75
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          37.0,
+          39.0
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          80
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "signal_dash",
+        "path": "assets/particles/signal_dash.png",
+        "size_px": [
+          9,
+          3
+        ],
+        "pivot_px": [
+          4.0,
+          1.0
+        ]
+      },
+      {
+        "id": "circuit_chip",
+        "path": "assets/particles/circuit_chip.png",
+        "size_px": [
+          7,
+          5
+        ],
+        "pivot_px": [
+          3.0,
+          2.0
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#131B29",
+      "#273342",
+      "#475564",
+      "#6C777F",
+      "#304E52",
+      "#467C83",
+      "#A85A88",
+      "#71C8CC",
+      "#4BD5F5",
+      "#B58AC5",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 4.5,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "signal_dash",
+          "circuit_chip",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#4BD5F5",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "desert": {
+    "biome": "desert",
+    "title": "Buried Sun Dial",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          61
+        ],
+        "anchor_px": [
+          32,
+          60
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          60
+        ],
+        "foundation_offset_px": [
+          4,
+          43
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          35.5,
+          14.0
+        ],
+        "emission_pixels": 2,
+        "body_size_px": [
+          64,
+          48
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          80
+        ],
+        "anchor_px": [
+          32,
+          79
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          79
+        ],
+        "foundation_offset_px": [
+          4,
+          62
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          32.5,
+          25.0
+        ],
+        "emission_pixels": 2,
+        "body_size_px": [
+          64,
+          67
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          102
+        ],
+        "anchor_px": [
+          32,
+          101
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          101
+        ],
+        "foundation_offset_px": [
+          4,
+          84
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          33.0,
+          35.5
+        ],
+        "emission_pixels": 6,
+        "body_size_px": [
+          64,
+          89
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "sand_grain",
+        "path": "assets/particles/sand_grain.png",
+        "size_px": [
+          5,
+          5
+        ],
+        "pivot_px": [
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "id": "mica_flake",
+        "path": "assets/particles/mica_flake.png",
+        "size_px": [
+          8,
+          6
+        ],
+        "pivot_px": [
+          3.5,
+          2.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#2D2630",
+      "#624B40",
+      "#967049",
+      "#BD9662",
+      "#D6BA82",
+      "#816649",
+      "#A58E68",
+      "#697052",
+      "#E9BB72",
+      "#D3BC83",
+      "#D9D0AC",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.5,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "sand_grain",
+          "mica_flake",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#D9D0AC",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "dreamscape": {
+    "biome": "dreamscape",
+    "title": "Unfinished Moon Gate",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          47
+        ],
+        "anchor_px": [
+          32,
+          46
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          46
+        ],
+        "foundation_offset_px": [
+          4,
+          29
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          31.5,
+          11.0
+        ],
+        "emission_pixels": 2,
+        "body_size_px": [
+          64,
+          34
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          69
+        ],
+        "anchor_px": [
+          32,
+          68
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          68
+        ],
+        "foundation_offset_px": [
+          4,
+          51
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          30.6,
+          23.6
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          56
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          96
+        ],
+        "anchor_px": [
+          32,
+          95
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          95
+        ],
+        "foundation_offset_px": [
+          4,
+          78
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          33.4,
+          39.1
+        ],
+        "emission_pixels": 10,
+        "body_size_px": [
+          64,
+          83
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "dream_petal",
+        "path": "assets/particles/dream_petal.png",
+        "size_px": [
+          8,
+          8
+        ],
+        "pivot_px": [
+          3.5,
+          3.5
+        ]
+      },
+      {
+        "id": "star_sliver",
+        "path": "assets/particles/star_sliver.png",
+        "size_px": [
+          7,
+          8
+        ],
+        "pivot_px": [
+          3.0,
+          3.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#27283F",
+      "#53536F",
+      "#807D9D",
+      "#A8A4BB",
+      "#D2C9CE",
+      "#AD8BB0",
+      "#718D9D",
+      "#C6B9A2",
+      "#D5A7F5",
+      "#C6C4DB",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 6.4,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "dream_petal",
+          "star_sliver",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#D5A7F5",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "flesh_garden": {
+    "biome": "flesh_garden",
+    "title": "Marrow Bloom Reliquary",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          56,
+          64
+        ],
+        "anchor_px": [
+          28,
+          63
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          22,
+          63
+        ],
+        "foundation_offset_px": [
+          0,
+          46
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          27.17,
+          8.75
+        ],
+        "emission_pixels": 12,
+        "body_size_px": [
+          43,
+          51
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          75
+        ],
+        "anchor_px": [
+          32,
+          74
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          74
+        ],
+        "foundation_offset_px": [
+          4,
+          57
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          30.2,
+          32.6
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          62
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          102
+        ],
+        "anchor_px": [
+          32,
+          101
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          101
+        ],
+        "foundation_offset_px": [
+          4,
+          84
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          30.53,
+          48.16
+        ],
+        "emission_pixels": 32,
+        "body_size_px": [
+          64,
+          89
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "petal_scale",
+        "path": "assets/particles/petal_scale.png",
+        "size_px": [
+          9,
+          7
+        ],
+        "pivot_px": [
+          4.0,
+          3.0
+        ]
+      },
+      {
+        "id": "spore_bead",
+        "path": "assets/particles/spore_bead.png",
+        "size_px": [
+          7,
+          7
+        ],
+        "pivot_px": [
+          3.0,
+          3.0
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#291E2C",
+      "#51313F",
+      "#7D4656",
+      "#A56873",
+      "#C69C97",
+      "#D5BDA8",
+      "#685260",
+      "#9F657B",
+      "#E885A5",
+      "#D8A0B6",
+      "#BDA8BA",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.8,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "petal_scale",
+          "spore_bead",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#E885A5",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "forest": {
+    "biome": "forest",
+    "title": "Rootbound Reliquary",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          48
+        ],
+        "anchor_px": [
+          32,
+          47
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          47
+        ],
+        "foundation_offset_px": [
+          4,
+          30
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          32.5,
+          15.0
+        ],
+        "emission_pixels": 2,
+        "sha256": "644aeed1b3ef0f6dd94b8965da0535ee99db9478394c96131c27c843784c289e",
+        "emission_sha256": "1effba1755fc08b3ff0cfaae323b513580f4efaa202866bda6e02e97402b2001",
+        "body_size_px": [
+          64,
+          35
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          81
+        ],
+        "anchor_px": [
+          32,
+          80
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          80
+        ],
+        "foundation_offset_px": [
+          4,
+          63
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          32.25,
+          29.38
+        ],
+        "emission_pixels": 8,
+        "sha256": "c2444ee8b906c24c1d0bdc1a405a1c7e66e82c96d0a03da01a1a0f5e34709e8e",
+        "emission_sha256": "ef2683df487b31e25323cd12afef73f3230803122415caf0228c1db55d53f436",
+        "body_size_px": [
+          64,
+          68
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          111
+        ],
+        "anchor_px": [
+          32,
+          110
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          110
+        ],
+        "foundation_offset_px": [
+          4,
+          93
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          33.5,
+          43.0
+        ],
+        "emission_pixels": 6,
+        "sha256": "9f41bffa592a132eee53943442713b51d1d4e7eab696f98dfae0cd1ee29a25ee",
+        "emission_sha256": "28c362ef4cc73078500976fece6af7739a25b5d3af0916e57eae28ec42b041a4",
+        "body_size_px": [
+          64,
+          98
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "leaf",
+        "path": "assets/particles/leaf.png",
+        "size_px": [
+          9,
+          9
+        ],
+        "pivot_px": [
+          4.0,
+          4.0
+        ]
+      },
+      {
+        "id": "seed",
+        "path": "assets/particles/seed.png",
+        "size_px": [
+          5,
+          6
+        ],
+        "pivot_px": [
+          2.0,
+          2.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#354B49",
+      "#71877B",
+      "#70B7AD",
+      "#E3D7A3",
+      "#1D1D2E",
+      "#3D3C53",
+      "#6B6881",
+      "#2F3943",
+      "#536962",
+      "#709F94",
+      "#A9C7A8",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.5,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48
+      },
+      "lighting": {
+        "tint": "#70B7AD",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "poison_swamp": {
+    "biome": "poison_swamp",
+    "title": "Mire Vessel",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          41
+        ],
+        "anchor_px": [
+          32,
+          40
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          32,
+          40
+        ],
+        "foundation_offset_px": [
+          4,
+          23
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          31.67,
+          15.67
+        ],
+        "emission_pixels": 3,
+        "body_size_px": [
+          64,
+          28
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          61
+        ],
+        "anchor_px": [
+          32,
+          60
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          32,
+          60
+        ],
+        "foundation_offset_px": [
+          4,
+          43
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          30.67,
+          21.67
+        ],
+        "emission_pixels": 3,
+        "body_size_px": [
+          64,
+          48
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          86
+        ],
+        "anchor_px": [
+          32,
+          85
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          32,
+          85
+        ],
+        "foundation_offset_px": [
+          4,
+          68
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          32.6,
+          38.2
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          73
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        28,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "spore_cap",
+        "path": "assets/particles/spore_cap.png",
+        "size_px": [
+          9,
+          7
+        ],
+        "pivot_px": [
+          4.0,
+          3.0
+        ]
+      },
+      {
+        "id": "reed_fragment",
+        "path": "assets/particles/reed_fragment.png",
+        "size_px": [
+          6,
+          8
+        ],
+        "pivot_px": [
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#15201F",
+      "#293C30",
+      "#4B6041",
+      "#849060",
+      "#594638",
+      "#7F6750",
+      "#4E5460",
+      "#AAC09A",
+      "#87D4AA",
+      "#A9BC85",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 5.7,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "spore_cap",
+          "reed_fragment",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#87D4AA",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  },
+  "volcano": {
+    "biome": "volcano",
+    "title": "Cinder Crucible",
+    "stages": [
+      {
+        "index": 0,
+        "name": "dormant",
+        "path": "assets/pillars/00_dormant.png",
+        "size_px": [
+          64,
+          51
+        ],
+        "anchor_px": [
+          31,
+          50
+        ],
+        "body_path": "assets/pillars/00_dormant_body.png",
+        "body_anchor_px": [
+          31,
+          50
+        ],
+        "foundation_offset_px": [
+          4,
+          33
+        ],
+        "emission_path": "assets/emission/00_dormant_emission.png",
+        "core_px": [
+          31.8,
+          8.6
+        ],
+        "emission_pixels": 5,
+        "body_size_px": [
+          64,
+          38
+        ]
+      },
+      {
+        "index": 1,
+        "name": "awakened",
+        "path": "assets/pillars/01_awakened.png",
+        "size_px": [
+          64,
+          68
+        ],
+        "anchor_px": [
+          31,
+          67
+        ],
+        "body_path": "assets/pillars/01_awakened_body.png",
+        "body_anchor_px": [
+          31,
+          67
+        ],
+        "foundation_offset_px": [
+          4,
+          50
+        ],
+        "emission_path": "assets/emission/01_awakened_emission.png",
+        "core_px": [
+          31.36,
+          19.09
+        ],
+        "emission_pixels": 11,
+        "body_size_px": [
+          64,
+          55
+        ]
+      },
+      {
+        "index": 2,
+        "name": "ascendant",
+        "path": "assets/pillars/02_ascendant.png",
+        "size_px": [
+          64,
+          96
+        ],
+        "anchor_px": [
+          31,
+          95
+        ],
+        "body_path": "assets/pillars/02_ascendant_body.png",
+        "body_anchor_px": [
+          31,
+          95
+        ],
+        "foundation_offset_px": [
+          4,
+          78
+        ],
+        "emission_path": "assets/emission/02_ascendant_emission.png",
+        "core_px": [
+          30.92,
+          34.25
+        ],
+        "emission_pixels": 12,
+        "body_size_px": [
+          64,
+          83
+        ]
+      }
+    ],
+    "foundation": {
+      "path": "assets/pillars/shared_foundation.png",
+      "size_px": [
+        56,
+        18
+      ],
+      "anchor_px": [
+        27,
+        17
+      ]
+    },
+    "particles": [
+      {
+        "id": "ember_chip",
+        "path": "assets/particles/ember_chip.png",
+        "size_px": [
+          7,
+          7
+        ],
+        "pivot_px": [
+          3.0,
+          3.0
+        ]
+      },
+      {
+        "id": "ash_shard",
+        "path": "assets/particles/ash_shard.png",
+        "size_px": [
+          7,
+          7
+        ],
+        "pivot_px": [
+          3.0,
+          3.0
+        ]
+      },
+      {
+        "id": "mote",
+        "path": "assets/particles/mote.png",
+        "size_px": [
+          4,
+          4
+        ],
+        "pivot_px": [
+          1.5,
+          1.5
+        ]
+      }
+    ],
+    "palette": [
+      "#11121F",
+      "#29283E",
+      "#515169",
+      "#858099",
+      "#181820",
+      "#303039",
+      "#4C4650",
+      "#716566",
+      "#51443D",
+      "#8B5740",
+      "#C37B45",
+      "#E4B96D",
+      "#F69A4D",
+      "#D89565",
+      "#CF9B7B",
+      "#B4AB9E"
+    ],
+    "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+    "mask_alignment": "exact full-stage bounds; never trim masks separately",
+    "native_scale": 1,
+    "profile": {
+      "version": 1,
+      "activity_input": "normalized per-island active work in [0,1], supplied by engine",
+      "growth": {
+        "ema_seconds": 6,
+        "promote": [
+          0.35,
+          0.72
+        ],
+        "demote": [
+          0.25,
+          0.58
+        ],
+        "minimum_dwell_seconds": 5,
+        "transition_seconds": 1.2
+      },
+      "whirlwind": {
+        "ema_seconds": 1.5,
+        "enter": 0.75,
+        "exit": 0.6,
+        "fade_seconds": 1.5,
+        "particles_idle": 0,
+        "particles_low": 3,
+        "particles_high": 18,
+        "maximum_per_island": 20,
+        "maximum_visible_global": 120,
+        "lifetime_seconds": 4.8,
+        "radius_px": [
+          22,
+          31
+        ],
+        "height_px": 82,
+        "ground_ellipse_ratio": 0.32,
+        "turns": 1.5,
+        "peak_opacity": 0.48,
+        "front_opacity_cap": 0.48,
+        "materials": [
+          "ember_chip",
+          "ash_shard",
+          "mote"
+        ],
+        "global_budget_scope": "shared across every visible biome, including forest/crystal/clockwork"
+      },
+      "lighting": {
+        "tint": "#F69A4D",
+        "idle_core_gain": 0.33,
+        "high_core_gain": 0.56,
+        "idle_ground_gain": 0.055,
+        "high_ground_gain": 0.08,
+        "ground_radii_px": [
+          33,
+          13
+        ]
+      },
+      "resonance": {
+        "max_departure_particles_per_event": 2,
+        "maximum_departure_rate_hz": 0.33,
+        "source": "existing confirmed energy-transfer event, not VFX timer",
+        "travel": "delegate to existing resonance flow system"
+      },
+      "reduced_motion": {
+        "whirlwind": false,
+        "core_static": true,
+        "stage_transition": "1.2s dissolve with fixed ground anchor"
+      }
+    }
+  }
+}

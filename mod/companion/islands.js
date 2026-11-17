@@ -75,7 +75,7 @@ export function* islandPlanSteps(terrain,biome){
   const decorations=[],clusters=[],habitat=BIOME_HABITATS[biome.id]||BIOME_HABITATS.forest;
   const usableArea=Math.PI*(r*r-terrain.camps.reduce((sum,c)=>sum+c.r*c.r,0));
   const clusterGoal=Math.min(6,2+Math.floor(usableArea/220000));
-  const count=Math.round(Math.min(48,Math.max(24,usableArea/10000))*(habitat.density||1));
+  const count=Math.round(Math.min(48,Math.max(24,usableArea/10000))*(habitat.density||1)*1.15);
   const targets={cluster:Math.round(count*.65),edge:Math.round(count*.2)};targets.isolated=count-targets.cluster-targets.edge;
   const totals={cluster:0,edge:0,isolated:0};
   const flora=biome.flora.filter(a=>a.attachment!=='ceiling');

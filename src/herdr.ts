@@ -9,7 +9,7 @@ export interface RunResult { code: number; stdout: string; stderr: string }
 export type Runner = (cmd: string, args: string[]) => RunResult;
 
 export function findBin(name: string): string | null {
-  const dirs = [...(process.env.PATH ?? "").split(delimiter), join(home(), ".local/bin"), "/opt/homebrew/bin", "/usr/local/bin"];
+  const dirs = [...(process.env.PATH ?? "").split(delimiter), join(home(), ".local/bin"), ...(name === "opencode" ? [join(home(), ".opencode/bin")] : []), "/opt/homebrew/bin", "/usr/local/bin"];
   for (const d of dirs) {
     const p = join(d, name);
     if (d && existsSync(p)) return p;

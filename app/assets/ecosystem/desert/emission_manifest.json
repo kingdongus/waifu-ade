@@ -1,0 +1,129 @@
+{
+  "sources": [
+    {
+      "asset_id": "stone_cairns",
+      "path": "emission/stone_cairns_emission.png",
+      "size_px": [
+        70,
+        72
+      ],
+      "anchor_px": [
+        31,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          31,
+          31
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          25,
+          32
+        ],
+        [
+          45,
+          32
+        ],
+        [
+          36,
+          41
+        ],
+        [
+          47,
+          31
+        ],
+        [
+          48,
+          30
+        ],
+        [
+          49,
+          28
+        ],
+        [
+          25,
+          42
+        ],
+        [
+          19,
+          32
+        ],
+        [
+          30,
+          31
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.25,
+        0.25,
+        0.75,
+        0.6
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#D3BC83",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "dune_flower",
+      "path": "emission/dune_flower_emission.png",
+      "size_px": [
+        23,
+        32
+      ],
+      "anchor_px": [
+        10,
+        31
+      ],
+      "selected_source_pixels": [
+        [
+          12,
+          5
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.12,
+        0.05,
+        0.88,
+        0.5
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#D9D0AC",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

@@ -103,8 +103,8 @@ test("mergeRects merges runs vertically (kept for the art tools)", () => {
   assert.ok(encode(portrait(LOOKS.example, "idle"), LOOKS.example.colors).length > 5);
 });
 
-test("all twenty imported characters have consistent canvases and seven frames", () => {
-  assert.equal(ROSTER.length, 20);
+test("all imported characters have consistent canvases and seven frames", () => {
+  assert.equal(ROSTER.length, 126);
   for (const c of ROSTER) {
     const check = checkCharacter(join(ART_DIR, c.id));
     assert.deepEqual(check.problems, [], c.id);

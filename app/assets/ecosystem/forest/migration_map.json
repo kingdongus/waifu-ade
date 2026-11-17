@@ -1,0 +1,189 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_cherry_blossom_tree.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "birch_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "02_golden_autumn_tree.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "oak_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "03_ancient_oak_tree.png",
+      "treatment": "replace",
+      "new_asset_id": "oak_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "04_weeping_willow_tree.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "oak_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "05_dark_pine_tree.png",
+      "treatment": "replace",
+      "new_asset_id": "pine_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "06_silver_birch_tree.png",
+      "treatment": "replace",
+      "new_asset_id": "birch_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "07_mossy_deadwood_tree.png",
+      "treatment": "replace",
+      "new_asset_id": "deadwood_snag",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "08_white_blossom_bush.png",
+      "treatment": "replace",
+      "new_asset_id": "ivory_wildflowers",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "09_red_rose_bush.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "silverleaf_shrub",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "10_purple_hydrangea_bush.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "silverleaf_shrub",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "11_fern_cluster.png",
+      "treatment": "replace",
+      "new_asset_id": "fern_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "12_variegated_leaf_plant.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "fern_mature",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "13_tall_meadow_grass.png",
+      "treatment": "replace",
+      "new_asset_id": "meadow_sedge",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "14_cattail_reeds.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "meadow_sedge",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "15_white_daisy_patch.png",
+      "treatment": "replace",
+      "new_asset_id": "ivory_wildflowers",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "16_red_toadstools.png",
+      "treatment": "retire old visual; consolidate",
+      "new_asset_id": "luminous_fungi",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "17_glowing_blue_mushrooms.png",
+      "treatment": "replace",
+      "new_asset_id": "luminous_fungi",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": true
+    },
+    {
+      "legacy_asset": "18_mushroom_covered_stump.png",
+      "treatment": "replace",
+      "new_asset_id": "mushroom_stump",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    },
+    {
+      "legacy_asset": "19_mossy_fallen_log.png",
+      "treatment": "replace",
+      "new_asset_id": "mossy_fallen_log",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": true
+    },
+    {
+      "legacy_asset": "20_moss_covered_boulders.png",
+      "treatment": "replace",
+      "new_asset_id": "moss_boulders",
+      "preserve_instance_id": true,
+      "preserve_world_anchor": true,
+      "migration_requires_support_clearance_check": true,
+      "idle_emitter_eligible": false
+    }
+  ],
+  "keep_unchanged": [
+    "forest beacon, terrain geometry, worker sprites and existing behavior"
+  ],
+  "legacy_clutter_keep_count": 0,
+  "new_landmarks": "new stable optional slots, never replace every tree with a landmark"
+}

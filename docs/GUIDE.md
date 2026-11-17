@@ -9,6 +9,7 @@ Detailed commands, settings, troubleshooting, and implementation reference.
 ```sh
 waifu spawn claude --cwd DIR             # next free character, isolated Git worktree
 waifu spawn codex --cwd DIR --no-worktree # explicitly share this checkout
+waifu spawn claude --base release        # new worktree from a branch other than the project's base
 waifu spawn codex --character mina     # pick one (see waifu roster)
 waifu spawn claude -- --model opus       # args after -- go to the agent
 waifu spawn claude --terminal open       # terminal and chat side by side instead
@@ -359,7 +360,11 @@ supports this, so running Claude companions do not need restarting.
 
 ### Companion worktrees
 
-In a Git repository, `waifu spawn` creates a fresh branch `companion/<character>-<session>` and worktree beside the main checkout, under `.<repo>-companions/`. Each launch gets its own worktree, including repeated launches of the same character. It starts from the selected checkout’s HEAD and preserves the selected subfolder when that folder exists in the commit. Uncommitted and ignored files (including dependencies and local configuration) are not copied. An empty repository needs an initial commit, or `--no-worktree`. A checkout whose repository is flagged bare (`core.bare`) counts as its project too; a bare repository without a checkout is treated as a plain folder.
+In a Git repository, `waifu spawn` creates a fresh branch `companion/<character>-<session>` and worktree beside the main checkout, under `.<repo>-companions/`. Each launch gets its own worktree, including repeated launches of the same character. It starts from the project's base and preserves the selected subfolder when that folder exists in that commit.
+
+The base is, by default, the remote's default branch as it is when the worktree is made: the branch `origin/HEAD` names is fetched from `origin` (or the only remote), that one branch, waiting at most five seconds. Where the clone has no `origin/HEAD` or its branch is gone, the remote is asked for its default branch and the answer is recorded as `git remote set-head` would. A remote that cannot be fetched from (offline, or credentials that would need a prompt) leaves the last fetched copy, with a warning. A repository without a remote uses its local `main` (or `init.defaultBranch`, or `master`); one with none of these starts from the selected checkout, with a warning. Local commits that the remote branch lacks are not in the new worktree; the launch says how many. A launch from inside a worktree (a waifu running `waifu spawn`) likewise says how many of that worktree's commits the base lacks; `--base head` starts from there. The new branch has no upstream, so `git pull` in it does not pull the base in.
+
+Workshop → **Projects & biomes** changes this in general (**Remote default branch** or **Current checkout**, which is the selected checkout's HEAD) and for each project, where a branch can also be named: `release` means the remote's `release` when there is one and the local one otherwise, `upstream/release` names a remote, `refs/heads/release` the local branch only. A named base that exists nowhere fails the launch. `--base default|head|BRANCH` on `waifu spawn` overrides the settings for one launch. Uncommitted and ignored files (including dependencies and local configuration) are not copied. An empty repository needs an initial commit, or `--no-worktree`. A checkout whose repository is flagged bare (`core.bare`) counts as its project too; a bare repository without a checkout is treated as a plain folder.
 
 Use `--no-worktree` to intentionally work in the supplied folder. Non-Git folders continue to run in place. Existing sessions stay where they are. Release and failed launches retain worktrees and branches so work is not lost; review/merge and remove them with Git when ready. There is no automatic merge or dependency installation.
 
@@ -371,7 +376,7 @@ To add a companion to an existing worktree, run `waifu spawn claude --character 
 
 Party portraits wrap within each worktree group. The party panel scrolls vertically and caps its height to preserve space for chat in split panes.
 
-Click **+** on a worktree header to add a random companion to the same checkout. Every path that picks a character for you (this button, the project's **+**, `waifu spawn` without `--character`, quests accepted as Random) picks the same way: at random among characters nobody plays anywhere; failing that, among those absent from the project; failing that, among those absent from the worktree; only then from the whole roster. `waifu spawn --character <id>` is the one way to name a character. The new session uses the current companion’s Claude/Codex backend when viewing that group, otherwise the first companion’s backend. Launching disables repeated clicks until it finishes; errors appear in the group. Remote sessions are not supported by this button. The equivalent CLI command is `waifu add <terminal>`.
+Click **+** on a worktree header to add a random companion to the same checkout. Every path that picks a character for you (this button, the project's **+**, `waifu spawn` without `--character`, quests accepted as Random) picks the same way: at random among characters nobody plays anywhere; failing that, among those absent from the project; failing that, among those absent from the worktree; only then from the whole roster. `waifu spawn --character <id>` is the one way to name a character. Both project and worktree **+** buttons independently choose a random installed harness: equal odds for each installed backend (Claude Code, Codex, or OpenCode in the Rust app). Launching disables repeated clicks until it finishes; errors appear in the group. Remote sessions are not supported by this button. The equivalent CLI command is `waifu add <terminal>`.
 
 Sending a message shows a temporary companion reply with her nameplate, portrait and working hearts immediately, including on a brand-new chat. It changes to an input-needed or error state when appropriate and gives way to the actual reply. It is UI feedback, not saved dialogue; rejected sends and slash commands do not create it.
 
@@ -673,3 +678,46 @@ When a task calls for contacting someone, use `hc send` with their exact
 listed terminal address and a quoted message. Claude cross-session aliases
 are not companion names. Refresh before messaging rather than guessing or
 broadcasting to multiple candidates. Discovery itself sends no messages.
+
+### OpenCode in the Rust app
+
+Install OpenCode 1.x, configure a provider in its terminal (`/connect`), then run:
+
+```sh
+waifu spawn opencode --cwd ~/code/your-project
+# Optional: choose a model explicitly
+waifu spawn opencode --cwd ~/code/your-project -- --model provider/model
+```
+
+OpenCode is also available in Settings → Projects and the random harness pool for **+**. It keeps its own default agent, model, provider configuration, and permissions. The companion plugin adds personality, shared instructions, and live peer context for this process only.
+
+Replies, tools, approvals, questions, subagents, and task lists appear in the Rust UI. Escape interrupts; slash commands open the terminal for their results. Pasted PNGs reach vision-capable models as image inputs. Mana uses the last reported context-token count; HP remains unknown because OpenCode does not expose a common provider quota.
+
+The Archive retains public OpenCode companion conversations under the companion state directory's `transcripts/opencode/`, including after dismissal. It does not import unrelated OpenCode sessions from its database. Nothing here changes your global OpenCode config or auto-approves tools. Tested with OpenCode 1.19.5; [plugin API](https://opencode.ai/v1/docs/plugins/).
+
+
+### Key items (Rust app)
+
+Click **Pin** beside a chat message, or **Key items** above the conversation, to open
+that project's inventory. Add notes or file references, edit them, or remove them
+with Undo. Check **Give to new companions** for anything that should become context
+for future launches in that project. Unchecked items stay in the inventory only.
+Drafts and saved items survive closing the panel; saved items survive app restarts
+and worktree deletion.
+
+### Rest at the inn (Rust app)
+
+Choose **☾ Rest at the inn** in chat or **☾ Rest** on a Tavern/Party card.
+**Resume conversation** refreshes the companion using its exact native session.
+**Fresh start with handoff** shows editable conversation excerpts before launching;
+changing harnesses uses this path too. The character, worktree, chat history, unsent
+draft, and active quest assignments stay together. Let a working companion and its
+subagents finish before resting. Rest does not reset provider usage limits.
+
+### Wayfinder (Rust app)
+
+Press **⌘K** (Ctrl+K on other platforms), or click **✧ ⌘K** in the tab bar. Search
+companions, projects, worktrees, quests, or actions such as “rest Mina” and “key
+items”. Use **↑/↓** to choose, **Enter** to run, and **Escape** or an outside click
+to close. Closing returns keyboard focus to the previous field. Nothing runs while
+you type; companion names open or focus their existing chat.

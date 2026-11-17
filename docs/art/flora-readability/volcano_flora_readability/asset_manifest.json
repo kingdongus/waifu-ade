@@ -1,0 +1,487 @@
+{
+  "biome": "volcano",
+  "assets": [
+    {
+      "id": "crimson_lava_brush_young",
+      "path": "assets/crimson_lava_brush_young.png",
+      "size_px": [
+        31,
+        29
+      ],
+      "anchor_px": [
+        14,
+        28
+      ],
+      "old_anchor_px": [
+        18,
+        28
+      ],
+      "old_size_px": [
+        31,
+        29
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          9,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "50dbf1f950de1fbcf561142594c6b2a8560366b74a86ff503940dda0280b19d3",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "crimson_lava_brush_developing",
+      "path": "assets/crimson_lava_brush_developing.png",
+      "size_px": [
+        66,
+        60
+      ],
+      "anchor_px": [
+        30,
+        59
+      ],
+      "old_anchor_px": [
+        26,
+        59
+      ],
+      "old_size_px": [
+        51,
+        60
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          18,
+          6
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "a38bd1c83b437742b65b1dccca8c511688bba1594321cbd46545f06b2b0c955e",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "crimson_lava_brush_mature",
+      "path": "assets/crimson_lava_brush_mature.png",
+      "size_px": [
+        121,
+        96
+      ],
+      "anchor_px": [
+        56,
+        95
+      ],
+      "old_anchor_px": [
+        49,
+        95
+      ],
+      "old_size_px": [
+        109,
+        96
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          34,
+          11
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "8081d7456af7dfd76d1c5559f989d4a304725b50477dcaf4fa9b54053a544659",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ember_flower_cluster_young",
+      "path": "assets/ember_flower_cluster_young.png",
+      "size_px": [
+        20,
+        24
+      ],
+      "anchor_px": [
+        8,
+        23
+      ],
+      "old_anchor_px": [
+        7,
+        23
+      ],
+      "old_size_px": [
+        15,
+        24
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          6,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "a24c7f037aef9b254891ae46824897f985eb2ec51d9e0be1627f99b34451cf15",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ember_flower_cluster_developing",
+      "path": "assets/ember_flower_cluster_developing.png",
+      "size_px": [
+        24,
+        30
+      ],
+      "anchor_px": [
+        10,
+        29
+      ],
+      "old_anchor_px": [
+        11,
+        29
+      ],
+      "old_size_px": [
+        21,
+        30
+      ],
+      "role": "growth",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          7,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "21a5787a3f6b6dc21440e46dccd1e06edaa25f481d28df1f330c5387ea1f3f52",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ember_flower_cluster_mature",
+      "path": "assets/ember_flower_cluster_mature.png",
+      "size_px": [
+        55,
+        48
+      ],
+      "anchor_px": [
+        25,
+        47
+      ],
+      "old_anchor_px": [
+        23,
+        47
+      ],
+      "old_size_px": [
+        45,
+        48
+      ],
+      "role": "principal",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          15,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "553da4b8d043022bff5c119f1f856c918529a1ebd5a8ea7642291aac66e55465",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ember_bloom",
+      "path": "assets/ember_bloom.png",
+      "size_px": [
+        58,
+        56
+      ],
+      "anchor_px": [
+        31,
+        55
+      ],
+      "old_anchor_px": [
+        22,
+        55
+      ],
+      "old_size_px": [
+        40,
+        56
+      ],
+      "role": "accent",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          16,
+          5
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "9390081af7f8ea19fad846ced2731de5a8023fcda555c4376a330f6d3d9d491c",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ash_stalks",
+      "path": "assets/ash_stalks.png",
+      "size_px": [
+        40,
+        48
+      ],
+      "anchor_px": [
+        18,
+        47
+      ],
+      "old_anchor_px": [
+        12,
+        47
+      ],
+      "old_size_px": [
+        28,
+        48
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          11,
+          4
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "9f4520187a9cf0ab4ec019a823f7a41889c88aa86fd47cd62af28c914c444cb3",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "scorched_branches",
+      "path": "assets/scorched_branches.png",
+      "size_px": [
+        133,
+        104
+      ],
+      "anchor_px": [
+        56,
+        103
+      ],
+      "old_anchor_px": [
+        61,
+        103
+      ],
+      "old_size_px": [
+        114,
+        104
+      ],
+      "role": "structure",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          37,
+          12
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "46ad080e78b53d914db130275433b7237a11814c5c1171add1550df238f6df10",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    },
+    {
+      "id": "ash_grasses",
+      "path": "assets/ash_grasses.png",
+      "size_px": [
+        25,
+        24
+      ],
+      "anchor_px": [
+        12,
+        23
+      ],
+      "old_anchor_px": [
+        10,
+        23
+      ],
+      "old_size_px": [
+        21,
+        24
+      ],
+      "role": "ground",
+      "native_scale": 1,
+      "palette": [
+        "#29283E",
+        "#515169",
+        "#181820",
+        "#303039",
+        "#4C4650",
+        "#716566",
+        "#51443D",
+        "#8B5740",
+        "#C37B45",
+        "#E4B96D",
+        "#F69A4D",
+        "#D89565",
+        "#CF9B7B",
+        "#B4AB9E"
+      ],
+      "bottom_padding_px": 0,
+      "footprint": {
+        "radii_px": [
+          7,
+          3
+        ],
+        "status": "proposed decorative support only; validate against actual root/contact shape"
+      },
+      "sha256": "738d8c4fc1db70369b7e7eedd8f72ba76ddede54bb54ebce4dd214cf6f1eef72",
+      "emission": "Old emission masks are invalid for changed silhouettes; see docs/developer_guidance.md"
+    }
+  ],
+  "generation": "built-in image generation, one individual source per sprite",
+  "processing": "hard-alpha fringe rejection, nearest native sizing, exact palette quantization, tight crop"
+}

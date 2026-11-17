@@ -7,7 +7,7 @@ import { attempt, parseEstimate, dismissQuest, editQuest, failQuest, postQuest, 
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
 import { CLI_ENTRY, LABEL } from "./paths.ts";
-import { readSpawn } from "./store.ts";
+import { readSpawn, companionStatus } from "./store.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 
 export const QUEST_HELP = `Quest board — shared tasks for later, separate from your current task.
@@ -31,7 +31,7 @@ take and accept reach only that companion's project.
 Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
 and outside the current task. Check the board for duplicates. Subagents report to their parent.
-Accept/Restart in the board launches the selected companion (Random by default) in a new worktree at the main project HEAD.
+Accept/Restart in the board launches the selected companion (Random by default) in a new worktree at the project's base branch (the remote's default branch unless Settings say otherwise).
 Complete and fail run from the assigned session, or from a supervisor above it in its lineage (the
 companion that posted the quest, or one above that). A supervisor can also complete an attempt that
 failed because its companion was dismissed after the work landed (say, its pull request merged).
@@ -146,7 +146,8 @@ export function questGate(id: string, token: string, argv: string[]): number {
       process.on("SIGINT", ignore); process.on("SIGTERM", ignore);
       const result = spawnSync(findBin(argv[0]) || argv[0], argv.slice(1), { stdio: "inherit" });
       process.off("SIGINT", ignore); process.off("SIGTERM", ignore);
-      failQuest(id, token, result.error ? `Agent launch failed: ${result.error.message}` : `Agent exited (${result.status ?? result.signal}) before reporting quest completion.`);
+      const current = attempt(questById(id));
+      if (current?.terminal === terminal && current.spawn === a.spawn) failQuest(id, token, result.error ? `Agent launch failed: ${result.error.message}` : `Agent exited (${result.status ?? result.signal}) before reporting quest completion.`, { terminal, spawn: a.spawn });
       return result.status ?? 1;
     }
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
@@ -190,13 +191,13 @@ export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
   }
   for (const q of before.quests) {
     const a = attempt(q);
-    if (!unfinished(q) || !a) continue;
+    if (!unfinished(q) || !a || (a.restUntil ?? 0) > Date.now()) continue;
     if (q.state === "active") {
       let gateGone = false;
       if (a.gatePid) { try { process.kill(a.gatePid, 0); } catch (e: any) { gateGone = e.code === "ESRCH"; } }
-      if (gateGone) failQuest(q.id, a.id, "Quest worker supervisor exited before completion.");
-      else if (!existsSync(a.worktree)) failQuest(q.id, a.id, "Worktree was deleted before completion.");
-      else if (live && (!live.some(t => t.address === a.terminal && t.state === "live") || live.some(t => t.address === a.terminal && LABEL.spawn in t.labels && t.labels[LABEL.spawn] !== a.spawn))) failQuest(q.id, a.id, "Assigned companion stopped or was replaced before completion.");
+      if (gateGone) failQuest(q.id, a.id, "Quest worker supervisor exited before completion.", {terminal:a.terminal ?? "",spawn:a.spawn});
+      else if (!existsSync(a.worktree)) failQuest(q.id, a.id, "Worktree was deleted before completion.", {terminal:a.terminal ?? "",spawn:a.spawn});
+      else if (live && (!live.some(t => t.address === a.terminal && t.state === "live") || live.some(t => t.address === a.terminal && LABEL.spawn in t.labels && t.labels[LABEL.spawn] !== a.spawn))) failQuest(q.id, a.id, "Assigned companion stopped or was replaced before completion.", {terminal:a.terminal ?? "",spawn:a.spawn});
     } else if (Date.now() - a.ts > 180000) {
       // Invalidating the attempt also prevents a delayed gate from ever starting its agent.
       failQuest(q.id, a.id, "Quest startup did not finish. Any created worktree was retained; Restart uses a new attempt.");
@@ -215,7 +216,7 @@ export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
   }
   return { preferences: b.preferences, warning, completed: Object.values(completed), quests: b.quests.filter(q => !q.dismissed).map(q => {
     const a = attempt(q), session = a && live?.find(t => t.address === a.terminal && t.state === "live" && t.labels[LABEL.spawn] === a.spawn);
-    return { ...q, effort:q.effort ?? "unknown", impact:q.impact ?? "unknown", attempts: undefined, attempt: a, canJump: Boolean(session), needsYou: session?.status?.state === "blocked" };
+    return { ...q, effort:q.effort ?? "unknown", impact:q.impact ?? "unknown", attempts: undefined, attempt: a, canJump: Boolean(session), needsYou: !!session && companionStatus(session) === "blocked" };
   }) };
 }
 /** Completed quests of one companion in one project: how many, and the sum and number of their estimates. */

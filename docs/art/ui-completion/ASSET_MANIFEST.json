@@ -1,0 +1,3834 @@
+{
+  "version": 1,
+  "suite": "Hearth UI remaining menus",
+  "nativePixelGrid": 16,
+  "compatibleWith": "Hearth UI P0/P1/P2",
+  "uiModules": [
+    "quest_board",
+    "dispatch_hall",
+    "library_manual",
+    "workshop_settings",
+    "world_ui_bridge"
+  ],
+  "assets": [
+    {
+      "path": "assets/nine_slice/questboard_screen_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_screen_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/questboard_card_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/questboard_card_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/questboard_card_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_card_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/questboard_control_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/questboard_control_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/questboard_control_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "questboard",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/questboard_control_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_screen_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_screen_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_card_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_card_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_card_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_card_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_control_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_control_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/dispatch_control_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "dispatch",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/dispatch_control_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_screen_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_screen_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_card_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_card_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_card_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_card_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_control_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_control_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/library_control_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "library",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/library_control_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_screen_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_screen_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_card_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_card_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_card_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_card_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_control_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_control_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/workshop_control_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "workshop",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/workshop_control_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_screen_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_screen_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_card_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_card_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_card_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_card_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_control_idle_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "idle"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_idle/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_control_hover_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "hover"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_hover/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/world_control_selected_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "nine_slice": {
+        "border": 16,
+        "edgeMode": "repeat",
+        "centerMode": "stretch"
+      },
+      "theme": "world",
+      "state": "selected"
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/top_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/top_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/top_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/middle_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/middle_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": false
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/middle_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/bottom_left.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/bottom_center.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/nine_slice/pieces/world_control_selected/bottom_right.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/surfaces/board_wood_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": false,
+      "repeat": true
+    },
+    {
+      "path": "assets/surfaces/dispatch_steel_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": false,
+      "repeat": true
+    },
+    {
+      "path": "assets/surfaces/library_ink_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": false,
+      "repeat": true
+    },
+    {
+      "path": "assets/surfaces/workshop_leather_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": false,
+      "repeat": true
+    },
+    {
+      "path": "assets/surfaces/panel_charcoal_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": false,
+      "repeat": true
+    },
+    {
+      "path": "assets/surfaces/world_hover_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": false,
+      "repeat": true
+    },
+    {
+      "path": "assets/icons/quest_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "quest",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/quest_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "quest",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/dispatch_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "dispatch",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/dispatch_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "dispatch",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/manual_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "manual",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/manual_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "manual",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/gear_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "gear",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/gear_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "gear",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/notification_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "notification",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/notification_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "notification",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/notification_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "notification",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/notification_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "notification",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/harness_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "harness",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/harness_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "harness",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/harness_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "harness",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/harness_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "harness",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/inspect_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "inspect",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/inspect_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "inspect",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/inspect_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "inspect",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/inspect_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "inspect",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/world_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "world",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/world_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "world",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/search_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "search",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/search_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "search",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/complete_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "complete",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/complete_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "complete",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/waiting_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "waiting",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/waiting_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "waiting",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/waiting_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "waiting",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/waiting_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "waiting",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/error_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "error",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/error_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "error",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/locate_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "locate",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/locate_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "locate",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/locate_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "locate",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/locate_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "locate",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/back_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "back",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/back_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "back",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/forward_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "forward",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/forward_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "forward",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/shield_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "shield",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/shield_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "shield",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/terminal_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "terminal",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/terminal_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "terminal",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/terminal_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "terminal",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/terminal_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "terminal",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/scroll_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "scroll",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/scroll_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "scroll",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/pause_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "pause",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/pause_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "pause",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/milestone_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "milestone",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/milestone_cyan_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "milestone",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/milestone_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "milestone",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/milestone_cyan_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "milestone",
+      "color": "cyan"
+    },
+    {
+      "path": "assets/icons/sliders_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "sliders",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/sliders_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "sliders",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/quiet_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "quiet",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/quiet_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "quiet",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/foliage_gold_16.png",
+      "size": [
+        16,
+        16
+      ],
+      "alpha": true,
+      "role": "foliage",
+      "color": "gold"
+    },
+    {
+      "path": "assets/icons/foliage_gold_32.png",
+      "size": [
+        32,
+        32
+      ],
+      "alpha": true,
+      "role": "foliage",
+      "color": "gold"
+    },
+    {
+      "path": "assets/decor/questboard_crest_96x64.png",
+      "size": [
+        96,
+        64
+      ],
+      "alpha": true,
+      "theme": "questboard"
+    },
+    {
+      "path": "assets/decor/dispatch_crest_96x64.png",
+      "size": [
+        96,
+        64
+      ],
+      "alpha": true,
+      "theme": "dispatch"
+    },
+    {
+      "path": "assets/decor/library_crest_96x64.png",
+      "size": [
+        96,
+        64
+      ],
+      "alpha": true,
+      "theme": "library"
+    },
+    {
+      "path": "assets/decor/workshop_crest_96x64.png",
+      "size": [
+        96,
+        64
+      ],
+      "alpha": true,
+      "theme": "workshop"
+    },
+    {
+      "path": "assets/world/world_agent_focus_64.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "anchor": [
+        32,
+        32
+      ],
+      "noninteractive": true
+    },
+    {
+      "path": "assets/world/world_quest_focus_64.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "anchor": [
+        32,
+        32
+      ],
+      "noninteractive": true
+    },
+    {
+      "path": "assets/world/world_attention_focus_64.png",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true,
+      "anchor": [
+        32,
+        32
+      ],
+      "noninteractive": true
+    },
+    {
+      "path": "assets/world/world_target_ring_48.png",
+      "size": [
+        48,
+        48
+      ],
+      "alpha": true,
+      "anchor": [
+        24,
+        24
+      ],
+      "noninteractive": true
+    },
+    {
+      "path": "assets/world/world_status_idle_32x16.png",
+      "size": [
+        32,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/world/world_status_active_32x16.png",
+      "size": [
+        32,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/world/world_status_attention_32x16.png",
+      "size": [
+        32,
+        16
+      ],
+      "alpha": true
+    },
+    {
+      "path": "assets/world/world_status_complete_32x16.png",
+      "size": [
+        32,
+        16
+      ],
+      "alpha": true
+    }
+  ]
+}

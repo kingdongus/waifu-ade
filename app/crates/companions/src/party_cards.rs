@@ -1,0 +1,335 @@
+//! Shared companion cards: the same art and model adapter in every live roster.
+use crate::{
+    Main,
+    rpg::{RpgUi, Skin},
+    ui::hex,
+};
+use companion_hub::world::Member;
+use companion_state::observe::ChildRow;
+use gpui::{App, Context, Div, SharedString, Stateful, Window, div, img, prelude::*, px};
+use std::{path::Path, rc::Rc};
+
+pub fn width(available: f64) -> f64 {
+    available.clamp(1., 232.)
+}
+pub fn status(m: &Member) -> (&'static str, &'static str) {
+    match m.state.as_deref() {
+        Some("working") => ("Working", "working"),
+        Some("blocked") => ("Waiting", "blocked"),
+        Some("done") => ("Finished", "done"),
+        Some("idle") => ("Resting", "idle"),
+        Some("error") => ("Error", "error"),
+        _ => ("Status unavailable", "idle"),
+    }
+}
+pub fn counts(row: Option<&ChildRow>) -> String {
+    match row {
+        Some(r) if r.available || !r.children.is_empty() => {
+            let running = r.children.iter().filter(|c| c.state == "running").count();
+            let done = r.children.iter().filter(|c| c.state == "done").count();
+            let other = r.children.len() - running - done;
+            format!("{running} running · {done} done{}", if other > 0 { format!(" · {other} other") } else { String::new() })
+        }
+        _ => "— running · — done".into(),
+    }
+}
+/// The shell is shared with historical character galleries; callers supply their
+/// actual stats/actions, never invented session state for a historical character.
+#[allow(clippy::too_many_arguments)]
+pub fn card(
+    skin: &RpgUi,
+    repo: &Path,
+    id: String,
+    width: f64,
+    name: String,
+    plate: gpui::Rgba,
+    character: &str,
+    face: &str,
+    uber: bool,
+    unread: bool,
+    body: Div,
+    footer: Div,
+    open: impl Fn(&(), &mut Window, &mut App) + 'static,
+    cx: &mut App,
+) -> Stateful<Div> {
+    let motion = crate::card_effects::state(&id, cx);
+    let focus = motion.borrow().focus.clone();
+    let hover = motion.clone();
+    let side = (width - 20.).max(1.) as f32;
+    let fallback_name = name.clone();
+    let image = img(crate::ui::portrait_path(repo, character, face, false))
+        .size(px(side))
+        .object_fit(gpui::ObjectFit::Contain)
+        .with_fallback(move || {
+            div()
+                .size_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .p(px(16.))
+                .text_center()
+                .child(fallback_name.clone())
+                .into_any_element()
+        });
+    let open = Rc::new(open);
+    let click = open.clone();
+    let key = open.clone();
+    let mut portrait = div()
+        .relative()
+        .flex_none()
+        .mt(px(-4.))
+        .size(px(width as f32))
+        .p(px(10.))
+        .bg(hex(0x13131e))
+        .child(image)
+        .child(skin.chrome(Skin::PartyPortrait));
+    if uber {
+        portrait = portrait.child(
+            div()
+                .absolute()
+                .right(px(16.))
+                .top(px(16.))
+                .flex()
+                .items_center()
+                .gap(px(5.))
+                .px(px(8.))
+                .py(px(4.))
+                .bg(hex(0x3f1d2d))
+                .border_1()
+                .border_color(hex(0xe8767d))
+                .text_color(hex(0xf0dfc2))
+                .text_size(px(11.))
+                .line_height(px(14.))
+                .child(skin.art("party-cards/uber_sigil.png", 12.))
+                .child("UBER"),
+        );
+    }
+    let content = div()
+        .id(SharedString::from(format!("{id}-surface")))
+        .track_focus(&focus)
+        .tab_index(0)
+        .tab_stop(false)
+        .on_hover(move |over, window, _| {
+            hover.borrow_mut().pointer = *over;
+            window.refresh();
+        })
+        .relative()
+        .flex_none()
+        .w(px(width as f32))
+        .h(px(448.))
+        .min_w_0()
+        .flex()
+        .flex_col()
+        .child(skin.chrome(Skin::PartyCard))
+        .child(
+            div()
+                .id(SharedString::from(format!("{id}-open")))
+                .relative()
+                .children(crate::probe::mark(&format!("{id}-open")))
+                .w_full()
+                .flex_none()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .items_center()
+                .focusable()
+                .tab_index(0)
+                .role(gpui::Role::Button)
+                .aria_label(format!("Open {name}{}", if uber { ". Ubermode on" } else { "" }))
+                .focus_visible(|d| d.bg(hex(0xf0dfc2)))
+                .cursor_pointer()
+                .hover(|d| d.bg(gpui::rgba(0xf0dfc20a)))
+                .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                .on_click(move |_, w, cx| {
+                    cx.stop_propagation();
+                    click(&(), w, cx);
+                })
+                .on_key_down(move |e, w, cx| {
+                    if matches!(e.keystroke.key.as_str(), "enter" | "space") {
+                        cx.stop_propagation();
+                        key(&(), w, cx);
+                    }
+                })
+                .on_a11y_action(gpui::AccessibleAction::Click, move |_, w, cx| open(&(), w, cx))
+                .child(
+                    div()
+                        .relative()
+                        .w_full()
+                        .min_w_0()
+                        .h(px(54.))
+                        .flex_none()
+                        .px(px(12.))
+                        .py(px(8.))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .font_family("Georgia")
+                        .text_size(px(16.))
+                        .line_height(px(19.))
+                        .text_color(plate)
+                        .text_center()
+                        .gap(px(5.))
+                        .child(skin.chrome(Skin::PartyName))
+                        .child(div().relative().min_w_0().child(name))
+                        .children(unread.then(|| {
+                            div()
+                                .id(SharedString::from(format!("{id}-unread")))
+                                .relative()
+                                .flex_none()
+                                .text_color(hex(0x69cf9a))
+                                .text_size(px(12.))
+                                .aria_label("New reply")
+                                .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
+                                .child("●")
+                        })),
+                )
+                .child(portrait),
+        )
+        .child(
+            div()
+                .relative()
+                .w_full()
+                .flex_1()
+                .min_h_0()
+                .min_w_0()
+                .px(px(16.))
+                .pb(px(16.))
+                .flex()
+                .flex_col()
+                .gap(px(8.))
+                .child(div().id(SharedString::from(format!("{id}-details"))).flex_1().min_h_0().overflow_y_scroll().child(body))
+                .child(footer.flex_none().h(px(32.))),
+        )
+        .child(crate::card_effects::layer(id.clone(), motion, uber));
+    div().id(SharedString::from(id)).relative().flex_none().w(px(width as f32)).h(px(448.)).child(content)
+}
+
+pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str) -> Div {
+    let (label, _) = status(m);
+    div()
+        .w_full()
+        .min_w_0()
+        .flex()
+        .flex_col()
+        .gap(px(6.))
+        .text_color(hex(0xeee9dd))
+        .child(div().mt(px(3.)).font_family("Georgia").text_size(px(17.)).line_height(px(22.)).text_center().child(label))
+        .child(crate::vitals::party_meters(repo, row.and_then(|r| r.vitals.as_ref()), id))
+        .child(div().font_family("Georgia").text_size(px(14.)).line_height(px(18.)).text_center().child(counts(row)))
+}
+impl Main {
+    pub(crate) fn party_card(&self, m: &Member, card_w: f64, _card_h: f64, _show_children: bool, cx: &mut Context<Self>) -> Stateful<Div> {
+        self.companion_card(m, card_w, "party", false, cx)
+    }
+    pub(crate) fn companion_card(&self, m: &Member, card_w: f64, scope: &str, close_popup: bool, cx: &mut Context<Self>) -> Stateful<Div> {
+        let name = self.roster.characters.get(&m.character).map_or(m.character.clone(), |c| c.name.clone());
+        let plate = self.roster.characters.get(&m.character).map_or(hex(0xe3d7a3), |c| crate::ui::parse_hex(&c.plate));
+        let id = format!("{scope}-{}", m.key());
+        let row = self.child_row(m);
+        let mut body = live_body(&self.repo, m, row, &id);
+        if scope == "beacon" {
+            body = body.child(div().text_size(px(12.)).child(format!(
+                "{} · {}",
+                companion_hub::world::basename(&m.project),
+                companion_hub::world::worktree_label(companion_hub::world::basename(&m.worktree))
+            )));
+        }
+        let memory_member = m.clone();
+        body = body.child(
+            crate::panels::button(format!("{id}-memories"), "Memories".into())
+                .flex()
+                .items_center()
+                .gap(px(6.))
+                .child(crate::memories::icon(&self.repo, 20))
+                .on_click(cx.listener(move |v, _, w, cx| {
+                    if !v.panel_open(crate::PanelKind::Memories) {
+                        v.toggle_panel(crate::PanelKind::Memories, cx);
+                    }
+                    v.raise("panel-memories");
+                    v.memories.update(cx, |m, cx| m.open_character(&memory_member.character, &memory_member.project, w, cx));
+                })),
+        );
+        let mut foot = div().w_full().min_w_0().flex().gap(px(8.));
+        if !m.terminal.contains('/') {
+            let rest = m.clone();
+            let dismiss = m.clone();
+            let key = m.key();
+            foot = foot.child(
+                self.rpg
+                    .control(
+                        format!("{id}-rest"),
+                        format!("Rest {name} at the inn"),
+                        Skin::PartyAction,
+                        cx.listener(move |this, _, window, cx| {
+                            this.worktree_menu = None;
+                            this.open_inn(rest.clone(), window, cx);
+                        }),
+                    )
+                    .flex_1()
+                    .min_h(px(32.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .font_family("Georgia")
+                    .text_size(px(14.))
+                    .child("Rest"),
+            );
+            let busy = self.is_busy(&format!("dismiss:{key}"));
+            foot = foot.child(
+                self.rpg
+                    .control(
+                        format!("{id}-dismiss"),
+                        format!("Dismiss {name}"),
+                        if busy { Skin::PartyActionDisabled } else { Skin::PartyAction },
+                        cx.listener(move |this, _, window, cx| {
+                            // Move to a stable surviving control before the asynchronous removal.
+                            if close_popup {
+                                this.worktree_popup_focus.focus(window, cx);
+                            } else {
+                                this.hearth_home_focus.focus(window, cx);
+                            }
+                            this.dismiss(&dismiss, cx);
+                        }),
+                    )
+                    .flex_1()
+                    .min_h(px(32.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .font_family("Georgia")
+                    .text_size(px(14.))
+                    .text_color(hex(0xc2bccf))
+                    .child(if busy { "Dismissing…" } else { "Dismiss" }),
+            );
+        }
+        let mut body = body;
+        if let Some(error) = self.notices.get(&format!("dismiss:{}", m.key())).or_else(|| self.notices.get("dismiss")) {
+            body = body.child(div().text_size(px(12.)).text_color(hex(0xff8b83)).child(error.clone()));
+        }
+        let key = m.key();
+        card(
+            &self.rpg,
+            &self.repo,
+            id,
+            card_w,
+            name,
+            plate,
+            &m.character,
+            status(m).1,
+            self.settings.uber.contains(&key),
+            m.news,
+            body,
+            foot,
+            cx.listener(move |this, _, window, cx| {
+                if close_popup {
+                    this.worktree_menu = None;
+                }
+                if let Some(live) = this.hub.read(cx).members().iter().find(|m| m.key() == key).cloned() {
+                    this.open_member(live, window, cx);
+                }
+                cx.notify();
+            }),
+            cx,
+        )
+    }
+}

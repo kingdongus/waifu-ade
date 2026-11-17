@@ -1,3 +1,4 @@
+import { KEY_ITEM_INSTRUCTIONS } from "../src/key-items.ts";
 import { PEER_INSTRUCTIONS } from "../src/peers.ts";
 import { QUEST_INSTRUCTIONS } from "../src/quest-instructions.ts";
 import { NOTIFY_INSTRUCTIONS } from "../src/inbox.ts";
@@ -14,11 +15,12 @@ import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
 import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
+import { randomAdapter } from "../src/adapters/index.ts";
 import { MOD_CODE, broadcast, dismiss, addProjectWorktree, addToWorktree, migrateSettings, modFiles, pickCharacter, spawn, release } from "../src/commands.ts";
 import { castOf, chooseCharacter } from "../src/cast.ts";
 import { Herdr, HerdrError, closePane, noWindow, normalizeLabels, type RunResult } from "../src/herdr.ts";
 import { MD_HOOK, paths } from "../src/paths.ts";
-import { ROSTER } from "../src/roster/characters.ts";
+import { ROSTER, findCharacter } from "../src/roster/characters.ts";
 import { VOICE_ONLY_CLAUSE, personaPrompt } from "../src/roster/persona.ts";
 import { KEEP_ITEMS, MAX_LOG_BYTES, appendItems, appendMessage, gc, parseItems, readItems, readSpawn, readStatus, writeSpawn } from "../src/store.ts";
 import { applyTap, runTap } from "../src/tap.ts";
@@ -33,18 +35,30 @@ beforeEach(() => {
   // A clean CI machine must not need real agent installations or credentials.
   const bin = join(process.env.HOME, ".local/bin");
   mkdirSync(bin, { recursive: true });
-  for (const agent of ["claude", "codex"]) writeFileSync(join(bin, agent), "#!/bin/sh\nexit 99\n", { mode: 0o755 });
+  for (const agent of ["claude", "codex", "opencode"]) writeFileSync(join(bin, agent), "#!/bin/sh\nexit 99\n", { mode: 0o755 });
 });
 
 const rec = (ts: number, spawn = "s1") => ({ v: 1 as const, ts, terminal: "t3", character: "soleil", agent: "claude", spawn, parts: [{ t: "say" as const, s: `m${ts}` }], text: `m${ts}` });
 
 test("roster: ids are unique and every persona ends with the voice-only clause", () => {
   assert.equal(new Set(ROSTER.map((c) => c.id)).size, ROSTER.length);
+  const names = ROSTER.flatMap(c => [c.id, ...c.aliases ?? []]);
+  assert.equal(new Set(names).size, names.length, "launch aliases must be unambiguous");
   for (const c of ROSTER) {
     assert.match(c.id, /^[a-z0-9-]+$/);
     assert.ok(personaPrompt(c).endsWith(VOICE_ONLY_CLAUSE));
     assert.ok(c.stageDirections.length > 0);
   }
+});
+
+test("Cheems replaces Biscuit without losing the stored session identity or duplicating the cast", () => {
+  const cheems = findCharacter("cheems")!;
+  assert.equal(cheems, findCharacter("biscuit"));
+  assert.equal(pickCharacter([], "cheems").id, "biscuit");
+  assert.equal(cheems.name, "Cheems");
+  assert.equal(ROSTER.filter(c => c.name === "Cheems").length, 1);
+  assert.match(personaPrompt(cheems), /Cheems/);
+  assert.doesNotMatch(personaPrompt(cheems), /Biscuit|Golden Retriever/);
 });
 
 test("character choice: free everywhere, else free in the project, else free in the worktree, else anyone; a draw, not the next in line", () => {
@@ -137,7 +151,7 @@ test("claude adapter: prompt → you line; MessageDisplay flushes join into one 
   assert.deepEqual(say.says, [{ id: "mA", turn: "T", text: "Hello world!", face: "working" }]);
   assert.match(readFileSync(paths.spool("t4"), "utf8"), /keep me/);
   assert.doesNotMatch(readFileSync(paths.spool("t4"), "utf8"), /"mA"/);
-  assert.deepEqual(claude.tap({ event: "stop", stdin: JSON.stringify({ last_assistant_message: "Bye" }), args: [], terminal: "t4" }), { status: "done", end: { text: "Bye" } });
+  assert.deepEqual(claude.tap({ event: "stop", stdin: JSON.stringify({ last_assistant_message: "Bye" }), args: [], terminal: "t4" }), { status: "done", episode: { state: "succeeded" }, end: { text: "Bye" } });
   const tr = join(process.env.COMPANION_STATE_DIR!, "t.jsonl");
   writeFileSync(tr, [
     JSON.stringify({ type: "user", message: { content: "do it" } }),
@@ -542,46 +556,63 @@ test("worktree random selection prefers absent characters and permits repeats on
   assert.ok(ROSTER.includes(chooseCharacter(ROSTER.map(c => ({ character: c.id })))));
 });
 
-test("add to worktree scopes assignment to that checkout and preserves backend and folder", () => {
+test("random harness choice gives each installed backend one slot and never draws an unavailable one", () => {
+  for (const [index, expected] of ["claude", "codex", "opencode"].entries()) {
+    assert.equal(randomAdapter((n) => { assert.equal(n, 3); return index; }, () => true).id, expected);
+    assert.equal(randomAdapter((n) => { assert.equal(n, 1); return 0; }, (program) => program === expected).id, expected);
+  }
+  assert.throws(() => randomAdapter(() => { throw new Error("must not draw from an empty pool"); }, () => false), /No enabled harness/);
+});
+
+test("add to worktree draws its own harness while preserving the checkout and character scope", () => {
   const members = ROSTER.filter(c => c.id !== "mina").map((c, i) => ({ address: `t${i + 1}`, state: "live", cwd: process.cwd(), labels: { "companion.character": c.id, "companion.agent": "codex", "companion.worktree": process.cwd() } }));
   members.push({ address: "t99", state: "live", cwd: "/private/tmp", labels: { "companion.character": "mina", "companion.agent": "claude", "companion.worktree": "/private/tmp" } });
   const { h, calls } = fakeHerdr(members);
-  const added = addToWorktree("t1", h);
+  const added = addToWorktree("t1", h, () => 0);
   assert.equal(added.character.id, "mina");
   assert.equal(added.cwd, process.cwd());
-  assert.equal(readSpawn("t2")!.agent, "codex");
+  assert.equal(readSpawn("t2")!.agent, "claude", "the source is Codex, but this draw launches Claude");
   const launch = calls.find(([cmd, args]) => cmd === "hc" && args[0] === "run")!;
   assert.equal(launch[1][launch[1].indexOf("--cwd")+1], process.cwd());
   assert.throws(() => addToWorktree("missing", h), /live local/);
 });
 
+test("worktree plus can launch OpenCode from an OpenCode companion with private per-process settings", () => {
+  const { h, calls } = fakeHerdr([{ address: "t1", state: "live", cwd: process.cwd(), labels: {
+    "companion.character": "mina", "companion.agent": "opencode", "companion.worktree": process.cwd(),
+  } }]);
+  addToWorktree("t1", h, () => 2);
+  const rec = readSpawn("t2")!;
+  assert.equal(rec.agent, "opencode");
+  const argv = calls.find(([cmd, args]) => cmd === "hc" && args[0] === "run")![1];
+  assert.ok(argv.some(a => a.endsWith("/bin/companion-opencode")));
+  assert.ok(argv.includes(rec.settingsFile!));
+  const config = JSON.parse(readFileSync(rec.settingsFile!, "utf8"));
+  assert.equal(config.plugin.at(-1)[1].spawn, rec.spawn);
+  assert.equal(config.permission, undefined, "launch never loosens permissions");
+});
 
-test("shared instructions persist and each backend snapshots them at launch", () => {
-  const file = paths.instructions();
-  mkdirSync(dirname(file), { recursive: true });
-  const ctx = { character: ROSTER[0], spawn: "shared", extra: [], tap: ["/n", "/c", "tap"] };
+
+test("backends snapshot scoped key items and ignore retired instructions files", async () => {
+  const { inventoryCLI, readInventory } = await import("../src/key-items.ts");
+  const ctx = { character: ROSTER[0], spawn: "library", extra: [], tap: ["/n", "/c", "tap"] };
   const promptOf = (agent: any) => {
     const argv = agent.launch(ctx).argv;
     return agent.id === "claude" ? argv[argv.indexOf("--append-system-prompt") + 1] : JSON.parse(argv.find((x: string) => x.startsWith("developer_instructions=")).split("=").slice(1).join("="));
   };
-  for (const agent of [claude, codex]) assert.equal(promptOf(agent), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS + NOTIFY_INSTRUCTIONS);
-  const rules = 'Commit after every significant work item.\nLiteral text: `code`, $HOME, "quotes".';
-  writeFileSync(file, rules);
-  const snapshots = [claude, codex].map(promptOf);
-  for (const prompt of snapshots) { assert.ok(prompt.includes(rules)); assert.ok(prompt.includes(VOICE_ONLY_CLAUSE)); }
-  writeFileSync(file, "Updated shared rules.");
-  for (const agent of [claude, codex]) assert.ok(promptOf(agent).endsWith("Updated shared rules."));
-  assert.ok(snapshots.every(prompt => prompt.includes(rules)), "running sessions keep their launch snapshot");
-  gc(new Set(), 0, Date.now() + 1000);
-  assert.equal(readFileSync(file, "utf8"), "Updated shared rules.", "session cleanup preserves shared instructions");
-  writeFileSync(file, " ");
-  assert.equal(promptOf(codex), personaPrompt(ctx.character) + QUEST_INSTRUCTIONS + PEER_INSTRUCTIONS + NOTIFY_INSTRUCTIONS, "empty instructions disable the shared rules");
-  writeFileSync(file, "x".repeat(32001));
-  assert.throws(() => promptOf(codex), /32,000/);
+  const before = readInventory();
+  const data = inventoryCLI(['create',String(before.revision),JSON.stringify({title:'Working rules',body:'Verify before shipping.',global:true})]) as typeof before;
+  const snapshots = [claude,codex].map(promptOf);
+  for (const prompt of snapshots) assert.ok(prompt.includes('Verify before shipping.'));
+  writeFileSync(paths.instructions(), 'Retired instructions must not be injected.');
+  for (const agent of [claude,codex]) assert.ok(!promptOf(agent).includes('Retired instructions must not be injected.'));
+  inventoryCLI(['delete',String(data.revision),data.items.at(-1)!.id]);
+  for (const agent of [claude,codex]) assert.ok(!promptOf(agent).includes('Verify before shipping.'));
+  assert.ok(snapshots.every(p=>p.includes('Verify before shipping.')));
 });
 
 
-test("project plus creates a randomly named sibling from main HEAD and preserves the backend", async () => {
+test("project plus draws its own harness and creates a randomly named sibling from main HEAD", async () => {
   const {prepareWorkspace} = await import('../src/worktrees.ts');
   const parent = mkdtempSync(join(tmpdir(),"companion-project-add-")), root = join(parent,"repo"); mkdirSync(root);
   const git = (cwd:string,...args:string[]) => { const r = spawnSync("git",["-C",cwd,...args],{encoding:"utf8"}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
@@ -589,16 +620,16 @@ test("project plus creates a randomly named sibling from main HEAD and preserves
   writeFileSync(join(root,'base.txt'),'main'); git(root,'add','.'); git(root,'commit','-m','Initial');
   const sibling = prepareWorkspace(root,'soleil','existing');
   writeFileSync(join(sibling.cwd,'base.txt'),'sibling'); git(sibling.cwd,'commit','-am','Sibling only');
-  const members = [{address:'t1',state:'live',cwd:sibling.cwd,labels:{'companion.character':'soleil','companion.agent':'codex','companion.spawn':'original'}}];
+  const members = [{address:'t1',state:'live',cwd:sibling.cwd,labels:{'companion.character':'soleil','companion.agent':'claude','companion.spawn':'original'}}];
   const {h,calls} = fakeHerdr(members);
   assert.throws(()=>addProjectWorktree('t1','stale',h),/changed/);
-  const added = addProjectWorktree('t1','original',h);
+  const added = addProjectWorktree('t1','original',h, () => 1);
   assert.ok(ROSTER.some(c=>c.id===added.character.id));
   assert.match(added.branch!,new RegExp('^companion/'+added.character.id+'-[a-f0-9]{8}$'));
   assert.notEqual(added.worktree,sibling.worktree);
   assert.equal(readFileSync(join(added.cwd,'base.txt'),'utf8'),'main');
   assert.equal(readFileSync(join(sibling.cwd,'base.txt'),'utf8'),'sibling');
-  assert.equal(readSpawn('t2')!.agent,'codex');
+  assert.equal(readSpawn('t2')!.agent,'codex', 'the source is Claude, but this draw launches Codex');
   const launch = calls.find(([cmd,args])=>cmd==='hc'&&args[0]==='run')!;
   assert.equal(launch[1][launch[1].indexOf('--cwd')+1],added.worktree);
   members[0].cwd = parent;
@@ -963,4 +994,44 @@ test("paths: Waifu's files and the state folder move out of the old places once,
     assert.equal(waifuHome(), join(h, ".config/waifu"), "once moved, nothing moves again");
     assert.equal(readFileSync(join(h, ".config/waifu/seen.json"), "utf8"), "{\"t\":1}");
   } finally { for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } }
+});
+
+
+test("roster preferences exclude disabled characters at every random fallback, without affecting explicit picks", () => {
+  const chosen = ROSTER[0];
+  const save = (ids: string[]) => writeFileSync(join(process.env.WAIFU_HOME!, "app-settings.json"), JSON.stringify({ disabled_characters: ids }));
+  save(ROSTER.slice(1).map(c => c.id));
+  assert.equal(chooseCharacter([]).id, chosen.id);
+  const cast = ROSTER.map(c => ({ character: c.id, project: "/a", worktree: "/a/main" }));
+  assert.equal(chooseCharacter(cast, { project: "/a", worktree: "/a/main" }).id, chosen.id);
+  assert.equal(pickCharacter(cast, ROSTER[1].id).id, ROSTER[1].id);
+  save(ROSTER.map(c => c.id));
+  assert.throws(() => chooseCharacter(cast), /No characters are enabled/);
+  assert.equal(pickCharacter(cast, chosen.id).id, chosen.id);
+  save([]);
+  assert.equal(chooseCharacter([], {}, n => n - 1).id, ROSTER.at(-1)!.id);
+});
+
+test("character overrides are resolved after random character selection and frozen into new spawn records", () => {
+  const settings = join(process.env.WAIFU_HOME!, "app-settings.json");
+  const save = (disabled: boolean, model = 'astra-6') => writeFileSync(settings, JSON.stringify({
+    disabled_characters: ROSTER.filter(c => c.id !== 'mina').map(c => c.id),
+    harnesses: { codex: { enabled: !disabled }, opencode: {enabled: false}, claude: {model: 'sonnet'} },
+    character_harnesses: { mina: {harness: 'codex', model, efforts: {[model]: 'medium'}} },
+  }));
+  save(false);
+  const first = fakeHerdr();
+  const result = spawn({agent:'random',random:()=>{throw Error('A valid pin must bypass the random draw');},cwd:process.cwd(),worktree:false}, first.h);
+  assert.equal(result.character.id, 'mina');
+  assert.equal(result.agent, 'codex');
+  const record = readSpawn('t2')!;
+  assert.equal(record.agent, 'codex');
+  assert.deepEqual(record.extra, ['--model','astra-6','-c','model_reasoning_effort="medium"']);
+  save(false, 'different-model');
+  assert.deepEqual(readSpawn('t2'), record, 'editing settings must not rewrite a running session');
+  save(true);
+  const fallback = spawn({agent:'codex',random:n=>{assert.equal(n,1);return 0;},cwd:process.cwd(),worktree:false}, fakeHerdr().h);
+  assert.equal(fallback.agent, 'claude');
+  assert.deepEqual(readSpawn('t2')!.extra, ['--model','sonnet']);
+  assert.equal(JSON.parse(readFileSync(settings,'utf8')).character_harnesses.mina.harness, 'codex');
 });

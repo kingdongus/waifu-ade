@@ -1,0 +1,24 @@
+{
+  "schema": "bold_weather_integration/2",
+  "status": "art direction reviewed; engine integration and performance acceptance pending",
+  "runtime_imports": ["biomes/*/assets/*.png", "biomes/*/asset_manifest.json", "biomes/*/weather_profile.json"],
+  "reference_only": ["biomes/*/references", "biomes/*/previews", "previews", "tools/render_weather.swift"],
+  "provisional_shared_budgets": {
+    "event_particles": 768,
+    "impacts": 96,
+    "veil_patches": 16,
+    "validation": "unmeasured initial integration proposal, not a performance guarantee",
+    "allocation": "apply per-island profile limits then a shared allocation across all visible biomes; favor focused island without starving others"
+  },
+  "fog": {
+    "main_patch_opacity": 0.52,
+    "foreground_patch_opacity": 0.16,
+    "combined_extinction_cap": null,
+    "combined_extinction_note": "Determine with existing world atmosphere and live readability tests; individual patch opacity is not a total coverage cap"
+  },
+  "clock": {"epoch_seconds": 900, "transition_seconds": 45, "probabilities": [0.6, 0.25, 0.15], "pause_when_world_hidden": true, "workload_dependent": false},
+  "reduced_motion": "static veil and optional material response only; no autonomous particles, impacts or drifting mist",
+  "weather_off": "zero weather contribution",
+  "supersedes_visual_tuning": ["forest_weather_surface_response", "remaining_biomes_weather_collection and its thirteen biome weather packages"],
+  "preserves": ["state identifiers", "asset identifiers", "source mask bytes", "weather seed and clock ownership", "ecology and gameplay", "existing idle illumination", "terrain projection"]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Hearth ruined sanctuary",
+  "anchors": [
+    {
+      "name": "ink_plum",
+      "hex": "#11121F"
+    },
+    {
+      "name": "aubergine_slate",
+      "hex": "#29283E"
+    },
+    {
+      "name": "violet_stone",
+      "hex": "#515169"
+    },
+    {
+      "name": "ash_lavender",
+      "hex": "#858099"
+    },
+    {
+      "name": "mineral_green",
+      "hex": "#354B49"
+    },
+    {
+      "name": "oxidized_sage",
+      "hex": "#71877B"
+    },
+    {
+      "name": "resonance_teal",
+      "hex": "#70B7AD"
+    },
+    {
+      "name": "spectral_gold",
+      "hex": "#E3D7A3"
+    }
+  ],
+  "direction": "Desaturated violet stone and mineral green; small teal channels and pale ivory-gold energy cores. No orange habitation lighting.",
+  "render_colors": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#354B49",
+    "#71877B",
+    "#70B7AD",
+    "#E3D7A3",
+    "#1D1D2E",
+    "#3D3C53",
+    "#6B6881",
+    "#2F3943",
+    "#536962",
+    "#709F94",
+    "#A9C7A8",
+    "#B4AB9E"
+  ],
+  "render_policy": "Eight agreed anchors plus eight fixed midpoint shades; no dithering. Quantize base art before dynamic lighting."
+}

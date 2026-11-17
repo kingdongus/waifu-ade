@@ -12,6 +12,7 @@ curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 
 Install [Claude Code](https://claude.com/claude-code) or
 [Codex CLI](https://github.com/openai/codex), then authenticate it in a terminal.
+The Rust app also supports [OpenCode 1.x](https://opencode.ai/v1/docs/). Install it with `npm install -g opencode-ai@1` and use `/connect` to configure a provider, then `waifu spawn opencode --cwd ~/code/your-project`.
 See [tested versions and limitations](RELEASE.md). Provider usage costs are separate.
 
 Clone and install the mod (private-repository access is currently required):

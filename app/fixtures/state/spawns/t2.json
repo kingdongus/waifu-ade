@@ -1,0 +1,13 @@
+{
+  "terminal": "t2",
+  "character": "mina",
+  "agent": "codex",
+  "spawn": "s-mina",
+  "cwd": "/w/proj",
+  "worktree": "/w/.proj-companions/mina-1",
+  "ts": 1794000000001,
+  "parent": {
+    "terminal": "t1",
+    "spawn": "s-miso"
+  }
+}

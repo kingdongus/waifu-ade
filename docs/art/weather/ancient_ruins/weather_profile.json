@@ -1,0 +1,36 @@
+{
+  "biome": "ancient_ruins",
+  "title": "Ancient Ruins Weather & Surface Response",
+  "states": [
+    "calm",
+    "stone_haze",
+    "passing_drizzle"
+  ],
+  "motion": "rain",
+  "tint": "#ACAB92",
+  "vision": "A brief cool drizzle makes broken paving readable; the ruins stay quiet and weathered, never glossy.",
+  "surface_response": "Rain darkens exposed stone slightly; six-frame small impacts on stone only. Grass receives no specular stripe.",
+  "seed": 61017,
+  "activity_independent": true,
+  "reference_epoch_seconds": 900,
+  "transition_seconds": 45,
+  "state_probability": [
+    0.6,
+    0.25,
+    0.15
+  ],
+  "particle_count": 48,
+  "particle_alpha": 0.23,
+  "mist_alpha_cap": 0.105,
+  "foreground_mist_cap": 0.026,
+  "response_max": 0.24,
+  "response_rise_seconds": 80,
+  "response_decay_seconds": 240,
+  "gif_seconds": 8,
+  "gif_frames": 96,
+  "gif_fps": 12,
+  "mist_period_seconds": 48,
+  "preview_light_multiplier": 0.72,
+  "production_receiver_masks_required": true,
+  "water_rings_included": false
+}

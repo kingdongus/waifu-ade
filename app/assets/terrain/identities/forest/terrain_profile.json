@@ -1,0 +1,68 @@
+{
+  "id": "forest_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "An old woodland floor held together by roots, with broad open glades and irregular moss beds.",
+  "shape": "branching root-bound shoulders around an off-center open glade; rounded erosion within an asymmetric branching overall form",
+  "underside": "unequal earth shelves with thick exposed root buttresses over cool broken stone",
+  "palette_targets": [
+    "#15201F",
+    "#293C30",
+    "#4B6041",
+    "#849060",
+    "#594638",
+    "#7F6750",
+    "#4E5460",
+    "#AAC09A"
+  ],
+  "feature_sequence": [
+    "Seed a broad glade and a rooted branching corridor tree before assigning canopy neighborhoods.",
+    "Use distance to persistent root splines for worn earth and root exposure; cluster moss in sheltered cells rather than uniform grass noise.",
+    "Use a low-frequency soil-depth field to reveal stone on outer shoulders. Root splines terminate in supported banks, not across the void."
+  ],
+  "navigation_policy": "All top materials are walkable; tree/log support footprints become obstacles only through existing prop rules. Do not turn root texture into colliders.",
+  "growth_policy": "Reveal new branch shoulders and glade-margin pockets. The inner root graph, clearings and tree IDs remain fixed.",
+  "tuning_probes": {
+    "glade_count": [
+      1,
+      2
+    ],
+    "root_branch_count": [
+      3,
+      5
+    ],
+    "canopy_neighborhood_count": [
+      2,
+      4
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

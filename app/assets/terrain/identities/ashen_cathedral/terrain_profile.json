@@ -1,0 +1,62 @@
+{
+  "id": "ashen_cathedral_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A fractured ceremonial floor buried under pale ash, its linear ribs and dark stone suggesting a lost monumental structure.",
+  "shape": "elongated broken axial slab with unequal side shelves, a missing corner and eroded ash shoulders",
+  "underside": "dark buttressed stone masses with a thin pale ash cap and sparse pale root strands",
+  "palette_targets": [
+    "#20212D",
+    "#3D3D49",
+    "#62616A",
+    "#99958F",
+    "#C3BDB0",
+    "#807477",
+    "#644853",
+    "#9C7278"
+  ],
+  "feature_sequence": [
+    "Choose a persistent ceremonial axis and two unequal lateral rib bands; reserve a broad central worker aisle without creating a paved road UI.",
+    "Break contiguous outer slab groups and soften them with ash accumulation on the lee side of a fixed drift direction.",
+    "Keep pale inlay sparse and subordinate to the spire. Root plants follow ash/stone boundaries; crimson accents remain rare."
+  ],
+  "navigation_policy": "Implied floor ribs and shallow slab breaks remain planar and walkable. Any true missing slab opens to void and must be excluded visibly. No new ritual or shrine mechanics.",
+  "growth_policy": "Reveal broken lateral slabs and ash shoulders while preserving the axial field and existing plants; drift texture does not slide with workload.",
+  "tuning_probes": {
+    "ceremonial_axis_count": 1,
+    "lateral_rib_bands": 2,
+    "ash_material_fraction": [
+      0.2,
+      0.4
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

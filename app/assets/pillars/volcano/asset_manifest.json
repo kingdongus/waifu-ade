@@ -1,0 +1,160 @@
+{
+  "biome": "volcano",
+  "title": "Cinder Crucible",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        51
+      ],
+      "anchor_px": [
+        31,
+        50
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        31,
+        50
+      ],
+      "foundation_offset_px": [
+        4,
+        33
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        31.8,
+        8.6
+      ],
+      "emission_pixels": 5
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        68
+      ],
+      "anchor_px": [
+        31,
+        67
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        31,
+        67
+      ],
+      "foundation_offset_px": [
+        4,
+        50
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        31.36,
+        19.09
+      ],
+      "emission_pixels": 11
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        96
+      ],
+      "anchor_px": [
+        31,
+        95
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        31,
+        95
+      ],
+      "foundation_offset_px": [
+        4,
+        78
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        30.92,
+        34.25
+      ],
+      "emission_pixels": 12
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      27,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "ember_chip",
+      "path": "assets/particles/ember_chip.png",
+      "size_px": [
+        7,
+        7
+      ],
+      "pivot_px": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "id": "ash_shard",
+      "path": "assets/particles/ash_shard.png",
+      "size_px": [
+        7,
+        7
+      ],
+      "pivot_px": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#181820",
+    "#303039",
+    "#4C4650",
+    "#716566",
+    "#51443D",
+    "#8B5740",
+    "#C37B45",
+    "#E4B96D",
+    "#F69A4D",
+    "#D89565",
+    "#CF9B7B",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

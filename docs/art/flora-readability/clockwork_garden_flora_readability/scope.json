@@ -1,0 +1,36 @@
+{
+  "biome": "clockwork_garden",
+  "revised": [
+    "cogwood_tree_young",
+    "cogwood_tree_developing",
+    "cogwood_tree_mature",
+    "brass_sunflower_young",
+    "brass_sunflower_developing",
+    "brass_sunflower_mature",
+    "brass_lantern_plant",
+    "lantern_sprigs",
+    "cogwood_stump",
+    "gear_thicket",
+    "copper_fans",
+    "verdigris_root_mat"
+  ],
+  "retained": [
+    {
+      "id": "landmark_arrested_balance_wheel",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_broken_escapement_arch",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "landmark_oxidized_spring_tower",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    },
+    {
+      "id": "coiled_springs",
+      "reason": "Retained: established large landmark or primarily structural/mineral prop; outside this small/medium flora readability revision"
+    }
+  ],
+  "policy": "Keep existing large landmark art/anchors. Revise complete ordinary-flora growth families and associated groundcover; retain primarily structural props."
+}

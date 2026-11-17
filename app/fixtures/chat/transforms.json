@@ -1,0 +1,183 @@
+[
+  {
+    "input": "plain text",
+    "cleanUserText": "plain text",
+    "relayMessage": {
+      "text": "plain text"
+    },
+    "splitImagePrompt": {
+      "text": "plain text"
+    }
+  },
+  {
+    "input": "line one\r\nline two\rthree",
+    "cleanUserText": "line one\nline two\nthree",
+    "relayMessage": {
+      "text": "line one\r\nline two\rthree"
+    },
+    "splitImagePrompt": {
+      "text": "line one\r\nline two\rthree"
+    }
+  },
+  {
+    "input": "<hc from=\"t1h\">Hello from Miso</hc>",
+    "cleanUserText": "<hc from=\"t1h\">Hello from Miso</hc>",
+    "relayMessage": {
+      "text": "Hello from Miso",
+      "terminal": "t1h"
+    },
+    "splitImagePrompt": {
+      "text": "<hc from=\"t1h\">Hello from Miso</hc>"
+    }
+  },
+  {
+    "input": "<hc from=\"vps/t7\">remote</hc>",
+    "cleanUserText": "<hc from=\"vps/t7\">remote</hc>",
+    "relayMessage": {
+      "text": "remote",
+      "terminal": "vps/t7"
+    },
+    "splitImagePrompt": {
+      "text": "<hc from=\"vps/t7\">remote</hc>"
+    }
+  },
+  {
+    "input": "<hc from=\"t1h\"><hc from=\"t1h\">nested</hc></hc>",
+    "cleanUserText": "<hc from=\"t1h\"><hc from=\"t1h\">nested</hc></hc>",
+    "relayMessage": {
+      "text": "nested",
+      "terminal": "t1h"
+    },
+    "splitImagePrompt": {
+      "text": "<hc from=\"t1h\"><hc from=\"t1h\">nested</hc></hc>"
+    }
+  },
+  {
+    "input": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>",
+    "cleanUserText": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>",
+    "relayMessage": {
+      "text": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>"
+    },
+    "splitImagePrompt": {
+      "text": "<hc from=\"t1h\">two</hc> <hc from=\"t1h\">messages</hc>"
+    }
+  },
+  {
+    "input": "<hc from=\"../t1\">bad address</hc>",
+    "cleanUserText": "<hc from=\"../t1\">bad address</hc>",
+    "relayMessage": {
+      "text": "<hc from=\"../t1\">bad address</hc>"
+    },
+    "splitImagePrompt": {
+      "text": "<hc from=\"../t1\">bad address</hc>"
+    }
+  },
+  {
+    "input": "<cross-session-message from=\"sess-1\" from-name=\"Planner\">\nhi there\n</cross-session-message>",
+    "cleanUserText": "<cross-session-message from=\"sess-1\" from-name=\"Planner\">\nhi there\n</cross-session-message>",
+    "relayMessage": {
+      "text": "hi there",
+      "source": "sess-1",
+      "sourceName": "Planner"
+    },
+    "splitImagePrompt": {
+      "text": "<cross-session-message from=\"sess-1\" from-name=\"Planner\">\nhi there\n</cross-session-message>"
+    }
+  },
+  {
+    "input": "<cross-session-message from='a' from='b'>dup</cross-session-message>",
+    "cleanUserText": "<cross-session-message from='a' from='b'>dup</cross-session-message>",
+    "relayMessage": {
+      "text": "<cross-session-message from='a' from='b'>dup</cross-session-message>"
+    },
+    "splitImagePrompt": {
+      "text": "<cross-session-message from='a' from='b'>dup</cross-session-message>"
+    }
+  },
+  {
+    "input": "<cross-session-message to=\"x\">no from</cross-session-message>",
+    "cleanUserText": "<cross-session-message to=\"x\">no from</cross-session-message>",
+    "relayMessage": {
+      "text": "<cross-session-message to=\"x\">no from</cross-session-message>"
+    },
+    "splitImagePrompt": {
+      "text": "<cross-session-message to=\"x\">no from</cross-session-message>"
+    }
+  },
+  {
+    "input": "<pasted_content id=\"ab12\">\nonly paste\n</pasted_content>",
+    "cleanUserText": "only paste",
+    "relayMessage": {
+      "text": "<pasted_content id=\"ab12\">\nonly paste\n</pasted_content>"
+    },
+    "splitImagePrompt": {
+      "text": "<pasted_content id=\"ab12\">\nonly paste\n</pasted_content>"
+    }
+  },
+  {
+    "input": "before\n<pasted_content id=\"ab12\">\npasted\n</pasted_content>\nafter",
+    "cleanUserText": "before\npasted\nafter",
+    "relayMessage": {
+      "text": "before\n<pasted_content id=\"ab12\">\npasted\n</pasted_content>\nafter"
+    },
+    "splitImagePrompt": {
+      "text": "before\n<pasted_content id=\"ab12\">\npasted\n</pasted_content>\nafter"
+    }
+  },
+  {
+    "input": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">",
+    "cleanUserText": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">",
+    "relayMessage": {
+      "text": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">"
+    },
+    "splitImagePrompt": {
+      "text": "mismatch\n<pasted_content id=\"ab12\">\nx\n</pasted_content id=\"cd34\">"
+    }
+  },
+  {
+    "input": "look\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)",
+    "cleanUserText": "look\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)",
+    "relayMessage": {
+      "text": "look\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)"
+    },
+    "splitImagePrompt": {
+      "text": "look",
+      "attachments": [
+        {
+          "path": "/s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png",
+          "preview": "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png"
+        }
+      ]
+    }
+  },
+  {
+    "input": "What does this image show?\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)\n![Attached image](</s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png>)",
+    "cleanUserText": "What does this image show?\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)\n![Attached image](</s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png>)",
+    "relayMessage": {
+      "text": "What does this image show?\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)\n![Attached image](</s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png>)"
+    },
+    "splitImagePrompt": {
+      "text": "What does this image show?",
+      "attachments": [
+        {
+          "path": "/s/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png",
+          "preview": "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png"
+        },
+        {
+          "path": "/s/attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png",
+          "preview": "attachments/companion/7c9e6679-7425-40de-944b-e07fc1f90ae7.png"
+        }
+      ]
+    }
+  },
+  {
+    "input": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)",
+    "cleanUserText": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)",
+    "relayMessage": {
+      "text": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)"
+    },
+    "splitImagePrompt": {
+      "text": "text\n\nAttached images — open these files to inspect their visual contents:\n![Attached image](</etc/passwd>)"
+    }
+  }
+]

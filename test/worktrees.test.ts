@@ -1,11 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, realpathSync, symlinkSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, realpathSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { workspaceRows } from "../src/commands.ts";
-import { prepareWorkspace } from "../src/worktrees.ts";
+import { baseSetting, prepareWorkspace, resolveBase, validBase } from "../src/worktrees.ts";
+
+// No test reads the settings of whoever runs it.
+process.env.WAIFU_HOME = mkdtempSync(join(tmpdir(), "companion-worktrees-home-"));
 
 function git(cwd: string, ...args: string[]) {
   const r = spawnSync("git", ["-C", cwd, ...args], { encoding: "utf8" });
@@ -14,10 +17,115 @@ function git(cwd: string, ...args: string[]) {
 function repo() {
   const root = join(mkdtempSync(join(tmpdir(), "companion-worktrees-")), "project");
   mkdirSync(join(root, "src"), { recursive: true });
-  git(root, "init"); git(root, "config", "user.email", "test@example.com"); git(root, "config", "user.name", "Test");
+  git(root, "init", "-b", "main"); git(root, "config", "user.email", "test@example.com"); git(root, "config", "user.name", "Test");
   writeFileSync(join(root, "src/file"), "committed"); git(root, "add", "."); git(root, "commit", "-m", "Initial");
   return realpathSync(root);
 }
+
+/** A commit on whatever is checked out in `cwd`; its hash. */
+function commitIn(cwd: string, text: string) {
+  writeFileSync(join(cwd, "src/file"), text); git(cwd, "commit", "-am", text); return git(cwd, "rev-parse", "HEAD");
+}
+/** A project cloned from a remote (so `origin/HEAD` is known), and a second clone to push through. */
+function cloned() {
+  const seed = repo(), dir = dirname(seed), remote = join(dir, "remote.git");
+  git(dir, "clone", "--bare", "-q", seed, remote);
+  const clone = (name: string) => {
+    git(dir, "clone", "-q", remote, name); const at = realpathSync(join(dir, name));
+    git(at, "config", "user.email", "test@example.com"); git(at, "config", "user.name", "Test"); return at;
+  };
+  return { remote, project: clone("mine"), other: clone("theirs") };
+}
+
+test("a new worktree starts from the remote's default branch as it is now, whatever is checked out", () => {
+  const { project, other } = cloned();
+  const pushed = commitIn(other, "pushed by someone else"); git(other, "push", "-q");
+  git(project, "checkout", "-q", "-b", "feature"); commitIn(project, "local feature work");
+  const w = prepareWorkspace(project, "soleil", "a");
+  assert.equal(git(w.cwd, "rev-parse", "HEAD"), pushed, "fetched at creation, not the checkout's HEAD");
+  assert.deepEqual([w.base, w.warnings], ["origin/main", []]);
+  assert.equal(spawnSync("git", ["-C", w.cwd, "rev-parse", "--abbrev-ref", "@{upstream}"]).status, 128, "no upstream: a pull must not bring the base in");
+  // The checkout itself, when the launch or the project asks for it.
+  const here = prepareWorkspace(project, "mina", "b", true, undefined, "head");
+  assert.equal(git(here.cwd, "rev-parse", "HEAD"), git(project, "rev-parse", "HEAD")); assert.equal(here.base, "HEAD");
+});
+
+test("local commits the remote lacks are named; a remote that does not answer leaves the last fetched copy", () => {
+  const { project, remote } = cloned(), fetched = git(project, "rev-parse", "origin/main");
+  commitIn(project, "not pushed"); commitIn(project, "nor this");
+  const w = prepareWorkspace(project, "soleil", "a");
+  assert.equal(git(w.cwd, "rev-parse", "HEAD"), fetched);
+  assert.match(w.warnings.join("\n"), /Local main has 2 commits that origin\/main does not; the worktree starts without them\./);
+  git(project, "remote", "set-url", "origin", `${remote}-gone`);
+  const offline = prepareWorkspace(project, "mina", "b");
+  assert.equal(git(offline.cwd, "rev-parse", "HEAD"), fetched);
+  assert.match(offline.warnings[0], /Could not fetch from origin; the worktree starts at the last fetched origin\/main\./);
+});
+
+test("a remote whose default branch the clone does not know is asked, and the answer kept", () => {
+  const seed = repo(), dir = dirname(seed), remote = join(dir, "remote.git");
+  git(seed, "branch", "-m", "main", "trunk"); git(dir, "clone", "--bare", "-q", seed, remote);
+  // As after `git init` and `git remote add`: no origin/HEAD, and a stale local main beside the real default.
+  git(seed, "remote", "add", "origin", remote); git(seed, "branch", "main"); const trunk = git(seed, "rev-parse", "trunk");
+  commitIn(seed, "local only, on trunk");
+  assert.deepEqual(resolveBase(seed), { commit: trunk, label: "origin/trunk", warnings: ["Local trunk has 1 commit that origin/trunk does not; the worktree starts without it."] });
+  assert.equal(git(seed, "symbolic-ref", "--short", "refs/remotes/origin/HEAD"), "origin/trunk");
+});
+
+test("a launch from inside a worktree says which of its commits the base lacks", () => {
+  const { project } = cloned();
+  const first = prepareWorkspace(project, "soleil", "a"); commitIn(first.cwd, "work in progress");
+  const helper = prepareWorkspace(first.cwd, "mina", "b");
+  assert.equal(git(helper.cwd, "rev-parse", "HEAD"), git(project, "rev-parse", "origin/main"));
+  assert.deepEqual(helper.warnings, ["This worktree has 1 commit that origin/main does not; the new worktree starts without it. Pass --base head to start from here."]);
+  assert.deepEqual(prepareWorkspace(first.cwd, "vera", "c", true, undefined, "head").warnings, []);
+});
+
+test("without a remote the local main is the base; with neither main nor master, the checkout with a warning", () => {
+  const root = repo(), main = git(root, "rev-parse", "HEAD");
+  git(root, "checkout", "-q", "-b", "feature"); commitIn(root, "feature work");
+  const w = prepareWorkspace(root, "soleil", "a");
+  assert.deepEqual([git(w.cwd, "rev-parse", "HEAD"), w.base, w.warnings], [main, "main", []]);
+  git(root, "branch", "-m", "main", "trunk");
+  const odd = resolveBase(root);
+  assert.equal(odd.commit, git(root, "rev-parse", "HEAD")); assert.match(odd.warnings[0], /No main or master branch/);
+  git(root, "config", "init.defaultBranch", "trunk");
+  assert.deepEqual(resolveBase(root), { commit: main, label: "trunk", warnings: [] }, "the repository's own default branch name counts");
+});
+
+test("a named base prefers the remote's branch, falls back to the local one, and fails when it is nowhere", () => {
+  const { project, other } = cloned();
+  git(other, "checkout", "-q", "-b", "release"); const released = commitIn(other, "release work"); git(other, "push", "-q", "-u", "origin", "release");
+  for (const name of ["release", "origin/release"]) assert.deepEqual(resolveBase(project, name), { commit: released, label: "origin/release", warnings: [] });
+  git(project, "checkout", "-q", "-b", "local-only"); const mine = commitIn(project, "kept here");
+  assert.deepEqual(resolveBase(project, "local-only"), { commit: mine, label: "local-only", warnings: [] });
+  assert.deepEqual(resolveBase(project, "refs/heads/main"), { commit: git(project, "rev-parse", "main"), label: "refs/heads/main", warnings: [] });
+  assert.equal(resolveBase(project, mine).commit, mine, "a commit works too");
+  git(project, "tag", "v1", "main");
+  assert.deepEqual(resolveBase(project, "v1"), { commit: git(project, "rev-parse", "main"), label: "v1", warnings: [] }, "and a tag");
+  assert.throws(() => prepareWorkspace(project, "soleil", "a", true, undefined, "nowhere"), /"nowhere", which was not found/);
+  for (const bad of ["-x", "--upload-pack=x", "a b", "main..other", "main~1", "main@{1}", ""]) {
+    assert.equal(validBase(bad), false, bad); assert.throws(() => resolveBase(project, bad), /not a branch name/);
+  }
+  assert.throws(() => prepareWorkspace(project, "soleil", "a", false, undefined, "main"), /cannot be combined/);
+  assert.equal(git(project, "worktree", "list", "--porcelain").match(/^worktree /gm)?.length, 1, "no failed launch left a worktree");
+});
+
+test("the base comes from the app's settings: a project's own choice before the general one", () => {
+  const { project } = cloned(), settings = join(process.env.WAIFU_HOME!, "app-settings.json");
+  try {
+    assert.equal(baseSetting(project), "default");
+    writeFileSync(settings, JSON.stringify({ worktree_base: "head", worktree_bases: { "/elsewhere": "release", "/odd": "--upload-pack=x", [project]: "main" } }));
+    assert.deepEqual([baseSetting(project), baseSetting("/elsewhere"), baseSetting("/unset"), baseSetting("/odd")], ["main", "release", "head", "head"]);
+    writeFileSync(settings, JSON.stringify({ worktree_base: "release" }));
+    assert.equal(baseSetting(project), "default", "the general base is a rule, not a branch, as the app reads it");
+    writeFileSync(settings, JSON.stringify({ worktree_base: "head", worktree_bases: { [project]: "" } }));
+    git(project, "checkout", "-q", "-b", "feature"); const feature = commitIn(project, "feature work");
+    assert.equal(git(prepareWorkspace(project, "soleil", "a").cwd, "rev-parse", "HEAD"), feature, "an empty choice follows the general one");
+    writeFileSync(settings, "{not json");
+    assert.equal(baseSetting(project), "default");
+  } finally { rmSync(settings, { force: true }); }
+});
 
 test("workspaces isolate companions, preserve subfolders and source changes, and branch from the selected checkout", () => {
   const root = repo(); writeFileSync(join(root, "src/file"), "dirty");
@@ -26,7 +134,7 @@ test("workspaces isolate companions, preserve subfolders and source changes, and
   assert.equal(readFileSync(join(a.cwd, "file"), "utf8"), "committed");
   assert.equal(readFileSync(join(root, "src/file"), "utf8"), "dirty");
   writeFileSync(join(a.cwd, "file"), "soleil"); git(a.cwd, "commit", "-am", "Soleil change");
-  const b = prepareWorkspace(a.cwd, "mina", "b");
+  const b = prepareWorkspace(a.cwd, "mina", "b", true, undefined, "head");
   assert.notEqual(a.worktree, b.worktree);
   assert.equal(readFileSync(join(b.cwd, "file"), "utf8"), "soleil");
   assert.equal(git(b.cwd, "rev-parse", "HEAD"), git(a.cwd, "rev-parse", "HEAD"));

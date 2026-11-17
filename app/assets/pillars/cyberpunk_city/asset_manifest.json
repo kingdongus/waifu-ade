@@ -1,0 +1,159 @@
+{
+  "biome": "cyberpunk_city",
+  "title": "Forgotten Relay",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        64,
+        53
+      ],
+      "anchor_px": [
+        32,
+        52
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        32,
+        52
+      ],
+      "foundation_offset_px": [
+        4,
+        35
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        37.0,
+        15.0
+      ],
+      "emission_pixels": 3
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        64,
+        78
+      ],
+      "anchor_px": [
+        32,
+        77
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        32,
+        77
+      ],
+      "foundation_offset_px": [
+        4,
+        60
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        37.0,
+        29.5
+      ],
+      "emission_pixels": 4
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        64,
+        93
+      ],
+      "anchor_px": [
+        32,
+        92
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        32,
+        92
+      ],
+      "foundation_offset_px": [
+        4,
+        75
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        37.0,
+        39.0
+      ],
+      "emission_pixels": 5
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "signal_dash",
+      "path": "assets/particles/signal_dash.png",
+      "size_px": [
+        9,
+        3
+      ],
+      "pivot_px": [
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "id": "circuit_chip",
+      "path": "assets/particles/circuit_chip.png",
+      "size_px": [
+        7,
+        5
+      ],
+      "pivot_px": [
+        3.0,
+        2.0
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#131B29",
+    "#273342",
+    "#475564",
+    "#6C777F",
+    "#304E52",
+    "#467C83",
+    "#A85A88",
+    "#71C8CC",
+    "#4BD5F5",
+    "#B58AC5",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

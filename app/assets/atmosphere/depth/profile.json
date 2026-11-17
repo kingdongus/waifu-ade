@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "status": "art tuning probes, not engine API",
+  "reference_viewport": [
+    1920,
+    1080
+  ],
+  "base_srgb": "#10121e",
+  "layers": {
+    "far": {
+      "tint_srgb": "#303347",
+      "opacity_night": 0.2,
+      "opacity_day": 0.4,
+      "preview_opacity": 0.36,
+      "translation_factor": 0.08,
+      "zoom_exponent": 0.15,
+      "visible_cap": 2
+    },
+    "middle": {
+      "tint_srgb": "#394651",
+      "opacity_night": 0.18,
+      "opacity_day": 0.34,
+      "preview_opacity": 0.3,
+      "translation_factor": 0.22,
+      "zoom_exponent": 0.35,
+      "visible_cap": 2
+    },
+    "mist": {
+      "tint_srgb": "#87919e",
+      "opacity_night": 0.025,
+      "opacity_day": 0.065,
+      "translation_factor": 0.12,
+      "zoom_exponent": 0.2,
+      "visible_cap": 2,
+      "drift_amplitude_logical_px": [
+        12,
+        24
+      ],
+      "period_seconds": [
+        150,
+        240
+      ]
+    }
+  },
+  "placement": {
+    "background_clear_fraction_probe": 0.7,
+    "coverage_cutoff_alpha": 0.02,
+    "seed_stream": "independent versioned background",
+    "workload_changes_identity": false,
+    "ultrawide_total_visible_cap": 9
+  },
+  "protection": {
+    "island_padding_logical_px": 40,
+    "label_padding_logical_px": 20,
+    "link_padding_logical_px": 16,
+    "feather_logical_px": 64,
+    "transition_seconds": [
+      0.3,
+      0.6
+    ],
+    "mask_combine": "union/max",
+    "applies_to": "background only"
+  },
+  "render_order": [
+    "existing_void",
+    "far",
+    "middle",
+    "rear_mist",
+    "existing_playable_world_and_effects",
+    "UI"
+  ],
+  "new_emission": false,
+  "reduced_motion": "static background; freeze mist and disable parallax movement",
+  "background_off": "skip new layers; preserve existing scene"
+}

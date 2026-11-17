@@ -1,0 +1,65 @@
+{
+  "id": "volcano_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A cooled basalt raft split by a few contained molten fissures and ash-filled hollows.",
+  "shape": "angular broken lava raft with unequal lobes and one large cooled shoulder",
+  "underside": "columnar basalt faces with staggered blunt ends, tiny hot seams deep inside faults",
+  "palette_targets": [
+    "#181820",
+    "#303039",
+    "#4C4650",
+    "#716566",
+    "#51443D",
+    "#8B5740",
+    "#C37B45",
+    "#E4B96D"
+  ],
+  "feature_sequence": [
+    "Create a sparse persistent fissure graph through cooled host plates, excluding core and worker corridors.",
+    "Widen selected peripheral fissures into contained molten slots; leave most cracks closed and walkable.",
+    "Use exposure to fill sheltered hollows with ash and fixed flow direction to align cooled lava texture; emission only inside selected molten masks."
+  ],
+  "navigation_policy": "Molten slots are navigation exclusions, not new damage mechanics. Cooled cracks remain walkable. Heat shimmer must not distort actors, labels or picking.",
+  "growth_policy": "Reveal outer cooled plates and fixed fissures; no lava flooding across occupied routes. Retain cooled connecting necks during recession.",
+  "tuning_probes": {
+    "primary_fissure_branches": [
+      2,
+      4
+    ],
+    "molten_top_area_fraction_max": 0.12,
+    "ash_pocket_count": [
+      2,
+      4
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

@@ -1,0 +1,1294 @@
+{
+  "name": "Hearth RPG UI \u2014 P0 V1",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "path": "sprites/decor/archive_seal_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/decor/divider_left_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/decor/divider_middle_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/decor/divider_right_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/decor/quest_shield_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/chevron_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/close_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/filter_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/gold_star_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/heart_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/search_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/sort_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/status_completed_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/status_failed_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/status_open_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/status_starting_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/icons/status_working_16.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/button_disabled_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/button_hover_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/button_idle_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/button_pressed_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/inset_panel_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_disabled_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_hover_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_idle_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/button_pressed_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/inset_panel_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_hover_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_idle_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/quest_card_selected_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/tooltip_gold_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_focused_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/bottom_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/bottom_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/bottom_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/middle_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/middle_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/middle_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/top_center.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/top_left.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/pieces/window_gold_48/top_right.png",
+      "width": 16,
+      "height": 16,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/nine_slice/quest_card_hover_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/quest_card_idle_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/quest_card_selected_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/tooltip_gold_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/window_focused_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/nine_slice/window_gold_48.png",
+      "width": 48,
+      "height": 48,
+      "format": "RGBA",
+      "tileGridPx": 16,
+      "slicePx": 16,
+      "centerTransparent": true
+    },
+    {
+      "path": "sprites/surfaces/card_twilight_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/surfaces/header_burnished_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/surfaces/parchment_dark_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/surfaces/tooltip_ink_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/surfaces/window_ink_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/tabs/tab_active_48x32.png",
+      "width": 48,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/tabs/tab_hover_48x32.png",
+      "width": 48,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/tabs/tab_idle_48x32.png",
+      "width": 48,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "reference_icons/02_quest_journal_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "reference_icons/03_party_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "reference_icons/04_instruction_manual_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "reference_icons/05_settings_32.png",
+      "width": 32,
+      "height": 32,
+      "format": "RGBA",
+      "tileGridPx": 16
+    },
+    {
+      "path": "sprites/hall/nine_slice/hall_sidebar_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/leader_card_idle_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/leader_card_hover_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/leader_card_selected_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_first_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_second_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_third_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_row_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_row_hover_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_detail_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/podium_plaque_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/nine_slice/rank_filter_48.png",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "nineSlice": {
+        "cornerPx": 16,
+        "repeat": "stretch edges? repeat recommended",
+        "cssBorderSlice": 16
+      }
+    },
+    {
+      "path": "sprites/hall/surfaces/hall_ink_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": false
+    },
+    {
+      "path": "sprites/hall/surfaces/honour_velvet_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": false
+    },
+    {
+      "path": "sprites/hall/surfaces/basalt_gilt_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": false
+    },
+    {
+      "path": "sprites/hall/surfaces/bronze_plaque_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": false
+    },
+    {
+      "path": "sprites/hall/icons/trophy_gold_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/medal_gold_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/medal_silver_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/medal_bronze_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/laurel_gold_64.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/laurel_silver_64.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/laurel_bronze_64.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/crown_32.png",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/renown_star_16.png",
+      "width": 16,
+      "height": 16,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/quest_scroll_16.png",
+      "width": 16,
+      "height": 16,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/payoff_coin_16.png",
+      "width": 16,
+      "height": 16,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/effort_hourglass_16.png",
+      "width": 16,
+      "height": 16,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/icons/details_chevron_16.png",
+      "width": 16,
+      "height": 16,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/podium_selection_ring_64.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/podium_gold_96x64.png",
+      "width": 96,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/podium_silver_96x64.png",
+      "width": 96,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/podium_bronze_96x64.png",
+      "width": 96,
+      "height": 64,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/hall_banner_64x96.png",
+      "width": 64,
+      "height": 96,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/hall_crest_96.png",
+      "width": 96,
+      "height": 96,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/ribbon_first_96x32.png",
+      "width": 96,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/ribbon_second_96x32.png",
+      "width": 96,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "sprites/hall/decor/ribbon_third_96x32.png",
+      "width": 96,
+      "height": 32,
+      "alpha": true
+    }
+  ],
+  "notes": {
+    "previewIsRuntimeAsset": false,
+    "journalImplementation": "native UI layout styled with sprites",
+    "9slice": "Slice 16px on 48\u00d748 source; repeat middle edges; draw texture fill underneath"
+  }
+}

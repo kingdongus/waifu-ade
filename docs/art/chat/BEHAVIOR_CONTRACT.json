@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "scope": {
+    "actorId": "stable actor identifier",
+    "sessionId": "stable chat session identifier",
+    "projectId": "nullable project scope"
+  },
+  "capabilities": [
+    "canSend",
+    "canQueue",
+    "canCancel",
+    "canAttach",
+    "canDetach"
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "working",
+    "stopping",
+    "disconnected",
+    "error"
+  ],
+  "commands": {
+    "send": {
+      "clientRequestId": "stable idempotency key across retries",
+      "sessionId": "required",
+      "text": "plain string",
+      "attachments": "upload references, never object URLs"
+    },
+    "queue": {
+      "clientRequestId": "stable key",
+      "sessionId": "required",
+      "text": "string",
+      "attachments": "references",
+      "policy": "FIFO with explicit edit/remove; no implicit interruption"
+    },
+    "cancel": {
+      "generationId": "required",
+      "policy": "acknowledged cancellation, preserve draft and queue"
+    },
+    "pin": {
+      "messageId": "required",
+      "pinned": "boolean",
+      "policy": "persist per user/profile, rollback on failure"
+    },
+    "memories.open": {
+      "actorId": "current actor"
+    },
+    "keyItems.open": {
+      "actorId": "current actor",
+      "projectId": "current project"
+    },
+    "uber.set": {
+      "actorId": "current actor",
+      "enabled": "boolean"
+    },
+    "window": {
+      "actions": [
+        "jumpToActor",
+        "detach",
+        "minimize",
+        "close"
+      ],
+      "policy": "delegate to existing window manager"
+    }
+  },
+  "readModel": {
+    "message": {
+      "id": "stable",
+      "role": "user | assistant | system",
+      "createdAt": "UTC ISO timestamp",
+      "text": "string/structured safe content",
+      "attachments": "metadata",
+      "pinned": "boolean",
+      "delivery": "pending | accepted | failed",
+      "generationId": "nullable"
+    },
+    "stream": "update same message ID; ordered revisions; resume by cursor without duplicating content"
+  },
+  "draft": "per actor/session persisted by app; clear after acknowledgement only",
+  "legacyShortcuts": "Do not intercept multiline arrow navigation; preserve IME and native selection",
+  "previewLimitations": [
+    "in-memory fabricated conversation",
+    "queue review only",
+    "integration dialogs for window/actor actions",
+    "no actual streaming transport, uploads or persistent history"
+  ]
+}

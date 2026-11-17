@@ -1,0 +1,1038 @@
+{
+  "version": "2.0",
+  "biome": "ashen_cathedral",
+  "sprite_count": 20,
+  "size_rule": "width and height divisible by 16",
+  "geometry": "No rescaling; source artwork translated vertically to its intended attachment edge",
+  "atlas_file": "ATLAS_5x4_TRANSPARENT.png",
+  "atlas_size": [
+    880,
+    704
+  ],
+  "atlas_cell": [
+    176,
+    176
+  ],
+  "assets": [
+    {
+      "biome": "ashen_cathedral",
+      "name": "01_ribbed_pale_tree.png",
+      "source": "Ashen_Cathedral/sprites/01_ribbed_pale_tree.png",
+      "path": "sprites/01_ribbed_pale_tree.png",
+      "sha256": "0b4190c5124821643ee1b2835423c963da63314d6d665444fa7a885a01887430",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        12,
+        148,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        79,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 79,
+        "y": 159,
+        "ellipse_width": 130,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        22,
+        148,
+        160
+      ],
+      "atlas_rect": [
+        8,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        0,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "02_obsidian_bloom.png",
+      "source": "Ashen_Cathedral/sprites/02_obsidian_bloom.png",
+      "path": "sprites/02_obsidian_bloom.png",
+      "sha256": "592b88f97ad1e7f0df00eeed6fff710fb076ed7bcf39bab2abdf2a02af738f16",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        15,
+        12,
+        145,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        70,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 70,
+        "y": 159,
+        "ellipse_width": 106,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        22,
+        145,
+        160
+      ],
+      "atlas_rect": [
+        184,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        176,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "03_ashberry_shrub.png",
+      "source": "Ashen_Cathedral/sprites/03_ashberry_shrub.png",
+      "path": "sprites/03_ashberry_shrub.png",
+      "sha256": "f28018578d07c65ccdb0eda3c0cc87d95b435f8297f9ddac8ede0cb8b45f1b10",
+      "original_size": [
+        160,
+        128
+      ],
+      "bbox_original": [
+        9,
+        14,
+        149,
+        118
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        71,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 71,
+        "y": 127,
+        "ellipse_width": 128,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        9,
+        24,
+        149,
+        128
+      ],
+      "atlas_rect": [
+        360,
+        47,
+        160,
+        128
+      ],
+      "atlas_cell": [
+        352,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "04_white_root_arch.png",
+      "source": "Ashen_Cathedral/sprites/04_white_root_arch.png",
+      "path": "sprites/04_white_root_arch.png",
+      "sha256": "523e781201aa77d2a7beb241a0f37fb786c154a75a34f6c4b1fae07e7743a480",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        16,
+        149,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        76,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 76,
+        "y": 159,
+        "ellipse_width": 132,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        26,
+        149,
+        160
+      ],
+      "atlas_rect": [
+        536,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        528,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "05_briar_ash_tree.png",
+      "source": "Ashen_Cathedral/sprites/05_briar_ash_tree.png",
+      "path": "sprites/05_briar_ash_tree.png",
+      "sha256": "228c78e499743d26487e37768dcd222a0761943a0ee97c402656cf8e48ce1034",
+      "original_size": [
+        160,
+        160
+      ],
+      "bbox_original": [
+        11,
+        16,
+        149,
+        150
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        73,
+        159
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 73,
+        "y": 159,
+        "ellipse_width": 118,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        11,
+        26,
+        149,
+        160
+      ],
+      "atlas_rect": [
+        712,
+        15,
+        160,
+        160
+      ],
+      "atlas_cell": [
+        704,
+        0,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "06_dark_brambles.png",
+      "source": "Ashen_Cathedral/sprites/06_dark_brambles.png",
+      "path": "sprites/06_dark_brambles.png",
+      "sha256": "875ae3ad2814050589c8da8913f1ca5c6ba59991db03400844ffc841acbb5145",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        14,
+        24,
+        130,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        70,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 70,
+        "y": 143,
+        "ellipse_width": 104,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        34,
+        130,
+        144
+      ],
+      "atlas_rect": [
+        16,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        0,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "07_stone_lily.png",
+      "source": "Ashen_Cathedral/sprites/07_stone_lily.png",
+      "path": "sprites/07_stone_lily.png",
+      "sha256": "25c6e9f04c76eb4a21a07f33378dc411ccef3331ea275cf1c806e9e16acfad53",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        15,
+        17,
+        130,
+        135
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        68,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 68,
+        "y": 143,
+        "ellipse_width": 104,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        15,
+        26,
+        130,
+        144
+      ],
+      "atlas_rect": [
+        192,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        176,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "08_crimson_ruin_arch.png",
+      "source": "Ashen_Cathedral/sprites/08_crimson_ruin_arch.png",
+      "path": "sprites/08_crimson_ruin_arch.png",
+      "sha256": "10d994adf640dc3f9c44268789b70b0bde0b20c0f9d6678d848726ba2aeb943a",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        12,
+        24,
+        131,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        74,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 74,
+        "y": 143,
+        "ellipse_width": 124,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        34,
+        131,
+        144
+      ],
+      "atlas_rect": [
+        368,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        352,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "09_obsidian_fronds.png",
+      "source": "Ashen_Cathedral/sprites/09_obsidian_fronds.png",
+      "path": "sprites/09_obsidian_fronds.png",
+      "sha256": "e68cc144d17c1b279d6deabd9daf68305997df1da2bc833aca8859e0d16d07ad",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        14,
+        18,
+        131,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        69,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 69,
+        "y": 143,
+        "ellipse_width": 104,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        28,
+        131,
+        144
+      ],
+      "atlas_rect": [
+        544,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        528,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "10_shrine_ruin.png",
+      "source": "Ashen_Cathedral/sprites/10_shrine_ruin.png",
+      "path": "sprites/10_shrine_ruin.png",
+      "sha256": "cbff8dd8e145e41e80308db9275f495453eddfa36a02a27b7a3140b4ac020570",
+      "original_size": [
+        144,
+        144
+      ],
+      "bbox_original": [
+        14,
+        18,
+        130,
+        134
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        75,
+        143
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 75,
+        "y": 143,
+        "ellipse_width": 118,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        28,
+        130,
+        144
+      ],
+      "atlas_rect": [
+        720,
+        207,
+        144,
+        144
+      ],
+      "atlas_cell": [
+        704,
+        176,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "11_bone_rib_fern.png",
+      "source": "Ashen_Cathedral/sprites/11_bone_rib_fern.png",
+      "path": "sprites/11_bone_rib_fern.png",
+      "sha256": "e17c408561ea6349f033f428bf0001048b4e0ab201ab7b7c54098f9904a553c5",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        13,
+        20,
+        114,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        64,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 64,
+        "y": 127,
+        "ellipse_width": 20,
+        "ellipse_height": 4,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        28,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        24,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        0,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "12_ash_buds.png",
+      "source": "Ashen_Cathedral/sprites/12_ash_buds.png",
+      "path": "sprites/12_ash_buds.png",
+      "sha256": "344f279cd23596212ff4be192acff274ba365de12ff14981ff96bcc2bf45deda",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        16,
+        17,
+        111,
+        107
+      ],
+      "original_bottom_padding": 21,
+      "shift_y": 21,
+      "attachment": "ground",
+      "anchor": [
+        62,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 62,
+        "y": 127,
+        "ellipse_width": 92,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        16,
+        38,
+        111,
+        128
+      ],
+      "atlas_rect": [
+        200,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        176,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "13_pale_flowers.png",
+      "source": "Ashen_Cathedral/sprites/13_pale_flowers.png",
+      "path": "sprites/13_pale_flowers.png",
+      "sha256": "2d7c1e9b45955500b270edd0ea05c413e54ffa60bdb98066924294a9b71d23c0",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        13,
+        18,
+        116,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        52,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 52,
+        "y": 127,
+        "ellipse_width": 18,
+        "ellipse_height": 4,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        26,
+        116,
+        128
+      ],
+      "atlas_rect": [
+        376,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        352,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "14_stone_fungus.png",
+      "source": "Ashen_Cathedral/sprites/14_stone_fungus.png",
+      "path": "sprites/14_stone_fungus.png",
+      "sha256": "47317cdd13cbf97a51f2fedc8daaddee2aa374bd8addcf56c95a2a307d198c1a",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        13,
+        17,
+        114,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        59,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 59,
+        "y": 127,
+        "ellipse_width": 12,
+        "ellipse_height": 3,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        25,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        552,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        528,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "15_briarjaw_fern.png",
+      "source": "Ashen_Cathedral/sprites/15_briarjaw_fern.png",
+      "path": "sprites/15_briarjaw_fern.png",
+      "sha256": "97fa729907358d43d0ce83deebd0be577dc4ef728d17653ad0b32086a88c3a61",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        13,
+        18,
+        115,
+        120
+      ],
+      "original_bottom_padding": 8,
+      "shift_y": 8,
+      "attachment": "ground",
+      "anchor": [
+        61,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 61,
+        "y": 127,
+        "ellipse_width": 48,
+        "ellipse_height": 10,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        13,
+        26,
+        115,
+        128
+      ],
+      "atlas_rect": [
+        728,
+        399,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        704,
+        352,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "16_ossuary_spores.png",
+      "source": "Ashen_Cathedral/sprites/16_ossuary_spores.png",
+      "path": "sprites/16_ossuary_spores.png",
+      "sha256": "a8680f6c86e88a1b501b8c0a8e3e9026ebc3c6ebfa95baae92c0b1d5a561bc94",
+      "original_size": [
+        128,
+        128
+      ],
+      "bbox_original": [
+        14,
+        20,
+        114,
+        119
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        63,
+        127
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 63,
+        "y": 127,
+        "ellipse_width": 92,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        14,
+        29,
+        114,
+        128
+      ],
+      "atlas_rect": [
+        24,
+        575,
+        128,
+        128
+      ],
+      "atlas_cell": [
+        0,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "17_collapsed_arch.png",
+      "source": "Ashen_Cathedral/sprites/17_collapsed_arch.png",
+      "path": "sprites/17_collapsed_arch.png",
+      "sha256": "b50c5a1b535d8e4c25482b483c8e3d5ac8e1cb018e4310990d3bdd60a3509983",
+      "original_size": [
+        128,
+        112
+      ],
+      "bbox_original": [
+        12,
+        11,
+        116,
+        103
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        58,
+        111
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 58,
+        "y": 111,
+        "ellipse_width": 104,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        20,
+        116,
+        112
+      ],
+      "atlas_rect": [
+        200,
+        591,
+        128,
+        112
+      ],
+      "atlas_cell": [
+        176,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "18_ashen_arch.png",
+      "source": "Ashen_Cathedral/sprites/18_ashen_arch.png",
+      "path": "sprites/18_ashen_arch.png",
+      "sha256": "35ee47f96c027c01023e0b22aa70e68bb254a44253959c947ddefb4e100c2125",
+      "original_size": [
+        128,
+        112
+      ],
+      "bbox_original": [
+        12,
+        10,
+        115,
+        103
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        61,
+        111
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 61,
+        "y": 111,
+        "ellipse_width": 98,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        19,
+        115,
+        112
+      ],
+      "atlas_rect": [
+        376,
+        591,
+        128,
+        112
+      ],
+      "atlas_cell": [
+        352,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "19_wilted_crimson_shrub.png",
+      "source": "Ashen_Cathedral/sprites/19_wilted_crimson_shrub.png",
+      "path": "sprites/19_wilted_crimson_shrub.png",
+      "sha256": "01d2cfa342eb49aca28b370c22448c8da1cf2568c64dad50010096408c507c29",
+      "original_size": [
+        128,
+        112
+      ],
+      "bbox_original": [
+        12,
+        11,
+        116,
+        103
+      ],
+      "original_bottom_padding": 9,
+      "shift_y": 9,
+      "attachment": "ground",
+      "anchor": [
+        62,
+        111
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 62,
+        "y": 111,
+        "ellipse_width": 80,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        20,
+        116,
+        112
+      ],
+      "atlas_rect": [
+        552,
+        591,
+        128,
+        112
+      ],
+      "atlas_cell": [
+        528,
+        528,
+        176,
+        176
+      ]
+    },
+    {
+      "biome": "ashen_cathedral",
+      "name": "20_gothic_lily.png",
+      "source": "Ashen_Cathedral/sprites/20_gothic_lily.png",
+      "path": "sprites/20_gothic_lily.png",
+      "sha256": "afec5af4167e1dd28b550cf74253559de6b75b2e1f34ea5d9dc5d63c768786f2",
+      "original_size": [
+        128,
+        112
+      ],
+      "bbox_original": [
+        12,
+        9,
+        115,
+        102
+      ],
+      "original_bottom_padding": 10,
+      "shift_y": 10,
+      "attachment": "ground",
+      "anchor": [
+        65,
+        111
+      ],
+      "shadow": {
+        "enabled": true,
+        "x": 65,
+        "y": 111,
+        "ellipse_width": 100,
+        "ellipse_height": 12,
+        "opacity": 0.26,
+        "style": "runtime_ellipse_recommended"
+      },
+      "alpha_bbox": [
+        12,
+        19,
+        115,
+        112
+      ],
+      "atlas_rect": [
+        728,
+        591,
+        128,
+        112
+      ],
+      "atlas_cell": [
+        704,
+        528,
+        176,
+        176
+      ]
+    }
+  ]
+}

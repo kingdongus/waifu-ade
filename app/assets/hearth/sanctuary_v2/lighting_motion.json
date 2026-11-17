@@ -1,0 +1,91 @@
+{
+  "version": "2.1",
+  "units": "logical pixels and seconds; intensities are normalized art parameters, not physical light units",
+  "ambient": {
+    "base_visibility_multiplier": 1.0,
+    "shadow_tint": "#29283E",
+    "notes": "Begin at neutral visibility; deepen selected recesses rather than globally darkening workers."
+  },
+  "beacon": {
+    "color": "#70B7AD",
+    "core_color": "#E3D7A3",
+    "radius_px": 32,
+    "idle_intensity": 0.12,
+    "working_intensity_range": [
+      0.16,
+      0.24
+    ],
+    "working_period_s": 3.6,
+    "success_peak_intensity": 0.65,
+    "attack_s": 0.12,
+    "release_s": 0.7,
+    "continuous_beam": false,
+    "growth_manifest": "beacon_growth/manifest.json",
+    "core_position": "interpolate stage core_px in shared 128x256 canvas with ground anchor (64,244)",
+    "growth_input": "existing normalized live aggregate satellite workload",
+    "completion_changes_growth": false
+  },
+  "aperture": {
+    "idle_emission": 0.0,
+    "interior": "transparent void",
+    "portal_event": "reserved; no portal visual supplied"
+  },
+  "building_lights": {
+    "max_concurrent": 3,
+    "radius_px": 18,
+    "intensity": 0.1,
+    "color": "#70B7AD",
+    "placement": "one selected recessed opening per occupied building; do not emit from all gold trim"
+  },
+  "idle_motes": {
+    "max_alive": 12,
+    "spawn_per_second": 0.8,
+    "life_s": [
+      3.0,
+      6.0
+    ],
+    "size_px": [
+      1,
+      2
+    ],
+    "speed_px_per_s": [
+      2,
+      5
+    ],
+    "color": "#71877B",
+    "opacity_max": 0.3,
+    "exclude_beacon_clearing": true
+  },
+  "success_wisp": {
+    "trigger": "authoritative successful work episode once",
+    "deduplicate_key": "work episode id",
+    "travel_s": [
+      0.9,
+      1.6
+    ],
+    "head_size_px": 2,
+    "head_color": "#E3D7A3",
+    "trail_color": "#70B7AD",
+    "trail_segments_max": 8,
+    "trail_life_s": 0.22,
+    "path": "cubic Bezier source anchor to Beacon core; fixed control points for event lifetime",
+    "max_concurrent": 6,
+    "overflow": "coalesce visual arrivals while retaining actual completion counts",
+    "arrival_pulse": "beacon success envelope"
+  },
+  "failure": {
+    "success_wisp": false,
+    "encounter_fade_s": 0.35
+  },
+  "waiting_for_input": {
+    "pause_cosmetic_combat": true,
+    "marker": "stable UI glyph plus text; no perpetual flashing"
+  },
+  "reduced_motion": {
+    "idle_motes": false,
+    "traveling_wisps": false,
+    "continuous_pulse": false,
+    "success": "static core highlight for 0.35 seconds"
+  },
+  "source_animation_note": "Buildings and terrain are static. Beacon growth uses five body forms and separate crown fragments; see beacon_growth/manifest.json."
+}

@@ -27,3 +27,49 @@ jobs:
           node-version: 24
       - run: scripts/ci-herdr-check.sh
       - run: node scripts/check-clean-install.ts
+
+  # The Rust client (app/, see app/PROGRESS.md). The fixture check runs the TS
+  # store against app/fixtures: a state-format change on the TS side must be
+  # regenerated (node scripts/build-state-fixtures.ts) and the Rust types follow.
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node --disable-warning=ExperimentalWarning scripts/build-state-fixtures.ts --check
+      - run: node --disable-warning=ExperimentalWarning scripts/build-chat-goldens.ts --check
+      - run: node --disable-warning=ExperimentalWarning scripts/build-hub-goldens.ts --check
+      - run: node --disable-warning=ExperimentalWarning scripts/build-reward-icons.ts --check
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - run: cargo fmt --manifest-path app/Cargo.toml --all -- --check
+      # The GUI crate needs GPUI's platform libraries: it is built on macOS below.
+      - run: cargo clippy --manifest-path app/Cargo.toml --workspace --exclude companions --all-targets --locked -- -D warnings
+      - run: cargo test --manifest-path app/Cargo.toml --workspace --exclude companions --locked
+
+  # The app itself (GPUI, Metal). The dev build compiles shaders at launch; the bundle precompiles them.
+  rust-app:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      # libghostty-vt (the terminal pane) builds with Zig 0.17.
+      - name: Zig 0.17.1
+        run: |
+          curl -fsSLO https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz
+          echo "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d  zig-aarch64-macos-0.17.1.tar.xz" | shasum -a 256 -c
+          tar xf zig-aarch64-macos-0.17.1.tar.xz
+          echo "ZIG=$PWD/zig-aarch64-macos-0.17.1/zig" >> "$GITHUB_ENV"
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo test --manifest-path app/Cargo.toml -p companions --locked
+      - run: cargo clippy --manifest-path app/Cargo.toml -p companions --all-targets --locked -- -D warnings
+      - run: cargo build --manifest-path app/Cargo.toml -p companions --locked
+      # The release bundle: precompiled shaders (the runner has Xcode), assets under Resources, unsigned.
+      - run: scripts/bundle-app.sh
+      - run: '"./app/target/bundle/Waifu ADE.app/Contents/MacOS/waifu-ade" --help'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Waifu ADE.app
+          path: app/target/bundle/Waifu ADE.app
+          if-no-files-found: error

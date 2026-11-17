@@ -1,15 +1,20 @@
 #!/usr/bin/env node
+import { waifudexDispatchCLI } from './waifudex-dispatch.ts';
+import { harnessCatalog } from "./harness-settings.ts";
+import { memoryCLI } from "./memories.ts";
+import { inventoryCLI, type Submitter } from "./key-items.ts";
+import { restPreview, restCompanion } from "./rest.ts";
 import { peerDirectory } from "./peers.ts";
 import { ensureHub, openChatTab, migrateViews, hubBadge } from "./views.ts";
 import { questCLI } from "./quest-runner.ts";
-import { NOTIFY_HELP, listNotices, notifyFromSession, setNoticeState } from "./inbox.ts";
+import { NOTIFY_HELP, dismissNoticeKey, listNotices, notifyFromSession, postNotice, sessionSender, setNoticeState } from "./inbox.ts";
 import { readFileSync as readText } from "node:fs";
 // waifu: give coding agents in Herdr a companion character.
 
 import { renameWorktree, nukePreview, startNuke, readNukeJob, performNuke } from "./workspace-admin.ts";
 import { examine } from "./examine.ts";
 import { workspaceRows, addProjectWorktree, addToWorktree, dismiss, doctor, install, listRows, release, say, spawn, uninstall, DEFAULT_BOX_PX, broadcast } from "./commands.ts";
-import { ROSTER } from "./roster/characters.ts";
+import { ROSTER, findCharacter } from "./roster/characters.ts";
 import { personaPrompt } from "./roster/persona.ts";
 import { tapMain } from "./tap.ts";
 import { subagentSnapshot } from "./subagents.ts";
@@ -18,17 +23,20 @@ import { artStatus, importArt } from "./art.ts";
 
 const HELP = `waifu — anime companions for coding agents in Herdr
 
-  waifu spawn <claude|codex> [--cwd DIR] [--character ID] [--terminal open|collapsed] [--height PX] [--new-space] [--no-worktree | --worktree-name NAME] [-- AGENT ARGS...]
+  waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID] [--terminal open|collapsed] [--height PX] [--new-space] [--no-worktree | --worktree-name NAME] [--base default|head|BRANCH] [-- AGENT ARGS...]
       launch a background companion in the Battlefield hub; no extra tab is selected
       (--terminal open or --new-space: legacy terminal tab with a companion pane)
   waifu views hub                  open the persistent Battlefield hub
   waifu views chat <terminal> <spawn>  open or focus a dedicated chat tab
+  waifu memory help                retrieve character memories and propose learnings
+  waifu inventory help             manage the Key Items library (list, create, edit, move, delete)
   waifu quest help                 shared quest board: post, list, edit, delete, complete, fail
   waifu notify <kind> "title" [--body TEXT | --body-file FILE] [--url URL] [--key KEY]
                                    a notice for the user: pr, needs-you, done, subtasks, info
   waifu inbox [--all] [--json]     the notices; waifu inbox read|dismiss <id|all>
   waifu project-add <terminal> <spawn>  new worktree with a random companion in this project
   waifu add <terminal>             add a random companion to this companion’s worktree
+  waifu rest preview|apply <terminal> <spawn>  restart in place with resume or reviewed handoff
   waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
   waifu release <terminal>         free a character and close their dialogue box
   waifu peers [--project] [--terminal ADDRESS]  live companions sharing your worktree (JSON)
@@ -80,6 +88,30 @@ export function main(argv: string[]): number {
     else throw new Error("Usage: waifu views hub | chat TERMINAL SPAWN | migrate PANES_JSON");
     return 0;
   }
+  if (cmd === "harnesses") { console.log(JSON.stringify(harnessCatalog())); return 0; }
+  if (cmd === "memory") {
+    // An unverified proposal is announced from the session that made it; one that cannot be placed is still listed in Memories.
+    const review = (key: string, title: string, body: string) => { postNotice(sessionSender(), { kind: "needs-you", title, body, key }, Date.now(), false); };
+    console.log(JSON.stringify(memoryCLI(rest, !rest.length || rest[0] === "help" || rest[0] === "policy" ? undefined : peerDirectory().self, review))); return 0;
+  }
+  if (cmd === "inventory") {
+    const explicit = rest.includes("--project"), help = !rest.length || rest[0] === "help";
+    let project: string | undefined;
+    if (!explicit && !help) { try { project = peerDirectory().self.project; } catch { /* Library is also available outside companion terminals. */ } }
+    // Inside a companion's terminal the caller is that companion, whose changes wait for the user's review.
+    // Looked up only when a change is asked for; the notice comes from the same session.
+    const from = (): Submitter | undefined => {
+      const terminal = process.env.HC_TERMINAL_ID || "";
+      if (!terminal) return undefined;
+      let sender: ReturnType<typeof sessionSender> | undefined;
+      try { sender = sessionSender(); } catch { /* Not a live local session: still a companion's terminal, with nobody to announce it. */ }
+      return {
+        by: { terminal, spawn: sender?.spawn ?? "", character: sender?.character ?? "", project: project ?? (sender?.project || null) },
+        notify: (key, title, body) => { postNotice(sender ?? sessionSender(), { kind: "needs-you", title, body, key }, Date.now(), false); },
+      };
+    };
+    console.log(JSON.stringify(inventoryCLI(rest, project, from, dismissNoticeKey))); return 0;
+  }
   if (cmd === "quest") { const result = questCLI(rest); if (result !== undefined) console.log(JSON.stringify(result)); return process.exitCode ? Number(process.exitCode) : 0; }
   if (cmd === "worktree-admin") {
     const [action, ...args] = rest;
@@ -101,9 +133,10 @@ export function main(argv: string[]): number {
   if (cmd === "tap") return tapMain(rest);
   const { pos, opt, extra } = flags(rest);
   switch (cmd) {
+    case "waifudex-dispatch": console.log(JSON.stringify(waifudexDispatchCLI(pos))); return 0;
     case "spawn": {
       const agent = pos[0];
-      if (!agent) { console.error("usage: waifu spawn <claude|codex> [--cwd DIR] [--character ID]"); return 2; }
+      if (!agent) { console.error("usage: waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID]"); return 2; }
       const r = spawn({
         agent,
         cwd: typeof opt.cwd === "string" ? opt.cwd : undefined,
@@ -111,13 +144,14 @@ export function main(argv: string[]): number {
         height: typeof opt.height === "string" ? Number(opt.height) || DEFAULT_BOX_PX : undefined,
         worktree: opt["no-worktree"] !== true,
         worktreeName: typeof opt["worktree-name"] === "string" ? opt["worktree-name"] : undefined,
+        base: typeof opt.base === "string" ? opt.base : undefined,
         newSpace: opt["new-space"] === true,
         terminal: opt.terminal === "open" ? "open" : "collapsed",
         extra,
       });
-      if (opt.json) console.log(JSON.stringify({ terminal: r.terminal, character: r.character.id, tab: r.tab, space: r.space, pane: r.modPane, warnings: r.warnings, cwd: r.cwd, worktree: r.worktree, branch: r.branch }));
+      if (opt.json) console.log(JSON.stringify({ agent: r.agent, terminal: r.terminal, character: r.character.id, tab: r.tab, space: r.space, pane: r.modPane, warnings: r.warnings, cwd: r.cwd, worktree: r.worktree, branch: r.branch, base: r.base }));
       else {
-        console.log(`${r.character.name} is on ${agent} in ${r.terminal}.`);
+        console.log(`${r.character.name} is on ${r.agent} in ${r.terminal}.`);
         console.log(`${r.cwd}${r.branch ? ` (${r.branch})` : ""}`);
         for (const w of r.warnings) console.error(`warning: ${w}`);
       }
@@ -126,7 +160,7 @@ export function main(argv: string[]): number {
     case "project-add": {
       if (pos.length !== 2) throw new Error("usage: waifu project-add <terminal> <spawn>");
       const result = addProjectWorktree(pos[0],pos[1]);
-      console.log(JSON.stringify({terminal:result.terminal,character:result.character.id,worktree:result.worktree,branch:result.branch,warnings:result.warnings}));
+      console.log(JSON.stringify({terminal:result.terminal,character:result.character.id,worktree:result.worktree,branch:result.branch,base:result.base,warnings:result.warnings}));
       return 0;
     }
     case "add": {
@@ -134,6 +168,14 @@ export function main(argv: string[]): number {
       const result = addToWorktree(pos[0]);
       console.log(JSON.stringify({ terminal: result.terminal, character: result.character.id, warnings: result.warnings }));
       return 0;
+    }
+    case "rest": {
+      if (pos.length !== 3 || !["preview","apply"].includes(pos[0])) throw new Error("Usage: waifu rest preview|apply <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]");
+      const result = pos[0] === "preview" ? restPreview(pos[1],pos[2]) : restCompanion(pos[1],pos[2], {
+        agent: String(opt.agent ?? ""), mode: String(opt.mode ?? ""), token: String(opt.token ?? ""),
+        brief: typeof opt["brief-file"] === "string" ? readText(opt["brief-file"],"utf8") : undefined,
+      });
+      console.log(JSON.stringify(result)); return 0;
     }
     case "dismiss": {
       if (pos.length !== 2) throw new Error("usage: waifu dismiss <terminal> <spawn>");
@@ -168,7 +210,7 @@ export function main(argv: string[]): number {
       console.log(table(ROSTER.map((c) => [c.id, c.name, c.tagline]), ["ID", "NAME", ""]));
       return 0;
     case "persona": {
-      const c = ROSTER.find((r) => r.id === pos[0]);
+      const c = findCharacter(pos[0] ?? "");
       if (!c) { console.error(`usage: waifu persona <${ROSTER.map((r) => r.id).join("|")}>`); return 2; }
       console.log(personaPrompt(c));
       return 0;

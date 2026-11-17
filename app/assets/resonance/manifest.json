@@ -1,0 +1,309 @@
+{
+  "version": "1.0.0",
+  "format": "RGBA PNG",
+  "tile_scale": 16,
+  "biome_count": 14,
+  "default_size": [
+    48,
+    64
+  ],
+  "anchor_rule": "Stable island-local origin, bottom centre of sprite",
+  "spire_per_island": 1,
+  "emission_mask_semantics": "White opaque pixels indicate where renderer may add emission, no glow baked in",
+  "biomes": [
+    {
+      "id": "forest",
+      "description": "Mossy stone and living roots",
+      "colour": "#71C49A",
+      "base": "sprites/base/forest_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/forest_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        31
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "cave",
+      "description": "Limestone and mineral seams",
+      "colour": "#76D8EC",
+      "base": "sprites/base/cave_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/cave_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        31
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "crystal_cavern",
+      "description": "Amethyst crystal column",
+      "colour": "#B6A3FA",
+      "base": "sprites/base/crystal_cavern_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/crystal_cavern_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        31
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "desert",
+      "description": "Sandstone monolith",
+      "colour": "#E9BB72",
+      "base": "sprites/base/desert_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/desert_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        32
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "ancient_ruins",
+      "description": "Weathered classical stone",
+      "colour": "#7FC9BC",
+      "base": "sprites/base/ancient_ruins_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/ancient_ruins_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        34
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "cyberpunk_city",
+      "description": "Mechanical energy pylon",
+      "colour": "#4BD5F5",
+      "base": "sprites/base/cyberpunk_city_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/cyberpunk_city_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        32
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "volcano",
+      "description": "Obsidian and magma seams",
+      "colour": "#F69A4D",
+      "base": "sprites/base/volcano_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/volcano_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        25,
+        34
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "crypt",
+      "description": "Funerary stone reliquary",
+      "colour": "#95D9D9",
+      "base": "sprites/base/crypt_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/crypt_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        32
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "poison_swamp",
+      "description": "Crooked vine-bound obelisk",
+      "colour": "#87D4AA",
+      "base": "sprites/base/poison_swamp_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/poison_swamp_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        32
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "flesh_garden",
+      "description": "Organic vertebral monument",
+      "colour": "#E885A5",
+      "base": "sprites/base/flesh_garden_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/flesh_garden_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        36
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "clockwork_garden",
+      "description": "Brass gyroscopic rune spire",
+      "colour": "#C5AE69",
+      "base": "sprites/base/clockwork_garden_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/clockwork_garden_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        34
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "abyssal_seafloor",
+      "description": "Bioluminescent coral and pearl",
+      "colour": "#5ED4E2",
+      "base": "sprites/base/abyssal_seafloor_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/abyssal_seafloor_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        46
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "dreamscape",
+      "description": "Levitation crystal on cloudbase",
+      "colour": "#D5A7F5",
+      "base": "sprites/base/dreamscape_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/dreamscape_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        26
+      ],
+      "collision": false,
+      "interactive": false
+    },
+    {
+      "id": "ashen_cathedral",
+      "description": "Gothic reliquary and inlaid stone",
+      "colour": "#B7D5EA",
+      "base": "sprites/base/ashen_cathedral_spire_48x64.png",
+      "emission_mask": "sprites/emission_masks/ashen_cathedral_emission_48x64.png",
+      "size": [
+        48,
+        64
+      ],
+      "ground_anchor": [
+        24,
+        63
+      ],
+      "wisp_origin": [
+        24,
+        33
+      ],
+      "collision": false,
+      "interactive": false
+    }
+  ]
+}

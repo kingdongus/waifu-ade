@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "nebula_hollow",
+      "density_path": "assets/nebula_hollow_density.png",
+      "coverage_path": "assets/nebula_hollow_coverage.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "density_encoding": "8-bit grayscale, linear scalar data; ignore sRGB decode",
+      "coverage_encoding": "straight RGBA; white RGB, density in alpha",
+      "tileable": false,
+      "sampler": "linear; clamp to transparent border",
+      "pivot_px": [
+        256,
+        171
+      ],
+      "source_rect": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "edge_envelope": "16% per-edge quadratic taper; exact zero at outer texels",
+      "source": "art/density_source.png"
+    },
+    {
+      "id": "mineral_sweep",
+      "density_path": "assets/mineral_sweep_density.png",
+      "coverage_path": "assets/mineral_sweep_coverage.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "density_encoding": "8-bit grayscale, linear scalar data; ignore sRGB decode",
+      "coverage_encoding": "straight RGBA; white RGB, density in alpha",
+      "tileable": false,
+      "sampler": "linear; clamp to transparent border",
+      "pivot_px": [
+        256,
+        171
+      ],
+      "source_rect": [
+        768,
+        0,
+        768,
+        512
+      ],
+      "edge_envelope": "16% per-edge quadratic taper; exact zero at outer texels",
+      "source": "art/density_source.png"
+    },
+    {
+      "id": "crossing_fog",
+      "density_path": "assets/crossing_fog_density.png",
+      "coverage_path": "assets/crossing_fog_coverage.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "density_encoding": "8-bit grayscale, linear scalar data; ignore sRGB decode",
+      "coverage_encoding": "straight RGBA; white RGB, density in alpha",
+      "tileable": false,
+      "sampler": "linear; clamp to transparent border",
+      "pivot_px": [
+        256,
+        171
+      ],
+      "source_rect": [
+        0,
+        512,
+        768,
+        512
+      ],
+      "edge_envelope": "16% per-edge quadratic taper; exact zero at outer texels",
+      "source": "art/density_source.png"
+    },
+    {
+      "id": "underside_wisp",
+      "density_path": "assets/underside_wisp_density.png",
+      "coverage_path": "assets/underside_wisp_coverage.png",
+      "size_px": [
+        512,
+        342
+      ],
+      "density_encoding": "8-bit grayscale, linear scalar data; ignore sRGB decode",
+      "coverage_encoding": "straight RGBA; white RGB, density in alpha",
+      "tileable": false,
+      "sampler": "linear; clamp to transparent border",
+      "pivot_px": [
+        256,
+        171
+      ],
+      "source_rect": [
+        768,
+        512,
+        768,
+        512
+      ],
+      "edge_envelope": "16% per-edge quadratic taper; exact zero at outer texels",
+      "source": "art/density_source.png"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "biome": "crypt",
+  "title": "Sepulchral Lantern",
+  "stages": [
+    {
+      "index": 0,
+      "name": "dormant",
+      "path": "assets/pillars/00_dormant.png",
+      "size_px": [
+        56,
+        64
+      ],
+      "anchor_px": [
+        28,
+        63
+      ],
+      "body_path": "assets/pillars/00_dormant_body.png",
+      "body_anchor_px": [
+        22,
+        63
+      ],
+      "foundation_offset_px": [
+        0,
+        46
+      ],
+      "emission_path": "assets/emission/00_dormant_emission.png",
+      "core_px": [
+        26.0,
+        20.0
+      ],
+      "emission_pixels": 1
+    },
+    {
+      "index": 1,
+      "name": "awakened",
+      "path": "assets/pillars/01_awakened.png",
+      "size_px": [
+        56,
+        88
+      ],
+      "anchor_px": [
+        28,
+        87
+      ],
+      "body_path": "assets/pillars/01_awakened_body.png",
+      "body_anchor_px": [
+        27,
+        87
+      ],
+      "foundation_offset_px": [
+        0,
+        70
+      ],
+      "emission_path": "assets/emission/01_awakened_emission.png",
+      "core_px": [
+        26.5,
+        31.5
+      ],
+      "emission_pixels": 4
+    },
+    {
+      "index": 2,
+      "name": "ascendant",
+      "path": "assets/pillars/02_ascendant.png",
+      "size_px": [
+        56,
+        112
+      ],
+      "anchor_px": [
+        28,
+        111
+      ],
+      "body_path": "assets/pillars/02_ascendant_body.png",
+      "body_anchor_px": [
+        23,
+        111
+      ],
+      "foundation_offset_px": [
+        0,
+        94
+      ],
+      "emission_path": "assets/emission/02_ascendant_emission.png",
+      "core_px": [
+        27.0,
+        51.5
+      ],
+      "emission_pixels": 6
+    }
+  ],
+  "foundation": {
+    "path": "assets/pillars/shared_foundation.png",
+    "size_px": [
+      56,
+      18
+    ],
+    "anchor_px": [
+      28,
+      17
+    ]
+  },
+  "particles": [
+    {
+      "id": "veil_scrap",
+      "path": "assets/particles/veil_scrap.png",
+      "size_px": [
+        7,
+        8
+      ],
+      "pivot_px": [
+        3.0,
+        3.5
+      ]
+    },
+    {
+      "id": "grave_mote",
+      "path": "assets/particles/grave_mote.png",
+      "size_px": [
+        5,
+        6
+      ],
+      "pivot_px": [
+        2.0,
+        2.5
+      ]
+    },
+    {
+      "id": "mote",
+      "path": "assets/particles/mote.png",
+      "size_px": [
+        4,
+        4
+      ],
+      "pivot_px": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "palette": [
+    "#11121F",
+    "#29283E",
+    "#515169",
+    "#858099",
+    "#171D28",
+    "#303643",
+    "#53575C",
+    "#7B817A",
+    "#A9B3A3",
+    "#504451",
+    "#6D5A75",
+    "#608C8C",
+    "#95D9D9",
+    "#D8D1AF",
+    "#B4AB9E"
+  ],
+  "encoding": "straight alpha; base binary alpha; masks white RGB, alpha = emission coverage",
+  "mask_alignment": "exact full-stage bounds; never trim masks separately",
+  "native_scale": 1
+}

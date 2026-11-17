@@ -1,0 +1,108 @@
+{
+  "status": "file_validation_not_live_app_acceptance",
+  "biome": "desert",
+  "assets": [
+    {
+      "path": "assets/sandstone_pavement_128.png",
+      "sha256": "672a9f66a37a56a57cbac4a2710e6de7ccd206691b1dc0a37d62f3ecbb40fdf3",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/lee_sand_128.png",
+      "sha256": "78b85bef732cd05a1f6d66d4bdbfe5cef42cbe11e317565a921405637d778a34",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/desert_gravel_128.png",
+      "sha256": "689c7fb5ac60da3c5cf5dffab21b8eeb1f58f39cfa3ace44ddfd79c2dc4de248",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/exposed_sediment_128.png",
+      "sha256": "417a8b8e3e33ad94e42697b5b66b3c30bd47ce39d0cf789845cd253ca3ffde51",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 0
+    },
+    {
+      "path": "assets/sandstone_strata_edge_128.png",
+      "sha256": "88a14539f990e95ae4426bbb3b25aa16afd94cecbe70e91c65a3571c922a75fd",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "fractional_alpha_pixels": 4031
+    },
+    {
+      "path": "assets/wind_cut_lip_128.png",
+      "sha256": "6944c02dc30d1b3238ebfda7129ce40d50962372a55f21ab1c851af89cda298c",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3566
+    },
+    {
+      "path": "assets/gravel_bank_edge_128.png",
+      "sha256": "76c86f5242e1f51337c1b7348a711c38f3a42c570451800bbfef4f63b6204ca6",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 2420
+    },
+    {
+      "path": "assets/eroded_step_edge_128.png",
+      "sha256": "c58c94c1745a59405bba3c5725030bda6ee3237558a7af6cf43ed3dd06b29497",
+      "size": [
+        128,
+        128
+      ],
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "fractional_alpha_pixels": 3095
+    }
+  ],
+  "visual_review": "Source concept and source sheets inspected; extracted assets reviewed in contact sheets. Concept-specific interpretation is recorded in docs/CONCEPT_REVIEW.md.",
+  "limitations": [
+    "material patches are not seam-certified",
+    "generated palette is approximate",
+    "fractional edge alpha retained",
+    "no Rust renderer or navigation implementation tested"
+  ],
+  "checks_passed": [
+    "8 assets have expected dimensions and alpha class",
+    "all anchors inside canvas",
+    "all local Markdown links resolve",
+    "all JSON parses",
+    "unique asset IDs"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "desktop": {
+    "biomeRail": 205,
+    "detailPane": 360,
+    "gap": 18,
+    "columns": 3
+  },
+  "medium": {
+    "maxWidth": 1100,
+    "columns": 2
+  },
+  "narrow": {
+    "maxWidth": 850,
+    "stacked": true
+  },
+  "stage": {
+    "space": [
+      384,
+      288
+    ],
+    "floor": [
+      192,
+      237
+    ],
+    "maxLeftRightFromAnchor": 134,
+    "maxTopFromAnchor": 207,
+    "maxBottomFromAnchor": 45,
+    "maxSpriteHeight": 195
+  },
+  "interaction": {
+    "hoverMs": 120,
+    "hitDuration": "per-creature manifest",
+    "reducedMotion": "static swap only; max 120ms",
+    "minimumTarget": 44
+  },
+  "discovery": "totalKills > 0",
+  "legacy": "date/slayer remain null"
+}

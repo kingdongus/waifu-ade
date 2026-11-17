@@ -1,0 +1,161 @@
+{
+  "sources": [
+    {
+      "asset_id": "glittering_geode",
+      "path": "emission/glittering_geode_emission.png",
+      "size_px": [
+        79,
+        88
+      ],
+      "anchor_px": [
+        37,
+        87
+      ],
+      "selected_source_pixels": [
+        [
+          40,
+          55
+        ],
+        [
+          39,
+          56
+        ],
+        [
+          40,
+          56
+        ],
+        [
+          39,
+          57
+        ],
+        [
+          40,
+          57
+        ],
+        [
+          38,
+          57
+        ],
+        [
+          37,
+          57
+        ],
+        [
+          39,
+          58
+        ],
+        [
+          40,
+          58
+        ],
+        [
+          38,
+          58
+        ],
+        [
+          37,
+          58
+        ],
+        [
+          36,
+          58
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.2,
+        0.25,
+        0.8,
+        0.75
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#B6A3FA",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_primary",
+      "only_this_form": true,
+      "work_independent": true
+    },
+    {
+      "asset_id": "glowbells",
+      "path": "emission/glowbells_emission.png",
+      "size_px": [
+        45,
+        56
+      ],
+      "anchor_px": [
+        17,
+        55
+      ],
+      "selected_source_pixels": [
+        [
+          28,
+          11
+        ],
+        [
+          29,
+          27
+        ],
+        [
+          31,
+          26
+        ],
+        [
+          31,
+          27
+        ],
+        [
+          9,
+          26
+        ],
+        [
+          7,
+          25
+        ],
+        [
+          26,
+          11
+        ],
+        [
+          30,
+          27
+        ],
+        [
+          9,
+          25
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          26,
+          12
+        ],
+        [
+          26,
+          10
+        ]
+      ],
+      "authoring_region_normalized": [
+        0.15,
+        0.08,
+        0.85,
+        0.5
+      ],
+      "authoring": "material-color candidate pixels within explicit source-specific region; registration preview supplied for art acceptance",
+      "encoding": "opaque R8 linear coverage; black off, white full; do not sample PNG alpha",
+      "tint": "#86C5D6",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_instances_per_island": 1,
+      "replace_existing_light_id": "local_secondary",
+      "only_this_form": true,
+      "work_independent": true
+    }
+  ],
+  "rule": "one matching instance per accent; keep existing spire floor; no mask reuse on other growth silhouettes"
+}

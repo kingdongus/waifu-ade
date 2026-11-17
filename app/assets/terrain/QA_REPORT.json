@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "biomes": [
+    "Hearth",
+    "Desert",
+    "Crystal_Cavern"
+  ],
+  "nativeTileSize": [
+    16,
+    16
+  ],
+  "individualTileCount": 234,
+  "byCategory": {
+    "ground": 24,
+    "island_outline": 48,
+    "transition": 45,
+    "cliff": 24,
+    "decals": 24,
+    "paving": 69
+  },
+  "alphaExtrema": {
+    "(255, 255)": 54,
+    "(0, 0)": 3,
+    "(0, 255)": 108
+  },
+  "atlasesVerified": true,
+  "plazaPrefabVerified": true,
+  "squareTiles": true,
+  "previewOnlyAssetsExcludedFromTileCount": true,
+  "limitations": [
+    "See README.md: small transition kit rather than full 47-Wang set",
+    "Offline validation preview is not in-app rendering"
+  ],
+  "sourceScripts": [
+    "src/create_terrain.py",
+    "src/render_terrain_demo.py"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "entries": [
+    {
+      "legacy_asset": "01_cyan_crystal_tree.png",
+      "new_asset_id": "cyan_crystal_tree_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "02_sapphire_spire.png",
+      "new_asset_id": "host_stone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "03_pink_crystal_tree.png",
+      "new_asset_id": "pink_crystal_tree_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "04_amethyst_ceiling.png",
+      "new_asset_id": null,
+      "treatment": "retire redundant or terrain/host-owned visual"
+    },
+    {
+      "legacy_asset": "05_cerulean_crystal_growth.png",
+      "new_asset_id": "shard_bed",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "06_pink_crystal_growth.png",
+      "new_asset_id": "mineral_shrub",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "07_glowflower_bush.png",
+      "new_asset_id": "glowbells",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "08_amethyst_spire.png",
+      "new_asset_id": "mineral_shrub",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "09_violet_shard_cluster.png",
+      "new_asset_id": "shard_bed",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "10_blue_crystal_spikes.png",
+      "new_asset_id": "shard_bed",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "11_electric_fossil_fern.png",
+      "new_asset_id": "crystal_fossil_fern",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "12_amethyst_rocks.png",
+      "new_asset_id": "host_stone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "13_tall_violet_prisms.png",
+      "new_asset_id": "mineral_shrub",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "14_indigo_crystal_peak.png",
+      "new_asset_id": "host_stone_boulders",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "15_glittering_geode.png",
+      "new_asset_id": "glittering_geode",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "16_azure_shard_burst.png",
+      "new_asset_id": "loose_splinters",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "17_crystal_bloom_tree.png",
+      "new_asset_id": "pink_crystal_tree_mature",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "18_glowbells.png",
+      "new_asset_id": "glowbells",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "19_luminous_mushrooms.png",
+      "new_asset_id": "glowbells",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    },
+    {
+      "legacy_asset": "20_amethyst_geode.png",
+      "new_asset_id": "glittering_geode",
+      "treatment": "replace/consolidate visual; preserve stable instance ID and ground anchor"
+    }
+  ],
+  "policy": "Preserve stable IDs and anchors; validate changed footprint before replacement. Null new_asset_id retires only decorative visual, never its terrain/host/gameplay semantics.",
+  "new_landmarks": "new optional stable slots, never wholesale ordinary-prop replacements"
+}

@@ -1,0 +1,79 @@
+{
+  "biome": "flesh_garden",
+  "title": "Flesh Garden Weather & Surface Response",
+  "states": [
+    "calm",
+    "humid_veil",
+    "spore_release"
+  ],
+  "motion": "spore",
+  "tint": "#E4A3B5",
+  "surface_response": "Spores originate around existing growth colonies; fade without splashes or lasting stains. Non-graphic ecological activity.",
+  "activity_independent": true,
+  "reference_epoch_seconds": 900,
+  "transition_seconds": 45,
+  "state_probability": [
+    0.6,
+    0.25,
+    0.15
+  ],
+  "particle_count": 120,
+  "response_max": 0,
+  "response_rise_seconds": 80,
+  "response_decay_seconds": 240,
+  "gif_seconds": 8,
+  "gif_frames": 96,
+  "gif_fps": 12,
+  "mist_period_seconds": 8,
+  "preview_light_multiplier": 0.72,
+  "production_receiver_masks_required": true,
+  "water_rings_included": false,
+  "revision": "bold-v2",
+  "status": "offline art iteration; proposed revised runtime tuning, not engine integration",
+  "global_budget_note": "Replaces original conservative art targets for review; runtime budgets must be reprofiled before integration.",
+  "mist_patch_opacity": 0.52,
+  "foreground_mist_patch_opacity": 0.16,
+  "schema": "weather_surface_response/2",
+  "mist_response_target": 0,
+  "response_target_note": "Offline stills and event GIFs use settled event response; production blends event and veil targets and advances response over time.",
+  "reference_visible_top_area_px2": 220000,
+  "offscreen_emission": 0,
+  "disable_moving_fx_below_width_px": 100,
+  "event_cycle_seconds": 4,
+  "event_opacity_near": 0.88,
+  "event_opacity_far": 0.68,
+  "foreground_fraction": 0.2,
+  "particle_mask_scale": 2.5,
+  "particle_mask_scale_applies_to": "non-rain/drip weather_particle masks only",
+  "splash_scale": 1.8,
+  "splash_opacity": 0.8,
+  "simultaneous_impacts_preview_max": 24,
+  "impact_frames": 6,
+  "impact_seconds_preview": 0.15,
+  "impact_seconds_original": 0.3,
+  "mist_main_amplitude_art_px": 42,
+  "mist_foreground_amplitude_art_px": 30,
+  "mist_strength_by_state": [
+    0.08,
+    1,
+    0.8
+  ],
+  "rain_stroke_art_px": {
+    "width": 2,
+    "dx": 6,
+    "dy": 24
+  },
+  "drip_stroke_art_px": {
+    "width": 2.6,
+    "dx": 0,
+    "dy": 13
+  },
+  "surface_darken_response_factor": 0.55,
+  "surface_glint_response_factor": 0.55,
+  "preview_canvas_art_px": [
+    1100,
+    760
+  ],
+  "preview_gif_scale": 0.75,
+  "runtime_scale_note": "Art-pixel values are visual reference values; convert to world-space using the engine art scale. Do not interpret as device pixels at all zooms."
+}

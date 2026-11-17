@@ -1,0 +1,123 @@
+{
+  "sources": [
+    {
+      "asset_id": "luminous_fungi",
+      "path": "emission/luminous_fungi_emission.png",
+      "size_px": [
+        42,
+        40
+      ],
+      "encoding": "opaque R8 linear coverage; black off, white full; not PNG alpha",
+      "anchor_px": [
+        17,
+        39
+      ],
+      "selected_source_pixels": [
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          30,
+          18
+        ],
+        [
+          23,
+          24
+        ]
+      ],
+      "tint": "#71C49A",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_world_art_px": 24,
+      "max_instances_per_island": 1,
+      "work_independent": true
+    },
+    {
+      "asset_id": "mossy_fallen_log",
+      "path": "emission/mossy_fallen_log_emission.png",
+      "size_px": [
+        211,
+        72
+      ],
+      "encoding": "opaque R8 linear coverage; black off, white full; not PNG alpha",
+      "anchor_px": [
+        40,
+        71
+      ],
+      "selected_source_pixels": [
+        [
+          120,
+          27
+        ],
+        [
+          108,
+          30
+        ],
+        [
+          100,
+          31
+        ],
+        [
+          101,
+          31
+        ],
+        [
+          106,
+          31
+        ],
+        [
+          107,
+          31
+        ],
+        [
+          105,
+          32
+        ],
+        [
+          98,
+          33
+        ],
+        [
+          96,
+          35
+        ],
+        [
+          93,
+          36
+        ],
+        [
+          94,
+          36
+        ]
+      ],
+      "tint": "#709F94",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_world_art_px": 16,
+      "max_instances_per_island": 1,
+      "work_independent": true
+    }
+  ],
+  "rule": "Replace old matching masks on existing idle-light source IDs; never stack or select every copy"
+}

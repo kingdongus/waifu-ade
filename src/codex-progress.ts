@@ -10,8 +10,9 @@ import { section } from "./jsonl.ts";
 import { fileStamp, ObserverCache } from "./observer-cache.ts";
 import { paths } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
-import { readItems, readSpawn } from "./store.ts";
+import { readItems, readSpawn, recordEpisode } from "./store.ts";
 import { applyTap } from "./tap.ts";
+import { codexActivity } from "./activity.ts";
 
 /** A session file's end is read in this window first; a running turn that started earlier gets the larger one. */
 const TAIL_BYTES = 1024 * 1024;
@@ -41,15 +42,32 @@ export function turnSoFar(rollout: string): TapResult | null {
   // Only the running turn is parsed: from its start marker on.
   const at = rollout.lastIndexOf('"task_started"');
   const text = at < 0 ? rollout : rollout.slice(rollout.lastIndexOf("\n", at) + 1);
-  const items = turnItems(turnContent(text, turn), turn, false);
+  const items: TapResult = turnItems(turnContent(text, turn), turn, false);
+  const failed = codexActivity(text, turn).findLast(a => a.outcome === "failed");
+  if (items.you && failed) items.episode = { id: items.you.id, state: "working", cue: { id: failed.id, kind: "tool_error" } };
   return items.you ? items : null; // without its prompt the messages would have nothing to answer
 }
 
 /** The running turn of a session file, reading more of its end only when the turn started outside the first window. */
-function runningTurn(file: string): TapResult | null {
+function runningTurn(file: string): { so: TapResult | null; outcome: import("./episodes.ts").EpisodeSignal | null } {
   let text = section(file, true, TAIL_BYTES);
   if (!text.includes('"task_started"') && statSync(file).size > TAIL_BYTES) text = section(file, true, LONG_TAIL_BYTES);
-  return turnSoFar(text);
+  return { so: turnSoFar(text), outcome: endedEpisode(text) };
+}
+
+/** Explicit completion/abort from the native rollout. Idle is not evidence. */
+export function endedEpisode(text: string): import("./episodes.ts").EpisodeSignal | null {
+  let id = "", outcome: import("./episodes.ts").EpisodeSignal | null = null;
+  for (const line of text.split("\n")) {
+    if (!/"(?:task_started|task_complete|turn_aborted)"/.test(line)) continue;
+    let e: any; try { e = JSON.parse(line); } catch { continue; }
+    if (e?.type !== "event_msg") continue;
+    const p = e.payload;
+    if (p?.type === "task_started") { id = String(p.turn_id ?? ""); outcome = null; }
+    else if (p?.type === "task_complete" && p.turn_id && (!id || id === p.turn_id)) outcome = { id: `you-${p.turn_id}`, state: "succeeded", at: Date.parse(e.timestamp) || undefined };
+    else if (p?.type === "turn_aborted" && (p.turn_id || id) && (!p.turn_id || !id || id === p.turn_id)) outcome = { id: `you-${p.turn_id || id}`, state: "cancelled", at: Date.parse(e.timestamp) || undefined };
+  }
+  return outcome;
 }
 
 /**
@@ -78,9 +96,11 @@ export function syncCodexProgress(rows: { terminal: string; spawn: string; agent
       const name = rec ? findCharacter(rec.character)?.name : undefined;
       if (!rec || !name) { out[row.terminal] = "unknown"; continue; }
       if (!cache.get(`persona:${file}:${name}`, "head", () => launchedAs(file, name))) { out[row.terminal] = "not its session"; continue; }
-      const so = runningTurn(file);
+      const { so, outcome } = runningTurn(file);
+      if (outcome) recordEpisode(row.terminal, row.spawn, outcome, now);
       let note = "idle";
       if (so) {
+        if (so.episode) recordEpisode(row.terminal, row.spawn, so.episode, now);
         const have = new Set(readItems(row.terminal).filter((m) => m.spawn === row.spawn).map((m) => m.id));
         const fresh = [so.you!.id, ...(so.steered ?? []).map((s) => s.id), ...(so.says ?? []).map((s) => s.id)].filter((id) => !have.has(id));
         if (fresh.length) {

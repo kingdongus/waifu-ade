@@ -334,7 +334,6 @@ export function battlefieldView(owner,cx,Companion) {
     const panel={key:`panel-${kind}`,kind,x:36+n*28,y:36+n*24,...(kind==='broadcast'?{w:460,h:320}:{w:760,h:560})}; // broadcast is a small pop-up
     owner.battlePanels.push(panel);
     panel.z=++owner.battleZ;
-    if(kind==='rules')cx.spawn(cx=>owner.openInstructions(cx));
     cx.notify();
   };
   const menuButton=(kind,label,file,count)=>{
@@ -353,14 +352,13 @@ export function battlefieldView(owner,cx,Companion) {
     .child(menuButton('party','Party','03_party_32.png',members.length))
     .child(menuButton('broadcast','Broadcast','07_broadcast_32.png',null))
     .child(menuButton('needs-you','Needs you','01_quest_badge_16.png',blocked))
-    .child(menuButton('rules','Shared instructions','04_instruction_manual_32.png',null))
     .child(menuButton('settings','Settings','05_settings_32.png',null))
     .when(!owner.contextProps()?.hub,el=>el.child(button('make-hub',owner.viewBusy?'Consolidating…':'Make this a hub',cx=>cx.spawn(cx=>owner.openView(['migrate',JSON.stringify(panes())],cx))))));
   if(!owner.worktreeEditor||owner.worktreeEditor.inline)owner.battlePanels=owner.battlePanels.filter(w=>w.kind!=='worktree');
   else if(!owner.battlePanels.some(w=>w.kind==='worktree'))owner.battlePanels.push({key:'panel-worktree',kind:'worktree',x:48,y:48,w:640,h:420,z:++owner.battleZ});
   for(const original of [...owner.battleChats,...owner.battlePanels].sort((a,b)=>(a.z||0)-(b.z||0))) {
     const collapsed=Boolean(original.collapsed),foldedH=TITLE_H+4;
-    const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party",broadcast:"Broadcast","needs-you":"Needs you",rules:"Shared instructions",settings:"Settings",worktree:"Worktree"})[w.kind]};
+    const w=clampWindow(original,owner.battleW,owner.battleH,collapsed?foldedH:undefined),ch=w.member?CHARACTERS[w.member.character]:{plate:C.gold,name:({quests:"Quest journal",leaderboard:"Leaderboard",party:"Party",broadcast:"Broadcast","needs-you":"Needs you",settings:"Settings",worktree:"Worktree"})[w.kind]};
     const title=w.member?`${ch.name} · ${basename(w.member.project)} · ${w.member.name||worktreeLabel(basename(w.member.worktree))} · ${w.member.terminal}`:ch.name;
     const live=w.member?members.find(m=>sessionKey(m)===sessionKey(w.member)):null; // the companion's state now, for the title bar
     let body=null;
@@ -390,7 +388,6 @@ export function battlefieldView(owner,cx,Companion) {
         }
       }
       if(w.kind==='worktree')body.child(owner.worktreePanel());
-      if(w.kind==='rules')body.child(owner.instructionsPanel({height:w.h-88,overlay:true})||div().child("Loading…"));
       if(w.kind==='settings')body.child(div().child("Drag any window by its title to move it, the corner mark to resize it; − folds it to its title and + unfolds it. Windows can stay open together."))
         .child(div().child("Chat tabs are available through Open in tab in each chat window."))
         .child(h_flex().flex_wrap().gap(8).child(button('battle-zoom-out','Smaller UI',()=>run('app.zoom_out',{}))).child(button('battle-zoom-reset','Reset UI size',()=>run('app.zoom_reset',{}))).child(button('battle-zoom-in','Larger UI',()=>run('app.zoom_in',{}))))

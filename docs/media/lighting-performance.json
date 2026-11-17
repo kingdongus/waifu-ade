@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-12",
+  "baseline_commit": "4c022fa",
+  "window_logical_pixels": [
+    1180,
+    860
+  ],
+  "display_scale": 2,
+  "notes": [
+    "Single-run native Metal diagnostics on the development Mac, not an FPS guarantee.",
+    "GPU mean covers encoded light passes; reused lightmaps perform no pass.",
+    "World GPU time covers world and UI commands and excludes the preceding lighting pass.",
+    "CPU benchmark covers process startup and the full 15-second workload."
+  ],
+  "fixtures": {
+    "lighting-dusk": {
+      "lights": 9,
+      "light_build_us": 11,
+      "light_cpu_us": 1,
+      "light_gpu_us": 514,
+      "light_gpu_avg_us": 502,
+      "world_gpu_us": 4261,
+      "light_allocs": 1,
+      "light_reused": 75,
+      "spire_successes": 0,
+      "spire_releases": 0,
+      "spire_flights": 0,
+      "field_renders": 83,
+      "scenery_renders": 0,
+      "hearth_renders": 8,
+      "lightmap": "1180x860"
+    },
+    "lighting-debug": {
+      "lights": 10,
+      "light_build_us": 25,
+      "light_cpu_us": 0,
+      "light_gpu_us": 815,
+      "light_gpu_avg_us": 674,
+      "world_gpu_us": 4382,
+      "light_allocs": 1,
+      "light_reused": 75,
+      "spire_successes": 0,
+      "spire_releases": 0,
+      "spire_flights": 0,
+      "field_renders": 85,
+      "scenery_renders": 0,
+      "hearth_renders": 8,
+      "lightmap": "1180x860"
+    },
+    "lighting-three-biomes": {
+      "lights": 32,
+      "light_build_us": 31,
+      "light_cpu_us": 1,
+      "light_gpu_us": 1850,
+      "light_gpu_avg_us": 1183,
+      "world_gpu_us": 4989,
+      "light_allocs": 1,
+      "light_reused": 258,
+      "spire_successes": 0,
+      "spire_releases": 0,
+      "spire_flights": 0,
+      "field_renders": 297,
+      "scenery_renders": 8,
+      "hearth_renders": 7,
+      "lightmap": "1180x860"
+    },
+    "lighting-quarter": {
+      "lights": 32,
+      "light_build_us": 34,
+      "light_cpu_us": 26,
+      "light_gpu_us": 1247,
+      "light_gpu_avg_us": 857,
+      "world_gpu_us": 4271,
+      "light_allocs": 1,
+      "light_reused": 0,
+      "spire_successes": 0,
+      "spire_releases": 0,
+      "spire_flights": 0,
+      "field_renders": 297,
+      "scenery_renders": 8,
+      "hearth_renders": 7,
+      "lightmap": "590x430"
+    },
+    "lighting-load": {
+      "lights": 32,
+      "light_build_us": 33,
+      "light_cpu_us": 39,
+      "light_gpu_us": 781,
+      "light_gpu_avg_us": 1525,
+      "world_gpu_us": 4254,
+      "light_allocs": 1,
+      "light_reused": 0,
+      "spire_successes": 24,
+      "spire_releases": 3,
+      "spire_flights": 3,
+      "field_renders": 454,
+      "scenery_renders": 12,
+      "hearth_renders": 5,
+      "lightmap": "1180x860"
+    }
+  },
+  "benchmarks": {
+    "before": {
+      "chat-1000": {
+        "real": 16.52,
+        "user": 0.98,
+        "sys": 0.35,
+        "cpu_seconds": 1.33,
+        "peak_rss_mb": 242.2
+      },
+      "hub-crowded": {
+        "real": 15.57,
+        "user": 2.07,
+        "sys": 0.48,
+        "cpu_seconds": 2.55,
+        "peak_rss_mb": 241.2
+      },
+      "hub-pan": {
+        "real": 15.53,
+        "user": 2.23,
+        "sys": 0.5,
+        "cpu_seconds": 2.73,
+        "peak_rss_mb": 238.4
+      },
+      "journal": {
+        "real": 15.9,
+        "user": 2.64,
+        "sys": 0.58,
+        "cpu_seconds": 3.22,
+        "peak_rss_mb": 330.6
+      }
+    },
+    "after": {
+      "chat-1000": {
+        "real": 15.54,
+        "user": 1.04,
+        "sys": 0.36,
+        "cpu_seconds": 1.4,
+        "peak_rss_mb": 247.3
+      },
+      "hub-crowded": {
+        "real": 15.47,
+        "user": 2.83,
+        "sys": 0.64,
+        "cpu_seconds": 3.47,
+        "peak_rss_mb": 247.5
+      },
+      "hub-pan": {
+        "real": 15.52,
+        "user": 2.72,
+        "sys": 0.64,
+        "cpu_seconds": 3.36,
+        "peak_rss_mb": 245.3
+      },
+      "journal": {
+        "real": 15.56,
+        "user": 3.3,
+        "sys": 0.71,
+        "cpu_seconds": 4.01,
+        "peak_rss_mb": 336.7
+      }
+    }
+  }
+}

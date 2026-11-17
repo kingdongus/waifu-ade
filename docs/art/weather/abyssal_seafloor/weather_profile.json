@@ -1,0 +1,36 @@
+{
+  "biome": "abyssal_seafloor",
+  "title": "Abyssal Seafloor Weather & Surface Response",
+  "states": [
+    "calm",
+    "current_haze",
+    "marine_snow"
+  ],
+  "motion": "current",
+  "tint": "#71868A",
+  "vision": "Slow submerged-current language: particles travel horizontally with gentle vertical oscillation; no rain or bubbles implying a waterline.",
+  "surface_response": "Suspended sediment drifts laterally and settles without splashes. Preserve the exposed floating-island silhouette; no full-screen underwater filter.",
+  "seed": 61017,
+  "activity_independent": true,
+  "reference_epoch_seconds": 900,
+  "transition_seconds": 45,
+  "state_probability": [
+    0.6,
+    0.25,
+    0.15
+  ],
+  "particle_count": 48,
+  "particle_alpha": 0.23,
+  "mist_alpha_cap": 0.105,
+  "foreground_mist_cap": 0.026,
+  "response_max": 0,
+  "response_rise_seconds": 80,
+  "response_decay_seconds": 240,
+  "gif_seconds": 8,
+  "gif_frames": 96,
+  "gif_fps": 12,
+  "mist_period_seconds": 48,
+  "preview_light_multiplier": 0.72,
+  "production_receiver_masks_required": true,
+  "water_rings_included": false
+}

@@ -1,0 +1,11 @@
+{
+  "biome": "flesh_garden",
+  "sources": 3,
+  "new_local_masks": 2,
+  "source_hashes_match": true,
+  "mask_dimensions_match": true,
+  "mask_clipped_to_source_alpha": true,
+  "nonempty_masks": true,
+  "preview_camera_albedo_ambient_identical": true,
+  "engine_tested": false
+}

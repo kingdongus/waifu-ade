@@ -1,0 +1,115 @@
+{
+  "schema": "satellite_idle_illumination/1",
+  "biome": "ancient_ruins",
+  "status": "art-direction prototype; engine tuning and acceptance required",
+  "baseline_independent_of_work": true,
+  "source_budget": 3,
+  "local_selection": "stable existing instance IDs, eligible habitat only",
+  "mask_encoding": "R8 linear coverage; black off, white full, opaque PNG; nearest sampling",
+  "ground_unit_definition": "one reference world art pixel before camera scaling; map to engine units explicitly",
+  "sources": [
+    {
+      "id": "resting_spire",
+      "bind_existing_asset": "sprites/base/ancient_ruins_spire_48x64.png",
+      "albedo": "assets/spire_base.png",
+      "emission_mask": "assets/spire_emission.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        24,
+        63
+      ],
+      "light_origin_px": [
+        23.82,
+        34.27
+      ],
+      "tint": "#7FC9BC",
+      "emission_gain": 0.3,
+      "surface_gain": 0.32,
+      "radius_ground_units": 32,
+      "max_per_island": 1,
+      "source_sha256": "665f3ff23ff697d039a130c0b6077e0a67d08102627c6b293733e39fb0392fde",
+      "mask_sha256": "14a7c9dce976bb2ebb1a08122dc86ca3429ddb5fd053dcb11c84a51a02879a03",
+      "mask_nonzero_pixels": 127,
+      "compatible_forms": [
+        "supplied 48x64 spire only"
+      ],
+      "absent_policy": "bind existing island spire; no duplicate"
+    },
+    {
+      "id": "local_primary",
+      "bind_existing_asset": "15_carved_stone_disc.png",
+      "albedo": "assets/15_carved_stone_disc.png",
+      "emission_mask": "assets/15_carved_stone_disc_emission.png",
+      "size": [
+        80,
+        80
+      ],
+      "anchor": [
+        37,
+        79
+      ],
+      "light_origin_px": [
+        37.69,
+        46.19
+      ],
+      "tint": "#7FC9BC",
+      "emission_gain": 0.22,
+      "surface_gain": 0.25,
+      "radius_ground_units": 24,
+      "max_per_island": 1,
+      "source_sha256": "eab539d03636c5e74699f1539e97f249ad8510bd978371f369b2dfa3b10748f4",
+      "mask_sha256": "90e74efde58d15095fdde2fac15c159f44cd28e4557c06d97463fcfb1bebd982",
+      "mask_nonzero_pixels": 16,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    },
+    {
+      "id": "local_secondary",
+      "bind_existing_asset": "17_ivy_pillar.png",
+      "albedo": "assets/17_ivy_pillar.png",
+      "emission_mask": "assets/17_ivy_pillar_emission.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        63,
+        95
+      ],
+      "light_origin_px": [
+        62.11,
+        29.69
+      ],
+      "tint": "#9DAF91",
+      "emission_gain": 0.13,
+      "surface_gain": 0.14,
+      "radius_ground_units": 16,
+      "max_per_island": 1,
+      "source_sha256": "f3f87397099b457faf6408a638f138b8921a58c3fec4921b243896d53c7cda37",
+      "mask_sha256": "4ce08e3edbe5c177e0cc082ab5d9db1d4ba8abc4b0d95a7a4cba4d66167f53be",
+      "mask_nonzero_pixels": 35,
+      "compatible_forms": [
+        "supplied asset only"
+      ],
+      "absent_policy": "omit; never spawn duplicate scenery"
+    }
+  ],
+  "owner_fade": "apply once to final owner composite",
+  "motion": "steady by default; reduced motion identical",
+  "dusk_reference": {
+    "ambient_linear_rgb": [
+      0.18,
+      0.17,
+      0.23
+    ],
+    "exposure": 1
+  },
+  "light_formula": "visibility * tint_linear/max(tint_linear) * surface_gain * max(0,1-(distance/radius)^2)^2",
+  "emission_formula": "mask * emission_gain * tint_linear/max(tint_linear)",
+  "active_integration": "retain existing active bonus; never multiply idle floor by work/activity"
+}

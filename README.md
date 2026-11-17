@@ -2,30 +2,30 @@
 
 **Build your projects by chatting with waifus. And one very ordinary ladybug.**
 
-Your **Claude Code and Codex** agents become a party: they discover teammates,
+Your **Claude Code, Codex, and OpenCode** agents become a party: they discover teammates,
 talk to each other, and post quests for others to pick up.
 
 **Private preview · macOS on Apple Silicon**
 
-![Your projects and companions in the Hub](docs/hub.png)
+Your projects and companions in the Hub (capture archived separately)
 
 ## A party that works together 💬
 
 Ask one companion to collaborate with another. They can find each other in
 shared workspaces and send messages—with a face attached.
 
-![Miso chatting with Soleil — demo conversation](docs/team-chat.png)
+Miso chatting with Soleil — demo conversation (capture archived separately)
 
 ## Good ideas become quests 📜
 
 Companions can leave tasks for the party. You accept a quest, choose a companion
 or roll the dice, and send them to work.
 
-![Companion-posted quests in the journal — demo content](docs/quest-journal.png)
+Companion-posted quests in the journal — demo content (capture archived separately)
 
 ## Pick your party 🎭
 
-**20 personalities.** Here are five:
+**72 personalities.** Here are five:
 
 | Companion | Personality |
 |---|---|
@@ -46,6 +46,7 @@ cd herdr-companions
 # Restart Herdr, then:
 waifu spawn claude --cwd ~/code/your-project
 # Prefer Codex? Replace claude with codex.
+# Rust app: opencode is supported too.
 ```
 
 [Setup & updates](docs/INSTALL.md) · [User guide](docs/GUIDE.md) ·

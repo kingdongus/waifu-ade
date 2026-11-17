@@ -1,0 +1,37 @@
+[
+  {
+    "terminal": "t1",
+    "character": "miso",
+    "agent": "claude",
+    "spawn": "s-miso",
+    "space": "sp1",
+    "tab": "tab1",
+    "modPane": "p1",
+    "cwd": "/w/proj",
+    "worktree": "/w/.proj-companions/miso-1",
+    "branch": "companion/miso-1",
+    "ts": 1794000000000,
+    "settingsFile": "/state/settings/s-miso.json"
+  },
+  {
+    "terminal": "t2",
+    "character": "mina",
+    "agent": "codex",
+    "spawn": "s-mina",
+    "cwd": "/w/proj",
+    "worktree": "/w/.proj-companions/mina-1",
+    "ts": 1794000000001,
+    "parent": {
+      "terminal": "t1",
+      "spawn": "s-miso"
+    }
+  },
+  {
+    "terminal": "vps/t7",
+    "character": "vera",
+    "agent": "codex",
+    "spawn": "s-vera",
+    "cwd": "/srv/app",
+    "ts": 1794000000002
+  }
+]

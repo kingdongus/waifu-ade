@@ -1,0 +1,65 @@
+{
+  "id": "cyberpunk_city_terrain_identity_v1",
+  "status": "proposed_art_tuning_not_engine_API",
+  "generator_version": "assign_and_persist_in_app",
+  "projection": "inherit_selected_shared_projection",
+  "identity": "A severed service deck reclaimed by neon planting, with exposed infrastructure beneath a quiet fractured surface.",
+  "shape": "offset polygonal deck slabs with clipped corners, one missing service bay and uneven extensions",
+  "underside": "stacked concrete and dark structural plates, sparse cable loops in recesses; no buildings",
+  "palette_targets": [
+    "#131B29",
+    "#273342",
+    "#475564",
+    "#6C777F",
+    "#304E52",
+    "#467C83",
+    "#A85A88",
+    "#71C8CC"
+  ],
+  "feature_sequence": [
+    "Use a persistent irregular service-grid graph rather than concentric rings; assign large deck plates to grid cells.",
+    "Remove one or two peripheral service bays while preserving a wide connected worker deck.",
+    "Follow fixed service conduits with sparse inlay; place reclaimed substrate in sheltered cracks and deck pockets. Inlay is not a live-work indicator."
+  ],
+  "navigation_policy": "Open service bays are void exclusions. Closed grates/plates are walkable. Do not represent identical bay geometry as sometimes solid without a visible cover. Preserve existing world/UI separation.",
+  "growth_policy": "Expose connected peripheral plates and pre-existing conduit branches; avoid continuously scrolling circuitry or moving planted beds.",
+  "tuning_probes": {
+    "service_grid_orientation_count": 1,
+    "large_deck_plate_count": [
+      3,
+      6
+    ],
+    "peripheral_open_bays": [
+      1,
+      2
+    ]
+  },
+  "units": {
+    "ground_units": "logical ground pixels before projection",
+    "fractions": "fraction of visible top area",
+    "counts": "medium extent starting probes, fewer at small extents"
+  },
+  "clearance": {
+    "core_radius_probe_ground_units": [
+      40,
+      60
+    ],
+    "core_rule": "max(probe, measured worker and encounter capacity requirement)",
+    "route_width_rule": "2 * maximum ground actor radius + 8; enlarge for traffic"
+  },
+  "priorities": [
+    "occupied support and escape route",
+    "core and encounters",
+    "connected worker spine",
+    "persistent biome features",
+    "composition targets",
+    "cosmetic details"
+  ],
+  "layout_stability": "feature coordinates fixed across extents; counts are authored maximum-domain structure, not live reroll thresholds",
+  "front_detail_coverage_probe": [
+    0.15,
+    0.3
+  ],
+  "coverage_units": "fraction of eligible exposed front edge length",
+  "target_palette_enforced_on_PNGs": false
+}

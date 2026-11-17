@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "id": "item-global-example",
+      "kind": "note",
+      "title": "Working agreements",
+      "body": "User-written text.",
+      "scope": {
+        "kind": "global"
+      },
+      "artifactId": "artifact_001",
+      "artifactCatalogVersion": 1,
+      "artifactAssignment": "auto"
+    },
+    {
+      "id": "item-project-example",
+      "kind": "file",
+      "title": "API reference",
+      "body": "Notes about this reference.",
+      "filePath": "docs/api.md",
+      "scope": {
+        "kind": "projects",
+        "projectIds": [
+          "project-a",
+          "project-b"
+        ]
+      },
+      "artifactId": "artifact_007",
+      "artifactCatalogVersion": 1,
+      "artifactAssignment": "manual"
+    }
+  ]
+}

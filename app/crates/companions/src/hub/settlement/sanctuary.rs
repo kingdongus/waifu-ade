@@ -1,0 +1,349 @@
+//! The fixed V2 foundation and a small, independently retained layered Beacon.
+//! No terrain regeneration, whole-settlement redraw, or per-frame asset decoding.
+use crate::hub::settlement::patch;
+use crate::hub::{HubView, epoch_ms, idle_illumination, lighting, poly, rgba};
+use companion_hub::hearth::{RADIUS, Target, growth, sanctuary};
+use companion_hub::world::Pt;
+use gpui::prelude::*;
+use gpui::{AnyElement, Bounds, Pixels, Window, canvas, div};
+
+impl HubView {
+    pub(super) fn sanctuary_ground(&mut self, window: &mut Window) -> AnyElement {
+        if !self.hearth_visible() {
+            return div().into_any_element();
+        }
+        self.hearth.images.begin(window);
+        let s = self.camera.zoom;
+        let origin = Pt { x: -RADIUS * s - self.camera.x, y: -RADIUS * s - self.camera.y };
+        let root = self.repo.join("app/assets/hearth");
+        let mut layer = div().relative().size_full();
+        for d in &self.hearth.composition.ground_decals {
+            let sprite = &self.hearth.art.0[&d.asset];
+            let at = Pt { x: (RADIUS + d.at[0]) * s, y: (RADIUS + d.at[1]) * s };
+            let material = if idle_illumination::enabled(&self.settings) {
+                idle_illumination::hearth_material(&self.repo, &sprite.path, d.at, sprite.anchor, d.scale)
+            } else {
+                Default::default()
+            };
+            layer = layer.child(self.hearth.images.idle(
+                &root.join(&sprite.path),
+                material,
+                Pt { x: at.x - sprite.anchor[0] * d.scale * s, y: at.y - sprite.anchor[1] * d.scale * s },
+                sprite.size[0] as f64 * d.scale * s,
+                origin,
+                window,
+            ));
+        }
+        for b in self.hearth.composition.buildings.iter().filter(|b| b.target != Target::Rootmind) {
+            let sprite = self.hearth.art.building(&self.hearth.composition, b, 0).0;
+            let width = ((sprite.opaque_bounds[2] - sprite.opaque_bounds[0]) as f64 * b.scale * 0.6).clamp(14., 100.) * s;
+            layer = layer.child(div().absolute().size_0().opacity(0.3).child(self.hearth.images.shadow(
+                Pt { x: (RADIUS + b.at[0]) * s - width / 2., y: (RADIUS + b.at[1]) * s - width / 8. },
+                width,
+                origin,
+                window,
+            )));
+        }
+        layer.into_any_element()
+    }
+
+    /// Where and how brightly the Beacon stands now: what its drawing and `beacon_look` both start from.
+    fn beacon_pose(&self, now: u64) -> BeaconPose {
+        let frame = self.hearth.growth.frame(now, &self.hearth.growth_art.growth);
+        let art = &self.hearth.growth_art;
+        let b = self.hearth.composition.buildings.iter().find(|b| b.target == Target::Beacon).unwrap();
+        let scale = b.scale * self.camera.zoom;
+        let ground = Pt { x: (RADIUS + b.at[0]) * self.camera.zoom, y: (RADIUS + b.at[1]) * self.camera.zoom };
+        let pulse = self.hearth.energy.frame(now, false).1;
+        BeaconPose {
+            frame,
+            scale,
+            top: Pt { x: ground.x - art.ground_anchor_px[0] * scale, y: ground.y - art.ground_anchor_px[1] * scale },
+            origin: Pt { x: -RADIUS * self.camera.zoom - self.camera.x, y: -RADIUS * self.camera.zoom - self.camera.y },
+            emission: (0.35 + frame.intensity * 0.30 + pulse * 0.5) as f32,
+            lit: lighting::emission_enabled(&self.settings.lighting, "beacon"),
+            hovered: self.hearth.pointer.hovered() == Some(Target::Beacon),
+        }
+    }
+
+    /// Everything `sanctuary_beacon` draws from, with positions as the pixel renderer will snap them.
+    /// The floating shards bob slowly: most frames leave every one of them on the same device pixel,
+    /// and the Beacon's retained drawing is replayed rather than built again.
+    fn beacon_look(&self) -> Vec<u64> {
+        if !self.hearth_visible() {
+            return vec![0];
+        }
+        let pose = self.beacon_pose(epoch_ms() as u64);
+        let d = self.hearth.display_scale_seen as f64;
+        let mut look = vec![
+            1,
+            d.to_bits(),
+            pose.scale.to_bits(),
+            pose.top.x.to_bits(),
+            pose.top.y.to_bits(),
+            pose.origin.x.to_bits(),
+            pose.origin.y.to_bits(),
+            u64::from(pose.hovered),
+            u64::from(crate::hub::pixels::zooming()),
+            u64::from(pose.lit),
+            u64::from(self.settings.idle_illumination),
+            pose.frame.from as u64,
+            pose.frame.to as u64,
+            u64::from(pose.frame.step),
+            u64::from(pose.emission.to_bits()),
+            u64::from(self.flow_envelope().to_bits()),
+        ];
+        let art = &self.hearth.growth_art;
+        for piece in art.pieces(pose.frame, self.started.elapsed().as_secs_f64(), self.settings.reduced_motion) {
+            if piece.alpha <= 0.001 {
+                look.push(0);
+                continue;
+            }
+            // As `PixelImages::sprite` snaps and sizes a piece.
+            let (at, width) = pose.place(&piece);
+            look.extend([
+                std::ptr::from_ref(piece.art) as u64,
+                u64::from(piece.alpha.to_bits()),
+                (((at.x + pose.origin.x) * d).round() as i64) as u64,
+                (((at.y + pose.origin.y) * d).round() as i64) as u64,
+                width.to_bits(),
+            ]);
+        }
+        look
+    }
+
+    /// Draw the Beacon again if it would look different now, and say so. Before a frame (the Hub's
+    /// tick) the new drawing lands in that frame; from within a drawing it lands in the next, as it
+    /// always has.
+    pub(in crate::hub) fn sync_beacon(&mut self, cx: &mut Context<Self>) -> bool {
+        let look = self.beacon_look();
+        let changed = look != self.hearth.beacon_look;
+        if changed {
+            self.hearth.beacon_look = look;
+            self.hearth.beacon_view.update(cx, |_, cx| cx.notify());
+        }
+        changed
+    }
+
+    pub(super) fn sanctuary_beacon(&mut self, window: &mut Window) -> AnyElement {
+        self.hearth.pointer.beacon_drawn(false);
+        if !self.hearth_visible() {
+            return div().into_any_element();
+        }
+        self.hearth.beacon_images.begin(window);
+        let pose = self.beacon_pose(epoch_ms() as u64);
+        let (frame, top, origin, s, emission) = (pose.frame, pose.top, pose.origin, pose.scale, pose.emission);
+        let receive = self.flow_envelope();
+        let art = &self.hearth.growth_art;
+        let root = self.repo.join("app/assets/hearth");
+        let a = &art.stages[frame.from];
+        let next = &art.stages[frame.to];
+        let pieces = art.pieces(frame, self.started.elapsed().as_secs_f64(), self.settings.reduced_motion);
+        let images = &mut self.hearth.beacon_images;
+        let mut layer = div().relative().size_full();
+        if pose.hovered {
+            self.hearth.pointer.beacon_drawn(true);
+            // All halos sit beneath the assembled art, so the foundation and
+            // body hide each other's internal edges. Floating shards retain
+            // their animated positions, fades and uniform scale on hover.
+            layer = layer
+                .child(images.outline(&root.join(growth::path(&art.shared_foundation.path)), None, top, 128. * s, origin, window))
+                .child(images.outline(
+                    &root.join(growth::path(&a.body.path)),
+                    Some((&root.join(growth::path(&next.body.path)), frame.step)),
+                    top,
+                    128. * s,
+                    origin,
+                    window,
+                ));
+            for piece in &pieces {
+                if piece.alpha <= 0.001 {
+                    continue;
+                }
+                let (at, width) = pose.place(piece);
+                layer = layer.child(div().absolute().size_0().opacity(piece.alpha).child(images.outline(
+                    &root.join(growth::path(&piece.art.path)),
+                    None,
+                    at,
+                    width,
+                    origin,
+                    window,
+                )));
+            }
+        }
+        let mut floor = if idle_illumination::enabled(&self.settings) && idle_illumination::modes().0 && lighting::emitter_enabled("beacon")
+        {
+            companion_hub::idle_illumination::Material {
+                pools: vec![companion_hub::idle_illumination::Pool::new(
+                    art.ground_anchor_px,
+                    [36. / (s / self.camera.zoom), 18. / (s / self.camera.zoom)],
+                    "#70B7AD",
+                    0.55,
+                    true,
+                )],
+                ..Default::default()
+            }
+        } else {
+            Default::default()
+        };
+        if receive > 0. && pose.lit && idle_illumination::modes().0 {
+            floor.pools.push(companion_hub::idle_illumination::Pool::new(
+                art.ground_anchor_px,
+                [18. / (s / self.camera.zoom), 9. / (s / self.camera.zoom)],
+                "#70B7AD",
+                0.08 * receive,
+                true,
+            ));
+        }
+        let idle = idle_illumination::enabled(&self.settings);
+        let receiving_a = self.repo.join(format!("app/assets/resonance_flow/hearth_{:02}_{}_emission.png", frame.from, a.name));
+        let receiving_b = self.repo.join(format!("app/assets/resonance_flow/hearth_{:02}_{}_emission.png", frame.to, next.name));
+        layer = layer
+            .child(images.idle(&root.join(growth::path(&art.shared_foundation.path)), floor, top, 128. * s, origin, window))
+            .child(if (idle || receive > 0.) && pose.lit && idle_illumination::modes().1 {
+                images.idle_mixed(
+                    &root.join(growth::path(&a.body.path)),
+                    &root.join(growth::path(&next.body.path)),
+                    &root.join(growth::path(&a.body_emission_mask)),
+                    &root.join(growth::path(&next.body_emission_mask)),
+                    frame.step,
+                    if idle { 0.35 } else { 0. },
+                    (receive > 0.).then_some((receiving_a.as_path(), receiving_b.as_path(), receive * 0.12)),
+                    top,
+                    128. * s,
+                    origin,
+                    window,
+                )
+            } else {
+                images.mixed(
+                    &root.join(growth::path(&a.body.path)),
+                    &root.join(growth::path(&next.body.path)),
+                    frame.step,
+                    None,
+                    top,
+                    128. * s,
+                    origin,
+                    window,
+                )
+            });
+        if pose.lit {
+            layer = layer.child(div().absolute().size_0().opacity(emission).child(images.mixed(
+                &root.join(growth::path(&a.body_emission_mask)),
+                &root.join(growth::path(&next.body_emission_mask)),
+                frame.step,
+                Some(0xe3d7a3),
+                top,
+                128. * s,
+                origin,
+                window,
+            )));
+        }
+        for piece in pieces {
+            if piece.alpha <= 0.001 {
+                continue;
+            }
+            let (at, width) = pose.place(&piece);
+            let base = root.join(growth::path(&piece.art.path));
+            layer = layer.child(div().absolute().size_0().opacity(piece.alpha).child(images.file(&base, at, width, origin, window)));
+            if pose.lit {
+                layer = layer.child(div().absolute().size_0().opacity(piece.alpha * emission * 0.6).child(images.emission(
+                    &base,
+                    &root.join(growth::path(&piece.art.emission_mask)),
+                    0x70b7ad,
+                    at,
+                    width,
+                    origin,
+                    window,
+                )));
+            }
+        }
+        layer.into_any_element()
+    }
+
+    pub(in crate::hub) fn sanctuary_effects(&mut self) -> AnyElement {
+        let cam = self.camera;
+        let viewport = self.viewport;
+        let now = epoch_ms() as u64;
+        let reduced = self.settings.reduced_motion;
+        let wisps = self.hearth.energy.wisps(self.hearth.shaft(now), now, cam, viewport, reduced);
+        let seconds = self.started.elapsed().as_secs_f64();
+        let visible = self.hearth_visible();
+        canvas(
+            |_, _, _| (),
+            move |b: Bounds<Pixels>, _, window, _| {
+                window.paint_layer(b, |window| {
+                    // Twelve deterministic, slow edge motes. No simulated emitters
+                    // or ever-growing queues; none cross the central clearing.
+                    if visible && !reduced {
+                        for i in 0..12 {
+                            let phase = seconds * 0.035 + i as f64 * 2.39996;
+                            let [x, y] = sanctuary::world([650. + phase.cos() * 380., 540. + phase.sin() * 80.]);
+                            let p = cam.world_point(Pt { x, y });
+                            patch(window, b.origin, 1., [p.x, p.y, cam.zoom.max(1.), cam.zoom.max(1.)], 0x71877b, 0.22, false);
+                        }
+                    }
+                    for spark in wisps.sparks.iter().step_by(3) {
+                        patch(
+                            window,
+                            b.origin,
+                            1.,
+                            [spark.at.x, spark.at.y, 2., 2.],
+                            if spark.hot { 0xe3d7a3 } else { 0x70b7ad },
+                            spark.alpha * 0.65,
+                            false,
+                        );
+                    }
+                    for beam in &wisps.beams {
+                        let dx = beam.head.x - beam.tail.x;
+                        let dy = beam.head.y - beam.tail.y;
+                        let length = dx.hypot(dy).max(1.);
+                        let nx = -dy / length;
+                        let ny = dx / length;
+                        if let Some(p) = poly(
+                            &[
+                                [beam.tail.x - nx, beam.tail.y - ny],
+                                [beam.head.x - nx, beam.head.y - ny],
+                                [beam.head.x + nx, beam.head.y + ny],
+                                [beam.tail.x + nx, beam.tail.y + ny],
+                            ],
+                            b.origin,
+                            1.,
+                        ) {
+                            window.paint_path(p, rgba(0x70b7ad, beam.alpha * 0.7));
+                        }
+                        patch(window, b.origin, 1., [beam.head.x - 1., beam.head.y - 1., 2., 2.], 0xe3d7a3, beam.alpha, false);
+                    }
+                });
+            },
+        )
+        .absolute()
+        .size_full()
+        .into_any_element()
+    }
+}
+
+/// The Beacon's place on screen and its glow at one moment.
+struct BeaconPose {
+    frame: growth::Frame,
+    /// Art pixels to view pixels.
+    scale: f64,
+    /// The art's top left corner, and the Hearth box's place in the view.
+    top: Pt,
+    origin: Pt,
+    emission: f32,
+    lit: bool,
+    hovered: bool,
+}
+
+impl BeaconPose {
+    /// A floating piece's top left corner and width.
+    fn place(&self, piece: &growth::Piece<'_>) -> (Pt, f64) {
+        (
+            Pt {
+                x: self.top.x + (piece.center[0] - piece.art.anchor_px[0] * piece.scale) * self.scale,
+                y: self.top.y + (piece.center[1] - piece.art.anchor_px[1] * piece.scale) * self.scale,
+            },
+            piece.art.size_px[0] as f64 * piece.scale * self.scale,
+        )
+    }
+}
