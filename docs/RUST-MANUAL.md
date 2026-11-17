@@ -10,7 +10,7 @@ Click a waifu to open their chat. Closing a chat leaves the waifu working. **Dis
 
 The bottom toolbar remains available alongside the Hearth's buildings. Its compact stone artwork, centered layout, narrow-window scrolling, and keyboard controls are documented in [HEARTH_TOOLBAR.md](HEARTH_TOOLBAR.md). The Tavern opens Party, the Quest Board opens available work, the Archive opens saved conversations, and the Workshop opens settings. The Journal retains all quest states.
 
-The Hearth is a ruined sanctuary with a fractured arch, layered stone terraces and a Beacon that responds to working waifus. Hover or focus a building to see its action; notification badges remain visible.
+The Hearth is a ruined sanctuary with a fractured arch, layered stone terraces and a Beacon that responds to working waifus. Hover or focus a building to see its action. The buildings carry no counts; the toolbar does.
 
 ## Harnesses and chat
 
