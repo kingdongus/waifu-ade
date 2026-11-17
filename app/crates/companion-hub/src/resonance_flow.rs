@@ -6,7 +6,10 @@ use std::{
     sync::LazyLock,
 };
 
-pub const MAX_PACKETS: usize = 6;
+/// Packets in flight at once, over all islands: a quiet party never comes near it.
+pub const MAX_PACKETS: usize = 18;
+/// How many working waifus on one island make its stream as dense as it gets.
+pub const FULL_STREAM: usize = 32;
 pub const MAX_ROUTES: usize = 64;
 pub const GATHER: f64 = 0.55;
 pub const RECEIVE: f64 = 0.8;
@@ -124,6 +127,8 @@ pub struct Packet {
     pub opacity: f32,
     pub depth: f64,
     pub cancelled: Option<f64>,
+    /// How busy its island was when it left, 0 to 1: a busier island's packets are larger and brighter.
+    pub strength: f32,
     pub history: VecDeque<(f64, Pt)>,
     pub position: Pt,
     pub progress: f64,
@@ -256,7 +261,7 @@ impl Flow {
                 clock.debt = 0.;
                 self.dropped += 1;
             }
-            let rate = 1. / 12. + (1. / 3. - 1. / 12.) * clock.smooth.sqrt();
+            let rate = release_rate(clock.smooth);
             clock.debt = (clock.debt + dt * rate).min(1.);
             if clock.debt >= 1. && clock.pending.is_none() {
                 clock.pending = Some(now);
@@ -268,8 +273,8 @@ impl Flow {
             }
             let Some(clock) = self.clocks.get_mut(&source.id) else { continue };
             if clock.pending.is_none()
-                || now - clock.last_release < 0.6
-                || self.packets.iter().filter(|p| p.source == source.id).count() >= 2
+                || now - clock.last_release < 0.6 - 0.3 * clock.smooth
+                || self.packets.iter().filter(|p| p.source == source.id).count() >= stream(clock.smooth)
             {
                 continue;
             }
@@ -283,6 +288,7 @@ impl Flow {
                 opacity: source.opacity,
                 depth: source.depth,
                 cancelled: None,
+                strength: clock.smooth as f32,
                 history: VecDeque::with_capacity(24),
                 position: source.core,
                 progress: 0.,
@@ -300,9 +306,19 @@ impl Flow {
         }
     }
 }
-/// The work adapter consumes live harness state, never island size or decorative actors.
+/// The work adapter consumes live harness state, never island size or decorative actors. Every
+/// waifu more counts, by less each time, up to `FULL_STREAM` of them on one island.
 pub fn activity(working: usize) -> f64 {
-    (working as f64 / 4.).clamp(0., 1.)
+    ((1. + working as f64).ln() / (1. + FULL_STREAM as f64).ln()).clamp(0., 1.)
+}
+/// Packets a second from an island that busy: one every twelve seconds at the least, about one a
+/// second at the most. Four workers send one every two and a half seconds.
+pub fn release_rate(activity: f64) -> f64 {
+    1. / 12. + (1.1 - 1. / 12.) * activity.clamp(0., 1.).powf(1.5)
+}
+/// How many of one island's packets fly at once: two for a quiet one, five for the busiest.
+pub fn stream(activity: f64) -> usize {
+    2 + (activity.clamp(0., 1.) * 3.) as usize
 }
 pub fn packet_tint(profile: &Profile, progress: f64) -> [f32; 3] {
     let source = crate::lighting::light_tint(&profile.tint);
@@ -359,13 +375,13 @@ mod tests {
             let mut served = std::collections::HashSet::new();
             for n in 0..18000 {
                 flow.step(n as f64 / 60., &sources, target(), &[], true);
-                assert!(flow.packets.len() <= 6);
+                assert!(flow.packets.len() <= MAX_PACKETS);
                 assert!(flow.pending() <= 64);
                 assert!(flow.clocks.len() <= 64);
                 assert!(flow.arrivals.len() <= 2);
                 assert!(flow.envelope(n as f64 / 60.) <= 1.);
                 for packet in &flow.packets {
-                    assert!(flow.packets.iter().filter(|p| p.source == packet.source).count() <= 2);
+                    assert!(flow.packets.iter().filter(|p| p.source == packet.source).count() <= stream(activity(4)));
                     assert!(packet.history.len() <= 24);
                     assert!(packet.position.x.is_finite() && packet.position.y.is_finite());
                     served.insert(packet.source.clone());
@@ -376,22 +392,32 @@ mod tests {
     }
     #[test]
     fn stopped_work_finishes_flights_without_new_births_and_missing_sources_do_not_receive() {
+        /// Work until the first packet is on its way; when that is.
+        fn until_traveling(flow: &mut Flow) -> f64 {
+            for n in 0..(30 * 60) {
+                let now = f64::from(n) / 60.;
+                flow.step(now, &[source(0, 4)], target(), &[], true);
+                if flow.packets.iter().any(|p| p.traveling(now)) {
+                    return now + 1. / 60.;
+                }
+            }
+            panic!("four workers sent nothing in thirty seconds");
+        }
         let mut flow = Flow::default();
-        advance(&mut flow, &[source(0, 4)], 0., 4.5);
-        assert!(!flow.packets.is_empty());
+        let at = until_traveling(&mut flow);
         let births = flow.births;
-        advance(&mut flow, &[source(0, 0)], 4.5, 8.);
+        advance(&mut flow, &[source(0, 0)], at, 8.);
         assert_eq!(flow.births, births);
         assert!(flow.packets.is_empty());
         assert!(flow.receptions > 0);
         let mut missing = Flow::default();
-        advance(&mut missing, &[source(0, 4)], 0., 4.5);
-        advance(&mut missing, &[], 4.5, 3.);
+        let at = until_traveling(&mut missing);
+        advance(&mut missing, &[], at, 3.);
         assert!(missing.packets.is_empty());
         assert_eq!(missing.receptions, 0);
         let mut target_gone = Flow::default();
-        advance(&mut target_gone, &[source(0, 4)], 0., 4.5);
-        target_gone.step(4.5, &[source(0, 4)], None, &[], true);
+        let at = until_traveling(&mut target_gone);
+        target_gone.step(at, &[source(0, 4)], None, &[], true);
         assert!(target_gone.packets.is_empty());
         assert_eq!(target_gone.receptions, 0);
     }
@@ -410,6 +436,29 @@ mod tests {
         assert_eq!(flow.pending(), 0);
         advance(&mut flow, &[source(0, 4)], 120., 1.);
         assert_eq!(flow.births, 0);
+    }
+    #[test]
+    fn a_busier_island_sends_a_denser_stream_of_stronger_packets_without_a_step_at_four_workers() {
+        let births = |working: usize| {
+            let mut flow = Flow::default();
+            let mut strongest = 0f32;
+            let mut most = 0;
+            for n in 0..(120 * 60) {
+                flow.step(f64::from(n) / 60., &[source(0, working)], target(), &[], true);
+                most = most.max(flow.packets.len());
+                strongest = flow.packets.iter().map(|p| p.strength).fold(strongest, f32::max);
+            }
+            (flow.births, most, strongest)
+        };
+        let runs: Vec<_> = [1, 4, 10, 20, 40].map(births).into_iter().collect();
+        for pair in runs.windows(2) {
+            assert!(pair[1].0 >= pair[0].0 && pair[1].2 >= pair[0].2, "{runs:?}");
+        }
+        assert!(runs[3].0 > runs[1].0 * 2, "twenty waifus are not four: {runs:?}");
+        assert!(runs[0].1 <= 2 && runs[4].1 <= 5 && runs[4].1 > runs[0].1, "{runs:?}");
+        assert!(runs[0].0 >= 10, "one waifu still sends a packet every twelve seconds or so: {runs:?}");
+        assert_eq!((stream(activity(1)), stream(activity(4)), stream(activity(40))), (2, 3, 5));
+        assert_eq!(activity(0), 0.);
     }
     #[test]
     fn arc_length_routes_hit_anchors_and_retarget_without_restarting() {

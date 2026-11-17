@@ -32,6 +32,13 @@ struct Mask {
     mirror: bool,
 }
 impl Mask {
+    /// Whether the mask's box comes within `reach` of `p`.
+    fn near(&self, p: Pt, reach: f64) -> bool {
+        p.x + reach >= self.at.x
+            && p.y + reach >= self.at.y
+            && p.x - reach <= self.at.x + f64::from(self.image.width()) * self.scale
+            && p.y - reach <= self.at.y + f64::from(self.image.height()) * self.scale
+    }
     fn covers(&self, p: Pt) -> bool {
         let mut x = ((p.x - self.at.x) / self.scale).floor() as i32;
         let y = ((p.y - self.at.y) / self.scale).floor() as i32;
@@ -262,14 +269,19 @@ impl HubView {
         for (_, (_, a)) in self.mail_anchors().0 {
             exclusions.push(Rect { x: a.x - a.w / 2. - 5., y: a.y - a.h / 2. - 5., w: a.w + 10., h: a.h + 40. });
         }
-        let blocked = |p: Pt, depth: f64, owner: &str| {
+        // What can hide anything within `reach` of a point: a stamp asks once, and then tests its
+        // pixels against these few and not against every building and plant in the Hub.
+        let around = |at: Pt, reach: f64, depth: f64, owner: &str| -> (Vec<&Mask>, Vec<&Mask>) {
+            (
+                masks.iter().filter(|m| m.depth >= depth - 3. && m.near(at, reach)).collect(),
+                scenery.iter().filter(|(id, m)| id != owner && m.depth >= depth - 3. && m.near(at, reach)).map(|(_, m)| m).collect(),
+            )
+        };
+        let blocked_by = |p: Pt, depth: f64, owner: &str, near: &(Vec<&Mask>, Vec<&Mask>)| {
             if exclusions.iter().any(|r| flow::contains(*r, p)) {
                 return true;
             }
-            if masks.iter().any(|m| m.depth >= depth - 3. && m.covers(p)) {
-                return true;
-            }
-            if scenery.iter().any(|(id, m)| id != owner && m.depth >= depth - 3. && m.covers(p)) {
+            if near.0.iter().any(|m| m.covers(p)) || near.1.iter().any(|m| m.covers(p)) {
                 return true;
             }
             terrain.iter().any(|(id, z, at, r)| {
@@ -298,6 +310,7 @@ impl HubView {
         let mut stamp = |image: &RgbaImage, at: Pt, scale: f64, tint: u32, alpha: f32, depth: f64, owner: &str| {
             let extent = image.width() as f64 * scale;
             let count = (extent / pixel).round().max(1.) as u32;
+            let near = around(at, extent, depth, owner);
             for y in 0..count {
                 for x in 0..count {
                     let sx = (((x as f64 + 0.5) / count as f64) * image.width() as f64) as u32;
@@ -307,7 +320,7 @@ impl HubView {
                         continue;
                     }
                     let point = Pt { x: at.x + (x as f64 - count as f64 / 2.) * pixel, y: at.y + (y as f64 - count as f64 / 2.) * pixel };
-                    if blocked(point, depth, owner) {
+                    if blocked_by(point, depth, owner, &near) {
                         occluded += 1;
                         continue;
                     }
@@ -346,13 +359,31 @@ impl HubView {
             let tint = display(flow::packet_tint(profile, packet.progress));
             let haze = if self.settings.atmospheric_veils { 1. - 0.15 * (std::f64::consts::PI * packet.progress).sin() as f32 } else { 1. };
             if let Some(image) = self.flow.image(root.join(&profile.packet)) {
-                stamp(&image, packet.position, 0.65, tint, alpha * 0.9 * haze, depth, &packet.source);
+                // A busier island's packets are larger and brighter.
+                let strength = f64::from(packet.strength);
+                stamp(
+                    &image,
+                    packet.position,
+                    0.65 + 0.3 * strength,
+                    tint,
+                    alpha * (0.85 + 0.15 * packet.strength) * haze,
+                    depth,
+                    &packet.source,
+                );
             }
             if let Some(mote) = &mote {
                 for i in 1..=3 {
                     let at = now - i as f64 * (profile.trail_spacing * 3.2).clamp(0.025, 0.06);
                     if let Some((_, p)) = packet.history.iter().rev().find(|(t, _)| *t <= at) {
-                        stamp(mote, *p, 0.25, tint, alpha * haze * (0.35 - i as f32 * 0.07), depth, &packet.source);
+                        stamp(
+                            mote,
+                            *p,
+                            0.25 + 0.1 * f64::from(packet.strength),
+                            tint,
+                            alpha * haze * (0.35 - i as f32 * 0.07),
+                            depth,
+                            &packet.source,
+                        );
                     }
                 }
             }
@@ -377,6 +408,7 @@ impl HubView {
                 depth: d.at[1],
                 mirror: false,
             };
+            let ring_near = around(target.ground, 40., target.ground.y - 1000., "");
             for at in &self.flow.model.arrivals {
                 let u = (now - at) / flow::RECEIVE;
                 if !(0. ..1.).contains(&u) {
@@ -385,7 +417,7 @@ impl HubView {
                 let radius = 5. + 15. * u;
                 for (x, y, p) in ring.enumerate_pixels().filter(|(_, _, p)| p[3] > 0) {
                     let q = Pt { x: target.ground.x + (x as f64 - 8.) * radius / 6., y: target.ground.y + (y as f64 - 8.) * radius / 12. };
-                    if support.covers(q) && !blocked(q, target.ground.y - 1000., "") {
+                    if support.covers(q) && !blocked_by(q, target.ground.y - 1000., "", &ring_near) {
                         patches.push((
                             q,
                             (radius / 7.).min(1.5),
