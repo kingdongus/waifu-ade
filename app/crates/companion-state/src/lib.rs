@@ -177,6 +177,12 @@ impl StateDir {
         create_new_atomic(&self.answer_path(id), body.as_bytes())
     }
 
+    /// Tells the hooks the app is running (write every ~2 s): any session's request can then be
+    /// answered in it, whether or not that session's chat is open (src/ask.ts `APP_BEAT`).
+    pub fn write_app_heartbeat(&self, now_ms: u64) -> io::Result<()> {
+        self.write_heartbeat("app", now_ms)
+    }
+
     /// Tells the hooks a chat box is open for `terminal` (write every ~2 s).
     pub fn write_heartbeat(&self, terminal: &str, now_ms: u64) -> io::Result<()> {
         let path = self.alive_path(terminal).ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "bad terminal address"))?;

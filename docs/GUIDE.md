@@ -39,7 +39,7 @@ Claude Code hooks (a generated --settings file)    Codex (-c on its command line
   UserPromptSubmit → your prompt                      notify at turn end → your prompt
   MessageDisplay   → each message, live               + the turn's messages from its
   Stop             → the turn's end                     session file
-  PermissionRequest → asked in the chat, waits for the answer
+  PermissionRequest → asked in the app (chat or Dispatch Hall), waits for the answer
         └─> waifu tap → ~/.local/state/waifu/
               messages/<terminal>.jsonl   the chat log (markdown → styled blocks)
               asks/, answers/, alive/     permission questions and answers
@@ -106,8 +106,10 @@ first. Accepting a quest (in the app's Quest Board) opens a fresh worktree at th
 base, named `quest-<title-slug>-<short-id>`, and delivers the task to a new session of the
 character you chose. Accepting requires a Git project with an initial commit.
 
-The assigned companion reports completion explicitly, including its outcome and
-verification. A finished reply, permission request, or idle turn does not complete
+The assigned companion reports completion explicitly, with a completion note: what
+changed, how it was verified, what is left open (`waifu quest complete QUEST ATTEMPT
+--note-file FILE [--url PULL_REQUEST_URL]`). The note is kept with the quest and sent
+to you as a notice, as is the reason of a quest reported failed. A finished reply, permission request, or idle turn does not complete
 a quest. Deleting its worktree, dismissing/detaching its companion, or exiting the
 agent before completion marks it **Failed**. **Restart** creates a fresh attempt
 and worktree. Previous work is retained unless you explicitly nuke its worktree.

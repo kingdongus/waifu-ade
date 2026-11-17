@@ -3,6 +3,7 @@ use super::{Action, Data, MenuView};
 use crate::rpg::{Skin, color};
 use companion_hub::world::{Member, basename};
 use companion_state::inbox::Notice;
+use companion_state::types::AskRecord;
 use gpui::{AnyElement, Context, SharedString, div, prelude::*, px};
 use gpui_component::{scroll::ScrollableElement, text::TextView};
 
@@ -235,6 +236,59 @@ impl MenuView {
         root.into_any_element()
     }
 
+    /// The permission request a signal stands for, when it is one that can be answered here.
+    pub(super) fn request_of(&self, s: &Signal) -> Option<AskRecord> {
+        let m = s.member.as_ref().filter(|_| s.notice.is_none())?;
+        self.data.requests.get(&m.terminal).filter(|a| a.spawn == m.spawn && s.id.ends_with(&a.id) && a.is_permission()).cloned()
+    }
+
+    /// A permission request in full, as its harness sent it, and the answers that may be given
+    /// to it here. The text is shown as it is, never as markup: its author is the agent.
+    fn request_detail(&self, mut body: gpui::Div, s: &Signal, ask: &AskRecord, cx: &mut Context<Self>) -> gpui::Div {
+        let Some(member) = s.member.clone() else { return body };
+        let offers = ask.offers(true);
+        let text = ask.request.clone().unwrap_or_else(|| format!("{}\n\n{}", ask.summary, ask.detail.as_deref().unwrap_or("")));
+        body = body.child(
+            div()
+                .id(SharedString::from(format!("signal-request-{}", ask.id)))
+                .relative()
+                .max_h(px(320.))
+                .overflow_y_scroll()
+                .p(px(10.))
+                .bg(crate::ui::hex(0x15131f))
+                .font_family("Menlo")
+                .text_size(px(12.))
+                .line_height(px(17.))
+                .child(text),
+        );
+        if let Some(answer) = self.data.answered.get(&ask.id) {
+            return body.child(self.label(format!("Answered: {answer}. Waiting for the session to take it.")));
+        }
+        if !offers.allow {
+            body = body.child(self.label(if ask.partial {
+                "This request is longer than can be shown here, so it cannot be allowed here. Answer it in the terminal, where all of it shows."
+            } else {
+                "This session's request came without its full text, so it cannot be allowed here. Answer it in the terminal."
+            }));
+        }
+        if offers.always {
+            body = body.child(self.label(format!("Always allow would add: {}", ask.rules.join("; "))));
+        }
+        let answer = |word: &'static str| Action::Answer(member.clone(), ask.id.clone(), word);
+        let mut row = div().relative().flex().flex_wrap().gap(px(12.));
+        if offers.allow {
+            row = row.child(self.button("signal-allow", "Allow", answer("allow"), cx));
+        }
+        if offers.always {
+            row = row.child(self.button("signal-always", "Always allow", answer("always"), cx));
+        }
+        if offers.deny {
+            row = row.child(self.button("signal-deny", "Deny", answer("deny"), cx));
+        }
+        body.child(row.child(self.button("signal-answer-terminal", "Answer in terminal", answer("terminal"), cx)))
+            .child(self.label("Allowing approves exactly what is shown above."))
+    }
+
     pub(super) fn signal_detail(&self, s: &Signal, cx: &mut Context<Self>) -> AnyElement {
         let mut body = div()
             .relative()
@@ -262,7 +316,10 @@ impl MenuView {
                 body.child(self.label(why.clone())).child(self.button("signal-reject", "Reject", Action::Review((*n).clone(), false), cx))
             }
             Some((_, None)) => body.child(self.label("Loading…")),
-            None => body.child(TextView::markdown(SharedString::from(format!("signal-body-{}", s.id)), s.body.clone())),
+            None => match self.request_of(s) {
+                Some(ask) => self.request_detail(body, s, &ask, cx),
+                None => body.child(TextView::markdown(SharedString::from(format!("signal-body-{}", s.id)), s.body.clone())),
+            },
         };
         if let Some(m) = &s.member {
             body = body
@@ -289,7 +346,7 @@ impl MenuView {
             }
         }
         if s.kind == "attention" && review.is_none() {
-            body = body.child(self.label("Answer at the source. Opening this view never grants approval."));
+            body = body.child(self.label("Opening this view approves nothing: only Allow does."));
         }
         self.card().child(body).into_any_element()
     }

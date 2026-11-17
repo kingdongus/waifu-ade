@@ -453,6 +453,11 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 
 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
+# The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
+CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
+CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
+# A request too long to show whole offers no Allow: the click finds nothing, and no answer is written.
+CASES["ui-dispatch-partial"] = dict(CASES["ui-dispatch-request"],request_partial=True,args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-answer-terminal"],answer_expect="terminal",stdout_expect=["allow_offered=false"])
 CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab enter"],window="chat:tH0",menu_terminal=True)
 
 # Spires are native Rust scenery, with episode-driven, best-effort ceremonies.
@@ -983,7 +988,8 @@ def run(name, spec, output, binary=None):
             (status / "tH0.json").write_text(json.dumps(dict(status="done",ts=round(time.time()*1000),spawn="hearth-smoke")))
         if spec.get("pending_input"):
             asks = root / "state/asks"; asks.mkdir()
-            (asks / "tH0.json").write_text(json.dumps({"id":"ui-request","ts":round(time.time()*1000),"spawn":"hearth-smoke","tool":"Read","summary":"Read README.md?","detail":"Inspect the project overview before planning the change.","canAlways":False}))
+            (asks / "tH0.json").write_text(json.dumps({"id":"ui-request","ts":round(time.time()*1000),"spawn":"hearth-smoke","tool":"Read","summary":"Read README.md?","detail":"Inspect the project overview before planning the change.","canAlways":False,
+                "request":"File:\nREADME.md","partial":bool(spec.get("request_partial")),"clipped":False,"rules":[]}))
         chat_timer = None
         if spec.get("chat_history"):
             messages = root / "state/messages"
@@ -1480,7 +1486,9 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 for key,value in spec["lighting_saved"].items(): assert saved.get(key) == value,(name,key,saved)
             if spec.get("pending_input"):
                 assert json.loads((root / "state/asks/tH0.json").read_text())["id"] == "ui-request", "Opening Dispatch must not answer an approval"
-                assert not list((root / "state").glob("answers/*.json")), "Navigation must not write an approval answer"
+                answers = {p.stem: json.loads(p.read_text())["answer"] for p in (root / "state").glob("answers/*.json")}
+                # Only a click on an answer writes one, and only the answer clicked.
+                assert answers == ({"ui-request": spec["answer_expect"]} if spec.get("answer_expect") else {}), (name, answers)
         assert result.returncode == 0, (name, result.stderr)
         if spec.get("sprite_drag"):
             assert "companion-grabbed=true" in result.stdout, (name, "registered sprite must be draggable", result.stdout)

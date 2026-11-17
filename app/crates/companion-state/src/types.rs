@@ -189,6 +189,36 @@ pub struct SpawnRecord {
     pub parent: Option<SessionRef>,
 }
 
+fn is_false(flag: &bool) -> bool {
+    !*flag
+}
+
+/// Which answers the app may give to a request, by where it is shown.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Offers {
+    pub allow: bool,
+    pub always: bool,
+    pub deny: bool,
+    pub terminal: bool,
+}
+
+impl AskRecord {
+    /// A plain permission request: not a question to answer in words, and not Codex's form.
+    pub fn is_permission(&self) -> bool {
+        self.questions.is_none() && self.codex.is_none()
+    }
+
+    /// The answers a view may offer. Nothing is approved that the view does not show in full:
+    /// `whole` says the view shows `request`; one that shows `summary` and `detail` only may not
+    /// approve a request they shorten. "Always allow" needs its rules to show as well. Denying
+    /// and handing the request back to the terminal are always possible.
+    pub fn offers(&self, whole: bool) -> Offers {
+        let shown = if whole { self.request.is_some() && !self.partial } else { !self.clipped };
+        let allow = self.is_permission() && shown;
+        Offers { allow, always: allow && self.can_always && !self.rules.is_empty(), deny: self.is_permission(), terminal: true }
+    }
+}
+
 /// A permission request waiting in the chat (src/ask.ts `AskRecord`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -202,6 +232,18 @@ pub struct AskRecord {
     pub detail: Option<String>,
     #[serde(default)]
     pub can_always: bool,
+    /// `summary` or `detail` is shorter than what it describes: only `request` says everything.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub clipped: bool,
+    /// The whole request as text. Approving approves this, so nothing is approved that it does not show.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub request: Option<String>,
+    /// `request` itself was cut: only the terminal shows all of it.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub partial: bool,
+    /// What "Always allow" would make permanent, one line for each rule.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub rules: Vec<String>,
     #[serde(default)]
     pub questions: Option<Vec<Question>>,
     #[serde(default)]
@@ -389,4 +431,36 @@ pub struct Board {
     pub quests: Vec<Quest>,
     #[serde(default)]
     pub preferences: BTreeMap<String, bool>,
+}
+
+#[cfg(test)]
+mod offers_tests {
+    use super::*;
+
+    fn ask(json: &str) -> AskRecord {
+        serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn nothing_is_approved_that_the_view_does_not_show_in_full() {
+        let base = r#"{"id":"a","ts":1,"spawn":"s","tool":"Bash","summary":"npm test","canAlways":true,"#;
+        let whole = ask(&format!(r#"{base}"request":"Command:\nnpm test","rules":["allow: Bash(npm test:*)"]}}"#));
+        assert_eq!(whole.offers(true), Offers { allow: true, always: true, deny: true, terminal: true });
+        assert_eq!(whole.offers(false), whole.offers(true), "a summary that says everything may be approved too");
+        // The chat shows a summary: one that was shortened is approved where the whole request shows.
+        let clipped = ask(&format!(r#"{base}"request":"Command:\nnpm test && …","clipped":true,"rules":["allow: Bash(npm:*)"]}}"#));
+        assert!(!clipped.offers(false).allow && !clipped.offers(false).always && clipped.offers(false).deny);
+        assert!(clipped.offers(true).allow);
+        // Too long even for the whole view: only the terminal shows it.
+        let partial = ask(&format!(r#"{base}"request":"Command:\n…","partial":true,"rules":["x"]}}"#));
+        assert_eq!(partial.offers(true), Offers { allow: false, always: false, deny: true, terminal: true });
+        // A record from a hook that sent no full text cannot be approved from the whole view.
+        let old = ask(&format!(r#"{base}"x":0}}"#));
+        assert!(!old.offers(true).allow && old.offers(false).allow && !old.offers(false).always, "no rules to show: no Always");
+        // A question and Codex's form are answered in their own ways.
+        let question = ask(
+            r#"{"id":"q","ts":1,"spawn":"s","tool":"AskUserQuestion","summary":"","canAlways":false,"request":"x","questions":[{"question":"Which?","options":[{"label":"A"}]}]}"#,
+        );
+        assert_eq!(question.offers(true), Offers { allow: false, always: false, deny: false, terminal: true });
+    }
 }

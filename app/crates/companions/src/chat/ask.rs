@@ -106,6 +106,7 @@ impl ChatView {
                     ),
             );
         } else {
+            let offers = ask.offers(false);
             let verb = match ask.tool.as_str() {
                 "Bash" => "run".to_string(),
                 "Edit" | "MultiEdit" => "edit".into(),
@@ -130,13 +131,28 @@ impl ChatView {
                     ask.summary.clone()
                 }))
                 .children(ask.detail.clone().map(|d| {
+                    // All of it can be read here: what is approved must not end below an edge.
                     div()
+                        .id("ask-detail")
                         .max_h(px(24. * 6.))
-                        .overflow_hidden()
+                        .overflow_y_scroll()
                         .text_size(px(13.))
                         .line_height(px(18.))
                         .text_color(hex(colors::DIM))
                         .child(d)
+                }))
+                // The chat shows a summary: a request it shortens is approved where all of it shows.
+                .children((!offers.allow).then(|| {
+                    div().text_size(px(13.)).text_color(hex(colors::DIM)).child(
+                        "This request is longer than shown here. Read all of it in the Dispatch Hall or the terminal before approving.",
+                    )
+                }))
+                .children(offers.always.then(|| {
+                    div()
+                        .text_size(px(13.))
+                        .line_height(px(18.))
+                        .text_color(hex(colors::DIM))
+                        .child(format!("Always allow would add: {}", ask.rules.join("; ")))
                 }))
                 .child(
                     div()
@@ -144,8 +160,12 @@ impl ChatView {
                         .flex_wrap()
                         .gap(px(8.))
                         .pt(px(4.))
-                        .child(btn("ask-allow", "Allow", true).on_click(cx.listener(|v, _, _, cx| v.answer(Answer::allow(), cx))))
-                        .children(ask.can_always.then(|| {
+                        .children(
+                            offers.allow.then(|| {
+                                btn("ask-allow", "Allow", true).on_click(cx.listener(|v, _, _, cx| v.answer(Answer::allow(), cx)))
+                            }),
+                        )
+                        .children(offers.always.then(|| {
                             btn("ask-always", "Always allow", false).on_click(cx.listener(|v, _, _, cx| v.answer(Answer::always(), cx)))
                         }))
                         .child(btn("ask-deny", "Deny", false).on_click(cx.listener(|v, _, _, cx| v.answer(Answer::deny(), cx))))

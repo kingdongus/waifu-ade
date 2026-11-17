@@ -53,6 +53,9 @@ pub enum Action {
     Dismiss(String),
     /// The user's decision on what a notice submits for review: approve it, or reject it.
     Review(Notice, bool),
+    /// An answer to a session's permission request, given in the Dispatch Hall: the request's id and
+    /// `allow`, `always`, `deny` or `terminal`.
+    Answer(Member, String, &'static str),
     Link(String),
     Locate(Member),
     Highlight(Option<Member>),
@@ -95,6 +98,8 @@ pub struct Data {
     pub children: Vec<companion_state::observe::ChildRow>,
     pub busy: std::collections::HashSet<String>,
     pub requests: HashMap<String, companion_state::types::AskRecord>,
+    /// Requests already answered here, by id, and the answer: they wait for the hook to take it.
+    pub answered: HashMap<String, String>,
     pub biomes: Vec<(String, String)>,
     pub debug_islands: Vec<debug_islands::Island>,
     pub warnings: Vec<String>,
@@ -250,7 +255,7 @@ impl MenuView {
     }
     pub fn debug(&self) -> String {
         format!(
-            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?}",
+            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={}",
             self.page,
             self.section,
             self.query,
@@ -259,7 +264,13 @@ impl MenuView {
             self.data.quests.iter().filter(|q| q.state == self.section).count(),
             self.width,
             self.renders,
-            self.scroll.offset()
+            self.scroll.offset(),
+            self.data.answered.len(),
+            self.selected
+                .as_ref()
+                .and_then(|id| self.signals.iter().find(|s| &s.id == id))
+                .and_then(|s| self.request_of(s))
+                .is_some_and(|ask| ask.offers(true).allow)
         )
     }
     pub fn open(&mut self, cx: &mut Context<Self>) {
@@ -280,7 +291,10 @@ impl MenuView {
             if changed {
                 self.signals = signals(&self.data);
                 if self.selected.as_ref().is_some_and(|id| !self.signal_rows().iter().any(|s| &s.id == id)) {
-                    self.selected = None;
+                    // A request that was answered is gone: the next one waiting takes its place.
+                    let was_request = self.selected.as_deref().is_some_and(|id| id.starts_with("request:"));
+                    self.selected =
+                        was_request.then(|| self.signal_rows().into_iter().find(|s| s.id.starts_with("request:")).map(|s| s.id)).flatten();
                     cx.emit(Action::Highlight(None));
                 }
             }
@@ -311,7 +325,8 @@ impl MenuView {
         div().text_size(px(13.)).text_color(color("textSecondary")).child(text.into())
     }
     fn button(&self, id: impl Into<SharedString>, title: impl Into<SharedString>, action: Action, cx: &Context<Self>) -> Stateful<Div> {
-        let title = title.into();
+        let (id, title) = (id.into(), title.into());
+        let mark = crate::probe::mark(&id);
         self.skin
             .control(
                 id,
@@ -325,6 +340,7 @@ impl MenuView {
             .items_center()
             .justify_center()
             .child(div().relative().text_color(color("gold")).child(title))
+            .children(mark)
     }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {
@@ -723,6 +739,10 @@ mod tests {
             summary: "Read README?".into(),
             detail: None,
             can_always: false,
+            clipped: false,
+            request: Some("File:\nREADME".into()),
+            partial: false,
+            rules: vec![],
             questions: None,
             codex: None,
         };

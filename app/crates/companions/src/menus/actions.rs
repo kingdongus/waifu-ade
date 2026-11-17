@@ -2,6 +2,7 @@
 use super::{Action, Data, DebugAction, Page, workshop};
 use companion_hub::world::{Member, basename};
 use gpui::{AnyElement, Context, Window, prelude::*};
+use std::collections::HashSet;
 use std::rc::Rc;
 use workshop::{apply_additive_toggle, set_worktree_base};
 
@@ -35,6 +36,7 @@ impl crate::Main {
             children: self.snapshot.as_ref().and_then(|s| s.children.clone()).unwrap_or_default(),
             busy: self.busy.clone(),
             requests: self.hub.read(cx).pending_requests().clone(),
+            answered: self.dispatch_answers.clone(),
             biomes: self.hub.read(cx).catalogue().biomes.iter().map(|b| (b.id.clone(), b.name.clone())).collect(),
             debug_islands: if page == Page::Workshop { self.hub.read(cx).debug_islands().to_vec() } else { vec![] },
             warnings,
@@ -91,6 +93,26 @@ impl crate::Main {
             }
             Action::Notice(n) => self.open_notice(n, window, cx),
             Action::Dismiss(id) => self.mark_notices(companion_state::inbox::Which::Id(id.clone()), "dismissed", cx),
+            Action::Answer(member, id, word) => {
+                // Only a request that still waits, of the session it was shown for.
+                let waits =
+                    self.hub.read(cx).pending_requests().get(&member.terminal).is_some_and(|a| &a.id == id && a.spawn == member.spawn);
+                if !waits {
+                    self.toasts.push(("No longer waiting".into(), "That request was answered elsewhere or withdrawn.".into()));
+                } else if self.dispatch_answers.contains_key(id) {
+                    // Answered a moment ago: the hook has not taken it yet.
+                } else {
+                    match self.state.write_answer(id, &companion_state::Answer::Word((*word).into())) {
+                        Ok(_) => {
+                            self.dispatch_answers.insert(id.clone(), (*word).into());
+                        }
+                        Err(e) => self.toasts.push(("Could not answer".into(), format!("{e}. Answer in the session's terminal."))),
+                    }
+                }
+                // What is no longer waiting needs no record of its answer.
+                let pending: HashSet<String> = self.hub.read(cx).pending_requests().values().map(|a| a.id.clone()).collect();
+                self.dispatch_answers.retain(|id, _| pending.contains(id));
+            }
             Action::Review(notice, approve) => {
                 match companion_state::reviews::decide(&self.app_home, notice, *approve) {
                     Ok(done) => {

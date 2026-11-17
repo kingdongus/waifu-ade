@@ -280,6 +280,8 @@ pub(crate) struct Main {
     /// Toasts (title, message; no title shows the message alone) for actions that finished in the
     /// background; posted at the next render, which has the window they need.
     pub toasts: Vec<(String, String)>,
+    /// Requests answered from the Dispatch Hall, by request id, and the answer given: shown until the hook takes it.
+    pub(crate) dispatch_answers: HashMap<String, String>,
     pub worktree_text: Entity<TextareaState>,
     pub set_worktree_text: Option<String>,
     /// A sprite's context menu: the companion and where it opened (page coordinates).
@@ -479,6 +481,20 @@ impl Main {
             }
         })
         .detach();
+        // The permission hooks ask in the app while it runs, for every session: its heartbeat says so.
+        if HEARTBEAT.load(std::sync::atomic::Ordering::Relaxed) {
+            let (beat, background) = (StateDir::discover(), cx.background_executor().clone());
+            background
+                .clone()
+                .spawn(async move {
+                    loop {
+                        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
+                        let _ = beat.write_app_heartbeat(now);
+                        background.timer(Duration::from_secs(2)).await;
+                    }
+                })
+                .detach();
+        }
         let mut menus = HashMap::new();
         for page in menus::Page::ALL {
             let view = cx.new(|cx| menus::MenuView::new(page, skin.for_view(), roster.clone(), window, cx));
@@ -549,6 +565,7 @@ impl Main {
             worktree_edit: None,
             rename_at: None,
             toasts: vec![],
+            dispatch_answers: HashMap::new(),
             worktree_text,
             set_worktree_text: None,
             menu: None,

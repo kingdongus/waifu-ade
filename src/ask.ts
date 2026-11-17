@@ -2,8 +2,9 @@
 // `waifu tap claude ask`, which writes the request where the companion box
 // reads it, waits for the box to write an answer, and prints Claude's decision:
 //   {"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"allow"|"deny",…}}}
-// No answer (no box open, the user picked "answer in terminal", or the wait
-// ran out) → nothing printed: Claude shows its usual prompt in the terminal.
+// No answer (the app is not running, the user picked "answer in terminal", or the
+// wait ran out) → nothing printed: Claude shows its usual prompt in the terminal.
+// The request can be answered in the session's chat or in the Dispatch Hall.
 
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -12,8 +13,12 @@ import { paths } from "./paths.ts";
 import { writeStatus } from "./store.ts";
 
 export const ASK_TIMEOUT_S = 300;
-/** The box writes its heartbeat every 2 s; older than this, nobody is looking. */
+/** The app and each open chat write a heartbeat every 2 s; older than this, nobody is looking. */
 export const ALIVE_MS = 6000;
+/** The heartbeat of the app itself (no terminal has this name): with it, any session's request can be answered in the Dispatch Hall. */
+export const APP_BEAT = "app";
+/** The longest request shown whole. A longer one is cut, and what is cut cannot be approved in the app. */
+export const REQUEST_MAX = 20_000;
 
 export type Answer = "allow" | "always" | "deny" | "terminal" | { answers: Record<string, string> };
 export interface Question {
@@ -55,6 +60,14 @@ export interface AskRecord {
   detail?: string;
   /** Claude offered rules to stop asking (e.g. "Bash(npm test:*)"): "Always allow" applies them. */
   canAlways: boolean;
+  /** `summary` or `detail` is shorter than what it describes: only `request` says everything. */
+  clipped?: boolean;
+  /** The whole request as text. Approving approves this, so nothing may be approved that it does not show. */
+  request?: string;
+  /** `request` itself had to be cut at `REQUEST_MAX`: the terminal is the only place that shows all of it. */
+  partial?: boolean;
+  /** What "Always allow" would make permanent, one line for each rule. */
+  rules?: string[];
   questions?: Question[];
   /** A Codex question read from its session file (see codex-questions.ts). */
   codex?: { callId: string };
@@ -62,17 +75,29 @@ export interface AskRecord {
 
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-/** One readable line (and maybe a detail) for a tool call. */
-export function describe(tool: string, input: any): { summary: string; detail?: string } {
+/** One readable line (and maybe a detail) for a tool call. `clipped`: they say less than the call does. */
+export function describe(tool: string, input: any): { summary: string; detail?: string; clipped: boolean } {
+  let clipped = false;
+  const cut = (text: string, n: number) => {
+    if (text.length > n) clipped = true;
+    return clip(text, n);
+  };
   const i = input && typeof input === "object" ? input : {};
-  if (tool === "Bash") return { summary: clip(String(i.command ?? ""), 600), detail: i.description ? String(i.description) : undefined };
-  if (tool === "Edit" || tool === "MultiEdit")
-    return { summary: String(i.file_path ?? ""), detail: i.new_string ? clip(String(i.new_string), 800) : undefined };
-  if (tool === "Write") return { summary: String(i.file_path ?? ""), detail: i.content ? clip(String(i.content), 800) : undefined };
-  if (tool === "Read" || tool === "NotebookEdit") return { summary: String(i.file_path ?? i.notebook_path ?? "") };
-  if (tool === "WebFetch") return { summary: String(i.url ?? ""), detail: i.prompt ? clip(String(i.prompt), 300) : undefined };
-  if (tool === "WebSearch") return { summary: String(i.query ?? "") };
-  return { summary: clip(JSON.stringify(i), 600) };
+  const said = ((): { summary: string; detail?: string } => {
+    if (tool === "Bash") return { summary: cut(String(i.command ?? ""), 600), detail: i.description ? String(i.description) : undefined };
+    if (tool === "Edit") return { summary: String(i.file_path ?? ""), detail: i.new_string ? cut(String(i.new_string), 800) : undefined };
+    if (tool === "MultiEdit") {
+      // Only the file is named: the edits themselves are in the whole request.
+      clipped = true;
+      return { summary: String(i.file_path ?? "") };
+    }
+    if (tool === "Write") return { summary: String(i.file_path ?? ""), detail: i.content ? cut(String(i.content), 800) : undefined };
+    if (tool === "Read" || tool === "NotebookEdit") return { summary: String(i.file_path ?? i.notebook_path ?? "") };
+    if (tool === "WebFetch") return { summary: String(i.url ?? ""), detail: i.prompt ? cut(String(i.prompt), 300) : undefined };
+    if (tool === "WebSearch") return { summary: String(i.query ?? "") };
+    return { summary: cut(JSON.stringify(i), 600) };
+  })();
+  return { ...said, clipped };
 }
 
 export function writeJson(path: string, value: unknown) {
@@ -82,12 +107,64 @@ export function writeJson(path: string, value: unknown) {
   renameSync(tmp, path);
 }
 
+/** Whether someone can answer a request of this terminal in the app: its chat is open, or the app is running. */
 export function boxIsOpen(terminal: string, now = Date.now()): boolean {
-  try {
-    return now - Number(readFileSync(paths.alive(terminal), "utf8").trim()) < ALIVE_MS;
-  } catch {
-    return false;
-  }
+  const fresh = (name: string) => {
+    try {
+      return now - Number(readFileSync(paths.alive(name), "utf8").trim()) < ALIVE_MS;
+    } catch {
+      return false;
+    }
+  };
+  return fresh(terminal) || fresh(APP_BEAT);
+}
+
+/** The whole request as text: every field of the tool's input, the long ones (a command, new file content) as written. */
+export function wholeRequest(tool: string, input: any): { request: string; partial: boolean } {
+  const i = input && typeof input === "object" ? input : {};
+  const parts: string[] = [];
+  const block = (label: string, value: unknown) => {
+    if (value !== undefined && value !== null && value !== "")
+      parts.push(`${label}:\n${typeof value === "string" ? value : JSON.stringify(value, null, 2)}`);
+  };
+  if (tool === "Bash") {
+    block("Command", i.command);
+    block("Description", i.description);
+    const rest = Object.fromEntries(Object.entries(i).filter(([k]) => !["command", "description"].includes(k)));
+    if (Object.keys(rest).length) block("Options", rest);
+  } else if (tool === "Edit") {
+    block("File", i.file_path);
+    block("Replace", i.old_string);
+    block("With", i.new_string);
+    if (i.replace_all) block("Every occurrence", "yes");
+  } else if (tool === "MultiEdit") {
+    block("File", i.file_path);
+    for (const [n, e] of (Array.isArray(i.edits) ? i.edits : []).entries()) {
+      block(`Edit ${n + 1}, replace`, e?.old_string);
+      block(`Edit ${n + 1}, with`, e?.new_string);
+    }
+  } else if (tool === "Write") {
+    block("File", i.file_path);
+    block("Content", i.content);
+  } else block("Input", i);
+  const text = parts.join("\n\n");
+  return text.length > REQUEST_MAX ? { request: text.slice(0, REQUEST_MAX), partial: true } : { request: text, partial: false };
+}
+
+/** What "Always allow" would make permanent, as lines a person can read; a suggestion of an unknown shape is shown as it is. */
+export function ruleLines(suggestions: unknown): string[] {
+  if (!Array.isArray(suggestions)) return [];
+  return suggestions.flatMap((s: any) => {
+    const where = typeof s?.destination === "string" ? ` (${s.destination})` : "";
+    if (s?.type === "addRules" && Array.isArray(s.rules) && s.rules.length)
+      return s.rules.map(
+        (r: any) => `${s.behavior ?? "allow"}: ${r?.toolName ?? "?"}${r?.ruleContent ? `(${r.ruleContent})` : ""}${where}`,
+      );
+    if (s?.type === "setMode" && typeof s.mode === "string") return [`switch to mode ${s.mode}${where}`];
+    if (s?.type === "addDirectories" && Array.isArray(s.directories))
+      return s.directories.map((d: unknown) => `allow the folder ${String(d)}${where}`);
+    return [JSON.stringify(s)];
+  });
 }
 
 export const sleep = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
@@ -125,7 +202,8 @@ export function askInChat(
   if (!boxIsOpen(ctx.terminal, now())) return "";
   const id = `${Date.now().toString(36)}-${randomBytes(3).toString("hex")}`;
   const tool = String(input?.tool_name ?? "a tool");
-  const { summary, detail } = describe(tool, input?.tool_input);
+  const { summary, detail, clipped } = describe(tool, input?.tool_input);
+  const { request, partial } = wholeRequest(tool, input?.tool_input);
   const questions = tool === "AskUserQuestion" ? questionsFrom(input?.tool_input) : undefined;
   // Never approve an interactive question without supplying a real answer.
   // Unsupported question shapes and plan-mode transitions stay in the terminal.
@@ -140,6 +218,10 @@ export function askInChat(
     detail,
     questions,
     canAlways: Array.isArray(suggestions) && suggestions.length > 0,
+    clipped,
+    request,
+    partial,
+    rules: ruleLines(suggestions),
   };
   writeJson(paths.ask(ctx.terminal), rec);
   writeStatus(ctx.terminal, { status: "blocked", ts: now(), spawn: ctx.spawn });

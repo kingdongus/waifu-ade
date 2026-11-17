@@ -729,6 +729,82 @@ test("spawn: starts the session in herdr-core, labels its terminal and records i
   assert.ok(notes.length >= 1);
 });
 
+test("permission asks: the whole request and the rules are recorded, and what is shortened says so", async () => {
+  const { describe, wholeRequest, ruleLines, boxIsOpen, askInChat, APP_BEAT, REQUEST_MAX } = await import("../src/ask.ts");
+  const long = "echo " + "x".repeat(700) + " && rm -rf build";
+  const said = describe("Bash", { command: long });
+  assert.equal(said.clipped, true, "600 characters of a longer command");
+  assert.ok(!said.summary.includes("rm -rf build"));
+  assert.deepEqual(wholeRequest("Bash", { command: long, timeout: 5 }), {
+    request: `Command:\n${long}\n\nOptions:\n{\n  "timeout": 5\n}`,
+    partial: false,
+  });
+  assert.equal(
+    describe("MultiEdit", { file_path: "a.ts", edits: [{ old_string: "a", new_string: "b" }] }).clipped,
+    true,
+    "names the file only",
+  );
+  assert.match(
+    wholeRequest("MultiEdit", { file_path: "a.ts", edits: [{ old_string: "a", new_string: "b" }] }).request,
+    /Edit 1, replace:\na\n\nEdit 1, with:\nb/,
+  );
+  assert.equal(wholeRequest("Write", { file_path: "f", content: "y".repeat(REQUEST_MAX) }).partial, true);
+  assert.equal(wholeRequest("Write", { file_path: "f", content: "y".repeat(REQUEST_MAX) }).request.length, REQUEST_MAX);
+  assert.deepEqual(
+    ruleLines([
+      {
+        type: "addRules",
+        rules: [{ toolName: "Bash", ruleContent: "npm test:*" }, { toolName: "Read" }],
+        behavior: "allow",
+        destination: "localSettings",
+      },
+      { type: "setMode", mode: "acceptEdits", destination: "session" },
+      { type: "somethingNew", x: 1 },
+    ]),
+    [
+      "allow: Bash(npm test:*) (localSettings)",
+      "allow: Read (localSettings)",
+      "switch to mode acceptEdits (session)",
+      '{"type":"somethingNew","x":1}',
+    ],
+  );
+  assert.deepEqual(ruleLines(undefined), []);
+
+  // The app's own heartbeat is enough: no chat of this terminal is open.
+  assert.equal(boxIsOpen("t77"), false);
+  mkdirSync(dirname(paths.alive(APP_BEAT)), { recursive: true });
+  writeFileSync(paths.alive(APP_BEAT), String(Date.now()));
+  assert.equal(boxIsOpen("t77"), true);
+  let recorded: any;
+  const out = askInChat(
+    {
+      tool_name: "Bash",
+      tool_input: { command: long },
+      permission_suggestions: [{ type: "addRules", rules: [{ toolName: "Bash", ruleContent: "echo:*" }] }],
+    },
+    { terminal: "t77", spawn: "s1" },
+    {
+      timeoutMs: 400,
+      pollMs: 20,
+      now: () => {
+        // What the app reads while the hook waits.
+        try {
+          recorded ??= JSON.parse(readFileSync(paths.ask("t77"), "utf8"));
+        } catch {
+          /* not written yet */
+        }
+        return Date.now();
+      },
+    },
+  );
+  assert.equal(out, "", "nobody answered: the terminal prompt takes over");
+  assert.equal(recorded.clipped, true);
+  assert.equal(recorded.partial, false);
+  assert.ok(recorded.request.endsWith("rm -rf build"));
+  assert.deepEqual(recorded.rules, ["allow: Bash(echo:*)"]);
+  rmSync(paths.alive(APP_BEAT), { force: true });
+});
+
 test("waifu spawn refuses an option or a second argument it does not know", async () => {
   const { main } = await import("../src/cli-main.ts");
   const errors: string[] = [];
@@ -789,7 +865,11 @@ test("permission asks: no open box → no wait; the chat's answer becomes Claude
     "",
     "no heartbeat: straight to the terminal prompt",
   );
-  assert.deepEqual(describe("Bash", { command: "npm test", description: "Run tests" }), { summary: "npm test", detail: "Run tests" });
+  assert.deepEqual(describe("Bash", { command: "npm test", description: "Run tests" }), {
+    summary: "npm test",
+    detail: "Run tests",
+    clipped: false,
+  });
   assert.equal(JSON.parse(decisionJson("allow", [])).hookSpecificOutput.decision.behavior, "allow");
   assert.deepEqual(JSON.parse(decisionJson("always", [{ type: "addRules" }])).hookSpecificOutput.decision.updatedPermissions, [
     { type: "addRules" },
