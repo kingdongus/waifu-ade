@@ -2333,7 +2333,7 @@ impl HubView {
                 self.hearth.stage(),
                 self.hearth.beam.level(),
                 self.hearth.beam.flared,
-                if self.settings.reduced_motion { 0 } else { companion_hub::hearth::skybeam::swirl(self.hearth.beam.level(), 0.).len() }
+                self.hearth.swirl_drawn
             )
             + &format!(
                 " terrain_generated={} terrain_cached={} terrain_kib={} pixel_cache_kib={} pixel_resamples={}",

@@ -47,6 +47,8 @@ pub(super) struct Hearth {
     pub(super) beam: hearth::skybeam::SkyBeam,
     /// How many of the flow's arrivals at the Beacon have run up the beam as a pulse.
     pub(super) beam_receptions: u64,
+    /// Motes of the swirl in the last drawing (self-test).
+    pub(super) swirl_drawn: usize,
 }
 
 /// The settlement is cached independently of walking sprites and energy flights.
@@ -220,6 +222,7 @@ impl Hearth {
             energy: Energy::default(),
             beam: hearth::skybeam::SkyBeam::default(),
             beam_receptions: 0,
+            swirl_drawn: 0,
         }
     }
 }

@@ -73,7 +73,7 @@ CASES = {
     "awakened": dict(count=1, stdout_expect=["sky_beam=0.69"]),
     "radiant": dict(count=3),
     "ascendant": dict(count=6),
-    "uncapped": dict(count=15, stdout_expect=["sky_beam=2.77", "sky_swirl=60 "]),
+    "uncapped": dict(count=15, stdout_expect=["sky_beam=2.77"], swirl=(40, 60)),
     "small": dict(count=6, args=["--window", "600x620"]),
     "distant": dict(count=6, args=["--zoom", "0.18"]),
     "reduced": dict(count=6, reduced=True, args=["--reward-demo"], seconds=5.4),
@@ -1659,6 +1659,10 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             assert int(renders[1]) < int(renders[2]), "Walking must not continuously redraw the Hearth"
         if spec.get("editor_expect"):
             assert "worktree-editor: "+spec["editor_expect"] in result.stdout, (name,result.stdout[-3000:])
+        if spec.get("swirl"):
+            # Motes painted: all but those just starting or ending their climb.
+            painted = int(re.search(r"sky_swirl=(\d+)", result.stdout)[1]); low, high = spec["swirl"]
+            assert low <= painted <= high, (name, painted)
         for expected in spec.get("stdout_expect", []):
             assert expected in result.stdout, (name, expected, result.stdout[-3000:])
         # A step that could not find what it names says so; the case must not pass for another reason.

@@ -277,34 +277,47 @@ impl HubView {
         // Red while anyone is in Ubermode, as its own effects are: the beam, and the wisps and sparks that feed it.
         let tint = skybeam::tint(self.uber_gain());
         // Motes swirling up around the Beacon, as many as the work being done; none under reduced motion.
-        let swirl = if reduced || !visible { vec![] } else { skybeam::swirl(self.hearth.beam.level(), seconds) };
         let core = cam.world_point(shaft.foot);
+        // Zoomed far out they would pile up on the Beacon: fainter there, and without trails.
+        let (faint, trails) = ((cam.zoom / 0.5).clamp(0.25, 1.) as f32, cam.zoom >= 0.5);
+        let swirl: Vec<(f64, f64, [f64; 2], f64, f32, bool)> = if reduced {
+            vec![]
+        } else {
+            self.hearth
+                .beam
+                .swirl()
+                .into_iter()
+                .map(|m| {
+                    let at = |dx: f64, dy: f64| [core.x + dx * cam.zoom, core.y + dy * cam.zoom];
+                    let [x, y] = at(m.dx, m.dy);
+                    (x, y, at(m.trail[0], m.trail[1]), (m.size * cam.zoom).max(1.), m.alpha * faint, m.hot)
+                })
+                // Only what is in view and can be seen.
+                .filter(|(x, y, _, side, alpha, _)| {
+                    *alpha > 0.02 && *x + side >= 0. && *y + side >= 0. && *x - side <= viewport.width && *y - side <= viewport.height
+                })
+                .collect()
+        };
+        self.hearth.swirl_drawn = swirl.len();
         let beam = self.hearth.beam.shape(shaft.foot, now as f64 / 1000., cam, viewport, reduced);
         canvas(
             |_, _, _| (),
             move |b: Bounds<Pixels>, _, window, _| {
                 window.paint_layer(b, |window| {
-                    for mote in &swirl {
-                        let side = (mote.size * cam.zoom).max(1.);
-                        let colour = if mote.hot { tint.core } else { tint.body };
-                        patch(
-                            window,
-                            b.origin,
-                            1.,
-                            [core.x + mote.trail[0] * cam.zoom - side / 2., core.y + mote.trail[1] * cam.zoom - side / 2., side, side],
-                            colour,
-                            mote.alpha * 0.45,
-                            false,
-                        );
-                        patch(
-                            window,
-                            b.origin,
-                            1.,
-                            [core.x + mote.dx * cam.zoom - side / 2., core.y + mote.dy * cam.zoom - side / 2., side, side],
-                            colour,
-                            mote.alpha,
-                            false,
-                        );
+                    for (x, y, trail, side, alpha, hot) in &swirl {
+                        let colour = if *hot { tint.core } else { tint.body };
+                        if trails {
+                            patch(
+                                window,
+                                b.origin,
+                                1.,
+                                [trail[0] - side / 2., trail[1] - side / 2., *side, *side],
+                                colour,
+                                alpha * 0.45,
+                                false,
+                            );
+                        }
+                        patch(window, b.origin, 1., [x - side / 2., y - side / 2., *side, *side], colour, *alpha, false);
                     }
                     if let Some(beam) = &beam {
                         paint_beam(window, b.origin, beam, tint, viewport.height, seconds, reduced);

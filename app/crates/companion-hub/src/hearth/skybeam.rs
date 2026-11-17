@@ -41,6 +41,8 @@ pub struct SkyBeam {
     power: f64,
     target: f64,
     last: f64,
+    /// Time as the swirl counts it: faster the busier the party.
+    swirl_phase: f64,
     pulses: Vec<f64>,
     /// When each flare starts; a success is announced while its wisp is still on its way.
     flares: Vec<f64>,
@@ -66,6 +68,7 @@ impl SkyBeam {
         }
         let dt = (now - self.last).clamp(0.0, 0.25);
         self.last = now;
+        self.swirl_phase += dt * (1.0 + 0.12 * self.power);
         let tau = if self.target > self.power { RISE_SECONDS } else { FALL_SECONDS };
         self.power += (self.target - self.power) * (1.0 - (-dt / tau).exp());
         if (self.target - self.power).abs() < 0.001 {
@@ -109,6 +112,11 @@ impl SkyBeam {
             self.pulses.remove(0);
         }
         self.pulses.push(now);
+    }
+
+    /// The motes around the Beacon now (see `swirl`).
+    pub fn swirl(&self) -> Vec<Mote> {
+        swirl(self.power, self.swirl_phase)
     }
 
     /// How strong the beam is now, as `power` counts it.
@@ -187,33 +195,34 @@ fn seed(i: usize, salt: u64) -> f64 {
     (x >> 11) as f64 / (1u64 << 53) as f64
 }
 
-/// The motes swirling up around the Beacon at `seconds`, for a beam of strength `power` (see
+/// The motes swirling up around the Beacon at `phase`, for a beam of strength `power` (see
 /// `power`): four for each working waifu, as that count is eased, and at most `MAX_SWIRL`. Each
-/// rises on its own turn of a spiral that tightens towards the top, a little faster the busier
-/// the party is, fading in at the bottom and out at the top; the ones passing behind the Beacon
-/// are fainter. Nothing is simulated or kept: a mote's place follows from its number and the time.
+/// rises on its own turn of a spiral that tightens towards the top, fading in at the bottom and
+/// out at the top, and fainter on the far side of the Beacon. Nothing is simulated or kept: a
+/// mote's place follows from its number and the phase, which is time run at the swirl's pace
+/// (`SkyBeam::swirl` keeps it, so that a change of pace never moves a mote).
 pub fn swirl(power: f64, seconds: f64) -> Vec<Mote> {
+    if !power.is_finite() || !seconds.is_finite() {
+        return vec![];
+    }
     // `power` is ln(1 + waifus), so this is the eased count again.
     let wanted = ((power.max(0.0).exp() - 1.0) * SWIRL_PER_WAIFU).min(MAX_SWIRL as f64);
     // Ten waifus are forty motes, not forty and the rounding of a logarithm.
     let wanted = (wanted * 1e6).round() / 1e6;
-    if !wanted.is_finite() || !seconds.is_finite() {
-        return vec![];
-    }
     let height = SWIRL_BELOW + 120.0 + 30.0 * power;
-    let pace = 1.0 + 0.12 * power;
     (0..wanted.ceil() as usize)
         .map(|i| {
             let (a, b, c, d) = (seed(i, 1), seed(i, 2), seed(i, 3), seed(i, 4));
             // Where the mote is at `t`: six to eleven seconds from the bottom to the top.
             let at = |t: f64| {
-                let life = (t / (6.0 + 5.0 * a) * pace + b).rem_euclid(1.0);
-                let angle = std::f64::consts::TAU * c + t * (0.9 + 1.3 * d) * pace;
+                let life = (t / (6.0 + 5.0 * a) + b).rem_euclid(1.0);
+                let angle = std::f64::consts::TAU * c + t * (0.9 + 1.3 * d);
                 let radius = (26.0 + 50.0 * d) * (1.0 - 0.6 * life);
                 // Seen from above at the Hub's slant; from the Beacon's foot to well above its core.
-                (radius * angle.cos(), SWIRL_BELOW - height * life + radius * 0.45 * angle.sin(), life, angle.sin() < 0.0)
+                // In front of the Beacon it is at its brightest, behind it at its faintest, and in between in between.
+                (radius * angle.cos(), SWIRL_BELOW - height * life + radius * 0.45 * angle.sin(), life, 0.7 + 0.3 * angle.sin())
             };
-            let (dx, dy, life, behind) = at(seconds);
+            let (dx, dy, life, facing) = at(seconds);
             let (tx, ty, was, _) = at(seconds - TRAIL_SECONDS);
             // The newest mote comes in by degrees as the count rises.
             let arriving = (wanted - i as f64).clamp(0.0, 1.0);
@@ -223,7 +232,7 @@ pub fn swirl(power: f64, seconds: f64) -> Vec<Mote> {
                 // Where it was a moment ago, unless that was its last time round.
                 trail: if was <= life { [tx, ty] } else { [dx, dy] },
                 size: 1.8 + 1.6 * a,
-                alpha: ((std::f64::consts::PI * life).sin() * arriving * if behind { 0.4 } else { 1.0 }) as f32,
+                alpha: ((std::f64::consts::PI * life).sin() * arriving * facing) as f32,
                 hot: i % 4 == 0,
             }
         })
@@ -359,11 +368,16 @@ mod tests {
         assert_eq!(swirl(power(1), 3.0).len(), 4);
         assert_eq!(swirl(power(10), 3.0).len(), 40);
         assert_eq!(swirl(power(500), 3.0).len(), MAX_SWIRL);
-        assert!(swirl(f64::NAN, 3.0).is_empty() && swirl(2.0, f64::INFINITY).is_empty());
-        // Between two counts the newest mote is on its way in.
-        let between = swirl((1.0 + 1.6f64).ln(), 3.0);
-        assert_eq!(between.len(), 7);
-        assert!(between[6].alpha < between[5].alpha.max(0.2));
+        assert!(swirl(f64::NAN, 3.0).is_empty() && swirl(f64::INFINITY, 3.0).is_empty() && swirl(2.0, f64::INFINITY).is_empty());
+        // Between two counts the newest mote is on its way in: the same mote, fainter.
+        let (between, there) = (swirl((1.0 + 1.6f64).ln(), 3.0), swirl((1.0 + 1.75f64).ln(), 3.0));
+        assert_eq!((between.len(), there.len()), (7, 7));
+        assert!(
+            there[6].alpha > 0.0 && (between[6].alpha / there[6].alpha - 0.4).abs() < 1e-3,
+            "{} of {}",
+            between[6].alpha,
+            there[6].alpha
+        );
     }
 
     #[test]
@@ -383,6 +397,44 @@ mod tests {
         for t in 0..400 {
             for m in swirl(p, f64::from(t) * 0.05) {
                 assert!((m.trail[0] - m.dx).hypot(m.trail[1] - m.dy) < 18.0, "{m:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_busier_party_swirls_faster_without_any_mote_jumping() {
+        let mut b = beam(1);
+        // An hour in, a second waifu starts: every mote moves on from where it was.
+        for i in 0..(3600 * 20) {
+            b.update(Some(1), f64::from(i) * 0.05, false);
+        }
+        let mut last = b.swirl();
+        let mut now = 3600.0;
+        for _ in 0..200 {
+            now += 1.0 / 60.0;
+            b.update(Some(2), now, false);
+            let next = b.swirl();
+            for (a, c) in last.iter().zip(&next) {
+                let step = (a.dx - c.dx).hypot(a.dy - c.dy);
+                // But for the one in a few hundred frames that starts again at the foot.
+                assert!(step < 6.0 || c.alpha < 0.05, "{a:?} -> {c:?}");
+            }
+            last = next;
+        }
+        let (slow, fast) = (beam(1), beam(40));
+        let (mut slow, mut fast) = (slow, fast);
+        slow.update(Some(1), 0.2, false);
+        fast.update(Some(40), 0.2, false);
+        assert!(fast.swirl_phase > slow.swirl_phase);
+    }
+
+    #[test]
+    fn its_sides_do_not_flicker_as_motes_pass_behind_the_beacon() {
+        let p = power(12);
+        for t in 0..2000 {
+            let (a, b) = (swirl(p, f64::from(t) * 0.016), swirl(p, f64::from(t + 1) * 0.016));
+            for (m, n) in a.iter().zip(&b) {
+                assert!((m.alpha - n.alpha).abs() < 0.08 || n.alpha < 0.05 || m.alpha < 0.05, "{m:?} -> {n:?}");
             }
         }
     }
