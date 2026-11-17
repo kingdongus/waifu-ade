@@ -99,6 +99,16 @@ beam flare when its wisp lands (1.1 s): the column brightens, most at its top,
 and a burst with a glint appears near the top, kept inside the view so it shows
 wherever the camera is. Reduced motion has no flare.
 
+Motes swirl up around the Beacon in proportion to the work (`skybeam::swirl`):
+four for each working waifu, by the same eased count as the beam, at most 160.
+Each rises from the Beacon's foot to well above its core in six to eleven
+seconds on a spiral that tightens towards the top, a little faster the busier
+the party; it fades in and out at the ends, is fainter while it passes behind
+the Beacon, and leaves a short trail. Nothing is simulated: a mote's place
+follows from its number and the time. They take the beam's colours, are not
+drawn under reduced motion or with the Hearth out of view, and with 100 working
+waifus leave the frame time unchanged (`hub-hundred` 4.60 → 4.59 ms).
+
 While any waifu is in Ubermode the beam turns from teal to Ubermode's red
 (`skybeam::tint`, by the same gain as Ubermode's own effects, so it fades in and
 out with them), and the Beacon's light turns red with it as far as the beam is

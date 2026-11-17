@@ -44,7 +44,7 @@ The **Quest Board** shows available work and failed quests ready for another att
 
 The **Quest Journal** shows open, starting, working, failed and completed quests from the same store. While a quest runs, its detail panel can open the assigned waifu. Deleting its worktree before completion fails the quest; it can be restarted. Dismissing removes the board entry.
 
-Coins indicate impact; skulls indicate effort. A grey icon with a question mark means unknown. Completed quests contribute to the **Hall of Legends**. The Beacon instead reflects the current number of busy waifus, with no upper limit. A beam of light rises from it while anyone works: a thread for one waifu, wider, taller and brighter for every one more, and visible from anywhere in the Hub. What the islands send to the Beacon runs up the beam as pulses. The busier the party, the more of the Hearth the beam lights, and each turn of work that ends well makes it flare.
+Coins indicate impact; skulls indicate effort. A grey icon with a question mark means unknown. Completed quests contribute to the **Hall of Legends**. The Beacon instead reflects the current number of busy waifus, with no upper limit. A beam of light rises from it while anyone works: a thread for one waifu, wider, taller and brighter for every one more, and visible from anywhere in the Hub. What the islands send to the Beacon runs up the beam as pulses. The busier the party, the more of the Hearth the beam lights, and each turn of work that ends well makes it flare. Motes swirl up around the Beacon, four for every waifu at work.
 
 ## Islands and navigation
 

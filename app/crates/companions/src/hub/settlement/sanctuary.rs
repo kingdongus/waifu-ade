@@ -276,11 +276,36 @@ impl HubView {
         let visible = self.hearth_visible();
         // Red while anyone is in Ubermode, as its own effects are: the beam, and the wisps and sparks that feed it.
         let tint = skybeam::tint(self.uber_gain());
+        // Motes swirling up around the Beacon, as many as the work being done; none under reduced motion.
+        let swirl = if reduced || !visible { vec![] } else { skybeam::swirl(self.hearth.beam.level(), seconds) };
+        let core = cam.world_point(shaft.foot);
         let beam = self.hearth.beam.shape(shaft.foot, now as f64 / 1000., cam, viewport, reduced);
         canvas(
             |_, _, _| (),
             move |b: Bounds<Pixels>, _, window, _| {
                 window.paint_layer(b, |window| {
+                    for mote in &swirl {
+                        let side = (mote.size * cam.zoom).max(1.);
+                        let colour = if mote.hot { tint.core } else { tint.body };
+                        patch(
+                            window,
+                            b.origin,
+                            1.,
+                            [core.x + mote.trail[0] * cam.zoom - side / 2., core.y + mote.trail[1] * cam.zoom - side / 2., side, side],
+                            colour,
+                            mote.alpha * 0.45,
+                            false,
+                        );
+                        patch(
+                            window,
+                            b.origin,
+                            1.,
+                            [core.x + mote.dx * cam.zoom - side / 2., core.y + mote.dy * cam.zoom - side / 2., side, side],
+                            colour,
+                            mote.alpha,
+                            false,
+                        );
+                    }
                     if let Some(beam) = &beam {
                         paint_beam(window, b.origin, beam, tint, viewport.height, seconds, reduced);
                         paint_flare(window, b.origin, beam, tint, viewport.height, cam.zoom);

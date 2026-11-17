@@ -2328,11 +2328,12 @@ impl HubView {
                 self.particle_us
             )
             + &format!(
-                " hearth_ground_renders={} beacon_visual_stage={} sky_beam={:.2} sky_flares={}",
+                " hearth_ground_renders={} beacon_visual_stage={} sky_beam={:.2} sky_flares={} sky_swirl={}",
                 self.hearth.ground_renders,
                 self.hearth.stage(),
                 self.hearth.beam.level(),
-                self.hearth.beam.flared
+                self.hearth.beam.flared,
+                if self.settings.reduced_motion { 0 } else { companion_hub::hearth::skybeam::swirl(self.hearth.beam.level(), 0.).len() }
             )
             + &format!(
                 " terrain_generated={} terrain_cached={} terrain_kib={} pixel_cache_kib={} pixel_resamples={}",
