@@ -1,9 +1,33 @@
 #!/usr/bin/env python3
 """Read-only native UI smoke tests against an isolated fake herdr-core.
 
-Build waifu-ade with --release --features selftest, then run this on a desktop:
+Build waifu-ade with --release --features selftest, then run this on a desktop (Python 3.12+):
   python3 scripts/smoke-hearth.py [case ...] [--output /tmp/hearth-shots]
+  python3 scripts/smoke-hearth.py --list [word ...]     the cases whose name has every word
 No real core, helpers, chats, permission hooks or user settings are touched.
+
+Each case opens a real window that takes the keyboard focus for its `seconds` (4.5 by default):
+run the cases a change touches, and not with the screen locked. A case passes when the app's
+exit report holds what the case expects and its screenshot was written; whether the screenshot
+looks right is for whoever reads it.
+
+A case is a dict of options. The ones most cases use:
+  count, idle, same_project, project_count, characters   how many sessions the fake core has, in
+                                                          which state, on how many projects, as whom
+  args            flags for waifu-ade (`waifu-ade --help`): --panel NAME, --zoom N, --window WxH,
+                  --focus-project NAME, and --steps "3.1 click NAME; 3.9 press escape", which clicks
+                  what a view marked with `probe::mark`. Click by name, not by `--click-at X,Y`:
+                  a pixel moves with the next layout change.
+  seconds         how long the window stays open
+  hearth          False: do not start with the camera on the Hearth
+  expected        how many sessions the Hearth should count as busy (default: count)
+  stdout_expect   texts the exit report must hold; menu_expect, chat_expect, hall_expect,
+                  bestiary_expect and editor_expect are the same for one view's line
+  saved_settings  settings the run must have written
+  until           end the run as soon as the report holds these
+The rest set up one fixture each (quests, memories, Key Items, combat, weather, lighting) and are
+read with `spec.get("name")` in `serve` and `run`: search for the name. An option no code reads
+is refused at start, so a misspelt one cannot quietly do nothing.
 """
 import argparse
 import json
@@ -253,7 +277,7 @@ CASES["memories-edit-save"] = dict(CASES["memories-edit"], args=CASES["memories-
 CASES["memories-promote"] = dict(CASES["memories-actor"],args=CASES["memories-actor"]["args"]+["--click-later","600,430","--click-final","545,552"],memory_expect="draft",window="panel:key-items")
 CASES["memories-new"] = dict(CASES["memories-actor"], args=CASES["memories-actor"]["args"]+["--click-later", "475,288"])
 CASES["memories-verification-detail"] = dict(CASES["memories-actor"], seconds=8, args=CASES["memories-actor"]["args"]+["--click-tail", "600,370"],memory_ui='selected=Some(("atlantic-ocean", "fixture-0"))')
-CASES["settings-auto-verify"] = dict(count=0,seconds=6,args=["--panel","settings","--click-at","170,255","--click-final","330,255"],saved_settings={"auto_verify_memories":True})
+CASES["settings-auto-verify"] = dict(count=0,seconds=6,args=["--panel","settings","--steps","3.1 click menu-section-memories","--click-final","330,255"],saved_settings={"auto_verify_memories":True})
 CASES["rootmind-keyboard"] = dict(count=0,target="rootmind",spot="focus",args=["--press-later","enter"],window="panel:memories")
 CASES["rootmind-offscreen"] = dict(count=3,hearth=False,args=["--focus-project","project-1","--zoom","2"])
 CASES["rootmind-idle"] = dict(count=0,args=["--zoom","1"])
@@ -279,9 +303,9 @@ CASES["bestiary-volcano"] = dict(CASES["bestiary"],args=CASES["bestiary"]["args"
 CASES["bestiary-small"] = dict(count=0,args=["--panel","bestiary","--window","600x620"],window="panel:bestiary")
 CASES["bestiary-detail"] = dict(CASES["bestiary"],args=CASES["bestiary"]["args"]+["--click-at","330,350"])
 CASES["waifudex-long-name"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","180,175","--press-later","g i o r n o"])
-CASES["bestiary-reset-settings"] = dict(count=0,args=["--panel","settings","--click-at","170,475"],menu_expect="section=metaprogression")
-CASES["bestiary-reset-confirm"] = dict(CASES["bestiary-reset-settings"],progress_seed=True,progress_expected=0,seconds=6,args=["--panel","settings","--click-at","170,475","--click-later","400,275","--click-final","400,310"])
-CASES["bestiary-reset-cancel"] = dict(CASES["bestiary-reset-confirm"],progress_expected=9,args=["--panel","settings","--click-at","170,475","--click-later","400,275","--click-final","400,350"])
+CASES["bestiary-reset-settings"] = dict(count=0,args=["--panel","settings","--steps","3.1 click menu-section-metaprogression"],menu_expect="section=metaprogression")
+CASES["bestiary-reset-confirm"] = dict(CASES["bestiary-reset-settings"],progress_seed=True,progress_expected=0,seconds=6,args=["--panel","settings","--steps","3.1 click menu-section-metaprogression","--click-later","400,275","--click-final","400,310"])
+CASES["bestiary-reset-cancel"] = dict(CASES["bestiary-reset-confirm"],progress_expected=9,args=["--panel","settings","--steps","3.1 click menu-section-metaprogression","--click-later","400,275","--click-final","400,350"])
 CASES["bestiary-populated"] = dict(CASES["bestiary"],progress_seed=True,progress_expected=9,bestiary_expect="biome=forest tier=0 undefeated=false shown=30 revealed=1")
 CASES["bestiary-undefeated"] = dict(CASES["bestiary-populated"],args=CASES["bestiary"]["args"]+["--click-at","535,225"],bestiary_expect="biome=forest tier=0 undefeated=true shown=29 revealed=0")
 CASES["bestiary-skulls"] = dict(CASES["bestiary"],args=CASES["bestiary"]["args"]+["--click-at","465,225"],bestiary_expect="biome=forest tier=5 undefeated=false shown=6 revealed=0")
@@ -395,10 +419,10 @@ CASES["ui-library-search"] = dict(count=3,args=["--panel","library","--press","c
 CASES["ui-library-escape"] = dict(count=3,args=["--panel","library","--press","escape"],window="windows=[]")
 CASES["ui-library-drawer"] = dict(count=3,args=["--panel","library","--window","430x620","--click-at","80,140"],window="panel:library")
 CASES["ui-workshop-toggle"] = dict(count=3,args=["--panel","settings","--click-at","330,201"],saved_settings={"lifecycle_effects":False})
-CASES["ui-workshop-accessibility"] = dict(count=3,args=["--panel","settings","--click-at","170,365"],menu_expect='page=Workshop section=accessibility')
+CASES["ui-workshop-accessibility"] = dict(count=3,args=["--panel","settings","--steps","3.1 click menu-section-accessibility"],menu_expect='page=Workshop section=accessibility')
 CASES["usability-particles"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","p a r t i c l e"],menu_expect='query="particle"')
 CASES["usability-lighting"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","a m b i e n t space b r i g h t n e s s"],menu_expect='query="ambient brightness"')
-CASES["usability-harnesses"] = dict(count=3,harness_catalog=True,args=["--panel","settings","--click-at","170,195"],menu_expect='section=companions')
+CASES["usability-harnesses"] = dict(count=3,harness_catalog=True,args=["--panel","settings","--steps","3.1 click menu-section-companions"],menu_expect='section=companions')
 CASES["usability-harness-toggle"] = dict(count=3,harness_catalog=True,args=["--panel","settings","--press","tab enter","--click-at","330,239"],saved_settings={"harnesses":{"claude":{"enabled":False,"model":"","efforts":{}}}})
 CASES["usability-biomes"] = dict(count=3,args=["--panel","settings","--steps","3.1 click menu-section-projects"],menu_expect='section=projects')
 CASES["usability-model-select"] = dict(count=3,harness_catalog=True,args=["--panel","settings","--press","tab enter","--click-at","600,239","--press-later","down enter"],saved_settings={"harnesses":{"claude":{"enabled":True,"model":"sonnet","efforts":{"sonnet":""}}}})
@@ -480,7 +504,7 @@ CASES["lighting-load"] = dict(count=24, combat="succeeded",success_all=True,vict
 CASES["lighting-small"] = dict(count=3,lighting={"preset":"night"},args=["--window","600x620"])
 CASES["lighting-quarter"] = dict(CASES["lighting-three-biomes"], lighting={"preset":"night","resolution":25})
 CASES["lighting-reduced"] = dict(count=2,hearth=False,combat="succeeded",reduced=True,victories=1,lighting={"preset":"night"},spires=(2,1,1,0))
-CASES["lighting-lab-panel"] = dict(count=0,args=["--panel","settings","--click-at","170,310"],menu_expect='page=Workshop section=lighting')
+CASES["lighting-lab-panel"] = dict(count=0,args=["--panel","settings","--steps","3.1 click menu-section-lighting"],menu_expect='page=Workshop section=lighting')
 for label, point, values in (
     ("toggle", "700,215", {"enabled":False}),
     ("preset", "570,534", {"preset":"night"}),
@@ -645,8 +669,8 @@ CASES["growth-change"] = dict(CASES["growth-settings"],args=CASES["growth-settin
 CASES["weather-settings"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","w e a t h e r"],menu_expect='query="weather"')
 CASES["frequency-calm"] = dict(CASES["weather-forest"],env={},weather_frequency=0)
 CASES["frequency-settings"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","f r e q u e n c y"],menu_expect='query="frequency"')
-CASES["settings-additive-graphics"] = dict(count=3,reduced=True,pause_unfocused=True,args=["--panel","settings","--click-at","170,255"],menu_expect="section=graphics")
-CASES["settings-additive-lighting"] = dict(count=3,reduced=True,args=["--panel","settings","--click-at","170,310"],menu_expect="section=lighting")
+CASES["settings-additive-graphics"] = dict(count=3,reduced=True,pause_unfocused=True,args=["--panel","settings","--steps","3.1 click menu-section-graphics"],menu_expect="section=graphics")
+CASES["settings-additive-lighting"] = dict(count=3,reduced=True,args=["--panel","settings","--steps","3.1 click menu-section-lighting"],menu_expect="section=lighting")
 CASES["settings-additive-normal"] = dict(CASES["settings-additive-graphics"],reduced=False,pause_unfocused=False)
 for label, saved in [("sky cycles", {"sky_cycles":False}), ("background motion", {"static_background":True}), ("local light sources", {"lighting":{"ambient_only":True}}), ("animated lighting", {"lighting":{"frozen":True}})]:
     keys=" ".join("space" if c==" " else c for c in label)
@@ -1187,6 +1211,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 for previous in frames.glob("[0-9][0-9][0-9].*"):
                     previous.unlink()
                 spec = dict(spec, args=spec.get("args", [])+["--record-world" if spec.get("record_world") else "--record-lighting",str(frames)])
+            # A screenshot from an earlier run must not pass for this one's.
+            (output / f"{name}.png").unlink(missing_ok=True)
             args = [str(binary or REPO / "app/target/release/waifu-ade"), "--selftest", "--no-heartbeat",
                     "--shot", str(output / f"{name}.png"), "--exit-after", str(spec.get("seconds", 4.5))]
             if spec.get("hearth", True):
@@ -1663,8 +1689,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             # Motes painted: all but those just starting or ending their climb.
             painted = int(re.search(r"sky_swirl=(\d+)", result.stdout)[1]); low, high = spec["swirl"]
             assert low <= painted <= high, (name, painted)
-        for expected in spec.get("stdout_expect", []):
-            assert expected in result.stdout, (name, expected, result.stdout[-3000:])
+        for text in spec.get("stdout_expect", []):
+            assert text in result.stdout, (name, text, result.stdout[-3000:])
         # A step that could not find what it names says so; the case must not pass for another reason.
         assert "step: click failed" not in result.stdout, (name, [l for l in result.stdout.splitlines() if l.startswith("step:")])
         if spec.get("detail_expect"):
@@ -1705,9 +1731,18 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", nargs="*")
+    parser.add_argument("--list", action="store_true", help="Print the names of the cases whose name has every word given, and stop")
     parser.add_argument("--output", type=Path, default=Path("/tmp/hearth-smoke-shots"))
     parser.add_argument("--binary", type=Path, help="Use an existing selftest build (for before/after comparisons)")
     options = parser.parse_args()
+    # Every option a case sets is one this file reads somewhere.
+    source = Path(__file__).read_text()
+    read = set(re.findall(r'spec(?:\.get|\.pop)?[\[(]"(\w+)"', source))
+    unread = {(name, key) for name, spec in CASES.items() for key in spec if key not in read}
+    assert not unread, f"Options no code reads: {sorted(unread)[:10]}"
+    if options.list:
+        print("\n".join(name for name in CASES if all(word in name for word in options.cases)))
+        raise SystemExit(0)
     options.output.mkdir(parents=True, exist_ok=True)
     cases = options.cases or CASES
     for case in cases:
