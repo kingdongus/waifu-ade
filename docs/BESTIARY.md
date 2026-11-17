@@ -20,7 +20,7 @@ The Bestiary access icon uses the handoff's stone-skull normal/hover PNGs in
 `app/assets/bestiary/assets/icons`, at 28/32 logical pixels with 1×/2× densities.
 The toolbar selects hover artwork on pointer hover or keyboard focus; the window
 header uses normal 32px artwork. `menu_icon_profile.json` records the source export
-contract. A normal 32px copy in `mod/companion/icons/menu` serves generic panel
+contract. A normal 32px copy in `app/assets/icons/menu` serves generic panel
 icon consumers. Difficulty-rating skulls remain separate. Source SVGs and preview
 sheets are retained in the external handoff archive.
 

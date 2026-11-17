@@ -129,7 +129,7 @@ for (const biome of Object.keys(old.biomes)) {
         }
       if (edges.some((e) => !e) || a.anchor_px[1] !== png.height - 1) throw Error("Crop/anchor " + a.id);
       const file = `flora_readability/${biome}/${a.id}.png`,
-        dest = join("mod/companion", file);
+        dest = join("app/assets", file);
       mkdirSync(join(dest, ".."), { recursive: true });
       copyFileSync(join(dir, a.path), dest);
       // Cover both the proposed root reservation and the actual bottom contact run;
@@ -168,7 +168,7 @@ for (const biome of Object.keys(old.biomes)) {
     for (const id of replacements) {
       if (!cores[id]) throw Error("Unreviewed emission " + id);
       const asset = p.assets[id].asset,
-        base = decodePng(readFileSync(join("mod/companion", asset.file)));
+        base = decodePng(readFileSync(join("app/assets", asset.file)));
       const data = new Uint8Array(base.width * base.height * 4);
       let occupied = 0;
       for (let y = 0; y < base.height; y++)

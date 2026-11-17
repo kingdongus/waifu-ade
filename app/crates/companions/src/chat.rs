@@ -1,6 +1,6 @@
 //! One companion's chat: dialogue boxes with portraits, typewriter and text
-//! effects, your prompts, permission asks, and the input field. A port of the
-//! mod's mod/companion/main.js chat (layout and rules in `companion_chat`).
+//! effects, your prompts, permission asks, and the input field. Layout and rules are
+//! in `companion_chat`; `chat/` has the rows, the composer and the rest of the view.
 
 use crate::core::Core;
 use crate::terminal::TerminalView;
@@ -474,7 +474,7 @@ impl ChatView {
         }
     }
 
-    /// Opens or folds the agent's terminal (main.js `setTerminal`).
+    /// Opens or folds the agent's terminal.
     pub fn set_terminal(&mut self, open: bool, cx: &mut Context<Self>) {
         if open && self.term.is_none() {
             let (address, client) = (self.terminal.clone(), self.core.read(cx).client.clone());
@@ -486,7 +486,7 @@ impl ChatView {
 
     /// "auto": a prompt in the terminal itself (the agent reports blocked and no
     /// question waits here) opens it; once answered it folds back, but only if it
-    /// was opened here (main.js `followTerminal`).
+    /// was opened here.
     fn follow_terminal(&mut self, cx: &mut Context<Self>) {
         if let Some(t) = &self.term {
             let client = self.core.read(cx).client.clone();
@@ -627,7 +627,7 @@ impl ChatView {
         w
     }
 
-    /// Lays out the chat (main.js `grid()` + `rows()`), cached by what changes it.
+    /// Lays out the chat, cached by what changes it.
     fn layout(&mut self, cx: &App, list_w: f64, indicator: Option<&Indicator>) -> (Rc<Vec<Row>>, Metrics) {
         let (character, ..) = self.term_info(cx);
         let _ = character;

@@ -181,6 +181,12 @@ export function main(argv: string[]): number {
         console.error("usage: waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID]");
         return 2;
       }
+      // A flag this command does not know would take the next word as its value: refuse it.
+      const unknown = Object.keys(opt).filter((k) => !["cwd", "character", "no-worktree", "worktree-name", "base", "json"].includes(k));
+      if (unknown.length || pos.length > 1) {
+        console.error(`waifu spawn: unknown ${unknown.length ? `option --${unknown[0]}` : `argument ${pos[1]}`}. See waifu help.`);
+        return 2;
+      }
       const r = spawn({
         agent,
         cwd: typeof opt.cwd === "string" ? opt.cwd : undefined,

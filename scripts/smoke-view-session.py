@@ -34,7 +34,7 @@ def main():
         home.mkdir()
         (root / "state").mkdir()
         saved = home / "workspace-view.json"
-        env = dict(os.environ, WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"), COMPANION_STANDALONE="1")
+        env = dict(os.environ, WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"))
         env.pop("HC_TERMINAL_ID", None)
 
         def run(name, extra=(), delay=0, seconds=4.5):

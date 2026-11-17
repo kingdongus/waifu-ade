@@ -195,7 +195,7 @@ impl Main {
         )
     }
 
-    /// battlefield.js `actor-menu`: Open chat, and ☢ to remove this companion (its worktree stays). Clicking elsewhere closes it.
+    /// Open chat, and ☢ to remove this companion (its worktree stays). Clicking elsewhere closes it.
     pub(crate) fn sprite_menu(&self, m: Member, x: f64, y: f64, cx: &mut Context<Self>) -> AnyElement {
         let (vw, vh) = self.viewport;
         let (w, h) = (200.0, 6.0 * 2.0 + 4.0 * 38.0 + 3.0 * 4.0); // padding, four buttons, three gaps

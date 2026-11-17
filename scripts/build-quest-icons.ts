@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { encodePng } from "../src/png.ts";
-const out = join(import.meta.dirname, "../mod/companion/icons");
+const out = join(import.meta.dirname, "../app/assets/icons");
 mkdirSync(out, { recursive: true });
 const coin = ["..dddddddd..", ".dyyyyyyyyd.", "dyylllyyyyyd", "dyyllyyyyyd", ".dyyyyyyyyd.", "..dddddddd.."];
 const skull = ["..bbbbbb..", ".bbbbbbbb.", "bbddbbddbb", "bbddbbddbb", ".bbbddbbb.", "..bbbbbb..", "..b.b.b..."];

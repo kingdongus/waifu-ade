@@ -112,7 +112,7 @@ impl MenuView {
                     .flex()
                     .items_center()
                     .gap(px(4.))
-                    .child(gpui::img(crate::ui::repo().join(format!("mod/companion/icons/quest-{key}-{value}.png"))).w(px(24.)).h(px(30.)))
+                    .child(gpui::img(crate::ui::repo().join(format!("app/assets/icons/quest-{key}-{value}.png"))).w(px(24.)).h(px(30.)))
                     .child(self.label(format!("{label} {}", level.map_or("?".into(), |n| format!("{n}/5"))))),
             );
         }

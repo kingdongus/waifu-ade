@@ -272,7 +272,7 @@ impl HubView {
                         field.child(div().absolute().left(u(p.x)).top(u(p.y + 3.)).text_size(u(8.)).text_color(hex(0x63d8c9)).child(label));
                 }
             }
-            // The project's title over the island, with `+` for a new worktree (battlefield.js `battle-project-add`).
+            // The project's title over the island, with `+` for a new worktree.
             let plan = &self.plans[&t.project].1;
             let terrain_top = plan.outline.iter().map(|p| p[1] - plan.radius).fold(0., f64::min) * projection.0 + t.r;
             let title_top = placement::title_top(terrain_top, t.camps.iter().map(|c| t.r + (c.y - t.r - c.r) * projection.0));
@@ -591,7 +591,7 @@ impl HubView {
                 window,
             )));
         }
-        let sprite = self.repo.join(format!("mod/companion/walks/{}/{}-{}.png", m.character, direction, frame));
+        let sprite = self.repo.join(format!("app/assets/walks/{}/{}-{}.png", m.character, direction, frame));
         let sprite_at = Pt { x: (placement::INSET + pose.x) * s, y: (-hop - held + pose.y) * s };
         if visible_uber {
             raster(
@@ -616,7 +616,7 @@ impl HubView {
         if self.questing.contains(&key) {
             let side = f64::max(12.0, 7.0 / s);
             icon(
-                "mod/companion/icons/menu/02_quest_journal_32.png",
+                "app/assets/icons/menu/02_quest_journal_32.png",
                 placement::INSET + bx + bw / 2.0 - side / 2.0,
                 by - lift - 3.0 - side,
                 side,
@@ -628,7 +628,7 @@ impl HubView {
             let side = f64::max(14.0, 8.0 / s);
             let shift = if self.questing.contains(&key) { side * 0.75 } else { 0.0 };
             icon(
-                "mod/companion/icons/mail.png",
+                "app/assets/icons/mail.png",
                 placement::INSET + bx + bw / 2.0 - side / 2.0 + shift,
                 by - lift - 3.0 - side - if shift > 0.0 { side * 0.35 } else { 0.0 },
                 side,
@@ -714,7 +714,7 @@ impl HubView {
         .into_any_element()
     }
 
-    /// Letters in flight and the glow around who they are for (mail.js `mailArt`): above the field,
+    /// Letters in flight and the glow around who they are for: above the field,
     /// below the labels, no hit handlers.
     pub(super) fn mail_layer(
         &mut self,
@@ -766,7 +766,7 @@ impl HubView {
         let letter_px = mail::letter_size(s);
         for l in &mail_frame.letters {
             mail_layer = mail_layer.child(
-                img(self.repo.join("mod/companion/icons/mail.png"))
+                img(self.repo.join("app/assets/icons/mail.png"))
                     .absolute()
                     .left(px(companion_hub::js::round(l.x * s - letter_px / 2.0) as f32))
                     .top(px(companion_hub::js::round(l.y * s - letter_px / 2.0) as f32))

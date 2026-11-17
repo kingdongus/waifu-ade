@@ -1,5 +1,5 @@
 //! Text effects: per-letter colour and offset at time `t` ms since the effect
-//! started (`None` = still). A port of box.js `fxLetter`.
+//! started (`None` = still).
 
 use serde::Serialize;
 
@@ -28,7 +28,7 @@ fn to_i32(x: f64) -> i32 {
     (x as i64) as i32
 }
 
-/// Small stable noise in [-1, 1] (box.js `noise`).
+/// Small stable noise in [-1, 1].
 pub fn noise(i: i64, j: i64) -> f64 {
     let mut h = to_i32((i * 374761393 + j * 668265263) as f64).wrapping_mul(1274126177);
     h = (h ^ ((h as u32 >> 13) as i32)).wrapping_mul(1103515245);
@@ -67,7 +67,7 @@ pub fn pulse_opacity(t: Option<f64>) -> f64 {
     }
 }
 
-/// Her plate colour mixed toward white, for bold and headings (main.js `lighten`).
+/// Her plate colour mixed toward white, for bold and headings.
 pub fn lighten(hex: &str, amount: f64) -> String {
     let n = u32::from_str_radix(hex.trim_start_matches('#'), 16).unwrap_or(0xffffff);
     let ch = |shift: u32| {
@@ -83,7 +83,7 @@ mod tests {
 
     #[test]
     fn lighten_matches_js() {
-        // Values printed by main.js `lighten` itself.
+        // Recorded values: the colours must not drift.
         assert_eq!(lighten("#FFD06A", 0.45), "#ffe5ad");
         assert_eq!(lighten("#78C9B7", 0.45), "#b5e1d7");
         assert_eq!(lighten("#000000", 0.5), "#808080");

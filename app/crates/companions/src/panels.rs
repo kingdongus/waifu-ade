@@ -1,5 +1,4 @@
-//! The Hub's bottom-bar panels and the windows they open (battlefield.js,
-//! quest-board.js, leaderboard.js, party.js): what each shows and does. Pure
+//! The Hub's bottom-bar panels and the windows they open: what each shows and does. Pure
 //! parts live in `companion_hub::panels`; this file draws them and wires the
 //! actions, which run through the installed helpers (`helpers.rs`).
 
@@ -109,7 +108,7 @@ impl PanelKind {
         }
     }
 
-    /// The menu icon in mod/companion/icons/menu.
+    /// The menu icon in app/assets/icons/menu.
     pub fn icon(self) -> &'static str {
         match self {
             PanelKind::Memories => "04_instruction_manual_32.png",
@@ -130,7 +129,7 @@ impl PanelKind {
         }
     }
 
-    /// The window's first size (the mod's panels; Broadcast is a small pop-up).
+    /// The window's first size.
     pub fn size(self) -> (f64, f64) {
         match self {
             PanelKind::QuestBoard | PanelKind::Library | PanelKind::Settings | PanelKind::NeedsYou => (1120.0, 740.0),
@@ -337,13 +336,13 @@ impl Main {
         self.busy.contains(key)
     }
 
-    // ---- Quest journal (quest-board.js `boardView`) ----
+    // ---- Quest journal ----
 
-    // ---- Party HUD (party.js `partyHud`) ----
+    // ---- Party HUD ----
 
-    // ---- Broadcast (battlefield.js `broadcastPanel`) ----
+    // ---- Broadcast ----
 
-    // ---- Settings (battlefield.js settings panel): reduced motion, biomes per project ----
+    // ---- Settings: reduced motion, biomes per project ----
 
     /// Settings take effect in the Hub at once and are written to the app's settings file,
     /// unless that file could not be read: a broken file is never replaced by defaults.
@@ -363,7 +362,7 @@ impl Main {
         cx.notify();
     }
 
-    // ---- Worktree editor (party.js `worktreePanel`): rename, or review and delete ----
+    // ---- Worktree editor: rename, or review and delete ----
 
     // ---- Spawning and dismissing, through the helpers ----
 

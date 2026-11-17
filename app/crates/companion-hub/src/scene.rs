@@ -1,5 +1,5 @@
-//! The backdrop (interstice.js), walking (battlefield.js `insideArena`,
-//! `fitWalker`, `walkStep`) and lineage links.
+//! The backdrop, walking (staying inside a clearing, fitting a walker to it, one step of a
+//! walk) and lineage links.
 
 use crate::js::{Rng, TAU, cos, hypot, round, sin};
 use crate::world::{Camera, Pt, Terrain, Viewport};
@@ -115,7 +115,7 @@ pub fn interstice_frame(camera: &Camera, v: Viewport, seconds: f64, reduced: boo
 }
 
 /// How fast each layer's silhouettes travel left to right, in its own units per second (the far one
-/// slower, as distance would have it). The app's own motion; the mod's backdrop stands still.
+/// slower, as distance would have it).
 pub const DRIFT: [f64; 2] = [1.5, 4.0];
 
 /// `interstice_frame`, the layers carried right by `travel` seconds of `DRIFT` (none while motion is
@@ -258,7 +258,7 @@ pub fn inside_arena(x: f64, y: f64, width: f64, height: f64) -> bool {
 }
 
 impl Walker {
-    /// A new walker, spread around its camp (battlefield.js, first sight of a session).
+    /// A new walker, spread around its camp.
     pub fn new(key: &str, character: &str, index: usize, count: usize, arena: f64) -> Walker {
         let mut seed: u32 = 1;
         for c in key.chars() {

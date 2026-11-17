@@ -2,7 +2,7 @@
 
 The 15 handoff packages supply 158 exact replacement PNGs across all 14 biomes: the original eight-sprite desert pass and the 150-sprite remaining collection. Source manifests, guidance and validation reports are preserved under `docs/art/flora-readability`.
 
-Run `node --disable-warning=ExperimentalWarning scripts/import-flora-readability.ts [handoff-root]` from the repository root to reproduce the import. The importer checks source hashes, dimensions, binary alpha, palettes, tight crops and bottom-row anchors. Authored sprite pixels are copied unchanged to `mod/companion/flora_readability`.
+Run `node --disable-warning=ExperimentalWarning scripts/import-flora-readability.ts [handoff-root]` from the repository root to reproduce the import. The importer checks source hashes, dimensions, binary alpha, palettes, tight crops and bottom-row anchors. Authored sprite pixels are copied unchanged to `app/assets/flora_readability`.
 
 The separate readability catalogue overlays the existing ecosystem catalogue. Migration retains deterministic candidate identity and world contact. Revised supports conservatively cover authored footprints, the bottom contact pixels and the previous reservation. Clearance still protects terrain edges, obstacles, actor camps, routes and large silhouettes. A replacement that cannot fit falls back to the prior art at the same contact. Growth retains the existing schedule, with a safe stage ceiling; family frames share a common canvas without cropping. Desert variants are selected deterministically per candidate. Landmarks and structural props are not replaced.
 

@@ -1,11 +1,11 @@
-// Builds the mod's portraits and character table.
+// Builds the portraits and the character table the app reads.
 //
 // For every roster character, each state becomes a PORTRAIT_PX×PORTRAIT_PX
-// PNG in mod/companion/portraits/<id>/<state>.png:
+// PNG in app/assets/portraits/<id>/<state>.png:
 //   - from art/portraits/<id>/<state>.png when that folder exists (your art;
-//     `companion art import` puts it there), or
+//     `waifu art import` puts it there), or
 //   - from the procedural faces in art/portrait.ts otherwise.
-// The mod draws them with image() at half that size: exactly 1:1 on a 2x
+// The app draws them at half that size: exactly 1:1 on a 2x
 // display, so pixel art stays crisp (GPUI samples images linearly).
 //
 //   npm run sprites            build portraits + app/assets/roster.json + previews/sheet.png
@@ -27,7 +27,7 @@ export const SMALL_PX = 192;
 /** Optional extra frames: mouth open while a box types, eyes closed now and then. */
 export const EXTRA_FRAMES = ["talk", "blink"] as const;
 export const ART_DIR = join(root, "art/portraits");
-const OUT_DIR = join(root, "mod/companion/portraits");
+const OUT_DIR = join(root, "app/assets/portraits");
 
 function proceduralImage(id: string, state: (typeof STATES)[number]): Image {
   const look = LOOKS[id];
@@ -127,7 +127,7 @@ function sheet(b: Built): Buffer {
   return encodePng({ width: w, height: h, data });
 }
 
-/** Writes (or checks) mod/companion/portraits and app/assets/roster.json. Returns stale paths in check mode. */
+/** Writes (or checks) app/assets/portraits and app/assets/roster.json. Returns stale paths in check mode. */
 export function writeBuild(b: Built, check = false): string[] {
   const stale: string[] = [];
   const rosterPath = join(root, "app/assets/roster.json");
@@ -174,6 +174,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     mkdirSync(join(root, "previews"), { recursive: true });
     writeFileSync(join(root, "previews/sheet.png"), sheet(b));
     for (const line of b.report) console.log(line);
-    console.log(`${stale.length} file(s) written to mod/companion/portraits and app/assets/roster.json; previews/sheet.png`);
+    console.log(`${stale.length} file(s) written to app/assets/portraits and app/assets/roster.json; previews/sheet.png`);
   }
 }

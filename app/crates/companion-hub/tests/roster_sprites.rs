@@ -17,7 +17,7 @@ fn every_roster_sprite_has_tight_bounds_and_fits_the_workspace() {
         for direction in ["down", "left", "right", "up"] {
             for frame in 0..4 {
                 let name = format!("{direction}-{frame}");
-                let image = image::open(app.join(format!("../mod/companion/walks/{id}/{name}.png"))).unwrap().into_rgba8();
+                let image = image::open(app.join(format!("../app/assets/walks/{id}/{name}.png"))).unwrap().into_rgba8();
                 assert_eq!(image.dimensions(), (pixels, pixels), "{id}/{name}");
                 let (mut left, mut top, mut right, mut bottom) = (pixels, pixels, 0, 0);
                 for (x, y, pixel) in image.enumerate_pixels() {

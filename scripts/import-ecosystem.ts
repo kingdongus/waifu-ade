@@ -52,8 +52,8 @@ for (const biome of biomes) {
     }
     if (!bottom || colors.size > 16) throw Error("Invalid palette/baseline " + asset.id);
     const file = `ecosystem/${biome.id}/${asset.id}.png`;
-    mkdirSync(join("mod/companion", file, ".."), { recursive: true });
-    copyFileSync(join(folder, asset.path), join("mod/companion", file));
+    mkdirSync(join("app/assets", file, ".."), { recursive: true });
+    copyFileSync(join(folder, asset.path), join("app/assets", file));
     const f = asset.footprint;
     const supports =
       f.type === "two_support_ellipses"
@@ -85,7 +85,7 @@ for (const biome of biomes) {
   });
   const sources = emission.sources.map((source: any, i: number) => {
     const asset = assets[source.asset_id].asset,
-      base = decodePng(readFileSync(join("mod/companion", asset.file))),
+      base = decodePng(readFileSync(join("app/assets", asset.file))),
       mask = decodePng(readFileSync(join(folder, source.path)));
     if (mask.width !== base.width || mask.height !== base.height) throw Error("Misregistered emission " + source.asset_id);
     for (let j = 0; j < mask.data.length; j += 4)

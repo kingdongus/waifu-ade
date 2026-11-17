@@ -4,7 +4,7 @@ The native satellite renderer integrates all fourteen `*_ecosystem_art_overhaul`
 
 ## Imported art
 
-`scripts/import-ecosystem.ts` imports 230 prepared individual props unchanged, including 42 landmark alternatives, 30 explicit growth families (89 stage images), and 28 aligned R8 emission masks. It verifies dimensions, source SHA-256, binary alpha, palette size, occupied bottom rows, and emission registration. Runtime sprites live in `mod/companion/ecosystem`; manifests, placement contracts, migration maps, masks and implementation notes live in `app/assets/ecosystem`.
+`scripts/import-ecosystem.ts` imports 230 prepared individual props unchanged, including 42 landmark alternatives, 30 explicit growth families (89 stage images), and 28 aligned R8 emission masks. It verifies dimensions, source SHA-256, binary alpha, palette size, occupied bottom rows, and emission registration. Runtime sprites live in `app/assets/ecosystem`; manifests, placement contracts, migration maps, masks and implementation notes live in `app/assets/ecosystem`.
 
 Run `node --disable-warning=ExperimentalWarning scripts/import-ecosystem.ts [handoffs-directory]` to reproduce the import. Original generation canvases, review compositions, and source ZIPs are not runtime assets.
 

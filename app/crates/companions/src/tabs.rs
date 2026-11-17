@@ -1,6 +1,6 @@
 //! Tabs across the top: the Hub first, then one per companion opened "in a tab". A chat tab shows
 //! the companion's chat at full size, or the agent's own terminal session when something needs a
-//! closer look (src/views.ts `openChatTab`: the mod's dedicated chat tabs in Herdr).
+//! closer look.
 
 use crate::archive::ArchiveView;
 use crate::chat::ChatView;
@@ -306,7 +306,7 @@ impl Main {
             match t {
                 Chip::Hub => {
                     chip = chip
-                        .child(img(repo.join("mod/companion/icons/menu").join(panels::PanelKind::Party.icon())).size(px(16.)).flex_none())
+                        .child(img(repo.join("app/assets/icons/menu").join(panels::PanelKind::Party.icon())).size(px(16.)).flex_none())
                         .child("Hub");
                 }
                 Chip::Terminal { address, title } => {

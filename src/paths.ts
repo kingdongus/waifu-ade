@@ -1,4 +1,4 @@
-import { existsSync, renameSync, symlinkSync } from "node:fs";
+import { existsSync, mkdirSync, renameSync, symlinkSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +27,16 @@ export function home(): string {
  * chats). `WAIFU_HOME` overrides it.
  */
 export function waifuHome(): string {
-  return process.env.WAIFU_HOME || join(home(), ".config", "waifu");
+  const dir = process.env.WAIFU_HOME || join(home(), ".config", "waifu");
+  // Whoever asks first makes it, private: it holds the instructions, Key Items and memories every session reads.
+  if (!existsSync(dir)) {
+    try {
+      mkdirSync(dir, { recursive: true, mode: 0o700 });
+    } catch {
+      /* a read-only place: whoever writes there reports it */
+    }
+  }
+  return dir;
 }
 
 /** Pasted images inside Waifu's folder. */

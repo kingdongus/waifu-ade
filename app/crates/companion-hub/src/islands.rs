@@ -1,5 +1,5 @@
 //! Generated islands: outline, rock underside, scenery and ground texture,
-//! grown from a seed per project. A port of islands.js and ground.js.
+//! grown from a seed per project.
 
 use crate::js::{Rng, TAU, cos, hash_seed, hex2, hypot, log, max_of, min_of, parse_hex, round, sin};
 use crate::world::{Camp, Terrain, island_depth};
@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
 
-// ---- the catalogue (app/assets/biomes.json, exported from biome-assets.js) ----
+// ---- the catalogue (app/assets/biomes.json, edited by hand) ----
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Shadow {
@@ -288,7 +288,7 @@ pub struct Plan {
 /// How far the plateau's rim (the bright band under its edge) hangs below the outline, in island units.
 pub const RIM_DROP: f64 = 9.0;
 
-/// The island's shape, before scenery (islands.js `islandBase`).
+/// The island's shape, before scenery.
 pub fn island_base(t: &Terrain) -> Plan {
     let r = t.r;
     let mut rng = Rng::new(hash_seed(&t.project));
@@ -327,7 +327,7 @@ pub fn island_base(t: &Terrain) -> Plan {
     }
 }
 
-/// The whole island (islands.js `islandPlan`).
+/// The whole island.
 pub fn island_plan(t: &Terrain, biome: &Biome, cat: &Catalogue) -> Plan {
     let mut base = island_base(t);
     let r = t.r;
@@ -557,19 +557,20 @@ pub fn scenery_contact(d: &Decoration) -> Option<Contact> {
     })
 }
 
-/// islands.js `blend`: `v + (b − v)·t`.
+/// Two colours mixed, as `a + (b − a)·t` for each channel. The islands' colours are recorded with this
+/// form; `blend_ground` is the same mix written the other way, and rounds differently in the last bit.
 pub fn blend(a: &str, b: &str, t: f64) -> String {
     let (aa, bb) = (parse_hex(a), parse_hex(b));
     format!("#{}", (0..3).map(|i| hex2(round(aa[i] + (bb[i] - aa[i]) * t))).collect::<String>())
 }
 
-/// ground.js `blend`: `a·(1−t) + b·t`.
+/// Two colours mixed, as `a·(1−t) + b·t` for each channel: the form the ground's colours are recorded with.
 pub fn blend_ground(a: &str, b: &str, t: f64) -> String {
     let (aa, bb) = (parse_hex(a), parse_hex(b));
     format!("#{}", (0..3).map(|i| hex2(round(aa[i] * (1.0 - t) + bb[i] * t))).collect::<String>())
 }
 
-// ---- ground texture (ground.js) ----
+// ---- ground texture ----
 
 fn snap(n: f64) -> f64 {
     round(n / 2.0) * 2.0
@@ -642,7 +643,7 @@ fn patch(cx: f64, cy: f64, w: f64, h: f64, angle: f64, rng: &mut Rng, angular: b
     points
 }
 
-/// ground.js `groundPlan`.
+/// The ground's texture for one island: its patches and marks, by the biome's profile.
 pub fn ground_plan(t: &Terrain, biome: &Biome, cat: &Catalogue) -> Ground {
     let profile = cat.ground.get(&biome.id).unwrap_or(&cat.ground["forest"]);
     let mut rng = Rng::from_text(&format!("{}:ground:{}", t.project, biome.id));

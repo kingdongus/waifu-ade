@@ -180,7 +180,7 @@ test("every roster export preserves all source pixels; Miso's upward cycle has n
     const source = decodePng(readFileSync(join(root, "art/walks", c.id, "sheet.png")));
     const meta = JSON.parse(readFileSync(join(root, "art/walks", c.id, "manifest.json"), "utf8"));
     const frames = ["down", "left", "right", "up"].flatMap((d) =>
-      Array.from({ length: 4 }, (_, f) => decodePng(readFileSync(join(root, "mod/companion/walks", c.id, `${d}-${f}.png`)))),
+      Array.from({ length: 4 }, (_, f) => decodePng(readFileSync(join(root, "app/assets/walks", c.id, `${d}-${f}.png`)))),
     );
     assert.deepEqual(colours(frames, 2), colours([source]), c.id);
     if (registerWalks(source, meta).corrected)
@@ -190,7 +190,7 @@ test("every roster export preserves all source pixels; Miso's upward cycle has n
         assert.ok(Math.max(...xs) - Math.min(...xs) < 2.5, `${c.id} row ${row}: ${xs}`);
       }
   }
-  const frames = Array.from({ length: 4 }, (_, f) => decodePng(readFileSync(join(root, "mod/companion/walks/miso", `up-${f}.png`))));
+  const frames = Array.from({ length: 4 }, (_, f) => decodePng(readFileSync(join(root, "app/assets/walks/miso", `up-${f}.png`))));
   const centres = frames.map((image) => headCentre(image) / 2);
   assert.ok(Math.max(...centres) - Math.min(...centres) < 1, `Miso's head moves sideways: ${centres}`);
   const miso = JSON.parse(readFileSync(join(root, "art/walks/miso/manifest.json"), "utf8"));

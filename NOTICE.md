@@ -12,7 +12,7 @@ notices remain applicable:
 
 - The bundled Jersey 15, DotGothic16, Pixelify Sans, and Rubik Microbe fonts are
   third-party Google Fonts releases under SIL Open Font License 1.1. Their
-  original notices are preserved in [the fonts directory](mod/companion/fonts/README.md).
+  original notices are preserved in [the fonts directory](app/assets/fonts/README.md).
 - PxPlus IBM VGA 8x16 is referenced from Herdr; its font file is not bundled here.
 - Node.js development dependencies retain their own licenses. `node_modules`
   is not included in the repository or source release.

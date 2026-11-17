@@ -3,9 +3,6 @@ node_modules/
 .DS_Store
 *.log
 previews/
-# written by `herdr-app check` (editor typings for the checked Herdr version)
-mod/companion/*.d.ts
-mod/companion/jsconfig.json
 # Local planning and credentials are not part of the distributable project.
 .ideation/
 .env

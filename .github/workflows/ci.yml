@@ -46,6 +46,11 @@ jobs:
           echo "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d  zig-aarch64-macos-0.17.1.tar.xz" | shasum -a 256 -c
           tar xf zig-aarch64-macos-0.17.1.tar.xz
           echo "ZIG=$PWD/zig-aarch64-macos-0.17.1/zig" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Install, update and uninstall of the CLI in an isolated home, with the Swift clipboard helper built.
+      - run: node --disable-warning=ExperimentalWarning scripts/check-clean-install.ts
       - run: rustup toolchain install stable --profile minimal --component clippy
       - run: cargo test --manifest-path app/Cargo.toml -p companions --locked
       - run: cargo clippy --manifest-path app/Cargo.toml -p companions --all-targets --locked -- -D warnings

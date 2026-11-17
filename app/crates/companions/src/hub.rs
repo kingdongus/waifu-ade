@@ -1,6 +1,6 @@
 //! The Hub: every project an island, every worktree a clearing, every
-//! companion walking in it. World logic is `companion_hub` (checked against
-//! the mod); this file draws it with GPUI and handles the mouse.
+//! companion walking in it. World logic is `companion_hub`; this file holds the
+//! Hub's state and its tick, and `hub/` draws it and handles the mouse.
 
 mod ambient;
 mod atmosphere;
@@ -243,9 +243,9 @@ pub struct HubView {
     pub frame_times: Vec<Duration>,
     scenery: HashMap<String, scenery::Scenery>,
     scenery_renders: u64,
-    /// Letter flights from the relay feed (mail.js); the feed's last text, to notice changes.
+    /// Letter flights from the relay feed; the feed's last text, to notice changes.
     mail: MailState,
-    /// Terminals whose chat is open and in view: their finished turns count as seen (news.js).
+    /// Terminals whose chat is open and in view: their finished turns count as seen.
     shown: HashSet<String>, // session keys (terminal:spawn)
     /// Reduced motion and the biome chosen per project (the app's settings file).
     settings: AppSettings,
@@ -375,7 +375,7 @@ impl HubView {
             debug,
             real_members: 0,
             pillars_root: repo.join("app/assets/pillars"),
-            scenery_root: repo.join("mod/companion"),
+            scenery_root: repo.join("app/assets"),
             open_pill: None,
             debug_focus: None,
             stale: Default::default(),
@@ -441,7 +441,7 @@ impl HubView {
         }
     }
 
-    /// Companions from the core's labels (party.js `partyMembers`).
+    /// Companions from the core's labels.
     pub(crate) fn refresh_members(&mut self, cx: &App) {
         let core = self.core.read(cx);
         let connected = core.down.is_none();
@@ -722,7 +722,7 @@ impl HubView {
         self.visible = visible;
     }
 
-    /// Status files, seen marks and the relay feed, about once a second (news.js, mail.js).
+    /// Status files, seen marks and the relay feed, about once a second.
     fn refresh_news_and_mail(&mut self) {
         self.reports.read_statuses(&self.state, &self.app_home, &self.members, &self.shown);
         // Before the core's first snapshot nobody is on the field: leave the feed unread so its fresh events are taken once they are.
@@ -747,7 +747,7 @@ impl HubView {
         }
     }
 
-    /// Every sprite's stand for the letters, keyed by session (mail.js `mailAnchor`): a sprite not yet placed stands at its camp's centre.
+    /// Every sprite's stand for the letters, keyed by session: a sprite not yet placed stands at its camp's centre.
     fn mail_anchors(&self) -> MailAnchors {
         let mut out = MailAnchors::default();
         let Some(layout) = &self.layout else { return out };
@@ -767,7 +767,7 @@ impl HubView {
                         bounce: 0.0,
                     };
                     let w = self.walkers.get(&key).unwrap_or(&default);
-                    // The mod's fallback box for a character without walk bounds.
+                    // The box of a character without walk bounds.
                     let [bx, by, bw, bh] = self
                         .bounds
                         .get(&m.character)
@@ -821,7 +821,7 @@ impl HubView {
         self.step_rootmind(cx);
         if !self.watched {
             self.flow.model.clear();
-            // Nobody watching (Herdr in the background): nothing walks, flies, polls or redraws, like the mod's viewWatched.
+            // Nobody watching (the app in the background): nothing walks, flies, polls or redraws.
             self.last_step = Instant::now();
             self.last_particle_step = self.last_step;
             return;

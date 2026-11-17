@@ -288,7 +288,6 @@ test("display names persist independently of folders and branches, reset, and re
   const { renameWorktree, worktreeName } = await import("../src/workspace-admin.ts");
   const root = repo(),
     linked = prepareWorkspace(root, "mina", "display");
-  process.env.HERDR_APP_HOME = join(root, "app-state");
   process.env.WAIFU_HOME = join(root, "waifu-home");
   const h = {
     terminals: () => [
@@ -312,7 +311,6 @@ async function removalFixture() {
   const store = await import("../src/store.ts");
   const root = repo(),
     linked = prepareWorkspace(root, "soleil", "nuke");
-  process.env.HERDR_APP_HOME = join(root, "app-state");
   process.env.WAIFU_HOME = join(root, "waifu-home");
   process.env.COMPANION_STATE_DIR = join(root, "companion-state");
   const terminals = [
@@ -431,7 +429,7 @@ if (process.argv[1].endsWith('/hc')) {
 }
 console.log(JSON.stringify(result));
 `;
-  for (const bin of ["hc", "herdr-app"]) writeFileSync(join(bins, bin), script, { mode: 0o700 });
+  writeFileSync(join(bins, "hc"), script, { mode: 0o700 });
   const oldPath = process.env.PATH;
   process.env.PATH = bins + ":" + oldPath;
   let job: any;

@@ -9,7 +9,7 @@ use std::rc::Rc;
 use std::time::Instant;
 
 impl ChatView {
-    /// A file reference clicked (the mod's `FileReferences`): `companion-examine` opens it as text, or
+    /// A file reference clicked: `companion-examine` opens it as text, or
     /// reveals it in Finder, after checking it belongs to this session; its answer shows as a notice.
     pub(super) fn examine(&mut self, label: &str, mode: &str, cx: &mut Context<Self>) {
         let Some(spawn) = self.term_info(cx).1 else {

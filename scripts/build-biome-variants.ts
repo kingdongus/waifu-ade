@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { decodePng, encodePng } from "../src/png.ts";
 export function buildBiomeVariants(check = false) {
-  const root = resolve(import.meta.dirname, "../mod/companion/biomes");
+  const root = resolve(import.meta.dirname, "../app/assets/biomes");
   let count = 0;
   for (const dir of readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory())) {
     for (const name of readdirSync(join(root, dir.name)).filter(

@@ -22,7 +22,7 @@ impl Main {
         }
     }
 
-    /// Opens or raises the member's chat (battlefield.js `openBattleChat`).
+    /// Opens or raises the member's chat.
     pub(crate) fn open_member(&mut self, member: Member, window: &mut Window, cx: &mut Context<Self>) {
         // A chat already in a tab is shown there: one chat per terminal, wherever it lives.
         if let Some(i) = self.tab_of(&member.terminal) {
@@ -53,7 +53,7 @@ impl Main {
         self.push_chat_window(member, view, window, cx);
     }
 
-    /// A chat as a new floating window at the next cascade step (the mod's five steps, then from the top again), focused.
+    /// A chat as a new floating window at the next cascade step, focused.
     pub(crate) fn push_chat_window(&mut self, member: Member, view: Entity<ChatView>, window: &mut Window, cx: &mut Context<Self>) {
         let n = (self.wins.iter().filter(|w| matches!(w.content, Content::Chat { .. })).count() % 5) as f64;
         let (vw, vh) = self.viewport;
@@ -82,7 +82,7 @@ impl Main {
         self.open_member(member, window, cx);
     }
 
-    /// The bottom bar's buttons open and close the panels (battlefield.js `togglePanel`).
+    /// The bottom bar's buttons open and close the panels.
     pub(crate) fn toggle_panel(&mut self, kind: PanelKind, cx: &mut Context<Self>) {
         if let Some(i) = self.wins.iter().position(|w| matches!(&w.content, Content::Panel(k) if *k == kind)) {
             self.wins.remove(i);
@@ -133,7 +133,7 @@ impl Main {
         cx.notify();
     }
 
-    /// quest-board.js `openQuest`: the quest in its own window, one per quest.
+    /// The quest in its own window, one per quest.
     pub(crate) fn open_quest(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
         let key = format!("quest-{id}");
         if self.wins.iter().any(|w| w.key == key) {
@@ -169,7 +169,7 @@ impl Main {
         cx.notify();
     }
 
-    /// The worktree editor's window (party.js draws it inside the Party HUD; here it floats like the rest).
+    /// The worktree editor's window.
     pub(crate) fn open_worktree_window(&mut self, cx: &mut Context<Self>) {
         if self.wins.iter().any(|w| matches!(w.content, Content::Worktree)) {
             self.raise("worktree");
@@ -305,7 +305,7 @@ impl Main {
                     } else if *kind == PanelKind::KeyItems {
                         img(self.repo.join("app/assets/ui/key_items/assets/ui/key_items.png")).size(px(32.)).into_any_element()
                     } else {
-                        img(self.repo.join("mod/companion/icons/menu").join(kind.icon())).size(px(28.)).into_any_element()
+                        img(self.repo.join("app/assets/icons/menu").join(kind.icon())).size(px(28.)).into_any_element()
                     }
                 }),
                 None,
@@ -317,7 +317,7 @@ impl Main {
                 (
                     hex(GOLD),
                     title,
-                    Some(img(self.repo.join("mod/companion/icons/menu").join(PanelKind::Quests.icon())).size(px(28.)).into_any_element()),
+                    Some(img(self.repo.join("app/assets/icons/menu").join(PanelKind::Quests.icon())).size(px(28.)).into_any_element()),
                     None,
                     Some(Body::Quest(id.clone())),
                     None,
@@ -328,7 +328,7 @@ impl Main {
                 (
                     hex(GOLD),
                     title,
-                    Some(img(self.repo.join("mod/companion/icons/menu").join(PanelKind::Party.icon())).size(px(28.)).into_any_element()),
+                    Some(img(self.repo.join("app/assets/icons/menu").join(PanelKind::Party.icon())).size(px(28.)).into_any_element()),
                     None,
                     Some(Body::Worktree),
                     None,

@@ -45,7 +45,7 @@ fn same(what: &str, ours: impl Serialize, theirs: &Value) {
     let (a, b) = (norm(serde_json::to_value(ours).unwrap()), norm(theirs.clone()));
     if a != b {
         panic!(
-            "{what}: differs from the mod.\n--- JS\n{}\n--- Rust\n{}",
+            "{what}: differs from the recorded result.\n--- recorded\n{}\n--- now\n{}",
             serde_json::to_string_pretty(&b).unwrap(),
             serde_json::to_string_pretty(&a).unwrap()
         );

@@ -140,7 +140,7 @@ pub(crate) enum WorktreeMode {
     Gone,
 }
 
-/// party.js `worktreeEditor`: a rename, or a delete under review, for one worktree by one of its local companions.
+/// A rename, or a delete under review, for one worktree by one of its local companions.
 #[derive(Clone)]
 pub(crate) struct WorktreeEdit {
     pub member: Member,
@@ -171,7 +171,7 @@ pub(crate) fn skip(_: &str) -> bool {
     false
 }
 
-/// A floating window over the Hub (the mod's `battleChats` and `battlePanels`).
+/// A floating window over the Hub.
 pub(crate) struct FloatingWin {
     pub key: String,
     pub content: Content,
@@ -229,7 +229,7 @@ pub(crate) struct Main {
     drag: Option<WinDrag>,
     z: u32,
     pub viewport: (f64, f64),
-    // Panel state (the mod keeps these on the owner view).
+    // Panel state.
     pub settings: AppSettings,
     pub board: Option<Board>,
     pub board_error: Option<String>,
@@ -572,7 +572,7 @@ impl Main {
         main
     }
 
-    /// The quest board, re-read every few seconds (the observer's pace in the mod) on a background thread:
+    /// The quest board, re-read every few seconds on a background thread:
     /// the file may be locked by a helper for seconds, and the UI must not wait for it.
     /// The board's preferences seed the folded sections once.
     pub(crate) fn refresh_board(&mut self, force: bool, cx: &mut Context<Self>) {
@@ -604,7 +604,7 @@ impl Main {
         .detach();
     }
 
-    /// The observer helper (`companion-observe`), at the mod's pace: every 5 s while anyone works, is blocked or a quest
+    /// The observer helper (`companion-observe`): every 5 s while anyone works, is blocked or a quest
     /// is starting or active, else every 20 s. Its answer carries what the board file alone cannot: each quest's attempt
     /// and whether its session is live, the workspaces' names and branches, the subagents and vitals.
     pub(crate) fn refresh_observe(&mut self, force: bool, cx: &mut Context<Self>) {

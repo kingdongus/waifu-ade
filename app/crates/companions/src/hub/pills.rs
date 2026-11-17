@@ -184,7 +184,7 @@ pub(super) fn worktree_pill(key: &PillKey, wire: &retained::Wire) -> Div {
     );
     match &key.source {
         Some(src) => {
-            // ✎ renames (the mod's double-click on the name), then + and ☢, as in the Party HUD.
+            // ✎ renames, then + and ☢, as in the Party HUD.
             let mut rename = src.clone();
             rename.name = key.name.clone();
             pill = pill.child(

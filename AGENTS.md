@@ -9,11 +9,11 @@ this file says how to work on it. `app/AGENTS.md` has the Rust side in detail.
 
 | Path | What it is |
 |---|---|
-| `app/` | The app: a Cargo workspace of five crates, its assets and vendored GPUI. Binary: `waifu-ade` |
+| `app/` | The app: a Cargo workspace of five crates and vendored GPUI. Binary: `waifu-ade` |
+| `app/assets/` | Everything the app draws and the data it ships with: portraits, walking frames, fonts, icons, island scenery by biome, effects, and the JSON catalogues that place them. `portraits/`, `walks/`, `roster.json` and `walk-bounds.json` are generated (`npm run sprites`, `npm run walks`) |
 | `src/` | The `waifu` CLI and the helpers the app calls (TypeScript, run by Node directly, no build step) |
 | `test/` | Tests of `src/` (`node --test`); herdr-core is replaced by a fake runner inside the tests |
 | `scripts/` | Asset builders and importers, and the native UI checks (`smoke-hearth.py`, `bench-rust-ui.py`) |
-| `mod/companion/` | Assets the app draws: portraits, walk sprites, fonts, icons and island scenery. The folder is named for the Herdr mod it once was (`mod/README.md`) |
 | `docs/` | Reference and design notes; `docs/README.md` says which are current |
 | `art/`, `native/` | Source art and its builders; a Swift clipboard helper |
 
@@ -84,4 +84,4 @@ change to anything drawn also needs a look at the result: see "Checking what is 
 | Settings | `app/crates/companion-state/src/settings.rs`; the Workshop in `menus.rs` |
 | Quests | `src/quest-runner.ts`, `src/quest-board.ts`; `app/crates/companions/src/journal.rs` |
 | Key Items and memories | `src/key-items.ts`, `src/memories.ts`; `app/crates/companion-state/src/key_items.rs`, `reviews.rs` |
-| The cast | `src/roster/`, `app/assets/roster.json`, `mod/companion/portraits/` |
+| The cast | `src/roster/` (the source), `art/`, and what is generated from them: `app/assets/roster.json`, `app/assets/portraits/`, `app/assets/walks/` |

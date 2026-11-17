@@ -1,4 +1,4 @@
-//! Turn labels (box.js `turnLabel`): "14:03" today, "Nov 6, 14:03" otherwise.
+//! Turn labels: "14:03" today, "Nov 6, 14:03" otherwise.
 //! Local time is passed as an offset east of UTC, so no time library is needed.
 
 const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

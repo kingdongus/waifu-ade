@@ -1,16 +1,15 @@
 //! Which face a companion shows, and the "Thinking…" row while a reply is due.
-//! Ports of box.js `portraitState` and main.js `replyIndicator`.
 
 use companion_state::Face;
 
-/// Inputs to the face (box.js `portraitState`).
+/// Inputs to the face.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct FaceInputs<'a> {
     /// The terminal's status word from the core (OSC 7501), if it reports one.
     pub word: Option<&'a str>,
     /// A separate error report (`term.report.state`).
     pub report: Option<&'a str>,
-    /// A host-level agent status, when the host has one (Herdr desktop does; the core's word stands in otherwise).
+    /// A host-level agent status, when there is one; herdr-core's word for the terminal stands in otherwise.
     pub agent: Option<&'a str>,
     /// The hook-written status file, for agents that don't report.
     pub file_status: Option<Face>,
@@ -63,7 +62,7 @@ pub fn face_word(f: Face) -> &'static str {
     }
 }
 
-/// A prompt the chat sent and is waiting on (main.js `waitingReply`).
+/// A prompt the chat sent and is waiting on.
 #[derive(Debug, Clone)]
 pub struct Waiting {
     pub sent_ms: u64,
@@ -90,7 +89,7 @@ pub struct ReplyInputs<'a> {
 }
 
 /// The temporary row under your prompt while a reply is due; `None` when none is.
-/// Updates `waiting` like the mod does (cleared by a new reply, marked active).
+/// Updates `waiting`: cleared by a new reply, marked active.
 pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_since: impl Fn(&Waiting) -> bool) -> Option<Indicator> {
     if waiting.as_ref().is_some_and(&new_reply_since) {
         *waiting = None;

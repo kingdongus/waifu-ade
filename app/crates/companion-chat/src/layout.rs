@@ -1,6 +1,6 @@
-//! Rich text → measured lines → chat rows with exact heights. A port of
-//! mod/companion/box.js (`wrapSpans`, `layoutBlocks`, `layoutTable`,
-//! `layoutRows`, `visibleRich`), checked against it by tests/goldens.rs.
+//! Rich text → measured lines → chat rows with exact heights: wrapping spans, laying out
+//! blocks and tables, building the rows, and how much of a reply is shown while it types.
+//! Pinned by tests/goldens.rs.
 //!
 //! Widths come from a `measure` function (pixels of a string in the box font),
 //! so the same code serves the real font and the tests' deterministic one.
@@ -75,7 +75,7 @@ impl Line {
 
 pub type Measure<'a> = &'a dyn Fn(&str) -> f64;
 
-/// Layout parameters (main.js `grid()`).
+/// Layout parameters.
 pub struct Grid<'a> {
     pub size: f64,
     pub small: f64,
@@ -544,7 +544,7 @@ pub fn visible_rich(lines: &[Line], n: usize) -> Vec<Line> {
     out
 }
 
-/// Per-tick typewriter step (main.js `typeOut`): at least `chars_per_second`, and
+/// Per-tick typewriter step: at least `chars_per_second`, and
 /// fast enough to finish in about `max_type_ms`.
 pub fn typewriter_step(total: usize, chars_per_second: f64, tick_ms: f64, max_type_ms: f64) -> usize {
     let per_tick = chars_per_second * tick_ms / 1000.0;

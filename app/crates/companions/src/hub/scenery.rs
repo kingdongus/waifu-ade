@@ -197,7 +197,7 @@ impl Render for Layer {
                         quads.extend(
                             images
                                 .ecology_quad(
-                                    &hub.repo.join("mod/companion"),
+                                    &hub.repo.join("app/assets"),
                                     family,
                                     accents.iter().find(|a| a.zone == d.zone).map(|a| a.material.clone()).unwrap_or_default(),
                                     weights,
@@ -246,7 +246,7 @@ impl Render for Layer {
                     quads.extend(
                         images
                             .idle_quad(
-                                &hub.repo.join("mod/companion").join(&d.asset),
+                                &hub.repo.join("app/assets").join(&d.asset),
                                 accents.iter().find(|a| a.zone == d.zone).map(|a| a.material.clone()).unwrap_or_default(),
                                 Pt {
                                     x: (d.placed.x + r - planted_r) * s,

@@ -301,7 +301,7 @@ mod tests {
             assert_eq!(p.sources.len(), 2);
             for prop in p.assets.values() {
                 count += 1;
-                let img = image::open(root.join("mod/companion").join(&prop.asset.file)).unwrap().into_rgba8();
+                let img = image::open(root.join("app/assets").join(&prop.asset.file)).unwrap().into_rgba8();
                 assert_eq!(img.dimensions(), (prop.asset.width as u32, prop.asset.height as u32));
                 assert!(img.rows().next_back().unwrap().any(|p| p[3] > 0));
                 assert!(img.pixels().all(|p| p[3] == 0 || p[3] == 255));
@@ -309,7 +309,7 @@ mod tests {
             }
             for family in &p.families {
                 let frames: Vec<_> =
-                    family.frames.iter().map(|a| image::open(root.join("mod/companion").join(&a.file)).unwrap().into_rgba8()).collect();
+                    family.frames.iter().map(|a| image::open(root.join("app/assets").join(&a.file)).unwrap().into_rgba8()).collect();
                 let refs: Vec<_> = frames.iter().collect();
                 for (i, frame) in frames.iter().enumerate() {
                     let mut w = [0; 4];
@@ -323,7 +323,7 @@ mod tests {
                 }
             }
             for source in &p.sources {
-                let base = image::open(root.join("mod/companion").join(&source.albedo)).unwrap().into_rgba8();
+                let base = image::open(root.join("app/assets").join(&source.albedo)).unwrap().into_rgba8();
                 let mask = image::open(root.join("app/assets/ecosystem").join(id).join(&source.emission_mask)).unwrap().into_rgba8();
                 assert_eq!(base.dimensions(), mask.dimensions());
                 assert!(base.pixels().zip(mask.pixels()).all(|(b, m)| m[0] == 0 || b[3] > 0));
@@ -348,7 +348,7 @@ mod tests {
             }
             for p in revised.assets.values() {
                 count += 1;
-                let image = image::open(root.join("mod/companion").join(&p.asset.file)).unwrap().into_rgba8();
+                let image = image::open(root.join("app/assets").join(&p.asset.file)).unwrap().into_rgba8();
                 assert_eq!(image.dimensions(), (p.asset.width as u32, p.asset.height as u32));
                 assert_eq!(p.asset.anchor[1], p.asset.height - 1.);
                 assert!(image.pixels().all(|p| p[3] == 0 || p[3] == 255));
@@ -358,7 +358,7 @@ mod tests {
             }
             for family in &revised.families {
                 let frames: Vec<_> =
-                    family.frames.iter().map(|a| image::open(root.join("mod/companion").join(&a.file)).unwrap().into_rgba8()).collect();
+                    family.frames.iter().map(|a| image::open(root.join("app/assets").join(&a.file)).unwrap().into_rgba8()).collect();
                 let refs: Vec<_> = frames.iter().collect();
                 for (i, frame) in frames.iter().enumerate() {
                     let mut weights = [0; 4];
@@ -377,7 +377,7 @@ mod tests {
                 for i in 0..2 {
                     assert_eq!(source.light_origin_px[i] - source.anchor[i], old.light_origin_px[i] - old.anchor[i]);
                 }
-                let base = image::open(root.join("mod/companion").join(&source.albedo)).unwrap().into_rgba8();
+                let base = image::open(root.join("app/assets").join(&source.albedo)).unwrap().into_rgba8();
                 let mask = image::open(root.join("app/assets/ecosystem").join(biome).join(&source.emission_mask)).unwrap().into_rgba8();
                 assert_eq!(base.dimensions(), mask.dimensions());
                 let lit = mask.pixels().filter(|p| p[0] > 0).count();

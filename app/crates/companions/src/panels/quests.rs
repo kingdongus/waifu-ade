@@ -156,7 +156,7 @@ impl Main {
         self.snapshot.as_ref().and_then(|s| s.workspaces.as_ref()).and_then(|rows| rows.iter().find(|r| r.worktree == worktree))
     }
 
-    /// quest-board.js `questEstimates`: the two estimate icons with their values.
+    /// The two estimate icons with their values.
     pub(super) fn estimates(&self, q: &ObservedQuest, detail: bool) -> Div {
         let one =
             |kind: &str, e: Option<&Estimate>| {
@@ -176,7 +176,7 @@ impl Main {
                     .flex()
                     .gap(px(5.))
                     .items_center()
-                    .child(img(self.repo.join(format!("mod/companion/icons/quest-{kind}-{value}.png"))).w(px(iw)).h(px(ih)))
+                    .child(img(self.repo.join(format!("app/assets/icons/quest-{kind}-{value}.png"))).w(px(iw)).h(px(ih)))
                     .child(div().flex().flex_col().gap(px(2.)).child(div().text_size(px(ts)).text_color(hex(0xc6c6da)).child(label)).child(
                         div().text_size(px(vs)).text_color(hex(color)).child(level.map_or("Unknown".to_string(), |n| format!("{n}/5"))),
                     ))
@@ -215,7 +215,7 @@ impl Main {
         self.journal.clone().cached(gpui::StyleRefinement::default().size_full()).into_any_element()
     }
 
-    /// quest-board.js `questDetail`: the quest in full. The details scroll; the actions stay in a footer
+    /// The quest in full. The details scroll; the actions stay in a footer
     /// that is always in view: Dismiss on the left, away from the rest; Assign to and the primary action
     /// (Accept or Restart) on the right; Go to companion beside it while the session is live.
     pub(crate) fn quest_detail(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {

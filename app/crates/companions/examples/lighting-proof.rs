@@ -67,7 +67,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(delta(&full, &ambient, world([-66., -279., -54., -259.])).1, 0., "portal interior was illuminated");
     // Check opaque character pixels as well as regions: brighter surrounding
     // grass cannot disguise an accidentally unlit actor sprite.
-    let sprite = image::open(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../mod/companion/walks/mina/down-0.png"))?.into_rgba8();
+    let sprite = image::open(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../app/assets/walks/mina/down-0.png"))?.into_rgba8();
     let character_delta = |a: &RgbaImage, b: &RgbaImage| {
         let (mut sum, mut count) = (0., 0.);
         for (x, y, p) in sprite.enumerate_pixels().filter(|(_, _, p)| p[3] > 240) {

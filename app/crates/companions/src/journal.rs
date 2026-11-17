@@ -255,7 +255,7 @@ impl JournalView {
                     .flex()
                     .items_center()
                     .gap(px(5.))
-                    .child(gpui::img(self.repo.join(format!("mod/companion/icons/quest-{kind}-{level}.png"))).w(px(24.)).h(px(30.)))
+                    .child(gpui::img(self.repo.join(format!("app/assets/icons/quest-{kind}-{level}.png"))).w(px(24.)).h(px(30.)))
                     .child(
                         div()
                             .text_size(px(13.))

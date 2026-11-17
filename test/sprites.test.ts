@@ -33,7 +33,7 @@ const upscale = (src: Image, k: number) =>
       ] as any,
   );
 
-test("mod/companion/portraits and app/assets/roster.json are built from the current roster and art", () => {
+test("app/assets/portraits and app/assets/roster.json are built from the current roster and art", () => {
   assert.deepEqual(writeBuild(build(), true), [], "run npm run sprites");
 });
 

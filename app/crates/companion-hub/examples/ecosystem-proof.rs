@@ -6,7 +6,7 @@ use std::path::PathBuf;
 fn main() {
     let out = PathBuf::from(std::env::args().nth(1).unwrap_or_else(|| "/tmp/ecosystem-final".into()));
     std::fs::create_dir_all(out.join("chains")).unwrap();
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../mod/companion");
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../app/assets");
     let captures = std::env::args().nth(2).map(PathBuf::from);
     if let Some(captures) = captures {
         for size in ["small", "medium", "large"] {

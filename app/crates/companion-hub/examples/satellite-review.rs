@@ -61,7 +61,7 @@ fn tile(
     );
     if art {
         for dec in &plan.decorations {
-            let path = root.join("../mod/companion").join(&dec.asset);
+            let path = root.join("../app/assets").join(&dec.asset);
             let image = image::open(&path).unwrap().into_rgba8();
             let sprite = resize(
                 &image,

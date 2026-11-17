@@ -1,5 +1,5 @@
 //! The write path, through the helpers `waifu install` puts in the app home
-//! (`<app home>/helpers/companion-*`): the same programs the mod runs. Spawning,
+//! (`<app home>/helpers/companion-*`). Spawning,
 //! dismissing, quest actions and worktree administration stay in the TS CLI for
 //! now; this client only drives them and shows their answers.
 

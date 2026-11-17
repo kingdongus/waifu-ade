@@ -225,7 +225,7 @@ impl HubView {
         if self.weather.cache.get(&t.project).is_none_or(|c| c.key != key) {
             let mut masks = vec![];
             for (d, planted_r, _) in plants {
-                let path = self.repo.join("mod/companion").join(&d.asset);
+                let path = self.repo.join("app/assets").join(&d.asset);
                 // Shared source cache, with the same anchors/mirroring as scenery.
                 let k = path.to_string_lossy().to_string();
                 if !self.weather.assets.contains_key(&k)

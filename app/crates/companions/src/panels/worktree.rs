@@ -251,7 +251,7 @@ impl Main {
         Some(line.into_any_element())
     }
 
-    /// party.js `editWorktree`: opens the editor window for a worktree, by one of its local companions.
+    /// Opens the editor window for a worktree, by one of its local companions.
     pub(crate) fn edit_worktree(&mut self, member: &Member, mode: WorktreeMode, cx: &mut Context<Self>) {
         if self.worktree_edit.as_ref().is_some_and(|e| e.busy) || member.terminal.contains('/') {
             return;
@@ -300,7 +300,7 @@ impl Main {
         Some(vec![cmd.to_string(), e.member.terminal.clone(), e.member.spawn.clone()])
     }
 
-    /// party.js `saveWorktreeName`: the helper turns spaces into dashes and writes the name file.
+    /// The helper turns spaces into dashes and writes the name file.
     pub(crate) fn save_worktree_name(&mut self, cx: &mut Context<Self>) {
         let Some(mut args) = self.worktree_args("rename") else { return };
         if self.worktree_edit.as_ref().is_some_and(|e| e.busy) {
@@ -362,7 +362,7 @@ impl Main {
         );
     }
 
-    /// party.js `deleteWorktree`: start the removal job, then follow its status until done or failed.
+    /// Start the removal job, then follow its status until done or failed.
     pub(crate) fn delete_worktree(&mut self, cx: &mut Context<Self>) {
         let Some(edit) = self.worktree_edit.clone() else { return };
         let Some(plan) = edit.preview.clone() else { return };

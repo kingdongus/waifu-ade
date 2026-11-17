@@ -267,7 +267,7 @@ mod tests {
         let c = catalogue();
         assert_eq!(c.version, 1);
         assert_eq!(c.biomes.len(), 14);
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../mod/companion");
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../app/assets");
         let mut count = 0;
         for family in c.biomes.values().flat_map(|p| &p.families) {
             let frames: Vec<_> = family

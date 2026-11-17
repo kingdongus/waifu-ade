@@ -55,7 +55,7 @@ pub fn meters(repo: &Path, record: Option<&Vitals>, compact: bool, key: &str) ->
     for i in 0..count {
         let quarter =
             health.map_or("unknown".into(), |h| (((h / 100. * count as f64 - i as f64) * 4.).round().clamp(0., 4.) as u8).to_string());
-        icons = icons.child(img(repo.join(format!("mod/companion/icons/heart-{quarter}.png"))).size(px(side)));
+        icons = icons.child(img(repo.join(format!("app/assets/icons/heart-{quarter}.png"))).size(px(side)));
     }
     hearts = hearts.child(icons);
     let magic = div()

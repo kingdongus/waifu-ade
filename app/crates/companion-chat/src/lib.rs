@@ -2,10 +2,8 @@
 //! faces and the reply row (`portrait`), text effects (`fx`), turn labels
 //! (`time`), slash commands, file references and the roster (`extras`).
 //!
-//! It began as a port of the Herdr mod and no longer has to match it
-//! (docs/RUST-ARCHITECTURE.md, section 6). `tests/goldens.rs` checks it against
-//! app/fixtures/chat, recorded from the mod's JavaScript at the time of the port and
-//! kept as regression fixtures: an intended change updates the fixture.
+//! `tests/goldens.rs` checks it against the recorded results in app/fixtures/chat. They are
+//! regression fixtures with no generator: an intended change updates the fixture.
 
 pub mod extras;
 pub mod fx;
@@ -16,7 +14,7 @@ pub mod text;
 pub mod time;
 pub mod viewport;
 
-/// Chat defaults (main.js `DEFAULTS`).
+/// Chat defaults.
 pub mod defaults {
     pub const CHARS_PER_SECOND: f64 = 45.0;
     pub const LINE_HEIGHT: f64 = 1.45;
@@ -31,7 +29,7 @@ pub mod defaults {
     pub const GAP: f64 = 8.0;
 }
 
-/// The dialogue palette (box.js `COLORS`).
+/// The dialogue palette.
 pub mod colors {
     pub const FILL: u32 = 0x141428;
     pub const LIGHT: u32 = 0xe9e6f5;

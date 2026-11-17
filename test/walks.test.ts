@@ -13,8 +13,8 @@ test("all active walking sets are reproducible and preserve transparent sprite s
     for (const dir of ["down", "left", "right", "up"])
       for (let f = 0; f < 4; f++) {
         const path = `walks/${c.id}/${dir}-${f}`,
-          normal = decodePng(readFileSync(join(root, "mod/companion", path + ".png"))),
-          hover = decodePng(readFileSync(join(root, "mod/companion", path + "-hover.png")));
+          normal = decodePng(readFileSync(join(root, "app/assets", path + ".png"))),
+          hover = decodePng(readFileSync(join(root, "app/assets", path + "-hover.png")));
         const size = walkCanvasSize(JSON.parse(readFileSync(join(root, "art/walks", c.id, "manifest.json"), "utf8")));
         assert.equal(normal.width, size);
         assert.equal(normal.height, size);

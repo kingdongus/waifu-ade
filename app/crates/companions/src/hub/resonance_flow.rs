@@ -223,7 +223,7 @@ impl HubView {
                     if alpha < 0.2 {
                         continue;
                     }
-                    if let Some(image) = self.flow.image(self.repo.join("mod/companion").join(&d.asset)) {
+                    if let Some(image) = self.flow.image(self.repo.join("app/assets").join(&d.asset)) {
                         let scale = d.placed.w / image.width() as f64;
                         scenery.push((
                             t.project.clone(),

@@ -1,4 +1,4 @@
-//! Typed access to Herdr Companions' state directory, the contract between the
+//! Typed access to the state directory, the contract between the
 //! TypeScript CLI/hooks (writers) and any client (readers).
 //!
 //! The formats are owned by `src/store.ts`, `src/ask.ts`, `src/quest-board.ts`

@@ -56,7 +56,7 @@ for (const c of ROSTER) {
         ["", data],
         ["-hover", highlighted],
       ] as const) {
-        const out = join(root, "mod/companion/walks", c.id, `${direction}-${frame}${suffix}.png`),
+        const out = join(root, "app/assets/walks", c.id, `${direction}-${frame}${suffix}.png`),
           bytes = encodePng({ width: size, height: size, data: pixels });
         if (!existsSync(out) || !readFileSync(out).equals(bytes)) {
           if (check) {

@@ -294,9 +294,9 @@ pub(crate) fn theme(cx: &mut App) {
     });
 }
 
-/// The characters' box fonts (mod/companion/fonts), so the boxes look like the mod's.
+/// The characters' box fonts (app/assets/fonts).
 pub(crate) fn load_fonts(cx: &mut App) {
-    let dir = ui::repo().join("mod/companion/fonts");
+    let dir = ui::repo().join("app/assets/fonts");
     let fonts: Vec<Cow<'static, [u8]>> = std::fs::read_dir(&dir)
         .into_iter()
         .flatten()

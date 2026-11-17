@@ -35,7 +35,7 @@ pub(super) struct Spires {
 }
 /// Scenery in island-local coordinates, with an unprojected ground depth.
 pub(super) struct Occluder<'a> {
-    /// The scenery's image, under the mod's folder: read only if a particle is behind it.
+    /// The scenery's image, under `app/assets`: read only if a particle is behind it.
     pub asset: &'a str,
     pub at: Pt,
     pub width: f64,

@@ -31,7 +31,7 @@ rows.forEach((row, y) =>
     data.set([parseInt(color.slice(0, 2), 16), parseInt(color.slice(2, 4), 16), parseInt(color.slice(4, 6), 16), c === "s" ? 100 : 255], i);
   }),
 );
-const output = join(import.meta.dirname, "../mod/companion/icons/mail.png"),
+const output = join(import.meta.dirname, "../app/assets/icons/mail.png"),
   png = encodePng({ width: 16, height: 16, data });
 if (process.argv.includes("--check")) {
   if (!readFileSync(output).equals(png)) throw Error("Regenerate the mail icon: node scripts/build-mail-icon.ts");

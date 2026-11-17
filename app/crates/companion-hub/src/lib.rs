@@ -1,12 +1,10 @@
 //! The Hub's world: layout and camera (`world`), generated islands and ground (`islands`),
 //! the backdrop, walking and lineage links (`scene`), letter flights (`mail`).
 //!
-//! It began as a port of the Herdr mod and no longer has to match it
-//! (docs/RUST-ARCHITECTURE.md, section 6). `tests/goldens.rs` checks it against
-//! app/fixtures/hub, recorded from the mod's JavaScript at the time of the port and
-//! kept as regression fixtures: an intended change updates the fixture.
+//! `tests/goldens.rs` checks it against the recorded results in app/fixtures/hub. They are
+//! regression fixtures with no generator: an intended change updates the fixture.
 
-// The ported generators keep the JS `Math.min(a, Math.max(b, x))` shape they were written in.
+// The generators keep the `min(a, max(b, x))` shape their recorded results were made with.
 #![allow(clippy::manual_clamp, clippy::should_implement_trait)]
 
 pub mod ambient;

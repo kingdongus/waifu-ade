@@ -1,5 +1,4 @@
-//! The app's own settings (what the mod keeps in Herdr's shared state):
-//! `<waifu home>/app-settings.json`.
+//! The app's own settings: `<waifu home>/app-settings.json`.
 
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -35,7 +34,7 @@ pub struct AppSettings {
     pub combat_visuals: bool,
     /// Automatically approve new agent memory proposals; existing proposals remain pending.
     pub auto_verify_memories: bool,
-    /// Distant scenery still, letters at their endpoints (the mod's `companion.interstice.reduced-motion`).
+    /// Distant scenery still, letters at their endpoints.
     pub reduced_motion: bool,
     /// Glowing motes falling from the islands (and later particle effects). Off by default, and off while
     /// motion is reduced.
@@ -48,7 +47,7 @@ pub struct AppSettings {
     pub menu_collapsed: bool,
     /// Cosmetic world lighting, independent of all harness/session state.
     pub lighting: LightingSettings,
-    /// A chosen biome per project path (the mod's `companion.biomes`); absent: the project's hashed default.
+    /// A chosen biome per project path; absent: the project's hashed default.
     pub biomes: BTreeMap<String, String>,
     /// Companion sessions (`terminal:spawn`) in Ubermode: while one is on the field, the Mac stays awake.
     pub uber: BTreeSet<String>,

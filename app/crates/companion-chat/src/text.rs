@@ -1,7 +1,6 @@
 //! How a prompt is shown: transport envelopes removed, pasted-content wrappers
-//! unwrapped, attached images split off. Ports of src/rich.ts `cleanUserText`,
-//! `relayMessage`, `imagePrompt`, `splitImagePrompt`, and box.js `parseItems`'s
-//! treatment of `you` items.
+//! unwrapped, attached images split off. The same rules as src/rich.ts `cleanUserText`,
+//! `relayMessage`, `imagePrompt` and `splitImagePrompt`, which write what this reads.
 
 use companion_state::{ImageAttachment, Item, ItemKind, Part, Sender};
 use fancy_regex::{Captures, Regex};
@@ -156,7 +155,7 @@ pub fn split_image_prompt(raw: &str) -> SplitPrompt {
     SplitPrompt { text: raw[..at].to_string(), attachments: Some(attachments) }
 }
 
-/// A prompt as the chat shows it (box.js `parseItems` for `you` items): the
+/// A prompt as the chat shows it: the
 /// envelope's sender attached, the visible text in `raw`/`text`/`parts`.
 pub fn display_item(mut it: Item) -> Item {
     if it.kind != ItemKind::You {

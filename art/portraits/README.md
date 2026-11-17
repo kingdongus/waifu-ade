@@ -16,7 +16,7 @@ art/portraits/<character>/
 
 Bring them in with `waifu art import <dir>` (it checks and copies them
 here, then rebuilds), or copy them here by hand and run `npm run sprites`.
-Then `waifu install` updates the Herdr mod. A character without a folder
+Restart the app to see them. A character without a folder
 here uses the procedural faces from `art/portrait.ts`.
 
 What works best:

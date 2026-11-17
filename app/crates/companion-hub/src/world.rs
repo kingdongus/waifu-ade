@@ -1,6 +1,5 @@
 //! Companions → projects and worktrees → a packed world of islands and camps.
-//! A port of battlefield.js `groupBattlefields`, `battlefieldLayout`,
-//! `worktreeLabel`, `stateLabel`, `clampWindow`, and camera.js.
+//! Also the labels of worktrees and states, keeping a floating window in view, and the camera.
 
 use crate::js::{cos, hypot, max_of, min_of, sin};
 use regex::Regex;
@@ -8,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
 use std::sync::LazyLock;
 
-/// A companion on the field (party.js `partyMembers`, the fields the Hub uses).
+/// A companion on the field.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Member {
     pub terminal: String,
@@ -33,12 +32,12 @@ pub struct Member {
 }
 
 impl Member {
-    /// battlefield.js `sessionKey`.
+    /// The session's key: its terminal and spawn.
     pub fn key(&self) -> String {
         format!("{}:{}", self.terminal, self.spawn)
     }
 
-    /// party.js / battlefield.js `source`: a local companion on Claude or Codex can launch another here.
+    /// A local companion on Claude or Codex can launch another here.
     pub fn can_launch(&self) -> bool {
         !self.terminal.contains('/') && matches!(self.agent.as_str(), "claude" | "codex" | "opencode")
     }
@@ -99,7 +98,7 @@ pub fn locale_compare(a: &str, b: &str) -> Ordering {
     })
 }
 
-/// Members → projects → camps (worktrees), sorted like the mod.
+/// Members → projects → camps (worktrees), each sorted by path.
 pub fn group(members: &[Member]) -> Vec<Group> {
     let mut sorted = members.to_vec();
     sorted.sort_by(|a, b| {
@@ -137,19 +136,19 @@ struct Circle {
 }
 
 /// Deterministic circle packing: status updates and walking never move terrain.
-/// battlefield.js `campShape`: a clearing's own size, gap to its neighbours and packing angle, from its path, so
+/// A clearing's own size, gap to its neighbours and packing angle, from its path, so
 /// the field looks grown rather than gridded and a worktree keeps its shape.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct CampShape {
     pub r: f64,
     pub gap: f64,
     pub phase: f64,
-    /// Seeds each spot's share of the packing score (battlefield.js `spotNoise`), up to `jitter`.
+    /// Seeds each spot's share of the packing score, up to `jitter`.
     pub seed: u32,
     pub jitter: f64,
 }
 
-/// battlefield.js `spotNoise`: a spot's seeded share of the packing score, 0–`jitter` px.
+/// A spot's seeded share of the packing score, 0–`jitter` px.
 fn spot_noise(seed: u32, k: usize, jitter: f64) -> f64 {
     jitter * ((seed ^ k as u32).wrapping_mul(2654435761)) as f64 / 4294967296.0
 }
@@ -166,7 +165,7 @@ pub fn camp_shape(path: &str, members: usize) -> CampShape {
     }
 }
 
-/// battlefield.js `islandShape`: an island's place in the archipelago, like a clearing's in its island:
+/// An island's place in the archipelago, like a clearing's in its island:
 /// its own gap (64–128), a turn of the directions tried, and a seeded bonus per spot of up to a third of
 /// its footprint.
 pub fn island_shape(project: &str, footprint: f64) -> CampShape {
@@ -175,7 +174,7 @@ pub fn island_shape(project: &str, footprint: f64) -> CampShape {
     CampShape { r: footprint, gap: 64.0 + 64.0 * f(1), phase: f(2) * std::f64::consts::PI * 2.0, seed, jitter: footprint / 3.0 }
 }
 
-/// battlefield.js `scatterIslands`: islands grown as an archipelago, not packed in rows. Each takes the
+/// Islands grown as an archipelago, not packed in rows. Each takes the
 /// free spot (touching one already placed, at its gap) nearest the middle of those placed, distances
 /// across counting `1 / aspect` of distances down, so the cluster takes the view's proportions; plus its
 /// seeded bonus. Centres are relative to the first island.
@@ -289,12 +288,12 @@ pub struct Layout {
     pub projects: Vec<Terrain>,
 }
 
-/// islands.js `islandDepth`.
+/// How deep an island's rock reaches below its rim, by its radius.
 pub fn island_depth(radius: f64) -> f64 {
     f64::min(115.0, 48.0 + radius * 0.15)
 }
 
-/// battlefield.js `battlefieldLayout`.
+/// The whole world laid out: each project an island sized for its camps, the islands scattered as an archipelago.
 pub fn layout(groups: &[Group], viewport_width: f64, viewport_height: f64) -> Layout {
     let projects: Vec<Terrain> = groups
         .iter()
@@ -355,7 +354,7 @@ pub fn layout(groups: &[Group], viewport_width: f64, viewport_height: f64) -> La
 /// the new bounding box when worktrees grow: terrain grows around the origin.
 /// A solo clearing starts at 128px across, and each extra companion earns more
 /// floor area. Together with a compact rim, a solo island is about half as wide
-/// as the Hearth. The legacy mod's layout above retains its original sizing.
+/// as the Hearth. `layout` above keeps its own sizing.
 pub fn reserve_origins(layout: Layout, sanctuary: f64) -> Layout {
     reserve_origins_with_bounds(layout, sanctuary, &crate::scene::WalkBounds::new())
 }
@@ -436,7 +435,7 @@ pub fn clamp_window(w: WindowBox, width: f64, height: f64, shown_h: Option<f64>)
     }
 }
 
-// ---- camera (camera.js): screen = world·zoom − offset ----
+// ---- camera: screen = world·zoom − offset ----
 
 pub const MIN_ZOOM: f64 = 0.18;
 pub const MAX_ZOOM: f64 = 2.0;

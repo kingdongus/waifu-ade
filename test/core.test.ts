@@ -40,7 +40,6 @@ import { DELIVERY_GRACE_MS, askRecordFor, pendingQuestions, questionState, syncC
 beforeEach(() => {
   process.env.HOME = mkdtempSync(join(tmpdir(), "companion-user-"));
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-state-"));
-  process.env.HERDR_APP_HOME = mkdtempSync(join(tmpdir(), "companion-app-"));
   process.env.WAIFU_HOME = mkdtempSync(join(tmpdir(), "companion-app-waifu-"));
   // Spawn is routed through fake Herdr, but its executable preflight still runs.
   // A clean CI machine must not need real agent installations or credentials.
@@ -1123,7 +1122,6 @@ test("dismiss failure and terminal reuse preserve session state", () => {
   const target = { address: "t7", state: "live", labels: { "companion.character": "mina", "companion.spawn": "s1" } };
   const h: any = {
     terminal: () => target,
-    paneOf: () => null,
     stop: () => {
       throw new Error("Stop failed");
     },
@@ -1635,7 +1633,8 @@ test("paths: Waifu's folder is in ~/.config, and the state folder moves out of i
     mkdirSync(join(h, ".local/state/herdr-companion/messages"), { recursive: true });
     writeFileSync(join(h, ".local/state/herdr-companion/messages/t1.jsonl"), "x\n");
     assert.equal(waifuHome(), join(h, ".config/waifu"));
-    assert.ok(!existsSync(join(h, ".config/waifu")), "asking where it is makes nothing");
+    assert.equal(statSync(join(h, ".config/waifu")).mode & 0o777, 0o700, "made private by whoever asks first");
+    assert.ok(!existsSync(join(h, ".config/waifu/seen.json")), "nothing is taken from Herdr's folder");
     assert.ok(existsSync(join(h, ".config/herdr-app/companion/seen.json")), "Herdr's folder is not touched");
     assert.equal(stateDir(), join(h, ".local/state/waifu"));
     assert.equal(readFileSync(join(h, ".local/state/waifu/messages/t1.jsonl"), "utf8"), "x\n");

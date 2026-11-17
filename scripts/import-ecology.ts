@@ -16,14 +16,14 @@ for (const biome of biomes) {
       png = decodePng(bytes);
     if (png.width !== a.size_px[0] || png.height !== a.size_px[1]) throw Error("Canvas mismatch " + a.id);
     const path = `ecology/${biome.id}/${a.id}.png`;
-    mkdirSync(join("mod/companion/ecology", biome.id), { recursive: true });
-    copyFileSync(join(folder, a.path), join("mod/companion", path));
+    mkdirSync(join("app/assets/ecology", biome.id), { recursive: true });
+    copyFileSync(join(folder, a.path), join("app/assets", path));
     if (a.id === "root_moss_patch") {
       const data = new Uint8Array(png.data.length);
       for (let y = 0; y < png.height; y++)
         for (let x = 0; x < png.width; x++)
           data.set(png.data.subarray((y * png.width + x) * 4, (y * png.width + x) * 4 + 4), (y * png.width + png.width - 1 - x) * 4);
-      writeFileSync(join("mod/companion", path.replace(".png", "-mirror.png")), encodePng({ ...png, data }));
+      writeFileSync(join("app/assets", path.replace(".png", "-mirror.png")), encodePng({ ...png, data }));
     }
     let l = png.width,
       t = png.height,

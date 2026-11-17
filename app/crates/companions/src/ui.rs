@@ -42,7 +42,7 @@ pub fn harness_badge(agent: &str) -> Option<Div> {
     )
 }
 
-/// The frame's colours (box.js `pixelFrame`).
+/// The frame's colours.
 #[derive(Clone, Copy)]
 pub struct Frame {
     pub fill: Rgba,
@@ -69,9 +69,9 @@ pub fn pixel_frame(inner: impl IntoElement, f: Frame) -> Div {
         .child(notch().bottom_0().right_0())
 }
 
-/// Where the mod's assets live (portraits, walks, icons, fonts, `app/assets`): `COMPANION_REPO`,
-/// else the app bundle's `Contents/Resources` (scripts/bundle-app.sh lays the checkout's asset
-/// folders out there), else the checkout this binary was built from.
+/// The folder that holds `app/assets`: `COMPANION_REPO`, else the app bundle's
+/// `Contents/Resources` (scripts/bundle-app.sh copies the assets there), else the checkout this
+/// binary was built from.
 pub fn repo() -> PathBuf {
     if let Ok(p) = std::env::var("COMPANION_REPO") {
         return PathBuf::from(p);
@@ -87,7 +87,7 @@ pub fn repo() -> PathBuf {
 
 pub fn portrait_path(repo: &Path, character: &str, state: &str, small: bool) -> PathBuf {
     let file = if small { format!("{state}.sm.png") } else { format!("{state}.png") };
-    repo.join("mod/companion/portraits").join(character).join(file)
+    repo.join("app/assets/portraits").join(character).join(file)
 }
 
 /// One portrait image filling a square of `side` px.

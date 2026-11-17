@@ -1,4 +1,4 @@
-//! Slash-command completion (mod/companion/slash-commands.js), file references
+//! Slash-command completion, file references
 //! (src/file-refs.ts), the activity line, and the character roster.
 
 use fancy_regex::Regex;
@@ -237,7 +237,7 @@ pub fn file_references(raw: &str) -> Vec<FileRef> {
     refs
 }
 
-// ---- activity line (main.js `activitySummary`) ----
+// ---- activity line ----
 
 pub fn activity_summary(activity: &[companion_state::ToolActivity]) -> String {
     let mut counts: Vec<(&str, usize)> = vec![];
@@ -253,7 +253,7 @@ pub fn activity_summary(activity: &[companion_state::ToolActivity]) -> String {
     format!("{}{failed} · double-click reply for tools ▸", tools.join(" · "))
 }
 
-// ---- roster (app/assets/roster.json, generated from mod/companion/sprites.js) ----
+// ---- roster (app/assets/roster.json, written by `npm run sprites`) ----
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -304,7 +304,7 @@ impl Roster {
     }
 }
 
-/// A character's box font and size (main.js `font()`).
+/// A character's box font and size.
 pub fn box_font(ch: Option<&Character>, text_scale: f64) -> (String, f64, bool) {
     let family = ch.and_then(|c| c.font.clone()).unwrap_or_else(|| "PxPlus IBM VGA 8x16".into());
     let mut size = ch.and_then(|c| c.font_size).unwrap_or(16.0) * text_scale;

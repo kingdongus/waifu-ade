@@ -14,7 +14,7 @@ pub struct BroadcastReport {
     pub results: Vec<(String, String, bool, String)>, // terminal, character, ok, note
 }
 
-/// battlefield.js `broadcastReceivers`: top-level companions, those nobody on the field spawned, unless `everyone`.
+/// Top-level companions, those nobody on the field spawned, unless `everyone`.
 pub fn broadcast_receivers(members: &[Member], everyone: bool) -> Vec<Member> {
     if everyone {
         return members.to_vec();
@@ -386,7 +386,7 @@ impl Main {
         .detach();
     }
 
-    /// party.js `addCompanion`: a random companion in the worktree of this companion.
+    /// A random companion in the worktree of this companion.
     pub(crate) fn add_companion(&mut self, worktree: &str, terminal: &str, cx: &mut Context<Self>) {
         let key = format!("add:{worktree}");
         let k = key.clone();
@@ -408,7 +408,7 @@ impl Main {
         );
     }
 
-    /// party.js `addProjectWorktree`: a new worktree off the main checkout with a random companion.
+    /// A new worktree off the main checkout with a random companion.
     pub(crate) fn project_add(&mut self, project: &str, terminal: &str, spawn: &str, cx: &mut Context<Self>) {
         let key = format!("project-add:{project}");
         let (k, pkey) = (key.clone(), format!("project:{project}"));
@@ -446,7 +446,7 @@ impl Main {
         cx.notify();
     }
 
-    /// party.js `dismissCompanion`: stop one companion, keep its worktree, archive its chat.
+    /// Stop one companion, keep its worktree, archive its chat.
     pub(crate) fn dismiss(&mut self, member: &Member, cx: &mut Context<Self>) {
         if member.terminal.contains('/') {
             return;

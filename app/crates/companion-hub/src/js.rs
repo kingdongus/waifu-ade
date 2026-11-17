@@ -65,7 +65,8 @@ pub fn hash_seed(text: &str) -> u32 {
     seed
 }
 
-/// The mod's linear congruential generator: `seed = (imul(seed,1664525)+1013904223)>>>0`.
+/// A linear congruential generator in 32-bit arithmetic: `seed = seed·1664525 + 1013904223`. The islands'
+/// recorded shapes depend on its exact sequence.
 #[derive(Debug, Clone)]
 pub struct Rng(u32);
 
@@ -73,7 +74,7 @@ impl Rng {
     pub fn new(seed: u32) -> Rng {
         Rng(seed)
     }
-    /// ground.js / interstice.js `random(text)`.
+    /// A generator seeded by a text, such as a project's path.
     pub fn from_text(text: &str) -> Rng {
         Rng(hash_seed(text))
     }

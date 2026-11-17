@@ -1,4 +1,4 @@
-//! Letter flights for companion-to-companion deliveries (mod/companion/mail.js):
+//! Letter flights for companion-to-companion deliveries:
 //! the relay feed's fresh events become short flights from sender to receiver,
 //! with a glow at each end. Pure: the view supplies anchors and the clock.
 
@@ -23,7 +23,7 @@ pub struct Party {
 }
 
 impl Party {
-    /// mail.js `session`.
+    /// The session's key: its terminal and spawn.
     pub fn key(&self) -> String {
         format!("{}:{}", self.terminal, self.spawn)
     }
@@ -92,7 +92,7 @@ fn party(v: &Value) -> Option<Party> {
     })
 }
 
-/// mail.js `receiveMail`: fresh, unseen events between two live, matching companions become pending.
+/// Fresh, unseen events between two live, matching companions become pending.
 /// Events are raw JSON: the feed may carry entries without a sender (a human's message), which are skipped.
 pub fn receive(state: &mut MailState, events: &[Value], members: &[Member], now: f64) {
     state.seen.retain(|(_, ts)| *ts >= now - FRESH);
@@ -122,7 +122,7 @@ pub fn receive(state: &mut MailState, events: &[Value], members: &[Member], now:
     }
 }
 
-/// mail.js `advanceMail`: expired flights leave, pending events take off (a short stagger between them). True while anything is in the air or waiting.
+/// Expired flights leave, pending events take off (a short stagger between them). True while anything is in the air or waiting.
 pub fn advance(state: &mut MailState, anchor: &dyn Fn(&Party) -> Option<Anchor>, now: f64) -> bool {
     state.active.retain(|f| now < f.at + LAUNCH + f.duration + GLOW && anchor(&f.event.from).is_some() && anchor(&f.event.to).is_some());
     let mut stagger = 0.0;
@@ -157,7 +157,7 @@ pub struct Letter {
     pub y: f64,
     pub p: f64,
     pub opacity: f64,
-    /// Reduced motion parks the letter on an anchor and carries that anchor's box and colour along (the mod spreads the point).
+    /// Reduced motion parks the letter on an anchor and carries that anchor's box and colour along.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub w: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -183,7 +183,7 @@ pub struct Frame {
     pub glows: Vec<GlowSpot>,
 }
 
-/// mail.js `mailFrame`: where every letter and glow is at `now`. Reduced motion keeps letters at an endpoint.
+/// Where every letter and glow is at `now`. Reduced motion keeps letters at an endpoint.
 pub fn frame(state: &MailState, anchor: &dyn Fn(&Party) -> Option<Anchor>, now: f64, reduced: bool) -> Frame {
     let mut letters = vec![];
     let mut glows: Vec<GlowSpot> = vec![];
@@ -241,12 +241,12 @@ pub fn frame(state: &MailState, anchor: &dyn Fn(&Party) -> Option<Anchor>, now: 
     Frame { letters, glows }
 }
 
-/// mail.js `mailArt`: the envelope's side in pixels at this zoom (16, 32 or 48).
+/// The envelope's side in pixels at this zoom (16, 32 or 48).
 pub fn letter_size(zoom: f64) -> f64 {
     16.0 * clamp(crate::js::round(zoom * 2.0), 1.0, 3.0)
 }
 
-/// mail.js `glowArt`: the three rings of a glow, in pixels at this zoom: `(left, top, w, h, alpha 0..255)`, widest first.
+/// The three rings of a glow, in pixels at this zoom: `(left, top, w, h, alpha 0..255)`, widest first.
 pub fn glow_rings(g: &GlowSpot, zoom: f64) -> Vec<(f64, f64, f64, f64, u8)> {
     let (w, h) = ((g.w + 22.0) * zoom, (g.h + 20.0) * zoom);
     let (left, top) = (g.x * zoom - w / 2.0, g.y * zoom - h / 2.0);

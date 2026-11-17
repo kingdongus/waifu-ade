@@ -444,7 +444,7 @@ impl HubView {
         if self.lighting_scene && crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
             let origin = Pt { x: -RADIUS * s - self.camera.x, y: -RADIUS * s - self.camera.y };
             island = island.child(self.hearth.images.file(
-                &self.repo.join("mod/companion/walks/mina/down-0.png"),
+                &self.repo.join("app/assets/walks/mina/down-0.png"),
                 Pt { x: (RADIUS - 205.) * s, y: (RADIUS - 125.) * s },
                 72. * s,
                 origin,

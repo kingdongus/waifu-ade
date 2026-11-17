@@ -1004,7 +1004,7 @@ def run(name, spec, output, binary=None):
                                     text=text, parts=[dict(t="say", s=text)]))
             if spec.get("chat_rich"):
                 records[-1]["blocks"]=[dict(t="p",spans=[dict(s="A long code line stays inside this message:")]),dict(t="code",language="rust",text='let path = "'+"a_very_long_component/"*12+'";\nprintln!("{}", path);'),dict(t="p",spans=[dict(s="Text after the code remains readable.")])]
-                records[-2]["attachments"]=[dict(path=str(REPO/"mod/companion/portraits/mina/idle.png"),preview="fixture-image",width=128,height=128)]
+                records[-2]["attachments"]=[dict(path=str(REPO/"app/assets/portraits/mina/idle.png"),preview="fixture-image",width=128,height=128)]
             if spec.get("chat_relayed"):
                 # The last prompt came from another waifu, as the observer records it (`promptContent`).
                 you = [r for r in records if r["kind"] == "you"][-1]
@@ -1206,7 +1206,7 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             env = dict(os.environ)
             env.pop("HC_TERMINAL_ID", None)
             env.update(spec.get("env", {}))
-            env.update(HC_SOCKET=str(endpoint), WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"), COMPANION_STANDALONE="1")
+            env.update(HC_SOCKET=str(endpoint), WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"))
             if name == "lighting-record" or spec.get("record") or spec.get("record_world"):
                 frames = output / ("wisp-frames" if name == "lighting-record" else name+"-frames")
                 frames.mkdir(exist_ok=True)

@@ -1,4 +1,4 @@
-//! Which companions have news for you (mod/companion/news.js). A companion's
+//! Which companions have news for you. A companion's
 //! turn ends when its status file says "done" at a time; it counts as seen once
 //! a chat for it was visibly open at or after that time. The marks live in the
 //! app home, shared with the mod: `<waifu home>/seen.json`,
@@ -27,22 +27,22 @@ pub fn read_seen(app_home: &Path) -> Seen {
     fs::read_to_string(seen_path(app_home)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default()
 }
 
-/// news.js `seenAt`: when a chat for this session was last visibly open, as its status time then (0: never).
+/// When a chat for this session was last visibly open, as its status time then (0: never).
 pub fn seen_at(seen: &Seen, terminal: &str, spawn: &str) -> u64 {
     seen.get(terminal).filter(|m| m.spawn == spawn).map_or(0, |m| m.ts)
 }
 
-/// news.js `canHaveNews`: only a companion that is not working or waiting on you can have news.
+/// Only a companion that is not working or waiting on you can have news.
 pub fn can_have_news(state: Option<&str>) -> bool {
     !matches!(state, Some("working") | Some("blocked"))
 }
 
-/// news.js `hasNews`: the last turn ended (per the status record) after a chat for it was last visibly open.
+/// The last turn ended (per the status record) after a chat for it was last visibly open.
 pub fn has_news(status: Option<&StatusRecord>, terminal: &str, spawn: &str, seen: &Seen) -> bool {
     status.is_some_and(|s| s.status == Face::Done && (s.spawn.is_empty() || s.spawn == spawn) && s.ts > seen_at(seen, terminal, spawn))
 }
 
-/// news.js `markSeen`: a turn that ended at `ts` or earlier counts as seen. The mod writes this file
+/// A turn that ended at `ts` or earlier counts as seen. The mod writes this file
 /// with an expected-text check and merges on conflict; this does the same: the file is replaced only
 /// while it still reads as it did, else the newer marks are taken and the write retried.
 /// Returns whether anything changed.
@@ -99,7 +99,7 @@ mod tests {
         assert!(has_news(Some(&status(Face::Done, 101, "s1")), "t1", "s1", &seen), "a later turn is news again");
         assert_eq!(seen_at(&seen, "t1", "s2"), 0, "a respawn starts unseen");
         assert!(can_have_news(Some("done")) && can_have_news(None) && !can_have_news(Some("blocked")));
-        // the file is the mod's shape
+        // the file's shape
         let text = fs::read_to_string(seen_path(&home)).unwrap();
         assert_eq!(text, r#"{"t1":{"spawn":"s1","ts":100}}"#);
         let _ = fs::remove_dir_all(&home);

@@ -104,7 +104,7 @@ impl Render for Main {
         self.refresh_observe(false, cx);
         self.refresh_inbox(false, cx);
         self.push_notice_toasts(window, cx);
-        // Chats in view mark their companions' finished turns as seen (news.js `chatShown`/`viewWatched`).
+        // Chats in view mark their companions' finished turns as seen.
         // Keyed by the session the chat shows: the live spawn on that terminal, not the one the window opened with.
         crate::card_effects::configure(self.settings.reduced_motion);
         let active = window.is_window_active() || SELFTEST.load(std::sync::atomic::Ordering::Relaxed);

@@ -1,6 +1,6 @@
-//! The Hub's panels' pure parts (mod/companion/leaderboard.js, quest-board.js):
+//! The Hub's panels' pure parts:
 //! completions per companion and project, the ranked leaderboard, quest
-//! preview lines and state words. Checked against the mod by tests/goldens.rs.
+//! preview lines and state words. Pinned by tests/goldens.rs.
 
 use crate::world::locale_compare;
 use serde::{Deserialize, Serialize};
@@ -21,7 +21,7 @@ pub struct QuestLite {
     pub impact: Option<u8>,
 }
 
-/// leaderboard.js `completions`: `{ character, project, count, effort: [sum, n], impact: [sum, n] }`.
+/// Completed quests of one companion in one project: how many, and the sum and number of their estimates.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Completion {
     pub character: String,
@@ -90,7 +90,7 @@ fn cmp_f64(a: f64, b: f64) -> Ordering {
     a.partial_cmp(&b).unwrap_or(Ordering::Equal)
 }
 
-/// leaderboard.js `leaderboard`: per companion, most completions first; ties go to the higher payoff, then the lower effort, then the name.
+/// Per companion, most completions first; ties go to the higher payoff, then the lower effort, then the name.
 pub fn leaderboard(groups: &[Completion]) -> Vec<Row> {
     let mut by_character: Vec<(String, Vec<&Completion>)> = vec![];
     for g in groups {
@@ -134,7 +134,7 @@ pub fn leaderboard(groups: &[Completion]) -> Vec<Row> {
     rows
 }
 
-/// leaderboard.js `fmt`: one decimal, or a dash.
+/// One decimal, or a dash.
 pub fn fmt_metric(v: Option<f64>) -> String {
     match v {
         None => "—".into(),
@@ -142,7 +142,7 @@ pub fn fmt_metric(v: Option<f64>) -> String {
     }
 }
 
-/// leaderboard.js `metric`: the icon level for an average (1..5), or "unknown".
+/// The icon level for an average (1..5), or "unknown".
 pub fn metric_level(v: Option<f64>) -> String {
     match v {
         None => "unknown".into(),
@@ -150,11 +150,11 @@ pub fn metric_level(v: Option<f64>) -> String {
     }
 }
 
-/// quest-board.js `questStates`: the board's sections, in order.
+/// The board's sections, in order.
 pub const QUEST_STATES: [(&str, &str); 5] =
     [("open", "Open"), ("starting", "Starting"), ("active", "Working"), ("failed", "Failed"), ("completed", "Completed")];
 
-/// quest-board.js `stateLabel`.
+/// A quest state's word as shown; an active quest whose companion waits on the user says so.
 pub fn quest_state_label(state: &str, needs_you: bool) -> String {
     if state == "active" && needs_you {
         return "Needs you".into();
@@ -170,7 +170,7 @@ pub fn quest_state_label(state: &str, needs_you: bool) -> String {
     .to_string()
 }
 
-/// quest-board.js `questPreview`: fixed-width preview lines with a visible truncation marker.
+/// Fixed-width preview lines with a visible truncation marker.
 pub fn quest_preview(value: &str, columns: usize, max_lines: usize) -> Vec<String> {
     // `String(value).replace(/\s+/g, " ").trim()`, then `Array.from` (code points).
     let mut collapsed = String::new();

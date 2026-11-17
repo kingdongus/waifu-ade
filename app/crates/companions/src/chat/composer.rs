@@ -194,7 +194,7 @@ impl ChatView {
         cx.notify();
     }
 
-    /// Your earlier prompts, oldest first, for ↑/↓ recall (main.js `historyEntries`).
+    /// Your earlier prompts, oldest first, for ↑/↓ recall.
     pub(super) fn history_entries(&self) -> Vec<String> {
         let mut all: Vec<(String, u64)> = self
             .items

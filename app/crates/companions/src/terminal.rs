@@ -2,7 +2,7 @@
 //!
 //! Attaches read-only (`observe`) and becomes an active viewer only when you
 //! click into it or type, so looking never resizes the agent's terminal under
-//! another client (Herdr desktop). Input goes through Ghostty's own key, mouse
+//! another client. Input goes through Ghostty's own key, mouse
 //! and paste encoders, so cursor-key modes, kitty keyboard and bracketed paste
 //! follow the program.
 

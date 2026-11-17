@@ -24,8 +24,9 @@ npm run check:assets
 ```
 
 The native checks (`scripts/smoke-hearth.py`, see `app/AGENTS.md`) drive the real window
-against a fake herdr-core; run the cases a release touches. Installing from a clean checkout
-is not covered by an automated check.
+against a fake herdr-core; run the cases a release touches.
+`node scripts/check-clean-install.ts` installs, updates and uninstalls the CLI from a copy of
+the tracked files in an isolated home; it launches no agent and touches no real configuration.
 
 ## Manual acceptance with a new tester
 

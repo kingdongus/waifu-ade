@@ -1,11 +1,11 @@
 // The single coin and skull the Hub flies to the leaderboard when a quest is done: cropped from the
-// quest board's one-level payoff and effort icons (mod/companion/icons/quest-{impact,effort}-1.png).
+// quest board's one-level payoff and effort icons (app/assets/icons/quest-{impact,effort}-1.png).
 //   node scripts/build-reward-icons.ts [--check]
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodePng, encodePng } from "../src/png.ts";
 
-const icons = join(import.meta.dirname, "../mod/companion/icons"),
+const icons = join(import.meta.dirname, "../app/assets/icons"),
   out = join(import.meta.dirname, "../app/assets/rewards");
 for (const [source, name] of [
   ["quest-impact-1.png", "coin.png"],

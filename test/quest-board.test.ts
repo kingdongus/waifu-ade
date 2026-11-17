@@ -43,7 +43,6 @@ import { prepareWorkspace } from "../src/worktrees.ts";
 beforeEach(() => {
   process.env.HOME = mkdtempSync(join(tmpdir(), "quest-home-"));
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "quest-state-"));
-  process.env.HERDR_APP_HOME = mkdtempSync(join(tmpdir(), "quest-app-"));
   process.env.WAIFU_HOME = mkdtempSync(join(tmpdir(), "quest-app-waifu-"));
   process.env.HC_TERMINAL_ID = "t1";
 });
@@ -364,7 +363,7 @@ function launchFixture(lostResponse = false) {
         const i = pair.indexOf("=");
         labels[pair.slice(0, i)] = pair.slice(i + 1);
       }
-    if (cmd === "herdr-app" && args[0] === "ls") result = { spaces: [] };
+    assert.equal(cmd, "hc", `unexpected program ${cmd}`);
     if (cmd === "hc" && args[0] === "run") {
       launches++;
       argv = args.slice(args.indexOf("--") + 1);
@@ -376,7 +375,6 @@ function launchFixture(lostResponse = false) {
       if (lostResponse) return { code: 1, stdout: "", stderr: "lost reply" };
       result = { address: "t1" };
     }
-    if (cmd === "herdr-app" && args[1] === "pane.split") result = { pane: "mod1" };
     return { code: 0, stdout: JSON.stringify(result), stderr: "" };
   });
   return {

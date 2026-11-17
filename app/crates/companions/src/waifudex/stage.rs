@@ -116,7 +116,7 @@ impl StageView {
             return Some(image.clone());
         }
         let direction = self.meta.direction_order.get(self.direction)?;
-        let source = image::open(self.repo.join(format!("mod/companion/walks/{}/{direction}-{frame}.png", self.id))).ok()?.into_rgba8();
+        let source = image::open(self.repo.join(format!("app/assets/walks/{}/{direction}-{frame}.png", self.id))).ok()?.into_rgba8();
         let height = (pixels as f64 * source.height() as f64 / source.width() as f64).round().max(1.) as u32;
         let mut raster = image::imageops::resize(&source, pixels, height, image::imageops::FilterType::Nearest);
         for pixel in raster.pixels_mut() {

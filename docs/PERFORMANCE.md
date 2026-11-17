@@ -412,8 +412,7 @@ confirmed the scene remained intact and reported no render errors.
 ## Regression checks
 
 ```sh
-node --test test/hub-performance.test.ts test/performance.test.ts test/observers.test.ts
-HERDR_APP=/path/to/herdr-app scripts/ci-herdr-check.sh
+node --test test/observers.test.ts
 ```
 
 Tests assert work counts and invalidation behavior instead of machine-dependent
