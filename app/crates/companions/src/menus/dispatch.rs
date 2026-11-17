@@ -17,12 +17,25 @@ pub(super) struct Signal {
     pub(super) notice: Option<Notice>,
     pub(super) project: String,
     pub(super) character: String,
+    /// When it was sent or last changed (ms since 1970), where that is known: a notice, a request.
+    pub(super) at: Option<u64>,
 }
 
 /// The side of a signal row's portrait.
 const ROW_FACE: f32 = 48.;
 /// The width of the detail beside the list.
 const DETAIL_W: f32 = 340.;
+
+/// How long ago, in the shortest form that still tells signals apart: "now", "5m", "3h", "2d".
+pub(super) fn age(now_ms: u64, at_ms: u64) -> String {
+    let minutes = now_ms.saturating_sub(at_ms) / 60_000;
+    match minutes {
+        0 => "now".into(),
+        1..=59 => format!("{minutes}m"),
+        60..=1439 => format!("{}h", minutes / 60),
+        _ => format!("{}d", minutes / 1440),
+    }
+}
 
 /// Where a signal comes from, as one line: the project, and its clearing when that is not the
 /// project's own folder. `name` is the clearing's display name ("" = its folder's).
@@ -57,6 +70,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
             notice: None,
             project: m.project.clone(),
             character: m.character.clone(),
+            at: None,
         });
     }
     for n in data.notices.iter().filter(|n| n.state != "dismissed") {
@@ -73,6 +87,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
             notice: Some(n.clone()),
             project: n.project.clone(),
             character: n.character.clone(),
+            at: Some(n.updated),
         });
     }
     for row in &mut rows {
@@ -81,6 +96,7 @@ pub(super) fn signals(data: &Data) -> Vec<Signal> {
             && let Some(ask) = data.requests.get(&m.terminal).filter(|a| a.spawn == m.spawn)
         {
             row.id = format!("request:{}:{}", m.key(), ask.id);
+            row.at = Some(ask.ts);
             row.title =
                 if ask.questions.is_some() { "Question from harness".into() } else { format!("Approval requested · {}", ask.tool) };
             row.body = format!("{}\n\n{}", ask.summary, ask.detail.as_deref().unwrap_or(""));
@@ -104,6 +120,7 @@ impl MenuView {
                     notice: None,
                     project: m.project.clone(),
                     character: m.character.clone(),
+                    at: None,
                 })
                 .collect()
         } else {
@@ -120,8 +137,43 @@ impl MenuView {
     pub(super) fn dispatch(&self, cx: &mut Context<Self>) -> AnyElement {
         let rows = self.signal_rows();
         let selected = self.selected.as_ref().and_then(|id| rows.iter().find(|s| &s.id == id));
+        // Reports that were read are cleared together: every update this view shows, and nothing it hides.
+        let clearable: Vec<String> =
+            if self.section == "updates" { rows.iter().filter_map(|s| s.notice.as_ref()).map(|n| n.id.clone()).collect() } else { vec![] };
         let mut root = div().flex().flex_col().gap(px(14.)).child(
-            div().font_family("Georgia").text_size(px(22.)).text_color(color("gold")).child(format!("Incoming signals · {}", rows.len())),
+            div()
+                .flex()
+                .items_center()
+                .justify_between()
+                .gap(px(12.))
+                .child(
+                    div()
+                        .font_family("Georgia")
+                        .text_size(px(22.))
+                        .text_color(color("gold"))
+                        .child(format!("Incoming signals · {}", rows.len())),
+                )
+                .children((!clearable.is_empty()).then(|| {
+                    let mark = crate::probe::mark("signals-clear-all");
+                    self.skin
+                        .control(
+                            "signals-clear-all",
+                            format!("Clear all {} updates", clearable.len()),
+                            Skin::Completion(self.page.theme(), Surface::Control),
+                            cx.listener(move |v, _, _, cx| {
+                                for id in &clearable {
+                                    cx.emit(Action::Dismiss(id.clone()));
+                                }
+                                v.selected = None;
+                                cx.emit(Action::Highlight(None));
+                            }),
+                        )
+                        .flex_none()
+                        .px(px(12.))
+                        .py(px(6.))
+                        .child(div().relative().text_color(color("gold")).child("Clear all"))
+                        .children(mark)
+                })),
         );
         if rows.is_empty() {
             return root
@@ -135,6 +187,7 @@ impl MenuView {
         // One line for each signal: who, where, and what it is about. What to do with it is in the detail.
         let mut list = div().min_w_0().flex_1().flex().flex_col().gap(px(6.));
         let repo = crate::ui::repo();
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
         for s in &rows {
             let id = s.id.clone();
             let chosen = self.selected.as_ref() == Some(&s.id);
@@ -230,7 +283,8 @@ impl MenuView {
                         )
                         .child(self.label(place(&s.project, worktree, name)).truncate()),
                 )
-                .child(div().relative().flex_1().min_w_0().truncate().text_size(px(15.)).child(s.title.clone()));
+                .child(div().relative().flex_1().min_w_0().truncate().text_size(px(15.)).child(s.title.clone()))
+                .children(s.at.map(|at| self.label(age(now, at)).relative().flex_none().w(px(34.)).text_right()));
             let hovered_member = s.member.clone();
             list = list.child(row.on_hover(cx.listener(move |_, hovered, _, cx| {
                 cx.emit(Action::Highlight(if *hovered { hovered_member.clone() } else { None }));
@@ -430,7 +484,18 @@ impl MenuView {
 
 #[cfg(test)]
 mod tests {
-    use super::place;
+    use super::{age, place};
+
+    #[test]
+    fn an_age_is_short_and_never_negative() {
+        let now = 10 * 86_400_000;
+        assert_eq!(age(now, now + 5_000), "now", "a clock that runs ahead");
+        assert_eq!(age(now, now - 59_000), "now");
+        assert_eq!(age(now, now - 5 * 60_000), "5m");
+        assert_eq!(age(now, now - 59 * 60_000 - 59_000), "59m");
+        assert_eq!(age(now, now - 3 * 3_600_000), "3h");
+        assert_eq!(age(now, now - 49 * 3_600_000), "2d");
+    }
 
     #[test]
     fn a_signal_names_its_project_and_its_clearing() {

@@ -455,6 +455,9 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
 # The list is one compact row for each signal: all three waifus show under All terminals.
 CASES["ui-dispatch-rows"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--steps","3.1 click menu-section-terminals; 4.2 click signal-miso"],menu_expect='selected=Some("terminal:tH1:hearth-smoke")',stdout_expect=["rows=3"])
+# Reports show their age, and the Updates list is cleared in one click: the inbox is empty afterwards.
+CASES["ui-dispatch-updates"] = dict(seconds=8,count=3,updates=True,args=["--panel","needs-you","--steps","3.1 click menu-section-updates"],menu_expect="section=updates",stdout_expect=["rows=4"])
+CASES["ui-dispatch-clear-all"] = dict(CASES["ui-dispatch-updates"],args=["--panel","needs-you","--steps","3.1 click menu-section-updates; 4.2 click signals-clear-all"],stdout_expect=["rows=0"],updates_left=0)
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
@@ -989,6 +992,16 @@ def run(name, spec, output, binary=None):
         if spec.get("unread_card"):
             status = root / "state/status"; status.mkdir()
             (status / "tH0.json").write_text(json.dumps(dict(status="done",ts=round(time.time()*1000),spawn="hearth-smoke")))
+        if spec.get("updates"):
+            # Reports in the inbox, as `waifu notify` stores them: one from each age the rows tell apart.
+            import sqlite3
+            (root / "state/inbox").mkdir(parents=True, exist_ok=True)
+            db = sqlite3.connect(root / "state/inbox/inbox.sqlite")
+            db.execute("CREATE TABLE notices (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, updated INTEGER NOT NULL, terminal TEXT NOT NULL, spawn TEXT NOT NULL, character TEXT NOT NULL, agent TEXT NOT NULL, project TEXT NOT NULL, worktree TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, url TEXT NOT NULL, key TEXT NOT NULL, state TEXT NOT NULL)")
+            now = round(time.time()*1000)
+            for n,(who,minutes,title) in enumerate([("mina",0,"Quest completed: Repair search pagination"),("miso",12,"Tests pass on the import branch"),("soleil",200,"Quest completed: Tidy the settings page, with a long title that has to be cut"),("vera",3000,"Release notes drafted")]):
+                db.execute("INSERT INTO notices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(f"n{n}",now-minutes*60000,now-minutes*60000,f"gone{n}","old",who,"claude",str(root / "project-0"),str(root / f"trees/quest-{n}"),"done",title,"What changed and how it was verified.","","","unread"))
+            db.commit(); db.close()
         if spec.get("pending_input"):
             asks = root / "state/asks"; asks.mkdir()
             (asks / "tH0.json").write_text(json.dumps({"id":"ui-request","ts":round(time.time()*1000),"spawn":"hearth-smoke","tool":"Read","summary":"Read README.md?","detail":"Inspect the project overview before planning the change.","canAlways":False,
@@ -1487,6 +1500,10 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             if spec.get("lighting_saved"):
                 saved = json.loads((home / "app-settings.json").read_text())["lighting"]
                 for key,value in spec["lighting_saved"].items(): assert saved.get(key) == value,(name,key,saved)
+            if "updates_left" in spec:
+                import sqlite3
+                left = sqlite3.connect(root / "state/inbox/inbox.sqlite").execute("SELECT COUNT(*) FROM notices WHERE state!='dismissed'").fetchone()[0]
+                assert left == spec["updates_left"], (name, left)
             if spec.get("pending_input"):
                 assert json.loads((root / "state/asks/tH0.json").read_text())["id"] == "ui-request", "Opening Dispatch must not answer an approval"
                 answers = {p.stem: json.loads(p.read_text())["answer"] for p in (root / "state").glob("answers/*.json")}
