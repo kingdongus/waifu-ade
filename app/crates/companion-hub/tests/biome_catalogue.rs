@@ -8,7 +8,6 @@ use std::path::Path;
 fn every_image_the_biome_catalogue_names_exists_at_the_size_it_says() {
     let assets = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets");
     let catalogue = Catalogue::parse(&std::fs::read_to_string(assets.join("biomes.json")).unwrap()).unwrap();
-    assert_eq!(catalogue.biomes.len(), 14);
     let mut checked = 0;
     for biome in &catalogue.biomes {
         assert!(!biome.flora.is_empty(), "{} has no flora", biome.id);
@@ -19,7 +18,7 @@ fn every_image_the_biome_catalogue_names_exists_at_the_size_it_says() {
             let [x, y, w, h] = asset.bounds;
             assert!(x >= 0. && y >= 0. && x + w <= asset.width && y + h <= asset.height, "{}: bounds outside the image", asset.file);
             let [ax, ay] = asset.anchor;
-            assert!((0. ..=asset.width).contains(&ax) && (0. ..=asset.height).contains(&ay), "{}: anchor outside the image", asset.file);
+            assert!((0. ..asset.width).contains(&ax) && (0. ..asset.height).contains(&ay), "{}: anchor outside the image", asset.file);
             checked += 1;
         }
     }

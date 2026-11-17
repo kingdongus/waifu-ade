@@ -417,6 +417,9 @@ export function listRows(h = new Herdr()): string[][] {
 export function install(opts: { bin?: boolean } = {}): string[] {
   const notes: string[] = [];
   ensureStateDirs();
+  // Private, whoever made it: it holds the instructions, Key Items and memories every session reads.
+  mkdirSync(waifuHome(), { recursive: true, mode: 0o700 });
+  chmodSync(waifuHome(), 0o700);
   mkdirSync(dirname(paths.instructions()), { recursive: true });
   if (process.platform === "darwin") {
     const helperDir = join(waifuHome(), "helpers");

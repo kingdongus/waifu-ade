@@ -11,10 +11,12 @@ try {
   const checkout = join(scratch, "checkout"),
     userHome = join(scratch, "home");
   mkdirSync(userHome, { recursive: true });
-  // The CLI needs its own sources, its launcher and the Swift helper's source: not the assets.
-  const needed = (file: string) => /^(src|bin|native)\//.test(file) || file === "package.json";
-  for (const file of execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean)) {
-    if (!needed(file)) continue;
+  // What the CLI loads: its sources, its launcher, the Swift helper's source, and the builders `waifu art` imports.
+  const files = execFileSync("git", ["ls-files", "-z", "--", "src", "bin", "native", "package.json", "scripts/*.ts", "art/*.ts"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  for (const file of files.split("\0").filter(Boolean)) {
     const target = join(checkout, file);
     mkdirSync(dirname(target), { recursive: true });
     cpSync(join(root, file), target);
@@ -31,15 +33,19 @@ try {
       `import {install,uninstall} from ${commands};`,
       "const home=process.env.HOME, waifu=join(home,'.config/waifu');",
       "install();",
+      "import {execFileSync} from 'node:child_process';",
+      "assert.match(execFileSync(join(home,'.local/bin/waifu'),['help'],{encoding:'utf8'}),/waifu spawn/,'the installed launcher starts');",
+      "assert.equal(statSync(waifu).mode&0o777,0o700,'the folder with instructions, Key Items and memories is private');",
+      "import {chmodSync} from 'node:fs';chmodSync(waifu,0o755);",
       `assert.equal(realpathSync(join(home,'.local/bin/waifu')),realpathSync(${launcher}));`,
       "for(const helper of ['spawn','add','project-add','dismiss','quest','worktree-admin','observe','examine','waifudex-dispatch'])",
       "  assert.equal(statSync(join(waifu,'helpers/companion-'+helper)).mode&0o777,0o700,helper+' is a private executable');",
       "assert.equal(readFileSync(join(waifu,'helpers/companion-runtime'),'utf8').trim(),process.execPath);",
       "if(process.platform==='darwin')assert.ok(existsSync(join(waifu,'helpers/companion-clipboard')));",
-      "assert.equal(statSync(waifu).mode&0o777,0o700,'the folder with instructions, Key Items and memories is private');",
       "assert.ok(!existsSync(join(home,'.config/herdr-app')),'nothing is written to the Herdr app folder');",
       "const instructions=join(waifu,'instructions.md');writeFileSync(instructions,'Keep this instruction.');",
       "install();assert.equal(readFileSync(instructions,'utf8'),'Keep this instruction.');",
+      "assert.equal(statSync(waifu).mode&0o777,0o700,'and is made private again where it was not');",
       "uninstall();assert.ok(!existsSync(join(home,'.local/bin/waifu')));",
       "assert.equal(readFileSync(instructions,'utf8'),'Keep this instruction.');",
       "console.log('Clean snapshot: install, update, helper build, instruction persistence, uninstall passed.');",

@@ -1,6 +1,6 @@
 // Companion state on disk. One JSONL file of messages per terminal, one status
 // file per terminal, one spawn record per terminal. Every write is a whole-file
-// atomic replace (temp file + rename), so the mod never reads half a line.
+// atomic replace (temp file + rename), so the app never reads half a line.
 
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

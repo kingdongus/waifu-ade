@@ -304,7 +304,7 @@ const expected: Record<string, unknown> = {
     MAX_LOG_BYTES: store.MAX_LOG_BYTES,
     LABEL,
   },
-  // What the chat box writes for an answer (mod/companion/main.js), byte for byte.
+  // What the chat writes for an answer, byte for byte.
   "answer-allow": JSON.stringify({ answer: "allow" }),
 };
 mkdirSync(join(work, "expected"));

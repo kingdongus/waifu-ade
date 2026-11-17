@@ -1,7 +1,7 @@
 //! Which companions have news for you. A companion's
 //! turn ends when its status file says "done" at a time; it counts as seen once
 //! a chat for it was visibly open at or after that time. The marks live in the
-//! app home, shared with the mod: `<waifu home>/seen.json`,
+//! app home: `<waifu home>/seen.json`,
 //! `{ "<terminal>": { "spawn": "...", "ts": <ms> } }`.
 
 use crate::types::{Face, StatusRecord};
@@ -42,8 +42,7 @@ pub fn has_news(status: Option<&StatusRecord>, terminal: &str, spawn: &str, seen
     status.is_some_and(|s| s.status == Face::Done && (s.spawn.is_empty() || s.spawn == spawn) && s.ts > seen_at(seen, terminal, spawn))
 }
 
-/// A turn that ended at `ts` or earlier counts as seen. The mod writes this file
-/// with an expected-text check and merges on conflict; this does the same: the file is replaced only
+/// A turn that ended at `ts` or earlier counts as seen. Several windows may write this file: it is replaced only
 /// while it still reads as it did, else the newer marks are taken and the write retried.
 /// Returns whether anything changed.
 pub fn mark_seen(app_home: &Path, terminal: &str, spawn: &str, ts: u64) -> io::Result<bool> {

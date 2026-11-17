@@ -4,7 +4,7 @@
 // (src/roster/characters.ts) and <state> one of idle, working, blocked, done,
 // error (required) or talk, blink (optional). Files are checked (decodable,
 // all the same size, required states present), copied to
-// art/portraits/<character>/, and the mod's portraits are rebuilt.
+// art/portraits/<character>/, and the portraits the app draws are rebuilt.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";

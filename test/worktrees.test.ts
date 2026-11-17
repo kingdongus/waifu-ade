@@ -417,16 +417,11 @@ const file = ${JSON.stringify(database)};
 const rows = JSON.parse(fs.readFileSync(file,'utf8'));
 const [cmd,id] = process.argv.slice(2);
 let result = {};
-if (process.argv[1].endsWith('/hc')) {
- if(cmd==='ls') result = rows.filter(t=>t.state==='live');
- else if(cmd==='get') result = rows.find(t=>t.address===id);
- else if(cmd==='keep') result = {};
- else if(cmd==='kill') { rows.find(t=>t.address===id).state='finished'; fs.writeFileSync(file,JSON.stringify(rows)); }
- else throw new Error('Unexpected hc command '+cmd);
-} else {
- if(cmd==='ls') result = {spaces:[{tabs:[{terminals:rows.map(t=>({terminal:t.address,pane:'pane-'+t.address}))}]}]};
- else if(cmd!=='do') throw new Error('Unexpected app command '+cmd);
-}
+if(cmd==='ls') result = rows.filter(t=>t.state==='live');
+else if(cmd==='get') result = rows.find(t=>t.address===id);
+else if(cmd==='keep') result = {};
+else if(cmd==='kill') { rows.find(t=>t.address===id).state='finished'; fs.writeFileSync(file,JSON.stringify(rows)); }
+else throw new Error('Unexpected hc command '+cmd);
 console.log(JSON.stringify(result));
 `;
   writeFileSync(join(bins, "hc"), script, { mode: 0o700 });

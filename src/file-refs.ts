@@ -1,4 +1,4 @@
-/** Shared with the mod; this parser never accesses the filesystem or runs text. */
+/** This parser never accesses the filesystem or runs text. */
 export interface FileRef {
   path: string;
   line?: number;

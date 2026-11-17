@@ -729,6 +729,22 @@ test("spawn: starts the session in herdr-core, labels its terminal and records i
   assert.ok(notes.length >= 1);
 });
 
+test("waifu spawn refuses an option or a second argument it does not know", async () => {
+  const { main } = await import("../src/cli-main.ts");
+  const errors: string[] = [];
+  const original = console.error;
+  console.error = (line: string) => void errors.push(line);
+  try {
+    // A flag it does not know would otherwise take the next word as its value and start somewhere else.
+    assert.equal(main(["spawn", "claude", "--new-space", "--cwd", "/tmp"]), 2);
+    assert.equal(main(["spawn", "claude", "extra"]), 2);
+  } finally {
+    console.error = original;
+  }
+  assert.match(errors[0], /unknown option --new-space/);
+  assert.match(errors[1], /unknown argument extra/);
+});
+
 test("spawn reports an immediate process crash and preserves its diagnostic terminal and workspace", () => {
   const { h } = fakeHerdr();
   h.terminal = (address) => ({ address, state: "finished", labels: {} });
@@ -1633,8 +1649,7 @@ test("paths: Waifu's folder is in ~/.config, and the state folder moves out of i
     mkdirSync(join(h, ".local/state/herdr-companion/messages"), { recursive: true });
     writeFileSync(join(h, ".local/state/herdr-companion/messages/t1.jsonl"), "x\n");
     assert.equal(waifuHome(), join(h, ".config/waifu"));
-    assert.equal(statSync(join(h, ".config/waifu")).mode & 0o777, 0o700, "made private by whoever asks first");
-    assert.ok(!existsSync(join(h, ".config/waifu/seen.json")), "nothing is taken from Herdr's folder");
+    assert.ok(!existsSync(join(h, ".config/waifu")), "asking where it is makes nothing, and takes nothing from Herdr's folder");
     assert.ok(existsSync(join(h, ".config/herdr-app/companion/seen.json")), "Herdr's folder is not touched");
     assert.equal(stateDir(), join(h, ".local/state/waifu"));
     assert.equal(readFileSync(join(h, ".local/state/waifu/messages/t1.jsonl"), "utf8"), "x\n");

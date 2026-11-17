@@ -31,8 +31,8 @@ export interface Character {
   /** Short in-character stage directions for code the box does not show. */
   stageDirections: string[];
   /**
-   * The font their chat box uses: a family Herdr has loaded (files in
-   * app/assets/fonts/ load at Herdr's start) and a pixel size it looks
+   * The font their chat box uses: a family the app has loaded (the files in
+   * app/assets/fonts/ load at its start) and a pixel size it looks
    * crisp at. Without one: PxPlus IBM VGA 8x16 at 16.
    */
   /** Text effects they like, for the few words they want you to notice (see rich.ts EFFECTS). */
