@@ -202,6 +202,10 @@ impl Main {
         if was_active && matches!(self.tabs.get(i), Some(Tab::Panel { .. })) {
             window.blur(cx);
         }
+        // The chat beside the Hall goes with the Hall's tab.
+        if matches!(self.tabs.get(i), Some(Tab::Panel { kind: panels::PanelKind::NeedsYou })) {
+            self.hall_chat = None;
+        }
         if self.remove_tab(i).is_some() {
             if was_active {
                 self.activate_tab(self.active_tab, window, cx);
@@ -560,27 +564,49 @@ impl Main {
             let kind = *kind;
             let pad = crate::tokens::space::L;
             // The page is as wide as the window; the body is given what the padding leaves, as in its own window.
-            let width = f64::from(f32::from(window.viewport_size().width) - pad * 2.).max(0.);
+            let page_w = f32::from(window.viewport_size().width);
+            // A chat opened from the Hall stands at the window's right edge, and the Hall keeps the rest.
+            let beside = (kind == panels::PanelKind::NeedsYou).then(|| self.hall_chat.as_ref().map(|(_, view)| view.clone())).flatten();
+            let beside_w = if beside.is_some() { (page_w * 0.42).clamp(440., 760.).min(page_w * 0.6) } else { 0. };
+            let width = f64::from(page_w - beside_w - pad * 2.).max(0.);
             let body = self.panel_body(kind, width, window, cx);
             // A page lays out and scrolls its own parts; the others scroll as a whole.
             let own_scroll = kind.menu().is_some();
+            let panel = div()
+                .id(SharedString::from(format!("panel-tab-{}", kind.id())))
+                .h_full()
+                .flex_1()
+                .min_w_0()
+                .min_h_0()
+                .when(own_scroll, |d| d.overflow_hidden())
+                .when(!own_scroll, |d| d.overflow_y_scroll())
+                .p(px(pad))
+                .flex()
+                .flex_col()
+                .gap(px(crate::tokens::space::M))
+                .font_family(crate::tokens::UI_FONT)
+                .text_size(px(crate::tokens::text::BODY))
+                .text_color(hex(TEXT))
+                .child(body);
             return Some(
                 div()
-                    .id(SharedString::from(format!("panel-tab-{}", kind.id())))
                     .size_full()
                     .min_w_0()
                     .min_h_0()
-                    .when(own_scroll, |d| d.overflow_hidden())
-                    .when(!own_scroll, |d| d.overflow_y_scroll())
-                    .p(px(pad))
                     .flex()
-                    .flex_col()
-                    .gap(px(crate::tokens::space::M))
                     .bg(hex(0x1b1929))
-                    .font_family(crate::tokens::UI_FONT)
-                    .text_size(px(crate::tokens::text::BODY))
-                    .text_color(hex(TEXT))
-                    .child(body)
+                    .child(panel)
+                    .children(beside.map(|view| {
+                        div()
+                            .id("hall-chat")
+                            .flex_none()
+                            .w(px(beside_w))
+                            .h_full()
+                            .min_h_0()
+                            .border_l_1()
+                            .border_color(hex(EDGE))
+                            .child(view.cached(gpui::StyleRefinement::default().size_full()))
+                    }))
                     .into_any_element(),
             );
         }
@@ -648,7 +674,7 @@ impl Main {
                 Tab::Chat { member, terminal, .. } => format!("{}{}", member.terminal, if *terminal { ":terminal" } else { "" }),
             })
             .collect();
-        format!("tabs={names:?} active={}", self.active_tab)
+        format!("tabs={names:?} active={} beside_hall={:?}", self.active_tab, self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()))
     }
 }
 

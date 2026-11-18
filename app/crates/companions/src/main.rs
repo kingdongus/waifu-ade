@@ -218,6 +218,9 @@ pub(crate) struct Main {
     pub palette: Option<Entity<palette::PaletteView>>,
     pub palette_focus: Option<gpui::FocusHandle>,
     pub inn: Option<Entity<inn::InnView>>,
+    /// The chat shown beside the Dispatch Hall while the Hall fills a tab: who, and her chat. It is the same
+    /// chat as her window or tab has, when she has one: a terminal has one chat, wherever it is shown.
+    pub(crate) hall_chat: Option<(Member, Entity<ChatView>)>,
     pub inventory: Entity<inventory::InventoryView>,
     pub machine: Entity<machine::MachineView>,
     pub memories: Entity<memories::MemoryView>,
@@ -533,6 +536,7 @@ impl Main {
             palette: None,
             palette_focus: None,
             inn: None,
+            hall_chat: None,
             inventory,
             machine,
             memories,
@@ -698,6 +702,7 @@ impl Main {
                     _ => None,
                 })
             })
+            .or_else(|| self.hall_chat.as_ref().filter(|(m, _)| m.terminal == terminal).map(|(_, view)| view.clone()))
     }
 
     /// Reuse the shared observer instead of spawning a quota poll for every chat.

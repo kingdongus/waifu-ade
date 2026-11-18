@@ -510,6 +510,32 @@ impl Main {
                 let terminal = chat.read(cx).terminal.clone();
                 this.jump_to_member(&terminal, w, cx);
             }
+            // Beside the Hall, her chat has no tab or window of its own to act on: closing or minimizing it takes
+            // it from the Hall's side, and "open in a tab" gives it its own tab (or shows the one it has).
+            ChatEvent::Close | ChatEvent::Minimize
+                if this.hall_tab_shown() && this.hall_chat.as_ref().is_some_and(|(m, _)| m.terminal == chat.read(cx).terminal) =>
+            {
+                this.hall_chat = None;
+                cx.notify();
+            }
+            ChatEvent::Detach
+                if this.hall_tab_shown() && this.hall_chat.as_ref().is_some_and(|(m, _)| m.terminal == chat.read(cx).terminal) =>
+            {
+                let Some((member, view)) = this.hall_chat.take() else { return };
+                let elsewhere = this.tab_of(&member.terminal).is_some()
+                    || this
+                        .wins
+                        .iter()
+                        .any(|win| matches!(&win.content, crate::Content::Chat { member: m, .. } if m.terminal == member.terminal));
+                if elsewhere {
+                    this.open_member(member, w, cx);
+                } else {
+                    this.tabs.push(crate::tabs::Tab::Chat { member, view, terminal: false });
+                    let i = this.tabs.len() - 1;
+                    this.activate_tab(i, w, cx);
+                }
+                cx.notify();
+            }
             ChatEvent::Detach => {
                 let terminal = chat.read(cx).terminal.clone();
                 if let Some(index) = this.tab_of(&terminal) {

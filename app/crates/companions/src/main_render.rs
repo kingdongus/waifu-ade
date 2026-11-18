@@ -179,6 +179,23 @@ impl Render for Main {
                 });
             }
         }
+        // The chat beside the Hall is in view while the Hall's tab is, whatever her window or tab is told above.
+        if self.hall_tab_shown()
+            && let Some((member, view)) = &self.hall_chat
+        {
+            let live = self.hub.read(cx).member_by_terminal(&member.terminal).unwrap_or(member);
+            let context = format!(
+                "{} · {}",
+                companion_hub::world::basename(&live.project),
+                if live.name.is_empty() { companion_hub::world::basename(&live.worktree) } else { &live.name }
+            );
+            let uber = self.settings.uber.contains(&live.key());
+            view.update(cx, |v, cx| {
+                v.set_presentation(uber, self.settings.reduced_motion, true, context, cx);
+                v.set_watched(watched, cx);
+                v.set_minimized(false, false, cx);
+            });
+        }
         self.hub.update(cx, |h, _| h.set_shown(shown, watched, hub_visible));
         let tab_bar = self.retained_tab_bar(cx);
         let palette = self.palette.clone();

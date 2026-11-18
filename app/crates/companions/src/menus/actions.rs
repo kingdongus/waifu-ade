@@ -76,7 +76,9 @@ impl crate::Main {
                 }
             }
             Action::Chat(member, terminal) => {
-                if valid(member, self, cx) {
+                if valid(member, self, cx) && self.hall_tab_shown() {
+                    self.open_beside_hall(member.clone(), *terminal, window, cx);
+                } else if valid(member, self, cx) {
                     self.open_member(member.clone(), window, cx);
                     if *terminal && let Some(chat) = self.chat(&member.terminal) {
                         chat.update(cx, |v, cx| v.set_terminal(true, cx));

@@ -52,7 +52,9 @@ impl Main {
             cx.notify();
             return;
         }
-        let view = self.make_chat(&member, window, cx);
+        // The chat beside the Hall, if it is hers, moves into the window: she has one chat.
+        let beside = self.hall_chat.take_if(|(m, _)| m.terminal == member.terminal).map(|(_, view)| view);
+        let view = beside.unwrap_or_else(|| self.make_chat(&member, window, cx));
         self.push_chat_window(member, view, window, cx);
     }
 
@@ -206,6 +208,25 @@ impl Main {
 
     /// A floating window is about to open, and those live on the Hub's page: from a panel's tab, the Hub
     /// comes to the front, or the window would open where it cannot be seen.
+    /// The Dispatch Hall's tab is in front: what it opens is shown beside it.
+    pub(crate) fn hall_tab_shown(&self) -> bool {
+        matches!(self.tabs.get(self.active_tab), Some(crate::tabs::Tab::Panel { kind: PanelKind::NeedsYou }))
+    }
+
+    /// Her chat (or her terminal) beside the Hall, in the Hall's tab.
+    pub(crate) fn open_beside_hall(&mut self, member: Member, terminal: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let view = self.chat(&member.terminal).unwrap_or_else(|| self.make_chat(&member, window, cx));
+        view.update(cx, |v, cx| {
+            v.set_terminal(terminal, cx);
+            if !terminal {
+                v.jump_to_bottom(cx);
+                v.focus_input(window, cx);
+            }
+        });
+        self.hall_chat = Some((member, view));
+        cx.notify();
+    }
+
     pub(crate) fn leave_panel_tab(&mut self) {
         if matches!(self.tabs.get(self.active_tab), Some(crate::tabs::Tab::Panel { .. })) {
             self.active_tab = 0;
