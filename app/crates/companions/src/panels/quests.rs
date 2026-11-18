@@ -217,7 +217,11 @@ impl Main {
         if let Some(w) = self.snapshot.as_ref().and_then(|s| s.quests.as_ref()).and_then(|q| q.warning.clone()) {
             warnings.push(w);
         }
-        self.journal.update(cx, |v, cx| v.set_data(quests, list_w as f32, warnings, window, cx));
+        let spent = self.machine.read(cx).quest_spends();
+        self.journal.update(cx, |v, cx| {
+            v.set_spent(spent, cx);
+            v.set_data(quests, list_w as f32, warnings, window, cx);
+        });
         self.journal.clone().cached(gpui::StyleRefinement::default().size_full()).into_any_element()
     }
 

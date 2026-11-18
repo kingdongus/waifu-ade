@@ -41,6 +41,8 @@ pub struct JournalView {
     repo: PathBuf,
     roster: Arc<Roster>,
     quests: Rc<Vec<ObservedQuest>>,
+    /// What each quest has spent, as the Machine has it on record.
+    spent: Rc<std::collections::BTreeMap<String, companion_state::machine::QuestSpend>>,
     filter: Filter,
     indices: Vec<usize>,
     selected: Option<String>,
@@ -108,6 +110,7 @@ impl JournalView {
             repo,
             roster,
             quests: Rc::new(vec![]),
+            spent: Default::default(),
             filter: Filter::default(),
             indices: vec![],
             selected: None,
@@ -146,6 +149,17 @@ impl JournalView {
             self.scroll.offset(),
             companion_hub::rpg_ui::layout(self.width).1
         )
+    }
+    /// What the quests have spent; the cards are drawn again when it changed.
+    pub fn set_spent(
+        &mut self,
+        spent: Rc<std::collections::BTreeMap<String, companion_state::machine::QuestSpend>>,
+        cx: &mut Context<Self>,
+    ) {
+        if !Rc::ptr_eq(&self.spent, &spent) {
+            self.spent = spent;
+            cx.notify();
+        }
     }
     pub fn set_data(
         &mut self,
@@ -262,6 +276,22 @@ impl JournalView {
                             .text_color(color("textSecondary"))
                             .child(format!("{label} {}", value.map_or("Unknown".into(), |n| format!("{n}/5")))),
                     ),
+            );
+        }
+        // What the quest has cost so far, where a session of it has been on record.
+        if let Some(s) = self.spent.get(&q.id).filter(|s| s.tokens.is_some() || s.cost.is_some()) {
+            let parts: Vec<String> = [
+                s.tokens.map(|t| format!("{} tokens", companion_state::machine::count(t.total() as f64))),
+                s.cost.map(|c| if c >= 100.0 { format!("${c:.0}") } else { format!("${c:.2}") }),
+            ]
+            .into_iter()
+            .flatten()
+            .collect();
+            estimates = estimates.child(
+                div()
+                    .text_size(px(crate::tokens::text::BODY))
+                    .text_color(color("textSecondary"))
+                    .child(format!("Spent {}", parts.join(" · "))),
             );
         }
         let who = |character: &str, label: String| {

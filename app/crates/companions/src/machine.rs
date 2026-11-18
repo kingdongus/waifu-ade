@@ -8,7 +8,8 @@ use companion_chat::extras::Roster;
 use companion_hub::world::{Member, Status, basename};
 use companion_state::{
     StateDir,
-    machine::{self, Hog, Load, Row, Sample, Seat, Series, Snapshot, Sort, Spend, Spending, Tokens, Who, insights},
+    machine::{self, Hog, Ledger, Load, Row, Sample, Seat, Series, Snapshot, Sort, Spend, Spending, Tokens, Told, Who, insights},
+    observe::ObservedQuest,
 };
 use gpui::{AnyElement, Context, Entity, PathBuilder, ScrollHandle, SharedString, Window, canvas, div, point, prelude::*, px};
 use std::{
@@ -18,10 +19,18 @@ use std::{
     time::{Duration, Instant},
 };
 
-/// Between two samples.
+/// Between two samples while the view is open.
 const EVERY: Duration = Duration::from_secs(2);
-/// Not drawn for this long, the view is closed: sampling stops.
+/// Between two samples while it is closed: enough for a history to be there when it opens, and for a
+/// session's spending to be on record before it ends.
+const IDLE_EVERY_MS: u64 = 10_000;
+/// The loop turns every two seconds and a sample is stamped when it is done: a little under the interval
+/// is what lets the turn at ten seconds through.
+const IDLE_SLACK_MS: u64 = 1000;
+/// Not drawn for this long, the view is closed.
 const SHOWN: Duration = Duration::from_secs(5);
+/// The ledger is saved at most this often.
+const SAVE_EVERY: Duration = Duration::from_secs(30);
 /// The spending rate is taken over this much of the recent past.
 const RATE_WINDOW_MS: u64 = 60_000;
 
@@ -34,6 +43,9 @@ const EDGE: u32 = 0x3d374b;
 /// A row asks for its waifu's chat.
 pub struct Open(pub String);
 impl gpui::EventEmitter<Open> for MachineView {}
+/// What the quests have spent changed.
+pub struct Recorded;
+impl gpui::EventEmitter<Recorded> for MachineView {}
 
 const SORTS: [(Sort, &str, &str); 4] = [
     (Sort::Processor, "processor", "Processor"),
@@ -41,6 +53,17 @@ const SORTS: [(Sort, &str, &str); 4] = [
     (Sort::Rate, "rate", "Tokens / min"),
     (Sort::Tokens, "tokens", "Tokens"),
 ];
+
+/// What the rows stand for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Group {
+    Waifus,
+    Projects,
+    Quests,
+}
+
+const GROUPS: [(Group, &str, &str); 3] =
+    [(Group::Waifus, "waifus", "Waifus"), (Group::Projects, "projects", "Projects"), (Group::Quests, "quests", "Quests")];
 
 /// What one sample brought back from the background.
 struct Sampled {
@@ -68,16 +91,24 @@ pub struct MachineView {
     /// Where each session was rooted at the last sample.
     roots: HashMap<String, u32>,
     series: HashMap<String, Series>,
-    /// The waifus together. Its token count is what they spent while the view was open: a session that
-    /// joins brings its past with it, which is not spending now.
+    /// The waifus together. Its token count is what they spent while the app ran: a session that joins
+    /// brings its past with it, which is not spending now.
     all: Series,
     spent_open: u64,
+    app_home: PathBuf,
+    quests: std::rc::Rc<Vec<ObservedQuest>>,
+    /// What every session spent, kept across their ends and the app's restarts.
+    ledger: Ledger,
+    ledger_dirty: bool,
+    ledger_saved: Instant,
+    /// The ledger added up by quest, made again when it changes.
+    quest_spends: std::rc::Rc<std::collections::BTreeMap<String, machine::QuestSpend>>,
     spending: Arc<Mutex<Spending>>,
     cores: usize,
     ram_kb: u64,
     error: Option<String>,
     sort: Sort,
-    by_project: bool,
+    group: Group,
     selected: Option<String>,
     scroll: ScrollHandle,
     /// A redraw is already on its way.
@@ -89,7 +120,20 @@ fn now_ms() -> u64 {
 }
 
 impl MachineView {
-    pub fn new(repo: PathBuf, roster: Arc<Roster>, state: StateDir, core: Entity<Core>, cx: &mut Context<Self>) -> Self {
+    pub fn new(repo: PathBuf, app_home: PathBuf, roster: Arc<Roster>, state: StateDir, core: Entity<Core>, cx: &mut Context<Self>) -> Self {
+        let ledger = Ledger::read(&app_home);
+        // A quit between two saves still leaves the last spending on record.
+        cx.on_app_quit(|v: &mut Self, cx| {
+            let save = std::mem::take(&mut v.ledger_dirty).then(|| (v.ledger.clone(), v.app_home.clone()));
+            cx.background_executor().spawn(async move {
+                if let Some((ledger, home)) = save
+                    && let Err(e) = ledger.write(&home)
+                {
+                    eprintln!("machine ledger: {e}");
+                }
+            })
+        })
+        .detach();
         cx.spawn(async move |this, cx| {
             loop {
                 cx.background_executor().timer(EVERY).await;
@@ -113,6 +157,12 @@ impl MachineView {
             spends: HashMap::new(),
             roots: HashMap::new(),
             spent_open: 0,
+            quests: Default::default(),
+            quest_spends: std::rc::Rc::new(ledger.quests()),
+            ledger,
+            ledger_dirty: false,
+            ledger_saved: Instant::now(),
+            app_home,
             series: HashMap::new(),
             all: Series::default(),
             spending: Arc::new(Mutex::new(Spending::default())),
@@ -120,11 +170,26 @@ impl MachineView {
             ram_kb: 0,
             error: None,
             sort: Sort::Processor,
-            by_project: false,
+            group: Group::Waifus,
             selected: None,
             scroll: ScrollHandle::new(),
             waking: false,
         }
+    }
+
+    /// The quests as last observed: which session works on which.
+    pub fn set_quests(&mut self, quests: std::rc::Rc<Vec<ObservedQuest>>) {
+        self.quests = quests;
+    }
+
+    /// What each quest has spent over all its sessions, by quest id, for the views that show quests.
+    pub fn quest_spends(&self) -> std::rc::Rc<std::collections::BTreeMap<String, machine::QuestSpend>> {
+        self.quest_spends.clone()
+    }
+
+    /// The quest a session works on, with its title.
+    fn quest_of(&self, terminal: &str, spawn: &str) -> Option<&ObservedQuest> {
+        self.quests.iter().find(|q| q.attempt.as_ref().is_some_and(|a| a.spawn == spawn && a.terminal.as_deref() == Some(terminal)))
     }
 
     /// Who is on the field now.
@@ -138,12 +203,14 @@ impl MachineView {
     /// One line for the self-test.
     pub(crate) fn debug_state(&self) -> String {
         format!(
-            "rows={} sampled={} measured={} sort={} by_project={} selected={:?} error={:?}",
+            "rows={} sampled={} measured={} sort={} group={} quests={} recorded={} selected={:?} error={:?}",
             self.members.len(),
             self.snapshot.is_some(),
             self.measured,
             SORTS.iter().find(|s| s.0 == self.sort).map_or("", |s| s.1),
-            self.by_project,
+            GROUPS.iter().find(|g| g.0 == self.group).map_or("", |g| g.1),
+            self.quest_spends.len(),
+            self.ledger.sessions.len(),
             self.selected,
             self.error
         )
@@ -153,16 +220,15 @@ impl MachineView {
         self.seen.is_some_and(|at| at.elapsed() < SHOWN)
     }
 
-    /// Takes a sample while the view is shown. Closed, it forgets the last one: the next opening starts afresh,
-    /// since processor use is the difference between two samples close together.
+    /// Takes a sample: every turn of the loop while the view is shown, and now and then while it is not.
     fn tick(&mut self, cx: &mut Context<Self>) {
-        if !self.shown() {
-            self.before = None;
-            self.measured = false;
+        let since = self.before.as_ref().map(|b| now_ms().saturating_sub(b.at_ms));
+        // Two samples too close together would turn one step of the process table's clock into a burst.
+        if self.busy || since.is_some_and(|ms| ms < if self.shown() { 1000 } else { IDLE_EVERY_MS - IDLE_SLACK_MS }) {
             return;
         }
-        // Two samples too close together would turn one step of the process table's clock into a burst.
-        if self.busy || self.before.as_ref().is_some_and(|b| now_ms().saturating_sub(b.at_ms) < 1000) {
+        // Closed and with nobody on the field, there is nothing to keep a past of.
+        if !self.shown() && self.members.is_empty() {
             return;
         }
         self.busy = true;
@@ -210,13 +276,56 @@ impl MachineView {
             let _ = this.update(cx, |v, cx| {
                 v.busy = false;
                 match result {
-                    Ok(s) => v.take(s),
+                    Ok(s) => {
+                        v.record(&s.spends, cx);
+                        v.take(s);
+                    }
                     Err(e) => v.error = Some(e),
                 }
                 cx.notify();
             });
         })
         .detach();
+    }
+
+    /// Puts what the sessions spent on record, each with the quest it works on.
+    fn record(&mut self, spends: &HashMap<String, Spend>, cx: &mut Context<Self>) {
+        let now = now_ms();
+        let mut changed = self.ledger.prune(now);
+        for m in &self.members {
+            let Some(spend) = spends.get(&m.key()) else { continue };
+            let quest = self.quest_of(&m.terminal, &m.spawn).map(|q| (q.id.clone(), q.title.clone()));
+            let told = Told {
+                key: &m.key(),
+                character: &m.character,
+                project: &m.project,
+                agent: &m.agent,
+                quest: quest.as_ref().map(|(id, title)| (id.as_str(), title.as_str())),
+            };
+            changed |= self.ledger.record(&told, spend, now);
+        }
+        if changed {
+            self.ledger_dirty = true;
+            let spends = self.ledger.quests();
+            if spends != *self.quest_spends {
+                self.quest_spends = std::rc::Rc::new(spends);
+                cx.emit(Recorded);
+            }
+        }
+        // Written off the main thread, and not at every sample. A write that failed is tried again.
+        if self.ledger_dirty && self.ledger_saved.elapsed() >= SAVE_EVERY {
+            self.ledger_dirty = false;
+            self.ledger_saved = Instant::now();
+            let (ledger, home) = (self.ledger.clone(), self.app_home.clone());
+            let write = cx.background_executor().spawn(async move { ledger.write(&home) });
+            cx.spawn(async move |this, cx| {
+                if let Err(e) = write.await {
+                    eprintln!("machine ledger: {e}");
+                    let _ = this.update(cx, |v, _| v.ledger_dirty = true);
+                }
+            })
+            .detach();
+        }
     }
 
     fn take(&mut self, s: Sampled) {
@@ -265,19 +374,21 @@ impl MachineView {
     }
 }
 
-/// A line through `values` (oldest first) in a box, scaled so that `top` reaches its upper edge.
-fn spark(values: Vec<f32>, top: f32, rgb: u32, w: f32, h: f32) -> AnyElement {
+/// A line through `points` (when, and how much; oldest first) in a box, across the time they cover and
+/// scaled so that `top` reaches its upper edge.
+fn spark(points: Vec<(u64, f32)>, top: f32, rgb: u32, w: f32, h: f32) -> AnyElement {
     canvas(
         |_, _, _| (),
         move |b, _, window, _| {
-            if values.len() < 2 || top <= 0. {
+            let (Some(first), Some(last)) = (points.first().map(|p| p.0), points.last().map(|p| p.0)) else { return };
+            if last <= first || top <= 0. {
                 return;
             }
             let (x0, y0, w, h) = (f32::from(b.origin.x), f32::from(b.origin.y), f32::from(b.size.width), f32::from(b.size.height));
-            let step = w / (values.len() - 1) as f32;
             let mut path = PathBuilder::stroke(px(1.5));
-            for (i, v) in values.iter().enumerate() {
-                let p = point(px(x0 + step * i as f32), px(y0 + h - 1. - (v / top).clamp(0., 1.) * (h - 2.)));
+            for (i, (at, v)) in points.iter().enumerate() {
+                let x = at.saturating_sub(first) as f32 / (last - first) as f32;
+                let p = point(px(x0 + w * x), px(y0 + h - 1. - (v / top).clamp(0., 1.) * (h - 2.)));
                 if i == 0 { path.move_to(p) } else { path.line_to(p) }
             }
             if let Ok(path) = path.build() {
@@ -345,10 +456,10 @@ impl MachineView {
         let total: u64 = tokens.iter().map(Tokens::total).sum();
         let costs: Vec<f64> = self.spends.values().filter_map(|s| s.cost).collect();
         let rate = self.all.token_rate(now_ms(), RATE_WINDOW_MS);
-        let cpu_line: Vec<f32> = self.all.cpu.iter().copied().collect();
-        let top = cpu_line.iter().copied().fold(1.0, f32::max);
+        let cpu_line = self.all.cpu_points();
+        let top = cpu_line.iter().map(|p| p.1).fold(1.0, f32::max);
         let rates = self.all.token_rates();
-        let rate_top = rates.iter().copied().fold(1.0, f32::max);
+        let rate_top = rates.iter().map(|p| p.1).fold(1.0, f32::max);
         div()
             .flex()
             .flex_wrap()
@@ -390,21 +501,17 @@ impl MachineView {
     fn head(&self, cx: &mut Context<Self>) -> gpui::Div {
         use crate::controls::{Tone, flat_toned};
         let mut row = div().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
-        for (project, label) in [(false, "Waifus"), (true, "Projects")] {
+        for (group, id, label) in GROUPS {
             row = row.child(
-                flat_toned(
-                    format!("machine-group-{}", label.to_lowercase()),
-                    label,
-                    if self.by_project == project { Tone::Chosen } else { Tone::Plain },
-                )
-                .tab_index(0)
-                .relative()
-                .children(crate::probe::mark(&format!("machine-group-{}", label.to_lowercase())))
-                .on_click(cx.listener(move |v, _, _, cx| {
-                    v.by_project = project;
-                    v.selected = None;
-                    cx.notify();
-                })),
+                flat_toned(format!("machine-group-{id}"), label, if self.group == group { Tone::Chosen } else { Tone::Plain })
+                    .tab_index(0)
+                    .relative()
+                    .children(crate::probe::mark(&format!("machine-group-{id}")))
+                    .on_click(cx.listener(move |v, _, _, cx| {
+                        v.group = group;
+                        v.selected = None;
+                        cx.notify();
+                    })),
             );
         }
         row = row.child(dim("Heaviest first by").ml(px(crate::tokens::space::L)));
@@ -422,7 +529,7 @@ impl MachineView {
         }
         row.child(crate::ui::info(
             "machine-info",
-            "Sampled every two seconds while this view is open. Processor use is what a waifu's processes used between two samples; a process that starts and ends in between is not seen. Memory is resident memory, which counts shared pages for each process that holds them. Tokens are what each harness records for its own session.",
+            "Sampled every two seconds while this view is open and every ten while it is closed; the lines reach back half an hour at most. A quest's tokens and cost are those of every session that worked on it while the app was running. Processor use is what a waifu's processes used between two samples; a process that starts and ends in between is not seen. Memory is resident memory, which counts shared pages for each process that holds them. Tokens are what each harness records for its own session.",
         ))
     }
 
@@ -549,21 +656,16 @@ impl MachineView {
     fn detail(&self, r: &Row, cx: &mut Context<Self>) -> gpui::Div {
         let mut left = div().flex().flex_col().gap(px(crate::tokens::space::XS)).w(px(330.)).flex_none();
         if let Some(s) = self.series.get(&r.key) {
-            let cpu: Vec<f32> = s.cpu.iter().copied().collect();
-            let top = cpu.iter().copied().fold(1.0, f32::max);
+            let cpu = s.cpu_points();
+            let peak = cpu.iter().map(|p| p.1).fold(0., f32::max);
+            let top = peak.max(1.0);
             let rates = s.token_rates();
-            let rate_top = rates.iter().copied().fold(1.0, f32::max);
+            let rate_peak = rates.iter().map(|p| p.1).fold(0., f32::max);
+            let rate_top = rate_peak.max(1.0);
             left = left
-                .child(dim(format!(
-                    "Processor · last {} · peak {}",
-                    span(cpu.len()),
-                    cores(f64::from(cpu.iter().copied().fold(0., f32::max)))
-                )))
+                .child(dim(format!("Processor · last {} · peak {}", span(s.span_ms()), cores(f64::from(peak)))))
                 .child(spark(cpu, top, PROCESSOR, 320., 44.))
-                .child(
-                    dim(format!("Tokens a minute · peak {}", machine::count(f64::from(rates.iter().copied().fold(0., f32::max)))))
-                        .mt(px(6.)),
-                )
+                .child(dim(format!("Tokens a minute · peak {}", machine::count(f64::from(rate_peak)))).mt(px(6.)))
                 .child(spark(rates, rate_top, TOKENS, 320., 44.));
         }
         let mut programs = div().flex().flex_col().gap(px(2.)).flex_1().min_w(px(220.)).child(dim(format!(
@@ -678,9 +780,9 @@ impl MachineView {
     }
 }
 
-/// How long `samples` samples cover, in words.
-fn span(samples: usize) -> String {
-    let seconds = samples as u64 * EVERY.as_secs();
+/// A length of time in words.
+fn span(ms: u64) -> String {
+    let seconds = ms / 1000;
     if seconds >= 120 { format!("{} min", seconds / 60) } else { format!("{seconds} s") }
 }
 
@@ -724,7 +826,16 @@ impl Render for MachineView {
         let who = self.who();
         let waifus = machine::waifu_rows(&who, &snapshot, &self.spends, &self.series, now_ms(), RATE_WINDOW_MS);
         let notes = if self.measured { insights(&waifus) } else { vec![] };
-        let mut rows = if self.by_project { machine::project_rows(&waifus, &who) } else { waifus };
+        let mut rows = match self.group {
+            Group::Waifus => waifus,
+            Group::Projects => machine::project_rows(&waifus, &who),
+            Group::Quests => {
+                let live: HashMap<String, String> =
+                    self.members.iter().filter_map(|m| self.quest_of(&m.terminal, &m.spawn).map(|q| (m.key(), q.id.clone()))).collect();
+                let states = |id: &str| self.quests.iter().find(|q| q.id == id).map(|q| (q.title.clone(), q.state.clone()));
+                machine::quest_rows(&waifus, &live, &self.ledger, &states)
+            }
+        };
         machine::sort_rows(&mut rows, self.sort);
         let peak_cpu = rows.iter().map(|r| r.load.cpu).fold(0.0, f64::max).max(snapshot.other.cpu);
         let peak_rss = rows.iter().map(|r| r.load.rss_kb).max().unwrap_or(0).max(snapshot.other.rss_kb);
@@ -745,7 +856,10 @@ impl Render for MachineView {
             .flex_col()
             .gap(px(crate::tokens::space::XS));
         if rows.is_empty() {
-            list = list.child(dim("No waifu is on the field.").p(px(crate::tokens::space::M)));
+            list = list.child(
+                dim(if self.group == Group::Quests { "No quest has spent anything on record yet." } else { "No waifu is on the field." })
+                    .p(px(crate::tokens::space::M)),
+            );
         }
         for r in &rows {
             list = list.child(self.row(r, peak_cpu, peak_rss, cx));

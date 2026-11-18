@@ -117,13 +117,14 @@ Pixel artwork uses nearest-neighbor rendering; application text and controls rem
 **The Machine** (the gauge in the toolbar, or "machine" in the command palette) shows where the processor, the memory and the tokens go while you watch.
 
 - **Totals** at the top: the processor and memory the waifus take together, against what this Mac has; the tokens they spend a minute and have spent since their sessions began; and what those sessions cost.
-- **A row for each waifu**, heaviest first by the measure you choose (processor, memory, tokens a minute, tokens). **Projects** adds the rows up by project. Under them stand the app itself, herdr-core, and everything else on the Mac, so that the waifus' share can be read against the rest.
-- **Click a row** for its last five minutes, the programs behind its load (a build, a test run, a language server), and where its tokens went: read from the cache, written to it, sent fresh, or output. The chat button opens her chat.
+- **A row for each waifu**, heaviest first by the measure you choose (processor, memory, tokens a minute, tokens). **Projects** adds the rows up by project. **Quests** shows each quest's tokens and cost over every session that worked on it, with the load of whoever works on it now; the Quest Journal's cards show the same spending. Under them stand the app itself, herdr-core, and everything else on the Mac, so that the waifus' share can be read against the rest.
+- **Click a row** for its recent past (up to half an hour), the programs behind its load (a build, a test run, a language server), and where its tokens went: read from the cache, written to it, sent fresh, or output. The chat button opens her chat.
 - **Notes** above the table name what stands out: a program that keeps more than a core and a half busy, a waifu who is not working and holds more than a gigabyte, a long session that reads less than half its input from the cache.
 
 How it measures, and what that leaves out:
 
-- It samples every two seconds, and only while the view is open. Its history starts when you open it.
+- It samples every two seconds while the view is open and every ten while it is closed, as long as the app runs, and keeps the last half hour: the lines are there when you open it.
+- What each session spent is kept on record in `<WAIFU_HOME>/machine-ledger.json` (for ninety days after its last change), so a quest's spending stays known after its waifu is dismissed. A session that begins and ends while the app is closed is never seen, and a quest's sum misses it.
 - A waifu's load is that of every process under her session in the terminal. A process she detached from her terminal is counted under "Everything else", and one that starts and ends between two samples is not seen.
 - Memory is resident memory, which counts a shared page once for each process holding it: the sum reads high.
 - Tokens come from each harness's own record: Claude Code's transcript, Codex's session file, and for OpenCode what its plugin reports (from the session's next reply after this version is installed). Claude Code's subagents write their own transcripts and are not in her sum.

@@ -264,7 +264,10 @@ for toolbar_id, toolbar_index, toolbar_panel in [
 # The Machine reads the real process table (the test's sessions have no processes of their own): two samples
 # give the processor's use, and the rows can be put together by project.
 CASES["machine"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 click machine-group-projects; 6.2 click machine-sort-memory"], window="panel:machine",
-    stdout_expect=["machine: rows=3 sampled=true measured=true sort=memory by_project=true"])
+    stdout_expect=["machine: rows=3 sampled=true measured=true sort=memory group=projects"])
+# It samples while it is closed too: opened late, it has its two samples already. Its rows can stand for quests.
+CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 click toolbar-9; 13.0 click machine-group-quests"], window="panel:machine",
+    stdout_expect=["machine: rows=3 sampled=true measured=true sort=processor group=quests"])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

@@ -269,10 +269,7 @@ impl Main {
                 self.memories.update(cx, |v, _| v.width = list_w);
                 self.memories.clone().into_any_element()
             }
-            PanelKind::Machine => {
-                self.machine.update(cx, |v, cx| v.set_members(&self.hub_members, cx));
-                self.machine.clone().into_any_element()
-            }
+            PanelKind::Machine => self.machine.clone().into_any_element(),
             PanelKind::Beacon => self.beacon_panel(cx),
             PanelKind::Quests => self.quests_panel(list_w, window, cx),
             PanelKind::Leaderboard => self.leaderboard_panel(list_w, window, cx),

@@ -443,7 +443,11 @@ impl Main {
         let project_agent = cx.new(|cx| SelectState::new(AgentChoice::ALL.to_vec(), Some(IndexPath::new(0)), window, cx));
         let inventory = cx.new(|cx| inventory::InventoryView::new(app_home.clone(), window, cx));
         cx.subscribe(&inventory, |this, _, ev: &inventory::InventoryBroadcast, cx| this.broadcast_key_items(ev.0, cx)).detach();
-        let machine = cx.new(|cx| machine::MachineView::new(crate::ui::repo(), roster.clone(), StateDir::discover(), core.clone(), cx));
+        let machine = cx.new(|cx| {
+            machine::MachineView::new(crate::ui::repo(), app_home.clone(), roster.clone(), StateDir::discover(), core.clone(), cx)
+        });
+        // A quest's card shows what it spent: drawn again when that changed.
+        cx.subscribe(&machine, |_, _, _: &machine::Recorded, cx| cx.notify()).detach();
         cx.subscribe_in(&machine, window, |this, _, ev: &machine::Open, w, cx| {
             if let Some(m) = this.hub_members.iter().find(|m| m.terminal == ev.0).cloned() {
                 this.open_member(m, w, cx);

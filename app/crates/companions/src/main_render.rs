@@ -62,7 +62,13 @@ impl Render for Main {
             if self.snapshot.is_none() {
                 self.rebuild_quests(); // the board fallback reads the field's sessions
             }
+            // The Machine samples whether or not it is shown: it is told who is on the field.
+            let members = self.hub_members.clone();
+            self.machine.update(cx, |v, cx| v.set_members(&members, cx));
         }
+        // And which quests they work on (the same list as before is only compared).
+        let quests = self.quest_watch.quests();
+        self.machine.update(cx, |v, _| v.set_quests(quests));
         let busy = self.busy.clone();
         self.hub.update(cx, |h, _| h.set_busy(&busy));
         let targets = companion_hub::hearth::Target::ALL;

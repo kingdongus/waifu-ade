@@ -7,9 +7,9 @@
 
 use crate::StateDir;
 use memchr::memmem;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::{HashMap, VecDeque};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::fs;
 use std::io::{self, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
@@ -255,7 +255,8 @@ enum Owner<'a> {
 }
 
 /// Tokens a session has spent since it began.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Tokens {
     /// Sent fresh: input that was neither read from the cache nor written to it.
     pub input: u64,
@@ -275,6 +276,15 @@ impl Tokens {
         let input = self.input + self.cached + self.cache_write;
         (input > 0).then(|| self.cached as f64 / input as f64)
     }
+    /// What is left of this count after `o` is taken from it, never below nothing.
+    pub fn minus(self, o: Tokens) -> Tokens {
+        Tokens {
+            input: self.input.saturating_sub(o.input),
+            cached: self.cached.saturating_sub(o.cached),
+            cache_write: self.cache_write.saturating_sub(o.cache_write),
+            output: self.output.saturating_sub(o.output),
+        }
+    }
     pub fn plus(self, o: Tokens) -> Tokens {
         Tokens {
             input: self.input + o.input,
@@ -292,6 +302,8 @@ pub struct Spend {
     /// US dollars, where the harness prices its use.
     pub cost: Option<f64>,
     pub model: Option<String>,
+    /// The record the counts come from (a transcript's path): when it changes, the counts began again.
+    pub epoch: Option<String>,
 }
 
 /// The last running total in a Codex rollout's text (its tail is enough): Codex writes one after every reply.
@@ -479,6 +491,7 @@ impl Spending {
                 let Some(raw) = json("vitals-raw") else { return Spend::default() };
                 let report = &raw["report"];
                 let mut spend = Spend {
+                    epoch: report["transcript_path"].as_str().map(str::to_string),
                     tokens: None,
                     cost: report["cost"]["total_cost_usd"].as_f64().filter(|c| c.is_finite() && *c >= 0.0),
                     model: report["model"]["display_name"].as_str().map(str::to_string),
@@ -508,7 +521,12 @@ impl Spending {
                         path
                     }
                 };
-                Spend { tokens: path.and_then(|p| tail(&p, 256 * 1024).ok()).and_then(|t| codex_tokens(&t)), cost: None, model: None }
+                Spend {
+                    epoch: path.as_ref().map(|p| p.to_string_lossy().into_owned()),
+                    tokens: path.and_then(|p| tail(&p, 256 * 1024).ok()).and_then(|t| codex_tokens(&t)),
+                    cost: None,
+                    model: None,
+                }
             }
             _ => {
                 let Some(v) = json("vitals") else { return Spend::default() };
@@ -518,7 +536,7 @@ impl Spending {
                     (Some(input), Some(cached), Some(cache_write), Some(output)) => Some(Tokens { input, cached, cache_write, output }),
                     _ => None,
                 };
-                Spend { tokens, cost: u["cost"].as_f64().filter(|c| c.is_finite() && *c >= 0.0), model: None }
+                Spend { tokens, cost: u["cost"].as_f64().filter(|c| c.is_finite() && *c >= 0.0), model: None, epoch: None }
             }
         }
     }
@@ -530,12 +548,16 @@ impl Spending {
     }
 }
 
-/// How many samples a [`Series`] keeps: at one every two seconds, five minutes.
-pub const KEPT: usize = 150;
+/// How many samples a [`Series`] keeps at most, and how far back: half an hour at one sample every ten
+/// seconds, with room for the faster sampling of an open view.
+pub const KEPT: usize = 900;
+pub const HISTORY_MS: u64 = 30 * 60_000;
 
 /// A session's recent past, one entry per sample, oldest first.
 #[derive(Debug, Clone, Default)]
 pub struct Series {
+    /// When each sample was taken.
+    pub at: VecDeque<u64>,
     pub cpu: VecDeque<f32>,
     pub rss_kb: VecDeque<u64>,
     /// When, and the running total then. A sample without a known total leaves no entry.
@@ -544,14 +566,25 @@ pub struct Series {
 
 impl Series {
     pub fn push(&mut self, at_ms: u64, load: &Load, tokens: Option<u64>) {
+        // The clock was set back: the past no longer lines up with now, and starts again.
+        if self.at.back().is_some_and(|last| at_ms < *last) {
+            *self = Series::default();
+        }
+        self.at.push_back(at_ms);
         self.cpu.push_back(load.cpu as f32);
         self.rss_kb.push_back(load.rss_kb);
         if let Some(total) = tokens {
             self.tokens.push_back((at_ms, total));
         }
-        self.cpu.truncate_front_to(KEPT);
-        self.rss_kb.truncate_front_to(KEPT);
-        self.tokens.truncate_front_to(KEPT);
+        let old = |at: u64| at_ms.saturating_sub(at) > HISTORY_MS;
+        while self.at.len() > KEPT || self.at.front().is_some_and(|at| old(*at)) {
+            self.at.pop_front();
+            self.cpu.pop_front();
+            self.rss_kb.pop_front();
+        }
+        while self.tokens.len() > KEPT || self.tokens.front().is_some_and(|(at, _)| old(*at)) {
+            self.tokens.pop_front();
+        }
     }
 
     /// Tokens a minute over the last `window_ms`, from the oldest entry inside it to the newest. A total that
@@ -563,29 +596,247 @@ impl Series {
         Some(last.saturating_sub(first) as f64 * 60_000.0 / span as f64)
     }
 
-    /// The token spending between each two neighbouring entries, in tokens a minute.
-    pub fn token_rates(&self) -> Vec<f32> {
+    /// Processor use at each sample, with its time.
+    pub fn cpu_points(&self) -> Vec<(u64, f32)> {
+        self.at.iter().copied().zip(self.cpu.iter().copied()).collect()
+    }
+
+    /// The token spending between each two neighbouring entries, in tokens a minute, at the later one's time.
+    pub fn token_rates(&self) -> Vec<(u64, f32)> {
         self.tokens
             .iter()
             .zip(self.tokens.iter().skip(1))
-            .map(
-                |((a_at, a), (b_at, b))| {
-                    if b_at > a_at { (b.saturating_sub(*a) as f64 * 60_000.0 / (b_at - a_at) as f64) as f32 } else { 0.0 }
-                },
-            )
+            .map(|((a_at, a), (b_at, b))| {
+                (*b_at, if b_at > a_at { (b.saturating_sub(*a) as f64 * 60_000.0 / (b_at - a_at) as f64) as f32 } else { 0.0 })
+            })
             .collect()
+    }
+
+    /// How long the samples reach back from the newest, in milliseconds.
+    pub fn span_ms(&self) -> u64 {
+        match (self.at.front(), self.at.back()) {
+            (Some(first), Some(last)) => last.saturating_sub(*first),
+            _ => 0,
+        }
     }
 }
 
-trait TruncateFront {
-    fn truncate_front_to(&mut self, len: usize);
+/// What each session has spent, kept by the app across sessions' ends and its own restarts, so that a
+/// quest's spending can still be told when the waifu who did it is gone. The app's own record: it lives in
+/// the app's folder, and nothing else reads it.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Ledger {
+    /// By `terminal:spawn`.
+    pub sessions: BTreeMap<String, Entry>,
 }
-impl<T> TruncateFront for VecDeque<T> {
-    fn truncate_front_to(&mut self, len: usize) {
-        while self.len() > len {
-            self.pop_front();
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Entry {
+    /// The quest the session worked on, if it was a quest's.
+    pub quest: Option<String>,
+    pub quest_title: Option<String>,
+    pub character: String,
+    pub project: String,
+    pub agent: String,
+    /// What the harness reports now.
+    pub live: Option<Tokens>,
+    pub live_cost: Option<f64>,
+    /// The record those counts come from; another one means they began again.
+    pub epoch: Option<String>,
+    /// What it had reported before its count began again (a new transcript in the same session).
+    pub banked: Tokens,
+    pub banked_cost: f64,
+    /// What it had already spent when it took up its quest: not the quest's spending.
+    pub quest_base: Tokens,
+    pub quest_base_cost: f64,
+    pub first_ms: u64,
+    pub last_ms: u64,
+}
+
+impl Entry {
+    pub fn tokens(&self) -> Option<Tokens> {
+        match self.live {
+            Some(live) => Some(self.banked.plus(live)),
+            None => (self.banked.total() > 0).then_some(self.banked),
         }
     }
+    pub fn cost(&self) -> Option<f64> {
+        match self.live_cost {
+            Some(live) => Some(self.banked_cost + live),
+            None => (self.banked_cost > 0.0).then_some(self.banked_cost),
+        }
+    }
+    /// What it spent on its quest: everything since it took the quest up.
+    pub fn quest_tokens(&self) -> Option<Tokens> {
+        self.tokens().map(|t| t.minus(self.quest_base))
+    }
+    pub fn quest_cost(&self) -> Option<f64> {
+        self.cost().map(|c| (c - self.quest_base_cost).max(0.0))
+    }
+}
+
+/// What is told about a session when it is recorded.
+pub struct Told<'a> {
+    pub key: &'a str,
+    pub character: &'a str,
+    pub project: &'a str,
+    pub agent: &'a str,
+    /// The quest it works on, with its title.
+    pub quest: Option<(&'a str, &'a str)>,
+}
+
+/// A quest's spending over every session that worked on it.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct QuestSpend {
+    pub title: String,
+    pub sessions: usize,
+    pub tokens: Option<Tokens>,
+    pub cost: Option<f64>,
+    pub last_ms: u64,
+}
+
+/// Entries not seen for this long are dropped.
+pub const LEDGER_KEEPS_MS: u64 = 90 * 24 * 3_600_000;
+
+impl Ledger {
+    fn path(app_home: &Path) -> PathBuf {
+        app_home.join("machine-ledger.json")
+    }
+
+    /// The saved ledger; a missing or unreadable file is an empty one.
+    pub fn read(app_home: &Path) -> Ledger {
+        fs::read_to_string(Self::path(app_home)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default()
+    }
+
+    pub fn write(&self, app_home: &Path) -> io::Result<()> {
+        fs::create_dir_all(app_home)?;
+        crate::replace_atomic(&Self::path(app_home), serde_json::to_string(self).map_err(io::Error::other)?.as_bytes())
+    }
+
+    /// Takes in what a session reports now. A count lower than the last is a count that began again: what
+    /// was reported before is kept and the new count added to it. True when the record changed.
+    pub fn record(&mut self, told: &Told, spend: &Spend, now_ms: u64) -> bool {
+        if spend.tokens.is_none() && spend.cost.is_none() && told.quest.is_none() && !self.sessions.contains_key(told.key) {
+            return false;
+        }
+        let known = self.sessions.contains_key(told.key);
+        let e = self.sessions.entry(told.key.to_string()).or_insert_with(|| Entry { first_ms: now_ms, ..Default::default() });
+        let before = e.clone();
+        (e.character, e.project, e.agent) = (told.character.to_string(), told.project.to_string(), told.agent.to_string());
+        // A session takes up one quest and keeps it. One that was already on record before it did had spent
+        // on other things: only what comes after is the quest's. (A session first seen with its quest is
+        // the quest's from its start, as a quest's own waifu is.)
+        if e.quest.is_none()
+            && let Some((id, title)) = told.quest
+        {
+            e.quest = Some(id.to_string());
+            e.quest_title = Some(title.to_string());
+            if known {
+                e.quest_base = e.tokens().unwrap_or_default();
+                e.quest_base_cost = e.cost().unwrap_or(0.0);
+            }
+        }
+        // The counts began again when they come from another record. Where the record is not known
+        // (OpenCode), a count below the last one says the same.
+        let again = match (&e.epoch, &spend.epoch) {
+            (Some(was), Some(now)) => was != now,
+            (None, None) => spend.tokens.zip(e.live).is_some_and(|(now, was)| now.total() < was.total()),
+            _ => false,
+        };
+        if again {
+            if let Some(was) = e.live.take() {
+                e.banked = e.banked.plus(was);
+            }
+            // The price is banked only when it, too, began again: a harness may keep counting it through.
+            if let Some(was) = e.live_cost.filter(|was| spend.cost.is_some_and(|now| now < *was)) {
+                e.banked_cost += was;
+            }
+        }
+        if spend.epoch.is_some() {
+            e.epoch = spend.epoch.clone();
+        }
+        if let Some(now) = spend.tokens {
+            e.live = Some(now);
+        }
+        if let Some(now) = spend.cost {
+            e.live_cost = Some(now);
+        }
+        // A session still on the field stays on record though it spends nothing: its entry is touched once a day.
+        let changed = *e != before || now_ms.saturating_sub(e.last_ms) > 24 * 3_600_000;
+        if changed {
+            e.last_ms = now_ms;
+        }
+        changed
+    }
+
+    /// Drops what has not changed for [`LEDGER_KEEPS_MS`]. True when something was dropped.
+    pub fn prune(&mut self, now_ms: u64) -> bool {
+        let before = self.sessions.len();
+        self.sessions.retain(|_, e| now_ms.saturating_sub(e.last_ms) <= LEDGER_KEEPS_MS);
+        self.sessions.len() != before
+    }
+
+    /// Every quest with a recorded session, by its id.
+    pub fn quests(&self) -> BTreeMap<String, QuestSpend> {
+        let mut out: BTreeMap<String, QuestSpend> = BTreeMap::new();
+        for e in self.sessions.values() {
+            let Some(id) = &e.quest else { continue };
+            let q = out.entry(id.clone()).or_default();
+            q.sessions += 1;
+            if q.last_ms <= e.last_ms {
+                q.last_ms = e.last_ms;
+                q.title = e.quest_title.clone().unwrap_or_default();
+            }
+            if let Some(t) = e.quest_tokens() {
+                q.tokens = Some(q.tokens.unwrap_or_default().plus(t));
+            }
+            if let Some(c) = e.quest_cost() {
+                q.cost = Some(q.cost.unwrap_or(0.0) + c);
+            }
+        }
+        out
+    }
+}
+
+/// One row for each quest that has spent something or has a waifu at work: her load now, and the quest's
+/// spending over all its sessions. `live` maps a waifu's key to her quest.
+pub fn quest_rows(
+    waifus: &[Row],
+    live: &HashMap<String, String>,
+    ledger: &Ledger,
+    states: &dyn Fn(&str) -> Option<(String, String)>,
+) -> Vec<Row> {
+    let mut out: Vec<Row> = ledger
+        .quests()
+        .into_iter()
+        .map(|(id, q)| {
+            let (title, state) = states(&id).unwrap_or_else(|| (q.title.clone(), "not on the board".into()));
+            Row {
+                key: format!("quest:{id}"),
+                name: if title.is_empty() { "Untitled quest".into() } else { title },
+                place: format!("{state} · {} session{}", q.sessions, if q.sessions == 1 { "" } else { "s" }),
+                members: 0,
+                idle: false,
+                remote: false,
+                load: Load::default(),
+                tokens: q.tokens,
+                cost: q.cost,
+                model: None,
+                rate: None,
+            }
+        })
+        .collect();
+    for w in waifus {
+        let Some(row) = live.get(&w.key).and_then(|id| out.iter_mut().find(|r| r.key == format!("quest:{id}"))) else { continue };
+        row.members += 1;
+        row.load.merge(&w.load);
+        if let Some(rate) = w.rate {
+            row.rate = Some(row.rate.unwrap_or(0.0) + rate);
+        }
+    }
+    out
 }
 
 /// `1.2 GB`, `340 MB`: memory as a person reads it.
@@ -982,14 +1233,21 @@ mod tests {
         assert_eq!(s.cpu.len(), 4);
         assert_eq!(s.token_rate(90_000, 120_000), Some(2000.0), "3000 tokens in a minute and a half");
         assert_eq!(s.token_rate(90_000, 30_000), Some(0.0), "nothing in the last half minute");
-        assert_eq!(s.token_rates(), [3000.0, 0.0]);
+        assert_eq!(s.token_rates(), [(60_000, 3000.0), (90_000, 0.0)]);
+        assert_eq!((s.cpu_points()[1], s.span_ms()), ((30_000, 0.5), 90_000));
         // A total that fell is a session that began again, not negative spending.
         s.push(120_000, &load, Some(10));
         assert_eq!(s.token_rate(120_000, 60_000), Some(0.0));
         for n in 0..(KEPT as u64 + 20) {
             s.push(200_000 + n, &load, Some(n));
         }
-        assert_eq!((s.cpu.len(), s.rss_kb.len(), s.tokens.len()), (KEPT, KEPT, KEPT));
+        assert_eq!((s.at.len(), s.cpu.len(), s.rss_kb.len(), s.tokens.len()), (KEPT, KEPT, KEPT, KEPT));
+        // What is older than the history's length goes, however few samples there are.
+        s.push(200_000 + HISTORY_MS + 5000, &load, Some(7));
+        assert_eq!((s.at.len(), s.tokens.len(), s.span_ms()), (1, 1, 0));
+        // A clock set back starts the past again.
+        s.push(100, &load, Some(8));
+        assert_eq!((s.at.len(), s.span_ms()), (1, 0));
         assert_eq!(Series::default().token_rate(0, 1000), None);
     }
 
@@ -1021,6 +1279,7 @@ mod tests {
             tokens: Some(Tokens { input, cached, cache_write: 0, output: 1000 }),
             cost: Some(cost),
             model: None,
+            epoch: None,
         };
         spends.insert("t1:s".into(), spent(1_500_000, 500_000, 2.0));
         spends.insert("t2:s".into(), spent(10, 90, 0.5));
@@ -1080,5 +1339,103 @@ mod tests {
         assert!(insights(&[]).is_empty());
         let calm: Vec<Row> = rows.into_iter().filter(|r| r.name == "Vera").collect();
         assert!(insights(&calm).is_empty(), "nothing is said when nothing stands out");
+    }
+
+    #[test]
+    fn the_ledger_keeps_what_sessions_spent_and_adds_it_up_by_quest() {
+        let dir = std::env::temp_dir().join(format!("ledger-{}-{}", std::process::id(), line!()));
+        let _ = fs::remove_dir_all(&dir);
+        let mut ledger = Ledger::read(&dir);
+        assert_eq!(ledger, Ledger::default(), "no file is an empty ledger");
+        let told = |key: &'static str, quest: Option<(&'static str, &'static str)>| Told {
+            key,
+            character: "mina",
+            project: "/p/alpha",
+            agent: "claude",
+            quest,
+        };
+        let spend = |total: u64, cost: Option<f64>| Spend {
+            tokens: Some(Tokens { output: total, ..Default::default() }),
+            cost,
+            model: None,
+            epoch: None,
+        };
+        assert!(!ledger.record(&told("t0:s", None), &Spend::default(), 1), "a session with nothing to tell leaves no entry");
+        assert!(ledger.record(&told("t1:s", Some(("q1", "Fix search"))), &spend(100, Some(1.0)), 10));
+        assert!(!ledger.record(&told("t1:s", Some(("q1", "Fix search"))), &spend(100, Some(1.0)), 20), "nothing new");
+        assert_eq!(ledger.sessions["t1:s"].last_ms, 10);
+        // Her count began again (a new transcript): what she had spent stays and the new count is added.
+        assert!(ledger.record(&told("t1:s", Some(("q2", "Another"))), &spend(30, Some(0.25)), 30));
+        let e = &ledger.sessions["t1:s"];
+        assert_eq!(
+            (e.tokens().map(|t| t.total()), e.cost(), e.quest.as_deref()),
+            (Some(130), Some(1.25), Some("q1")),
+            "and her quest stays"
+        );
+        // Where the record is known, another record is what says so, whatever the counts are; a price that
+        // went on counting is not added twice, and a lower count from the same record is only a correction.
+        let from = |epoch: &str, total: u64, cost: f64| Spend { epoch: Some(epoch.into()), ..spend(total, Some(cost)) };
+        ledger.record(&told("t5:s", None), &from("a.jsonl", 100, 1.0), 31);
+        ledger.record(&told("t5:s", None), &from("a.jsonl", 90, 1.0), 32);
+        assert_eq!(ledger.sessions["t5:s"].tokens().map(|t| t.total()), Some(90));
+        ledger.record(&told("t5:s", None), &from("b.jsonl", 500, 1.5), 33);
+        let e = &ledger.sessions["t5:s"];
+        assert_eq!((e.tokens().map(|t| t.total()), e.cost()), (Some(590), Some(1.5)));
+        ledger.record(&told("t5:s", None), &from("c.jsonl", 1, 0.5), 34);
+        assert_eq!((ledger.sessions["t5:s"].tokens().map(|t| t.total()), ledger.sessions["t5:s"].cost()), (Some(591), Some(2.0)));
+        // A session that had spent before it took up a quest gives the quest only what came after.
+        ledger.record(&told("t5:s", Some(("q5", "Late quest"))), &from("c.jsonl", 11, 0.75), 35);
+        let q5 = &ledger.quests()["q5"];
+        assert_eq!((q5.tokens.map(|t| t.total()), q5.cost), (Some(10), Some(0.25)));
+        ledger.sessions.remove("t5:s");
+        // An entry that does not change is still touched once a day, so that a session on the field is kept.
+        assert!(!ledger.record(&told("t1:s", None), &spend(30, Some(0.25)), 1000));
+        assert!(ledger.record(&told("t1:s", None), &spend(30, Some(0.25)), 30 + 25 * 3_600_000));
+        ledger.sessions.get_mut("t1:s").unwrap().last_ms = 30;
+        // A second attempt at the quest, by another session; and a session that is no quest's.
+        ledger.record(&told("t2:s", Some(("q1", "Fix search, again"))), &spend(1000, None), 40);
+        ledger.record(&told("t3:s", None), &spend(5, None), 50);
+        let quests = ledger.quests();
+        assert_eq!(quests.len(), 1);
+        let q = &quests["q1"];
+        assert_eq!((q.title.as_str(), q.sessions, q.tokens.map(|t| t.total()), q.cost), ("Fix search, again", 2, Some(1130), Some(1.25)));
+        // It is read back as written, and old entries go.
+        ledger.write(&dir).unwrap();
+        assert_eq!(Ledger::read(&dir), ledger);
+        assert!(ledger.prune(45 + LEDGER_KEEPS_MS) && ledger.sessions.len() == 1 && ledger.sessions.contains_key("t3:s"));
+        fs::write(dir.join("machine-ledger.json"), "not json").unwrap();
+        assert_eq!(Ledger::read(&dir), Ledger::default(), "an unreadable file is an empty ledger");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_quests_row_is_its_spending_with_the_load_of_who_works_on_it_now() {
+        let (people, snapshot, spends, series) = field();
+        let waifus = waifu_rows(&people, &snapshot, &spends, &series, 30_000, 60_000);
+        let mut ledger = Ledger::default();
+        let told = |key: &'static str, quest| Told { key, character: "x", project: "/p/alpha", agent: "codex", quest };
+        ledger.record(&told("t1:s", Some(("q1", "Fix search"))), &spends["t1:s"], 1);
+        ledger.record(
+            &told("old:s", Some(("q1", "Fix search"))),
+            &Spend { tokens: Some(Tokens { output: 99, ..Default::default() }), cost: None, model: None, epoch: None },
+            1,
+        );
+        ledger.record(&told("gone:s", Some(("q9", "Long gone"))), &Spend { tokens: None, cost: Some(3.0), model: None, epoch: None }, 1);
+        let live: HashMap<String, String> = [("t1:s".to_string(), "q1".to_string())].into();
+        let states = |id: &str| (id == "q1").then(|| ("Fix the search".to_string(), "active".to_string()));
+        let mut rows = quest_rows(&waifus, &live, &ledger, &states);
+        sort_rows(&mut rows, Sort::Tokens);
+        assert_eq!(rows.len(), 2);
+        let q1 = &rows[0];
+        assert_eq!((q1.key.as_str(), q1.name.as_str(), q1.place.as_str()), ("quest:q1", "Fix the search", "active · 2 sessions"));
+        assert_eq!(
+            (q1.tokens.map(|t| t.total()), q1.cost, q1.load.cpu, q1.rate, q1.members),
+            (Some(2_001_099), Some(2.0), 2.5, Some(6000.0), 1)
+        );
+        let q9 = &rows[1];
+        assert_eq!(
+            (q9.name.as_str(), q9.place.as_str(), q9.tokens, q9.cost, q9.members),
+            ("Long gone", "not on the board · 1 session", None, Some(3.0), 0)
+        );
     }
 }
