@@ -41,9 +41,9 @@ impl ChatView {
         if body.is_empty() && self.attachments.is_empty() {
             return;
         }
-        if body.starts_with('/') {
+        if companion_chat::extras::local_command(&body) {
             // A command acts on the session as it is when it runs: it is given when she is at rest.
-            self.error = Some("A slash command cannot wait in the queue. Send it when the waifu is at rest.".into());
+            self.error = Some("A command cannot wait in the queue. Send it when the waifu is at rest.".into());
             return cx.notify();
         }
         self.queue.push(Queued { text: body, attachments: std::mem::take(&mut self.attachments) });
@@ -153,9 +153,11 @@ impl ChatView {
             self.error = Some("Answer the pending OpenCode request before sending another message.".into());
             return cx.notify();
         }
-        let slash = body.starts_with('/');
+        // A slash command or a shell command (`! ls`): the harness records no prompt for either, so neither is
+        // shown as a message waiting for its reply.
+        let slash = companion_chat::extras::local_command(&body);
         if slash && !self.attachments.is_empty() {
-            self.error = Some("Send images with a message, or remove them before using a slash command.".into());
+            self.error = Some("Send images with a message, or remove them before using a command.".into());
             return cx.notify();
         }
         if slash {

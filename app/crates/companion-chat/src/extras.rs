@@ -314,6 +314,13 @@ pub fn box_font(ch: Option<&Character>, text_scale: f64) -> (String, f64, bool) 
     (family, size, ch.and_then(|c| c.ligatures) != Some(false))
 }
 
+/// What is written is a command to the harness itself and not a message to the waifu: a slash command, or a
+/// shell command (`! ls`). The harness runs it at once and records no prompt for it, so no reply follows and
+/// what it prints shows in the terminal only.
+pub fn local_command(draft: &str) -> bool {
+    draft.starts_with('/') || draft.starts_with('!')
+}
+
 #[cfg(test)]
 mod tests {
     #[test]
@@ -333,5 +340,11 @@ mod tests {
         let _ = file_ref("file://localhosé/x");
         let r = file_ref("file://localhost/tmp/a.rs:3").expect("a local file URL");
         assert_eq!(r.line, Some(3));
+    }
+
+    #[test]
+    fn a_slash_or_a_bang_at_the_start_is_a_command_to_the_harness() {
+        assert!(super::local_command("/compact") && super::local_command("! railway ssh") && super::local_command("!ls"));
+        assert!(!super::local_command("see /tmp/x") && !super::local_command("wow! nice") && !super::local_command(""));
     }
 }
