@@ -30,6 +30,11 @@ pub(crate) enum Tab {
         /// The agent's terminal fills the tab instead of the chat.
         terminal: bool,
     },
+    /// A panel that fills the page (see `PanelKind::tabbable`). Its view is the one the floating window shows,
+    /// so a panel is in a tab or in a window, never both.
+    Panel {
+        kind: panels::PanelKind,
+    },
     /// Every agent session's full log (the Hearth's Archive).
     Archive {
         view: Entity<ArchiveView>,
@@ -121,6 +126,14 @@ impl Main {
         }
         self.active_tab = i;
         self.menu = None;
+        // A panel's tab takes the keyboard from whatever had it: a page focuses itself, and for the others the
+        // focus is let go, so that keys do not reach a chat that is no longer shown.
+        if let Tab::Panel { kind } = &self.tabs[i] {
+            match kind.menu() {
+                Some(page) => self.menus[&page].update(cx, |v, cx| v.open(cx)),
+                None => window.blur(cx),
+            }
+        }
         if let Tab::Chat { view, terminal, .. } = &self.tabs[i] {
             let term = *terminal;
             view.update(cx, |v, cx| v.set_terminal(term, cx));
@@ -185,6 +198,10 @@ impl Main {
             return;
         }
         let was_active = i == self.active_tab;
+        // What had the keyboard in a panel's tab is gone with it.
+        if was_active && matches!(self.tabs.get(i), Some(Tab::Panel { .. })) {
+            window.blur(cx);
+        }
         if self.remove_tab(i).is_some() {
             if was_active {
                 self.activate_tab(self.active_tab, window, cx);
@@ -212,6 +229,37 @@ impl Main {
         self.tabs.push(Tab::Archive { view });
         let i = self.tabs.len() - 1;
         self.activate_tab(i, window, cx);
+    }
+
+    /// The tab a panel fills, if it does.
+    pub(crate) fn panel_tab(&self, kind: panels::PanelKind) -> Option<usize> {
+        self.tabs.iter().position(|t| matches!(t, Tab::Panel { kind: k } if *k == kind))
+    }
+
+    /// A panel moves into a tab of its own (or its tab comes to the front): its floating window closes.
+    pub(crate) fn panel_to_tab(&mut self, kind: panels::PanelKind, window: &mut Window, cx: &mut Context<Self>) {
+        if !kind.tabbable() {
+            return;
+        }
+        let had_window = self
+            .wins
+            .iter()
+            .position(|w| matches!(&w.content, crate::Content::Panel(k) if *k == kind))
+            .map(|i| self.wins.remove(i))
+            .is_some();
+        let i = match self.panel_tab(kind) {
+            Some(i) => i,
+            None => {
+                // Opened here for the first time, a page starts as it does in its window.
+                if !had_window && let Some(page) = kind.menu() {
+                    self.menus[&page].update(cx, |v, cx| v.open(cx));
+                }
+                self.tabs.push(Tab::Panel { kind });
+                self.tabs.len() - 1
+            }
+        };
+        self.activate_tab(i, window, cx);
+        cx.notify();
     }
 
     pub(crate) fn archive_view(&self) -> Option<Entity<ArchiveView>> {
@@ -277,6 +325,11 @@ impl Main {
             let on = i == active;
             let mut chip = div()
                 .id(SharedString::from(format!("tab-{i}")))
+                .relative()
+                // A check clicks a tab by its place in the bar.
+                .children(
+                    crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed).then(|| crate::probe::mark(&format!("tab-{i}"))).flatten(),
+                )
                 .flex_shrink(1.0)
                 .min_w(px(if i == 0 { 70. } else { 56. }))
                 .h(px(TAB_H - 6.0))
@@ -327,10 +380,15 @@ impl Main {
                                 })),
                         );
                 }
-                Chip::Archive => {
+                // A page of its own: a sign, a title and a way to close it.
+                Chip::Panel(_) | Chip::Archive => {
+                    let (icon, side, title) = match t {
+                        Chip::Panel(kind) => (repo.join("app/assets/icons/menu").join(kind.icon()), 16., kind.title()),
+                        _ => (repo.join("app/assets/ui/sprites/decor/archive_seal_32.png"), 18., "The Archive"),
+                    };
                     chip = chip
-                        .child(img(repo.join("app/assets/ui/sprites/decor/archive_seal_32.png")).size(px(18.)).flex_none())
-                        .child(div().min_w_0().whitespace_nowrap().overflow_hidden().child("The Archive"))
+                        .child(img(icon).size(px(side)).flex_none())
+                        .child(div().min_w_0().whitespace_nowrap().overflow_hidden().child(title))
                         .child(
                             div()
                                 .id(SharedString::from(format!("tab-close-{i}")))
@@ -498,6 +556,34 @@ impl Main {
         if let Some(Tab::Terminal { view, .. }) = self.tabs.get(self.active_tab) {
             return Some(div().size_full().min_w_0().min_h_0().child(view.clone()).into_any_element());
         }
+        if let Some(Tab::Panel { kind }) = self.tabs.get(self.active_tab) {
+            let kind = *kind;
+            let pad = crate::tokens::space::L;
+            // The page is as wide as the window; the body is given what the padding leaves, as in its own window.
+            let width = f64::from(f32::from(window.viewport_size().width) - pad * 2.).max(0.);
+            let body = self.panel_body(kind, width, window, cx);
+            // A page lays out and scrolls its own parts; the others scroll as a whole.
+            let own_scroll = kind.menu().is_some();
+            return Some(
+                div()
+                    .id(SharedString::from(format!("panel-tab-{}", kind.id())))
+                    .size_full()
+                    .min_w_0()
+                    .min_h_0()
+                    .when(own_scroll, |d| d.overflow_hidden())
+                    .when(!own_scroll, |d| d.overflow_y_scroll())
+                    .p(px(pad))
+                    .flex()
+                    .flex_col()
+                    .gap(px(crate::tokens::space::M))
+                    .bg(hex(0x1b1929))
+                    .font_family(crate::tokens::UI_FONT)
+                    .text_size(px(crate::tokens::text::BODY))
+                    .text_color(hex(TEXT))
+                    .child(body)
+                    .into_any_element(),
+            );
+        }
         if let Some(Tab::Archive { view }) = self.tabs.get(self.active_tab) {
             return Some(
                 div()
@@ -558,6 +644,7 @@ impl Main {
                 Tab::Hub => "hub".into(),
                 Tab::Terminal { address, .. } => format!("shell:{address}"),
                 Tab::Archive { .. } => "archive".into(),
+                Tab::Panel { kind } => format!("panel:{}", kind.id()),
                 Tab::Chat { member, terminal, .. } => format!("{}{}", member.terminal, if *terminal { ":terminal" } else { "" }),
             })
             .collect();

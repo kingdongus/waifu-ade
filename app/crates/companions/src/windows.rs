@@ -55,6 +55,7 @@ impl Main {
 
     /// A chat as a new floating window at the next cascade step, focused.
     pub(crate) fn push_chat_window(&mut self, member: Member, view: Entity<ChatView>, window: &mut Window, cx: &mut Context<Self>) {
+        self.leave_panel_tab();
         let n = (self.wins.iter().filter(|w| matches!(w.content, Content::Chat { .. })).count() % 5) as f64;
         let (vw, vh) = self.viewport;
         // 40 % of the page's width and 70 % of its height, never smaller than 620 × 520 (clamped to the page).
@@ -84,6 +85,16 @@ impl Main {
 
     /// The bottom bar's buttons open and close the panels.
     pub(crate) fn toggle_panel(&mut self, kind: PanelKind, cx: &mut Context<Self>) {
+        // A panel that fills a tab is shown there: asking for it brings its tab to the front.
+        if let Some(i) = self.panel_tab(kind) {
+            self.active_tab = i;
+            self.menu = None;
+            if let Some(page) = kind.menu() {
+                self.menus[&page].update(cx, |v, cx| v.open(cx));
+            }
+            cx.notify();
+            return;
+        }
         if let Some(i) = self.wins.iter().position(|w| matches!(&w.content, Content::Panel(k) if *k == kind)) {
             self.wins.remove(i);
             if kind == PanelKind::KeyItems {
@@ -102,6 +113,7 @@ impl Main {
             cx.notify();
             return;
         }
+        self.leave_panel_tab();
         if !self.view_session.restoring {
             if let Some(page) = kind.menu() {
                 self.menus[&page].update(cx, |v, cx| v.open(cx));
@@ -135,6 +147,7 @@ impl Main {
 
     /// The quest in its own window, one per quest.
     pub(crate) fn open_quest(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
+        self.leave_panel_tab();
         let key = format!("quest-{id}");
         if self.wins.iter().any(|w| w.key == key) {
             self.raise(&key);
@@ -183,8 +196,17 @@ impl Main {
         cx.notify();
     }
 
+    /// The panel is open, as a floating window or in a tab of its own.
     pub(crate) fn panel_open(&self, kind: PanelKind) -> bool {
-        self.wins.iter().any(|w| matches!(&w.content, Content::Panel(k) if *k == kind))
+        self.wins.iter().any(|w| matches!(&w.content, Content::Panel(k) if *k == kind)) || self.panel_tab(kind).is_some()
+    }
+
+    /// A floating window is about to open, and those live on the Hub's page: from a panel's tab, the Hub
+    /// comes to the front, or the window would open where it cannot be seen.
+    pub(crate) fn leave_panel_tab(&mut self) {
+        if matches!(self.tabs.get(self.active_tab), Some(crate::tabs::Tab::Panel { .. })) {
+            self.active_tab = 0;
+        }
     }
 
     /// Where a window whose kept box is `wanted` is drawn on the page now. `rpg`: not a chat.
@@ -402,6 +424,26 @@ impl Main {
                     .tooltip(|window, cx| gpui_component::tooltip::Tooltip::new("Open in a tab").build(window, cx))
                     .on_click(cx.listener(move |this, _, window, cx| this.window_to_tab(&k_tab, window, cx))),
             );
+        }
+        if let Content::Panel(kind) = &self.wins[i].content
+            && kind.tabbable()
+        {
+            let kind = *kind;
+            let said = format!("Open {window_label} in a tab");
+            title_bar = title_bar.child(if rpg_window {
+                journal_skin
+                    .button(format!("tab-{key}"), "⧉", cx.listener(move |this, _: &(), window, cx| this.panel_to_tab(kind, window, cx)))
+                    .w(px(44.))
+                    .h(px(44.))
+                    .p_0()
+                    .aria_label(said.clone())
+                    .tooltip(move |window, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(window, cx))
+                    .into_any_element()
+            } else {
+                crate::controls::hint(button(format!("tab-{key}"), "⧉"), "Open in a tab")
+                    .on_click(cx.listener(move |this, _, window, cx| this.panel_to_tab(kind, window, cx)))
+                    .into_any_element()
+            });
         }
         if rpg_window {
             title_bar = title_bar

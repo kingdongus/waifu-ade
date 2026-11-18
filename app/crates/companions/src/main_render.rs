@@ -124,7 +124,7 @@ impl Render for Main {
                 })
                 .chain(self.tabs.get(self.active_tab).and_then(|t| match t {
                     Tab::Chat { member, .. } => hub.member_by_terminal(&member.terminal).map(Member::key),
-                    Tab::Hub | Tab::Archive { .. } | Tab::Terminal { .. } => None,
+                    Tab::Hub | Tab::Archive { .. } | Tab::Panel { .. } | Tab::Terminal { .. } => None,
                 }))
                 .collect()
         } else {

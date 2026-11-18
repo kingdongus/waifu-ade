@@ -135,6 +135,7 @@ impl Main {
                     Tab::Hub => SavedTab::Hub,
                     Tab::Terminal { address, created_ms, .. } => SavedTab::Terminal { address: address.clone(), created_ms: *created_ms },
                     Tab::Archive { .. } => SavedTab::Archive,
+                    Tab::Panel { kind } => SavedTab::Panel { panel: kind.id().to_string() },
                     Tab::Chat { member, view, terminal } => {
                         SavedTab::Chat { session: self.saved_chat(member, view, cx), terminal: *terminal }
                     }
@@ -223,6 +224,13 @@ impl Main {
                     }
                 }
                 SavedTab::Archive if !self.tabs.iter().any(|t| matches!(t, Tab::Archive { .. })) => self.open_archive(window, cx),
+                SavedTab::Panel { panel } => {
+                    // Put back as it was, and nothing more: no window the user has opened since is taken away,
+                    // and the tab does not come to the front by itself.
+                    if let Some(kind) = crate::PanelKind::parse(panel).filter(|k| k.tabbable() && !self.panel_open(*k)) {
+                        self.tabs.push(Tab::Panel { kind });
+                    }
+                }
                 _ => {}
             }
         }
@@ -295,6 +303,7 @@ impl Main {
                     self.tabs.iter().position(|t| matches!(t, Tab::Terminal { address: a, .. } if a == &address)).unwrap_or(0)
                 }
                 SavedTab::Archive => self.tabs.iter().position(|t| matches!(t, Tab::Archive { .. })).unwrap_or(0),
+                SavedTab::Panel { panel } => crate::PanelKind::parse(&panel).and_then(|kind| self.panel_tab(kind)).unwrap_or(0),
                 _ => 0,
             };
             self.activate_tab(active_tab, window, cx);

@@ -87,6 +87,10 @@ pub enum SavedTab {
         terminal: bool,
     },
     Archive,
+    /// A panel that fills a tab (the Dispatch Hall, The Machine), by the panel's id.
+    Panel {
+        panel: String,
+    },
     #[serde(other)]
     Unknown,
 }
@@ -146,11 +150,14 @@ impl WorkspaceView {
         let selected = self.tabs.get(self.active_tab).cloned();
         let mut sessions = HashSet::new();
         let mut archive = false;
+        let mut panels = HashSet::new();
         let mut tabs = vec![SavedTab::Hub];
         for t in std::mem::take(&mut self.tabs) {
             let keep = match &t {
                 SavedTab::Chat { session, .. } => session.valid() && sessions.insert(session.terminal.clone()),
                 SavedTab::Archive => !std::mem::replace(&mut archive, true),
+                // One tab for a panel; whether the panel may fill a tab at all is the app's to say.
+                SavedTab::Panel { panel } => !panel.is_empty() && panel.len() < 64 && panels.insert(panel.clone()),
                 SavedTab::Terminal { address, .. } => !address.is_empty() && address.len() < 256 && sessions.insert(address.clone()),
                 _ => false,
             };
@@ -256,6 +263,21 @@ mod tests {
         saved.normalize().unwrap();
         assert_eq!(saved.tabs, vec![SavedTab::Hub, shell]);
         assert_eq!(saved.active_tab, 1);
+    }
+
+    #[test]
+    fn a_panels_tab_is_kept_once_and_stays_the_active_one() {
+        let machine = SavedTab::Panel { panel: "machine".into() };
+        let hall = SavedTab::Panel { panel: "needs-you".into() };
+        let view = WorkspaceView {
+            tabs: vec![SavedTab::Hub, hall.clone(), machine.clone(), machine.clone(), SavedTab::Panel { panel: String::new() }],
+            active_tab: 3,
+            ..WorkspaceView::default()
+        };
+        let mut saved: WorkspaceView = serde_json::from_str(&serde_json::to_string(&view).unwrap()).unwrap();
+        saved.normalize().unwrap();
+        assert_eq!(saved.tabs, vec![SavedTab::Hub, hall, machine]);
+        assert_eq!(saved.active_tab, 2);
     }
 
     #[test]

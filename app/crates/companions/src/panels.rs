@@ -67,6 +67,11 @@ impl PanelKind {
         PanelKind::Settings,
     ];
 
+    /// May fill a tab of its own, beside being a floating window: the views one keeps open and watches.
+    pub fn tabbable(self) -> bool {
+        matches!(self, PanelKind::NeedsYou | PanelKind::Machine)
+    }
+
     pub fn id(self) -> &'static str {
         match self {
             PanelKind::Memories => "memories",

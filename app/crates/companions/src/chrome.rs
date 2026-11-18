@@ -56,6 +56,7 @@ impl Render for ChromeView {
 pub(crate) enum Chip {
     Hub,
     Archive,
+    Panel(crate::PanelKind),
     Terminal {
         address: String,
         title: String,
@@ -138,6 +139,7 @@ impl Main {
                         }
                     }
                     Tab::Archive { .. } => Chip::Archive,
+                    Tab::Panel { kind } => Chip::Panel(*kind),
                     Tab::Chat { member, terminal, .. } => {
                         let live = live(member).unwrap_or_else(|| member.clone());
                         let ch = self.roster.characters.get(&live.character);

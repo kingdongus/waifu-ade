@@ -268,6 +268,10 @@ CASES["machine"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps
 # It samples while it is closed too: opened late, it has its two samples already. Its rows can stand for quests.
 CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 click toolbar-9; 13.0 click machine-group-quests"], window="panel:machine",
     stdout_expect=["machine: rows=3 sampled=true measured=true sort=processor group=quests"])
+# The Dispatch Hall and The Machine can each fill a tab: the title bar's button moves the panel there and its
+# window closes; asked for again from the toolbar, the tab comes to the front and no second window opens.
+CASES["panel-tabs"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 click tab-0; 6.2 click toolbar-9"], window="windows=[]",
+    stdout_expect=['tabs=["hub", "panel:machine", "panel:needs-you"] active=1'])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

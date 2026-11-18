@@ -16,6 +16,7 @@ use std::{collections::HashSet, path::PathBuf};
 enum Target {
     Hearth,
     Panel(PanelKind),
+    PanelTab(PanelKind),
     Archive,
     Menu,
     Chat(Member),
@@ -285,6 +286,15 @@ impl Main {
             ));
         }
         rows.push(row("The Archive", "Action · full conversation history", "sessions transcripts search logs", "▤", Target::Archive));
+        for p in [PanelKind::NeedsYou, PanelKind::Machine] {
+            rows.push(row(
+                format!("{} in a tab", p.title()),
+                "Action · fills a tab of its own",
+                "tab dedicated full page pin keep open",
+                "⧉",
+                Target::PanelTab(p),
+            ));
+        }
         rows.push(row(
             if self.settings.menu_collapsed { "Expand menu" } else { "Collapse menu" },
             "Action",
@@ -388,6 +398,8 @@ impl Main {
         }
         match target {
             Target::Hearth => self.return_to_hearth(cx),
+            // A panel that fills a tab is shown there.
+            Target::Panel(p) if self.panel_tab(p).is_some() => self.panel_to_tab(p, window, cx),
             Target::Panel(p) => {
                 self.active_tab = 0;
                 if !self.panel_open(p) {
@@ -400,6 +412,7 @@ impl Main {
                 cx.notify();
             }
             Target::Archive => self.open_archive(window, cx),
+            Target::PanelTab(p) => self.panel_to_tab(p, window, cx),
             Target::Menu => self.toggle_menu(cx),
             Target::Chat(m) => {
                 self.active_tab = 0;

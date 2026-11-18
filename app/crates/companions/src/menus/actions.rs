@@ -58,6 +58,12 @@ impl crate::Main {
             this.hub.read(cx).member_by_terminal(&m.terminal).is_some_and(|live| live.spawn == m.spawn)
         };
         match action {
+            // In a tab there is no window to close: Escape leaves the Hall where it is, with the keyboard still in it.
+            Action::Close if self.panel_tab(kind).is_some() => {
+                if let Some(page) = kind.menu() {
+                    self.menus[&page].update(cx, |v, cx| v.open(cx));
+                }
+            }
             Action::Close => self.close(&format!("panel-{}", kind.id()), cx),
             Action::Quest(id) => self.open_quest(id, window, cx),
             Action::Journal | Action::Projects => {
@@ -131,7 +137,9 @@ impl crate::Main {
             Action::Link(url) => crate::open_link(url, cx),
             Action::Locate(member) => {
                 if valid(member, self, cx) {
-                    self.close(&format!("panel-{}", kind.id()), cx);
+                    if self.panel_tab(kind).is_none() {
+                        self.close(&format!("panel-{}", kind.id()), cx);
+                    }
                     self.jump_to_member(&member.terminal, window, cx);
                 }
             }
