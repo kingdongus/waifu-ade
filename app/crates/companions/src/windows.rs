@@ -32,6 +32,9 @@ impl Main {
             self.activate_tab(i, window, cx);
             return;
         }
+        // Her chat is, or is about to be, a window on the Hub's page: asked for from a panel's tab, the Hub
+        // comes to the front with it.
+        self.leave_panel_tab();
         // One window per terminal: a companion respawned in the same terminal takes over its window.
         if let Some(w) =
             self.wins.iter_mut().find(|w| matches!(&w.content, Content::Chat { member: m, .. } if m.terminal == member.terminal))

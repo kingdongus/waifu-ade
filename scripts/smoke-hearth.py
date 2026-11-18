@@ -272,6 +272,10 @@ CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 cl
 # window closes; asked for again from the toolbar, the tab comes to the front and no second window opens.
 CASES["panel-tabs"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 click tab-0; 6.2 click toolbar-9"], window="windows=[]",
     stdout_expect=['tabs=["hub", "panel:machine", "panel:needs-you"] active=1'])
+# From the Hall's tab, "Open chat" shows her chat: the Hub comes to the front with the chat's window, when the
+# window is new and when it was already there.
+CASES["panel-tab-chat"] = dict(count=3, seconds=7, pending_input=True, expected=2, args=["--panel","needs-you","--press","enter","--steps","3.0 click tab-panel-needs-you; 4.0 click signal-chat; 4.8 click tab-1; 5.6 click signal-chat"], window="chat:tH0",
+    stdout_expect=['tabs=["hub", "panel:needs-you"] active=0'])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

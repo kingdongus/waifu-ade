@@ -69,6 +69,7 @@ impl crate::Main {
             Action::Journal | Action::Projects => {
                 let target = if matches!(action, Action::Journal) { PanelKind::Quests } else { PanelKind::Projects };
                 if self.panel_open(target) {
+                    self.leave_panel_tab();
                     self.raise(&format!("panel-{}", target.id()));
                 } else {
                     self.toggle_panel(target, cx);
