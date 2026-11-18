@@ -155,6 +155,31 @@ pub fn split_image_prompt(raw: &str) -> SplitPrompt {
     SplitPrompt { text: raw[..at].to_string(), attachments: Some(attachments) }
 }
 
+static QUESTION_REPLY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(&format!(r"^{S}*<send_user_message_question_reply>([\s\S]*)</send_user_message_question_reply>{S}*$")).unwrap()
+});
+
+/// Codex records the user's answers to its questions as one message: an envelope around a list of
+/// `{{question, answer}}`. The chat shows each question with its answer under it, as a person would write
+/// them. Anything that is not wholly such an envelope is left as it is.
+pub fn question_reply(text: &str) -> Option<String> {
+    let found = QUESTION_REPLY.captures(text).ok()??;
+    let replies: Vec<serde_json::Value> = serde_json::from_str(found[1].trim()).ok()?;
+    let word =
+        |r: &serde_json::Value, key: &str| r.get(key).and_then(|v| v.as_str()).map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
+    let shown: Vec<String> = replies
+        .iter()
+        .filter_map(|r| {
+            let answer = word(r, "answer")?;
+            Some(match word(r, "question") {
+                Some(question) => format!("{question}\n→ {answer}"),
+                None => format!("→ {answer}"),
+            })
+        })
+        .collect();
+    (!shown.is_empty() && shown.len() == replies.len()).then(|| shown.join("\n\n"))
+}
+
 /// A prompt as the chat shows it: the
 /// envelope's sender attached, the visible text in `raw`/`text`/`parts`.
 pub fn display_item(mut it: Item) -> Item {
@@ -165,6 +190,7 @@ pub fn display_item(mut it: Item) -> Item {
     let claude = it.agent == "claude";
     let relay = relay_message(&if claude { clean_user_text(&original) } else { normalize_newlines(&original) });
     let text = if claude { clean_user_text(&relay.text) } else { relay.text.clone() };
+    let text = question_reply(&text).unwrap_or(text);
     if it.sender.is_none() {
         it.sender = if let Some(t) = relay.terminal.clone() {
             Some(Sender { terminal: t, character: None, spawn: None, source: None, name: None })
@@ -186,4 +212,29 @@ pub fn display_item(mut it: Item) -> Item {
     it.parts = vec![Part::Say { s: split.text.clone() }];
     it.text = split.text;
     it
+}
+
+#[cfg(test)]
+mod question_reply_tests {
+    use super::question_reply;
+
+    #[test]
+    fn an_answer_to_a_question_reads_as_the_question_and_its_answer() {
+        let one = r#"<send_user_message_question_reply>
+[{"answer":"Approve","question":"May I read the settings?","questionItemId":"[\"request_user_input_async\",\"call_1\",0]"}]
+</send_user_message_question_reply>"#;
+        assert_eq!(question_reply(one).as_deref(), Some("May I read the settings?\n→ Approve"));
+        let two =
+            r#"<send_user_message_question_reply>[{"answer":"Yes","question":"A?"},{"answer":"Later"}]</send_user_message_question_reply>"#;
+        assert_eq!(question_reply(two).as_deref(), Some("A?\n→ Yes\n\n→ Later"));
+        // Not wholly an envelope, not a list of answers, or an answer missing: shown as written.
+        for plain in [
+            "see <send_user_message_question_reply>[]</send_user_message_question_reply>",
+            "<send_user_message_question_reply>not json</send_user_message_question_reply>",
+            "<send_user_message_question_reply>[]</send_user_message_question_reply>",
+            r#"<send_user_message_question_reply>[{"question":"A?"}]</send_user_message_question_reply>"#,
+        ] {
+            assert_eq!(question_reply(plain), None, "{plain}");
+        }
+    }
 }
