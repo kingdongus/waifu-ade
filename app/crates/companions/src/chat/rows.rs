@@ -333,12 +333,16 @@ impl ChatView {
                 }
             }
         }
+        // Her mouth moves beside the reply she is giving, which is her last reply also while the row that says
+        // more is due stands under it; that row's portrait works, and does not talk.
+        let talks = live && !temporary && self.talking_until > now_ms();
         let portrait = self.bordered_portrait(
             if it.character.is_empty() { cid } else { &it.character },
             ch,
             if newest { face } else { Face::Idle },
             m.side as f32,
-            newest && !cx.reduce_motion(),
+            (newest || talks) && !cx.reduce_motion(),
+            talks,
         );
         let text = div()
             .flex_none()
@@ -603,9 +607,10 @@ impl ChatView {
             .into_any_element()
     }
 
-    pub(super) fn live_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, animate: bool) -> AnyElement {
+    /// A portrait that may move: `talks` lets her mouth go while she speaks, and at rest she blinks.
+    pub(super) fn live_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, animate: bool, talks: bool) -> AnyElement {
         let state = face_word(face);
-        let overlay = if animate && self.talking_until > now_ms() && ch.has_frame("talk") {
+        let overlay = if animate && talks && self.talking_until > now_ms() && ch.has_frame("talk") {
             Some(if self.mouth_open { "talk" } else { "idle" })
         } else if animate && face == Face::Idle && self.blink_until.is_some() && ch.has_frame("blink") {
             Some("blink")
@@ -636,14 +641,14 @@ impl ChatView {
         self.watched && !self.reduced_motion && !cx.reduce_motion()
     }
 
-    pub(super) fn bordered_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, live: bool) -> AnyElement {
+    pub(super) fn bordered_portrait(&self, cid: &str, ch: &Character, face: Face, side: f32, live: bool, talks: bool) -> AnyElement {
         div()
             .flex_none()
             .size(px(side))
             .border_1()
             .border_color(hex(0x675e75))
             .overflow_hidden()
-            .child(self.live_portrait(cid, ch, face, side - 2., live && self.watched && !self.reduced_motion))
+            .child(self.live_portrait(cid, ch, face, side - 2., live && self.watched && !self.reduced_motion, talks))
             .into_any_element()
     }
 }

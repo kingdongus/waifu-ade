@@ -142,7 +142,6 @@ impl Render for Main {
         }
         // The Hub animates in the background too, unless the setting pauses it; read marks still need the focus.
         let watched = active || !self.settings.pause_unfocused;
-        let top_window = self.wins.iter().map(|w| w.z).max();
         for w in &self.wins {
             if let Content::Chat { view, member } = &w.content {
                 let live = self.hub.read(cx).member_by_terminal(&member.terminal).unwrap_or(member);
@@ -154,7 +153,8 @@ impl Render for Main {
                 let uber = self.settings.uber.contains(&live.key());
                 view.update(cx, |v, cx| {
                     v.set_presentation(uber, self.settings.reduced_motion, false, context, cx);
-                    v.set_watched(active && hub_visible && !w.folded && Some(w.z) == top_window, cx);
+                    // Every chat that can be seen moves, whichever window is in front: a waifu at work shows it.
+                    v.set_watched(watched && hub_visible && !w.folded, cx);
                     v.set_minimized(w.folded, active && hub_visible, cx);
                 });
             }
@@ -174,7 +174,7 @@ impl Render for Main {
                 let uber = self.settings.uber.contains(&live.key());
                 view.update(cx, |v, cx| {
                     v.set_presentation(uber, self.settings.reduced_motion, true, context, cx);
-                    v.set_watched(active && i == self.active_tab && !terminal, cx);
+                    v.set_watched(watched && i == self.active_tab && !terminal, cx);
                     v.set_minimized(false, false, cx);
                 });
             }

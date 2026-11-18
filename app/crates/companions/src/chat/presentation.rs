@@ -235,7 +235,7 @@ impl ChatView {
             .flex()
             .gap(px(crate::tokens::space::M))
             .items_center()
-            .child(self.bordered_portrait(cid, ch, self.current_face(cx), if narrow { 40. } else { 78. }, !cx.reduce_motion()))
+            .child(self.bordered_portrait(cid, ch, self.current_face(cx), if narrow { 40. } else { 78. }, !cx.reduce_motion(), true))
             .child(
                 div()
                     .flex_1()
