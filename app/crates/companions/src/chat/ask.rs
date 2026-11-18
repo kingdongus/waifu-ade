@@ -42,7 +42,15 @@ impl ChatView {
                             "asks:".into()
                         })),
                 )
-                .child(div().text_color(hex(colors::CODE)).child(q.question.clone()));
+                .child(div().text_color(hex(colors::CODE)).child(q.question.clone()))
+                // A question without choices is answered in words, and the message field is where words are written.
+                .children(q.options.is_empty().then(|| {
+                    div()
+                        .text_size(px(crate::tokens::text::BODY))
+                        .line_height(px(18.))
+                        .text_color(hex(colors::DIM))
+                        .child("Write your answer in the message field below, then press Answer.")
+                }));
             for (i, o) in q.options.iter().enumerate() {
                 let on = picked.contains(&i);
                 let multi = q.multi_select == Some(true);
@@ -82,24 +90,37 @@ impl ChatView {
                     .flex()
                     .gap(px(crate::tokens::space::S))
                     .pt(px(4.))
-                    .child(btn("ask-confirm", if page + 1 == questions.len() { "Answer" } else { "Next" }, true).on_click(cx.listener(
-                        move |v, _, _, cx| {
-                            if v.choice.id != id || v.choice.picked.is_empty() {
-                                return;
-                            }
-                            let q = &qs[v.choice.page.min(qs.len() - 1)];
-                            let value = v.choice.picked.iter().map(|&i| q.options[i].label.clone()).collect::<Vec<_>>().join(", ");
-                            v.choice.answers.insert(q.question.clone(), value);
-                            if v.choice.page + 1 >= qs.len() {
-                                let answers = std::mem::take(&mut v.choice.answers);
-                                v.answer(Answer::Answers { answers }, cx);
-                            } else {
-                                v.choice.page += 1;
-                                v.choice.picked.clear();
-                                cx.notify();
-                            }
-                        },
-                    )))
+                    .child(
+                        btn("ask-confirm", if page + 1 == questions.len() { "Answer" } else { "Next" }, true)
+                            .relative()
+                            .children(crate::probe::mark("ask-confirm"))
+                            .on_click(cx.listener(move |v, _, w, cx| {
+                                // The first press may come before any choice: the answer then belongs to this question.
+                                if v.choice.id != id {
+                                    v.choice = Choice { id: id.clone(), ..Default::default() };
+                                }
+                                let q = &qs[v.choice.page.min(qs.len() - 1)];
+                                let picked: Vec<_> =
+                                    v.choice.picked.iter().filter_map(|&i| q.options.get(i)).map(|o| o.label.clone()).collect();
+                                let Some((value, typed)) = answer_value(&picked, &v.draft(cx)) else {
+                                    // Nothing chosen and nothing written: show where the answer goes.
+                                    v.focus_input(w, cx);
+                                    return;
+                                };
+                                if typed {
+                                    v.set_draft("", w, cx);
+                                }
+                                v.choice.answers.insert(q.question.clone(), value);
+                                if v.choice.page + 1 >= qs.len() {
+                                    let answers = std::mem::take(&mut v.choice.answers);
+                                    v.answer(Answer::Answers { answers }, cx);
+                                } else {
+                                    v.choice.page += 1;
+                                    v.choice.picked.clear();
+                                    cx.notify();
+                                }
+                            })),
+                    )
                     .child(
                         btn("ask-terminal", "Answer in terminal", false)
                             .on_click(cx.listener(|v, _, _, cx| v.answer(Answer::terminal(), cx))),
@@ -179,6 +200,8 @@ impl ChatView {
                         ),
                 );
         }
+        // A long question wraps inside the column; without this its one line would widen the panel past the window.
+        let body = body.min_w_0();
         let face = portrait(&self.repo, cid, "blocked", m.small_side as f32, true);
         Some(
             div()
@@ -194,7 +217,7 @@ impl ChatView {
                         .flex()
                         .gap(px(crate::tokens::space::S))
                         .items_start()
-                        .child(div().flex_1().child(pixel_frame(body, Frame { light: plate, ..frame })))
+                        .child(div().flex_1().min_w_0().child(pixel_frame(body, Frame { light: plate, ..frame })))
                         .child(div().flex_none().w(px(m.small_box as f32)).h(px(m.small_box as f32)).child(pixel_frame(
                             div().flex().size_full().items_center().justify_center().bg(hex(colors::WELL)).child(face),
                             frame,
@@ -202,5 +225,31 @@ impl ChatView {
                 )
                 .into_any_element(),
         )
+    }
+}
+
+/// What one question is answered with, and whether it was written and not chosen: the choices made, or else
+/// the words in the message field (the harness takes those as "Other", or as the answer to a question without choices).
+fn answer_value(picked: &[String], written: &str) -> Option<(String, bool)> {
+    let written = written.trim();
+    if !picked.is_empty() {
+        Some((picked.join(", "), false))
+    } else if !written.is_empty() {
+        Some((written.to_string(), true))
+    } else {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::answer_value;
+
+    #[test]
+    fn a_question_is_answered_by_its_choices_or_else_by_what_was_written() {
+        let picked = ["Yes".to_string(), "Later".to_string()];
+        assert_eq!(answer_value(&picked, "a draft for later"), Some(("Yes, Later".into(), false)), "a choice leaves the draft alone");
+        assert_eq!(answer_value(&[], "  I will ask Oda  "), Some(("I will ask Oda".into(), true)));
+        assert_eq!(answer_value(&[], "  "), None, "nothing chosen and nothing written is no answer");
     }
 }

@@ -479,6 +479,12 @@ CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","n
 # A request too long to show whole offers no Allow: the click finds nothing, and no answer is written.
 CASES["ui-dispatch-partial"] = dict(CASES["ui-dispatch-request"],request_partial=True,args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-answer-terminal"],answer_expect="terminal",stdout_expect=["allow_offered=false"])
 # By keyboard, the answers come before the ways to the session: six tabs reach "Open terminal" (two reach Allow; Chat comes before it), and no answer is written on the way.
+# A question without choices wraps inside the chat and is answered with what is written in the message field:
+# the first press on Answer, with nothing written, only puts the cursor there.
+CASES["chat-question-written"] = dict(seconds=6,count=1,expected=0,pending_input=True,ask_question="Can you arrange an approving GitHub review for the four pull requests? All four have green CI, two review rounds each, and nothing else is waiting on them, so the approval is the last step before they merge.",
+    args=["--terminal","tH0","--tab","chat","--steps","2.6 click ask-confirm; 3.2 press o k; 4.0 click ask-confirm"])
+CASES["chat-question-written"]["answer_expect"]={"answers":{CASES["chat-question-written"]["ask_question"]:"ok"}}
+CASES["chat-question-wraps"] = dict(CASES["chat-question-written"],answer_expect=None,args=["--terminal","tH0","--tab","chat"])
 CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
 
 # Spires are native Rust scenery, with episode-driven, best-effort ceremonies.
@@ -1026,7 +1032,7 @@ def run(name, spec, output, binary=None):
         if spec.get("pending_input"):
             asks = root / "state/asks"; asks.mkdir()
             (asks / "tH0.json").write_text(json.dumps({"id":"ui-request","ts":round(time.time()*1000),"spawn":"hearth-smoke","tool":"Read","summary":"Read README.md?","detail":"Inspect the project overview before planning the change.","canAlways":False,
-                "request":"File:\n    README.md","partial":bool(spec.get("request_partial")),"rules":[]}))
+                "request":"File:\n    README.md","partial":bool(spec.get("request_partial")),"rules":[],**({"tool":"AskUserQuestion","questions":[{"question":spec["ask_question"],"options":[]}]} if spec.get("ask_question") else {})}))
         chat_timer = None
         if spec.get("chat_history"):
             messages = root / "state/messages"
