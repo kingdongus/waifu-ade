@@ -34,6 +34,9 @@ impl Render for Main {
             self.journal_restore_focus = false;
             self.journal.update(cx, |v, cx| v.restore_focus(window, cx));
         }
+        for (title, message) in std::mem::take(&mut self.sticky_toasts) {
+            window.push_notification(Notification::new().message(message).title(title).autohide(false), cx);
+        }
         for (title, message) in std::mem::take(&mut self.toasts) {
             let note = Notification::new().message(message);
             window.push_notification(if title.is_empty() { note } else { note.title(title) }, cx);

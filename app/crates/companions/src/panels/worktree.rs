@@ -267,6 +267,12 @@ impl Main {
         if self.worktree_edit.as_ref().is_some_and(|e| e.busy) || member.terminal.contains('/') {
             return;
         }
+        // A worktree on its way out is not reviewed for deletion again.
+        if matches!(mode, WorktreeMode::Delete | WorktreeMode::Gone) && self.removing.contains_key(&member.worktree) {
+            self.toasts.push(("Deleting worktree".into(), "This worktree is already being removed.".into()));
+            cx.notify();
+            return;
+        }
         self.worktree_edit = Some(WorktreeEdit { member: member.clone(), mode, busy: false, error: None, notice: None, preview: None });
         // Only a chosen name is pre-filled: an empty field keeps the folder name, as the editor says.
         // A worktree whose folder is already gone has nothing to delete (inspecting it fails): its companions
@@ -374,6 +380,9 @@ impl Main {
     }
 
     /// Start the removal job, then follow its status until done or failed.
+    /// Starts the removal the review window shows and closes that window at once: the removal runs in the
+    /// background, several at a time if asked, and a toast says how each one ended. One that failed says so
+    /// in a toast that stays until it is closed.
     pub(crate) fn delete_worktree(&mut self, cx: &mut Context<Self>) {
         let Some(edit) = self.worktree_edit.clone() else { return };
         let Some(plan) = edit.preview.clone() else { return };
@@ -383,6 +392,10 @@ impl Main {
         let field = |k: &str| plan.get(k).and_then(Value::as_str).unwrap_or("").to_string();
         let args = vec!["delete".to_string(), edit.member.terminal.clone(), edit.member.spawn.clone(), field("token"), field("phrase")];
         let name = if edit.member.name.is_empty() { worktree_label(basename(&edit.member.worktree)) } else { edit.member.name.clone() };
+        let folder = edit.member.worktree.clone();
+        if self.removing.contains_key(&folder) {
+            return;
+        }
         // The companions the plan removes with the worktree: they wave goodbye once it is done.
         let leaving: Vec<(String, String)> = plan
             .get("terminals")
@@ -397,10 +410,12 @@ impl Main {
                     .collect()
             })
             .unwrap_or_default();
-        if let Some(e) = &mut self.worktree_edit {
-            e.notice = Some("Starting removal…".into());
-        }
-        self.worktree_busy(true, None, cx);
+        self.removing.insert(folder.clone(), name.clone());
+        self.worktree_edit = None;
+        self.rename_at = None;
+        self.wins.retain(|w| !matches!(w.content, Content::Worktree));
+        self.toasts.push(("Deleting worktree".into(), format!("{name}: removal started. You will be told when it is done.")));
+        cx.notify();
         let app_home = self.app_home.clone();
         let task = cx.background_executor().spawn(async move {
             let started = helpers::run_helper(&app_home, "companion-worktree-admin", &args)?;
@@ -408,15 +423,18 @@ impl Main {
             Ok::<String, String>(id)
         });
         cx.spawn(async move |this, cx| {
+            // How it ended: nothing more to say (`None`), or what went wrong.
+            let finish = |m: &mut Main, failed: Option<String>, cx: &mut Context<Main>| {
+                m.removing.remove(&folder);
+                if let Some(why) = failed {
+                    m.sticky_toasts.push(("Worktree not deleted".into(), format!("{name}: {why}")));
+                }
+                cx.notify();
+            };
             let id = match task.await {
                 Ok(id) => id,
                 Err(e) => {
-                    let _ = this.update(cx, |m, cx| {
-                        if let Some(e) = &mut m.worktree_edit {
-                            e.preview = None;
-                        }
-                        m.worktree_busy(false, Some(e), cx);
-                    });
+                    let _ = this.update(cx, |m, cx| finish(m, Some(e), cx));
                     return;
                 }
             };
@@ -427,51 +445,39 @@ impl Main {
                     .background_executor()
                     .spawn(async move { helpers::run_helper(&home, "companion-worktree-admin", &["status".to_string(), id2]) })
                     .await;
-                let outcome = this.update(cx, |m, cx| {
+                let ended = this.update(cx, |m, cx| {
                     let job = match poll {
                         Ok(j) => j,
                         Err(_) => {
-                            m.worktree_busy(false, Some(format!("Could not read removal status. Job {id} continues independently.")), cx);
+                            finish(m, Some(format!("Could not read removal status. Job {id} continues independently.")), cx);
                             return true;
                         }
                     };
-                    let state = job.get("state").and_then(Value::as_str).unwrap_or("").to_string();
                     let message = job.get("message").and_then(Value::as_str).unwrap_or("").to_string();
-                    if let Some(e) = &mut m.worktree_edit {
-                        e.notice = Some(message.clone());
-                    }
-                    cx.notify();
-                    match state.as_str() {
+                    match job.get("state").and_then(Value::as_str).unwrap_or("") {
                         "failed" => {
-                            if let Some(e) = &mut m.worktree_edit {
-                                e.preview = None;
-                            }
-                            m.worktree_busy(false, Some(message), cx);
+                            finish(m, Some(if message.is_empty() { "The removal failed.".into() } else { message }), cx);
                             true
                         }
                         "done" => {
-                            // Done: the window goes and a toast says so (a failure keeps the window, with its error).
-                            m.worktree_edit = None;
-                            m.wins.retain(|w| w.key != "worktree");
-                            let detail =
-                                if message.is_empty() { "Worktree, branch and waifus removed.".to_string() } else { message.clone() };
+                            let detail = if message.is_empty() { "Worktree, branch and waifus removed.".to_string() } else { message };
                             m.toasts.push(("Worktree deleted".into(), format!("{name}: {detail}")));
                             m.farewell(&leaving, cx);
                             m.hub.update(cx, |h, _| h.forget_names());
                             m.refresh_observe(true, cx);
+                            finish(m, None, cx);
                             true
                         }
                         _ => false,
                     }
                 });
-                if outcome.unwrap_or(true) {
+                if ended.unwrap_or(true) {
                     return;
                 }
                 cx.background_executor().timer(Duration::from_secs(1)).await;
             }
-            let _ = this.update(cx, |m, cx| {
-                m.worktree_busy(false, Some(format!("Removal is still running. Status is saved in worktree job {id}.")), cx)
-            });
+            let _ =
+                this.update(cx, |m, cx| finish(m, Some(format!("Removal is still running. Status is saved in worktree job {id}.")), cx));
         })
         .detach();
     }

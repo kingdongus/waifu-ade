@@ -287,6 +287,10 @@ pub(crate) struct Main {
     /// Toasts (title, message; no title shows the message alone) for actions that finished in the
     /// background; posted at the next render, which has the window they need.
     pub toasts: Vec<(String, String)>,
+    /// Toasts that stay until they are closed: what went wrong while nobody was watching.
+    pub sticky_toasts: Vec<(String, String)>,
+    /// The worktrees being removed in the background, by folder, with the name each is told by.
+    pub(crate) removing: HashMap<String, String>,
     /// Requests answered from the Dispatch Hall, by request id, and the answer given: shown until the hook takes it.
     pub(crate) dispatch_answers: HashMap<String, String>,
     pub worktree_text: Entity<TextareaState>,
@@ -585,6 +589,8 @@ impl Main {
             worktree_edit: None,
             rename_at: None,
             toasts: vec![],
+            sticky_toasts: vec![],
+            removing: HashMap::new(),
             dispatch_answers: HashMap::new(),
             worktree_text,
             set_worktree_text: None,

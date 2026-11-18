@@ -6,7 +6,7 @@ Each waifu is a real Claude Code, Codex, or OpenCode terminal session. Its portr
 
 A project becomes an island. Its Git worktrees are separate clearings. The **+** beside a project starts a new worktree; **+** beside a worktree adds a waifu there. These quick-add buttons choose an enabled, available harness at random unless the selected waifu has an active launch override. The project form lets you choose one explicitly.
 
-Click a waifu to open their chat. Closing a chat leaves the waifu working. **Dismiss** in Party stops that waifu; the radiation icon on a worktree offers deletion with confirmation.
+Click a waifu to open their chat. Closing a chat leaves the waifu working. **Dismiss** in Party stops that waifu; the radiation icon on a worktree offers deletion with confirmation. Once confirmed, the window closes and the removal runs in the background, several at a time if you start more: a toast says when each is done, and one that failed says why in a toast that stays until you close it.
 
 Press **⌘Q**, or choose **Waifu ADE → Quit Waifu ADE** in the macOS menu bar, to quit the app. Agent sessions keep running in herdr-core; reopening the app reconnects to them.
 
