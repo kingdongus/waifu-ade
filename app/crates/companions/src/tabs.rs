@@ -565,9 +565,11 @@ impl Main {
             let pad = crate::tokens::space::L;
             // The page is as wide as the window; the body is given what the padding leaves, as in its own window.
             let page_w = f32::from(window.viewport_size().width);
-            // A chat opened from the Hall stands at the window's right edge, and the Hall keeps the rest.
-            let beside = (kind == panels::PanelKind::NeedsYou).then(|| self.hall_chat.as_ref().map(|(_, view)| view.clone())).flatten();
-            let beside_w = if beside.is_some() { (page_w * 0.42).clamp(440., 760.).min(page_w * 0.6) } else { 0. };
+            // The Hall's tab keeps the window's right side for a chat: empty until a row is chosen, so that the
+            // Hall does not change its width when one opens.
+            let hall = kind == panels::PanelKind::NeedsYou;
+            let beside = self.hall_chat.as_ref().filter(|_| hall).map(|(_, view)| view.clone());
+            let beside_w = if hall { (page_w * 0.47).max(440.).min(page_w * 0.6) } else { 0. };
             let width = f64::from(page_w - beside_w - pad * 2.).max(0.);
             let body = self.panel_body(kind, width, window, cx);
             // A page lays out and scrolls its own parts; the others scroll as a whole.
@@ -596,7 +598,7 @@ impl Main {
                     .flex()
                     .bg(hex(0x1b1929))
                     .child(panel)
-                    .children(beside.map(|view| {
+                    .children(hall.then(|| {
                         div()
                             .id("hall-chat")
                             .flex_none()
@@ -605,7 +607,8 @@ impl Main {
                             .min_h_0()
                             .border_l_1()
                             .border_color(hex(EDGE))
-                            .child(view.cached(gpui::StyleRefinement::default().size_full()))
+                            .bg(hex(0x15131f))
+                            .children(beside.map(|view| view.cached(gpui::StyleRefinement::default().size_full())))
                     }))
                     .into_any_element(),
             );

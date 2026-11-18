@@ -214,13 +214,16 @@ impl Main {
     }
 
     /// Her chat (or her terminal) beside the Hall, in the Hall's tab.
-    pub(crate) fn open_beside_hall(&mut self, member: Member, terminal: bool, window: &mut Window, cx: &mut Context<Self>) {
+    /// `focus`: the message field takes the keyboard (asked for by name, not shown along with a chosen row).
+    pub(crate) fn open_beside_hall(&mut self, member: Member, terminal: bool, focus: bool, window: &mut Window, cx: &mut Context<Self>) {
         let view = self.chat(&member.terminal).unwrap_or_else(|| self.make_chat(&member, window, cx));
         view.update(cx, |v, cx| {
             v.set_terminal(terminal, cx);
             if !terminal {
                 v.jump_to_bottom(cx);
-                v.focus_input(window, cx);
+                if focus {
+                    v.focus_input(window, cx);
+                }
             }
         });
         self.hall_chat = Some((member, view));

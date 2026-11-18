@@ -77,7 +77,7 @@ impl crate::Main {
             }
             Action::Chat(member, terminal) => {
                 if valid(member, self, cx) && self.hall_tab_shown() {
-                    self.open_beside_hall(member.clone(), *terminal, window, cx);
+                    self.open_beside_hall(member.clone(), *terminal, true, window, cx);
                 } else if valid(member, self, cx) {
                     self.open_member(member.clone(), window, cx);
                     if *terminal && let Some(chat) = self.chat(&member.terminal) {
@@ -144,6 +144,17 @@ impl crate::Main {
                         self.close(&format!("panel-{}", kind.id()), cx);
                     }
                     self.jump_to_member(&member.terminal, window, cx);
+                }
+            }
+            // In the Hall's tab, a chosen row shows its waifu's chat beside the Hall at once; the keyboard stays in
+            // the list. A row whose waifu is gone leaves that place empty.
+            Action::Select(member) => {
+                if self.hall_tab_shown() {
+                    match member.as_ref().filter(|m| valid(m, self, cx)) {
+                        Some(m) => self.open_beside_hall(m.clone(), false, false, window, cx),
+                        None => self.hall_chat = None,
+                    }
+                    cx.notify();
                 }
             }
             Action::Highlight(member) => {

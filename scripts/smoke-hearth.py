@@ -272,10 +272,12 @@ CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 cl
 # window closes; asked for again from the toolbar, the tab comes to the front and no second window opens.
 CASES["panel-tabs"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 click tab-0; 6.2 click toolbar-9"], window="windows=[]",
     stdout_expect=['tabs=["hub", "panel:machine", "panel:needs-you"] active=1'])
-# From the Hall's tab, "Open chat" shows her chat beside the Hall, at the window's right edge: the tab stays in
-# front and no window opens. "Open terminal" shows her terminal in the same place.
-CASES["panel-tab-chat"] = dict(count=3, seconds=9, pending_input=True, expected=2, args=["--panel","needs-you","--press","enter","--steps","6.0 click tab-panel-needs-you; 7.0 click signal-chat"], window="windows=[]",
+# The Hall's tab keeps the window's right side for a chat. Choosing a row shows that waifu's chat there at once:
+# the tab stays in front and no window opens.
+CASES["panel-tab-chat"] = dict(count=3, seconds=9, pending_input=True, expected=2, args=["--window","1800x1000","--panel","needs-you","--steps","6.0 click tab-panel-needs-you; 7.0 click signal-mina"], window="windows=[]",
     stdout_expect=['tabs=["hub", "panel:needs-you"] active=1 beside_hall=Some("tH0")'])
+# Before a row is chosen, that side is empty and the Hall is as wide as it will stay.
+CASES["panel-tab-empty"] = dict(CASES["panel-tab-chat"], args=["--window","1800x1000","--panel","needs-you","--steps","6.0 click tab-panel-needs-you"], stdout_expect=['tabs=["hub", "panel:needs-you"] active=1 beside_hall=None'])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")
