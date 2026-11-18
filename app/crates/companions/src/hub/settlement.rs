@@ -113,6 +113,10 @@ impl Hearth {
     pub(super) fn pixel_resamples(&self) -> u64 {
         self.images.resamples + self.ground_images.resamples + self.beacon_images.resamples
     }
+    /// Where a broadcast's letters leave from: the Signal Bell, a little under its top.
+    pub(super) fn bell(&self) -> Option<Pt> {
+        self.spot(Target::SignalBell, "roof", 1.0)
+    }
     /// A named spot on a building, in world coordinates, from the same opaque sprite bounds the
     /// renderer uses. `zoom` is the camera's: a label sits a fixed number of pixels below its building.
     fn spot(&self, target: Target, spot: &str, zoom: f64) -> Option<Pt> {

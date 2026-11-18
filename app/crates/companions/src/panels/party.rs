@@ -248,7 +248,7 @@ impl Main {
             .flex()
             .flex_col()
             .gap(px(crate::tokens::space::S))
-            .child(text_box(&self.broadcast_text, false).w_full())
+            .child(text_box(&self.broadcast_text, false).w_full().relative().children(crate::probe::mark("broadcast-text")))
             .child(
                 div()
                     .w_full()
@@ -406,6 +406,9 @@ impl Main {
             let _ = this.update(cx, |m, cx| {
                 m.broadcast_busy = false;
                 let all_ok = results.iter().all(|r| r.2);
+                // What was delivered is shown on its way: a letter from the Signal Bell to each receiver.
+                let reached: Vec<String> = results.iter().filter(|r| r.2).map(|r| r.0.clone()).collect();
+                m.hub.update(cx, |h, cx| h.bell_mail(&reached, cx));
                 m.broadcast_report = Some(BroadcastReport { text: text.clone(), results });
                 // The field clears only when it still holds the message that went out, never a newer draft.
                 if all_ok && m.broadcast_text.read(cx).value().trim() == text {

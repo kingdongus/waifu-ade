@@ -561,6 +561,19 @@ impl HubView {
         self.reports.pending()
     }
 
+    /// A broadcast reached these terminals: a letter flies from the Signal Bell to each waifu who stands on the field.
+    pub fn bell_mail(&mut self, terminals: &[String], cx: &mut Context<Self>) {
+        let to: Vec<Party> = self
+            .members
+            .iter()
+            .filter(|m| terminals.contains(&m.terminal))
+            .map(|m| Party { terminal: m.terminal.clone(), spawn: m.spawn.clone(), character: m.character.clone() })
+            .collect();
+        let now = epoch_ms();
+        mail::broadcast(&mut self.mail, &format!("{now}"), to, now);
+        cx.notify();
+    }
+
     /// Self-test: a delivery between two companions on the field, as if the relay feed had one now.
     pub fn demo_mail(&mut self) -> bool {
         let pair = self
@@ -750,6 +763,11 @@ impl HubView {
     /// Every sprite's stand for the letters, keyed by session: a sprite not yet placed stands at its camp's centre.
     fn mail_anchors(&self) -> MailAnchors {
         let mut out = MailAnchors::default();
+        // Broadcasts leave from the Signal Bell.
+        if let Some(Pt { x, y }) = self.hearth.bell() {
+            let bell = mail::bell();
+            out.0.insert(bell.key(), (bell.character, Anchor { x, y, w: 26.0, h: 26.0, color: "#e3d7a3".into() }));
+        }
         let Some(layout) = &self.layout else { return out };
         for t in &layout.projects {
             for c in &t.camps {

@@ -79,6 +79,23 @@ impl MailState {
     }
 }
 
+/// The Signal Bell as a sender: no session has an empty terminal, so no session's key is this one.
+pub fn bell() -> Party {
+    Party { terminal: String::new(), spawn: "signal-bell".into(), character: String::new() }
+}
+
+/// A broadcast went out: one letter from the Signal Bell to each receiver, waiting to take off like any other.
+/// `id` names the broadcast, so that two in a row do not share letters.
+pub fn broadcast(state: &mut MailState, id: &str, to: Vec<Party>, now: f64) {
+    for to in to {
+        state.pending.push(Event { id: format!("bell-{id}-{}", to.key()), ts: now, from: bell(), to });
+    }
+    if state.pending.len() > QUEUED {
+        let drop = state.pending.len() - QUEUED;
+        state.pending.drain(..drop);
+    }
+}
+
 fn party(v: &Value) -> Option<Party> {
     let o = v.as_object()?;
     let spawn = o.get("spawn")?.as_str()?;
@@ -262,4 +279,36 @@ pub fn glow_rings(g: &GlowSpot, zoom: f64) -> Vec<(f64, f64, f64, f64, u8)> {
             )
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_broadcast_sends_a_letter_from_the_bell_to_each_receiver() {
+        let party = |n: &str| Party { terminal: n.into(), spawn: "s".into(), character: n.into() };
+        let spot = |x: f64| Anchor { x, y: 0.0, w: 10.0, h: 10.0, color: "#fff".into() };
+        let anchor = |p: &Party| match p.terminal.as_str() {
+            "" => Some(spot(0.0)),
+            "a" => Some(spot(300.0)),
+            "b" => Some(spot(-300.0)),
+            _ => None,
+        };
+        let mut state = MailState::new(0.0);
+        broadcast(&mut state, "1", vec![party("a"), party("b")], 1000.0);
+        assert!(advance(&mut state, &anchor, 1000.0));
+        assert_eq!(state.active.len(), 2);
+        assert!(state.active.iter().all(|f| f.event.from == bell() && f.from.x == 0.0), "every letter starts at the bell");
+        // Halfway through its flight a letter is between the bell and its receiver; the second takes off a moment later.
+        let mid = frame(&state, &anchor, 1000.0 + LAUNCH + state.active[0].duration / 2.0, false);
+        let to_a = mid.letters.iter().find(|l| l.id.ends_with("a:s")).unwrap();
+        assert!(to_a.x > 100.0 && to_a.x < 200.0, "{to_a:?}");
+        assert_eq!(mid.letters.len(), 2);
+        // A second broadcast to the same receiver is its own letter, and a crowd keeps to the queue's size.
+        broadcast(&mut state, "2", vec![party("a")], 1001.0);
+        assert_ne!(state.pending[0].id, state.active[0].event.id);
+        broadcast(&mut state, "3", (0..40).map(|n| party(&format!("m{n}"))).collect(), 1002.0);
+        assert_eq!(state.pending.len(), QUEUED);
+    }
 }

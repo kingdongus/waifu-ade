@@ -380,6 +380,8 @@ CASES["chat-overhaul-uber"] = dict(CASES["chat-overhaul-wide"],uber=1)
 CASES["chat-overhaul-reduced"] = dict(CASES["chat-overhaul-uber"],reduced=True)
 CASES["chat-overhaul-floating"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--window","1180x900"])
 # A prompt was sent and no reply has come: the row under it says so, with its words in a wave and an emitter round the portrait.
+# A broadcast that went out is shown on its way: a letter from the Signal Bell to each receiver.
+CASES["broadcast-letters"] = dict(count=3, accept_send=True, seconds=3.9, args=["--panel","broadcast","--steps","2.0 click broadcast-text; 2.5 press h i; 3.0 click broadcast-send"], window="panel:broadcast", stdout_expect=["mail_active=3"])
 CASES["chat-thinking"] = dict(count=1, idle=True, expected=0, accept_send=True, args=["--terminal","tH0","--type","What is in this folder?","--send"], window="chat:tH0", stdout_expect=["moving=true"])
 # Control-Tab goes to the next tab (here round to the Hub). Option-Left belongs to the text field: the chat's tab stays in front.
 CASES["tab-keys-switch"] = dict(count=1, args=["--terminal","tH0","--tab","chat","--press","ctrl-tab"], stdout_expect=["active=0"])
