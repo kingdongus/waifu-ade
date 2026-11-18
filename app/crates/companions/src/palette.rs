@@ -250,6 +250,7 @@ impl Main {
             PanelKind::Party,
             PanelKind::KeyItems,
             PanelKind::Memories,
+            PanelKind::Machine,
             PanelKind::Settings,
             PanelKind::Broadcast,
             PanelKind::Leaderboard,
@@ -268,6 +269,7 @@ impl Main {
                 PanelKind::Library => "help manual shortcuts documentation",
                 PanelKind::KeyItems => "memory pins inventory",
                 PanelKind::Quests => "journal board quests",
+                PanelKind::Machine => "load cpu processor ram memory tokens cost usage processes analytics",
                 _ => "menu panel",
             };
             rows.push(row(

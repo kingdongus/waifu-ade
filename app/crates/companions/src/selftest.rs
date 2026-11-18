@@ -828,6 +828,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                             println!("rootmind: {}", main.read(cx).hub.read(cx).rootmind_debug(cx));
                             #[cfg(feature = "selftest")]
                             println!("bestiary: {}", main.read(cx).bestiary.debug_state(&main.read(cx).app_home));
+                            println!("machine: {}", main.read(cx).machine.read(cx).debug_state());
                             println!("toolbar: focused={focused:?} visible={visible}");
                             let m = main.read(cx);
                             println!(

@@ -10,7 +10,7 @@ this file says how to work on it. `app/AGENTS.md` has the Rust side in detail.
 | Path | What it is |
 |---|---|
 | `app/` | The app: a Cargo workspace of five crates and vendored GPUI. Binary: `waifu-ade` |
-| `app/assets/` | Everything the app draws and the data it ships with: portraits, walking frames, fonts, icons, island scenery by biome, effects, and the JSON catalogues that place them. `portraits/`, `walks/`, `roster.json` and `walk-bounds.json` are generated (`npm run sprites`, `npm run walks`); so are the action icons in `ui/sprites/icons/action_*` (`node scripts/build-action-icons.ts`) |
+| `app/assets/` | Everything the app draws and the data it ships with: portraits, walking frames, fonts, icons, island scenery by biome, effects, and the JSON catalogues that place them. `portraits/`, `walks/`, `roster.json` and `walk-bounds.json` are generated (`npm run sprites`, `npm run walks`); so are the action icons in `ui/sprites/icons/action_*` (`node scripts/build-action-icons.ts`) and the Machine's icon (`node scripts/build-machine-icon.ts`) |
 | `src/` | The `waifu` CLI and the helpers the app calls (TypeScript, run by Node directly, no build step) |
 | `test/` | Tests of `src/` (`node --test`); herdr-core is replaced by a fake runner inside the tests |
 | `scripts/` | Asset builders and importers, and the native UI checks (`smoke-hearth.py`, `bench-rust-ui.py`) |

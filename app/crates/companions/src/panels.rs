@@ -34,6 +34,8 @@ pub enum PanelKind {
     Memories,
     Broadcast,
     NeedsYou,
+    /// Where the processor, the memory and the tokens go.
+    Machine,
     Settings,
 }
 
@@ -49,7 +51,7 @@ impl PanelKind {
         }
     }
 
-    pub const ALL: [PanelKind; 12] = [
+    pub const ALL: [PanelKind; 13] = [
         PanelKind::QuestBoard,
         PanelKind::Quests,
         PanelKind::Leaderboard,
@@ -58,6 +60,7 @@ impl PanelKind {
         PanelKind::NeedsYou,
         PanelKind::KeyItems,
         PanelKind::Memories,
+        PanelKind::Machine,
         PanelKind::Waifudex,
         PanelKind::Bestiary,
         PanelKind::Library,
@@ -80,6 +83,7 @@ impl PanelKind {
             PanelKind::Party => "party",
             PanelKind::Broadcast => "broadcast",
             PanelKind::NeedsYou => "needs-you",
+            PanelKind::Machine => "machine",
             PanelKind::Settings => "settings",
         }
     }
@@ -104,6 +108,7 @@ impl PanelKind {
             PanelKind::Party => "Party",
             PanelKind::Broadcast => "Broadcast",
             PanelKind::NeedsYou => "Dispatch Hall",
+            PanelKind::Machine => "The Machine",
             PanelKind::Settings => "The Workshop",
         }
     }
@@ -125,6 +130,7 @@ impl PanelKind {
             PanelKind::Party => "03_party_32.png",
             PanelKind::Broadcast => "07_broadcast_32.png",
             PanelKind::NeedsYou => "01_quest_badge_16.png",
+            PanelKind::Machine => "08_machine_32.png",
             PanelKind::Settings => "05_settings_32.png",
         }
     }
@@ -140,6 +146,7 @@ impl PanelKind {
             PanelKind::Beacon => (740.0, 740.0),
             PanelKind::Broadcast => (460.0, 320.0),
             PanelKind::KeyItems => (1040.0, 720.0),
+            PanelKind::Machine => (1180.0, 760.0),
             _ => (760.0, 560.0),
         }
     }
@@ -261,6 +268,10 @@ impl Main {
             PanelKind::Memories => {
                 self.memories.update(cx, |v, _| v.width = list_w);
                 self.memories.clone().into_any_element()
+            }
+            PanelKind::Machine => {
+                self.machine.update(cx, |v, cx| v.set_members(&self.hub_members, cx));
+                self.machine.clone().into_any_element()
             }
             PanelKind::Beacon => self.beacon_panel(cx),
             PanelKind::Quests => self.quests_panel(list_w, window, cx),
@@ -461,7 +472,7 @@ mod hearth_navigation_tests {
         for kind in PanelKind::ALL {
             assert_eq!(
                 Target::ALL.iter().filter(|&&t| PanelKind::from_hearth(t) == Some(kind)).count(),
-                if matches!(kind, PanelKind::Waifudex | PanelKind::Bestiary) {
+                if matches!(kind, PanelKind::Waifudex | PanelKind::Bestiary | PanelKind::Machine) {
                     0
                 } else if kind == PanelKind::KeyItems {
                     2

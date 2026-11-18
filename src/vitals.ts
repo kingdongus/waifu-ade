@@ -3,6 +3,25 @@ export interface Vitals {
   ts: number;
   health: { remaining: number; windowMinutes: number; resetsAt?: number } | null;
   mana: { remaining: number; capacity?: number; used?: number } | null;
+  /** What the session has spent so far, where the harness says so (OpenCode). */
+  usage?: Usage;
+}
+/** Tokens since the session began: `input` is what was sent fresh, `cached` what was read from the cache. */
+export interface Usage {
+  input: number;
+  cached: number;
+  cacheWrite: number;
+  output: number;
+  /** US dollars, as the provider priced it. */
+  cost?: number;
+}
+/** A reported usage with every count a finite number that is not negative, or nothing. */
+export function usageOf(value: any): Usage | undefined {
+  const n = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? x : null);
+  const [input, cached, cacheWrite, output] = [n(value?.input), n(value?.cached), n(value?.cacheWrite), n(value?.output)];
+  if (input === null || cached === null || cacheWrite === null || output === null) return undefined;
+  const cost = n(value?.cost);
+  return { input, cached, cacheWrite, output, ...(cost === null ? {} : { cost }) };
 }
 const finite = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const percent = (x: unknown): number | null => (finite(x) && x >= 0 && x <= 100 ? x : null);

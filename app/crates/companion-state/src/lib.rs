@@ -10,6 +10,7 @@ pub mod chat_pins;
 pub mod inbox;
 pub mod journal;
 pub mod key_items;
+pub mod machine;
 pub mod memories;
 pub mod metaprogression;
 pub mod observe;

@@ -82,6 +82,21 @@ export default async function companionPlugin({ client }: { client: any }, optio
   };
   const children = new Map<string, string>();
   const activity = new Map<string, any>();
+  // What each of the session's replies cost, by message: a reply is reported again as it grows.
+  const spent = new Map<string, { input: number; cached: number; cacheWrite: number; output: number; cost: number }>();
+  // Whether the replies made before this plugin started (a resumed session) have been added.
+  let spentSeeded = false;
+  const count = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
+  const spend = (info: any) => {
+    if (info?.role !== "assistant" || !info.tokens || typeof info.id !== "string") return;
+    spent.set(info.id, {
+      input: count(info.tokens.input),
+      cached: count(info.tokens.cache?.read),
+      cacheWrite: count(info.tokens.cache?.write),
+      output: count(info.tokens.output) + count(info.tokens.reasoning),
+      cost: count(info.cost),
+    });
+  };
   const emitted = new Set<string>();
   const requests = new Map<string, Request>();
   const handedOff = new Set<string>();
@@ -209,6 +224,11 @@ export default async function companionPlugin({ client }: { client: any }, optio
       await serial(async () => {
         const session = (await client.session.get({ path: { id: input.sessionID } }))?.data;
         if (session?.parentID) return;
+        // Another session's replies are not this one's spending.
+        if (root !== input.sessionID) {
+          spent.clear();
+          spentSeeded = false;
+        }
         root = input.sessionID;
         turn = output.message.id;
         failed = false;
@@ -358,12 +378,30 @@ export default async function companionPlugin({ client }: { client: any }, optio
           const used =
             tokens &&
             [tokens.input, tokens.output, tokens.cache?.read, tokens.cache?.write].reduce((n, v) => n + (Number.isFinite(v) ? v : 0), 0);
-          if (capacity > 0 && Number.isFinite(used))
-            await tap("vitals", {
-              ts: Date.now(),
-              health: null,
-              mana: { capacity, used, remaining: Math.max(0, Math.min(100, 100 * (1 - used / capacity))) },
-            });
+          if (!spentSeeded) {
+            spentSeeded = true;
+            try {
+              for (const m of (await client.session.messages?.({ path: { id: root } }))?.data ?? []) spend(m?.info);
+            } catch {}
+          }
+          spend(msg);
+          const usage = [...spent.values()].reduce(
+            (sum, m) => ({
+              input: sum.input + m.input,
+              cached: sum.cached + m.cached,
+              cacheWrite: sum.cacheWrite + m.cacheWrite,
+              output: sum.output + m.output,
+              cost: sum.cost + m.cost,
+            }),
+            { input: 0, cached: 0, cacheWrite: 0, output: 0, cost: 0 },
+          );
+          const mana =
+            capacity > 0 && Number.isFinite(used)
+              ? { capacity, used, remaining: Math.max(0, Math.min(100, 100 * (1 - used / capacity))) }
+              : null;
+          // Only a reply changes what was spent: a prompt's own update must not replace her context with nothing.
+          if (mana || (msg.role === "assistant" && tokens))
+            await tap("vitals", { ts: Date.now(), health: null, mana, ...(spent.size ? { usage } : {}) });
           if (msg.error) {
             stopped = msg.error.name === "MessageAbortedError";
             failed = !stopped;

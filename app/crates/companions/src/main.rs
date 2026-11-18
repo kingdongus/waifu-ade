@@ -35,6 +35,7 @@ mod inbox;
 mod inn;
 mod inventory;
 mod journal;
+mod machine;
 mod main_render;
 mod memories;
 mod menu_dock;
@@ -218,6 +219,7 @@ pub(crate) struct Main {
     pub palette_focus: Option<gpui::FocusHandle>,
     pub inn: Option<Entity<inn::InnView>>,
     pub inventory: Entity<inventory::InventoryView>,
+    pub machine: Entity<machine::MachineView>,
     pub memories: Entity<memories::MemoryView>,
     pub core: Entity<Core>,
     pub roster: Arc<Roster>,
@@ -441,6 +443,13 @@ impl Main {
         let project_agent = cx.new(|cx| SelectState::new(AgentChoice::ALL.to_vec(), Some(IndexPath::new(0)), window, cx));
         let inventory = cx.new(|cx| inventory::InventoryView::new(app_home.clone(), window, cx));
         cx.subscribe(&inventory, |this, _, ev: &inventory::InventoryBroadcast, cx| this.broadcast_key_items(ev.0, cx)).detach();
+        let machine = cx.new(|cx| machine::MachineView::new(crate::ui::repo(), roster.clone(), StateDir::discover(), core.clone(), cx));
+        cx.subscribe_in(&machine, window, |this, _, ev: &machine::Open, w, cx| {
+            if let Some(m) = this.hub_members.iter().find(|m| m.terminal == ev.0).cloned() {
+                this.open_member(m, w, cx);
+            }
+        })
+        .detach();
         let memories = cx.new(|cx| memories::MemoryView::new(app_home.clone(), crate::ui::repo(), roster.clone(), window, cx));
         cx.subscribe_in(&memories, window, |this, _, ev: &memories::Promote, w, cx| {
             this.active_tab = 0;
@@ -521,6 +530,7 @@ impl Main {
             palette_focus: None,
             inn: None,
             inventory,
+            machine,
             memories,
             core,
             roster,

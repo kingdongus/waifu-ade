@@ -6,7 +6,7 @@ import { recordEpisode } from "./store.ts";
 // permission decision of `claude ask` and hidden peer context on user prompts.
 
 import { spawnSync } from "node:child_process";
-import { claudeVitals } from "./vitals.ts";
+import { claudeVitals, usageOf } from "./vitals.ts";
 import { appendFileSync, readFileSync } from "node:fs";
 import { adapter } from "./adapters/index.ts";
 import type { TapResult } from "./adapters/types.ts";
@@ -263,8 +263,11 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
     if (a.event === "session") recordSession(terminal, a.spawn, p.id);
     if (a.event === "child" && typeof p.id === "string")
       recordSubagent(terminal, a.spawn, p.id, String(p.name || "Subagent"), p.running === true);
-    if (a.event === "vitals" && Number.isFinite(p.mana?.remaining) && p.mana.remaining >= 0 && p.mana.remaining <= 100)
-      writeVitals(terminal, a.spawn, { ts: now(), health: null, mana: p.mana });
+    if (a.event === "vitals") {
+      const mana = Number.isFinite(p.mana?.remaining) && p.mana.remaining >= 0 && p.mana.remaining <= 100 ? p.mana : null;
+      const usage = usageOf(p.usage);
+      if (mana || usage) writeVitals(terminal, a.spawn, { ts: now(), health: null, mana, ...(usage ? { usage } : {}) });
+    }
     if (a.event === "todos" && Array.isArray(p))
       writeJson(paths.quests(terminal), {
         spawn: a.spawn,

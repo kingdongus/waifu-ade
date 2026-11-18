@@ -2,7 +2,7 @@
 use crate::{GOLD, Main, PanelKind, ui::hex};
 use gpui::{AnyElement, Bounds, Context, Pixels, SharedString, Window, div, prelude::*, px};
 
-const ICONS: [&str; 13] = [
+const ICONS: [&str; 14] = [
     "hearth",
     "quest_board",
     "quest_journal",
@@ -12,6 +12,7 @@ const ICONS: [&str; 13] = [
     "dispatch_hall",
     "key_items",
     "memories",
+    "machine",
     "waifudex",        // The single-character portrait medallion.
     "hall_of_legends", // Bestiary.
     "library",
@@ -231,7 +232,7 @@ impl Main {
                         .flex_none()
                         .flex()
                         .gap(px(crate::tokens::space::S))
-                        .children((1..9).map(|i| self.toolbar_item(i, false, window, cx))),
+                        .children((1..10).map(|i| self.toolbar_item(i, false, window, cx))),
                 )
                 .child(
                     div()
@@ -240,7 +241,7 @@ impl Main {
                         .flex()
                         .justify_end()
                         .gap(px(crate::tokens::space::S))
-                        .children((9..ICONS.len()).map(|i| self.toolbar_item(i, false, window, cx))),
+                        .children((10..ICONS.len()).map(|i| self.toolbar_item(i, false, window, cx))),
                 )
                 .into_any_element()
         }

@@ -258,9 +258,13 @@ CASES["inn-escape"] = dict(count=1, inn=True, args=["--panel","inn","--press","e
 # Each toolbar item opens its panel. Clicked by its place in the bar's order, not by position on screen.
 for toolbar_id, toolbar_index, toolbar_panel in [
     ("board",1,"quest-board"), ("journal",2,"quests"), ("hall",3,"leaderboard"), ("party",4,"party"), ("broadcast",5,"broadcast"),
-    ("dispatch",6,"needs-you"), ("keys",7,"key-items"), ("memories",8,"memories"), ("waifudex",9,"waifudex"), ("bestiary",10,"bestiary"),
-    ("library",11,"library"), ("settings",12,"settings")]:
+    ("dispatch",6,"needs-you"), ("keys",7,"key-items"), ("memories",8,"memories"), ("machine",9,"machine"), ("waifudex",10,"waifudex"), ("bestiary",11,"bestiary"),
+    ("library",12,"library"), ("settings",13,"settings")]:
     CASES["toolbar-"+toolbar_id] = dict(count=3,args=["--steps",f"3.1 click toolbar-{toolbar_index}"],window="panel:"+toolbar_panel)
+# The Machine reads the real process table (the test's sessions have no processes of their own): two samples
+# give the processor's use, and the rows can be put together by project.
+CASES["machine"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 click machine-group-projects; 6.2 click machine-sort-memory"], window="panel:machine",
+    stdout_expect=["machine: rows=3 sampled=true measured=true sort=memory by_project=true"])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

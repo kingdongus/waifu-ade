@@ -137,10 +137,19 @@ test("OpenCode plugin isolates children, ignores deltas, completes once, and bri
         time: { created: 150, completed: 200 },
         finish: "stop",
         tokens: { input: 200, output: 50, cache: { read: 50, write: 0 } },
+        cost: 0.25,
       },
     });
     assert.equal(rows().flatMap((r) => r.data.says ?? []).length, 1);
     assert.equal(rows().find((r) => r.event === "vitals").data.mana.remaining, 70);
+    assert.deepEqual(
+      rows().find((r) => r.event === "vitals").data.usage,
+      { input: 200, cached: 50, cacheWrite: 0, output: 50, cost: 0.25 },
+      "what the session has spent is reported with its context",
+    );
+    const taps = rows().filter((r) => r.event === "vitals").length;
+    await emit("message.updated", { info: { id: "user2", sessionID: "root", role: "user", time: { created: 210 } } });
+    assert.equal(rows().filter((r) => r.event === "vitals").length, taps, "a prompt's update reports nothing: her context stays as it was");
     assert.equal(rows().at(-1).data.status, "done");
     assert.equal(rows().at(-1).data.episode.state, "succeeded", "only a normal final response reports victory");
     await emit("session.status", { sessionID: "root", status: { type: "idle" } });
