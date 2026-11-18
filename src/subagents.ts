@@ -87,7 +87,7 @@ function filesSince(root: string, since: number): string[] {
   return out;
 }
 export function subagentSnapshot() {
-  const cache = new ObserverCache("subagents", 4);
+  const cache = new ObserverCache("subagents", 5);
   const spawns = listSpawns();
   const codex = spawns.filter((s) => s.agent === "codex");
   const sessions: { meta: NonNullable<ReturnType<typeof sessionHeader>>; file: string; stamp: string }[] = [];

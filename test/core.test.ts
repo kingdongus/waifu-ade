@@ -1585,6 +1585,15 @@ test("codex questions: the observer pass asks in the chat, holds Needs you, and 
   assert.equal(syncCodexAsk(spawn, { pending: null, calls: ["call_9"] }, h, 9), "cleared");
   assert.ok(!existsSync(paths.ask("t9")));
   assert.equal(readStatus("t9")?.status, "working");
+  // The call has scrolled out of the tail and a later turn has begun there: the user has spoken since, so the
+  // question is settled, and an answer still lying in the chat for it goes with it.
+  syncCodexAsk(spawn, state, h, 9);
+  assert.ok(existsSync(paths.ask("t9")));
+  writeFileSync(paths.answer("codex-call_9-0"), JSON.stringify({ answer: { answers: {} } }));
+  assert.equal(syncCodexAsk(spawn, { pending: null, calls: [], began: false }, h, 9), "unseen", "still the turn that asked");
+  assert.equal(syncCodexAsk(spawn, { pending: null, calls: [], began: true, idle: true }, h, 9), "cleared");
+  assert.ok(!existsSync(paths.ask("t9")) && !existsSync(paths.answer("codex-call_9-0")));
+  assert.equal(readStatus("t9")?.status, "done");
   // "Answer in terminal" opens the form and keeps the ask.
   calls.length = 0;
   rmSync(`${paths.answer("codex-call_9-0")}.sent`, { force: true });

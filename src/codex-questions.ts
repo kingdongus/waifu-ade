@@ -34,6 +34,8 @@ export interface QuestionState {
   pending: CodexAsk | null;
   calls: string[];
   idle?: boolean;
+  /** A turn began within the tail. */
+  began?: boolean;
 }
 /** How long a delivered answer may take to show up in the session file before the question is asked again. */
 export const DELIVERY_GRACE_MS = 120_000;
@@ -45,6 +47,7 @@ export function questionState(text: string): QuestionState {
   const turnOf = new Map<CodexAsk, string | null>();
   let turn: string | null = null; // the turn in progress, when the tail saw it start
   let idle = false;
+  let began = false;
   for (const line of text.split("\n")) {
     let e: any;
     try {
@@ -57,6 +60,7 @@ export function questionState(text: string): QuestionState {
       if (p.type === "task_started") {
         turn = typeof p.turn_id === "string" ? p.turn_id : null;
         idle = false;
+        began = true;
       } else if (p.type === "task_complete" || p.type === "turn_aborted") {
         idle = true;
         const done = typeof p.turn_id === "string" ? p.turn_id : null;
@@ -130,7 +134,7 @@ export function questionState(text: string): QuestionState {
       break;
     }
   }
-  return { pending, calls: [...calls], idle };
+  return { pending, calls: [...calls], idle, began };
 }
 
 /** The oldest request_user_input call whose questions are not all answered, with the open ones. */
@@ -214,9 +218,14 @@ export function syncCodexAsk(spawn: { terminal: string; spawn: string }, state: 
   const pending = state?.pending ?? null;
   if (!pending) {
     if (!ours) return "none";
-    // A session we cannot see, or a tail the call has scrolled out of, says nothing about the question.
-    if (!state || (ours.codex && !state.calls.includes(ours.codex.callId))) return "unseen";
+    // A session we cannot see says nothing about the question. Nor does a tail the call has scrolled out of,
+    // while it is still the turn that asked: a long turn can push its own question out of sight. Once a later
+    // turn has begun there, the user has spoken since, and that settles a question as it does one in sight.
+    if (!state) return "unseen";
+    if (ours.codex && !state.calls.includes(ours.codex.callId) && !state.began) return "unseen";
     rmSync(paths.ask(terminal), { force: true });
+    // An answer given in the chat to a question that was already settled is nobody's any more.
+    rmSync(paths.answer(ours.id), { force: true });
     // Settled after its turn ended (and maybe the next turns too): the notify that said "done" came before the fix-up.
     if (held) writeStatus(terminal, { status: state.idle ? "done" : "working", ts: now, spawn: spawn.spawn });
     return "cleared";
