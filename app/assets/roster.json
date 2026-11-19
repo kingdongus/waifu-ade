@@ -2465,6 +2465,158 @@
       "font": "PxPlus IBM VGA 8x16",
       "fontSize": 16,
       "fontStep": 8
+    },
+    "intimidating-tax-man": {
+      "name": "Intimidating Tax Man",
+      "plate": "#D3B289",
+      "stage": [
+        "straightens his pi shirt and picks up the phone"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "garlic-frog": {
+      "name": "Garlic Frog",
+      "plate": "#B9C790",
+      "stage": [
+        "steadies the garlic bulb on its back"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "mc-weedle": {
+      "name": "Mc Weedle",
+      "plate": "#E4AE66",
+      "stage": [
+        "offers a fry from the carton"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "balloon-rat": {
+      "name": "Balloon Rat",
+      "plate": "#DAA0A9",
+      "stage": [
+        "floats over a little map"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "frog-burglar": {
+      "name": "Frog Burglar",
+      "plate": "#9CAF82",
+      "stage": [
+        "tucks a notebook into a pocket"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "goose-medusa": {
+      "name": "Goose Medusa",
+      "plate": "#91BBA8",
+      "stage": [
+        "tilts her head as the snakes settle"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "beholder": {
+      "name": "Beholder",
+      "plate": "#BD92BE",
+      "stage": [
+        "trains an eyestalk on the margin"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
+    },
+    "thug-duo": {
+      "name": "Thug Duo",
+      "plate": "#E3B175",
+      "stage": [
+        "exchange a glance beneath the beak and petals"
+      ],
+      "frames": [
+        "idle",
+        "working",
+        "blocked",
+        "done",
+        "error",
+        "talk",
+        "blink"
+      ],
+      "font": "PxPlus IBM VGA 8x16",
+      "fontSize": 16,
+      "fontStep": 8
     }
   }
 }

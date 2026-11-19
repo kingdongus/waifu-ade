@@ -190,6 +190,8 @@ with authored registration, frame timing, and sizes. Small waifus retain their
 smaller footprint inside the supplied 32×32 cells. Insane Baby is not imported:
 the source manifest lists it as unfinished and supplies no complete package.
 
+Batch seven brings the roster to 134. Thug Duo shares one 64×32 walking frame per pose so both partners move together. Until the two missing expressions arrive, its blocked portrait uses devastated and its done portrait uses neutral. The replacements are listed in `art/character-batches/batch-seven.json`.
+
 All Hearth buildings use their opaque silhouettes for pointer interaction, allowing
 clicks and hover transitions through transparent overlapping corners.
 

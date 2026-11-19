@@ -1,0 +1,122 @@
+{
+  "source": "characters/batch7",
+  "portraits": {
+    "01_idle_closed.png": "idle",
+    "02_working.png": "working",
+    "03_worried_waiting.png": "blocked",
+    "04_happy.png": "done",
+    "05_devastated.png": "error",
+    "06_idle_talking.png": "talk",
+    "07_idle_blink.png": "blink"
+  },
+  "characters": [
+    {
+      "id": "intimidating-tax-man",
+      "portraits": "intimidating_tax_man/package/portraits",
+      "sheet": "intimidating_tax_man/package/sprites/intimidating_tax_man_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "garlic-frog",
+      "portraits": "garlic_frog/package/portraits",
+      "sheet": "garlic_frog/package/sprites/garlic_frog_walk_4x4_16x16.png",
+      "cell": 16,
+      "height": 16,
+      "registration": "authored",
+      "anchor": {
+        "x": 8,
+        "y": 15
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "mc-weedle",
+      "portraits": "mc_weedle/package/portraits",
+      "sheet": "mc_weedle/package/sprites/mc_weedle_walk_4x4_16x16.png",
+      "cell": 16,
+      "height": 16,
+      "registration": "authored",
+      "anchor": {
+        "x": 8,
+        "y": 15
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "balloon-rat",
+      "portraits": "balloon_rat/package/portraits",
+      "sheet": "balloon_rat/package/sprites/balloon_rat_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "frog-burglar",
+      "portraits": "frog_burglar/package/portraits",
+      "sheet": "frog_burglar/package/sprites/frog_burglar_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "goose-medusa",
+      "portraits": "goose_medusa/package/portraits",
+      "sheet": "goose_medusa/package/sprites/goose_medusa_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "beholder",
+      "portraits": "beholder/package/portraits",
+      "sheet": "beholder/package/sprites/beholder_walk_4x4_32x32.png",
+      "cell": 32,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "durationMs": 160
+    },
+    {
+      "id": "thug-duo",
+      "portraits": "thug_duo/package/portraits",
+      "sheet": "thug_duo/package/sprites/thug_duo_walk_4x4_64x32.png",
+      "cell": 64,
+      "height": 32,
+      "registration": "authored",
+      "anchor": {
+        "x": 32,
+        "y": 31
+      },
+      "durationMs": 160,
+      "portraitFiles": {
+        "blocked": "05_devastated.png",
+        "done": "01_idle_closed.png"
+      }
+    }
+  ]
+}

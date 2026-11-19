@@ -653,6 +653,11 @@ for character in ["tobacco-baby","piggofant","peachy-seel","griffigo"]:
     CASES["roster-six-"+character] = dict(count=1,characters=[character],idle=True,expected=0,hearth=False,
         chat_history=2,window="chat:tH0",args=["--focus-project","project-0","--zoom","1","--terminal","tH0"])
 CASES["roster-six-waifudex"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","180,175","--press-later","p e a c h y"])
+batch_seven = json.loads((REPO / "art/character-batches/batch-seven.json").read_text())["characters"]
+for start in range(0, len(batch_seven), 4):
+    cast = [c["id"] for c in batch_seven[start:start + 4]]
+    CASES[f"roster-seven-walks-{start // 4}"] = dict(CASES["roster-six-walks-0"], count=len(cast), characters=cast)
+CASES["roster-seven-thug-duo"] = dict(CASES["roster-six-piggofant"], characters=["thug-duo"])
 CASES["dispatch-lower-left"] = dict(count=0,target="dispatch-hall",spot="lower-left",window="panel:needs-you")
 CASES["dispatch-lower-left-small"] = dict(CASES["dispatch-lower-left"],args=["--zoom","0.38"])
 

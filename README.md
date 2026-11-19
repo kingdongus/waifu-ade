@@ -78,7 +78,7 @@ meet them.
 
 ## Pick your party 🎭
 
-**126 personalities** in the Waifudex. You can favorite them, take them out of the
+**134 personalities** in the Waifudex. You can favorite them, take them out of the
 random draw, and give each one a preferred harness, model and effort. Some are original
 characters, some you will recognise from the internet. Here are twelve:
 

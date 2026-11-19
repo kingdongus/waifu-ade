@@ -4,6 +4,7 @@ import { BATCH_TWO, CHEEMS } from "./batch-two.ts";
 import { BATCH_THREE } from "./batch-three.ts";
 import { BATCH_FOUR } from "./batch-four.ts";
 import { BATCH_FIVE } from "./batch-five.ts";
+import { BATCH_SEVEN } from "./batch-seven.ts";
 import { BATCH_SIX } from "./batch-six.ts";
 
 export const STATES = ["idle", "working", "blocked", "done", "error"] as const;
@@ -602,6 +603,7 @@ export const ROSTER: readonly Character[] = [
   ...BATCH_FOUR,
   ...BATCH_FIVE,
   ...BATCH_SIX,
+  ...BATCH_SEVEN,
 ];
 
 export function findCharacter(id: string): Character | undefined {
