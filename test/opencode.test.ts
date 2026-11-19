@@ -48,6 +48,15 @@ test("OpenCode launch preserves model/permissions and scopes its persona/plugin 
     assert.equal(wrapped.status, 0);
     assert.deepEqual(JSON.parse(wrapped.stdout), config);
     assert.ok(![...launch.prefix!, ...launch.argv].join(" ").includes("Soleil"), "private config stays out of argv snapshots");
+    // No update dialog over the prompt, which would take the first message's Enter: in the config and, for an
+    // OpenCode that reads only the environment, there too.
+    assert.equal(config.autoupdate, false);
+    const env = spawnSync(
+      launch.prefix![0],
+      [...launch.prefix!.slice(1), process.execPath, "-p", "process.env.OPENCODE_DISABLE_AUTOUPDATE"],
+      { encoding: "utf8" },
+    );
+    assert.equal(env.stdout.trim(), "true");
     assert.equal(config.model, "local/model");
     assert.deepEqual(config.permission, { bash: "ask" });
     assert.equal(config.plugin[0], "user-plugin");

@@ -3,5 +3,8 @@
 # Read it here so credentials and shared instructions do not enter hc's argv.
 OPENCODE_CONFIG_CONTENT=$(cat "$1") || exit 1
 export OPENCODE_CONFIG_CONTENT
+# No update dialog over the prompt: it would take the first message's Enter (see src/adapters/opencode.ts).
+: "${OPENCODE_DISABLE_AUTOUPDATE:=true}"
+export OPENCODE_DISABLE_AUTOUPDATE
 shift
 exec "$@"

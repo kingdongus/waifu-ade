@@ -18,6 +18,11 @@ export const opencode: Adapter = {
     }
     const pluginUrl = pathToFileURL(join(REPO, "src/opencode-plugin.ts")).href;
     const config = {
+      // OpenCode's "update available" dialog opens over the prompt a moment after start, and the Enter that
+      // sends a waifu her first message confirms the update instead: the message is lost and OpenCode
+      // upgrades itself. A companion's session does not check for updates; `opencode` started by hand still
+      // does. (`autoupdate` is the name both OpenCode 1 and 2 read.) A setting given for this launch wins.
+      autoupdate: false,
       ...inline,
       // A companion can spawn another one: replace the inherited bridge rather
       // than loading its parent's persona and event writer into the new process.

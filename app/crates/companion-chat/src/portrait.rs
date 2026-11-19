@@ -104,7 +104,13 @@ pub struct ReplyInputs<'a> {
     pub asking: bool,
     /// The newest item is a prompt.
     pub last_is_prompt: bool,
+    /// The time now, on the clock `Waiting::sent_ms` is on.
+    pub now_ms: u64,
 }
+
+/// How long a session may stay at rest after a prompt was sent before the chat says that the prompt does
+/// not seem to have arrived (a dialog in the terminal can take the keys meant for the prompt).
+pub const UNSEEN_MS: u64 = 30_000;
 
 /// The temporary row under your prompt while a reply is due; `None` when none is.
 /// Updates `waiting`: cleared by a new reply, marked active.
@@ -135,6 +141,15 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
     if waiting.as_ref().is_some_and(|w| w.active) && matches!(i.status, Some("idle" | "done")) {
         return Some(Indicator { state: Face::Idle, text: "Finished without a reply. Check the terminal." });
     }
+    // Sent a while ago, and she has been at rest ever since: nothing says the prompt reached her.
+    if waiting.as_ref().is_some_and(|w| !w.active && i.now_ms.saturating_sub(w.sent_ms) >= UNSEEN_MS)
+        && matches!(i.status, Some("idle" | "done"))
+    {
+        return Some(Indicator {
+            state: Face::Idle,
+            text: "No sign that your message arrived. Check the terminal, and send it again if it is not there.",
+        });
+    }
     Some(Indicator { state: Face::Working, text: "Thinking…" })
 }
 
@@ -164,7 +179,32 @@ mod tests {
     }
 
     fn ri(waiting: &mut Option<Waiting>, status: Option<&str>, alive: bool, last_is_prompt: bool, new_reply: bool) -> Option<&'static str> {
-        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt }, |_| new_reply).map(|i| i.text)
+        ri_at(waiting, status, alive, last_is_prompt, new_reply, 1000)
+    }
+
+    fn ri_at(
+        waiting: &mut Option<Waiting>,
+        status: Option<&str>,
+        alive: bool,
+        last_is_prompt: bool,
+        new_reply: bool,
+        now_ms: u64,
+    ) -> Option<&'static str> {
+        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms }, |_| new_reply).map(|i| i.text)
+    }
+
+    #[test]
+    fn a_prompt_that_shows_no_sign_of_arriving_is_said_to() {
+        let unseen = "No sign that your message arrived. Check the terminal, and send it again if it is not there.";
+        let mut w = Some(Waiting { sent_ms: 0, known_ids: vec![], active: false });
+        assert_eq!(ri_at(&mut w, Some("idle"), true, true, false, UNSEEN_MS - 1), Some("Thinking…"), "not yet");
+        assert_eq!(ri_at(&mut w, Some("idle"), true, true, false, UNSEEN_MS), Some(unseen));
+        // She started on it after all: it arrived, however late.
+        assert_eq!(ri_at(&mut w, Some("working"), true, true, false, UNSEEN_MS * 2), Some("Thinking…"));
+        assert_eq!(ri_at(&mut w, Some("done"), true, true, false, UNSEEN_MS * 3), Some("Finished without a reply. Check the terminal."));
+        // A session whose state is not known is not said to have missed it.
+        let mut w = Some(Waiting { sent_ms: 0, known_ids: vec![], active: false });
+        assert_eq!(ri_at(&mut w, None, true, true, false, UNSEEN_MS * 2), Some("Thinking…"));
     }
 
     #[test]

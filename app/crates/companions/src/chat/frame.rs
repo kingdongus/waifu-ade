@@ -134,7 +134,7 @@ impl ChatView {
         let mut waiting = self.waiting.take();
         let indicator = reply_indicator(
             &mut waiting,
-            ReplyInputs { status: status.as_deref(), alive, asking: self.asking(), last_is_prompt },
+            ReplyInputs { status: status.as_deref(), alive, asking: self.asking(), last_is_prompt, now_ms: now_ms() },
             new_reply,
         );
         self.waiting = waiting;
