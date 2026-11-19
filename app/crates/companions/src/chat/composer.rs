@@ -748,9 +748,11 @@ impl ChatView {
                             }))
                             .into_any_element()
                     } else {
-                        presentation::control("chat-send", if self.sending { "Sending…" } else { "Send" })
-                            .when(!alive || self.sending, |d| d.opacity(0.5))
-                            .on_click(cx.listener(|v, _, w, cx| v.on_enter(w, cx)))
+                        // Enter sends: there is no button for it. While a message is on its way, that is said here.
+                        div()
+                            .text_size(px(crate::tokens::text::BODY))
+                            .text_color(hex(colors::DIM))
+                            .children(self.sending.then_some("Sending…"))
                             .into_any_element()
                     },
                 ),

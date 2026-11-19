@@ -622,7 +622,9 @@ impl Main {
                     .flex()
                     .justify_end()
                     .px(px(2.))
-                    .when(!rpg_window, |d| d.absolute().right(px(22.)).bottom(px(24.)).w(px(20.)))
+                    // A chat's panel reaches the window's sides and ends 20 above its bottom: the handle sits in the
+                    // panel's own corner, in the padding beyond the Send button.
+                    .when(!rpg_window, |d| d.absolute().right(px(0.)).bottom(px(20.)).w(px(20.)))
                     .cursor_nwse_resize()
                     .on_mouse_down(
                         MouseButton::Left,
