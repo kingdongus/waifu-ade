@@ -58,7 +58,32 @@ test("OpenCode launch preserves model/permissions and scopes its persona/plugin 
     );
     assert.equal(env.stdout.trim(), "true");
     assert.equal(config.model, "local/model");
-    assert.deepEqual(config.permission, { bash: "ask" });
+    assert.deepEqual(config.permission, { bash: "ask" }, "without a project there is nothing to allow");
+    // In a project, her project and its worktrees are hers to touch without being asked; the user's other
+    // rules stay, a rule of theirs for one of those folders wins, and a blanket rule is left as it is.
+    const within = (permission: unknown) => {
+      process.env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ permission });
+      const l = opencode.launch({ character: ROSTER[0], spawn: "p1", extra: [], tap: ["node"], project: "/work/app" });
+      return JSON.parse(readFileSync(l.settingsFile!, "utf8")).permission;
+    };
+    assert.deepEqual(within({ bash: "ask" }), {
+      bash: "ask",
+      external_directory: { "/work/app/*": "allow", "/work/.app-companions/*": "allow" },
+    });
+    assert.deepEqual(within(undefined).external_directory, { "/work/app/*": "allow", "/work/.app-companions/*": "allow" });
+    assert.deepEqual(within({ external_directory: { "/work/app/*": "deny", "/else/*": "allow" } }).external_directory, {
+      "/work/app/*": "deny",
+      "/work/.app-companions/*": "allow",
+      "/else/*": "allow",
+    });
+    assert.deepEqual(within({ external_directory: "deny" }), { external_directory: "deny" });
+    assert.equal(within("ask"), "ask");
+    process.env.OPENCODE_CONFIG_CONTENT = JSON.stringify({
+      model: "local/model",
+      permission: { bash: "ask" },
+      plugin: ["user-plugin"],
+      agent: { user: { prompt: "mine" } },
+    });
     assert.equal(config.plugin[0], "user-plugin");
     assert.equal(config.agent.user.prompt, "mine");
     assert.equal(config.default_agent, undefined, "keep the user's normal build/plan agent and its permissions");

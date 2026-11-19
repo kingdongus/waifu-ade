@@ -35,6 +35,11 @@ const FETCH_MS = 5000;
 export const validBase = (base: string) =>
   /^[^-\s~^:?*[\\\x00-\x1f\x7f][^\s~^:?*[\\\x00-\x1f\x7f]*$/.test(base) && !base.includes("..") && !base.includes("@{");
 
+/** The folder beside a project that holds its waifus' worktrees: `.<project>-companions`. */
+export function companionsDir(project: string): string {
+  return join(dirname(project), `.${basename(project)}-companions`);
+}
+
 /**
  * What new worktrees of a project start from, as the app's settings say: `default` (the remote's default
  * branch, fetched now; the local one where there is no remote), `head` (the checkout the launch names), or
@@ -219,7 +224,7 @@ export function prepareWorkspace(cwd: string, character: string, id: string, iso
   } catch {
     throw new Error("Create an initial commit before launching an isolated companion, or use --no-worktree.");
   }
-  const parent = join(dirname(project), `.${basename(project)}-companions`);
+  const parent = companionsDir(project);
   const workspaceName = name ?? `${character}-${id}`;
   const worktree = join(parent, workspaceName);
   const branch = `companion/${workspaceName}`;

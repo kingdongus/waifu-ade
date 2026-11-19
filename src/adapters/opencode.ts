@@ -6,6 +6,7 @@ import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { companionPrompt } from "../instructions.ts";
 import { REPO, paths, stateDir, imagesDir } from "../paths.ts";
 import type { Adapter, TapResult } from "./types.ts";
+import { companionsDir } from "../worktrees.ts";
 
 export const opencode: Adapter = {
   id: "opencode",
@@ -17,6 +18,19 @@ export const opencode: Adapter = {
       if (!inline || typeof inline !== "object" || Array.isArray(inline)) throw new Error("OPENCODE_CONFIG_CONTENT must be a JSON object.");
     }
     const pluginUrl = pathToFileURL(join(REPO, "src/opencode-plugin.ts")).href;
+    // OpenCode asks before a tool touches a path outside the folder the session started in. A waifu starts in
+    // her own worktree and works across her project's others (a quest's, the one she supervises), so she was
+    // asked at every turn. Her project and its worktrees are allowed; anything else on disk is still asked for.
+    // A blanket rule of the user's ("allow", "deny", "ask") is theirs and stays; so does a rule of theirs for
+    // one of these folders.
+    const external = inline.permission?.external_directory;
+    const siblings: Record<string, string> = ctx.project
+      ? { [`${ctx.project}/*`]: "allow", [`${companionsDir(ctx.project)}/*`]: "allow" }
+      : {};
+    const permission =
+      typeof inline.permission === "string" || typeof external === "string" || !Object.keys(siblings).length
+        ? inline.permission
+        : { ...inline.permission, external_directory: { ...siblings, ...external } };
     const config = {
       // OpenCode's "update available" dialog opens over the prompt a moment after start, and the Enter that
       // sends a waifu her first message confirms the update instead: the message is lost and OpenCode
@@ -24,6 +38,7 @@ export const opencode: Adapter = {
       // does. (`autoupdate` is the name both OpenCode 1 and 2 read.) A setting given for this launch wins.
       autoupdate: false,
       ...inline,
+      ...(permission === undefined ? {} : { permission }),
       // A companion can spawn another one: replace the inherited bridge rather
       // than loading its parent's persona and event writer into the new process.
       plugin: [
