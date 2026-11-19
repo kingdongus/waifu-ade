@@ -423,6 +423,9 @@ CASES["chat-overhaul-pin"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-o
 CASES["chat-overhaul-unpin"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","244,688"],chat_pins=0)
 CASES["chat-overhaul-pins-panel"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","230,165"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")
+# Words with an effect move: a reply that has some keeps the chat drawing while it is in view.
+CASES["chat-fx"] = dict(CASES["chat-overhaul-wide"],idle=True,expected=0,chat_fx=True,chat_expect="moving=true")
+CASES["chat-fx-still"] = dict(CASES["chat-overhaul-wide"],idle=True,expected=0,chat_expect="moving=false")
 CASES["chat-relayed"] = dict(CASES["chat-overhaul-wide"],chat_relayed="vera",chat_expect="sender_faces=1/1")
 CASES["chat-relayed-narrow"] = dict(CASES["chat-overhaul-minimum"],chat_relayed="vera",chat_expect="sender_faces=0/1")
 CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True)
@@ -1087,6 +1090,8 @@ def run(name, spec, output, binary=None):
             if spec.get("chat_rich"):
                 records[-1]["blocks"]=[dict(t="p",spans=[dict(s="A long code line stays inside this message:")]),dict(t="code",language="rust",text='let path = "'+"a_very_long_component/"*12+'";\nprintln!("{}", path);'),dict(t="p",spans=[dict(s="Text after the code remains readable.")])]
                 records[-2]["attachments"]=[dict(path=str(REPO/"app/assets/portraits/mina/idle.png"),preview="fixture-image",width=128,height=128)]
+            if spec.get("chat_fx"):
+                records[-1]["blocks"]=[dict(t="p",spans=[dict(s="They look good. I'll "),dict(s="forgive product",k="fx",fx="wave"),dict(s=".")])]
             if spec.get("chat_relayed"):
                 # The last prompt came from another waifu, as the observer records it (`promptContent`).
                 you = [r for r in records if r["kind"] == "you"][-1]

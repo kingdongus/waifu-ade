@@ -255,7 +255,13 @@ impl ChatView {
         let typing = self.typing_id.as_deref() == Some(&r.item);
         let lines = if typing { layout::visible_rich(&r.lines, self.revealed) } else { r.lines.clone() };
         let plate_light = fx::lighten(&ch.plate, 0.45);
-        let fx_t = None;
+        // Words with an effect (a wave, a shake, a rainbow, a pulse) move while the chat may move, and only a row
+        // that has some asks for the frames: a chat of plain text is drawn once.
+        let has_fx = lines.iter().any(|l| l.segs.iter().any(|sg| sg.k.as_deref() == Some("fx")));
+        let fx_t = (has_fx && !temporary && self.animates(cx)).then_some(self.tick_n as f64 * defaults::TICK_MS);
+        if fx_t.is_some() {
+            self.moving.set(true);
+        }
         let mut letter = 0usize;
         let size = m.size;
         // Links open in the browser: their targets are found again in the message as written.
