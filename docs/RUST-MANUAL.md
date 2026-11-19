@@ -34,7 +34,7 @@ Terminal mode supports mouse-wheel and trackpad scrollback. Mouse-aware terminal
 
 Select text to copy, or right-click a message for its copy action. Code blocks have their own copy button. Double-click a message for its tool breakdown. On macOS, paste a copied image into the chat input to attach it.
 
-**Tabs** are put in order by dragging one onto another, or with **Move left** and **Move right** in a tab's menu (right-click). **Pin tab** in that menu puts a tab in front of the others, after the Hub, drawn as its sign alone; pinned tabs keep their order among themselves, are restored pinned, and are not closed by ⌘W or a chat's ×: unpin one first, or use **Close tab** in its menu.
+**Tabs** are put in order by dragging one onto another. The pin on a tab puts it in front of the others, after the Hub, drawn as its sign and its pin alone; click the pin again to unpin. Pinned tabs keep their order among themselves, are restored pinned, and are not closed by ⌘W or a chat's ×: unpin one first.
 
 The **Dispatch Hall** and **The Machine** can each fill a tab of their own: the ⧉ button in the window's title bar moves the panel there (or "… in a tab" in the command palette). While a panel is in a tab, its toolbar icon brings that tab to the front; close the tab to have it as a window again. The Dispatch Hall's tab keeps the right side of the window for a chat: choosing a row shows that waifu's chat there at once, and **Open terminal** her terminal; its ⧉ gives it a tab of its own and × takes it away again. Such tabs are restored with the others when the app starts.
 

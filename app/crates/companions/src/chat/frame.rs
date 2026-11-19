@@ -21,6 +21,7 @@ impl Render for ChatView {
                 .into_any_element();
         }
         let started = std::time::Instant::now();
+        self.settle_focus(window, cx);
         let el = self.render_inner(window, cx).into_any_element();
         let el = div()
             .size_full()

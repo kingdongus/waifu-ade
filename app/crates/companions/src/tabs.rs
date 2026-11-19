@@ -175,7 +175,6 @@ impl Main {
         if i <= self.pinned_tabs {
             self.pinned_tabs -= 1;
         }
-        self.tab_menu = None;
         if self.active_tab >= self.tabs.len() {
             self.active_tab = self.tabs.len() - 1;
         } else if self.active_tab > i {
@@ -196,10 +195,9 @@ impl Main {
     }
 
     pub(crate) fn close_tab(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
-        // A pinned tab is not closed in passing (⌘W, a chat's own ×): it is unpinned first, or closed from its menu.
+        // A pinned tab is not closed in passing (⌘W, a chat's own ×): it is unpinned first.
         if (1..=self.pinned_tabs).contains(&i) {
-            self.toasts
-                .push(("Pinned tab".into(), "This tab is pinned. Unpin it to close it, or close it from its menu (right-click).".into()));
+            self.toasts.push(("Pinned tab".into(), "This tab is pinned. Unpin it (the pin on the tab) to close it.".into()));
             cx.notify();
             return;
         }
@@ -315,7 +313,6 @@ impl Main {
     }
 
     fn place_tab(&mut self, from: usize, to: usize, cx: &mut Context<Self>) {
-        self.tab_menu = None;
         let Some((to, active)) = reorder(self.tabs.len(), from, to, self.active_tab) else { return cx.notify() };
         let tab = self.tabs.remove(from);
         self.tabs.insert(to, tab);
@@ -340,68 +337,6 @@ impl Main {
         let to = self.pinned_tabs;
         self.pinned_tabs -= 1;
         self.place_tab(i, to, cx);
-    }
-
-    /// Closes a tab from its menu, pinned or not.
-    pub(crate) fn close_tab_from_menu(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
-        if (1..=self.pinned_tabs).contains(&i) {
-            // Unpinned, it is the last of the pinned group's place: the same tab, now free to close.
-            let at = self.pinned_tabs;
-            self.unpin_tab(i, cx);
-            self.close_tab(at, window, cx);
-        } else {
-            self.close_tab(i, window, cx);
-        }
-    }
-
-    /// A tab's menu, at the place it was asked for: pin or unpin, one place left or right, close.
-    pub(crate) fn tab_menu_layer(&self, i: usize, x: f64, y: f64, cx: &mut Context<Self>) -> AnyElement {
-        let pinned = (1..=self.pinned_tabs).contains(&i);
-        let n = self.tabs.len();
-        let (left, right) = (within_group(n, self.pinned_tabs, i, i.saturating_sub(1)), within_group(n, self.pinned_tabs, i, i + 1));
-        let item = |id: &'static str, label: &'static str| panels::button(id.into(), label.into());
-        let mut menu = div()
-            .id("tab-menu")
-            .absolute()
-            .left(px(x as f32))
-            .top(px(y as f32))
-            .w(px(170.))
-            .p(px(6.))
-            .flex()
-            .flex_col()
-            .gap(px(crate::tokens::space::XS))
-            .bg(hex(PANEL))
-            .border_1()
-            .border_color(hex(EDGE))
-            .rounded(px(8.))
-            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .child(
-                item("tab-menu-pin", if pinned { "Unpin tab" } else { "Pin tab" })
-                    .on_click(cx.listener(move |this, _, _, cx| if pinned { this.unpin_tab(i, cx) } else { this.pin_tab(i, cx) })),
-            );
-        if left != i {
-            menu = menu.child(item("tab-menu-left", "Move left").on_click(cx.listener(move |this, _, _, cx| this.move_tab(i, i - 1, cx))));
-        }
-        if right != i {
-            menu =
-                menu.child(item("tab-menu-right", "Move right").on_click(cx.listener(move |this, _, _, cx| this.move_tab(i, i + 1, cx))));
-        }
-        menu = menu.child(
-            item("tab-menu-close", "Close tab").on_click(cx.listener(move |this, _, window, cx| this.close_tab_from_menu(i, window, cx))),
-        );
-        let dismiss = |this: &mut Self, _: &gpui::MouseDownEvent, _: &mut Window, cx: &mut Context<Self>| {
-            this.tab_menu = None;
-            cx.notify();
-        };
-        div()
-            .id("tab-menu-layer")
-            .absolute()
-            .inset_0()
-            .occlude()
-            .on_mouse_down(MouseButton::Left, cx.listener(dismiss))
-            .on_mouse_down(MouseButton::Right, cx.listener(dismiss))
-            .child(menu)
-            .into_any_element()
     }
 
     /// The bar: the Hub, then the chat tabs; on the right, the active chat tab's controls. Drawn from
@@ -467,17 +402,9 @@ impl Main {
                 .cursor_pointer()
                 .hover(|d| d.bg(hex(0x1e2322)))
                 .on_click(wire.listener(move |this, _, window, cx| this.activate_tab(i, window, cx)))
-                // Every tab but the Hub is dragged to a new place among its kind (pinned or not), and has a menu.
-                .when(i > 0, |d| {
-                    d.on_drag(TabDrag { from: i, label: title.clone() }, |d, _, _, cx| cx.new(|_| TabGhost(d.label.clone()))).on_mouse_down(
-                        MouseButton::Right,
-                        wire.listener(move |this, ev: &gpui::MouseDownEvent, _, cx| {
-                            this.tab_menu = Some((i, f64::from(ev.position.x), f64::from(ev.position.y)));
-                            cx.notify();
-                        }),
-                    )
-                })
-                // A pinned tab shows its sign alone, with a gold foot; its name is in its tooltip.
+                // Every tab but the Hub is dragged to a new place among its kind (pinned or not).
+                .when(i > 0, |d| d.on_drag(TabDrag { from: i, label: title.clone() }, |d, _, _, cx| cx.new(|_| TabGhost(d.label.clone()))))
+                // A pinned tab shows its sign and its pin, with a gold foot; its name is in its tooltip.
                 .when(pinned, |d| {
                     let said = format!("{title} · pinned");
                     d.border_b_2()
@@ -496,7 +423,8 @@ impl Main {
                     Chip::Terminal { .. } => chip.child("›_"),
                     Chip::Panel(kind) => chip.child(img(repo.join("app/assets/icons/menu").join(kind.icon())).size(px(16.)).flex_none()),
                     _ => chip.child(img(repo.join("app/assets/ui/sprites/decor/archive_seal_32.png")).size(px(18.)).flex_none()),
-                };
+                }
+                .child(pin_button(i, true, repo, wire));
                 chips = chips.child(chip);
                 continue;
             }
@@ -515,6 +443,7 @@ impl Main {
                             let address = address.clone();
                             move |w, cx| gpui_component::tooltip::Tooltip::new(format!("Terminal {address}")).build(w, cx)
                         })
+                        .child(pin_button(i, false, repo, wire))
                         .child(
                             div()
                                 .id(SharedString::from(format!("tab-close-{i}")))
@@ -537,6 +466,7 @@ impl Main {
                     chip = chip
                         .child(img(icon).size(px(side)).flex_none())
                         .child(div().min_w_0().whitespace_nowrap().overflow_hidden().child(title))
+                        .child(pin_button(i, false, repo, wire))
                         .child(
                             div()
                                 .id(SharedString::from(format!("tab-close-{i}")))
@@ -565,6 +495,7 @@ impl Main {
                                 .text_color(if on { plate } else { hex(DIM) })
                                 .child(format!("{name} · {project}{}", if *terminal { " · terminal" } else { "" })),
                         )
+                        .child(pin_button(i, false, repo, wire))
                         .child(
                             div()
                                 .id(SharedString::from(format!("tab-close-{i}")))
@@ -850,6 +781,29 @@ impl gpui::Render for TabGhost {
             .text_color(hex(TEXT))
             .child(self.0.clone())
     }
+}
+
+/// The pin on a tab: pins it, or on a pinned tab unpins it.
+fn pin_button(i: usize, pinned: bool, repo: &std::path::Path, wire: &Wire) -> gpui::Stateful<gpui::Div> {
+    let said = if pinned { "Unpin this tab" } else { "Pin this tab" };
+    div()
+        .id(SharedString::from(format!("tab-pin-{i}")))
+        .relative()
+        .children(crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed).then(|| crate::probe::mark(&format!("tab-pin-{i}"))).flatten())
+        .flex_none()
+        .px(px(2.))
+        .opacity(if pinned { 1.0 } else { 0.4 })
+        .hover(|d| d.opacity(1.0))
+        .cursor_pointer()
+        .role(gpui::Role::Button)
+        .aria_label(said)
+        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said).build(w, cx))
+        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+        .on_click(wire.listener(move |this, _, _, cx| {
+            cx.stop_propagation();
+            if pinned { this.unpin_tab(i, cx) } else { this.pin_tab(i, cx) }
+        }))
+        .child(img(repo.join("app/assets/chat/assets/icons/pin_40.png")).size(px(12.)))
 }
 
 /// Where tab `from` may be put when `to` is asked for: pinned tabs (the first `pinned` after the Hub) stay

@@ -308,8 +308,6 @@ pub(crate) struct Main {
     pub tabs: Vec<Tab>,
     /// How many tabs after the Hub are pinned. They stand first, are drawn small, and are not closed by accident.
     pub(crate) pinned_tabs: usize,
-    /// A tab's menu (pin, move, close): the tab and where in the window it was asked for.
-    pub(crate) tab_menu: Option<(usize, f64, f64)>,
     pub terminal_launch_pending: bool,
     pub active_tab: usize,
     pub project_text: Entity<TextareaState>,
@@ -605,7 +603,6 @@ impl Main {
             page_box: Rc::new(std::cell::Cell::new((0.0, 0.0, 0.0, 0.0))),
             tabs: vec![Tab::Hub],
             pinned_tabs: 0,
-            tab_menu: None,
             terminal_launch_pending: false,
             active_tab: 0,
             project_text,

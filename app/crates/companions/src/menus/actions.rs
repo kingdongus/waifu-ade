@@ -81,7 +81,7 @@ impl crate::Main {
                 } else if valid(member, self, cx) {
                     self.open_member(member.clone(), window, cx);
                     if *terminal && let Some(chat) = self.chat(&member.terminal) {
-                        chat.update(cx, |v, cx| v.set_terminal(true, cx));
+                        chat.update(cx, |v, cx| v.show_terminal(cx));
                     }
                 } else {
                     self.toasts.push((
@@ -146,12 +146,12 @@ impl crate::Main {
                     self.jump_to_member(&member.terminal, window, cx);
                 }
             }
-            // In the Hall's tab, a chosen row shows its waifu's chat beside the Hall at once; the keyboard stays in
-            // the list. A row whose waifu is gone leaves that place empty.
-            Action::Select(member) => {
+            // In the Hall's tab, a chosen row shows its waifu's chat beside the Hall at once, ready to be written
+            // in when the row was clicked. A row whose waifu is gone leaves that place empty.
+            Action::Select(member, clicked) => {
                 if self.hall_tab_shown() {
                     match member.as_ref().filter(|m| valid(m, self, cx)) {
-                        Some(m) => self.open_beside_hall(m.clone(), false, false, window, cx),
+                        Some(m) => self.open_beside_hall(m.clone(), false, *clicked, window, cx),
                         None => self.hall_chat = None,
                     }
                     cx.notify();

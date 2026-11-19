@@ -882,9 +882,17 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                         for page in menus::Page::ALL {
                             println!("{}", main.read(cx).menus[&page].read(cx).debug());
                         }
+                        if let Some((member, view)) = &main.read(cx).hall_chat {
+                            println!("hall-chat:{} draft={:?}", member.terminal, view.read(cx).draft_text(cx));
+                        }
                         for win in &main.read(cx).wins {
                             if let Content::Chat { member, view } = &win.content {
-                                println!("menu-chat:{} {}", member.terminal, view.read(cx).debug_state());
+                                println!(
+                                    "menu-chat:{} draft={:?} {}",
+                                    member.terminal,
+                                    view.read(cx).draft_text(cx),
+                                    view.read(cx).debug_state()
+                                );
                             }
                         }
                         if let Some(before) = scroll_camera {
@@ -901,7 +909,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                             if a.select_demo {
                                 println!("history-selection-complete={}", chat.update(cx, |v, _| v.check_history_selection_for_test()));
                             }
-                            println!("state: {}", chat.read(cx).debug_state());
+                            println!("state: draft={:?} {}", chat.read(cx).draft_text(cx), chat.read(cx).debug_state());
                             if let Some(term) = chat.read(cx).terminal_view() {
                                 println!("terminal: {}", term.update(cx, |t, _| t.debug_state()));
                             }

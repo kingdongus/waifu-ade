@@ -218,8 +218,10 @@ impl Main {
     pub(crate) fn open_beside_hall(&mut self, member: Member, terminal: bool, focus: bool, window: &mut Window, cx: &mut Context<Self>) {
         let view = self.chat(&member.terminal).unwrap_or_else(|| self.make_chat(&member, window, cx));
         view.update(cx, |v, cx| {
-            v.set_terminal(terminal, cx);
-            if !terminal {
+            if terminal {
+                v.show_terminal(cx);
+            } else {
+                v.set_terminal(false, cx);
                 v.jump_to_bottom(cx);
                 if focus {
                     v.focus_input(window, cx);

@@ -60,8 +60,9 @@ pub enum Action {
     Link(String),
     Locate(Member),
     Highlight(Option<Member>),
-    /// A signal's row was chosen: its waifu, if she is still there.
-    Select(Option<Member>),
+    /// A signal's row was chosen: its waifu, if she is still there, and whether by a click (the keyboard then
+    /// goes with it to what opens).
+    Select(Option<Member>, bool),
     Toggle(&'static str, bool),
     Density(u32),
     WeatherIntensity(u32),
@@ -201,7 +202,7 @@ impl MenuView {
                 {
                     v.selected = Some(s.id.clone());
                     cx.emit(Action::Highlight(s.member.clone()));
-                    cx.emit(Action::Select(s.member.clone()));
+                    cx.emit(Action::Select(s.member.clone(), false));
                     cx.notify();
                 }
             }

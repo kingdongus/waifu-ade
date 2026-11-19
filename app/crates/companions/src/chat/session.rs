@@ -61,6 +61,11 @@ impl ChatView {
         self.set_terminal(true, cx);
     }
 
+    /// What is written in the message field, for the self-test's report.
+    pub fn draft_text(&self, cx: &gpui::App) -> String {
+        self.draft(cx)
+    }
+
     pub fn terminal_view(&self) -> Option<Entity<TerminalView>> {
         self.term.clone()
     }

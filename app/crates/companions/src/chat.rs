@@ -111,6 +111,18 @@ pub(crate) const MINIMIZED_DRIPS: f32 = 22.;
 /// The red of an Ubermode chat's edge: its toggle, and its bar when it is minimized.
 pub(crate) const UBER_EDGE: u32 = 0xc7687d;
 
+/// How long after "Answer in terminal" the terminal is kept open without her state saying that she waits there.
+const TERMINAL_ASKED_MS: u64 = 10_000;
+
+/// Where a chat wants the keyboard.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum WantFocus {
+    /// In her terminal, which the user opened to type in.
+    Terminal,
+    /// Back in the message field, when the terminal that just folded had it.
+    InputAfterTerminal,
+}
+
 pub struct ChatView {
     pub key_titles: Vec<String>,
     pub uber: bool,
@@ -226,6 +238,11 @@ pub struct ChatView {
     term_open: bool,
     /// Opened by "auto" (the agent waits there); folds again once it doesn't.
     auto_opened: bool,
+    /// Where the keyboard should go at the next drawing: asked for where there is no window at hand.
+    want_focus: Option<WantFocus>,
+    /// "Answer in terminal" was chosen at this time: for a little while the terminal stays open whatever her
+    /// reported state, which takes a moment to say that she waits there.
+    terminal_asked_ms: u64,
     /// A slash command went to the terminal: it stays open until "Back to chat".
     slash_command: Option<String>,
     _tick: Task<()>,
@@ -361,6 +378,8 @@ impl ChatView {
             term: None,
             term_open: false,
             auto_opened: false,
+            want_focus: None,
+            terminal_asked_ms: 0,
             slash_command: None,
             _tick: tick,
         }
@@ -527,12 +546,43 @@ impl ChatView {
             return;
         }
         let blocked_there = self.status_word(cx).as_deref() == Some("blocked") && !self.asking();
+        let just_asked = now_ms().saturating_sub(self.terminal_asked_ms) < TERMINAL_ASKED_MS;
         if blocked_there && !self.term_open {
             self.auto_opened = true;
             self.set_terminal(true, cx);
-        } else if !blocked_there && self.auto_opened && self.term_open {
+            // Opened by itself, it does not take the keyboard from what the user is doing, unless they asked for it.
+            if just_asked {
+                self.want_focus = Some(WantFocus::Terminal);
+            }
+        } else if !blocked_there && self.auto_opened && self.term_open && !just_asked {
             self.auto_opened = false;
             self.set_terminal(false, cx);
+            // Answered there: the keyboard comes back to the message field, if the terminal had it.
+            self.want_focus = Some(WantFocus::InputAfterTerminal);
+        }
+    }
+
+    /// Opens her terminal for the user to type in: the keyboard goes there.
+    pub fn show_terminal(&mut self, cx: &mut Context<Self>) {
+        self.set_terminal(true, cx);
+        self.want_focus = Some(WantFocus::Terminal);
+    }
+
+    /// Moves the keyboard where it was asked to go; called while drawing, with the window at hand.
+    pub(crate) fn settle_focus(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(want) = self.want_focus.take() else { return };
+        let terminal = self.term.as_ref().map(|t| t.read(cx).focus.clone());
+        match want {
+            WantFocus::Terminal => {
+                if let Some(f) = terminal.filter(|_| self.term_open) {
+                    window.focus(&f, cx);
+                }
+            }
+            WantFocus::InputAfterTerminal => {
+                if terminal.is_some_and(|f| f.is_focused(window)) {
+                    self.input.update(cx, |s, cx| s.focus(window, cx));
+                }
+            }
         }
     }
 

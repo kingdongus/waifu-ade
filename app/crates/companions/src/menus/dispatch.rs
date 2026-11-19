@@ -202,7 +202,7 @@ impl MenuView {
                         v.selected = Some(id.clone());
                         v.details_scroll.set_offset(Default::default());
                         cx.emit(Action::Highlight(clicked.clone()));
-                        cx.emit(Action::Select(clicked.clone()));
+                        cx.emit(Action::Select(clicked.clone(), true));
                         cx.notify();
                     }),
                 )

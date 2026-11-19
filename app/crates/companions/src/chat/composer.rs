@@ -343,6 +343,12 @@ impl ChatView {
             Answer::Word(w) => w.clone(),
             Answer::Answers { .. } => "answers".into(),
         };
+        // "Answer in terminal": her terminal opens with the keyboard in it, and folds again once she has her answer.
+        if word == "terminal" {
+            self.auto_opened = true;
+            self.terminal_asked_ms = now_ms();
+            self.show_terminal(cx);
+        }
         self.answered.insert(ask.id.clone(), word);
         if let Err(e) = self.state.write_answer(&ask.id, &kind) {
             self.answered.remove(&ask.id);
@@ -722,9 +728,14 @@ impl ChatView {
                         crate::ui::ActionIcon::Terminal,
                         "Show or hide the terminal",
                     )
-                    .on_click(cx.listener(|v, _, _, cx| {
-                        v.auto_opened = false;
-                        v.set_terminal(!v.term_open, cx);
+                    // Opened to type in: the keyboard goes to the terminal, and back to the message field when it folds.
+                    .on_click(cx.listener(|v, _, window, cx| {
+                        if v.term_open {
+                            v.back_to_chat(window, cx);
+                        } else {
+                            v.auto_opened = false;
+                            v.show_terminal(cx);
+                        }
                     })),
                 )
                 .child(div().flex_1())

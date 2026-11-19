@@ -278,9 +278,18 @@ CASES["panel-tab-chat"] = dict(count=3, seconds=9, pending_input=True, expected=
     stdout_expect=['tabs=["hub", "panel:needs-you"] active=1 pinned=0 beside_hall=Some("tH0")'])
 # Before a row is chosen, that side is empty and the Hall is as wide as it will stay.
 CASES["panel-tab-empty"] = dict(CASES["panel-tab-chat"], args=["--window","1800x1000","--panel","needs-you","--steps","6.0 click tab-panel-needs-you"], stdout_expect=['tabs=["hub", "panel:needs-you"] active=1 pinned=0 beside_hall=None'])
-# A tab is pinned from its menu (right-click): it moves in front of the others, and stays the tab in front.
-CASES["tabs-pin"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 rightclick tab-2; 6.4 click tab-menu-pin"], window="windows=[]",
+# A tab is pinned with the pin on it: it moves in front of the others, and stays the tab in front.
+CASES["tabs-pin"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 click tab-pin-2"], window="windows=[]",
     stdout_expect=['tabs=["hub", "panel:needs-you", "panel:machine"] active=1 pinned=1'])
+# Asking for a chat puts the keyboard in its message field: what is typed next is written there. From the Hall's
+# window ("Open chat"), and in the Hall's tab by clicking a row.
+CASES["focus-hall-chat"] = dict(count=3, seconds=7, pending_input=True, expected=2, args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-chat; 5.0 press h i"], window="chat:tH0",
+    stdout_expect=['menu-chat:tH0 draft="hi"'])
+CASES["focus-hall-tab-row"] = dict(count=3, seconds=10, pending_input=True, expected=2, args=["--window","1800x1000","--panel","needs-you","--steps","6.0 click tab-panel-needs-you; 7.0 click signal-mina; 8.0 press h i"], window="windows=[]",
+    stdout_expect=['hall-chat:tH0 draft="hi"'])
+# "Answer in terminal" opens her terminal with the keyboard in it: what is typed next does not land in the message field.
+CASES["focus-answer-terminal"] = dict(count=1, expected=0, seconds=7, pending_input=True, args=["--terminal","tH0","--tab","chat","--steps","3.6 click ask-terminal; 4.8 press h i"],
+    answer_expect="terminal", stdout_expect=['state: draft="" ', "term_open=true"])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

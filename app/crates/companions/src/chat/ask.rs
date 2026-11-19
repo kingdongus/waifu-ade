@@ -123,6 +123,8 @@ impl ChatView {
                     )
                     .child(
                         btn("ask-terminal", "Answer in terminal", false)
+                            .relative()
+                            .children(crate::probe::mark("ask-terminal"))
                             .on_click(cx.listener(|v, _, _, cx| v.answer(Answer::terminal(), cx))),
                     ),
             );
@@ -196,6 +198,8 @@ impl ChatView {
                         .child(btn("ask-deny", "Deny", false).on_click(cx.listener(|v, _, _, cx| v.answer(Answer::deny(), cx))))
                         .child(
                             btn("ask-terminal", "Answer in terminal", false)
+                                .relative()
+                                .children(crate::probe::mark("ask-terminal"))
                                 .on_click(cx.listener(|v, _, _, cx| v.answer(Answer::terminal(), cx))),
                         ),
                 );
