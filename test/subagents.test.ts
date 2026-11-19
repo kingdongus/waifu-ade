@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { codexChildState, codexSession, subagentSnapshot } from "../src/subagents.ts";
 import { syncCodexQuestions } from "../src/codex-questions.ts";
-import { writeSpawn, recordSubagent, appendItems, readStatus } from "../src/store.ts";
+import { updateItems, writeSpawn, recordSubagent, appendItems, readStatus } from "../src/store.ts";
 import { Herdr } from "../src/herdr.ts";
 import { paths } from "../src/paths.ts";
 import { codex } from "../src/adapters/codex.ts";
@@ -168,6 +168,12 @@ test("Codex: a question asked in the first turn reaches the chat before any turn
   assert.equal(existsSync(paths.ask("t1c")), false);
   assert.equal(readStatus("t1c")?.status, "working");
   assert.deepEqual(calls, [], "nothing is typed into the terminal without an answer from the chat");
+  // A handoff carried the session before's messages into this log, under this spawn, with that harness's turn
+  // ids. They are not her turns: the one session started in her folder is still hers.
+  updateItems("t1c", "q", () => [
+    { v: 2, kind: "say", id: "carried", turn: "msg_from_opencode", ts: start - 60_000, text: "before", parts: [], spawn: "q" } as any,
+  ]);
+  assert.ok(subagentSnapshot()[0].questions, "carried turn ids do not hide her session");
   // two sessions started in the folder since the spawn: neither is known to be the companion's
   writeFileSync(join(dir, "rollout-other.jsonl"), [meta("other", start + 300), question].join("\n") + "\n");
   assert.equal(subagentSnapshot()[0].questions, null);

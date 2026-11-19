@@ -87,7 +87,7 @@ function filesSince(root: string, since: number): string[] {
   return out;
 }
 export function subagentSnapshot() {
-  const cache = new ObserverCache("subagents", 5);
+  const cache = new ObserverCache("subagents", 6);
   const spawns = listSpawns();
   const codex = spawns.filter((s) => s.agent === "codex");
   const sessions: { meta: NonNullable<ReturnType<typeof sessionHeader>>; file: string; stamp: string }[] = [];
@@ -137,7 +137,9 @@ export function subagentSnapshot() {
       try {
         turns = cache.get(`turns:${spawn.terminal}:${spawn.spawn}`, fileStamp(paths.messages(spawn.terminal)), () =>
           readItems(spawn.terminal)
-            .filter((i) => i.spawn === spawn.spawn && i.kind === "say" && i.turn)
+            // Her own turns only. After a handoff the log begins with the session before's messages, under
+            // this spawn: their turn ids are another harness's and would match no Codex session, ever.
+            .filter((i) => i.spawn === spawn.spawn && i.kind === "say" && i.turn && i.ts >= spawn.ts - 2000)
             .map((i) => i.turn!),
         );
       } catch {}

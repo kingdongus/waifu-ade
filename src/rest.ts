@@ -22,7 +22,8 @@ export function sessionFor(rec: SpawnRecord): string | undefined {
       if (source.spawn === rec.spawn && existsSync(source.file) && /^[a-f0-9-]{36}$/i.test(id)) return id;
     } catch {}
   }
-  if (rec.agent === "codex" && readItems(rec.terminal).some((i) => i.spawn === rec.spawn && i.turn)) {
+  // Turns of her own: what a handoff carried over from the session before does not count.
+  if (rec.agent === "codex" && readItems(rec.terminal).some((i) => i.spawn === rec.spawn && i.turn && i.ts >= rec.ts - 2000)) {
     // The observer correlates completed turn IDs, not simply the newest session in a folder.
     const file = subagentSnapshot().find((s) => s.terminal === rec.terminal && s.spawn === rec.spawn)?.session;
     if (file) {
