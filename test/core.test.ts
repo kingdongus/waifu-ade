@@ -488,6 +488,7 @@ test("codex adapter: -c values are valid TOML; notify reads the turn's messages 
   assert.ok(JSON.parse(dev.slice("developer_instructions=".length)).includes("Mina"));
   // Codex's update menu would take the first prompt's Enter as "Update now" and end the session.
   assert.ok(l.argv.includes("check_for_update_on_startup=false"));
+  assert.ok(l.argv.includes("notice.hide_rate_limit_model_nudge=true"), "no prompt that a message's keys would answer");
   assert.deepEqual(JSON.parse(l.argv.find((a) => a.startsWith("notify="))!.slice("notify=".length)), [
     "/n",
     "/c.ts",

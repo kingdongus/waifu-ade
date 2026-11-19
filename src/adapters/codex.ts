@@ -294,6 +294,11 @@ export const codex: Adapter = {
         // outside a session (`brew upgrade --cask codex`).
         "-c",
         "check_for_update_on_startup=false",
+        // No "approaching rate limits: switch to a cheaper model?" prompt either. It opens over the composer when
+        // the allowance runs low, and the next message's keys answer it: the message is lost, and the session may
+        // go on with another model than the user chose. The model is theirs to change (`/model`).
+        "-c",
+        "notice.hide_rate_limit_model_nudge=true",
         ...ctx.extra,
         ...(ctx.initialTask ? [ctx.initialTask] : []),
       ],
