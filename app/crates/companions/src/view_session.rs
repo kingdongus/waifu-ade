@@ -164,6 +164,7 @@ impl Main {
             windows,
             tabs,
             active_tab,
+            pinned_tabs: self.pinned_tabs,
             camera: self.hub.read(cx).saved_camera(),
             native_size: self.view_session.native_size,
             party_collapsed,
@@ -201,7 +202,8 @@ impl Main {
         let active = saved.tabs.get(saved.active_tab).cloned().unwrap_or(SavedTab::Hub);
         let find = |s: &SavedSession| members.iter().find(|m| s.matches(&m.terminal, &m.spawn)).cloned();
         let mut missing = 0;
-        for tab in &saved.tabs {
+        for (at, tab) in saved.tabs.iter().enumerate() {
+            let before = self.tabs.len();
             match tab {
                 SavedTab::Chat { session, terminal } => {
                     let Some(member) = find(session) else {
@@ -232,6 +234,10 @@ impl Main {
                     }
                 }
                 _ => {}
+            }
+            // A tab that was pinned is pinned again, behind the pinned ones already back.
+            if (1..=saved.pinned_tabs).contains(&at) && self.tabs.len() > before {
+                self.pin_tab(self.tabs.len() - 1, cx);
             }
         }
         // Saved order is back-to-front. Applying sizes does not activate a

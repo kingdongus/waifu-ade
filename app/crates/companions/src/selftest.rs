@@ -671,8 +671,13 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                         }
                         *done = true;
                         match step {
-                            crate::probe::Step::Click(what) => match crate::probe::target(what) {
+                            crate::probe::Step::Click(what) | crate::probe::Step::RightClick(what) => match crate::probe::target(what) {
                                 Ok(at) => {
+                                    let button = if matches!(step, crate::probe::Step::RightClick(_)) {
+                                        MouseButton::Right
+                                    } else {
+                                        MouseButton::Left
+                                    };
                                     events_now.push(gpui::PlatformInput::MouseMove(gpui::MouseMoveEvent {
                                         position: at,
                                         pressed_button: None,
@@ -680,14 +685,14 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                                     }));
                                     events_now.push(gpui::PlatformInput::MouseDown(gpui::MouseDownEvent {
                                         position: at,
-                                        button: MouseButton::Left,
+                                        button,
                                         click_count: 1,
                                         first_mouse: false,
                                         modifiers: Default::default(),
                                     }));
                                     events_now.push(gpui::PlatformInput::MouseUp(gpui::MouseUpEvent {
                                         position: at,
-                                        button: MouseButton::Left,
+                                        button,
                                         click_count: 1,
                                         modifiers: Default::default(),
                                     }));

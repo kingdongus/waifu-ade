@@ -81,6 +81,8 @@ pub(crate) enum Chip {
 pub(crate) struct TabsKey {
     pub chips: Vec<Chip>,
     pub active: usize,
+    /// How many chips after the Hub's are pinned.
+    pub pinned: usize,
     /// A new terminal tab is being started.
     pub launching: bool,
     /// `waifu install` has put the helpers in place.
@@ -156,6 +158,7 @@ impl Main {
                 })
                 .collect(),
             active: self.active_tab,
+            pinned: self.pinned_tabs,
             launching: self.terminal_launch_pending,
             installed: crate::helpers::helper_path(&self.app_home, "companion-observe").exists(),
             uber: match self.tabs.get(self.active_tab) {

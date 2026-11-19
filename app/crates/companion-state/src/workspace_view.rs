@@ -19,6 +19,9 @@ pub struct WorkspaceView {
     pub windows: Vec<SavedWindow>,
     pub tabs: Vec<SavedTab>,
     pub active_tab: usize,
+    /// How many tabs after the Hub are pinned: they come first, in this order.
+    #[serde(default)]
+    pub pinned_tabs: usize,
     pub camera: Option<SavedCamera>,
     pub native_size: [f64; 2],
     pub party_collapsed: Vec<String>,
@@ -30,6 +33,7 @@ impl Default for WorkspaceView {
             windows: vec![],
             tabs: vec![SavedTab::Hub],
             active_tab: 0,
+            pinned_tabs: 0,
             camera: None,
             native_size: [1180., 860.],
             party_collapsed: vec![],
@@ -152,7 +156,8 @@ impl WorkspaceView {
         let mut archive = false;
         let mut panels = HashSet::new();
         let mut tabs = vec![SavedTab::Hub];
-        for t in std::mem::take(&mut self.tabs) {
+        let was_pinned = std::mem::take(&mut self.pinned_tabs);
+        for (at, t) in std::mem::take(&mut self.tabs).into_iter().enumerate() {
             let keep = match &t {
                 SavedTab::Chat { session, .. } => session.valid() && sessions.insert(session.terminal.clone()),
                 SavedTab::Archive => !std::mem::replace(&mut archive, true),
@@ -163,6 +168,10 @@ impl WorkspaceView {
             };
             if keep {
                 tabs.push(t);
+                // A pinned tab that is kept stays pinned; one that is dropped leaves the others in front.
+                if (1..=was_pinned).contains(&at) {
+                    self.pinned_tabs += 1;
+                }
             }
         }
         self.active_tab = selected.and_then(|s| tabs.iter().position(|t| *t == s)).unwrap_or(0);
@@ -263,6 +272,25 @@ mod tests {
         saved.normalize().unwrap();
         assert_eq!(saved.tabs, vec![SavedTab::Hub, shell]);
         assert_eq!(saved.active_tab, 1);
+    }
+
+    #[test]
+    fn pinned_tabs_stay_pinned_when_others_are_dropped() {
+        let shell = |n: &str| SavedTab::Terminal { address: n.into(), created_ms: 1 };
+        let mut v = WorkspaceView {
+            tabs: vec![SavedTab::Hub, shell("a"), SavedTab::Unknown, shell("b"), shell("c")],
+            pinned_tabs: 3,
+            ..WorkspaceView::default()
+        };
+        v.normalize().unwrap();
+        assert_eq!((v.tabs.len(), v.pinned_tabs), (4, 2), "the unknown one is gone, and a and b are still the pinned ones");
+        // A count beyond the tabs there are is only as many as there are; an old file has none.
+        let mut v = WorkspaceView { tabs: vec![SavedTab::Hub, shell("a")], pinned_tabs: 9, ..WorkspaceView::default() };
+        v.normalize().unwrap();
+        assert_eq!(v.pinned_tabs, 1);
+        let old: WorkspaceView =
+            serde_json::from_str(&serde_json::to_string(&WorkspaceView::default()).unwrap().replace("\"pinned_tabs\":0,", "")).unwrap();
+        assert_eq!(old.pinned_tabs, 0);
     }
 
     #[test]
