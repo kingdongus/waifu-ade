@@ -56,7 +56,6 @@ impl ChatView {
 
     /// Sends the first queued message once she is at rest. A failed send keeps the message, first in line.
     pub(super) fn advance_queue(&mut self, cx: &mut Context<Self>) {
-        let now = now_ms();
         // Her turn for what was last sent has begun.
         if self.status_word(cx).as_deref() == Some("working") {
             if let Some((_, started)) = self.last_sent.as_mut() {
@@ -69,8 +68,37 @@ impl ChatView {
         if self.queue.is_empty() || self.queue_paused || !self.at_rest(cx) {
             return;
         }
+        self.send_queued(0, cx);
+    }
+
+    /// Sends a queued message now, whatever she is doing, when the user asks for that one: a turn that hangs
+    /// (a lost connection) never comes to rest, and the harness takes a message during a turn itself. Not
+    /// while she waits for an answer, where Enter would give one.
+    fn send_queued_now(&mut self, i: usize, cx: &mut Context<Self>) {
+        if self.sending || i >= self.queue.len() {
+            return;
+        }
+        if !self.term_info(cx).3 {
+            self.error = Some("This session has ended.".into());
+        } else if self.asking() || self.status_word(cx).as_deref() == Some("blocked") {
+            self.error = Some("She is waiting for your answer: answer her first, then send this.".into());
+        } else if self.core.read(cx).client.is_none() {
+            self.error = Some(companion_hub::copy::NOT_CONNECTED.into());
+        } else {
+            self.error = None;
+            self.send_queued(i, cx);
+        }
+        cx.notify();
+    }
+
+    /// Takes the queue's message at `i` and sends it. A failed send puts it back where it was and pauses the queue.
+    fn send_queued(&mut self, i: usize, cx: &mut Context<Self>) {
+        let now = now_ms();
         let Some(client) = self.core.read(cx).client.clone() else { return };
-        let next = self.queue.remove(0);
+        if i >= self.queue.len() {
+            return;
+        }
+        let next = self.queue.remove(i);
         let shown = if next.text.is_empty() { "What does this image show?".to_string() } else { next.text.clone() };
         let payload = text::image_prompt(&next.text, &next.attachments);
         let known: HashSet<String> = self.items.iter().map(|m| m.id.clone()).collect();
@@ -109,7 +137,8 @@ impl ChatView {
                             v.pending.retain(|p| p.ts != now);
                             v.waiting = None;
                             v.last_sent = None;
-                            v.queue.insert(0, next);
+                            let at = i.min(v.queue.len());
+                            v.queue.insert(at, next);
                             // Not tried again by itself: the user sees why and resumes.
                             v.queue_paused = true;
                             v.error = Some(format!("A queued message was not sent: {e}"));
@@ -132,7 +161,18 @@ impl ChatView {
             self.error = Some("This session has ended.".into());
             return cx.notify();
         }
-        if !self.at_rest(cx) || !self.queue.is_empty() && !self.queue_paused {
+        // After a turn that failed she is at rest, and the queue is held: a message sent now goes at once and
+        // sets her going again, ahead of what waits (as after a stop).
+        let failed = self.status_word(cx).as_deref() == Some("error");
+        let now = now_ms();
+        let ready = companion_chat::portrait::hand_ready(
+            self.status_word(cx).as_deref(),
+            self.term_info(cx).3,
+            self.asking(),
+            self.sending || self.interrupting,
+            self.last_sent.map(|(at, started)| (started, now.saturating_sub(at))),
+        );
+        if !ready || !self.queue.is_empty() && !self.queue_paused && !failed {
             // What is written while she works, or behind messages that already wait, waits its turn.
             return self.enqueue(window, cx);
         }
@@ -478,6 +518,8 @@ impl ChatView {
     fn queue_list(&self, ch: &Character, cx: &mut Context<Self>) -> AnyElement {
         let head = if self.queue_paused {
             format!("{} queued · paused", self.queue.len())
+        } else if self.status_word(cx).as_deref() == Some("error") {
+            format!("{} queued · held: her last turn failed. Send a message to go on.", self.queue.len())
         } else {
             format!("{} queued · sent when {} is at rest", self.queue.len(), ch.name)
         };
@@ -515,7 +557,17 @@ impl ChatView {
                             .text_color(hex(colors::TEXT))
                             .child(words),
                     )
-                    // Back into the field to change it, which needs the field free; or out of the queue for good.
+                    // Sent at once, for a turn that will not end by itself; back into the field to change it, which
+                    // needs the field free; or out of the queue for good.
+                    .child(
+                        crate::controls::hint(
+                            presentation::control(format!("queue-send-{i}"), "Send now"),
+                            "Send it without waiting for her to be at rest",
+                        )
+                        .relative()
+                        .children(crate::probe::mark(&format!("queue-send-{i}")))
+                        .on_click(cx.listener(move |v, _, _, cx| v.send_queued_now(i, cx))),
+                    )
                     .child(presentation::control(format!("queue-edit-{i}"), "Edit").on_click(cx.listener(move |v, _, window, cx| {
                         if i < v.queue.len() {
                             if v.draft(cx).trim().is_empty() && v.attachments.is_empty() {

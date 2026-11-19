@@ -81,7 +81,19 @@ pub const QUEUE_GRACE_MS: u64 = 20_000;
 /// seen to start and how long ago it was sent. A session that waits for the user (a permission, a
 /// question) is not at rest: Enter there would answer its prompt.
 pub fn queue_ready(status: Option<&str>, alive: bool, asking: bool, busy: bool, waiting: Option<(bool, u64)>) -> bool {
-    if !alive || asking || busy || !matches!(status, Some("idle" | "done")) {
+    ready(status, alive, asking, busy, waiting, false)
+}
+
+/// Whether a message the user sends now goes to her at once. As [`queue_ready`], and also after a turn that
+/// failed (the provider could not be reached, say): her session is at rest then, and a message is what sets
+/// it going again. The queue does not do that by itself, or an outage would use up every queued message.
+pub fn hand_ready(status: Option<&str>, alive: bool, asking: bool, busy: bool, waiting: Option<(bool, u64)>) -> bool {
+    ready(status, alive, asking, busy, waiting, true)
+}
+
+fn ready(status: Option<&str>, alive: bool, asking: bool, busy: bool, waiting: Option<(bool, u64)>, after_failure: bool) -> bool {
+    let at_rest = matches!(status, Some("idle" | "done")) || (after_failure && status == Some("error"));
+    if !alive || asking || busy || !at_rest {
         return false;
     }
     match waiting {
@@ -170,6 +182,10 @@ mod tests {
         assert!(!queue_ready(Some("idle"), false, false, false, None));
         assert!(!queue_ready(Some("idle"), true, true, false, None));
         assert!(!queue_ready(Some("idle"), true, false, true, None));
+        // After a failed turn a message sent by hand goes at once; the queue does not start again by itself.
+        assert!(hand_ready(Some("error"), true, false, false, None) && !queue_ready(Some("error"), true, false, false, None));
+        assert!(hand_ready(Some("idle"), true, false, false, None) && !hand_ready(Some("working"), true, false, false, None));
+        assert!(!hand_ready(Some("error"), true, true, false, None) && !hand_ready(Some("error"), false, false, false, None));
         // A prompt was just sent and its turn has not been seen to start: the rest it reports is from before.
         assert!(!queue_ready(Some("idle"), true, false, false, Some((false, 1_000))));
         // Its turn started and is over.
