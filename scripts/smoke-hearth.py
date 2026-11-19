@@ -428,6 +428,8 @@ CASES["chat-overhaul-unpin"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-
 CASES["chat-overhaul-pins-panel"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","230,165"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")
 # Words with an effect move: a reply that has some keeps the chat drawing while it is in view.
+# A chat's window folded: its bar is as wide as the open chat, with the buttons where the open chat has them.
+CASES["chat-floating-folded"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--window","1180x900","--steps","3.0 click chat-minimize"])
 CASES["chat-fx"] = dict(CASES["chat-overhaul-wide"],idle=True,expected=0,chat_fx=True,chat_expect="moving=true")
 CASES["chat-fx-still"] = dict(CASES["chat-overhaul-wide"],idle=True,expected=0,chat_expect="moving=false")
 CASES["chat-relayed"] = dict(CASES["chat-overhaul-wide"],chat_relayed="vera",chat_expect="sender_faces=1/1")

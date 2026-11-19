@@ -278,7 +278,7 @@ pub struct HubView {
     quest_efforts: HashMap<String, u8>,
     /// Sessions with an unread notice for the user: a letter over the head.
     notified: HashSet<String>,
-    /// Sessions in Ubermode (keeping the Mac awake): an aura underfoot, and the "⚡ Awake" chip.
+    /// Sessions in Ubermode (keeping the Mac awake): an aura underfoot, and the Awake plaque.
     uber: HashSet<String>,
     uber_fx: uber::Effects,
     /// Finished quests' coins and skulls on their way to the Hall of Legends (Main draws the flight).

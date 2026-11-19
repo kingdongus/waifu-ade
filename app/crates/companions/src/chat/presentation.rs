@@ -2,26 +2,6 @@
 use super::*;
 use gpui::{Div, Role, Stateful};
 
-// Match the Awake indicator, with its tint/glow prepared once rather than per render.
-fn awake_sigil(repo: &std::path::Path) -> Option<Arc<gpui::RenderImage>> {
-    static ICON: std::sync::OnceLock<Option<Arc<gpui::RenderImage>>> = std::sync::OnceLock::new();
-    ICON.get_or_init(|| {
-        let mut source = image::open(repo.join("app/assets/uber/ui/awake_sigil.png")).ok()?.into_rgba8();
-        for p in source.pixels_mut() {
-            p[0] = 0xf0;
-            p[1] = 0xdf;
-            p[2] = 0xc2;
-        }
-        let mut glow = image::imageops::blur(&source, 2.);
-        image::imageops::overlay(&mut glow, &source, 0, 0);
-        for p in glow.pixels_mut() {
-            p.0.swap(0, 2);
-        }
-        Some(Arc::new(gpui::RenderImage::new(vec![image::Frame::new(glow)])))
-    })
-    .clone()
-}
-
 /// A control of the chat: the flat button.
 pub(super) fn control(id: impl Into<SharedString>, label: impl Into<SharedString>) -> Stateful<Div> {
     // The keyboard reaches a chat's controls.
@@ -263,6 +243,9 @@ impl ChatView {
                             .child(self.context.clone()),
                     ),
             );
+        // In a window, the buttons stand at the top right, where the folded bar has them: folding and unfolding
+        // do not move them from under the pointer.
+        let pinned_top = !self.in_tab && !stack_actions;
         let actions = div()
             .flex()
             .flex_wrap()
@@ -274,28 +257,8 @@ impl ChatView {
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Jump))),
             )
             .child(
-                control("chat-uber", "")
-                    .aria_label(if self.uber { "Ubermode on · click to turn off" } else { "Ubermode off · click to turn on" })
-                    .size(px(34.))
-                    .p(px(4.))
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .when(self.uber, |d| d.bg(hex(0x542b3b)).border_color(hex(super::UBER_EDGE)))
-                    .children(
-                        awake_sigil(&self.repo).map(|icon| div().opacity(if self.uber { 1. } else { 0.4 }).child(img(icon).size(px(24.)))),
-                    )
-                    .tooltip({
-                        let on = self.uber;
-                        move |w, cx| {
-                            gpui_component::tooltip::Tooltip::new(if on {
-                                "Ubermode on · click to turn off"
-                            } else {
-                                "Ubermode off · click to turn on"
-                            })
-                            .build(w, cx)
-                        }
-                    })
+                crate::ui::uber_button("chat-uber", &self.repo, self.uber)
+                    .tab_index(0)
                     .on_key_down(cx.listener(|_, event: &gpui::KeyDownEvent, _, cx| {
                         if !event.is_held && matches!(event.keystroke.key.as_str(), "enter" | "space") {
                             cx.emit(ChatEvent::Uber);
@@ -311,6 +274,8 @@ impl ChatView {
             )
             .child(
                 crate::controls::hint(control("chat-minimize", "−").aria_label("Minimize chat"), "Minimize")
+                    .relative()
+                    .children(crate::probe::mark("chat-minimize"))
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Minimize))),
             )
             .child(
@@ -321,7 +286,8 @@ impl ChatView {
             .flex_none()
             .flex()
             .when(stack_actions, |d| d.flex_col())
-            .when(!stack_actions, |d| d.items_center())
+            .when(!stack_actions && !pinned_top, |d| d.items_center())
+            .when(pinned_top, |d| d.items_start())
             .gap(px(crate::tokens::space::S))
             .pb(px(10.))
             .border_b_1()

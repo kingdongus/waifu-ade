@@ -641,7 +641,9 @@ impl Main {
                         },
                     )))
                     .children(uber.map(|(session, on)| {
-                        seg("tab-uber", if on { "⚡ Ubermode on" } else { "⚡ Ubermode off" }, on, None)
+                        seg("tab-uber", if on { "Ubermode on" } else { "Ubermode off" }, on, None)
+                            .gap(px(crate::tokens::space::XS))
+                            .children(crate::ui::uber_rune(repo, 14., on))
                             .when(on, |d| d.border_color(hex(crate::UBER)).text_color(hex(crate::UBER)))
                             .on_click(wire.listener(move |this, _, _, cx| this.toggle_uber(&session, cx)))
                     }))

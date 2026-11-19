@@ -8,6 +8,14 @@ use gpui::prelude::*;
 use gpui::{Context, MouseButton, SharedString, Window, div, img, px};
 use std::path::PathBuf;
 
+impl ChatView {
+    /// The room left and right of the chat's panel. In a window there is none: the panel is as wide as the
+    /// window, and so as wide as its bar when it is folded. In a tab it stands a little in from the page.
+    fn side(&self) -> f32 {
+        if self.in_tab { 16. } else { 0. }
+    }
+}
+
 impl Render for ChatView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         if self.minimized {
@@ -17,7 +25,7 @@ impl Render for ChatView {
             return div()
                 .size_full()
                 .relative()
-                .children(dripping.then(|| self.drips.fringe(&self.repo, self.size.0 + 32.)))
+                .children(dripping.then(|| self.drips.fringe(&self.repo, self.size.0 + self.side() * 2.)))
                 .into_any_element();
         }
         let started = std::time::Instant::now();
@@ -27,13 +35,13 @@ impl Render for ChatView {
             .size_full()
             .relative()
             .overflow_hidden()
-            .px(px(16.))
+            .px(px(self.side()))
             .pt(px(2.))
             .pb(px(20.))
             .child(el)
             .children(
                 (self.uber && !self.reduced_motion && !cx.reduce_motion())
-                    .then(|| self.drips.layer(&self.repo, self.size.0 + 32., self.size.1 + 22.)),
+                    .then(|| self.drips.layer(&self.repo, self.size.0 + self.side() * 2., self.size.1 + 22.)),
             )
             .into_any_element();
         if self.render_times.len() >= 256 {
@@ -112,6 +120,10 @@ impl ChatView {
             .overflow_hidden()
             .bg(outside)
             .p(px(14.))
+            // In a window the content begins where the folded bar's buttons do (the bar centres 28-pixel buttons
+            // in its 46 pixels, top at 9; with the 2 above the panel, 7 here), so that the header's buttons,
+            // at its top right, are where the bar has them.
+            .when(!self.in_tab, |d| d.pt(px(7.)))
             .gap(px(crate::tokens::space::S))
             .child(crate::rpg::RpgUi::shared().chrome(if self.uber {
                 crate::rpg::Skin::ChatUberFrame

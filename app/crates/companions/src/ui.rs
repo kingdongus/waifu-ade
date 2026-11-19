@@ -176,3 +176,39 @@ pub fn portrait_path(repo: &Path, character: &str, state: &str, small: bool) -> 
 pub fn portrait(repo: &Path, character: &str, state: &str, side: f32, small: bool) -> AnyElement {
     img(portrait_path(repo, character, state, small)).size(px(side)).into_any_element()
 }
+
+/// The Ubermode rune, in the plaque's tint and glow, prepared once.
+fn uber_rune_image(repo: &Path) -> Option<std::sync::Arc<gpui::RenderImage>> {
+    static ICON: std::sync::OnceLock<Option<std::sync::Arc<gpui::RenderImage>>> = std::sync::OnceLock::new();
+    ICON.get_or_init(|| {
+        let mut source = image::open(repo.join("app/assets/uber/ui/awake_sigil.png")).ok()?.into_rgba8();
+        for p in source.pixels_mut() {
+            p[0] = 0xf0;
+            p[1] = 0xdf;
+            p[2] = 0xc2;
+        }
+        let mut glow = image::imageops::blur(&source, 2.);
+        image::imageops::overlay(&mut glow, &source, 0, 0);
+        for p in glow.pixels_mut() {
+            p.0.swap(0, 2);
+        }
+        Some(std::sync::Arc::new(gpui::RenderImage::new(vec![image::Frame::new(glow)])))
+    })
+    .clone()
+}
+
+/// The Ubermode rune as a sign of `side` pixels: bright when Ubermode is on, faint when it is off.
+pub fn uber_rune(repo: &Path, side: f32, on: bool) -> Option<gpui::Div> {
+    uber_rune_image(repo).map(|icon| div().flex_none().opacity(if on { 1. } else { 0.4 }).child(img(icon).size(px(side))))
+}
+
+/// The Ubermode button every waifu's controls have: the rune in a button of the common size, lit while it is on.
+pub fn uber_button(id: impl Into<SharedString>, repo: &Path, on: bool) -> Stateful<Div> {
+    let said = if on { "Ubermode on · click to turn off" } else { "Ubermode off · click to turn on" };
+    use gpui::prelude::FluentBuilder;
+    crate::controls::flat(id, "")
+        .aria_label(said)
+        .when(on, |d| d.bg(hex(0x542b3b)).border_color(hex(crate::chat::UBER_EDGE)))
+        .children(uber_rune(repo, 16., on))
+        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said).build(w, cx))
+}

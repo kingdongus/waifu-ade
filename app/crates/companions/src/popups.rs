@@ -269,7 +269,9 @@ impl Main {
                         },
                     )))
                     .child(
-                        panels::button("sprite-menu-uber".into(), if uber_on { "⚡ Ubermode on".into() } else { "⚡ Ubermode off".into() })
+                        panels::button("sprite-menu-uber".into(), if uber_on { "Ubermode on".into() } else { "Ubermode off".into() })
+                            .gap(px(crate::tokens::space::XS))
+                            .children(crate::ui::uber_rune(&self.repo, 14., uber_on))
                             .text_color(hex(if uber_on { UBER } else { GOLD }))
                             .tooltip(|window, cx| {
                                 gpui_component::tooltip::Tooltip::new("While on, this Mac does not go to sleep").build(window, cx)

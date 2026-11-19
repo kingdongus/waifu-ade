@@ -1,7 +1,7 @@
 //! The floating windows over the Hub: opening a chat, a panel, a quest or a worktree in one, raising, dragging and closing them, and drawing one.
 use super::{
-    Body, CHAT_BG, CharacterChoice, Content, DIM, FloatingWin, GOLD, Main, TEXT, TITLE_BG, TITLE_H, UBER, WinDrag, chat, floating, panels,
-    rpg, tabs, ui,
+    Body, CHAT_BG, CharacterChoice, Content, FloatingWin, GOLD, Main, TEXT, TITLE_BG, TITLE_H, WinDrag, chat, floating, panels, rpg, tabs,
+    ui,
 };
 use chat::ChatView;
 use companion_chat::colors;
@@ -398,7 +398,8 @@ impl Main {
             .items_center()
             .justify_between()
             .gap(px(crate::tokens::space::S))
-            .px(px(10.))
+            // A chat's bar ends where its open panel's content does, so that the buttons of both stand in one place.
+            .px(px(if rpg_window { 10. } else { 12. }))
             .bg(hex(TITLE_BG))
             .when(rpg_window, |d| d.relative().bg(rpg::color("panel")).child(journal_skin.chrome(rpg::Skin::Header)))
             .cursor_grab()
@@ -434,17 +435,7 @@ impl Main {
             if let Some(session) = live {
                 let on = self.settings.uber.contains(&session);
                 title_bar = title_bar.child(
-                    button(format!("uber-{key}"), "⚡")
-                        .text_color(hex(if on { UBER } else { DIM }))
-                        .when(on, |d| d.border_color(hex(UBER)))
-                        .tooltip(move |window, cx| {
-                            gpui_component::tooltip::Tooltip::new(if on {
-                                "Ubermode is on: this Mac stays awake"
-                            } else {
-                                "Ubermode: keep this Mac awake while this waifu is here"
-                            })
-                            .build(window, cx)
-                        })
+                    crate::ui::uber_button(format!("uber-{key}"), &self.repo, on)
                         .on_click(cx.listener(move |this, _, _, cx| this.toggle_uber(&session, cx))),
                 );
             }
