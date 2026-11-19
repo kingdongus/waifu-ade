@@ -894,9 +894,13 @@ impl Render for TerminalView {
             .on_mouse_up(
                 MouseButton::Left,
                 cx.listener(|v, _: &MouseUpEvent, _, cx| {
-                    v.selecting = false;
+                    let marking = std::mem::take(&mut v.selecting);
                     if v.selection.is_some_and(|(a, b)| a == b) {
                         v.selection = None;
+                    }
+                    // What was marked is copied at once.
+                    if marking && v.selection.is_some() {
+                        v.copy(cx);
                     }
                     cx.notify();
                 }),

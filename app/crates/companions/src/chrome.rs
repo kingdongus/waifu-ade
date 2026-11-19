@@ -85,6 +85,9 @@ pub(crate) struct TabsKey {
     pub active: usize,
     /// How many chips after the Hub's are pinned.
     pub pinned: usize,
+    /// Notifications that came since the inbox was last opened, and whether it is open.
+    pub unseen: usize,
+    pub bell_open: bool,
     /// A new terminal tab is being started.
     pub launching: bool,
     /// `waifu install` has put the helpers in place.
@@ -168,6 +171,8 @@ impl Main {
                 .collect(),
             active: self.active_tab,
             pinned: self.pinned_tabs,
+            unseen: self.notifications.unseen(),
+            bell_open: self.bell_open,
             launching: self.terminal_launch_pending,
             installed: crate::helpers::helper_path(&self.app_home, "companion-observe").exists(),
             uber: match self.tabs.get(self.active_tab) {

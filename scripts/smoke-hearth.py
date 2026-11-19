@@ -290,6 +290,10 @@ CASES["focus-hall-tab-row"] = dict(count=3, seconds=10, pending_input=True, expe
 # "Answer in terminal" opens her terminal with the keyboard in it: what is typed next does not land in the message field.
 CASES["focus-answer-terminal"] = dict(count=1, expected=0, seconds=7, pending_input=True, args=["--terminal","tH0","--tab","chat","--steps","3.6 click ask-terminal; 4.8 press h i"],
     answer_expect="terminal", stdout_expect=['state: draft="" ', "term_open=true"])
+# A notification that was shown is kept: the bell counts it until its inbox is opened, where it can be read.
+CASES["notifications-inbox"] = dict(count=3, seconds=5, args=["--toast-demo","--steps","3.4 click notifications-bell"], window="windows=[]",
+    stdout_expect=["notifications=2 unseen=0 inbox_open=true"])
+CASES["notifications-count"] = dict(count=3, seconds=4, args=["--toast-demo"], window="windows=[]", stdout_expect=["notifications=2 unseen=2 inbox_open=false"])
 CASES["toolbar-narrow-keys"] = dict(count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right enter"],window="panel:key-items")
 CASES["toolbar-narrow-focus"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","right right right right right right right right right"],window="windows=[]")
 CASES["toolbar-narrow-tab"] = dict(toolbar_focus=9,count=3,args=["--window","430x620","--click-at","40,590","--press-later","tab tab tab tab tab tab tab tab tab"],window="windows=[]")

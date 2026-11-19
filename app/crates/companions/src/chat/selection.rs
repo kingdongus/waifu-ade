@@ -203,6 +203,10 @@ impl ChatView {
         if self.sel.as_ref().is_some_and(|(a, b)| a == b) {
             self.sel = None; // a click, not a drag
         }
+        // What was marked is copied at once, as a terminal does it: there is no second step to forget.
+        if self.sel.is_some() {
+            self.copy_selection(cx);
+        }
         cx.notify();
     }
 

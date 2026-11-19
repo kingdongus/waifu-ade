@@ -191,6 +191,7 @@ impl Main {
         for n in std::mem::take(&mut self.inbox.pending) {
             let main = cx.entity().downgrade();
             let title = format!("{} · {}", self.notice_sender(&n), n.kind_label());
+            self.record_notification(&title, &n.title, Some(&n), cx);
             let needs_you = n.needs_attention();
             let note = Notification::new()
                 .id1::<NoticeToast>(SharedString::from(n.id.clone()))

@@ -35,9 +35,11 @@ impl Render for Main {
             self.journal.update(cx, |v, cx| v.restore_focus(window, cx));
         }
         for (title, message) in std::mem::take(&mut self.sticky_toasts) {
+            self.record_notification(&title, &message, None, cx);
             window.push_notification(Notification::new().message(message).title(title).autohide(false), cx);
         }
         for (title, message) in std::mem::take(&mut self.toasts) {
+            self.record_notification(&title, &message, None, cx);
             let note = Notification::new().message(message);
             window.push_notification(if title.is_empty() { note } else { note.title(title) }, cx);
         }
@@ -203,9 +205,11 @@ impl Render for Main {
         let tab_bar = self.retained_tab_bar(cx);
         let palette = self.palette.clone();
         let root = || div().id("main").relative().size_full().flex().flex_col().bg(hex(0x0a0a16));
+        // The notification inbox lies over the whole window, under its bell in the bar.
+        let inbox = self.bell_open.then(|| self.notifications_layer(window, cx));
         if let Some(body) = self.tab_body(window, cx) {
             let page = div().id("page").relative().flex_1().min_h_0().min_w_0().child(ruler).child(body);
-            return root().child(tab_bar).child(page).children(palette);
+            return root().child(tab_bar).child(page).children(inbox).children(palette);
         }
         let mut order: Vec<(u32, usize)> = self.wins.iter().enumerate().map(|(i, w)| (w.z, i)).collect();
         order.sort();
@@ -270,6 +274,6 @@ impl Render for Main {
             .children((!skip("bar")).then_some(bar))
             .children(self.waifudex_preview.clone())
             .children(self.waifudex_dispatch.clone());
-        root().children((!skip("tabbar")).then_some(tab_bar)).child(page).children(palette)
+        root().children((!skip("tabbar")).then_some(tab_bar)).child(page).children(inbox).children(palette)
     }
 }

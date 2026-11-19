@@ -13,6 +13,7 @@ pub mod key_items;
 pub mod machine;
 pub mod memories;
 pub mod metaprogression;
+pub mod notification_log;
 pub mod observe;
 pub mod reviews;
 pub mod seen;

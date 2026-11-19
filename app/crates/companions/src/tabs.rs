@@ -563,6 +563,32 @@ impl Main {
                 .on_click(wire.listener(|m, _, w, cx| m.toggle_palette(w, cx)))
                 .child("✧ ⌘K"),
         );
+        // The notification inbox: what came since it was last opened is counted on the bell.
+        bar = bar.child(
+            div()
+                .id("notifications-bell")
+                .relative()
+                .children(
+                    crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed).then(|| crate::probe::mark("notifications-bell")).flatten(),
+                )
+                .h(px(28.))
+                .px(px(10.))
+                .flex_none()
+                .flex()
+                .items_center()
+                .gap(px(crate::tokens::space::XS))
+                .border_1()
+                .border_color(hex(if key.bell_open || key.unseen > 0 { GOLD } else { EDGE }))
+                .text_color(hex(if key.unseen > 0 { GOLD } else { DIM }))
+                .text_size(px(crate::tokens::text::BODY))
+                .cursor_pointer()
+                .role(gpui::Role::Button)
+                .aria_label(if key.unseen > 0 { format!("Notifications, {} new", key.unseen) } else { "Notifications".to_string() })
+                .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Notifications of the last 8 hours").build(w, cx))
+                .on_click(wire.listener(|m, _, _, cx| m.toggle_notifications(cx)))
+                .child("✉")
+                .children((key.unseen > 0).then(|| if key.unseen > 99 { "99+".to_string() } else { key.unseen.to_string() })),
+        );
         // Before `waifu install` has put the helpers in Waifu's folder (and moved older files there), most
         // actions cannot run: say so where it is always in view.
         if !key.installed {
@@ -761,10 +787,13 @@ impl Main {
             })
             .collect();
         format!(
-            "tabs={names:?} active={} pinned={} beside_hall={:?}",
+            "tabs={names:?} active={} pinned={} beside_hall={:?} notifications={} unseen={} inbox_open={}",
             self.active_tab,
             self.pinned_tabs,
-            self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str())
+            self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
+            self.notifications.entries.len(),
+            self.notifications.unseen(),
+            self.bell_open
         )
     }
 }

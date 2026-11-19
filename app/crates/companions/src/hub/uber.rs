@@ -336,7 +336,10 @@ impl HubView {
         };
         let w = 270f64.min((self.viewport.width - 24.).max(1.));
         let lines = ((label.chars().count() as f64 * 7.) / (w - 76.)).ceil().max(1.);
-        let h = 90. + (lines - 1.) * 17.;
+        // That sleep is held off is what Ubermode is, and is said in the tooltip; only a state that is not that
+        // has a line of its own.
+        let shown = (!self.uber_fx.held).then_some(status);
+        let h = 90. + (lines - 1.) * 17. - if shown.is_none() { 15. } else { 0. };
         let d = window.scale_factor();
         let panel = self.uber_fx.panel(&self.repo, (w * d as f64).round() as u32, (h * d as f64).round() as u32, window);
         let icon = self.uber_fx.draw("ui/awake_sigil", [0., 0., 40., 40.], 1.);
@@ -379,7 +382,7 @@ impl HubView {
                             .flex_col()
                             .text_color(hex(0xf0dfc2))
                             .child(div().text_size(px(15.)).child("UBER"))
-                            .child(div().text_size(px(11.)).child(status))
+                            .children(shown.map(|status| div().text_size(px(11.)).child(status)))
                             .child(div().text_size(px(12.)).child(label)),
                     ),
             )

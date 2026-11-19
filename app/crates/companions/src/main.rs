@@ -40,6 +40,7 @@ mod main_render;
 mod memories;
 mod menu_dock;
 mod menus;
+mod notifications;
 mod palette;
 mod panels;
 mod party_cards;
@@ -287,6 +288,9 @@ pub(crate) struct Main {
     /// Toasts (title, message; no title shows the message alone) for actions that finished in the
     /// background; posted at the next render, which has the window they need.
     pub toasts: Vec<(String, String)>,
+    /// Every notification shown in the last eight hours, and whether its list is open.
+    pub(crate) notifications: companion_state::notification_log::Log,
+    pub(crate) bell_open: bool,
     /// Toasts that stay until they are closed: what went wrong while nobody was watching.
     pub sticky_toasts: Vec<(String, String)>,
     /// The worktrees being removed in the background, by folder, with the name each is told by.
@@ -452,6 +456,11 @@ impl Main {
         let project_agent = cx.new(|cx| SelectState::new(AgentChoice::ALL.to_vec(), Some(IndexPath::new(0)), window, cx));
         let inventory = cx.new(|cx| inventory::InventoryView::new(app_home.clone(), window, cx));
         cx.subscribe(&inventory, |this, _, ev: &inventory::InventoryBroadcast, cx| this.broadcast_key_items(ev.0, cx)).detach();
+        Self::keep_notifications_tidy(cx);
+        let notifications = companion_state::notification_log::Log::read(
+            &app_home,
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64),
+        );
         let machine = cx.new(|cx| {
             machine::MachineView::new(crate::ui::repo(), app_home.clone(), roster.clone(), StateDir::discover(), core.clone(), cx)
         });
@@ -591,6 +600,8 @@ impl Main {
             worktree_edit: None,
             rename_at: None,
             toasts: vec![],
+            notifications,
+            bell_open: false,
             sticky_toasts: vec![],
             removing: HashMap::new(),
             dispatch_answers: HashMap::new(),
