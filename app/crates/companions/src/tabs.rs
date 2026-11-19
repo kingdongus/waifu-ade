@@ -369,7 +369,13 @@ impl Main {
                 Chip::Archive => "The Archive".to_string(),
                 Chip::Panel(kind) => kind.title().to_string(),
                 Chip::Terminal { title, .. } => title.clone(),
-                Chip::Chat { name, project, .. } => format!("{name} · {project}"),
+                Chip::Chat { name, project, worktree, .. } => {
+                    if worktree.is_empty() {
+                        format!("{name} · {project}")
+                    } else {
+                        format!("{name} · {project} / {worktree}")
+                    }
+                }
             };
             let mut chip = div()
                 .id(SharedString::from(format!("tab-{i}")))
@@ -387,7 +393,7 @@ impl Main {
                     56.
                 }))
                 .h(px(TAB_H - 6.0))
-                .max_w(px(300.))
+                .max_w(px(380.))
                 .px(px(10.))
                 .flex()
                 .items_center()
@@ -483,9 +489,13 @@ impl Main {
                                 .child("×"),
                         );
                 }
-                Chip::Chat { character, name, plate, status: _, project, agent: _, terminal } => {
+                // Her face says who; the words say where: the project, then the worktree. Her name is in the tooltip.
+                Chip::Chat { character, name: _, plate, status: _, project, worktree, agent: _, terminal } => {
                     let plate = plate.as_ref().map_or(hex(colors::LIGHT), |p| parse_hex(p));
+                    let place = if worktree.is_empty() { project.clone() } else { format!("{project} · {worktree}") };
+                    let said = title.clone();
                     chip = chip
+                        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx))
                         .child(div().flex_none().size(px(18.)).child(crate::ui::portrait(repo, character, "idle", 18., true)))
                         .child(
                             div()
@@ -493,7 +503,7 @@ impl Main {
                                 .whitespace_nowrap()
                                 .overflow_hidden()
                                 .text_color(if on { plate } else { hex(DIM) })
-                                .child(format!("{name} · {project}{}", if *terminal { " · terminal" } else { "" })),
+                                .child(format!("{place}{}", if *terminal { " · terminal" } else { "" })),
                         )
                         .child(pin_button(i, false, repo, wire))
                         .child(

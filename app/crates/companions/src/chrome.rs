@@ -70,6 +70,8 @@ pub(crate) enum Chip {
         status: u32,
         /// The project's folder name.
         project: String,
+        /// The worktree's name as the user knows it; empty in the project's own folder.
+        worktree: String,
         agent: String,
         /// Shown as a terminal, not as a chat.
         terminal: bool,
@@ -150,6 +152,13 @@ impl Main {
                             plate: ch.map(|c| c.plate.clone()),
                             status: world::Status::of(live.state.as_deref(), live.news).color(),
                             project: basename(&live.project).to_string(),
+                            worktree: if live.worktree == live.project {
+                                String::new()
+                            } else if live.name.is_empty() {
+                                world::worktree_label(basename(&live.worktree))
+                            } else {
+                                live.name.clone()
+                            },
                             agent: live.agent,
                             character: live.character,
                             terminal: *terminal,
