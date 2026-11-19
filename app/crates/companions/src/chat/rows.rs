@@ -172,6 +172,46 @@ impl ChatView {
                 .overflow_hidden()
                 .child(portrait(&self.repo, sender_id, "idle", side as f32 - 2., true))
         });
+        // Who, and when: the time it was sent (with its day when that is not today).
+        let label = div()
+            .h(px(26.))
+            .flex()
+            .items_center()
+            .gap(px(crate::tokens::space::S))
+            .text_size(px(crate::tokens::text::BODY))
+            .child(div().text_color(label_color).child(label))
+            .children(self.sent_at(&it, pending));
+        let actions = (!pending).then(|| self.message_actions(&it, cx));
+        // A message with its sender's face: the face stands at one place for every such message, at the left of
+        // the room the widest bubble takes, and the bubble begins beside it, so that faces line up down the chat
+        // whatever each message's length. A message of your own stays at the right edge.
+        let inner = match (face, sender_face(m.side, m.column_w, m.you_width)) {
+            (Some(face), Some(side)) => div()
+                .w(px((side + 8. + m.you_width + 28.) as f32))
+                .flex()
+                .flex_col()
+                .items_start()
+                .child(label.pl(px(side as f32 + 8.)))
+                // The buttons stay under the bubble they belong to, however tall the face beside it.
+                .child(
+                    div()
+                        .flex()
+                        .flex_none()
+                        .items_start()
+                        .gap(px(crate::tokens::space::S))
+                        .child(face)
+                        .child(div().flex().flex_col().items_start().child(bubble).children(actions)),
+                ),
+            (face, _) => div().flex().flex_col().items_end().child(label).child(
+                div()
+                    .flex()
+                    .flex_none()
+                    .items_start()
+                    .gap(px(crate::tokens::space::S))
+                    .children(face)
+                    .child(div().flex().flex_col().items_end().child(bubble).children(actions)),
+            ),
+        };
         div()
             .id(SharedString::from(format!("row-{}", r.item)))
             .h(px(r.height as f32))
@@ -179,20 +219,20 @@ impl ChatView {
             .w_full()
             .flex()
             .justify_center()
-            .child(
-                div()
-                    .w(px(m.column_w as f32))
-                    .flex()
-                    .flex_col()
-                    .items_end()
-                    .gap(px(0.))
-                    .child(div().h(px(26.)).text_size(px(crate::tokens::text::BODY)).text_color(label_color).child(label))
-                    // The buttons stay under the bubble they belong to, however tall the face beside it.
-                    .child(div().flex().flex_none().items_start().gap(px(crate::tokens::space::S)).children(face).child(
-                        div().flex().flex_col().items_end().child(bubble).children((!pending).then(|| self.message_actions(&it, cx))),
-                    )),
-            )
+            .child(div().w(px(m.column_w as f32)).flex().flex_col().items_end().gap(px(0.)).child(inner))
             .into_any_element()
+    }
+
+    /// When a message was sent, for the line that names its sender: "14:03", or "Nov 6, 14:03" on another
+    /// day. Nothing for a row that is not a message yet (one on its way, the row that says a reply is due).
+    fn sent_at(&self, it: &Item, not_yet: bool) -> Option<gpui::Div> {
+        (!not_yet && it.ts > 0).then(|| {
+            div()
+                .text_size(px(crate::tokens::text::CAPTION))
+                .text_color(hex(colors::OFF))
+                .whitespace_nowrap()
+                .child(companion_chat::time::turn_label(it.ts, now_ms(), self.utc_offset))
+        })
     }
 
     /// A reply: her portrait, the text box with its effects and links, and what she is doing.
@@ -353,7 +393,16 @@ impl ChatView {
             .text_size(px(crate::tokens::text::READING))
             .line_height(px(24.))
             .font_family(UI_FONT)
-            .child(div().h(px(26.)).text_size(px(crate::tokens::text::BODY)).text_color(parse_hex(&ch.plate)).child(ch.name.clone()))
+            .child(
+                div()
+                    .h(px(26.))
+                    .flex()
+                    .items_center()
+                    .gap(px(crate::tokens::space::S))
+                    .text_size(px(crate::tokens::text::BODY))
+                    .child(div().text_color(parse_hex(&ch.plate)).child(ch.name.clone()))
+                    .children(self.sent_at(&it, temporary)),
+            )
             .child(body)
             .children((!temporary).then(|| self.message_actions(&it, cx)));
         div()
