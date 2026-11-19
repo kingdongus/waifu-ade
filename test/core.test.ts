@@ -1124,7 +1124,15 @@ test("worktree plus can launch OpenCode from an OpenCode companion with private 
   assert.ok(argv.includes(rec.settingsFile!));
   const config = JSON.parse(readFileSync(rec.settingsFile!, "utf8"));
   assert.equal(config.plugin.at(-1)[1].spawn, rec.spawn);
-  assert.equal(config.permission, undefined, "launch never loosens permissions");
+  // The one thing a launch allows: her project's folder and its worktrees, across which a waifu works. Nothing else.
+  assert.deepEqual(Object.keys(config.permission), ["external_directory"], "a launch loosens nothing else");
+  const allowed = Object.entries(config.permission.external_directory);
+  assert.equal(allowed.length, 2);
+  assert.ok(allowed.every(([path, action]) => action === "allow" && path.endsWith("/*") && !["/*", "*"].includes(path)));
+  assert.ok(
+    allowed.some(([path]) => /\/\.[^/]+-companions\/\*$/.test(path)),
+    "the worktrees folder",
+  );
 });
 
 test("backends snapshot scoped key items and ignore retired instructions files", async () => {
