@@ -471,7 +471,10 @@ pub fn layout_rows(items: &[ChatItem], g: &Grid) -> Vec<Row> {
                 };
                 let mut lines = layout_blocks(&blocks, g);
                 if ci.file_refs > 0 {
-                    lines.push(Line { files: Some(it.id.clone()), ..Line::text(vec![], 0.0, 24.0 + ci.file_refs.min(3) as f64 * 24.0) });
+                    // A heading, up to three files, and a line that says how many more there are.
+                    let more = if ci.file_refs > 3 { 1 } else { 0 };
+                    let rows = (ci.file_refs.min(3) + more) as f64;
+                    lines.push(Line { files: Some(it.id.clone()), ..Line::text(vec![], 0.0, 24.0 + rows * 24.0) });
                 }
                 let nameplate = prev_kind != Some(ItemKind::Say);
                 let big = it.id == g.newest_id;
