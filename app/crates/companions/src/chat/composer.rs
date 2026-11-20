@@ -22,12 +22,28 @@ impl ChatView {
         self.input.update(cx, |s, cx| s.set_value(value.to_string(), window, cx));
     }
 
+    /// Her state as far as sending her a message goes. Claude Code says "working" for as long as a shell she
+    /// started in the background runs ("1 shell still running"), after her turn has ended; a message is taken then
+    /// like any other, and what her turn did is in the status file her turn's end wrote.
+    fn rest_word(&self, cx: &App) -> Option<String> {
+        let background = self
+            .core
+            .read(cx)
+            .terminal(&self.terminal)
+            .and_then(|t| t.status.as_ref())
+            .is_some_and(|s| s.state == "working" && s.msg.contains("still running"));
+        match self.file_status {
+            Some(f @ (companion_state::Face::Done | companion_state::Face::Idle)) if background => Some(f.as_str().to_owned()),
+            _ => self.status_word(cx),
+        }
+    }
+
     /// Whether a message can go to her now: her session is at rest and nothing of ours is under way
     /// (`portrait::queue_ready`, for a message sent by hand and for the queue alike).
     fn at_rest(&self, cx: &App) -> bool {
         let now = now_ms();
         companion_chat::portrait::queue_ready(
-            self.status_word(cx).as_deref(),
+            self.rest_word(cx).as_deref(),
             self.term_info(cx).3,
             self.asking(),
             self.sending || self.interrupting,
@@ -166,7 +182,7 @@ impl ChatView {
         let failed = self.status_word(cx).as_deref() == Some("error");
         let now = now_ms();
         let ready = companion_chat::portrait::hand_ready(
-            self.status_word(cx).as_deref(),
+            self.rest_word(cx).as_deref(),
             self.term_info(cx).3,
             self.asking(),
             self.sending || self.interrupting,
