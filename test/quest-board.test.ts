@@ -493,6 +493,30 @@ test("gate never starts a dismissed attempt and reports child exit despite live 
   assert.equal(questGate(q.id, a.id, command), 1);
   assert.ok(!existsSync(output));
 });
+test("a quest's harness is chosen as a random waifu's: not the poster's, and never a disabled one", () => {
+  process.env.HOME = mkdtempSync(join(tmpdir(), "quest-harness-"));
+  process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "quest-harness-state-"));
+  const waifu = mkdtempSync(join(tmpdir(), "quest-harness-home-"));
+  const before = process.env.WAIFU_HOME;
+  process.env.WAIFU_HOME = waifu;
+  // Codex is installed and wrote the quest, but the user turned it off.
+  writeFileSync(
+    join(waifu, "app-settings.json"),
+    JSON.stringify({ harnesses: { codex: { enabled: false }, opencode: { enabled: false } } }),
+  );
+  try {
+    const f = launchFixture();
+    writeFileSync(join(process.env.HOME!, ".local/bin", "codex"), "");
+    updateAttempt(f.q.id, f.a.id, (q) => {
+      q.agent = "codex";
+    });
+    performQuest(f.q.id, f.a.id, f.h);
+    assert.equal(readSpawn("t1")?.agent, "claude", "the only enabled harness, whoever posted the quest");
+  } finally {
+    if (before === undefined) delete process.env.WAIFU_HOME;
+    else process.env.WAIFU_HOME = before;
+  }
+});
 test("a killed launcher releases its transaction without a stale lock", async () => {
   post();
   const r = await node(

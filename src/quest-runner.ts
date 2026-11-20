@@ -152,7 +152,10 @@ export function performQuest(id: string, token: string, h = new Herdr()) {
     ownsLaunch = true;
     spawn(
       {
-        agent: q.agent,
+        // The harness is chosen as for any waifu started at random: her own choice in Settings if it is enabled
+        // and installed, else one of the enabled, installed harnesses at random. The harness of the session that
+        // posted the quest (`q.agent`) is a record of who wrote it, not a choice: it may be one the user turned off.
+        agent: "random",
         cwd: q.project,
         character: a.character,
         plannedSpawn: a.spawn,

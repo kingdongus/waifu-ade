@@ -21,7 +21,7 @@ It starts in `~/Developer` if that directory exists, otherwise in your home dire
 Terminal tabs return after an app restart by reattaching to the same session. Closing
 a tab detaches its view; use `exit` in the shell to end the session.
 
-Workshop → **Waifus** chooses which installed harnesses participate in random UI spawns. Each harness has a model selector and remembers effort separately for each model. Harness/model defaults leave that choice to the harness. Codex and OpenCode choices come from their local catalogs; custom model IDs can be added with Enter. These settings apply to new sessions. Explicit CLI model arguments take precedence.
+Workshop → **Waifus** chooses which installed harnesses participate in random UI spawns, and in quests: a waifu taking a quest is started on a harness chosen the same way (her own choice if it is enabled, else one of the enabled harnesses at random), whatever harness the waifu who posted the quest ran on. Each harness has a model selector and remembers effort separately for each model. Harness/model defaults leave that choice to the harness. Codex and OpenCode choices come from their local catalogs; custom model IDs can be added with Enter. These settings apply to new sessions. Explicit CLI model arguments take precedence.
 
 
 The chat header identifies the harness: **Claude**, **Codex**, or **OpenCode**. Each harness keeps its own authentication, model, commands and permission rules. One rule is set for an OpenCode waifu at launch: she may touch her project's folder and its worktrees (`.<project>-companions`) without being asked, since she works across them; any other path outside her own folder is still asked for. A rule of your own for `external_directory` in OpenCode's config comes first.
