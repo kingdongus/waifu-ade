@@ -334,15 +334,18 @@ impl HubView {
         } else {
             "Sleep prevention pending"
         };
-        let w = 270f64.min((self.viewport.width - 24.).max(1.));
-        let lines = ((label.chars().count() as f64 * 7.) / (w - 76.)).ceil().max(1.);
+        // As wide as its words need (the title, or the name if longer), up to 270: padding, sigil and gap take 62.
+        let text_w = (label.chars().count() as f64 * 7.).max(88.);
+        let w = (62. + text_w + 8.).clamp(170., 270.).min((self.viewport.width - 24.).max(1.));
+        let lines = ((label.chars().count() as f64 * 7.) / (w - 62.)).ceil().max(1.);
         // That sleep is held off is what Ubermode is, and is said in the tooltip; only a state that is not that
         // has a line of its own.
         let shown = (!self.uber_fx.held).then_some(status);
-        let h = 90. + (lines - 1.) * 17. - if shown.is_none() { 15. } else { 0. };
+        // Padding 2 × 10, then the title's line (19) and the name's (16 each); a status line adds 15.
+        let h = 20. + 19. + lines * 16. + if shown.is_some() { 15. } else { 0. } + 2.;
         let d = window.scale_factor();
         let panel = self.uber_fx.panel(&self.repo, (w * d as f64).round() as u32, (h * d as f64).round() as u32, window);
-        let icon = self.uber_fx.draw("ui/awake_sigil", [0., 0., 40., 40.], 1.);
+        let icon = self.uber_fx.draw("ui/awake_sigil", [0., 0., 32., 32.], 1.);
         let narrow = self.viewport.width < 540.;
         div()
             .id("cam-awake")
@@ -369,11 +372,11 @@ impl HubView {
             .child(
                 div()
                     .relative()
-                    .p(px(14.))
+                    .p(px(10.))
                     .flex()
                     .items_center()
                     .gap(px(10.))
-                    .child(div().relative().w(px(40.)).h(px(40.)).flex_shrink_0().child(icon))
+                    .child(div().relative().w(px(32.)).h(px(32.)).flex_shrink_0().child(icon))
                     .child(
                         div()
                             .flex_1()
@@ -381,7 +384,7 @@ impl HubView {
                             .flex()
                             .flex_col()
                             .text_color(hex(0xf0dfc2))
-                            .child(div().text_size(px(15.)).child("UBER"))
+                            .child(div().text_size(px(15.)).child("UBER MODE"))
                             .children(shown.map(|status| div().text_size(px(11.)).child(status)))
                             .child(div().text_size(px(12.)).child(label)),
                     ),
