@@ -37,6 +37,7 @@ const RATE_WINDOW_MS: u64 = 60_000;
 const PROCESSOR: u32 = 0x8fc7e8;
 const MEMORY: u32 = 0xc7a3e8;
 const TOKENS: u32 = 0x8fe3b8;
+const COST: u32 = 0xe3c78f;
 const WELL: u32 = 0x15131f;
 const EDGE: u32 = 0x3d374b;
 
@@ -95,6 +96,8 @@ pub struct MachineView {
     /// brings its past with it, which is not spending now.
     all: Series,
     spent_open: u64,
+    /// What the waifus have cost while the app ran, in US dollars: the cost line's running total.
+    cost_open: f64,
     app_home: PathBuf,
     quests: std::rc::Rc<Vec<ObservedQuest>>,
     /// What every session spent, kept across their ends and the app's restarts.
@@ -157,6 +160,7 @@ impl MachineView {
             spends: HashMap::new(),
             roots: HashMap::new(),
             spent_open: 0,
+            cost_open: 0.0,
             quests: Default::default(),
             quest_spends: std::rc::Rc::new(ledger.quests()),
             ledger,
@@ -342,13 +346,24 @@ impl MachineView {
         }
         // What each session spent since the sample before, for the sessions that were known then.
         for (key, spend) in &s.spends {
-            if let (Some(now), Some(was)) = (spend.tokens, self.spends.get(key).and_then(|x| x.tokens)) {
+            let was = self.spends.get(key);
+            if let (Some(now), Some(was)) = (spend.tokens, was.and_then(|x| x.tokens)) {
                 self.spent_open += now.total().saturating_sub(was.total());
+            }
+            if let (Some(now), Some(was)) = (spend.cost, was.and_then(|x| x.cost)) {
+                self.cost_open += (now - was).max(0.0);
             }
         }
         let (cpu, rss_kb) = s.snapshot.sessions_total();
         let reported = s.spends.values().any(|x| x.tokens.is_some());
         self.all.push(at, &Load { cpu, rss_kb, ..Default::default() }, reported.then_some(self.spent_open));
+        if s.spends.values().any(|x| x.cost.is_some()) {
+            self.all.push_cost(at, self.cost_open);
+        }
+        // The highest rates ever measured are kept with the ledger.
+        if self.ledger.records.take(&self.all, at, RATE_WINDOW_MS) {
+            self.ledger_dirty = true;
+        }
         self.roots = s.roots.into_iter().collect();
         self.before = Some(s.sample);
         self.snapshot = Some(s.snapshot);
@@ -446,7 +461,8 @@ impl MachineView {
                     .child(div().text_size(px(crate::tokens::text::PANEL)).text_color(hex(TEXT)).whitespace_nowrap().child(value))
                     .children(line),
             )
-            .child(dim(note))
+            // A note may have several lines: one each.
+            .children(note.split('\n').map(|line| dim(line.to_string())).collect::<Vec<_>>())
     }
 
     fn totals(&self, snapshot: &Snapshot) -> gpui::Div {
@@ -456,6 +472,10 @@ impl MachineView {
         let total: u64 = tokens.iter().map(Tokens::total).sum();
         let costs: Vec<f64> = self.spends.values().filter_map(|s| s.cost).collect();
         let rate = self.all.token_rate(now_ms(), RATE_WINDOW_MS);
+        let burn = self.all.cost_rate(now_ms(), RATE_WINDOW_MS);
+        let records = self.ledger.records;
+        let offset = companion_chat::time::local_utc_offset_min();
+        let record = |value: String, at: u64| format!("Record {value} · {}", companion_chat::time::turn_label(at, now_ms(), offset));
         let cpu_line = self.all.cpu_points();
         let top = cpu_line.iter().map(|p| p.1).fold(1.0, f32::max);
         let rates = self.all.token_rates();
@@ -485,16 +505,33 @@ impl MachineView {
                 rate.map_or("—".into(), |r| format!("{} / min", machine::count(r))),
                 if tokens.is_empty() {
                     "No session reports its tokens".into()
+                } else if records.tokens_at > 0 {
+                    format!(
+                        "{} since these sessions began\n{}",
+                        machine::count(total as f64),
+                        record(format!("{} / min", machine::count(records.tokens_per_min)), records.tokens_at)
+                    )
                 } else {
                     format!("{} since these sessions began", machine::count(total as f64))
                 },
                 Some(spark(rates, rate_top, TOKENS, 120., 30.)),
             ))
             .child(Self::tile(
-                "Cost · these sessions",
-                if costs.is_empty() { "—".into() } else { dollars(costs.iter().sum()) },
-                "As Claude Code and OpenCode price it. Codex gives no price.".into(),
-                None,
+                "Cost · now",
+                burn.map_or_else(|| "—".into(), |b| format!("{} / min", dollars(b))),
+                {
+                    let spent = if costs.is_empty() {
+                        "No session reports a price".to_string()
+                    } else {
+                        format!("{} since these sessions began", dollars(costs.iter().sum()))
+                    };
+                    let best = (records.cost_at > 0).then(|| record(format!("{} / min", dollars(records.cost_per_min)), records.cost_at));
+                    match best {
+                        Some(best) => format!("{spent}\n{best}\nAs Claude Code and OpenCode price it; Codex gives no price."),
+                        None => format!("{spent}\nAs Claude Code and OpenCode price it; Codex gives no price."),
+                    }
+                },
+                Some(spark(self.all.cost_rates(), self.all.cost_rates().iter().map(|p| p.1).fold(0.01, f32::max), COST, 120., 30.)),
             ))
     }
 

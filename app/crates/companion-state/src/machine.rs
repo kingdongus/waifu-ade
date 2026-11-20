@@ -562,6 +562,8 @@ pub struct Series {
     pub rss_kb: VecDeque<u64>,
     /// When, and the running total then. A sample without a known total leaves no entry.
     pub tokens: VecDeque<(u64, u64)>,
+    /// When, and the running cost then, in US dollars; as `tokens`.
+    pub cost: VecDeque<(u64, f64)>,
 }
 
 impl Series {
@@ -585,6 +587,30 @@ impl Series {
         while self.tokens.len() > KEPT || self.tokens.front().is_some_and(|(at, _)| old(*at)) {
             self.tokens.pop_front();
         }
+    }
+
+    /// Adds the running cost at a sample (pushed with `push`, after it).
+    pub fn push_cost(&mut self, at_ms: u64, total: f64) {
+        self.cost.push_back((at_ms, total));
+        while self.cost.len() > KEPT || self.cost.front().is_some_and(|(at, _)| at_ms.saturating_sub(*at) > HISTORY_MS) {
+            self.cost.pop_front();
+        }
+    }
+
+    /// The cost between each two neighbouring entries, in dollars a minute, at the later one's time.
+    pub fn cost_rates(&self) -> Vec<(u64, f32)> {
+        self.cost
+            .iter()
+            .zip(self.cost.iter().skip(1))
+            .map(|((a_at, a), (b_at, b))| {
+                (*b_at, if b_at > a_at { ((b - a).max(0.0) * 60_000.0 / (b_at - a_at) as f64) as f32 } else { 0.0 })
+            })
+            .collect()
+    }
+
+    /// Dollars a minute over the last `window_ms`, as [`Series::token_rate`] counts tokens.
+    pub fn cost_rate(&self, now_ms: u64, window_ms: u64) -> Option<f64> {
+        rate(&self.cost, now_ms, window_ms, 1).map(|(r, _)| r)
     }
 
     /// Tokens a minute over the last `window_ms`, from the oldest entry inside it to the newest. A total that
@@ -621,6 +647,47 @@ impl Series {
     }
 }
 
+/// A rate over the entries of the last `window_ms` (from the oldest inside it to the newest), with the time it
+/// covers; none when it covers less than `min_span_ms`. A total that fell counts as no spending.
+fn rate(points: &VecDeque<(u64, f64)>, now_ms: u64, window_ms: u64, min_span_ms: u64) -> Option<(f64, u64)> {
+    let (last_at, last) = *points.back()?;
+    let (first_at, first) = *points.iter().find(|(at, _)| now_ms.saturating_sub(*at) <= window_ms)?;
+    let span = last_at.checked_sub(first_at).filter(|s| *s > 0 && *s >= min_span_ms)?;
+    Some(((last - first).max(0.0) * 60_000.0 / span as f64, span))
+}
+
+/// A rate is a record only over this much time at least: a reply's tokens arriving in one sample are not a minute's.
+pub const MIN_RECORD_SPAN_MS: u64 = 30_000;
+
+/// The highest rates ever measured, with when.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Records {
+    pub tokens_per_min: f64,
+    pub tokens_at: u64,
+    pub cost_per_min: f64,
+    pub cost_at: u64,
+}
+
+impl Records {
+    /// Takes in the rates of the waifus together, over the last `window_ms`, from `all`. True when one was beaten.
+    pub fn take(&mut self, all: &Series, now_ms: u64, window_ms: u64) -> bool {
+        let tokens: VecDeque<(u64, f64)> = all.tokens.iter().map(|(at, n)| (*at, *n as f64)).collect();
+        let mut beaten = false;
+        if let Some((r, _)) = rate(&tokens, now_ms, window_ms, MIN_RECORD_SPAN_MS)
+            && r > self.tokens_per_min
+        {
+            (self.tokens_per_min, self.tokens_at, beaten) = (r, now_ms, true);
+        }
+        if let Some((r, _)) = rate(&all.cost, now_ms, window_ms, MIN_RECORD_SPAN_MS)
+            && r > self.cost_per_min
+        {
+            (self.cost_per_min, self.cost_at, beaten) = (r, now_ms, true);
+        }
+        beaten
+    }
+}
+
 /// What each session has spent, kept by the app across sessions' ends and its own restarts, so that a
 /// quest's spending can still be told when the waifu who did it is gone. The app's own record: it lives in
 /// the app's folder, and nothing else reads it.
@@ -629,6 +696,8 @@ impl Series {
 pub struct Ledger {
     /// By `terminal:spawn`.
     pub sessions: BTreeMap<String, Entry>,
+    /// The highest rates the waifus have spent at together.
+    pub records: Records,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -1437,5 +1506,32 @@ mod tests {
             (q9.name.as_str(), q9.place.as_str(), q9.tokens, q9.cost, q9.members),
             ("Long gone", "not on the board · 1 session", None, Some(3.0), 0)
         );
+    }
+
+    #[test]
+    fn records_are_the_highest_rates_over_half_a_minute_at_least() {
+        let mut all = Series::default();
+        let mut records = Records::default();
+        let at = |s: &mut Series, ms: u64, tokens: u64, cost: f64| {
+            s.push(ms, &Load::default(), Some(tokens));
+            s.push_cost(ms, cost);
+        };
+        at(&mut all, 0, 0, 0.0);
+        at(&mut all, 10_000, 50_000, 1.0);
+        assert!(!records.take(&all, 10_000, 60_000), "ten seconds are not enough to call it a rate");
+        at(&mut all, 30_000, 60_000, 1.5);
+        assert!(records.take(&all, 30_000, 60_000));
+        assert_eq!((records.tokens_per_min, records.cost_per_min, records.tokens_at), (120_000.0, 3.0, 30_000));
+        assert_eq!(all.cost_rate(30_000, 60_000), Some(3.0));
+        // Slower later: the records stand.
+        at(&mut all, 90_000, 61_000, 1.6);
+        assert!(!records.take(&all, 90_000, 60_000));
+        assert_eq!(records.cost_per_min, 3.0);
+        // The ledger keeps them.
+        let ledger = Ledger { records, ..Default::default() };
+        let back: Ledger = serde_json::from_str(&serde_json::to_string(&ledger).unwrap()).unwrap();
+        assert_eq!(back.records, records);
+        let old: Ledger = serde_json::from_str(r#"{"sessions":{}}"#).unwrap();
+        assert_eq!(old.records, Records::default());
     }
 }
