@@ -334,15 +334,16 @@ impl HubView {
         } else {
             "Sleep prevention pending"
         };
-        // As wide as its words need (the title, or the name if longer), up to 270: padding, sigil and gap take 62.
+        // As wide as its words need (the title, or the name if longer), up to 270: padding, sigil and gap take 76.
         let text_w = (label.chars().count() as f64 * 7.).max(88.);
-        let w = (62. + text_w + 8.).clamp(170., 270.).min((self.viewport.width - 24.).max(1.));
-        let lines = ((label.chars().count() as f64 * 7.) / (w - 62.)).ceil().max(1.);
+        let w = (76. + text_w + 8.).clamp(180., 280.).min((self.viewport.width - 24.).max(1.));
+        let lines = ((label.chars().count() as f64 * 7.) / (w - 76.)).ceil().max(1.);
         // That sleep is held off is what Ubermode is, and is said in the tooltip; only a state that is not that
         // has a line of its own.
         let shown = (!self.uber_fx.held).then_some(status);
-        // Padding 2 × 10, then the title's line (19) and the name's (16 each); a status line adds 15.
-        let h = 20. + 19. + lines * 16. + if shown.is_some() { 15. } else { 0. } + 2.;
+        // Padding 2 × 16 inside the frame, the title's line (20) and the name's (17 each); a status line adds 16.
+        // The words are centred in that height, so the frame's edge never crowds them.
+        let h = 32. + 20. + lines * 17. + if shown.is_some() { 16. } else { 0. };
         let d = window.scale_factor();
         let panel = self.uber_fx.panel(&self.repo, (w * d as f64).round() as u32, (h * d as f64).round() as u32, window);
         let icon = self.uber_fx.draw("ui/awake_sigil", [0., 0., 32., 32.], 1.);
@@ -372,10 +373,11 @@ impl HubView {
             .child(
                 div()
                     .relative()
-                    .p(px(10.))
+                    .h(px(h as f32))
+                    .px(px(16.))
                     .flex()
                     .items_center()
-                    .gap(px(10.))
+                    .gap(px(12.))
                     .child(div().relative().w(px(32.)).h(px(32.)).flex_shrink_0().child(icon))
                     .child(
                         div()
