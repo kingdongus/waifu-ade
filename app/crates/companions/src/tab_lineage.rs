@@ -14,9 +14,8 @@ const GAP: f64 = 56.;
 const REACH: f64 = 24.;
 /// The width the lines are drawn in.
 const LINES_W: f64 = GAP + 2. * REACH;
-/// The rows' column: its padding at the top, its heading, a row and the space between rows.
+/// The rows' column: its padding at the top, a row and the space between rows.
 const TOP: f64 = 16.;
-const HEAD: f64 = 28.;
 const ROW: f64 = 76.;
 const ROW_GAP: f64 = 10.;
 /// The strip above a chosen waifu's chat, and the height the line to her chat runs at (about her portrait's).
@@ -30,7 +29,7 @@ pub(crate) fn segments(rows: usize, open: bool, scrolled: f64) -> Vec<(Pt, Pt)> 
     if open {
         return vec![(Pt { x: 0., y: CHAT_Y }, Pt { x: LINES_W, y: CHAT_Y })];
     }
-    let ys: Vec<f64> = (0..rows).map(|i| TOP + HEAD + ROW_GAP + i as f64 * (ROW + ROW_GAP) + ROW / 2. - scrolled).collect();
+    let ys: Vec<f64> = (0..rows).map(|i| TOP + i as f64 * (ROW + ROW_GAP) + ROW / 2. - scrolled).collect();
     let (Some(first), Some(last)) = (ys.first().copied(), ys.last().copied()) else { return vec![] };
     let trunk = LINES_W / 2.;
     let stub = ys[rows.min(4) - 1];
@@ -132,16 +131,7 @@ impl Main {
                     .pr(px(16.))
                     .flex()
                     .flex_col()
-                    .gap(px(ROW_GAP as f32))
-                    .child(
-                        div()
-                            .h(px(HEAD as f32))
-                            .flex_none()
-                            .flex()
-                            .items_center()
-                            .text_color(hex(DIM))
-                            .child(format!("Spawned by {name} · {n}")),
-                    );
+                    .gap(px(ROW_GAP as f32));
                 for child in children {
                     rows = rows.child(self.lineage_row(&parent.terminal, child, cx));
                 }
