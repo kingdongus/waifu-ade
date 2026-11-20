@@ -131,6 +131,8 @@ impl Render for Main {
                     Tab::Chat { member, .. } => hub.member_by_terminal(&member.terminal).map(Member::key),
                     Tab::Hub | Tab::Archive { .. } | Tab::Panel { .. } | Tab::Terminal { .. } => None,
                 }))
+                // The chat of a waifu she spawned, beside hers.
+                .chain(self.shown_child_chat().and_then(|(_, m, _)| hub.member_by_terminal(&m.terminal).map(Member::key)))
                 .collect()
         } else {
             Default::default()
@@ -188,6 +190,21 @@ impl Render for Main {
         if self.hall_tab_shown()
             && let Some((member, view)) = &self.hall_chat
         {
+            let live = self.hub.read(cx).member_by_terminal(&member.terminal).unwrap_or(member);
+            let context = format!(
+                "{} · {}",
+                companion_hub::world::basename(&live.project),
+                if live.name.is_empty() { companion_hub::world::basename(&live.worktree) } else { &live.name }
+            );
+            let uber = self.settings.uber.contains(&live.key());
+            view.update(cx, |v, cx| {
+                v.set_presentation(uber, self.settings.reduced_motion, true, context, cx);
+                v.set_watched(watched, cx);
+                v.set_minimized(false, false, cx);
+            });
+        }
+        // So is the chat of a waifu she spawned, beside hers in her tab.
+        if let Some((_, member, view)) = self.shown_child_chat() {
             let live = self.hub.read(cx).member_by_terminal(&member.terminal).unwrap_or(member);
             let context = format!(
                 "{} · {}",

@@ -510,6 +510,30 @@ impl Main {
                 let terminal = chat.read(cx).terminal.clone();
                 this.jump_to_member(&terminal, w, cx);
             }
+            // Beside her parent's chat, closing or minimizing her chat takes her back to the rows; "open in a tab"
+            // gives her a tab of her own (or shows the one she has).
+            ChatEvent::Close | ChatEvent::Minimize
+                if this.shown_child_chat().is_some_and(|(_, m, _)| m.terminal == chat.read(cx).terminal) =>
+            {
+                this.child_chat = None;
+                cx.notify();
+            }
+            ChatEvent::Detach if this.shown_child_chat().is_some_and(|(_, m, _)| m.terminal == chat.read(cx).terminal) => {
+                let Some((_, member, view)) = this.child_chat.take() else { return };
+                let elsewhere = this.tab_of(&member.terminal).is_some()
+                    || this
+                        .wins
+                        .iter()
+                        .any(|win| matches!(&win.content, crate::Content::Chat { member: m, .. } if m.terminal == member.terminal));
+                if elsewhere {
+                    this.open_member(member, w, cx);
+                } else {
+                    this.tabs.push(crate::tabs::Tab::Chat { member, view, terminal: false });
+                    this.sync_chat_vitals(cx);
+                    let i = this.tabs.len() - 1;
+                    this.activate_tab(i, w, cx);
+                }
+            }
             // Beside the Hall, her chat has no tab or window of its own to act on: closing or minimizing it takes
             // it from the Hall's side, and "open in a tab" gives it its own tab (or shows the one it has).
             ChatEvent::Close | ChatEvent::Minimize

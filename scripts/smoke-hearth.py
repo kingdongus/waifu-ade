@@ -245,6 +245,9 @@ CASES["card-fx-keyboard"] = dict(CASES["party-cards-gallery"],fx=True,fx_hover=T
 CASES["card-fx-reduced"] = dict(CASES["card-fx-combined"],reduced=True)
 CASES["card-fx-many"] = dict(CASES["party-cards-gallery"],count=20,uber=20,fx=True)
 CASES["card-fx-scroll"] = dict(CASES["party-cards-gallery"],count=12,uber=12,fx=True,args=["--panel","party","--window","600x800","--scroll-at","200,450,-420"])
+# Her tab shows the waifus she spawned beside her chat, joined by the lineage lines; a row opens that waifu's chat there.
+CASES["lineage-tab-rows"] = dict(count=4, children=3, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat"], stdout_expect=['beside_child=None'])
+CASES["lineage-tab-child"] = dict(CASES["lineage-tab-rows"], args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.2 click lineage-row-tH2"], stdout_expect=['beside_child=Some("tH0>tH2")'])
 # In her own tab, her memories open beside her chat, and the Hub stays where it is.
 CASES["memories-tab-beside"] = dict(count=1, memories=True, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-memories"], stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=None beside_chat=Some("tH0:memories")'])
 # The Key Items take the memories' place beside her chat.
@@ -898,6 +901,13 @@ def terminal(i, idle=False, same_project=False, characters=None, project_count=3
                        "companion.worktree": project}}
 
 
+def lineage(t, i, spec):
+    """With `children=N`, the N terminals after tH0 were spawned by it."""
+    if 0 < i <= spec.get("children", 0):
+        t["labels"]["companion.parent"] = "tH0:hearth-smoke"
+    return t
+
+
 def serve(listener, spec, errors):
     try:
         conn, _ = listener.accept()
@@ -951,7 +961,7 @@ def serve(listener, spec, errors):
                             time.sleep(spec["snapshot_delay"])
                         frame(0, {"jsonrpc": "2.0", "id": msg["id"], "result": {
                             "seq": seq, "channel": 1,
-                            "terminals": [terminal(i, spec.get("idle", False), spec.get("same_project",False), spec.get("characters"), spec.get("project_count",3)) for i in range(spec["count"])]}})
+                            "terminals": [lineage(terminal(i, spec.get("idle", False), spec.get("same_project",False), spec.get("characters"), spec.get("project_count",3)), i, spec) for i in range(spec["count"])]}})
                         subscribed = time.monotonic()
                     elif spec.get("inventory_broadcast") and msg["method"] == "terminal.send":
                         params = msg["params"]

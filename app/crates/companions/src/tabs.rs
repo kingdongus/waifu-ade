@@ -112,7 +112,11 @@ impl Main {
                 Content::Chat { view, .. } => view,
                 _ => unreachable!(),
             },
-            None => self.make_chat(&member, window, cx),
+            // Her chat beside her parent's moves into the tab: she has one chat.
+            None => match self.child_chat.take_if(|(_, m, _)| m.terminal == member.terminal) {
+                Some((_, _, view)) => view,
+                None => self.make_chat(&member, window, cx),
+            },
         };
         self.tabs.push(Tab::Chat { member, view, terminal: false });
         self.sync_chat_vitals(cx);
@@ -176,6 +180,11 @@ impl Main {
             && self.chat_beside.as_ref().is_some_and(|(t, _)| *t == member.terminal)
         {
             self.chat_beside = None;
+        }
+        if let Tab::Chat { member, .. } = &tab
+            && self.child_chat.as_ref().is_some_and(|(p, ..)| *p == member.terminal)
+        {
+            self.child_chat = None;
         }
         if i <= self.pinned_tabs {
             self.pinned_tabs -= 1;
@@ -875,6 +884,16 @@ impl Main {
                     .into_any_element(),
             );
         }
+        // The waifus she spawned, beside her chat.
+        let live = self.hub.read(cx).member_by_terminal(&member.terminal).cloned().unwrap_or(member);
+        let children = self.spawned_by(&live, cx);
+        if children.is_empty() && self.child_chat.as_ref().is_some_and(|(p, ..)| *p == live.terminal) {
+            self.child_chat = None;
+        }
+        if !children.is_empty() {
+            let links = self.lineage_links.clone();
+            return Some(self.lineage_body(chat, &live, children, links, cx));
+        }
         Some(div().size_full().min_w_0().min_h_0().child(chat).into_any_element())
     }
 
@@ -891,12 +910,13 @@ impl Main {
             })
             .collect();
         format!(
-            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} notifications={} unseen={} inbox_open={}",
+            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={}",
             self.active_tab,
             self.pinned_tabs,
             self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
             self.board_quest.as_deref(),
             self.chat_beside.as_ref().map(|(t, k)| format!("{t}:{}", k.id())),
+            self.child_chat.as_ref().map(|(p, m, _)| format!("{p}>{}", m.terminal)),
             self.notifications.entries.len(),
             self.notifications.unseen(),
             self.bell_open

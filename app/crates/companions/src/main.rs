@@ -35,6 +35,7 @@ mod inbox;
 mod inn;
 mod inventory;
 mod journal;
+mod lineage_links;
 mod machine;
 mod main_render;
 mod memories;
@@ -51,6 +52,7 @@ mod quest_watch;
 mod rpg;
 mod selftest;
 mod startup;
+mod tab_lineage;
 mod tabs;
 mod terminal;
 mod tokens;
@@ -226,6 +228,12 @@ pub(crate) struct Main {
     pub(crate) board_quest: Option<String>,
     /// The chat tab (by terminal) that shows a panel on its right side: her memories, or the Key Items.
     pub(crate) chat_beside: Option<(String, panels::PanelKind)>,
+    /// The chat of a waifu she spawned, shown beside hers in her tab: her terminal, the spawned waifu, her chat.
+    pub(crate) child_chat: Option<(String, Member, Entity<ChatView>)>,
+    /// The lines that join her chat to theirs in her tab.
+    pub(crate) lineage_links: Entity<lineage_links::LineageLinks>,
+    /// Where the rows of the waifus she spawned are scrolled to: the lines follow them.
+    pub(crate) lineage_scroll: gpui::ScrollHandle,
     pub inventory: Entity<inventory::InventoryView>,
     pub machine: Entity<machine::MachineView>,
     pub memories: Entity<memories::MemoryView>,
@@ -560,6 +568,9 @@ impl Main {
             hall_chat: None,
             board_quest: None,
             chat_beside: None,
+            child_chat: None,
+            lineage_links: cx.new(|_| lineage_links::LineageLinks::new()),
+            lineage_scroll: gpui::ScrollHandle::new(),
             inventory,
             machine,
             memories,
@@ -732,6 +743,7 @@ impl Main {
                 })
             })
             .or_else(|| self.hall_chat.as_ref().filter(|(m, _)| m.terminal == terminal).map(|(_, view)| view.clone()))
+            .or_else(|| self.child_chat.as_ref().filter(|(_, m, _)| m.terminal == terminal).map(|(_, _, view)| view.clone()))
     }
 
     /// Reuse the shared observer instead of spawning a quota poll for every chat.

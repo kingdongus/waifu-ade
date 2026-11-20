@@ -53,7 +53,12 @@ impl Main {
             return;
         }
         // The chat beside the Hall, if it is hers, moves into the window: she has one chat.
-        let beside = self.hall_chat.take_if(|(m, _)| m.terminal == member.terminal).map(|(_, view)| view);
+        // So does her chat beside her parent's.
+        let beside = self
+            .hall_chat
+            .take_if(|(m, _)| m.terminal == member.terminal)
+            .map(|(_, view)| view)
+            .or_else(|| self.child_chat.take_if(|(_, m, _)| m.terminal == member.terminal).map(|(_, _, view)| view));
         let view = beside.unwrap_or_else(|| self.make_chat(&member, window, cx));
         self.push_chat_window(member, view, window, cx);
     }
