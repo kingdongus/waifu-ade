@@ -222,6 +222,8 @@ pub(crate) struct Main {
     /// The chat shown beside the Dispatch Hall while the Hall fills a tab: who, and her chat. It is the same
     /// chat as her window or tab has, when she has one: a terminal has one chat, wherever it is shown.
     pub(crate) hall_chat: Option<(Member, Entity<ChatView>)>,
+    /// The quest shown beside the Quest Board while the Board fills a tab, by id.
+    pub(crate) board_quest: Option<String>,
     pub inventory: Entity<inventory::InventoryView>,
     pub machine: Entity<machine::MachineView>,
     pub memories: Entity<memories::MemoryView>,
@@ -554,6 +556,7 @@ impl Main {
             palette_focus: None,
             inn: None,
             hall_chat: None,
+            board_quest: None,
             inventory,
             machine,
             memories,

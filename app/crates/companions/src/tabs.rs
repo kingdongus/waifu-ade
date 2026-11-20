@@ -215,6 +215,9 @@ impl Main {
         if matches!(self.tabs.get(i), Some(Tab::Panel { kind: panels::PanelKind::NeedsYou })) {
             self.hall_chat = None;
         }
+        if matches!(self.tabs.get(i), Some(Tab::Panel { kind: panels::PanelKind::QuestBoard })) {
+            self.board_quest = None;
+        }
         if self.remove_tab(i).is_some() {
             if was_active {
                 self.activate_tab(self.active_tab, window, cx);
@@ -679,8 +682,28 @@ impl Main {
             // The Hall's tab keeps the window's right side for a chat: empty until a row is chosen, so that the
             // Hall does not change its width when one opens.
             let hall = kind == panels::PanelKind::NeedsYou;
+            // The Board's tab keeps it for the quest chosen on it, as a quest window would show it.
+            let board = kind == panels::PanelKind::QuestBoard;
             let beside = self.hall_chat.as_ref().filter(|_| hall).map(|(_, view)| view.clone());
-            let beside_w = if hall { (page_w * 0.47).max(440.).min(page_w * 0.6) } else { 0. };
+            let beside_w = if hall {
+                (page_w * 0.47).max(440.).min(page_w * 0.6)
+            } else if board {
+                (page_w * 0.4).max(420.).min(page_w * 0.55)
+            } else {
+                0.
+            };
+            let quest = self.board_quest.clone().filter(|_| board).map(|id| {
+                div()
+                    .id(SharedString::from(format!("board-quest-{id}")))
+                    .size_full()
+                    .min_h_0()
+                    .overflow_y_scroll()
+                    .p(px(pad))
+                    .font_family(crate::tokens::UI_FONT)
+                    .text_size(px(crate::tokens::text::BODY))
+                    .text_color(hex(TEXT))
+                    .child(self.quest_detail(&id, window, cx))
+            });
             let width = f64::from(page_w - beside_w - pad * 2.).max(0.);
             let body = self.panel_body(kind, width, window, cx);
             // A page lays out and scrolls its own parts; the others scroll as a whole.
@@ -709,6 +732,18 @@ impl Main {
                     .flex()
                     .bg(hex(0x1b1929))
                     .child(panel)
+                    .children(board.then(|| {
+                        div()
+                            .id("board-quest")
+                            .flex_none()
+                            .w(px(beside_w))
+                            .h_full()
+                            .min_h_0()
+                            .border_l_1()
+                            .border_color(hex(EDGE))
+                            .bg(hex(0x15131f))
+                            .children(quest)
+                    }))
                     .children(hall.then(|| {
                         div()
                             .id("hall-chat")
@@ -789,10 +824,11 @@ impl Main {
             })
             .collect();
         format!(
-            "tabs={names:?} active={} pinned={} beside_hall={:?} notifications={} unseen={} inbox_open={}",
+            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} notifications={} unseen={} inbox_open={}",
             self.active_tab,
             self.pinned_tabs,
             self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
+            self.board_quest.as_deref(),
             self.notifications.entries.len(),
             self.notifications.unseen(),
             self.bell_open

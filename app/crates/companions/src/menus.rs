@@ -165,6 +165,8 @@ pub struct MenuView {
     focus_on_open: bool,
     rail_open: bool,
     renders: usize,
+    /// The Quest Board's choice of quests by impact and effort, and its order.
+    estimates: companion_state::journal::Estimates,
 }
 impl gpui::EventEmitter<Action> for MenuView {}
 impl MenuView {
@@ -257,6 +259,7 @@ impl MenuView {
             launcher: None,
             focus_on_open: false,
             rail_open: false,
+            estimates: Default::default(),
             renders: 0,
         }
     }

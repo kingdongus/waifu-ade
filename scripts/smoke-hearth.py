@@ -276,6 +276,12 @@ CASES["panel-tabs"] = dict(count=3, seconds=8, args=["--panel","machine","--step
 # the tab stays in front and no window opens.
 CASES["panel-tab-chat"] = dict(count=3, seconds=9, pending_input=True, expected=2, args=["--window","1800x1000","--panel","needs-you","--steps","6.0 click tab-panel-needs-you; 7.0 click signal-mina"], window="windows=[]",
     stdout_expect=['tabs=["hub", "panel:needs-you"] active=1 pinned=0 beside_hall=Some("tH0")'])
+# The Quest Board in a tab shows a chosen quest beside it, not in a window over the Hub.
+CASES["board-tab-quest"] = dict(count=3, seconds=8, journal="mixed", args=["--window","1800x1000","--panel","quest-board","--steps","5.0 click tab-panel-quest-board; 6.2 click board-journal-0"], window="windows=[]",
+    stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=Some("journal-0")'])
+# Its choices narrow the quests by impact and effort and order them by payoff.
+CASES["board-tab-choices"] = dict(CASES["board-tab-quest"], args=["--window","1800x1000","--panel","quest-board","--steps","5.0 click tab-panel-quest-board; 5.8 click board-impact; 6.2 click board-impact; 6.6 click board-sort"],
+    stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=None'])
 # Before a row is chosen, that side is empty and the Hall is as wide as it will stay.
 CASES["panel-tab-empty"] = dict(CASES["panel-tab-chat"], args=["--window","1800x1000","--panel","needs-you","--steps","6.0 click tab-panel-needs-you"], stdout_expect=['tabs=["hub", "panel:needs-you"] active=1 pinned=0 beside_hall=None'])
 # A tab is pinned with the pin on it: it moves in front of the others, and stays the tab in front.

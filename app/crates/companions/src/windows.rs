@@ -152,6 +152,13 @@ impl Main {
 
     /// The quest in its own window, one per quest.
     pub(crate) fn open_quest(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
+        // The Board in a tab shows the quest beside it.
+        if self.board_tab_shown() {
+            self.quest_choice(id, window, cx);
+            self.board_quest = Some(id.to_string());
+            cx.notify();
+            return;
+        }
         self.leave_panel_tab();
         let key = format!("quest-{id}");
         if self.wins.iter().any(|w| w.key == key) {
@@ -165,14 +172,7 @@ impl Main {
             cx.notify();
             return;
         }
-        // Assign to: Random first, then the roster by name. One dropdown per quest window.
-        let mut people: Vec<CharacterChoice> =
-            self.roster.characters.iter().map(|(id, c)| CharacterChoice { id: id.clone(), title: c.name.clone() }).collect();
-        people.sort_by(|a, b| a.title.cmp(&b.title));
-        let mut choices = vec![CharacterChoice { id: "random".into(), title: "Random".into() }];
-        choices.extend(people);
-        let select = cx.new(|cx| SelectState::new(choices, Some(IndexPath::new(0)), window, cx));
-        self.quest_assignee.insert(id.to_string(), select);
+        self.quest_choice(id, window, cx);
         let launcher = window.focused(cx);
         let focus = cx.focus_handle();
         if !self.view_session.restoring {
@@ -185,6 +185,20 @@ impl Main {
         self.z += 1;
         self.wins.push(FloatingWin { key, content: Content::Quest(id.to_string()), bx, folded: false, z: self.z });
         cx.notify();
+    }
+
+    /// The quest's "Assign to" choice: Random first, then the roster by name. One per quest, made once.
+    fn quest_choice(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if self.quest_assignee.contains_key(id) {
+            return;
+        }
+        let mut people: Vec<CharacterChoice> =
+            self.roster.characters.iter().map(|(id, c)| CharacterChoice { id: id.clone(), title: c.name.clone() }).collect();
+        people.sort_by(|a, b| a.title.cmp(&b.title));
+        let mut choices = vec![CharacterChoice { id: "random".into(), title: "Random".into() }];
+        choices.extend(people);
+        let select = cx.new(|cx| SelectState::new(choices, Some(IndexPath::new(0)), window, cx));
+        self.quest_assignee.insert(id.to_string(), select);
     }
 
     /// The worktree editor's window.
@@ -209,6 +223,10 @@ impl Main {
     /// A floating window is about to open, and those live on the Hub's page: from a panel's tab, the Hub
     /// comes to the front, or the window would open where it cannot be seen.
     /// The Dispatch Hall's tab is in front: what it opens is shown beside it.
+    pub(crate) fn board_tab_shown(&self) -> bool {
+        matches!(self.tabs.get(self.active_tab), Some(crate::tabs::Tab::Panel { kind: PanelKind::QuestBoard }))
+    }
+
     pub(crate) fn hall_tab_shown(&self) -> bool {
         matches!(self.tabs.get(self.active_tab), Some(crate::tabs::Tab::Panel { kind: PanelKind::NeedsYou }))
     }

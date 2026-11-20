@@ -69,7 +69,7 @@ impl PanelKind {
 
     /// May fill a tab of its own, beside being a floating window: the views one keeps open and watches.
     pub fn tabbable(self) -> bool {
-        matches!(self, PanelKind::NeedsYou | PanelKind::Machine)
+        matches!(self, PanelKind::NeedsYou | PanelKind::Machine | PanelKind::QuestBoard)
     }
 
     pub fn id(self) -> &'static str {

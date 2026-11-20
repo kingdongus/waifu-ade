@@ -286,7 +286,7 @@ impl Main {
             ));
         }
         rows.push(row("The Archive", "Action · full conversation history", "sessions transcripts search logs", "▤", Target::Archive));
-        for p in [PanelKind::NeedsYou, PanelKind::Machine] {
+        for p in [PanelKind::QuestBoard, PanelKind::NeedsYou, PanelKind::Machine] {
             rows.push(row(
                 format!("{} in a tab", p.title()),
                 "Action · fills a tab of its own",

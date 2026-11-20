@@ -87,6 +87,59 @@ pub fn estimate(v: Option<&Estimate>) -> Option<u8> {
     }
 }
 
+/// The Quest Board's choice of quests by their estimates, and their order.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Estimates {
+    /// Only quests of at least this impact; 0 for any. A quest whose impact is unknown is left out by a choice.
+    pub min_impact: u8,
+    /// Only quests of at most this effort; 0 for any. As above for an unknown effort.
+    pub max_effort: u8,
+    /// Highest payoff first: impact less effort, then the higher impact. Quests with an unknown estimate come last.
+    pub by_payoff: bool,
+}
+
+impl Estimates {
+    /// The next choice of a minimum impact: any, 5, 4+, 3+, 2+, any.
+    pub fn next_impact(n: u8) -> u8 {
+        match n {
+            0 => 5,
+            2 => 0,
+            n => n - 1,
+        }
+    }
+    /// The next choice of a maximum effort: any, 1, ≤2, ≤3, ≤4, any.
+    pub fn next_effort(n: u8) -> u8 {
+        match n {
+            4 => 0,
+            n => n + 1,
+        }
+    }
+    pub fn keeps(&self, q: &ObservedQuest) -> bool {
+        let impact = estimate(q.impact.as_ref());
+        let effort = estimate(q.effort.as_ref());
+        (self.min_impact == 0 || impact.is_some_and(|i| i >= self.min_impact))
+            && (self.max_effort == 0 || effort.is_some_and(|e| e <= self.max_effort))
+    }
+    /// Impact less effort, when both are known.
+    pub fn payoff(q: &ObservedQuest) -> Option<i8> {
+        Some(estimate(q.impact.as_ref())? as i8 - estimate(q.effort.as_ref())? as i8)
+    }
+    /// Payoff order (when chosen): the higher payoff first, then the higher impact; quests without both last.
+    /// Equal for the rest, so that the caller's own order decides between them.
+    pub fn order(&self, a: &ObservedQuest, b: &ObservedQuest) -> std::cmp::Ordering {
+        if !self.by_payoff {
+            return std::cmp::Ordering::Equal;
+        }
+        let key = |q: &ObservedQuest| Self::payoff(q).map(|p| (p, estimate(q.impact.as_ref()).unwrap_or(0)));
+        match (key(a), key(b)) {
+            (Some(x), Some(y)) => y.cmp(&x),
+            (Some(_), None) => std::cmp::Ordering::Less,
+            (None, Some(_)) => std::cmp::Ordering::Greater,
+            (None, None) => std::cmp::Ordering::Equal,
+        }
+    }
+}
+
 impl Filter {
     pub fn indices(&self, quests: &[ObservedQuest]) -> Vec<usize> {
         let words: Vec<String> = self.query.split_whitespace().map(str::to_lowercase).collect();
@@ -184,5 +237,29 @@ mod tests {
         .unwrap();
         assert!(Scope::Workspace { project: "/one/app".into(), path: "/worktree".into() }.contains(&q));
         assert!(!Scope::Workspace { project: "/two/app".into(), path: "/worktree".into() }.contains(&q));
+    }
+
+    #[test]
+    fn the_board_keeps_quests_by_their_estimates_and_orders_them_by_payoff() {
+        let quest = |id: &str, impact: Option<u8>, effort: Option<u8>| ObservedQuest {
+            id: id.into(),
+            impact: impact.map(Estimate::Level),
+            effort: effort.map(Estimate::Level),
+            ..Default::default()
+        };
+        let quests = [quest("a", Some(5), Some(4)), quest("b", Some(3), Some(1)), quest("c", None, Some(1)), quest("d", Some(4), Some(2))];
+        let any = Estimates::default();
+        assert!(quests.iter().all(|q| any.keeps(q)), "no choice keeps every quest, unknown estimates too");
+        let wanted = Estimates { min_impact: 4, max_effort: 2, by_payoff: false };
+        let kept: Vec<&str> = quests.iter().filter(|q| wanted.keeps(q)).map(|q| q.id.as_str()).collect();
+        assert_eq!(kept, ["d"], "impact 4 or more, effort 2 or less; an unknown impact is left out");
+        let mut sorted: Vec<&ObservedQuest> = quests.iter().collect();
+        let payoff = Estimates { by_payoff: true, ..Default::default() };
+        sorted.sort_by(|a, b| payoff.order(a, b));
+        let ids: Vec<&str> = sorted.iter().map(|q| q.id.as_str()).collect();
+        // b: 3-1 = 2, d: 4-2 = 2 (higher impact first), a: 1, c: unknown.
+        assert_eq!(ids, ["d", "b", "a", "c"]);
+        assert_eq!((Estimates::next_impact(0), Estimates::next_impact(5), Estimates::next_impact(2)), (5, 4, 0));
+        assert_eq!((Estimates::next_effort(0), Estimates::next_effort(1), Estimates::next_effort(4)), (1, 2, 0));
     }
 }
