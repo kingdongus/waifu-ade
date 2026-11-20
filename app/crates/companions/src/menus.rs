@@ -449,7 +449,18 @@ impl MenuView {
         if matches!(self.page, Page::Board | Page::Dispatch) {
             content = content.child(div().mt(px(16.)).text_color(color("gold")).child("Projects"));
             for project in std::iter::once(String::new()).chain(self.projects()) {
-                let title = if project.is_empty() { "All projects".to_string() } else { basename(&project).to_string() };
+                // A project says how many of the chosen section's rows are its own; none is said by nothing at all.
+                let own = match self.page {
+                    Page::Board => self.data.quests.iter().filter(|q| q.state == self.section && q.project == project).count(),
+                    _ => self.signals.iter().filter(|s| s.kind == self.section && s.project == project).count(),
+                };
+                let title = if project.is_empty() {
+                    "All projects".to_string()
+                } else if own == 0 {
+                    basename(&project).to_string()
+                } else {
+                    format!("{} · {own}", basename(&project))
+                };
                 let selected = self.project == project;
                 content = content.child(
                     self.skin
