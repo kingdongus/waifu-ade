@@ -1,4 +1,6 @@
 import { test } from "node:test";
+import { execFileSync } from "node:child_process";
+import { installActionHelpers } from "../src/commands.ts";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -192,3 +194,15 @@ test("a rest gate cannot start its harness before identity and history are ready
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("installed inn helper previews from outside the checkout", () =>
+  fixture(({ root, terminals }) => {
+    const helpers = join(root, "helpers");
+    mkdirSync(helpers);
+    installActionHelpers(helpers);
+    writeFileSync(join(root, "bin/hc"), `#!/bin/sh\ncat <<'JSON'\n${JSON.stringify(terminals.t1)}\nJSON\n`, { mode: 0o700 });
+    const result = execFileSync(join(helpers, "companion-rest"), ["preview", "t1", "original"], { cwd: root, encoding: "utf8" });
+    const preview = JSON.parse(result);
+    assert.equal(preview.cwd, join(root, "worktree"));
+    assert.equal(preview.ready, true);
+  }));

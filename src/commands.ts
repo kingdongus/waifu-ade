@@ -414,6 +414,26 @@ export function listRows(h = new Herdr()): string[][] {
 
 // ---- install / doctor
 
+export function installActionHelpers(dir: string) {
+  const cli = tapCommand().slice(0, -1);
+  for (const action of [
+    "examine",
+    "worktree-admin",
+    "quest",
+    "dismiss",
+    "project-add",
+    "add",
+    "spawn",
+    "waifudex-dispatch",
+    "rest",
+    "harnesses",
+  ]) {
+    const path = join(dir, `companion-${action}`);
+    writeFileSync(path, "#!/bin/sh\nexec " + [...cli, action].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });
+    chmodSync(path, 0o700);
+  }
+}
+
 export function install(opts: { bin?: boolean } = {}): string[] {
   const notes: string[] = [];
   ensureStateDirs();
@@ -436,48 +456,7 @@ export function install(opts: { bin?: boolean } = {}): string[] {
   // Child agent shells may inherit the core's stale PATH. The waifu shim can
   // use this same known-working runtime without restarting any live session.
   writeFileSync(join(observerDir, "companion-runtime"), process.execPath + "\n", { mode: 0o600 });
-  const examineHelper = join(observerDir, "companion-examine");
-  writeFileSync(examineHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "examine"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(examineHelper, 0o700);
-  const adminHelper = join(observerDir, "companion-worktree-admin");
-  writeFileSync(adminHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "worktree-admin"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(adminHelper, 0o700);
-  const questHelper = join(observerDir, "companion-quest");
-  writeFileSync(questHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "quest"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(questHelper, 0o700);
-  const dismissHelper = join(observerDir, "companion-dismiss");
-  writeFileSync(dismissHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "dismiss"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(dismissHelper, 0o700);
-  const projectHelper = join(observerDir, "companion-project-add");
-  writeFileSync(projectHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "project-add"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(projectHelper, 0o700);
-  const addHelper = join(observerDir, "companion-add");
-  writeFileSync(addHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "add"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(addHelper, 0o700);
-  const spawnHelper = join(observerDir, "companion-spawn"); // the first companion of a folder (the standalone client's "Add project")
-  writeFileSync(spawnHelper, "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "spawn"].map(shellQuote).join(" ") + ' "$@"\n', {
-    mode: 0o700,
-  });
-  chmodSync(spawnHelper, 0o700);
-  const dispatchHelper = join(observerDir, "companion-waifudex-dispatch");
-  writeFileSync(
-    dispatchHelper,
-    "#!/bin/sh\nexec " + [...tapCommand().slice(0, -1), "waifudex-dispatch"].map(shellQuote).join(" ") + ' "$@"\n',
-    { mode: 0o700 },
-  );
-  chmodSync(dispatchHelper, 0o700);
+  installActionHelpers(observerDir);
   for (const retired of ["companion-workspaces", "companion-subagents", "companion-views"])
     rmSync(join(observerDir, retired), { force: true });
   mkdirSync(imagesDir(), { recursive: true, mode: 0o700 });
