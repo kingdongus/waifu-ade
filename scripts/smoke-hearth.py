@@ -245,6 +245,8 @@ CASES["card-fx-keyboard"] = dict(CASES["party-cards-gallery"],fx=True,fx_hover=T
 CASES["card-fx-reduced"] = dict(CASES["card-fx-combined"],reduced=True)
 CASES["card-fx-many"] = dict(CASES["party-cards-gallery"],count=20,uber=20,fx=True)
 CASES["card-fx-scroll"] = dict(CASES["party-cards-gallery"],count=12,uber=12,fx=True,args=["--panel","party","--window","600x800","--scroll-at","200,450,-420"])
+# In her own tab, her memories open beside her chat, and the Hub stays where it is.
+CASES["memories-tab-beside"] = dict(count=1, memories=True, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-memories"], stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=None beside_chat=Some("tH0")'])
 CASES["key-items-chat-scoped"] = dict(count=1,scoped_library=True,chat_history=2,chat_expect='key_titles=["Global reference", "This project"]',args=["--terminal","tH0","--tab","chat"])
 CASES["key-items-panel-scoped"] = dict(CASES["key-items-chat-scoped"],chat_expect=None,args=["--terminal","tH0","--tab","chat","--steps","3.1 click chat-key-items"],window="panel:key-items",scoped_panel=True)
 CASES["party-cards-scroll"] = dict(CASES["party-cards-small"],args=["--panel","party","--window","430x800","--scroll-at","200,450,-420"])

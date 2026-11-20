@@ -380,7 +380,9 @@ impl ChatView {
                             .items_center()
                             .justify_center()
                             .flex_none()
+                            .relative()
                             .child(crate::memories::icon(&self.repo, 24))
+                            .children(crate::probe::mark("chat-memories"))
                             .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Memories").build(w, cx))
                             .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Memories))),
                     )

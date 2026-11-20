@@ -586,6 +586,19 @@ impl Main {
                 }
             }
             ChatEvent::Memories => {
+                // In her own tab, her memories open beside her chat (and close again from the same button).
+                let terminal = chat.read(cx).terminal.clone();
+                if matches!(this.tabs.get(this.active_tab), Some(crate::tabs::Tab::Chat { member, terminal: false, .. }) if member.terminal == terminal)
+                {
+                    if this.memories_beside.as_deref() == Some(terminal.as_str()) {
+                        this.memories_beside = None;
+                    } else {
+                        this.memories.update(cx, |v, cx| v.open_character(&original.character, &project, w, cx));
+                        this.memories_beside = Some(terminal);
+                    }
+                    cx.notify();
+                    return;
+                }
                 this.active_tab = 0;
                 if !this.panel_open(PanelKind::Memories) {
                     this.toggle_panel(PanelKind::Memories, cx);
