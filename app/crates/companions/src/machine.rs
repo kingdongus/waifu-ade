@@ -31,8 +31,11 @@ const IDLE_SLACK_MS: u64 = 1000;
 const SHOWN: Duration = Duration::from_secs(5);
 /// The ledger is saved at most this often.
 const SAVE_EVERY: Duration = Duration::from_secs(30);
-/// The spending rate is taken over this much of the recent past.
-const RATE_WINDOW_MS: u64 = 60_000;
+/// The spending rate is taken over this much of the recent past. A reply's tokens are written when it ends, and a
+/// waifu waiting on a long command writes none: over one minute the rate fell to 0 between replies.
+const RATE_WINDOW_MS: u64 = 5 * 60_000;
+/// A record is the highest rate over one minute: records stay comparable with those already kept.
+const RECORD_WINDOW_MS: u64 = 60_000;
 
 const PROCESSOR: u32 = 0x8fc7e8;
 const MEMORY: u32 = 0xc7a3e8;
@@ -361,7 +364,7 @@ impl MachineView {
             self.all.push_cost(at, self.cost_open);
         }
         // The highest rates ever measured are kept with the ledger.
-        if self.ledger.records.take(&self.all, at, RATE_WINDOW_MS) {
+        if self.ledger.records.take(&self.all, at, RECORD_WINDOW_MS) {
             self.ledger_dirty = true;
         }
         self.roots = s.roots.into_iter().collect();
@@ -501,7 +504,7 @@ impl MachineView {
                 Some(bar(rss as f64, self.ram_kb as f64, MEMORY, 120.).into_any_element()),
             ))
             .child(Self::tile(
-                "Tokens · now",
+                "Tokens · last 5 minutes",
                 rate.map_or("—".into(), |r| format!("{} / min", machine::count(r))),
                 if tokens.is_empty() {
                     "No session reports its tokens".into()
@@ -517,7 +520,7 @@ impl MachineView {
                 Some(spark(rates, rate_top, TOKENS, 120., 30.)),
             ))
             .child(Self::tile(
-                "Cost · now",
+                "Cost · last 5 minutes",
                 burn.map_or_else(|| "—".into(), |b| format!("{} / min", dollars(b))),
                 {
                     let spent = if costs.is_empty() {
