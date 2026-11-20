@@ -246,9 +246,14 @@ CASES["card-fx-reduced"] = dict(CASES["card-fx-combined"],reduced=True)
 CASES["card-fx-many"] = dict(CASES["party-cards-gallery"],count=20,uber=20,fx=True)
 CASES["card-fx-scroll"] = dict(CASES["party-cards-gallery"],count=12,uber=12,fx=True,args=["--panel","party","--window","600x800","--scroll-at","200,450,-420"])
 # In her own tab, her memories open beside her chat, and the Hub stays where it is.
-CASES["memories-tab-beside"] = dict(count=1, memories=True, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-memories"], stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=None beside_chat=Some("tH0")'])
+CASES["memories-tab-beside"] = dict(count=1, memories=True, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-memories"], stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=None beside_chat=Some("tH0:memories")'])
+# The Key Items take the memories' place beside her chat.
+CASES["key-items-tab-beside"] = dict(CASES["memories-tab-beside"], args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-memories; 4.0 click chat-key-items"], stdout_expect=['beside_chat=Some("tH0:key-items")'])
 CASES["key-items-chat-scoped"] = dict(count=1,scoped_library=True,chat_history=2,chat_expect='key_titles=["Global reference", "This project"]',args=["--terminal","tH0","--tab","chat"])
-CASES["key-items-panel-scoped"] = dict(CASES["key-items-chat-scoped"],chat_expect=None,args=["--terminal","tH0","--tab","chat","--steps","3.1 click chat-key-items"],window="panel:key-items",scoped_panel=True)
+# From her chat window on the Hub, the Key Items open as a window of their own, scoped to her project.
+CASES["key-items-panel-scoped"] = dict(CASES["key-items-chat-scoped"],chat_expect=None,args=["--terminal","tH0","--steps","3.1 click chat-key-items"],window="panel:key-items",scoped_panel=True)
+# From her tab, beside her chat, scoped the same.
+CASES["key-items-tab-scoped"] = dict(CASES["key-items-chat-scoped"],chat_expect=None,args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-key-items"],window="windows=[]",scoped_panel=True,stdout_expect=['beside_chat=Some("tH0:key-items")'])
 CASES["party-cards-scroll"] = dict(CASES["party-cards-small"],args=["--panel","party","--window","430x800","--scroll-at","200,450,-420"])
 CASES["party-cards-chat"] = dict(CASES["party-long-names"],args=["--panel","party","--click-at","200,350"],window="chat:tH0")
 CASES["party-cards-beacon"] = dict(count=3,args=["--panel","beacon"],window="panel:beacon")

@@ -588,13 +588,9 @@ impl Main {
             ChatEvent::Memories => {
                 // In her own tab, her memories open beside her chat (and close again from the same button).
                 let terminal = chat.read(cx).terminal.clone();
-                if matches!(this.tabs.get(this.active_tab), Some(crate::tabs::Tab::Chat { member, terminal: false, .. }) if member.terminal == terminal)
-                {
-                    if this.memories_beside.as_deref() == Some(terminal.as_str()) {
-                        this.memories_beside = None;
-                    } else {
+                if this.toggles_beside(&terminal, PanelKind::Memories) {
+                    if this.chat_beside.is_some() {
                         this.memories.update(cx, |v, cx| v.open_character(&original.character, &project, w, cx));
-                        this.memories_beside = Some(terminal);
                     }
                     cx.notify();
                     return;
@@ -611,6 +607,21 @@ impl Main {
                 this.open_inn(m, w, cx);
             }
             ChatEvent::KeyItems(item) => {
+                // In her own tab, as her memories: beside her chat, in their place if they are open.
+                let terminal = chat.read(cx).terminal.clone();
+                // A chosen item always shows; the button alone toggles.
+                if item.is_some() && this.chat_beside.as_ref().is_some_and(|(t, k)| *t == terminal && *k == PanelKind::KeyItems) {
+                    this.inventory.update(cx, |v, cx| v.open(&project, item.as_deref().cloned(), w, cx));
+                    cx.notify();
+                    return;
+                }
+                if this.toggles_beside(&terminal, PanelKind::KeyItems) {
+                    if this.chat_beside.is_some() {
+                        this.inventory.update(cx, |v, cx| v.open(&project, item.as_deref().cloned(), w, cx));
+                    }
+                    cx.notify();
+                    return;
+                }
                 this.active_tab = 0;
                 if !this.panel_open(PanelKind::KeyItems) {
                     this.toggle_panel(PanelKind::KeyItems, cx);
@@ -621,5 +632,19 @@ impl Main {
         })
         .detach();
         view
+    }
+}
+
+impl crate::Main {
+    /// In her own chat tab, a panel opened from her chat is shown beside it: the same panel again closes it,
+    /// another takes its place. False outside her tab, where the panel opens as a window over the Hub.
+    pub(crate) fn toggles_beside(&mut self, terminal: &str, kind: PanelKind) -> bool {
+        let own_tab = matches!(self.tabs.get(self.active_tab), Some(crate::tabs::Tab::Chat { member, terminal: false, .. }) if member.terminal == terminal);
+        if !own_tab {
+            return false;
+        }
+        let shown = self.chat_beside.as_ref().is_some_and(|(t, k)| t == terminal && *k == kind);
+        self.chat_beside = if shown { None } else { Some((terminal.to_string(), kind)) };
+        true
     }
 }

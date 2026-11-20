@@ -224,8 +224,8 @@ pub(crate) struct Main {
     pub(crate) hall_chat: Option<(Member, Entity<ChatView>)>,
     /// The quest shown beside the Quest Board while the Board fills a tab, by id.
     pub(crate) board_quest: Option<String>,
-    /// The chat tab (by terminal) that shows its waifu's memories on its right side.
-    pub(crate) memories_beside: Option<String>,
+    /// The chat tab (by terminal) that shows a panel on its right side: her memories, or the Key Items.
+    pub(crate) chat_beside: Option<(String, panels::PanelKind)>,
     pub inventory: Entity<inventory::InventoryView>,
     pub machine: Entity<machine::MachineView>,
     pub memories: Entity<memories::MemoryView>,
@@ -559,7 +559,7 @@ impl Main {
             inn: None,
             hall_chat: None,
             board_quest: None,
-            memories_beside: None,
+            chat_beside: None,
             inventory,
             machine,
             memories,

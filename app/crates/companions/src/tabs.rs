@@ -173,9 +173,9 @@ impl Main {
         }
         let tab = self.tabs.remove(i);
         if let Tab::Chat { member, .. } = &tab
-            && self.memories_beside.as_deref() == Some(member.terminal.as_str())
+            && self.chat_beside.as_ref().is_some_and(|(t, _)| *t == member.terminal)
         {
-            self.memories_beside = None;
+            self.chat_beside = None;
         }
         if i <= self.pinned_tabs {
             self.pinned_tabs -= 1;
@@ -814,14 +814,21 @@ impl Main {
             );
         }
         let chat = div().h_full().flex_1().min_w_0().min_h_0().child(view.cached(gpui::StyleRefinement::default().size_full()));
-        // Her memories beside her chat: chat left, memories right, half each.
-        if self.memories_beside.as_deref() == Some(member.terminal.as_str()) {
-            let memories = self.memories.clone();
-            // Beside her chat it is about her: the view lays itself out as narrow (her memories, no roster beside
-            // them; the roster is a step back, as in a narrow window).
-            let half = (f64::from(window.viewport_size().width) / 2. - 32.).min(700.);
-            memories.update(cx, |v, _| v.width = half);
+        // Her memories or the Key Items beside her chat: chat left, the panel right, half each.
+        if let Some(kind) = self.chat_beside.as_ref().filter(|(t, _)| *t == member.terminal).map(|(_, k)| *k) {
+            let half = f64::from(window.viewport_size().width) / 2. - 32.;
             let name = self.roster.characters.get(&member.character).map_or(member.character.clone(), |c| c.name.clone());
+            let (icon, title, panel) = if kind == panels::PanelKind::Memories {
+                // Beside her chat it is about her: the view lays itself out as narrow (her memories, no roster
+                // beside them; the roster is a step back, as in a narrow window).
+                (crate::memories::icon(&self.repo, 24), format!("{name}'s memories"), self.panel_body(kind, half.min(700.), window, cx))
+            } else {
+                (
+                    img(self.repo.join("app/assets/ui/key_items/assets/ui/key_items.png")).size(px(24.)).into_any_element(),
+                    "Key Items".to_string(),
+                    self.panel_body(kind, half, window, cx),
+                )
+            };
             return Some(
                 div()
                     .size_full()
@@ -831,7 +838,7 @@ impl Main {
                     .child(chat)
                     .child(
                         div()
-                            .id("chat-memories-beside")
+                            .id("chat-beside")
                             .h_full()
                             .w(gpui::relative(0.5))
                             .flex_none()
@@ -852,18 +859,18 @@ impl Main {
                                     .flex()
                                     .items_center()
                                     .gap(px(crate::tokens::space::S))
-                                    .child(crate::memories::icon(&self.repo, 24))
-                                    .child(div().flex_1().min_w_0().text_color(hex(GOLD)).child(format!("{name}'s memories")))
+                                    .child(icon)
+                                    .child(div().flex_1().min_w_0().text_color(hex(GOLD)).child(title))
                                     .child(
-                                        crate::panels::button("chat-memories-close".into(), "×".into())
-                                            .tooltip(|window, cx| gpui_component::tooltip::Tooltip::new("Close memories").build(window, cx))
+                                        crate::panels::button("chat-beside-close".into(), "×".into())
+                                            .tooltip(|window, cx| gpui_component::tooltip::Tooltip::new("Close").build(window, cx))
                                             .on_click(cx.listener(|this, _, _, cx| {
-                                                this.memories_beside = None;
+                                                this.chat_beside = None;
                                                 cx.notify();
                                             })),
                                     ),
                             )
-                            .child(div().flex_1().min_h_0().child(memories)),
+                            .child(div().flex_1().min_h_0().child(panel)),
                     )
                     .into_any_element(),
             );
@@ -889,7 +896,7 @@ impl Main {
             self.pinned_tabs,
             self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
             self.board_quest.as_deref(),
-            self.memories_beside.as_deref(),
+            self.chat_beside.as_ref().map(|(t, k)| format!("{t}:{}", k.id())),
             self.notifications.entries.len(),
             self.notifications.unseen(),
             self.bell_open
