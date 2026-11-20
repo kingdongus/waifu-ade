@@ -129,18 +129,12 @@ pub struct ChatView {
     pub reduced_motion: bool,
     pub context: String,
     pub in_tab: bool,
-    pins: HashSet<String>,
-    pin_items: HashMap<String, Item>,
-    pin_focus: gpui::FocusHandle,
-    pins_close_focus: gpui::FocusHandle,
     action_focus: RefCell<HashMap<String, gpui::FocusHandle>>,
     jump_message: Option<String>,
     focus_message: Option<String>,
     image_preview: Option<String>,
     draft_scope: Option<(String, String)>,
     draft_saved: Option<String>,
-    pin_scope: Option<(String, String)>,
-    pins_open: bool,
     unseen: usize,
     drips: effects::Drips,
     pub terminal: String,
@@ -296,18 +290,12 @@ impl ChatView {
             reduced_motion: false,
             context: String::new(),
             in_tab: false,
-            pins: HashSet::new(),
-            pin_items: HashMap::new(),
-            pin_focus: cx.focus_handle().tab_index(0).tab_stop(true),
-            pins_close_focus: cx.focus_handle().tab_index(0).tab_stop(true),
             action_focus: RefCell::new(HashMap::new()),
             jump_message: None,
             focus_message: None,
             image_preview: None,
             draft_scope: None,
             draft_saved: None,
-            pin_scope: None,
-            pins_open: false,
             unseen: 0,
             drips: effects::Drips::new(now_ms()),
             terminal,
@@ -634,11 +622,6 @@ impl ChatView {
             .filter(|i| i.kind == ItemKind::Say)
             .map(|i| (i.id.clone(), file_references(i.raw.as_deref().unwrap_or(&i.text))))
             .collect();
-        for old in &self.items {
-            if Some(&old.spawn) == spawn.as_ref() && self.pins.contains(&old.id) && !items.iter().any(|i| i.id == old.id) {
-                items.push(old.clone());
-            }
-        }
         items.sort_by_key(|i| i.ts);
         let before = self.items.len();
         // Each logged prompt acknowledges one pending send.

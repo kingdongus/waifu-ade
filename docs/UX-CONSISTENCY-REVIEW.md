@@ -36,7 +36,7 @@ The findings below describe the app before the work; this says what has been app
   Hall's legend, what the Memories and the Beacon count), or gone where they said nothing needed
   (that settings are kept, where the Library's text comes from, the Quest Board's reminder).
 - **Step 7, a waifu's actions:** applied. One order in every view, each view showing what applies
-  there: Chat, Terminal, Locate; Key Items, Memories, Pinned; Rest, Ubermode; a window's own
+  there: Chat, Terminal, Locate; Key Items, Memories; Rest, Ubermode; a window's own
   controls; and Dismiss last and apart. What ends or removes something stands apart from its
   neighbours (Delete on a Key Item, Reject or Delete on a memory, Dismiss in a waifu's menu). The
   permission prompt keeps "Always allow" second, by the owner's choice.
@@ -283,7 +283,7 @@ instructions is taken from content; explanations belong where they are needed.
 
 - **A companion's actions differ by surface.** The Hub menu offers Open chat, Open in a tab,
   Ubermode, Remove (`main.rs:1637-1664`). The party card offers Memories, Rest, Dismiss
-  (`party_cards.rs:238-301`). The chat header offers Rest, Key items, Memories, Pinned, Uber,
+  (`party_cards.rs:238-301`). The chat header offers Rest, Key items, Memories, Uber,
   Jump to, Detach, Minimize, Close (`chat.rs:1655-1687`, `chat/presentation.rs:298-336`). The
   inbox offers Open originating terminal, Open chat, Locate on island (`menus.rs:795-797`). One
   ordered action list, trimmed per surface, would make each of these predictable.

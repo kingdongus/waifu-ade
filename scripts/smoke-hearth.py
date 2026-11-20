@@ -436,9 +436,6 @@ CASES["tab-keys-word"] = dict(count=1, args=["--terminal","tH0","--tab","chat","
 CASES["chat-queue"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=6, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter"], window="chat:tH0", stdout_expect=["queued=1"])
 # A queued message can be sent at once ("Send now"), for a turn that will not end by itself.
 CASES["chat-queue-send-now"] = dict(CASES["chat-queue"], seconds=7, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 5.2 click queue-send-0"], stdout_expect=["queued=0"])
-CASES["chat-overhaul-pin"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--click-at","244,688"],chat_pins=1)
-CASES["chat-overhaul-unpin"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","244,688"],chat_pins=0)
-CASES["chat-overhaul-pins-panel"] = dict(CASES["chat-overhaul-pin"],args=CASES["chat-overhaul-pin"]["args"]+["--click-later","230,165"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")
 # Words with an effect move: a reply that has some keeps the chat drawing while it is in view.
 # A chat's window folded: its bar is as wide as the open chat, with the buttons where the open chat has them.
@@ -1777,10 +1774,6 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             if spec.get("chat_copy"):
                 assert "copied:" in result.stdout, (name, "visible text selection no longer copies", result.stdout)
                 assert "history-selection-complete=true" in result.stdout, (name, "copy lost unmounted history", result.stdout)
-        if "chat_pins" in spec:
-            import sqlite3
-            with sqlite3.connect(home / "chat-pins.sqlite3") as db:
-                assert db.execute("SELECT COUNT(*) FROM pins").fetchone()[0] == spec["chat_pins"], (name,"bookmark count")
         if "saved_chat_draft" in spec:
             import sqlite3
             with sqlite3.connect(home / "chat-pins.sqlite3") as db:

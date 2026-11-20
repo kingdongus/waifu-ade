@@ -149,7 +149,7 @@ impl InventoryView {
                 self.edit(saved, window, cx);
             } else {
                 let body = item.raw.unwrap_or(item.text);
-                let title: String = body.lines().find(|l| !l.trim().is_empty()).unwrap_or("Pinned message").chars().take(100).collect();
+                let title: String = body.lines().find(|l| !l.trim().is_empty()).unwrap_or("Chat message").chars().take(100).collect();
                 self.edit(
                     KeyItem {
                         id: format!("pin-{}", crate::chat::now_ms()),

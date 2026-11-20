@@ -300,11 +300,6 @@ impl ChatView {
             cx.notify();
             return true;
         }
-        if self.pins_open {
-            self.pins_open = false;
-            cx.notify();
-            return true;
-        }
         if !self.slash_options(cx).is_empty() {
             self.slash_dismissed = Some(self.draft(cx));
             cx.notify();

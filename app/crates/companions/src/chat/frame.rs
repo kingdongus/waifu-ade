@@ -55,7 +55,6 @@ impl Render for ChatView {
 impl ChatView {
     pub(super) fn render_inner(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.sync_local_draft(window, cx);
-        self.sync_pins(cx);
         let (character, spawn, agent, alive) = self.term_info(cx);
         let outside = hex(0x11111f); // a shade under the box fill
         // Hit testing only needs visible text. Selection order comes from the complete cached layout.
@@ -387,26 +386,12 @@ impl ChatView {
                             .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Memories))),
                     )
                     .child(
-                        presentation::control("chat-pinned", format!("Pinned {}", self.pins.len())).track_focus(&self.pin_focus).on_click(
-                            cx.listener(|v, _, window, cx| {
-                                v.pins_open = !v.pins_open;
-                                if v.pins_open {
-                                    window.focus(&v.pins_close_focus, cx);
-                                } else {
-                                    window.focus(&v.pin_focus, cx);
-                                }
-                                cx.notify();
-                            }),
-                        ),
-                    )
-                    .child(
                         crate::ui::icon_only(presentation::control("chat-rest", ""), crate::ui::ActionIcon::Rest, "Rest at the inn")
                             .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Rest))),
                     )
                     .child(div().flex_1())
                     .children(agent.as_deref().and_then(crate::ui::harness_badge)),
             )
-            .children(self.pins_panel(cx))
             .child(
                 crate::vitals::meters(&self.repo, vitals, self.size.0 <= 720., "chat-vitals")
                     .flex_row()

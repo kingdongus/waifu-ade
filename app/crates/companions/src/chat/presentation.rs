@@ -1,6 +1,6 @@
 //! Native controls for the supplied Hearth chat design; no preview transport or sample data.
 use super::*;
-use gpui::{Div, Role, Stateful};
+use gpui::{Div, Stateful};
 
 /// A control of the chat: the flat button.
 pub(super) fn control(id: impl Into<SharedString>, label: impl Into<SharedString>) -> Stateful<Div> {
@@ -22,7 +22,7 @@ impl ChatView {
         self.draft_scope = scope.clone();
         self.draft_saved = None;
         if let Some((actor, session)) = scope {
-            match companion_state::chat_pins::draft(&companion_state::waifu_home(), &actor, &session) {
+            match companion_state::chat_drafts::draft(&companion_state::waifu_home(), &actor, &session) {
                 Ok(Some(payload)) => match serde_json::from_str::<companion_state::workspace_view::SavedSession>(&payload) {
                     Ok(saved) => {
                         // An explicit workspace restore or freshly typed draft wins over older storage.
@@ -49,7 +49,7 @@ impl ChatView {
         if self.draft_saved.as_ref() == Some(&payload) {
             return true;
         }
-        match companion_state::chat_pins::save_draft(&companion_state::waifu_home(), actor, session, &payload) {
+        match companion_state::chat_drafts::save_draft(&companion_state::waifu_home(), actor, session, &payload) {
             Ok(()) => {
                 self.draft_saved = Some(payload);
                 true
@@ -111,52 +111,10 @@ impl ChatView {
         })
         .detach();
     }
-    pub(super) fn sync_pins(&mut self, cx: &mut Context<Self>) {
-        let (actor, spawn, ..) = self.term_info(cx);
-        let scope = actor.zip(spawn).map(|(a, s)| (a, format!("{}:{s}", self.terminal)));
-        if self.pin_scope == scope {
-            return;
-        }
-        self.pins.clear();
-        self.pin_items.clear();
-        if let Some((actor, session)) = &scope {
-            match companion_state::chat_pins::read(&companion_state::waifu_home(), actor, session) {
-                Ok(pins) => {
-                    self.pins = pins;
-                    match companion_state::chat_pins::snapshots(&companion_state::waifu_home(), actor, session) {
-                        Ok(items) => self.pin_items = items.into_iter().map(|i| (i.id.clone(), i)).collect(),
-                        Err(e) => self.error = Some(format!("Could not load bookmark snapshots: {e}")),
-                    }
-                }
-                Err(e) => self.error = Some(format!("Could not load bookmarks: {e}")),
-            }
-        }
-        self.pin_scope = scope;
-    }
-    fn toggle_pin(&mut self, id: &str, cx: &mut Context<Self>) {
-        let Some((actor, session)) = &self.pin_scope else { return };
-        let pinned = !self.pins.contains(id);
-        let Some(item) = self.items.iter().find(|i| i.id == id).cloned().or_else(|| self.pin_items.get(id).cloned()) else {
-            return;
-        };
-        match companion_state::chat_pins::save(&companion_state::waifu_home(), actor, session, &item, pinned) {
-            Ok(()) => {
-                if pinned {
-                    self.pins.insert(id.into());
-                    self.pin_items.insert(id.into(), item);
-                } else {
-                    self.pins.remove(id);
-                    self.pin_items.remove(id);
-                }
-            }
-            Err(e) => self.error = Some(format!("Could not save bookmark: {e}")),
-        }
-        cx.notify();
-    }
     pub(super) fn message_actions(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let focus =
             self.action_focus.borrow_mut().entry(item.id.clone()).or_insert_with(|| cx.focus_handle().tab_index(0).tab_stop(true)).clone();
-        let (copy_id, pin_id, key_item) = (item.id.clone(), item.id.clone(), item.clone());
+        let (copy_id, key_item) = (item.id.clone(), item.clone());
         let icon = |id: String, label: &'static str, path: &str| {
             control(id, "")
                 .aria_label(label)
@@ -171,7 +129,6 @@ impl ChatView {
                 .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(label).build(w, cx))
                 .child(img(self.repo.join(path)).size(px(20.)))
         };
-        let pinned = self.pins.contains(&item.id);
         div()
             .h(px(36.))
             .flex_none()
@@ -180,17 +137,8 @@ impl ChatView {
             .gap(px(crate::tokens::space::S))
             .child(
                 icon(format!("copy-{}", item.id), "Copy", "app/assets/chat/assets/icons/copy_40.png")
+                    .track_focus(&focus)
                     .on_click(cx.listener(move |v, _, _, cx| v.copy(&copy_id, cx))),
-            )
-            .child(
-                icon(
-                    format!("pin-{}", item.id),
-                    if pinned { "Unpin message" } else { "Pin message" },
-                    "app/assets/chat/assets/icons/pin_40.png",
-                )
-                .track_focus(&focus)
-                .when(pinned, |d| d.bg(hex(0x554660)))
-                .on_click(cx.listener(move |v, _, _, cx| v.toggle_pin(&pin_id, cx))),
             )
             .child(
                 icon(format!("key-item-{}", item.id), "Save to project Key Items", "app/assets/ui/key_items/assets/ui/key_items.png")
@@ -296,70 +244,5 @@ impl ChatView {
             .child(identity)
             .child(actions)
             .into_any_element()
-    }
-    pub(super) fn pins_panel(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
-        if !self.pins_open {
-            return None;
-        }
-        let mut entries: Vec<_> = self.pin_items.values().cloned().collect();
-        entries.sort_by_key(|i| i.ts);
-        Some(
-            div()
-                .id("chat-pins")
-                .role(Role::Dialog)
-                .tab_group()
-                .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
-                    if ev.keystroke.key == "escape" {
-                        v.pins_open = false;
-                        w.focus(&v.pin_focus, cx);
-                        cx.stop_propagation();
-                        cx.notify();
-                    }
-                }))
-                .aria_label("Pinned messages")
-                .flex_none()
-                .max_h(px(210.))
-                .overflow_y_scroll()
-                .bg(hex(0x221e30))
-                .p(px(10.))
-                .border_1()
-                .border_color(hex(0x88798d))
-                .flex()
-                .flex_col()
-                .gap(px(crate::tokens::space::S))
-                .child(control("chat-pins-close", "Close pinned messages").track_focus(&self.pins_close_focus).on_click(cx.listener(
-                    |v, _, w, cx| {
-                        v.pins_open = false;
-                        w.focus(&v.pin_focus, cx);
-                        cx.notify();
-                    },
-                )))
-                .when(entries.is_empty(), |d| d.child("No pinned messages in the loaded history."))
-                .children(entries.into_iter().map(|item| {
-                    let id = item.id.clone();
-                    crate::controls::flat_block(
-                        format!("pinned-{}", id),
-                        item.text.chars().take(100).collect::<String>().replace('\n', " "),
-                        crate::controls::Tone::Plain,
-                    )
-                    .tab_index(0)
-                    .on_click(cx.listener(move |v, _, w, cx| {
-                        if !v.items.iter().any(|i| i.id == id)
-                            && let Some(item) = v.pin_items.get(&id).cloned()
-                        {
-                            v.items.push(item);
-                            v.items.sort_by_key(|i| i.ts);
-                            v.rows = None;
-                        }
-                        v.jump_message = Some(id.clone());
-                        v.focus_message = Some(id.clone());
-                        v.stick = false;
-                        v.pins_open = false;
-                        w.focus(&v.pin_focus, cx);
-                        cx.notify();
-                    }))
-                }))
-                .into_any_element(),
-        )
     }
 }
