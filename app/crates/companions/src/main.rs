@@ -268,6 +268,8 @@ pub(crate) struct Main {
     /// Their outcomes, by the same keys (and `dismiss` for the party's shared notice).
     pub notices: HashMap<String, String>,
     pub party_collapsed: HashSet<String>,
+    /// The project the Party shows, chosen in its rail; empty for all.
+    pub(crate) party_project: String,
     pub bestiary: bestiary::BestiaryState,
     pub bestiary_progress: bestiary::ProgressCache,
     pub waifudex: waifudex::Collection,
@@ -588,6 +590,7 @@ impl Main {
             busy: HashSet::new(),
             notices: HashMap::new(),
             party_collapsed: HashSet::new(),
+            party_project: String::new(),
             bestiary: Default::default(),
             bestiary_progress: Default::default(),
             waifudex: Default::default(),

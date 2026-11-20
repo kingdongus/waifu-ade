@@ -1,5 +1,5 @@
 //! The Party panel: waifus by project and worktree, a message to several at once, adding one and dismissing one.
-use super::{PanelKind, button, small, text_box};
+use super::{button, small, text_box};
 use crate::ui::hex;
 use crate::{Content, DIM, GOLD, Main, WorktreeMode, helpers};
 use companion_chat::colors;
@@ -26,16 +26,53 @@ pub fn broadcast_receivers(members: &[Member], everyone: bool) -> Vec<Member> {
 impl Main {
     pub(super) fn party_panel(&mut self, list_w: f64, cx: &mut Context<Self>) -> AnyElement {
         let members = self.hub_members.clone();
-        let mut root = div().id("party-hud").w_full().min_w_0().flex().flex_col().gap(px(crate::tokens::space::S)).child(
-            button("party-memories".into(), "Memories".into())
-                .flex()
-                .gap(px(crate::tokens::space::S))
-                .child(crate::memories::icon(&self.repo, 20))
-                .on_click(cx.listener(|v, _, _, cx| v.toggle_panel(PanelKind::Memories, cx))),
-        );
+        // Memories are in the toolbar, and each card opens its waifu's: the Party has no button of its own for them.
+        let mut root = div().id("party-hud").w_full().min_w_0().flex().flex_col().gap(px(crate::tokens::space::S));
         if members.is_empty() {
             return root.child(small("No waifus".into(), DIM)).into_any_element();
         }
+        // The projects, as the Quest Board and the Dispatch Hall have them: a rail on the left, each with how many
+        // waifus it has; the cards of the chosen one (or of all) on the right. A narrow window has no room for both.
+        let mut projects: Vec<String> = vec![];
+        for m in &members {
+            if !projects.contains(&m.project) {
+                projects.push(m.project.clone());
+            }
+        }
+        if !self.party_project.is_empty() && !projects.contains(&self.party_project) {
+            self.party_project.clear();
+        }
+        let rail_w = 220.;
+        let with_rail = list_w >= 640.;
+        let rail = with_rail.then(|| {
+            let mut rail = div()
+                .id("party-rail")
+                .w(px(rail_w as f32))
+                .flex_none()
+                .flex()
+                .flex_col()
+                .gap(px(crate::tokens::space::S))
+                .child(div().text_color(hex(crate::GOLD)).child("Projects"));
+            for project in std::iter::once(String::new()).chain(projects.iter().cloned()) {
+                let n = members.iter().filter(|m| project.is_empty() || m.project == project).count();
+                let name = if project.is_empty() { "All projects".to_string() } else { basename(&project).to_string() };
+                let chosen = self.party_project == project;
+                let p = project.clone();
+                rail = rail.child(
+                    button(format!("party-filter-{project}"), format!("{name} · {n}"))
+                        .w_full()
+                        .when(chosen, |d| d.border_2().border_color(hex(crate::GOLD)))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.party_project = p.clone();
+                            cx.notify();
+                        })),
+                );
+            }
+            rail
+        });
+        let list_w = if with_rail { list_w - rail_w - f64::from(crate::tokens::space::L) } else { list_w };
+        let members: Vec<Member> =
+            members.into_iter().filter(|m| !with_rail || self.party_project.is_empty() || m.project == self.party_project).collect();
         if let Some(n) = self.notices.get("dismiss") {
             root = root.child(small(n.clone(), 0xeee5d3));
         }
@@ -113,7 +150,18 @@ impl Main {
             }
             root = root.child(block);
         }
-        root.into_any_element()
+        match rail {
+            Some(rail) => div()
+                .w_full()
+                .min_w_0()
+                .flex()
+                .items_start()
+                .gap(px(crate::tokens::space::L))
+                .child(rail)
+                .child(root.flex_1())
+                .into_any_element(),
+            None => root.into_any_element(),
+        }
     }
 
     pub(super) fn group_toggle(&self, key: &str, name: String, summary: &str, shut: bool, cx: &mut Context<Self>) -> Stateful<Div> {
