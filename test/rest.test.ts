@@ -128,6 +128,39 @@ test("busy, changed identity, stale preview and unreviewed switch never stop a c
     assert.equal(calls.length, 0);
   }));
 
+test("rest recognizes an interrupted Claude child even if its stop hook was missed", () =>
+  fixture(({ root, h, terminals }) => {
+    const rec = readSpawn("t1")!;
+    const file = join(root, rec.sessionId + ".jsonl");
+    const dir = join(root, rec.sessionId!, "subagents");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(root, "state/quests/t1.json"), JSON.stringify({ spawn: rec.spawn, file }));
+    const hooks = join(root, "state/subagents/t1.json");
+    const child = { id: "child", state: "running", name: "Agent" };
+    writeFileSync(hooks, JSON.stringify({ spawn: rec.spawn, children: [child] }));
+    const ready = () => restPreview("t1", rec.spawn, h).ready;
+    assert.equal(ready(), false);
+    const last = {
+      type: "user",
+      message: { role: "user", content: [{ type: "text", text: "[Request interrupted by user]" }] },
+      isSidechain: true,
+      timestamp: new Date(rec.ts + 1000).toISOString(),
+      agentId: child.id,
+      sessionId: rec.sessionId,
+    };
+    const log = join(dir, "agent-child.jsonl");
+    writeFileSync(log, JSON.stringify(last) + "\n");
+    assert.equal(ready(), true);
+    terminals.t1.records = { child: { state: "working" } };
+    assert.equal(ready(), false);
+    terminals.t1.records = {};
+    writeFileSync(log, JSON.stringify(last) + '\n{"type":"assistant"}\n');
+    assert.equal(ready(), false);
+    writeFileSync(log, JSON.stringify(last) + "\n");
+    writeFileSync(hooks, JSON.stringify({ spawn: rec.spawn, children: [{ ...child, startedAt: rec.ts + 2000 }] }));
+    assert.equal(ready(), false);
+  }));
+
 test("switch harness uses only the reviewed handoff and keeps old chat", () =>
   fixture(({ h, calls }: any) => {
     const p = restPreview("t1", "original", h);

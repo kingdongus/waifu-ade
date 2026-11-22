@@ -1,5 +1,6 @@
 //! The window as drawn: the tab bar, the Hub or a tab, the floating windows, toasts and popups over them.
 use super::{Content, Main, SELFTEST, panels, skip, tabs, ui};
+use crate::chat::ChatPlacement;
 use companion_hub::world::Member;
 use gpui::prelude::*;
 use gpui::{AnyElement, Bounds, Context, DispatchPhase, MouseMoveEvent, MouseUpEvent, Pixels, Window, div};
@@ -159,7 +160,7 @@ impl Render for Main {
                 );
                 let uber = self.settings.uber.contains(&live.key());
                 view.update(cx, |v, cx| {
-                    v.set_presentation(uber, self.settings.reduced_motion, false, context, cx);
+                    v.set_presentation(uber, self.settings.reduced_motion, ChatPlacement::Floating, context, cx);
                     // Every chat that can be seen moves, whichever window is in front: a waifu at work shows it.
                     v.set_watched(watched && hub_visible && !w.folded, cx);
                     v.set_minimized(w.folded, active && hub_visible, cx);
@@ -180,7 +181,7 @@ impl Render for Main {
                 );
                 let uber = self.settings.uber.contains(&live.key());
                 view.update(cx, |v, cx| {
-                    v.set_presentation(uber, self.settings.reduced_motion, true, context, cx);
+                    v.set_presentation(uber, self.settings.reduced_motion, ChatPlacement::Tab, context, cx);
                     v.set_watched(watched && i == self.active_tab && !terminal, cx);
                     v.set_minimized(false, false, cx);
                 });
@@ -198,7 +199,7 @@ impl Render for Main {
             );
             let uber = self.settings.uber.contains(&live.key());
             view.update(cx, |v, cx| {
-                v.set_presentation(uber, self.settings.reduced_motion, true, context, cx);
+                v.set_presentation(uber, self.settings.reduced_motion, ChatPlacement::Tab, context, cx);
                 v.set_watched(watched, cx);
                 v.set_minimized(false, false, cx);
             });
@@ -213,7 +214,7 @@ impl Render for Main {
             );
             let uber = self.settings.uber.contains(&live.key());
             view.update(cx, |v, cx| {
-                v.set_presentation(uber, self.settings.reduced_motion, true, context, cx);
+                v.set_presentation(uber, self.settings.reduced_motion, ChatPlacement::SpawnedBesideParent, context, cx);
                 v.set_watched(watched, cx);
                 v.set_minimized(false, false, cx);
             });

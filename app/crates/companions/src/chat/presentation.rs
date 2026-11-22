@@ -61,12 +61,19 @@ impl ChatView {
             }
         }
     }
-    pub(crate) fn set_presentation(&mut self, uber: bool, reduced: bool, in_tab: bool, context: String, cx: &mut Context<Self>) {
-        if self.uber != uber || self.reduced_motion != reduced || self.context != context || self.in_tab != in_tab {
+    pub(crate) fn set_presentation(
+        &mut self,
+        uber: bool,
+        reduced: bool,
+        placement: ChatPlacement,
+        context: String,
+        cx: &mut Context<Self>,
+    ) {
+        if self.uber != uber || self.reduced_motion != reduced || self.context != context || self.placement != placement {
             self.uber = uber;
             self.reduced_motion = reduced;
             self.context = context;
-            self.in_tab = in_tab;
+            self.placement = placement;
             cx.notify();
         }
     }
@@ -114,37 +121,22 @@ impl ChatView {
     pub(super) fn message_actions(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let focus =
             self.action_focus.borrow_mut().entry(item.id.clone()).or_insert_with(|| cx.focus_handle().tab_index(0).tab_stop(true)).clone();
-        let (copy_id, key_item) = (item.id.clone(), item.clone());
-        let icon = |id: String, label: &'static str, path: &str| {
-            control(id, "")
-                .aria_label(label)
-                .size(px(32.))
-                .min_h(px(32.))
-                .p(px(6.))
-                .flex()
-                .items_center()
-                .justify_center()
-                .border_0()
-                .bg(gpui::transparent_black())
-                .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(label).build(w, cx))
-                .child(img(self.repo.join(path)).size(px(20.)))
-        };
-        div()
-            .h(px(36.))
-            .flex_none()
+        let copy_id = item.id.clone();
+        let copy = control(format!("copy-{copy_id}"), "")
+            .aria_label("Copy")
+            .size(px(32.))
+            .min_h(px(32.))
+            .p(px(6.))
             .flex()
             .items_center()
-            .gap(px(crate::tokens::space::S))
-            .child(
-                icon(format!("copy-{}", item.id), "Copy", "app/assets/chat/assets/icons/copy_40.png")
-                    .track_focus(&focus)
-                    .on_click(cx.listener(move |v, _, _, cx| v.copy(&copy_id, cx))),
-            )
-            .child(
-                icon(format!("key-item-{}", item.id), "Save to project Key Items", "app/assets/ui/key_items/assets/ui/key_items.png")
-                    .on_click(cx.listener(move |_, _, _, cx| cx.emit(ChatEvent::KeyItems(Some(Box::new(key_item.clone())))))),
-            )
-            .into_any_element()
+            .justify_center()
+            .border_0()
+            .bg(gpui::transparent_black())
+            .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Copy").build(w, cx))
+            .child(img(self.repo.join("app/assets/chat/assets/icons/copy_40.png")).size(px(20.)))
+            .track_focus(&focus)
+            .on_click(cx.listener(move |v, _, _, cx| v.copy(&copy_id, cx)));
+        div().h(px(36.)).flex_none().flex().items_center().child(copy).into_any_element()
     }
     pub(super) fn header(&self, cid: &str, ch: &Character, alive: bool, cx: &mut Context<Self>) -> AnyElement {
         let narrow = self.size.0 <= 720.;
@@ -163,6 +155,15 @@ impl ChatView {
             .flex()
             .gap(px(crate::tokens::space::M))
             .items_center()
+            .when(self.placement == ChatPlacement::SpawnedBesideParent, |row| {
+                let label = "Back to spawned waifus";
+                row.child(
+                    crate::controls::hint(control("lineage-back", "←").size(px(32.)).px(px(0.)).aria_label(label), label)
+                        .relative()
+                        .children(crate::probe::mark("lineage-back"))
+                        .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Close))),
+                )
+            })
             .child(self.bordered_portrait(cid, ch, self.current_face(cx), if narrow { 40. } else { 78. }, !cx.reduce_motion(), true))
             .child(
                 div()
@@ -193,7 +194,7 @@ impl ChatView {
             );
         // In a window, the buttons stand at the top right, where the folded bar has them: folding and unfolding
         // do not move them from under the pointer.
-        let pinned_top = !self.in_tab && !stack_actions;
+        let pinned_top = self.placement == ChatPlacement::Floating && !stack_actions;
         let actions = div()
             .flex()
             .flex_wrap()
@@ -217,7 +218,7 @@ impl ChatView {
             )
             .child(
                 control("chat-detach", "⧉")
-                    .aria_label(if self.in_tab { "Detach to Hub" } else { "Open in a tab" })
+                    .aria_label(if self.placement != ChatPlacement::Floating { "Detach to Hub" } else { "Open in a tab" })
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Detach))),
             )
             .child(

@@ -4,9 +4,9 @@ import { readQuests, type Quest } from "./quests.ts";
 import { claudeVitals, codexVitalReport, codexVitalsFromReport, type Vitals } from "./vitals.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { section } from "./jsonl.ts";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { home, paths } from "./paths.ts";
-import { listSpawns, readItems } from "./store.ts";
+import { listSpawns, readItems, type SpawnRecord } from "./store.ts";
 import { fileStamp, ObserverCache } from "./observer-cache.ts";
 import { questionState, type QuestionState } from "./codex-questions.ts";
 export interface ChildState {
@@ -14,6 +14,45 @@ export interface ChildState {
   name: string;
   state: "running" | "done" | "interrupted" | "unknown";
 }
+/** A killed Claude agent can leave a start hook without a stop hook. Its own transcript
+ * ends with Claude's interruption record; a resumed agent has newer entries instead. */
+export function claudeChildren(spawn: SpawnRecord, children: (ChildState & { startedAt?: number })[]): ChildState[] {
+  if (!children.some((c) => c.state === "running")) return children;
+  let file: string;
+  try {
+    const source = JSON.parse(readFileSync(paths.quests(spawn.terminal), "utf8"));
+    if (source.spawn !== spawn.spawn || !spawn.sessionId || basename(source.file) !== spawn.sessionId + ".jsonl") return children;
+    file = source.file;
+  } catch {
+    return children;
+  }
+  return children.map((child) => {
+    if (child.state !== "running" || !/^[a-zA-Z0-9_-]+$/.test(child.id)) return child;
+    try {
+      const transcript = join(file.slice(0, -".jsonl".length), "subagents", `agent-${child.id}.jsonl`);
+      const last = JSON.parse(section(transcript, true, 16384).trimEnd().split("\n").at(-1) ?? "");
+      const content = last.message?.content;
+      if (
+        last.agentId === child.id &&
+        last.sessionId === spawn.sessionId &&
+        last.isSidechain === true &&
+        Date.parse(last.timestamp) >= (child.startedAt ?? spawn.ts) &&
+        last.type === "user" &&
+        last.message?.role === "user" &&
+        Array.isArray(content) &&
+        content.length === 1 &&
+        content[0]?.type === "text" &&
+        content[0].text === "[Request interrupted by user]"
+      ) {
+        return { ...child, state: "interrupted" };
+      }
+    } catch {
+      // A missing, partial or unreadable transcript cannot establish that the agent stopped.
+    }
+    return child;
+  });
+}
+
 export function codexSession(text: string) {
   try {
     const e = JSON.parse(text.split("\n", 1)[0]);
@@ -211,7 +250,7 @@ export function subagentSnapshot() {
         const data = JSON.parse(readFileSync(paths.subagents(spawn.terminal), "utf8"));
         if (data.spawn === spawn.spawn) {
           available = true;
-          children = data.children;
+          children = claudeChildren(spawn, data.children);
         }
       } catch {}
     }

@@ -459,7 +459,12 @@ export function recordSubagent(terminal: string, spawn: string, id: string, name
     const found = children.find((c) => c.id === id);
     // Internal Claude side tasks can stop without a corresponding start.
     if (!running && !found) return;
-    const next = { id, name: name.slice(0, 60) || found?.name || "Subagent", state: running ? "running" : "done" };
+    const next = {
+      id,
+      ...(running ? { startedAt: Date.now() } : {}),
+      name: name.slice(0, 60) || found?.name || "Subagent",
+      state: running ? "running" : "done",
+    };
     writeAtomic(path, JSON.stringify({ spawn, children: [...children.filter((c) => c.id !== id), next].slice(-20) }));
   });
 }

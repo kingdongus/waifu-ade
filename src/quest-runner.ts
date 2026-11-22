@@ -272,7 +272,7 @@ function announce(q: Quest, completed: boolean, url: string | undefined, h: Herd
     dismissNoticeKey(`quest:${q.id}`);
     postNotice(
       sessionSender(h),
-      { kind: completed ? (url ? "pr" : "done") : "needs-you", title, body: (q.reason ?? "").slice(0, 4000), url, key: `quest:${q.id}` },
+      { kind: completed ? "done" : "needs-you", title, body: (q.reason ?? "").slice(0, 4000), url, key: `quest:${q.id}` },
       Date.now(),
       false,
     );

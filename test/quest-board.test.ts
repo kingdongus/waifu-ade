@@ -241,7 +241,7 @@ test("a completion note is stored with the quest and sent to the user as a notic
   assert.equal(listNotices().length, before + 1);
   assert.deepEqual(
     [sent[0].kind, sent[0].title, sent[0].body, sent[0].url, sent[0].character, sent[0].terminal],
-    ["pr", `Quest completed: ${q.title}`, note, "https://example.com/pull/7", "mina", "t1"],
+    ["done", `Quest completed: ${q.title}`, note, "https://example.com/pull/7", "mina", "t1"],
   );
   reportQuest(q.id, a.id, "again", true, h);
   assert.equal(listNotices().length, before + 1, "a repeated report sends nothing");

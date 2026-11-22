@@ -48,6 +48,37 @@ struct Pending {
     known: HashSet<String>,
 }
 
+/// Each transcript prompt acknowledges at most one send. After an interrupt Claude can leave
+/// the previous prompt in its input, so the next paste is recorded with that exact prefix.
+fn acknowledge_prompts(pending: &mut Vec<Pending>, items: &[Item]) {
+    if pending.is_empty() {
+        return;
+    }
+    let mut previous: Option<&Item> = None;
+    for item in items.iter().filter(|item| item.kind == ItemKind::You) {
+        if item.sender.is_none() {
+            let restored = previous
+                .filter(|prev| item.agent == "claude" && prev.spawn == item.spawn && prev.sender.is_none())
+                .and_then(|prev| item.text.strip_prefix(prev.text.as_str()));
+            let eligible = |p: &Pending| !p.known.contains(&item.id) && item.ts.saturating_add(2000) >= p.ts;
+            let index = pending
+                .iter()
+                .position(|p| eligible(p) && p.text == item.text)
+                .or_else(|| pending.iter().position(|p| eligible(p) && Some(p.text.as_str()) == restored));
+            if let Some(i) = index {
+                pending.remove(i);
+                if pending.is_empty() {
+                    return;
+                }
+                for p in &mut *pending {
+                    p.known.insert(item.id.clone());
+                }
+            }
+        }
+        previous = Some(item);
+    }
+}
+
 /// A message that waits for its turn.
 struct Queued {
     text: String,
@@ -123,12 +154,19 @@ enum WantFocus {
     InputAfterTerminal,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum ChatPlacement {
+    Floating,
+    Tab,
+    SpawnedBesideParent,
+}
+
 pub struct ChatView {
     pub key_titles: Vec<String>,
     pub uber: bool,
     pub reduced_motion: bool,
     pub context: String,
-    pub in_tab: bool,
+    placement: ChatPlacement,
     action_focus: RefCell<HashMap<String, gpui::FocusHandle>>,
     jump_message: Option<String>,
     focus_message: Option<String>,
@@ -289,7 +327,7 @@ impl ChatView {
             uber: false,
             reduced_motion: false,
             context: String::new(),
-            in_tab: false,
+            placement: ChatPlacement::Floating,
             action_focus: RefCell::new(HashMap::new()),
             jump_message: None,
             focus_message: None,
@@ -624,22 +662,7 @@ impl ChatView {
             .collect();
         items.sort_by_key(|i| i.ts);
         let before = self.items.len();
-        // Each logged prompt acknowledges one pending send.
-        let mut pool: Vec<&Item> = items.iter().filter(|m| m.kind == ItemKind::You && m.sender.is_none()).collect();
-        let mut taken_ids = vec![];
-        self.pending.retain(|p| {
-            let found = pool.iter().position(|m| !p.known.contains(&m.id) && m.ts + 2000 >= p.ts && m.text == p.text);
-            match found {
-                Some(i) => {
-                    taken_ids.push(pool.remove(i).id.clone());
-                    false
-                }
-                None => true,
-            }
-        });
-        for p in &mut self.pending {
-            p.known.extend(taken_ids.iter().cloned());
-        }
+        acknowledge_prompts(&mut self.pending, &items);
         let newest = items.iter().rev().find(|m| m.kind == ItemKind::Say).map(|m| m.id.clone());
         if std::env::var("COMPANION_TRACE").is_ok() {
             eprintln!(
@@ -895,6 +918,23 @@ impl ChatView {}
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_corrected_send_is_acknowledged_when_claude_restores_the_interrupted_prompt() {
+        let prompt = |id: &str, text: &str| -> Item {
+            serde_json::from_value(serde_json::json!({
+                "v": 2, "kind": "you", "id": id, "text": text, "agent": "claude", "ts": 1000
+            }))
+            .unwrap()
+        };
+        let mut pending = vec![Pending { text: "move on".into(), attachments: vec![], ts: 1000, known: HashSet::from(["first".into()]) }];
+        let mut items = vec![prompt("first", "push one"), prompt("other", "please move on")];
+        acknowledge_prompts(&mut pending, &items);
+        assert_eq!(pending.len(), 1);
+        items[1] = prompt("corrected", "push onemove on");
+        acknowledge_prompts(&mut pending, &items);
+        assert!(pending.is_empty());
+    }
 
     /// The bug: the list was put back on its last line while within 48 px of it, so the first
     /// 48 px of a scroll up did nothing and the list then jumped.

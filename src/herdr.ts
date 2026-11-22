@@ -59,6 +59,7 @@ export interface HcTerminal {
   state: string;
   cwd?: string;
   foreground?: { pid?: number };
+  records?: Record<string, { state?: string }>;
   name?: string | null;
   status?: { state: string; app?: string } | null;
 }

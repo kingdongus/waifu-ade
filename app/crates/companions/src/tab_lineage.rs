@@ -18,9 +18,8 @@ const LINES_W: f64 = GAP + 2. * REACH;
 const TOP: f64 = 16.;
 const ROW: f64 = 76.;
 const ROW_GAP: f64 = 10.;
-/// The strip above a chosen waifu's chat, and the height the line to her chat runs at (about her portrait's).
-const STRIP: f64 = 52.;
-const CHAT_Y: f64 = 104.;
+/// The height where the line meets the chosen waifu's header.
+const CHAT_Y: f64 = 52.;
 
 /// Where the lines run: from her chat to a trunk, and from it to each row; or straight to the chosen one's chat.
 /// `scrolled`: how far the rows are scrolled down. Her line meets the trunk at the last row, or at the fourth when
@@ -91,8 +90,6 @@ impl Main {
         let reduced = self.settings.reduced_motion;
         let scrolled = -f64::from(self.lineage_scroll.offset().y);
         links.update(cx, |v, _| v.set(segments(children.len(), open.is_some(), scrolled), plate, reduced));
-        let name = self.roster.characters.get(&parent.character).map_or(parent.character.clone(), |c| c.name.clone());
-        let n = children.len();
         // Over both chats' outer margins, so that the lines reach their frames.
         let lines =
             div().id("lineage-links").w(px(LINES_W as f32)).ml(px(-REACH as f32)).mr(px(-REACH as f32)).h_full().flex_none().child(links);
@@ -105,17 +102,6 @@ impl Main {
                 .min_h_0()
                 .flex()
                 .flex_col()
-                .child(
-                    div().h(px(STRIP as f32)).flex_none().flex().items_center().px(px(8.)).child(
-                        crate::panels::button("lineage-back".into(), format!("← Spawned by {name} · {n}"))
-                            .relative()
-                            .children(crate::probe::mark("lineage-back"))
-                            .on_click(cx.listener(|this, _, _, cx| {
-                                this.child_chat = None;
-                                cx.notify();
-                            })),
-                    ),
-                )
                 .child(div().flex_1().min_h_0().child(view.cached(gpui::StyleRefinement::default().size_full())))
                 .into_any_element(),
             None => {

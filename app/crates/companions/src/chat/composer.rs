@@ -13,6 +13,14 @@ use serde_json::{Value, json};
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 
+fn background_work(terminal: &hc_client::Terminal) -> bool {
+    let Some(status) = &terminal.status else { return false };
+    status.state == "working"
+        && !terminal.records.values().any(|r| r.state == "blocked")
+        && (status.msg.contains("still running")
+            || (status.app == "claude-code" && terminal.records.values().any(|r| r.app == "claude-code" && r.state == "working")))
+}
+
 impl ChatView {
     pub(super) fn draft(&self, cx: &App) -> String {
         self.input.read(cx).value().to_string()
@@ -22,20 +30,15 @@ impl ChatView {
         self.input.update(cx, |s, cx| s.set_value(value.to_string(), window, cx));
     }
 
-    /// Her state as far as sending her a message goes. Claude Code says "working" for as long as a shell she
-    /// started in the background runs ("1 shell still running"), after her turn has ended; a message is taken then
-    /// like any other, and what her turn did is in the status file her turn's end wrote.
+    /// Claude's terminal can keep reporting work after its foreground Stop hook fires.
     fn rest_word(&self, cx: &App) -> Option<String> {
-        let background = self
-            .core
-            .read(cx)
-            .terminal(&self.terminal)
-            .and_then(|t| t.status.as_ref())
-            .is_some_and(|s| s.state == "working" && s.msg.contains("still running"));
-        match self.file_status {
-            Some(f @ (companion_state::Face::Done | companion_state::Face::Idle)) if background => Some(f.as_str().to_owned()),
-            _ => self.status_word(cx),
+        if let Some(terminal) = self.core.read(cx).terminal(&self.terminal)
+            && background_work(terminal)
+            && let Some(face @ (companion_state::Face::Done | companion_state::Face::Idle)) = self.file_status
+        {
+            return Some(face.as_str().to_owned());
         }
+        self.status_word(cx)
     }
 
     /// Whether a message can go to her now: her session is at rest and nothing of ours is under way
@@ -73,7 +76,7 @@ impl ChatView {
     /// Sends the first queued message once she is at rest. A failed send keeps the message, first in line.
     pub(super) fn advance_queue(&mut self, cx: &mut Context<Self>) {
         // Her turn for what was last sent has begun.
-        if self.status_word(cx).as_deref() == Some("working") {
+        if self.rest_word(cx).as_deref() == Some("working") {
             if let Some((_, started)) = self.last_sent.as_mut() {
                 *started = true;
             }
@@ -769,5 +772,27 @@ impl ChatView {
                 ),
         )
         .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn claude_can_report_work_for_a_background_agent_after_the_main_turn_ends() {
+        let mut terminal: hc_client::Terminal = serde_json::from_value(json!({
+            "address": "t1", "state": "live", "status": {"app": "claude-code", "state": "working"},
+            "records": {"child": {"app": "claude-code", "state": "working"}}
+        }))
+        .unwrap();
+        assert!(background_work(&terminal));
+        terminal.status.as_mut().unwrap().state = "blocked".into();
+        assert!(!background_work(&terminal));
+        terminal.status.as_mut().unwrap().state = "working".into();
+        terminal.records.get_mut("child").unwrap().state = "blocked".into();
+        assert!(!background_work(&terminal));
+        terminal.records.clear();
+        assert!(!background_work(&terminal));
     }
 }

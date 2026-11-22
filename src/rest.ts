@@ -10,7 +10,7 @@ import { LABEL, REPO, paths, stateDir, tapCommand } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
 import { companionStatus, ensureStateDirs, readItems, readSpawn, writeSpawn, writeStatus, updateItems, type SpawnRecord } from "./store.ts";
 import { attempt, editBoard, readBoard, unfinished } from "./quest-board.ts";
-import { subagentSnapshot, codexSession } from "./subagents.ts";
+import { claudeChildren, subagentSnapshot, codexSession, type ChildState } from "./subagents.ts";
 
 const validSession = (s: unknown): s is string => typeof s === "string" && /^[a-zA-Z0-9][a-zA-Z0-9_-]{7,159}$/.test(s);
 export function sessionFor(rec: SpawnRecord): string | undefined {
@@ -54,7 +54,12 @@ function source(terminal: string, expected: string, h: Herdr) {
   let childWorking = false;
   try {
     const c = JSON.parse(readFileSync(paths.subagents(terminal), "utf8"));
-    childWorking = c.spawn === expected && c.children.some((x: any) => x.state === "running");
+    if (c.spawn === expected) {
+      const children: ChildState[] = rec.agent === "claude" ? claudeChildren(rec, c.children) : c.children;
+      childWorking = children.some(
+        (child) => child.state === "running" || ["blocked", "working"].includes(live.records?.[child.id]?.state ?? ""),
+      );
+    }
   } catch {}
   const ready = live.state === "finished" || (!childWorking && ["idle", "done", "error"].includes(status ?? ""));
   return { live, rec, ready, status, childWorking };

@@ -248,6 +248,7 @@ CASES["card-fx-scroll"] = dict(CASES["party-cards-gallery"],count=12,uber=12,fx=
 # Her tab shows the waifus she spawned beside her chat, joined by the lineage lines; a row opens that waifu's chat there.
 CASES["lineage-tab-rows"] = dict(count=4, children=3, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat"], stdout_expect=['beside_child=None'])
 CASES["lineage-tab-child"] = dict(CASES["lineage-tab-rows"], args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.2 click lineage-row-tH2"], stdout_expect=['beside_child=Some("tH0>tH2")'])
+CASES["lineage-tab-back"] = dict(CASES["lineage-tab-child"], seconds=6, args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.2 click lineage-row-tH2; 4.3 click lineage-back"], stdout_expect=['beside_child=None'])
 # In her own tab, her memories open beside her chat, and the Hub stays where it is.
 CASES["memories-tab-beside"] = dict(count=1, memories=True, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.1 click chat-memories"], stdout_expect=['active=1 pinned=0 beside_hall=None beside_board=None beside_chat=Some("tH0:memories")'])
 # The Key Items take the memories' place beside her chat.
@@ -519,7 +520,7 @@ CASES["worktree-inline-reset"] = rename(f"; 4.5 press x y z; 5.1 click 100,100; 
 
 
 CASES["ui-dispatch-request"] = dict(seconds=8,count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter"],menu_expect='selected=Some("request:tH0:hearth-smoke:ui-request")')
-# The Hall is a review queue: what the user acts on (here two quest results) is in it, plain reports are in the Log.
+# The Hall is a review queue: failed quests and pull request reviews appear here; completed quests appear in the Log.
 CASES["ui-dispatch-rows"] = dict(seconds=8,count=3,notices=True,args=["--panel","needs-you","--steps","4.2 click signal-soleil"],menu_expect='selected=Some("notice:n2")',stdout_expect=["rows=2"])
 # Reports show their age, and the Log is cleared in one click: only the queue's notices are left in the inbox.
 CASES["ui-dispatch-log"] = dict(seconds=8,count=3,notices=True,args=["--panel","needs-you","--steps","3.1 click menu-section-log"],menu_expect="section=log",stdout_expect=["rows=2"])
@@ -1092,8 +1093,8 @@ def run(name, spec, output, binary=None):
             db.execute("CREATE TABLE notices (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, updated INTEGER NOT NULL, terminal TEXT NOT NULL, spawn TEXT NOT NULL, character TEXT NOT NULL, agent TEXT NOT NULL, project TEXT NOT NULL, worktree TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, url TEXT NOT NULL, key TEXT NOT NULL, state TEXT NOT NULL)")
             now = round(time.time()*1000)
             # Two quest results (one from the live session of tH0) and two plain reports.
-            for n,(who,minutes,title,kind,key,terminal,spawn) in enumerate([("mina",0,"Quest completed: Repair search pagination","done","quest:a","tH0","hearth-smoke"),("miso",12,"Tests pass on the import branch","done","","gone1","old"),
-                    ("soleil",200,"Quest completed: Tidy the settings page, with a long title that has to be cut","done","quest:b","gone2","old"),("vera",3000,"Release notes drafted","info","","gone3","old")]):
+            for n,(who,minutes,title,kind,key,terminal,spawn) in enumerate([("mina",0,"Quest failed: Repair search pagination","needs-you","quest:a","tH0","hearth-smoke"),("miso",12,"Quest completed: Verify the import branch","done","quest:c","gone1","old"),
+                    ("soleil",200,"Review the settings page pull request, with a long title that has to be cut","pr","pr-42","gone2","old"),("vera",3000,"Release notes drafted","info","","gone3","old")]):
                 db.execute("INSERT INTO notices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(f"n{n}",now-minutes*60000,now-minutes*60000,terminal,spawn,who,"claude",str(root / "project-0"),str(root / f"trees/quest-{n}"),kind,title,"What changed and how it was verified.","",key,"unread"))
             db.commit(); db.close()
         if spec.get("pending_input"):
