@@ -394,6 +394,7 @@ CASES["key-artifacts-new"] = dict(CASES["key-artifacts-150"],args=["--panel","ke
 CASES["key-items-small"] = dict(count=3, inventory=True, args=["--panel", "key-items", "--focus-project", "/hearth-smoke/project-0", "--window", "600x620"], window="panel:key-items")
 CASES["key-items-footer"] = dict(count=3, inventory=True, args=["--panel", "key-items", "--scroll-at", "600,550,-900"], window="panel:key-items")
 CASES["key-items-global"] = dict(count=3, inventory=True, inventory_global=True, args=["--panel", "key-items"], window="panel:key-items")
+CASES["key-items-file-editor"] = dict(count=3, inventory=True, args=["--panel","key-items","--steps","2.6 click key-add-file"], window="panel:key-items", stdout_expect=["editing=true"])
 CASES["key-items-edit"] = dict(count=3, inventory=True, args=["--panel", "key-items", "--click-at", "94,360"], window="panel:key-items")
 CASES["key-items-broadcast"] = dict(count=3, inventory=True, inventory_broadcast="success", args=["--panel", "key-items", "--steps", "2.6 click key-edit; 3.4 click key-save; 4.4 click key-broadcast"], seconds=6.5, window="panel:key-items")
 CASES["key-items-broadcast-partial"] = dict(count=3, inventory=True, inventory_global=True, inventory_broadcast="partial", args=["--panel", "key-items", "--steps", "2.6 click key-edit; 3.4 click key-save; 4.4 click key-broadcast"], seconds=6.5, window="panel:key-items")
@@ -424,6 +425,7 @@ CASES["combat-choreography-recoil"] = dict(CASES["enemy-roster-desert"], seconds
 CASES["combat-choreography-absorb"] = dict(CASES["enemy-v2-landmark-dreamscape"], seconds=16, record_world=True, counter="block")
 CASES["combat-choreography-crowded"] = dict(CASES["combat-worm-crowded"], seconds=16)
 CASES["chat-overhaul-wide"] = dict(count=1, chat_history=6, args=["--terminal","tH0","--tab","chat","--window","960x900"])
+CASES["chat-file-drop"] = dict(count=1, args=["--terminal","tH0","--type","Review","--steps",f"3.2 drop 460,370 {REPO}/README.md|{REPO}/app/assets/portraits/mina/idle.png|{REPO}/AGENTS.md"], stdout_expect=[f'draft="Review\\n{REPO}/README.md\\n{REPO}/AGENTS.md"'])
 CASES["chat-overhaul-narrow"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","460x900"])
 CASES["chat-overhaul-minimum"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","320x800"])
 CASES["chat-overhaul-uber"] = dict(CASES["chat-overhaul-wide"],uber=1)
@@ -432,6 +434,8 @@ CASES["chat-overhaul-floating"] = dict(CASES["chat-overhaul-wide"],args=["--term
 # A prompt was sent and no reply has come: the row under it says so, with its words in a wave and an emitter round the portrait.
 # A broadcast that went out is shown on its way: a letter from the Signal Bell to each receiver.
 CASES["broadcast-letters"] = dict(count=3, accept_send=True, seconds=3.9, args=["--panel","broadcast","--steps","2.0 click broadcast-text; 2.5 press h i; 3.0 click broadcast-send"], window="panel:broadcast", stdout_expect=["mail_active=3"])
+for draft in ("/mod", "/model"):
+    CASES[f"chat-submit-{draft[1:]}"] = dict(count=1,idle=True,expected=0,accept_send=True,expected_sends=["/model"],seconds=6,args=["--terminal","tH0","--type",draft,"--steps","3.6 press enter"],window="chat:tH0",chat_expect="term_open=true")
 CASES["chat-thinking"] = dict(count=1, idle=True, expected=0, accept_send=True, args=["--terminal","tH0","--type","What is in this folder?","--send"], window="chat:tH0", stdout_expect=["moving=true"])
 # Control-Tab goes to the next tab (here round to the Hub). Option-Left belongs to the text field: the chat's tab stays in front.
 CASES["tab-keys-switch"] = dict(count=1, args=["--terminal","tH0","--tab","chat","--press","ctrl-tab"], stdout_expect=["active=0"])
@@ -981,6 +985,8 @@ def serve(listener, spec, errors):
                         shell = dict(address="tShell",cwd=str(expected),created_ms=42,state="live",cols=80,rows=24,labels={})
                         frame(0,{"jsonrpc":"2.0","id":msg["id"],"result":shell})
                     elif spec.get("accept_send") and msg["method"] == "terminal.send":
+                        if "expected_sends" in spec:
+                            spec.setdefault("sent_texts", []).append(msg["params"]["text"])
                         # The prompt is taken and nothing answers: the chat waits for a reply.
                         frame(0,{"jsonrpc":"2.0","id":msg["id"],"result":{}})
                     elif spec.get("plain_terminal") and msg["method"] == "terminal.attach":
@@ -1608,6 +1614,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 # Only a click on an answer writes one, and only the answer clicked.
                 assert answers == ({"ui-request": spec["answer_expect"]} if spec.get("answer_expect") else {}), (name, answers)
         assert result.returncode == 0, (name, result.stderr)
+        if name == "chat-file-drop":
+            assert len(list((home / "attachments/companion").glob("*.png"))) == 1, "Mixed drop must also attach its image"
         if spec.get("sprite_drag"):
             assert "companion-grabbed=true" in result.stdout, (name, "registered sprite must be draggable", result.stdout)
             assert "hub_dragging=false" in result.stdout, (name, "sprite stuck to pointer", result.stdout)
@@ -1814,6 +1822,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             # Motes painted: all but those just starting or ending their climb.
             painted = int(re.search(r"sky_swirl=(\d+)", result.stdout)[1]); low, high = spec["swirl"]
             assert low <= painted <= high, (name, painted)
+        if "expected_sends" in spec:
+            assert spec.get("sent_texts", []) == spec["expected_sends"], (name, spec.get("sent_texts"))
         for text in spec.get("stdout_expect", []):
             assert text in result.stdout, (name, text, result.stdout[-3000:])
         # A step that could not find what it names says so; the case must not pass for another reason.

@@ -482,7 +482,6 @@ impl ChatView {
         true
     }
 
-    /// Enter: the slash completion when one is offered and not yet taken, else send.
     pub(super) fn composing(&self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         self.input.update(cx, |input, cx| gpui::EntityInputHandler::marked_text_range(input, window, cx).is_some())
     }
@@ -495,10 +494,8 @@ impl ChatView {
         if !slash.is_empty() && self.draft(cx) != slash[self.slash_index.min(slash.len() - 1)].command {
             let cmd = slash[self.slash_index.min(slash.len() - 1)].command.clone();
             self.set_draft(&cmd, window, cx);
-        } else {
-            self.send(window, cx);
         }
-        cx.notify();
+        self.send(window, cx);
     }
 
     /// ↑/↓ (and ⌥↑/⌥↓): the slash list, else the message history when the draft allows it.
@@ -716,6 +713,9 @@ impl ChatView {
                 .bg(hex(colors::FILL))
                 .text_color(hex(colors::TEXT))
                 .text_size(px(crate::tokens::text::READING))
+                // The field emits PressEnter and propagates Enter. Consume the submit keystroke
+                // here so text input cannot insert a newline before the subscriber reads the draft.
+                .on_action(|_: &gpui_component::input::Enter, _, cx| cx.stop_propagation())
                 .on_action(cx.listener(|v, _: &crate::ChatHistoryUp, window, cx| v.on_arrow(-1, false, window, cx)))
                 .on_action(cx.listener(|v, _: &crate::ChatHistoryDown, window, cx| v.on_arrow(1, false, window, cx)))
                 .on_action(cx.listener(|v, _: &crate::ChatRecallUp, window, cx| v.on_arrow(-1, true, window, cx)))
@@ -735,7 +735,7 @@ impl ChatView {
                 .flex_wrap()
                 .gap(px(crate::tokens::space::S))
                 .items_center()
-                .child(presentation::control("chat-attach", "Attach").on_click(cx.listener(|v, _, _, cx| v.pick_images(cx))))
+                .child(presentation::control("chat-attach", "Attach").on_click(cx.listener(|v, _, w, cx| v.pick_files(w, cx))))
                 .child(
                     crate::ui::icon_only(
                         presentation::control("term-toggle", ""),

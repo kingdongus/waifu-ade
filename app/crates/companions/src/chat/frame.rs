@@ -32,6 +32,7 @@ impl Render for ChatView {
         self.settle_focus(window, cx);
         let el = self.render_inner(window, cx).into_any_element();
         let el = div()
+            .on_drop(cx.listener(|v, paths: &gpui::ExternalPaths, w, cx| v.attach_files(paths.paths(), w, cx)))
             .size_full()
             .relative()
             .overflow_hidden()

@@ -78,46 +78,69 @@ impl ChatView {
         }
     }
 
-    pub(super) fn pick_images(&mut self, cx: &mut Context<Self>) {
+    pub(super) fn pick_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let rx = cx.prompt_for_paths(gpui::PathPromptOptions {
             files: true,
             directories: false,
             multiple: true,
-            prompt: Some("Attach images".into()),
+            prompt: Some("Attach files".into()),
         });
-        cx.spawn(async move |this, cx| {
+        let scope = self.draft_scope.clone();
+        cx.spawn_in(window, async move |this, cx| {
             if let Ok(Ok(Some(paths))) = rx.await {
-                let _ = this.update(cx, |v, cx| {
-                    for path in paths {
-                        if v.attachments.len() >= 4 {
-                            v.error = Some("Up to four images per message.".into());
-                            break;
-                        }
-                        let result = (|| -> Result<ImageAttachment, String> {
-                            let image = image::open(&path).map_err(|e| e.to_string())?;
-                            let dir = companion_state::waifu_home().join("attachments/companion");
-                            std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-                            let name = format!("{}.png", uuid_v4());
-                            let target = dir.join(&name);
-                            image.save_with_format(&target, image::ImageFormat::Png).map_err(|e| e.to_string())?;
-                            Ok(ImageAttachment {
-                                path: target.to_string_lossy().into(),
-                                preview: format!("attachments/companion/{name}"),
-                                width: Some(image.width()),
-                                height: Some(image.height()),
-                            })
-                        })();
-                        match result {
-                            Ok(a) => v.attachments.push(a),
-                            Err(e) => v.error = Some(format!("Could not attach image: {e}")),
-                        }
+                let _ = this.update_in(cx, |v, window, cx| {
+                    if v.draft_scope == scope {
+                        v.attach_files(&paths, window, cx);
                     }
-                    cx.notify();
                 });
             }
         })
         .detach();
     }
+
+    pub(super) fn attach_files(&mut self, paths: &[PathBuf], window: &mut Window, cx: &mut Context<Self>) {
+        let original = self.draft(cx);
+        let mut draft = original.clone();
+        for path in paths {
+            if !path.is_file() {
+                self.error = Some(format!("Could not attach {}. Choose a file.", path.display()));
+                continue;
+            }
+            if !image::ImageFormat::from_path(path).is_ok_and(|format| format.reading_enabled()) {
+                crate::file_selection::append_reference(&mut draft, path);
+                continue;
+            }
+            if self.attachments.len() >= 4 {
+                self.error = Some("Up to four images per message.".into());
+                continue;
+            }
+            let result = (|| -> Result<ImageAttachment, String> {
+                let image = image::open(path).map_err(|e| e.to_string())?;
+                let dir = companion_state::waifu_home().join("attachments/companion");
+                std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+                let name = format!("{}.png", uuid_v4());
+                let target = dir.join(&name);
+                image.save_with_format(&target, image::ImageFormat::Png).map_err(|e| e.to_string())?;
+                Ok(ImageAttachment {
+                    path: target.to_string_lossy().into(),
+                    preview: format!("attachments/companion/{name}"),
+                    width: Some(image.width()),
+                    height: Some(image.height()),
+                })
+            })();
+            match result {
+                Ok(a) => self.attachments.push(a),
+                Err(e) => self.error = Some(format!("Could not attach image: {e}")),
+            }
+        }
+        if draft != original {
+            self.set_draft(&draft, window, cx);
+        }
+        self.flush_draft(cx);
+        self.focus_input(window, cx);
+        cx.notify();
+    }
+
     pub(super) fn message_actions(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let focus =
             self.action_focus.borrow_mut().entry(item.id.clone()).or_insert_with(|| cx.focus_handle().tab_index(0).tab_stop(true)).clone();

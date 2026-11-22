@@ -700,6 +700,17 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                                 // Said, not skipped in silence: the check's expectation then fails with the reason above it.
                                 Err(why) => println!("step: click failed: {why}"),
                             },
+                            crate::probe::Step::DropFiles(target, files) => match crate::probe::target(target) {
+                                Ok(position) => {
+                                    let paths = gpui::ExternalPaths(files.iter().cloned().collect());
+                                    for event in
+                                        [gpui::FileDropEvent::Entered { position, paths }, gpui::FileDropEvent::Submit { position }]
+                                    {
+                                        events_now.push(gpui::PlatformInput::FileDrop(event));
+                                    }
+                                }
+                                Err(why) => println!("step: drop failed: {why}"),
+                            },
                             crate::probe::Step::Press(keys) => {
                                 let os = cx.platform_info().os;
                                 for k in keys.split_whitespace() {

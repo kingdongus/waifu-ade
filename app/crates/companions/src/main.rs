@@ -27,6 +27,7 @@ mod chat;
 mod chrome;
 mod controls;
 mod core;
+mod file_selection;
 mod floating;
 mod hall;
 mod helpers;

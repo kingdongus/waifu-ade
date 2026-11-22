@@ -520,18 +520,20 @@ impl MachineView {
                 Some(spark(rates, rate_top, TOKENS, 120., 30.)),
             ))
             .child(Self::tile(
-                "Cost · last 5 minutes",
+                "Estimated cost · last 5 minutes",
                 burn.map_or_else(|| "—".into(), |b| format!("{} / min", dollars(b))),
                 {
                     let spent = if costs.is_empty() {
-                        "No session reports a price".to_string()
+                        "No priced usage available".to_string()
                     } else {
                         format!("{} since these sessions began", dollars(costs.iter().sum()))
                     };
                     let best = (records.cost_at > 0).then(|| record(format!("{} / min", dollars(records.cost_per_min)), records.cost_at));
                     match best {
-                        Some(best) => format!("{spent}\n{best}\nAs Claude Code and OpenCode price it; Codex gives no price."),
-                        None => format!("{spent}\nAs Claude Code and OpenCode price it; Codex gives no price."),
+                        Some(best) => {
+                            format!("{spent}\n{best}\nCodex uses standard short-context API rates. Unpriced usage is excluded.")
+                        }
+                        None => format!("{spent}\nCodex uses standard short-context API rates. Unpriced usage is excluded."),
                     }
                 },
                 Some(spark(self.all.cost_rates(), self.all.cost_rates().iter().map(|p| p.1).fold(0.01, f32::max), COST, 120., 30.)),

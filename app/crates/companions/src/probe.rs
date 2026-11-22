@@ -69,6 +69,7 @@ pub(crate) enum Step {
     RightClick(String),
     /// Press the keys, in order (`"x y z"`, `"escape"`).
     Press(String),
+    DropFiles(String, Vec<std::path::PathBuf>),
 }
 
 /// `--steps "3.1 click worktree-members-*project-0; 3.9 click battle-rename-*project-0; 4.4 press x y z"`:
@@ -84,6 +85,10 @@ pub(crate) fn parse_steps(text: &str) -> Result<Vec<(f32, Step)>, String> {
             match rest {
                 Some(("click", what)) if !what.is_empty() => Step::Click(what.into()),
                 Some(("rightclick", what)) if !what.is_empty() => Step::RightClick(what.into()),
+                Some(("drop", what)) => {
+                    let (target, files) = what.split_once(' ').ok_or_else(|| format!("step {part:?}: expected a target and file paths"))?;
+                    Step::DropFiles(target.into(), files.split('|').map(Into::into).collect())
+                }
                 Some(("press", what)) if !what.is_empty() => Step::Press(what.into()),
                 _ => return Err(format!("step {part:?}: expected `click TARGET` or `press KEYS`")),
             },

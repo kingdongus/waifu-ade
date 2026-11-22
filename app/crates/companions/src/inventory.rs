@@ -55,6 +55,32 @@ pub struct InventoryView {
 }
 
 impl InventoryView {
+    fn choose_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(id) = self.editing.as_ref().map(|draft| draft.id.clone()) else { return };
+        let rx = cx.prompt_for_paths(gpui::PathPromptOptions {
+            files: true,
+            directories: false,
+            multiple: true,
+            prompt: Some("Add files".into()),
+        });
+        cx.spawn_in(window, async move |this, cx| {
+            if let Ok(Ok(Some(paths))) = rx.await {
+                let _ = this.update_in(cx, |v, window, cx| {
+                    if !v.editing.as_ref().is_some_and(|draft| draft.id == id && draft.kind == "file") {
+                        return;
+                    }
+                    let mut body = v.body.read(cx).value().to_string();
+                    for path in paths {
+                        crate::file_selection::append_reference(&mut body, &path);
+                    }
+                    v.body.update(cx, |s, cx| s.set_value(body, window, cx));
+                    cx.notify();
+                });
+            }
+        })
+        .detach();
+    }
+
     pub fn new(home: PathBuf, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let query = cx.new(|cx| gpui_component::input::InputState::new(window, cx).placeholder("Search Key Items…"));
         let picker_query = cx.new(|cx| gpui_component::input::InputState::new(window, cx).placeholder("Search artwork…"));
@@ -319,7 +345,13 @@ impl Render for InventoryView {
                                 .on_click(cx.listener(|v, _, w, cx| v.start_picker(w, cx))),
                         ),
                 )
-                .child(if draft.kind == "file" { "File reference · path and notes (contents are not copied)" } else { "Content" })
+                .child(if draft.kind == "file" {
+                    div().flex().items_center().justify_between().child("File references · paths and notes").child(
+                        button("key-choose-files".into(), "Add files…".into()).on_click(cx.listener(|v, _, w, cx| v.choose_files(w, cx))),
+                    )
+                } else {
+                    div().child("Content")
+                })
                 .child(text_box(&self.body, false))
                 .child(div().text_color(hex(GOLD)).child("Applies to"))
                 .child(

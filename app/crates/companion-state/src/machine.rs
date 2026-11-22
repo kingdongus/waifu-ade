@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::fs;
-use std::io::{self, Read, Seek, SeekFrom};
+use std::io::{self, BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 
 /// The columns [`parse_ps`] reads, as arguments to `ps`.
@@ -299,7 +299,7 @@ impl Tokens {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Spend {
     pub tokens: Option<Tokens>,
-    /// US dollars, where the harness prices its use.
+    /// Reported US dollars, or a standard API token-price estimate for known Codex models.
     pub cost: Option<f64>,
     pub model: Option<String>,
     /// The record the counts come from (a transcript's path): when it changes, the counts began again.
@@ -313,15 +313,102 @@ pub fn codex_tokens(text: &str) -> Option<Tokens> {
             continue;
         }
         let Ok(v) = serde_json::from_str::<Value>(line) else { continue };
-        let total = &v["payload"]["info"]["total_token_usage"];
-        let n = |key: &str| total[key].as_u64();
-        let (Some(input), Some(output)) = (n("input_tokens"), n("output_tokens")) else { continue };
-        // Codex counts cached input inside its input.
-        let cached = n("cached_input_tokens").unwrap_or(0).min(input);
-        let write = n("cache_write_input_tokens").unwrap_or(0).min(input - cached);
-        return Some(Tokens { input: input - cached - write, cached, cache_write: write, output });
+        if let Some(tokens) = codex_usage(&v["payload"]["info"]["total_token_usage"]) {
+            return Some(tokens);
+        }
     }
     None
+}
+
+fn codex_usage(total: &Value) -> Option<Tokens> {
+    let input = total["input_tokens"].as_u64()?;
+    let output = total["output_tokens"].as_u64()?;
+    let cached = total["cached_input_tokens"].as_u64().unwrap_or(0).min(input);
+    let write = total["cache_write_input_tokens"].as_u64().unwrap_or(0).min(input - cached);
+    Some(Tokens { input: input - cached - write, cached, cache_write: write, output })
+}
+
+/// USD per million tokens at Standard short-context API rates, with default cache retention.
+/// https://developers.openai.com/api/docs/pricing (2026-11-22). Unknown models stay unpriced.
+fn codex_cost(model: &str, tokens: Tokens) -> Option<f64> {
+    let (input, cached, write, output) = match model {
+        "gpt-6.2-astra" => (8., 0.40, 10., 40.),
+        "gpt-6.2-sol" | "gpt-6.1-sol" => (2., 0.10, 2.50, 10.),
+        "gpt-6-sol" => (2., 0.20, 2.50, 10.),
+        "gpt-6-astra" => (10., 1., 12.50, 50.),
+        "gpt-6.1-terra" => (1., 0.05, 1.25, 5.),
+        "gpt-6-luna" => (0.10, 0.01, 0.125, 0.50),
+        "gpt-5.6" | "gpt-5.6-sol" => (4., 0.40, 5., 20.),
+        "gpt-5.6-terra" => (2., 0.20, 2.50, 12.),
+        "gpt-5.5" => (5., 0.50, 5., 30.),
+        "gpt-5.4" => (2.50, 0.25, 2.50, 15.),
+        "gpt-5.3-codex" => (1.75, 0.175, 1.75, 14.),
+        _ => return None,
+    };
+    Some(
+        (tokens.input as f64 * input + tokens.cached as f64 * cached + tokens.cache_write as f64 * write + tokens.output as f64 * output)
+            / 1e6,
+    )
+}
+
+#[derive(Default)]
+struct CodexScan {
+    offset: u64,
+    model: Option<String>,
+    tokens: Option<Tokens>,
+    cost: Option<f64>,
+}
+
+impl CodexScan {
+    fn read(&mut self, path: &Path) -> io::Result<()> {
+        let mut file = fs::File::open(path)?;
+        let len = file.metadata()?.len();
+        if len < self.offset {
+            *self = Self::default();
+        }
+        if len == self.offset {
+            return Ok(());
+        }
+        file.seek(SeekFrom::Start(self.offset))?;
+        let mut reader = BufReader::new(file);
+        let mut line = Vec::new();
+        loop {
+            line.clear();
+            let n = reader.read_until(b'\n', &mut line)?;
+            if n == 0 {
+                break;
+            }
+            if memmem::find(&line, b"\"turn_context\"").is_some() || memmem::find(&line, b"\"token_count\"").is_some() {
+                match serde_json::from_slice(&line) {
+                    Ok(v) => self.record(&v),
+                    Err(_) if !line.ends_with(b"\n") => break,
+                    Err(_) => {}
+                }
+            } else if !line.ends_with(b"\n") {
+                break;
+            }
+            self.offset += n as u64;
+        }
+        Ok(())
+    }
+
+    fn record(&mut self, v: &Value) {
+        let p = &v["payload"];
+        if v["type"] == "turn_context" {
+            self.model = p["model"].as_str().map(str::to_owned);
+        } else if v["type"] == "event_msg"
+            && p["type"] == "token_count"
+            && let Some(total) = codex_usage(&p["info"]["total_token_usage"])
+        {
+            let delta = total.minus(self.tokens.unwrap_or_default());
+            self.tokens = Some(total);
+            if delta.total() > 0
+                && let Some(cost) = self.model.as_deref().and_then(|m| codex_cost(m, delta))
+            {
+                *self.cost.get_or_insert(0.) += cost;
+            }
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -421,16 +508,6 @@ impl ClaudeScan {
     }
 }
 
-/// The end of a file, at most `max` bytes of it, as text.
-fn tail(path: &Path, max: u64) -> io::Result<String> {
-    let mut file = fs::File::open(path)?;
-    let len = file.metadata()?.len();
-    file.seek(SeekFrom::Start(len.saturating_sub(max)))?;
-    let mut bytes = vec![];
-    file.read_to_end(&mut bytes)?;
-    Ok(String::from_utf8_lossy(&bytes).into_owned())
-}
-
 /// A Codex session's rollout under Codex's folder: `sessions/YYYY/MM/DD/rollout-<time>-<session>.jsonl`.
 pub fn codex_rollout(codex: &Path, session: &str) -> Option<PathBuf> {
     if session.is_empty() {
@@ -470,6 +547,7 @@ pub struct Spending {
 
 /// Where a Codex session's rollout was found, or when it was last looked for in vain.
 struct Rollout {
+    scan: CodexScan,
     session: String,
     path: Option<PathBuf>,
     looked: std::time::Instant,
@@ -512,20 +590,27 @@ impl Spending {
                 let session = json("spawns").and_then(|v| v["sessionId"].as_str().map(str::to_string)).unwrap_or_default();
                 // Found once, a session's rollout stays where it is; a session that continues under a new id
                 // has a new one.
-                let known = self.codex.get(&key).filter(|r| r.session == session && (r.path.is_some() || r.looked.elapsed() < LOOK_AGAIN));
-                let path = match known {
-                    Some(r) => r.path.clone(),
-                    None => {
-                        let path = codex_rollout(codex, &session);
-                        self.codex.insert(key, Rollout { session, path: path.clone(), looked: std::time::Instant::now() });
-                        path
-                    }
-                };
+                let rollout = self.codex.entry(key).or_insert_with(|| Rollout {
+                    session: session.clone(),
+                    path: codex_rollout(codex, &session),
+                    looked: std::time::Instant::now(),
+                    scan: CodexScan::default(),
+                });
+                if rollout.session != session || (rollout.path.is_none() && rollout.looked.elapsed() >= LOOK_AGAIN) {
+                    rollout.path = codex_rollout(codex, &session);
+                    rollout.session = session;
+                    rollout.looked = std::time::Instant::now();
+                    rollout.scan = CodexScan::default();
+                }
+                let Some(path) = &rollout.path else { return Spend::default() };
+                if rollout.scan.read(path).is_err() {
+                    return Spend::default();
+                }
                 Spend {
-                    epoch: path.as_ref().map(|p| p.to_string_lossy().into_owned()),
-                    tokens: path.and_then(|p| tail(&p, 256 * 1024).ok()).and_then(|t| codex_tokens(&t)),
-                    cost: None,
-                    model: None,
+                    epoch: Some(path.to_string_lossy().into_owned()),
+                    tokens: rollout.scan.tokens,
+                    cost: rollout.scan.cost,
+                    model: rollout.scan.model.clone(),
                 }
             }
             _ => {
@@ -1168,6 +1253,30 @@ mod tests {
         reused.at_ms = 4000;
         reused.procs.iter_mut().find(|p| p.pid == 311).unwrap().cpu_ms = 5;
         assert_eq!(snapshot(Some(&now), &reused, &roots, 400).sessions["b"].cpu, 0.0);
+    }
+
+    #[test]
+    fn codex_prices_only_new_usage_at_the_model_used_for_that_turn() {
+        let mut scan = CodexScan::default();
+        let model = |name| serde_json::json!({"type":"turn_context","payload":{"model":name}});
+        let usage = |n| {
+            serde_json::json!({"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{
+                "input_tokens":1000 * n,"cached_input_tokens":600 * n,"cache_write_input_tokens":100 * n,"output_tokens":100 * n,
+                "reasoning_output_tokens":50 * n
+            }}}})
+        };
+        scan.record(&model("unknown"));
+        scan.record(&usage(1));
+        assert_eq!(scan.cost, None);
+        scan.record(&model("gpt-6.2-sol"));
+        scan.record(&usage(2));
+        scan.record(&usage(2));
+        scan.record(&model("gpt-6.2-astra"));
+        scan.record(&usage(3));
+        let sol = 300. * 2. + 600. * 0.1 + 100. * 2.5 + 100. * 10.;
+        let astra = 300. * 8. + 600. * 0.4 + 100. * 10. + 100. * 40.;
+        assert!((scan.cost.unwrap() - (sol + astra) / 1e6).abs() < 1e-12);
+        assert_eq!(scan.tokens.unwrap().total(), 3300);
     }
 
     #[test]
