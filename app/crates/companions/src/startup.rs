@@ -65,7 +65,7 @@ pub(crate) struct Args {
     pub(crate) drag_at: Option<[f32; 4]>,
     /// Aim pointer smoke gestures at the currently painted companion, not a stale coordinate.
     pub(crate) pointer_companion: Option<String>,
-    pub(crate) scroll_at: Option<(f32, f32, f32)>,
+    pub(crate) scroll_at: Option<(f32, f32, f32, f32)>,
     /// `--toast-demo`: the toast a finished worktree deletion shows, at 1 s.
     pub(crate) toast_demo: bool,
     /// `--reward-demo`: the first companion on the field delivers 3 coins and 2 skulls at 4 s, and wears
@@ -171,7 +171,12 @@ pub(crate) fn args() -> Args {
             "--scroll-at" => {
                 a.scroll_at = it.next().and_then(|s| {
                     let v: Vec<f32> = s.split(',').filter_map(|s| s.parse().ok()).collect();
-                    (v.len() == 3).then(|| (v[0], v[1], v[2]))
+                    // x, y, down and, if given, sideways.
+                    match v[..] {
+                        [x, y, dy] => Some((x, y, dy, 0.)),
+                        [x, y, dy, dx] => Some((x, y, dy, dx)),
+                        _ => None,
+                    }
                 })
             }
             "--press" => a.press = it.next(),

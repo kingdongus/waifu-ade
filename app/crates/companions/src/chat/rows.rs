@@ -525,9 +525,17 @@ impl ChatView {
                                 .overflow_y_scroll()
                                 .flex()
                                 .flex_col()
+                                // Each line as wide as its text, not the block's width: a longer one makes the block
+                                // scroll sideways instead of being cut.
+                                .items_start()
                                 .children(text.lines().enumerate().map(|(k, t)| {
                                     let piece = Piece { s: t.to_string(), color: hex(colors::CODE).into(), underline: false, link: None };
-                                    div().whitespace_nowrap().child(self.text_line(format!("{key}#code{k}"), vec![piece], "Menlo", _cx))
+                                    div().flex_none().whitespace_nowrap().child(self.text_line(
+                                        format!("{key}#code{k}"),
+                                        vec![piece],
+                                        "Menlo",
+                                        _cx,
+                                    ))
                                 })),
                         ),
                 )

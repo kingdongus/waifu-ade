@@ -453,6 +453,8 @@ CASES["chat-fx-still"] = dict(CASES["chat-overhaul-wide"],idle=True,expected=0,c
 CASES["chat-relayed"] = dict(CASES["chat-overhaul-wide"],chat_relayed="vera",chat_expect="sender_faces=1/1")
 CASES["chat-relayed-narrow"] = dict(CASES["chat-overhaul-minimum"],chat_relayed="vera",chat_expect="sender_faces=0/1")
 CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True)
+# A code line longer than its block scrolls sideways under the pointer.
+CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,0,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["wojak-kujo-pepe-platinum"])
 CASES["chat-history"] = dict(count=1, chat_history=1000, chat_expect="at_bottom=true", args=["--terminal", "tH0", "--tab", "chat"])

@@ -608,7 +608,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                     }
                     if !scrolled_at
                         && elapsed > 3.3
-                        && let Some((x, y, dy)) = a.scroll_at
+                        && let Some((x, y, dy, dx)) = a.scroll_at
                     {
                         scrolled_at = true;
                         scroll_camera = Some(main.read(cx).hub.read(cx).camera);
@@ -620,7 +620,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                         }));
                         events_now.push(gpui::PlatformInput::Scroll(gpui::ScrollEvent {
                             position: at,
-                            delta: gpui::ScrollDelta::Pixels(gpui::point(px(0.), px(dy))),
+                            delta: gpui::ScrollDelta::Pixels(gpui::point(px(dx), px(dy))),
                             ..Default::default()
                         }));
                     }
