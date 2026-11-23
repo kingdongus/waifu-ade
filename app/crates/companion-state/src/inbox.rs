@@ -49,10 +49,12 @@ impl Notice {
         }
         rest.strip_prefix("memory:").map(|id| Review::Memory(id.to_string()))
     }
-    /// Requests for input and pull request reviews belong in the queue. Quest completions
-    /// are reports, including older completions stored as pull requests when they carried a URL.
+    /// Whether this belongs in the review queue: something the user acts on. A blocker or a
+    /// question, a submission to decide, a pull request to review, a quest's result (a completed
+    /// quest is `done`, or `pr` from before when it carried a URL). A plain report (`info`,
+    /// `subtasks`, a `done` that is no quest's) is for the log.
     pub fn queued(&self) -> bool {
-        self.kind == "needs-you" || (self.kind == "pr" && !self.key.starts_with("quest:"))
+        matches!(self.kind.as_str(), "needs-you" | "pr") || (self.kind == "done" && self.key.starts_with("quest:"))
     }
     /// Whether the queue holds this and the user has not seen it yet (a review counts until it is
     /// decided): what the toolbar counts, so that the count falls when a notice is read.
@@ -244,8 +246,8 @@ mod tests {
             ("needs-you", "review:key-item:1", true),
             ("needs-you", "quest:1", true),
             ("pr", "", true),
-            ("pr", "quest:1", false),
-            ("done", "quest:1", false),
+            ("pr", "quest:1", true),
+            ("done", "quest:1", true),
             ("done", "", false),
             ("done", "build", false),
             ("subtasks", "", false),
