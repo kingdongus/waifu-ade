@@ -57,6 +57,7 @@ mod startup;
 mod tab_lineage;
 mod tabs;
 mod terminal;
+mod text_select;
 mod tokens;
 mod toolbar;
 mod ui;

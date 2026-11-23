@@ -57,6 +57,14 @@ pub(crate) struct ArchiveView {
     wanted: Option<String>,
     /// The session wanted had no log here (said in the status line until another is opened).
     missing: bool,
+    /// Text marked with the mouse in the log, copied when the button comes up.
+    select: crate::text_select::TextSelect,
+    /// The entries and open tool groups the selection's lines were taken from.
+    /// Held, so that a change to either is a new value (`make_mut` copies a shared one) and is seen.
+    #[allow(clippy::type_complexity)]
+    lines_for: Option<(Rc<Vec<Entry>>, Rc<HashSet<usize>>)>,
+    /// When marked text was last copied: a word says so for a moment.
+    copied_at: Option<std::time::Instant>,
 }
 
 impl ArchiveView {
@@ -105,6 +113,9 @@ impl ArchiveView {
             expanded: Rc::new(HashSet::new()),
             wanted: None,
             missing: false,
+            select: Default::default(),
+            lines_for: None,
+            copied_at: None,
         };
         // Scrolling decides whether "Jump to bottom" shows.
         let weak = cx.entity().downgrade();
@@ -217,6 +228,9 @@ impl ArchiveView {
         self.reading = true;
         self.entries = Rc::new(Vec::new());
         self.expanded = Rc::new(HashSet::new());
+        // Marked text belongs to the session it was marked in.
+        self.select = Default::default();
+        self.lines_for = None;
         self.log.reset(0);
         let task = cx.background_executor().spawn({
             let path = path.clone();
@@ -320,6 +334,9 @@ impl ArchiveView {
 
     /// Self-test: opens the n-th session listed and finds `find` in it.
     pub(crate) fn demo_pick(&mut self, pick: usize, find: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
+        if self.shown(cx).is_empty() {
+            self.all = true;
+        }
         if let Some(path) = self.shown(cx).get(pick).map(|s| s.path.clone()) {
             self.select(path, cx);
         }
@@ -330,7 +347,7 @@ impl ArchiveView {
 
     pub(crate) fn debug(&self, cx: &gpui::App) -> String {
         format!(
-            "archive: sessions={} companions={} shown={} open={:?} entries={} matches={} found={:?} at_end={} following={}",
+            "archive: sessions={} companions={} shown={} open={:?} entries={} matches={} found={:?} at_end={} following={} marked={}",
             self.sessions.len(),
             self.sessions.iter().filter(|s| s.companion.is_some()).count(),
             self.shown(cx).len(),
@@ -340,6 +357,7 @@ impl ArchiveView {
             self.found.as_ref().map(|(q, h)| (q.clone(), h.as_ref().map(HashSet::len))),
             self.at_end,
             self.log.is_following_tail(),
+            self.select.active(),
         )
     }
 
@@ -546,6 +564,55 @@ impl ArchiveView {
             .into_any_element()
     }
 
+    /// The log's selectable lines in reading order, as they are drawn: prompts, replies (their markdown
+    /// shown, not printed), and the details and output of open tool groups.
+    fn sync_lines(&mut self) {
+        if self.lines_for.as_ref().is_some_and(|(e, x)| Rc::ptr_eq(e, &self.entries) && Rc::ptr_eq(x, &self.expanded)) {
+            return;
+        }
+        self.lines_for = Some((self.entries.clone(), self.expanded.clone()));
+        let mut lines = vec![];
+        for (ix, e) in self.entries.iter().enumerate() {
+            match e {
+                Entry::Prompt { text, context: false, .. } => lines.push((format!("p{ix}"), text.clone())),
+                Entry::Prompt { .. } => {}
+                Entry::Reply { text, .. } => lines.push((format!("r{ix}"), light_markdown(text).0)),
+                Entry::Tools(calls) if self.expanded.contains(&ix) => {
+                    for (j, c) in calls.iter().enumerate() {
+                        lines.push((format!("d{ix}.{j}"), c.detail.clone()));
+                        if !c.output.trim().is_empty() {
+                            lines.push((format!("o{ix}.{j}"), c.output.trim_end().to_string()));
+                        }
+                    }
+                }
+                Entry::Tools(_) => {}
+            }
+        }
+        self.select.set_lines(lines);
+    }
+
+    /// The button came up: what was marked is copied at once, as in a chat.
+    fn end_marking(&mut self, cx: &mut Context<Self>) {
+        let Some(text) = self.select.release() else { return };
+        if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
+            println!("copied: {text:?}");
+        } else {
+            cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
+        }
+        self.copied_at = Some(std::time::Instant::now());
+        cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
+            let _ = this.update(cx, |v, cx| {
+                if v.copied_at.is_some_and(|t| t.elapsed() >= std::time::Duration::from_secs(2)) {
+                    v.copied_at = None;
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+        cx.notify();
+    }
+
     fn body(&self, cx: &mut Context<Self>) -> AnyElement {
         if self.open.is_none() {
             let text = if self.indexing { "Loading sessions…" } else { "No sessions here yet." };
@@ -577,6 +644,7 @@ impl ArchiveView {
             .and_then(|c| self.roster.characters.get(&c.character))
             .map_or(hex(GOLD), |c| parse_hex(&c.plate));
         let weak = cx.entity().downgrade();
+        let frame = self.select.frame();
         let offset = local_utc_offset_min();
         let now = epoch_ms();
         let jump = (!self.at_end && !self.log.is_following_tail()).then(|| {
@@ -619,7 +687,7 @@ impl ArchiveView {
                         .flex()
                         .gap(px(crate::tokens::space::S))
                         .child(div().flex_none().text_color(hex(DIM)).child("❯"))
-                        .child(div().flex_1().min_w_0().text_color(hex(TEXT)).child(rich(text, &query, false)))
+                        .child(div().flex_1().min_w_0().text_color(hex(TEXT)).child(marked(&frame, format!("p{ix}"), text, &query, false)))
                         .children(ts.map(|t| {
                             div()
                                 .flex_none()
@@ -637,13 +705,13 @@ impl ArchiveView {
                         .text_ellipsis()
                         .child(format!("· {}", first_line(text, 200))),
                 ),
-                Entry::Reply { text, .. } => row.child(
-                    div()
-                        .flex()
-                        .gap(px(crate::tokens::space::S))
-                        .child(div().flex_none().text_color(plate).child("●"))
-                        .child(div().flex_1().min_w_0().text_color(hex(TEXT)).child(rich(text, &query, true))),
-                ),
+                Entry::Reply { text, .. } => {
+                    row.child(
+                        div().flex().gap(px(crate::tokens::space::S)).child(div().flex_none().text_color(plate).child("●")).child(
+                            div().flex_1().min_w_0().text_color(hex(TEXT)).child(marked(&frame, format!("r{ix}"), text, &query, true)),
+                        ),
+                    )
+                }
                 Entry::Tools(calls) => {
                     let open = expanded.contains(&ix);
                     let failed = calls.iter().filter(|c| c.failed).count();
@@ -667,7 +735,7 @@ impl ArchiveView {
                             ),
                     );
                     if open {
-                        for c in calls {
+                        for (j, c) in calls.iter().enumerate() {
                             group = group.child(
                                 div()
                                     .ml(px(18.))
@@ -684,9 +752,13 @@ impl ArchiveView {
                                                     .text_color(hex(if c.failed { crate::tokens::ERROR } else { GOLD }))
                                                     .child(c.name.clone()),
                                             )
-                                            .child(
-                                                div().flex_1().min_w_0().text_color(hex(0xc9c2b2)).child(rich(&c.detail, &query, false)),
-                                            ),
+                                            .child(div().flex_1().min_w_0().text_color(hex(0xc9c2b2)).child(marked(
+                                                &frame,
+                                                format!("d{ix}.{j}"),
+                                                &c.detail,
+                                                &query,
+                                                false,
+                                            ))),
                                     )
                                     .children((!c.output.trim().is_empty()).then(|| {
                                         div()
@@ -696,7 +768,7 @@ impl ArchiveView {
                                             .bg(hex(CODE_BG))
                                             .text_size(px(crate::tokens::text::BODY))
                                             .text_color(hex(0x9f9e90))
-                                            .child(rich(c.output.trim_end(), &query, false))
+                                            .child(marked(&frame, format!("o{ix}.{j}"), c.output.trim_end(), &query, false))
                                     })),
                             );
                         }
@@ -708,12 +780,76 @@ impl ArchiveView {
         })
         .size_full()
         .pb(px(24.));
-        div().relative().flex_1().min_h_0().child(log).children(jump).into_any_element()
+        // Copied floats over the log's corner, so that nothing in it moves.
+        let copied = self.copied_at.is_some().then(|| {
+            div()
+                .absolute()
+                .bottom(px(14.))
+                .left(px(22.))
+                .px(px(10.))
+                .py(px(4.))
+                .rounded(px(12.))
+                .bg(hex(PANEL))
+                .border_1()
+                .border_color(hex(EDGE))
+                .text_size(px(crate::tokens::text::BODY))
+                .text_color(hex(TEXT))
+                .child("Copied")
+        });
+        // While marking, the pointer is followed past the log's edges too (into the header or the sidebar):
+        // the marking then reaches the nearest line's end.
+        let follow = self.select.selecting().then(|| {
+            let weak = cx.entity().downgrade();
+            gpui::canvas(
+                |_, _, _| (),
+                move |_, _, window, _| {
+                    let weak = weak.clone();
+                    window.on_mouse_event(move |ev: &gpui::MouseMoveEvent, phase, _, cx| {
+                        if phase == gpui::DispatchPhase::Capture && ev.pressed_button == Some(MouseButton::Left) {
+                            let _ = weak.update(cx, |v, cx| {
+                                if v.select.drag(ev.position) {
+                                    cx.notify();
+                                }
+                            });
+                        }
+                    });
+                },
+            )
+            .absolute()
+            .size_0()
+        });
+        div()
+            .id("archive-log")
+            .relative()
+            .flex_1()
+            .min_h_0()
+            // Marking text: a press on it starts, a drag extends, the button coming up copies.
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|v, ev: &gpui::MouseDownEvent, _, cx| {
+                    if v.select.press(ev.position) {
+                        cx.notify();
+                    }
+                }),
+            )
+            .on_mouse_move(cx.listener(|v, ev: &gpui::MouseMoveEvent, _, cx| {
+                if ev.pressed_button == Some(MouseButton::Left) && v.select.drag(ev.position) {
+                    cx.notify();
+                }
+            }))
+            .on_mouse_up(MouseButton::Left, cx.listener(|v, _: &gpui::MouseUpEvent, _, cx| v.end_marking(cx)))
+            .on_mouse_up_out(MouseButton::Left, cx.listener(|v, _: &gpui::MouseUpEvent, _, cx| v.end_marking(cx)))
+            .child(log)
+            .children(jump)
+            .children(copied)
+            .children(follow)
+            .into_any_element()
     }
 }
 
 impl Render for ArchiveView {
     fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        self.sync_lines();
         div()
             .size_full()
             .min_h_0()
@@ -781,11 +917,28 @@ fn relative(ts: u64, now: u64, offset: i64) -> String {
 
 /// Markdown's emphasis made visible (`**bold**`, `` `code` ``, `# headings` when `markdown`), and
 /// the find text highlighted wherever it is.
-fn rich(text: &str, query: &str, markdown: bool) -> StyledText {
+/// A line of the log, drawn so that it can be marked with the mouse: its key in the selection's lines.
+fn marked(frame: &crate::text_select::Frame, key: String, text: &str, query: &str, markdown: bool) -> gpui::Div {
     let (plain, bold, code) = if markdown { light_markdown(text) } else { (text.to_owned(), Vec::new(), Vec::new()) };
+    let len = plain.len();
+    // Ends on characters, never inside one: a highlight cut mid-character cannot be laid out.
+    let sel = frame.range(&key, len).map(|r| {
+        let down = |mut i: usize| {
+            while !plain.is_char_boundary(i) {
+                i -= 1;
+            }
+            i
+        };
+        down(r.start)..down(r.end)
+    });
+    frame.record(key, rich(plain, bold, code, query, sel), len)
+}
+
+fn rich(plain: String, bold: Vec<Range<usize>>, code: Vec<Range<usize>>, query: &str, sel: Option<Range<usize>>) -> StyledText {
     let found = find_ranges(&plain, query);
+    let sel: Vec<Range<usize>> = sel.into_iter().collect();
     let mut cuts: Vec<usize> =
-        [0, plain.len()].into_iter().chain(bold.iter().chain(&code).chain(&found).flat_map(|r| [r.start, r.end])).collect();
+        [0, plain.len()].into_iter().chain(bold.iter().chain(&code).chain(&found).chain(&sel).flat_map(|r| [r.start, r.end])).collect();
     cuts.sort_unstable();
     cuts.dedup();
     let within = |rs: &[Range<usize>], a: usize| rs.iter().any(|r| r.start <= a && a < r.end);
@@ -805,6 +958,9 @@ fn rich(text: &str, query: &str, markdown: bool) -> StyledText {
         if within(&found, a) {
             style.background_color = Some(Hsla::from(gpui::rgba(0xd9bd7a66)));
             style.color = Some(Hsla::from(hex(0xffffff)));
+        }
+        if within(&sel, a) {
+            style.background_color = Some(crate::text_select::shade());
         }
         if style != HighlightStyle::default() {
             runs.push((a..b, style));

@@ -462,6 +462,9 @@ CASES["chat-link-copy"] = dict(CASES["chat-overhaul-wide"],chat_link=True,second
 # Copy on a code block says Copied in its place: the chat does not move for it.
 CASES["chat-code-copy"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,seconds=5.5,args=CASES["chat-overhaul-wide"]["args"]+["--steps","4.0 click code-copy"],
     stdout_expect=['copied: "let path'])
+# Text in a saved session is marked with the mouse and copied as the button comes up, as in a chat.
+CASES["archive-select"] = dict(count=1,archive_log=True,seconds=12,args=["--archive-pick","0","--select-demo"],
+    stdout_expect=["copied: ","marked=true"])
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["wojak-kujo-pepe-platinum"])
@@ -1365,6 +1368,17 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             env = dict(os.environ)
             env.pop("HC_TERMINAL_ID", None)
             env.update(spec.get("env", {}))
+            if spec.get("archive_log"):
+                # One saved Claude session of its own, so that the Archive reads no real transcripts.
+                project = root / "claude/projects/-tmp-archive-smoke"
+                project.mkdir(parents=True, exist_ok=True)
+                stamp = "2026-11-20T10:00:00.000Z"
+                lines = [dict(type="user", sessionId="archive-smoke", cwd="/tmp/archive-smoke", timestamp=stamp,
+                              message=dict(role="user", content="Please summarise what changed in the release.")),
+                         dict(type="assistant", sessionId="archive-smoke", timestamp=stamp,
+                              message=dict(id="m1", role="assistant", content=[dict(type="text", text="The release adds keyboard navigation to the Dispatch Hall.\nIt also keeps the chat still while copying.")]))]
+                (project / "archive-smoke.jsonl").write_text("\n".join(map(json.dumps, lines)) + "\n")
+                env.update(CLAUDE_CONFIG_DIR=str(root / "claude"), CODEX_HOME=str(root / "codex"))
             env.update(HC_SOCKET=str(endpoint), WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"))
             if name == "lighting-record" or spec.get("record") or spec.get("record_world"):
                 frames = output / ("wisp-frames" if name == "lighting-record" else name+"-frames")

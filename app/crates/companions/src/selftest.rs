@@ -217,7 +217,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                             v.update(cx, |v, cx| v.demo_pick(a.archive_pick.unwrap_or(0), a.archive_find.clone(), window, cx));
                         }
                     }
-                    if a.select_demo && !selected && elapsed > 6.0 {
+                    if a.select_demo && !selected && elapsed > if a.archive_pick.is_some() { 10.0 } else { 6.0 } {
                         selected = true;
                         let spots: Vec<(f32, f32, f32, f32)> = TEXT_SPOTS.lock().map(|s| s.clone()).unwrap_or_default();
                         // The last two distinct lines drawn (the newest text), top one first.
