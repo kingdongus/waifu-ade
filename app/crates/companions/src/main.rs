@@ -36,6 +36,7 @@ mod inbox;
 mod inn;
 mod inventory;
 mod journal;
+mod keynav;
 mod lineage_links;
 mod machine;
 mod main_render;

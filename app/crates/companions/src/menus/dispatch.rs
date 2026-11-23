@@ -4,7 +4,7 @@ use crate::rpg::{Skin, Surface, color};
 use companion_hub::world::{Member, basename};
 use companion_state::inbox::{Notice, age};
 use companion_state::types::AskRecord;
-use gpui::{AnyElement, Context, SharedString, div, prelude::*, px};
+use gpui::{AnyElement, Context, SharedString, Stateful, Window, div, prelude::*, px};
 use gpui_component::{scroll::ScrollableElement, text::TextView};
 
 #[derive(Clone, PartialEq)]
@@ -165,7 +165,16 @@ impl MenuView {
         }
         let narrow = self.width < 1000.;
         // One line for each signal: who, where, and what it is about. What to do with it is in the detail.
-        let mut list = div().min_w_0().flex_1().flex().flex_col().gap(px(crate::tokens::space::S));
+        // In the wide layout the list scrolls itself, with one child per signal, so that the keyboard's row can
+        // be scrolled to.
+        let mut list = div()
+            .id("dispatch-list-scroll")
+            .min_w_0()
+            .flex_1()
+            .flex()
+            .flex_col()
+            .gap(px(crate::tokens::space::S))
+            .when(!narrow, |d| d.min_h_0().overflow_y_scroll().track_scroll(&self.scroll));
         let repo = crate::ui::repo();
         let now = crate::chat::now_ms();
         // An age moves on with nothing else changing: the list is drawn again twice a minute while it shows one.
@@ -192,20 +201,32 @@ impl MenuView {
             let (row_name, clicked) = (self.name(&s.character), s.member.clone());
             let fallback = row_name.clone();
             let mark = crate::probe::mark(&format!("signal-{}", s.character));
+            let row_id = format!("signal-{id}");
+            self.nav.row("list");
+            if chosen {
+                self.nav.home("list", &row_id);
+            }
+            let control = self.skin.control(
+                row_id.clone(),
+                format!("{row_name}: {}{}", s.title, if uber { ". Ubermode on" } else { "" }),
+                Skin::Completion(self.page.theme(), if chosen { Surface::Selected } else { Surface::Card }),
+                cx.listener(move |v, _, w, cx| {
+                    // From the keyboard, the keyboard goes on to the signal's confirming button; from a
+                    // click, to what opens beside the Hall.
+                    let keyboard = w.last_input_was_keyboard();
+                    v.selected = Some(id.clone());
+                    v.details_scroll.set_offset(Default::default());
+                    if keyboard {
+                        v.nav.want(&["detail"]);
+                    }
+                    cx.emit(Action::Highlight(clicked.clone()));
+                    cx.emit(Action::Select(clicked.clone(), !keyboard));
+                    cx.notify();
+                }),
+            );
             let row = self
-                .skin
-                .control(
-                    format!("signal-{id}"),
-                    format!("{row_name}: {}{}", s.title, if uber { ". Ubermode on" } else { "" }),
-                    Skin::Completion(self.page.theme(), if chosen { Surface::Selected } else { Surface::Card }),
-                    cx.listener(move |v, _, _, cx| {
-                        v.selected = Some(id.clone());
-                        v.details_scroll.set_offset(Default::default());
-                        cx.emit(Action::Highlight(clicked.clone()));
-                        cx.emit(Action::Select(clicked.clone(), true));
-                        cx.notify();
-                    }),
-                )
+                .nav
+                .attach("list", &row_id, control, cx)
                 .children(mark)
                 .w_full()
                 .min_w_0()
@@ -298,16 +319,16 @@ impl MenuView {
                     cx.emit(Action::DismissSeen(vec![(id.clone(), updated)]));
                 }));
                 let (click, key, a11y) = (act.clone(), act.clone(), act);
-                div()
-                    .id(SharedString::from(format!("signal-clear-{}", n.id)))
+                let clear_id = format!("signal-clear-{}", n.id);
+                let el = div()
+                    .id(SharedString::from(clear_id.clone()))
+                    .relative()
                     .size_full()
                     .flex()
                     .items_center()
                     .justify_center()
                     .text_color(color("textSecondary"))
                     .cursor_pointer()
-                    .focusable()
-                    .tab_index(0)
                     .role(gpui::Role::Button)
                     .aria_label(format!("Clear this notice: {}", n.title))
                     .focus_visible(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc226)))
@@ -326,7 +347,8 @@ impl MenuView {
                     })
                     .on_a11y_action(gpui::AccessibleAction::Click, move |_, w, cx| a11y(&(), w, cx))
                     .child("✕")
-                    .children(crate::probe::mark(&format!("signal-clear-{}", n.id)))
+                    .children(crate::probe::mark(&clear_id));
+                self.nav.attach("list", &clear_id, el, cx)
             });
             let row = row.child(div().relative().flex_none().size(px(26.)).children(clear));
             // The frame and embers a waifu in Ubermode has on its party card, around its row.
@@ -343,20 +365,9 @@ impl MenuView {
                 list = list.child(self.signal_detail(s, cx));
             }
         }
-        let mut content = div().flex().gap(px(crate::tokens::space::L)).when(!narrow, |d| d.flex_1().min_h_0()).child(if narrow {
-            list.into_any_element()
-        } else {
-            div()
-                .id("dispatch-list-scroll")
-                .flex_1()
-                .min_w_0()
-                .min_h_0()
-                .overflow_y_scroll()
-                .track_scroll(&self.scroll)
-                .vertical_scrollbar(&self.scroll)
-                .child(list)
-                .into_any_element()
-        });
+        // The scrollbar comes after the rows, so that the n-th child is the n-th signal.
+        let list = if narrow { list } else { list.vertical_scrollbar(&self.scroll) };
+        let mut content = div().flex().gap(px(crate::tokens::space::L)).when(!narrow, |d| d.flex_1().min_h_0()).child(list);
         if !narrow {
             content = content.child(
                 div()
@@ -376,6 +387,42 @@ impl MenuView {
         }
         root = root.when(!narrow, |d| d.h_full().min_h_0()).child(content);
         root.into_any_element()
+    }
+
+    /// A control of the open signal, in the current row of the arrow keys' detail column.
+    fn in_detail(&self, id: &str, el: Stateful<gpui::Div>, cx: &Context<Self>) -> Stateful<gpui::Div> {
+        self.nav.attach("detail", id, el, cx)
+    }
+
+    /// A decision made from the keyboard (an answer, an approval, a cleared report) opens the next signal,
+    /// with the keyboard on its confirming button. A click leaves the list as it is.
+    pub(super) fn after_decision(&mut self, action: &Action, w: &Window, cx: &mut Context<Self>) {
+        let decides = matches!(action, Action::Answer(_, _, word) if *word != "terminal")
+            || matches!(action, Action::Review(..) | Action::Dismiss(_));
+        if self.page != super::Page::Dispatch || !decides || !w.last_input_was_keyboard() {
+            return;
+        }
+        let rows = self.signal_rows();
+        let Some(at) = self.selected.as_ref().and_then(|id| rows.iter().position(|s| &s.id == id)) else { return };
+        // The one after it, else the one before: never one already answered and waiting to go.
+        let open = |s: &&Signal| !self.request_of(s).is_some_and(|a| self.data.answered.contains_key(&a.id));
+        let next = rows[at + 1..].iter().find(open).or_else(|| rows[..at].iter().rev().find(open)).cloned();
+        self.advanced_at = Some(std::time::Instant::now());
+        self.details_scroll.set_offset(Default::default());
+        let member = next.as_ref().and_then(|s| s.member.clone());
+        match &next {
+            Some(s) => {
+                self.selected = Some(s.id.clone());
+                self.nav.want(&["detail"]);
+            }
+            None => {
+                self.selected = None;
+                self.nav.want(&["list", "rail"]);
+            }
+        }
+        cx.emit(Action::Highlight(member.clone()));
+        cx.emit(Action::Select(member, false));
+        cx.notify();
     }
 
     /// The permission request a signal stands for, when it is one that can be answered here.
@@ -418,16 +465,20 @@ impl MenuView {
         }
         let answer = |word: &'static str| Action::Answer(member.clone(), ask.id.clone(), word);
         let mut row = div().relative().flex().flex_wrap().gap(px(crate::tokens::space::M));
+        // Allow is what Enter confirms; without it, answering in the terminal, never Deny.
+        self.nav.row("detail");
+        self.nav.home("detail", if offers.allow { "signal-allow" } else { "signal-answer-terminal" });
         if offers.allow {
-            row = row.child(self.button("signal-allow", "Allow", answer("allow"), cx));
+            row = row.child(self.in_detail("signal-allow", self.button("signal-allow", "Allow", answer("allow"), cx), cx));
         }
         if offers.always {
-            row = row.child(self.button("signal-always", "Always allow", answer("always"), cx));
+            row = row.child(self.in_detail("signal-always", self.button("signal-always", "Always allow", answer("always"), cx), cx));
         }
         if offers.deny {
-            row = row.child(self.button("signal-deny", "Deny", answer("deny"), cx));
+            row = row.child(self.in_detail("signal-deny", self.button("signal-deny", "Deny", answer("deny"), cx), cx));
         }
-        body.child(row.child(self.button("signal-answer-terminal", "Answer in terminal", answer("terminal"), cx)))
+        let terminal = self.button("signal-answer-terminal", "Answer in terminal", answer("terminal"), cx);
+        body.child(row.child(self.in_detail("signal-answer-terminal", terminal, cx)))
             .child(self.label("Allowing approves exactly what is shown above."))
     }
 
@@ -463,12 +514,28 @@ impl MenuView {
                         .relative()
                         .flex()
                         .gap(px(crate::tokens::space::M))
-                        .child(self.button("signal-approve", "Approve", Action::Review((*n).clone(), true), cx))
-                        .child(self.button("signal-reject", "Reject", Action::Review((*n).clone(), false), cx)),
+                        .child({
+                            self.nav.row("detail");
+                            self.nav.home("detail", "signal-approve");
+                            self.in_detail(
+                                "signal-approve",
+                                self.button("signal-approve", "Approve", Action::Review((*n).clone(), true), cx),
+                                cx,
+                            )
+                        })
+                        .child(self.in_detail(
+                            "signal-reject",
+                            self.button("signal-reject", "Reject", Action::Review((*n).clone(), false), cx),
+                            cx,
+                        )),
                 ),
             // What cannot be shown cannot be approved; rejecting it removes it from what waits.
             Some((n, Some(Err(why)))) => {
-                body.child(self.label(why.clone())).child(self.button("signal-reject", "Reject", Action::Review((*n).clone(), false), cx))
+                // Nothing is shown to decide on, so the keyboard waits on something harmless, never on Reject.
+                self.nav.home("detail", if s.member.is_some() { "signal-chat" } else { "signal-archive" });
+                self.nav.row("detail");
+                let reject = self.button("signal-reject", "Reject", Action::Review((*n).clone(), false), cx);
+                body.child(self.label(why.clone())).child(self.in_detail("signal-reject", reject, cx))
             }
             Some((_, None)) => body.child(self.label("Loading…")),
             None => match self.request_of(s) {
@@ -479,6 +546,8 @@ impl MenuView {
         // What can be done about a signal's source, as one row of icons: each says what it is when pointed
         // at. The request or report above keeps the room that a column of labelled buttons took.
         let mut actions = div().relative().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
+        self.nav.row("detail");
+        let nav = |id: &str, b: Stateful<gpui::Div>| self.in_detail(id, b, cx);
         if let Some(m) = &s.member {
             body = body.child(
                 div()
@@ -490,55 +559,63 @@ impl MenuView {
             );
             let go = Skin::Completion(self.page.theme(), Surface::Control);
             actions = actions
-                .child(self.icon_button("signal-chat", crate::ui::ActionIcon::Chat, "Open chat", go, Action::Chat(m.clone(), false), cx))
-                .child(self.icon_button(
-                    "signal-terminal",
-                    crate::ui::ActionIcon::Terminal,
-                    "Open terminal",
-                    go,
-                    Action::Chat(m.clone(), true),
-                    cx,
+                .child(nav(
+                    "signal-chat",
+                    self.icon_button("signal-chat", crate::ui::ActionIcon::Chat, "Open chat", go, Action::Chat(m.clone(), false), cx),
                 ))
-                .child(self.icon_button(
+                .child(nav(
+                    "signal-terminal",
+                    self.icon_button(
+                        "signal-terminal",
+                        crate::ui::ActionIcon::Terminal,
+                        "Open terminal",
+                        go,
+                        Action::Chat(m.clone(), true),
+                        cx,
+                    ),
+                ))
+                .child(nav(
                     "signal-locate",
-                    crate::ui::ActionIcon::Locate,
-                    "Locate on its island",
-                    go,
-                    Action::Locate(m.clone()),
-                    cx,
+                    self.icon_button(
+                        "signal-locate",
+                        crate::ui::ActionIcon::Locate,
+                        "Locate on its island",
+                        go,
+                        Action::Locate(m.clone()),
+                        cx,
+                    ),
                 ));
         } else if let Some(n) = &s.notice {
             body = body.child(self.label("This session has ended."));
-            actions = actions.child(self.icon_button(
+            actions = actions.child(nav(
                 "signal-archive",
-                crate::ui::ActionIcon::Search,
-                "Find saved conversation",
-                Skin::Completion(self.page.theme(), Surface::Control),
-                Action::Notice(n.clone()),
-                cx,
+                self.icon_button(
+                    "signal-archive",
+                    crate::ui::ActionIcon::Search,
+                    "Find saved conversation",
+                    Skin::Completion(self.page.theme(), Surface::Control),
+                    Action::Notice(n.clone()),
+                    cx,
+                ),
             ));
         }
         if let Some(n) = &s.notice {
             let go = Skin::Completion(self.page.theme(), Surface::Control);
             if !n.url.is_empty() {
-                actions = actions.child(self.icon_button(
+                actions = actions.child(nav(
                     "signal-link",
-                    crate::ui::ActionIcon::Link,
-                    "Open linked report",
-                    go,
-                    Action::Link(n.url.clone()),
-                    cx,
+                    self.icon_button("signal-link", crate::ui::ActionIcon::Link, "Open linked report", go, Action::Link(n.url.clone()), cx),
                 ));
             }
             // A review is cleared by deciding it.
+            // A report has nothing to decide: clearing it is what Enter confirms.
             if review.is_none() {
-                actions = actions.child(self.icon_button(
+                if self.request_of(s).is_none() {
+                    self.nav.home("detail", "signal-dismiss");
+                }
+                actions = actions.child(nav(
                     "signal-dismiss",
-                    crate::ui::ActionIcon::Clear,
-                    "Clear signal",
-                    go,
-                    Action::Dismiss(n.id.clone()),
-                    cx,
+                    self.icon_button("signal-dismiss", crate::ui::ActionIcon::Clear, "Clear signal", go, Action::Dismiss(n.id.clone()), cx),
                 ));
             }
         }
@@ -549,17 +626,19 @@ impl MenuView {
             let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
             let (dismiss, name) = (m.clone(), self.name(&m.character));
             let mark = crate::probe::mark("signal-dismiss-waifu");
+            self.nav.row("detail");
+            let control = self.skin.control(
+                "signal-dismiss-waifu",
+                format!("Dismiss {name}"),
+                if busy { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
+                cx.listener(move |v, _, w, cx| {
+                    v.focus.focus(w, cx);
+                    cx.emit(Action::DismissMember(dismiss.clone()));
+                }),
+            );
             body = body.child(
-                self.skin
-                    .control(
-                        "signal-dismiss-waifu",
-                        format!("Dismiss {name}"),
-                        if busy { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
-                        cx.listener(move |v, _, w, cx| {
-                            v.focus.focus(w, cx);
-                            cx.emit(Action::DismissMember(dismiss.clone()));
-                        }),
-                    )
+                self.nav
+                    .attach("detail", "signal-dismiss-waifu", control, cx)
                     .px(px(12.))
                     .py(px(8.))
                     .flex()

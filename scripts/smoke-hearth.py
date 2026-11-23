@@ -549,7 +549,14 @@ CASES["chat-question-written"] = dict(seconds=6,count=1,expected=0,pending_input
     args=["--terminal","tH0","--tab","chat","--steps","2.6 click ask-confirm; 3.2 press o k; 4.0 click ask-confirm"])
 CASES["chat-question-written"]["answer_expect"]={"answers":{CASES["chat-question-written"]["ask_question"]:"ok"}}
 CASES["chat-question-wraps"] = dict(CASES["chat-question-written"],answer_expect=None,args=["--terminal","tH0","--tab","chat"])
-CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","tab tab tab tab tab tab enter"],window="chat:tH0",menu_terminal=True)
+CASES["ui-dispatch-terminal"] = dict(count=3,pending_input=True,expected=2,args=["--panel","needs-you","--press","enter","--press-later","down right enter"],window="chat:tH0",menu_terminal=True)
+# The keyboard alone: the Hall opens on its first signal, Enter opens it with the keyboard on what confirms it (here
+# Clear), and Enter there clears it and opens the next one the same way.
+CASES["ui-dispatch-keys"] = dict(seconds=8,count=3,notices=True,args=["--panel","needs-you","--press","enter","--steps","4.0 press enter"],
+    menu_expect='selected=Some("notice:n2")',stdout_expect=["rows=1",'keyboard=Some("signal-dismiss")'],notices_left=3)
+# Down goes to the second signal, Enter opens it, Esc closes it and the keyboard is back on its row.
+CASES["ui-dispatch-keys-esc"] = dict(seconds=8,count=3,notices=True,args=["--panel","needs-you","--press","down enter","--steps","4.0 press escape"],
+    menu_expect="selected=None",stdout_expect=["rows=2",'keyboard=Some("signal-notice:n2")'])
 
 # Spires are native Rust scenery, with episode-driven, best-effort ceremonies.
 for biome in ("forest", "cave", "crystal_cavern", "desert", "ancient_ruins", "cyberpunk_city", "volcano", "crypt",

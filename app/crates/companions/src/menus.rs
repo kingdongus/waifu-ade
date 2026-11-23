@@ -167,6 +167,15 @@ pub struct MenuView {
     renders: usize,
     /// The Quest Board's choice of quests by impact and effort, and its order.
     estimates: companion_state::journal::Estimates,
+    /// The arrow keys' map of the page (the Dispatch Hall's).
+    nav: crate::keynav::KeyNav,
+    /// When the keyboard last moved on to the next signal by itself: an Enter that follows at once was meant
+    /// for the signal before, and is not taken.
+    advanced_at: Option<std::time::Instant>,
+    /// A control the keyboard was sent to while drawing, to be scrolled into view once it has been drawn.
+    reveal_next: Option<crate::keynav::Place>,
+    /// The signal the detail column's controls stood for when last drawn.
+    nav_signal: Option<String>,
 }
 impl gpui::EventEmitter<Action> for MenuView {}
 impl MenuView {
@@ -203,6 +212,7 @@ impl MenuView {
                     && let Some(s) = v.signal_rows().first()
                 {
                     v.selected = Some(s.id.clone());
+                    v.nav.want(&["detail"]);
                     cx.emit(Action::Highlight(s.member.clone()));
                     cx.emit(Action::Select(s.member.clone(), false));
                     cx.notify();
@@ -260,12 +270,16 @@ impl MenuView {
             focus_on_open: false,
             rail_open: false,
             estimates: Default::default(),
+            nav: Default::default(),
+            advanced_at: None,
+            reveal_next: None,
+            nav_signal: None,
             renders: 0,
         }
     }
     pub fn debug(&self) -> String {
         format!(
-            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={} rows={}",
+            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={} rows={} keyboard={:?}",
             self.page,
             self.section,
             self.query,
@@ -281,12 +295,15 @@ impl MenuView {
                 .and_then(|id| self.signals.iter().find(|s| &s.id == id))
                 .and_then(|s| self.request_of(s))
                 .is_some_and(|ask| ask.offers().allow),
-            if self.page == Page::Dispatch { self.signal_rows().len() } else { 0 }
+            if self.page == Page::Dispatch { self.signal_rows().len() } else { 0 },
+            self.nav.held()
         )
     }
     pub fn open(&mut self, cx: &mut Context<Self>) {
         self.focus_on_open = true;
         self.reset_armed = false;
+        // A page opens on its content, not on the rail a small window had swapped in.
+        self.rail_open = false;
         cx.notify();
     }
     pub fn restore_focus(&self, window: &mut Window, cx: &mut Context<Self>) {
@@ -341,7 +358,10 @@ impl MenuView {
                 id,
                 title.clone(),
                 Skin::Completion(self.page.theme(), Surface::Control),
-                cx.listener(move |_, _, _, cx| cx.emit(action.clone())),
+                cx.listener(move |v, _, w, cx| {
+                    cx.emit(action.clone());
+                    v.after_decision(&action, w, cx);
+                }),
             )
             .min_h(px(crate::controls::DEFAULT))
             .px(px(crate::controls::PAD_X))
@@ -371,6 +391,7 @@ impl MenuView {
                     // The page keeps the keyboard when the button's action takes the button away.
                     v.focus.focus(w, cx);
                     cx.emit(action.clone());
+                    v.after_decision(&action, w, cx);
                 }),
             ),
             icon,
@@ -378,6 +399,41 @@ impl MenuView {
         )
         .flex_none()
         .size(px(crate::controls::DEFAULT + 8.))
+    }
+    /// Puts a control in a row of its own in a column of the arrow keys' map, on the page that has one.
+    fn navigable(&self, tag: &'static str, id: &str, home: bool, el: Stateful<Div>, cx: &Context<Self>) -> Stateful<Div> {
+        if self.page != Page::Dispatch {
+            return el;
+        }
+        self.nav.row(tag);
+        if home {
+            self.nav.home(tag, id);
+        }
+        self.nav.attach(tag, id, el.relative(), cx)
+    }
+    /// Scrolls what holds the keyboard's control so that all of it shows, or as much of its top as fits.
+    fn reveal(&self, (tag, id): &crate::keynav::Place) {
+        let handle = match (*tag, self.width >= 1000.) {
+            ("list", true) => &self.scroll,
+            ("detail", true) => &self.details_scroll,
+            ("list" | "detail", false) => &self.scroll,
+            _ => return,
+        };
+        let Some(b) = self.nav.bounds(id) else { return };
+        let (view, mut offset, max) = (handle.bounds(), handle.offset(), handle.max_offset());
+        if b.bottom() > view.bottom() {
+            offset.y -= b.bottom() - view.bottom();
+        }
+        if b.top() < view.top() {
+            offset.y += view.top() - b.top();
+        }
+        if offset.y < -max.y {
+            offset.y = -max.y;
+        }
+        if offset.y > px(0.) {
+            offset.y = px(0.);
+        }
+        handle.set_offset(offset);
     }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {
@@ -424,29 +480,36 @@ impl MenuView {
         for (key, title) in self.choices() {
             let selected = self.section == key;
             let mark = crate::probe::mark(&format!("menu-section-{key}"));
+            let id = format!("menu-section-{key}");
             content = content.child(
-                self.skin
-                    .control(
-                        format!("menu-section-{key}"),
-                        title.clone(),
-                        Skin::Completion(self.page.theme(), if selected { Surface::Selected } else { Surface::Card }),
-                        cx.listener(move |v, _, window, cx| {
-                            v.section = key.clone();
-                            if v.page == Page::Library {
-                                v.query.clear();
-                                v.input.update(cx, |s, cx| s.set_value("", window, cx));
-                            }
-                            v.selected = None;
-                            v.rail_open = false;
-                            v.scroll.set_offset(Default::default());
-                            cx.emit(Action::Highlight(None));
-                            cx.notify();
-                        }),
-                    )
-                    .p(px(12.))
-                    .pl(px(28.))
-                    .child(div().relative().text_size(px(crate::tokens::text::EMPHASIS)).child(title))
-                    .children(mark),
+                self.navigable(
+                    "rail",
+                    &id,
+                    selected && self.project.is_empty(),
+                    self.skin
+                        .control(
+                            format!("menu-section-{key}"),
+                            title.clone(),
+                            Skin::Completion(self.page.theme(), if selected { Surface::Selected } else { Surface::Card }),
+                            cx.listener(move |v, _, window, cx| {
+                                v.section = key.clone();
+                                if v.page == Page::Library {
+                                    v.query.clear();
+                                    v.input.update(cx, |s, cx| s.set_value("", window, cx));
+                                }
+                                v.selected = None;
+                                v.rail_open = false;
+                                v.scroll.set_offset(Default::default());
+                                cx.emit(Action::Highlight(None));
+                                cx.notify();
+                            }),
+                        )
+                        .p(px(12.))
+                        .pl(px(28.))
+                        .child(div().relative().text_size(px(crate::tokens::text::EMPHASIS)).child(title))
+                        .children(mark),
+                    cx,
+                ),
             );
         }
         if matches!(self.page, Page::Board | Page::Dispatch) {
@@ -465,24 +528,31 @@ impl MenuView {
                     format!("{} · {own}", basename(&project))
                 };
                 let selected = self.project == project;
+                let id = format!("menu-project-{project}");
                 content = content.child(
-                    self.skin
-                        .control(
-                            format!("menu-project-{project}"),
-                            title.clone(),
-                            Skin::Completion(self.page.theme(), if selected { Surface::Selected } else { Surface::Card }),
-                            cx.listener(move |v, _, _, cx| {
-                                v.project = project.clone();
-                                v.rail_open = false;
-                                v.selected = None;
-                                v.scroll.set_offset(Default::default());
-                                cx.emit(Action::Highlight(None));
-                                cx.notify();
-                            }),
-                        )
-                        .p(px(12.))
-                        .pl(px(28.))
-                        .child(div().relative().line_clamp(2).text_ellipsis().child(title)),
+                    self.navigable(
+                        "rail",
+                        &id,
+                        selected && !project.is_empty(),
+                        self.skin
+                            .control(
+                                id.clone(),
+                                title.clone(),
+                                Skin::Completion(self.page.theme(), if selected { Surface::Selected } else { Surface::Card }),
+                                cx.listener(move |v, _, _, cx| {
+                                    v.project = project.clone();
+                                    v.rail_open = false;
+                                    v.selected = None;
+                                    v.scroll.set_offset(Default::default());
+                                    cx.emit(Action::Highlight(None));
+                                    cx.notify();
+                                }),
+                            )
+                            .p(px(12.))
+                            .pl(px(28.))
+                            .child(div().relative().line_clamp(2).text_ellipsis().child(title)),
+                        cx,
+                    ),
                 );
             }
         }
@@ -531,11 +601,27 @@ impl gpui::Render for MenuView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.renders += 1;
         self.skin.begin();
+        self.nav.begin(if self.page == Page::Dispatch { &["rail", "list", "detail"] } else { &[] });
+        // Drawn last time: now it can be scrolled to.
+        if let Some(to) = self.reveal_next.take() {
+            self.reveal(&to);
+        }
+        // The detail's buttons stand for another signal: where the keyboard was among them means nothing now.
+        if self.nav_signal != self.selected {
+            self.nav_signal = self.selected.clone();
+            self.nav.forget("detail");
+        }
+        // The Dispatch Hall opens with the keyboard on its first signal (or the one chosen before); a page
+        // without one, on its search.
+        let mut opening = false;
         if self.focus_on_open {
             self.focus_on_open = false;
             self.launcher = window.focused(cx);
             window.focus(&self.focus, cx);
-            if self.page != Page::Workshop {
+            if self.page == Page::Dispatch {
+                self.nav.want(&["list"]);
+                opening = true;
+            } else if self.page != Page::Workshop {
                 self.input.update(cx, |s, cx| s.focus(window, cx));
             }
         }
@@ -612,6 +698,8 @@ impl gpui::Render for MenuView {
         }
         body = body.child(right);
         if self.rail_open && !wide {
+            // Only the rail is drawn: only it takes the keyboard.
+            self.nav.begin(if self.page == Page::Dispatch { &["rail", "list", "detail"] } else { &[] });
             body = div()
                 .flex_1()
                 .min_h_0()
@@ -628,6 +716,17 @@ impl gpui::Render for MenuView {
                 ))
                 .child(div().flex_1().min_h_0().child(self.rail(cx)));
         }
+        let ended = self.nav.end(window, cx);
+        if let Some(to) = ended.moved {
+            self.reveal_next = Some(to);
+            cx.notify();
+        }
+        if opening && !ended.found {
+            self.input.update(cx, |s, cx| s.focus(window, cx));
+        } else if ended.lost {
+            // Nothing is left where the keyboard was: the page keeps it, so that Esc and the arrows still work.
+            window.focus(&self.focus, cx);
+        }
         div()
             .id("completion-menu")
             .track_focus(&self.focus)
@@ -638,8 +737,64 @@ impl gpui::Render for MenuView {
             .flex_col()
             .text_color(color("textPrimary"))
             .text_size(px(crate::tokens::text::EMPHASIS))
+            // Enter held down, or pressed again just as the next signal opened by itself, was meant for the one
+            // before: it decides nothing here.
+            .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, _, cx| {
+                let recent = v.advanced_at.is_some_and(|t| t.elapsed() < std::time::Duration::from_millis(400));
+                if v.page == Page::Dispatch && matches!(ev.keystroke.key.as_str(), "enter" | "space") && (ev.is_held || recent) {
+                    cx.stop_propagation();
+                }
+            }))
             .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
-                if ev.keystroke.key == "escape" {
+                let key = ev.keystroke.key.as_str();
+                if v.page == Page::Dispatch && !ev.keystroke.modifiers.modified() {
+                    let in_search = v.input.read(cx).focus_handle(cx).is_focused(window);
+                    if let Some(dir) = crate::keynav::Dir::of(key) {
+                        let from = v.nav.focused(window);
+                        let to = v.nav.key(dir, window, cx).or_else(|| match dir {
+                            // From the search field, Down goes into the list.
+                            crate::keynav::Dir::Down if in_search => v.nav.go("list", window, cx),
+                            // The page itself has the keyboard (a button it was on went): back to the open
+                            // signal, or the list.
+                            _ if from.is_none() && v.focus.is_focused(window) => v
+                                .nav
+                                .go(if v.selected.is_some() { "detail" } else { "list" }, window, cx)
+                                .or_else(|| v.nav.go("rail", window, cx)),
+                            _ => None,
+                        });
+                        if let Some(to) = to {
+                            v.reveal(&to);
+                            cx.notify();
+                            cx.stop_propagation();
+                            return;
+                        }
+                        // Up from the top of the list goes to the search field.
+                        if dir == crate::keynav::Dir::Up && from.is_some_and(|(tag, _)| tag == "list") {
+                            v.input.update(cx, |s, cx| s.focus(window, cx));
+                            cx.stop_propagation();
+                            return;
+                        }
+                    }
+                    if key == "/" && !in_search {
+                        v.input.update(cx, |s, cx| s.focus(window, cx));
+                        cx.stop_propagation();
+                        return;
+                    }
+                }
+                if key == "escape" {
+                    // An open signal closes first, and the keyboard goes back to its row.
+                    if v.page == Page::Dispatch
+                        && !v.rail_open
+                        && let Some(id) = v.selected.clone().filter(|id| v.signal_rows().iter().any(|s| &s.id == id))
+                    {
+                        v.selected = None;
+                        v.nav.want(&[format!("signal-{id}").as_str(), "list"]);
+                        cx.emit(Action::Highlight(None));
+                        cx.emit(Action::Select(None, false));
+                        cx.notify();
+                        cx.stop_propagation();
+                        return;
+                    }
                     if v.rail_open {
                         v.rail_open = false;
                         cx.notify();
