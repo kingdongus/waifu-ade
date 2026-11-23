@@ -184,7 +184,13 @@ impl MemoryView {
             let click = id.clone();
             let key = id.clone();
             list = list.child(
-                row(format!("memory-actor-{id}"), self.character == *id)
+                self.nav
+                    .attach(
+                        crate::keynav::FREE,
+                        &format!("memory-actor-{id}"),
+                        row(format!("memory-actor-{id}"), self.character == *id).relative(),
+                        cx,
+                    )
                     .aria_label(format!("{name}, {count}"))
                     .child(self.portrait(id, 40.))
                     .child(
@@ -200,7 +206,11 @@ impl MemoryView {
                             )
                             .child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(DIM)).child(count)),
                     )
-                    .on_click(cx.listener(move |v, _, _, cx| v.choose(&click, cx)))
+                    .on_click(cx.listener(move |v, ev: &gpui::ClickEvent, _, cx| {
+                        if !ev.is_keyboard() {
+                            v.choose(&click, cx)
+                        }
+                    }))
                     .on_key_down(cx.listener(move |v, e: &gpui::KeyDownEvent, _, cx| {
                         if matches!(e.keystroke.key.as_str(), "enter" | "space") {
                             v.choose(&key, cx);
@@ -213,11 +223,13 @@ impl MemoryView {
         let owner = self.selected.as_ref().map(|(c, _)| c.clone()).unwrap_or_else(|| self.character.clone());
         let mut content = div().flex().flex_col().min_h_0().h_full().gap(px(crate::tokens::space::M));
         if narrow && show_content && self.selected.is_none() {
-            content = content.child(button("memory-back-actors".into(), "← Back to waifus".into()).on_click(cx.listener(|v, _, _, cx| {
-                v.narrow_roster = true;
-                v.selected = None;
-                cx.notify();
-            })));
+            content = content.child(self.button("memory-back-actors".into(), "← Back to waifus".into(), cx).on_click(cx.listener(
+                |v, _, _, cx| {
+                    v.narrow_roster = true;
+                    v.selected = None;
+                    cx.notify();
+                },
+            )));
         }
         if self.selected.is_some() || !global && !owner.is_empty() {
             content = content.child(self.owner(&owner));
@@ -235,12 +247,16 @@ impl MemoryView {
                             .unwrap_or_else(|| "Some waifus could not be loaded. Search results may be incomplete.".into()),
                     ),
                 )
-                .child(button("memory-retry".into(), "Retry".into()).on_click(cx.listener(|v, _, _, cx| v.reload(cx))));
+                .child(self.button("memory-retry".into(), "Retry".into(), cx).on_click(cx.listener(|v, _, _, cx| v.reload(cx))));
         }
         if let Some((actor, id)) = self.selected.clone() {
             content = content.child(
-                button("memory-back".into(), if self.search_detail { "← Back to results".into() } else { "← Back to all memories".into() })
-                    .on_click(cx.listener(|v, _, _, cx| v.back(cx))),
+                self.button(
+                    "memory-back".into(),
+                    if self.search_detail { "← Back to results".into() } else { "← Back to all memories".into() },
+                    cx,
+                )
+                .on_click(cx.listener(|v, _, _, cx| v.back(cx))),
             );
             let m = self.entries.get(&actor).and_then(|rows| rows.iter().find(|m| m.id == id)).cloned();
             let actions = m.as_ref().map(|m| self.actions(m, cx));
@@ -292,8 +308,14 @@ impl MemoryView {
                 {
                     let target = next.and_then(|i| self.snapshot.get(i)).cloned();
                     let actor = actor.clone();
-                    nav = nav.child(
+                    // At either end of the list the button leads nowhere: not a place for the keyboard.
+                    let nav_button = if target.is_some() {
+                        self.button(format!("memory-nav-{label}"), label.into(), cx)
+                    } else {
                         button(format!("memory-nav-{label}"), label.into())
+                    };
+                    nav = nav.child(
+                        nav_button
                             .opacity(if target.is_some() { 1. } else { 0.4 })
                             .tab_index(if target.is_some() { 0 } else { -1 })
                             .aria_description(if target.is_some() {
@@ -343,20 +365,19 @@ impl MemoryView {
                     .flex()
                     .flex_wrap()
                     .gap(px(crate::tokens::space::S))
-                    .child(button("memory-new".into(), "New memory".into()).on_click(cx.listener(|v, _, w, cx| {
+                    .child(self.button("memory-new".into(), "New memory".into(), cx).on_click(cx.listener(|v, _, w, cx| {
                         let mut m = memories::draft(&v.character);
                         m.project = v.default_project.clone();
                         v.edit(m, w, cx);
                     })))
-                    .child(button("memory-refresh".into(), "Refresh".into()).on_click(cx.listener(|v, _, _, cx| v.reload(cx))));
+                    .child(self.button("memory-refresh".into(), "Refresh".into(), cx).on_click(cx.listener(|v, _, _, cx| v.reload(cx))));
                 if rows.iter().any(|m| date(m).is_some()) {
                     tools = tools.child(
-                        button("memory-sort".into(), if self.oldest { "Oldest first".into() } else { "Latest first".into() }).on_click(
-                            cx.listener(|v, _, _, cx| {
+                        self.button("memory-sort".into(), if self.oldest { "Oldest first".into() } else { "Latest first".into() }, cx)
+                            .on_click(cx.listener(|v, _, _, cx| {
                                 v.oldest = !v.oldest;
                                 cx.notify();
-                            }),
-                        ),
+                            })),
                     );
                 }
                 content = content.child(tools);
@@ -383,7 +404,8 @@ impl MemoryView {
             for m in rows.drain(..) {
                 let click = m.clone();
                 let key = m.clone();
-                let mut r = row(format!("memory-row-{}-{}", m.character, m.id), false).aria_label(format!(
+                let row_id = format!("memory-row-{}-{}", m.character, m.id);
+                let mut r = self.nav.attach(crate::keynav::FREE, &row_id, row(row_id.clone(), false).relative(), cx).aria_label(format!(
                     "{} · {}",
                     heading(&m),
                     self.actor_name(&m.character)
@@ -409,7 +431,11 @@ impl MemoryView {
                     r.child(text)
                         .child(verification(&m))
                         .child("›")
-                        .on_click(cx.listener(move |v, _, w, cx| v.open_memory(&click, global, w, cx)))
+                        .on_click(cx.listener(move |v, ev: &gpui::ClickEvent, w, cx| {
+                            if !ev.is_keyboard() {
+                                v.open_memory(&click, global, w, cx)
+                            }
+                        }))
                         .on_key_down(cx.listener(move |v, e: &gpui::KeyDownEvent, w, cx| {
                             if matches!(e.keystroke.key.as_str(), "enter" | "space") {
                                 v.open_memory(&key, global, w, cx);
@@ -442,34 +468,37 @@ impl MemoryView {
         let promote = m.clone();
         let approve = m.clone();
         let mut actions = div().flex().flex_wrap().gap(px(crate::tokens::space::S)).child(
-            button(format!("memory-edit-{}", m.id), "Edit".into()).on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
+            self.button(format!("memory-edit-{}", m.id), "Edit".into(), cx)
+                .on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
         );
         if m.status == "proposed" {
-            actions =
-                actions.child(button(format!("memory-approve-{}", m.id), "Verify".into()).on_click(cx.listener(move |v, _, _, cx| {
+            actions = actions.child(self.button(format!("memory-approve-{}", m.id), "Verify".into(), cx).on_click(cx.listener(
+                move |v, _, _, cx| {
                     let mut m = approve.clone();
                     m.status = "approved".into();
                     m.author = "user".into();
                     v.save(m, cx);
-                })));
+                },
+            )));
         } else {
             actions = actions.child(
-                button(format!("memory-promote-{}", m.id), "Draft Key Item".into())
+                self.button(format!("memory-promote-{}", m.id), "Draft Key Item".into(), cx)
                     .on_click(cx.listener(move |_, _, _, cx| cx.emit(Promote(promote.clone())))),
             );
         }
         if let Some(source) = m.source.clone() {
             actions = actions.child(
-                button(format!("memory-source-{}", m.id), "Source session".into())
+                self.button(format!("memory-source-{}", m.id), "Source session".into(), cx)
                     .on_click(cx.listener(move |_, _, _, cx| cx.emit(OpenSource(source.clone())))),
             );
         }
         // Rejecting or deleting stands apart from the rest. The space goes with the button, so it holds
         // when the row wraps.
         actions = actions.child(
-            crate::controls::danger(button(
+            crate::controls::danger(self.button(
                 format!("memory-delete-{}", m.id),
                 if m.status == "proposed" { "Reject".into() } else { "Delete".into() },
+                cx,
             ))
             .ml(px(crate::controls::DANGER_GAP))
             .on_click(cx.listener(move |v, _, _, cx| match memories::delete(&v.home, &remove) {

@@ -554,7 +554,8 @@ impl HubView {
                                     < 6.)
                     }
                     gpui::ClickEvent::Touch(ev) => contains(ev.position),
-                    gpui::ClickEvent::Keyboard(_) => true,
+                    // Enter and Space act as they go down (below): not again as they come up.
+                    gpui::ClickEvent::Keyboard(_) => false,
                 };
                 if inside {
                     cx.stop_propagation();

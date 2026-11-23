@@ -97,59 +97,57 @@ impl MenuView {
         let content_w = self.width - if self.width >= 900. { 240. } else { 0. };
         let columns = if content_w >= 660. { 2 } else { 1 };
         let w = (content_w - 24. - crate::tokens::space::L * (columns - 1) as f32) / columns as f32;
+        // The keyboard comes into the board on its first quest.
+        if let Some(first) = quests.first() {
+            self.nav.home(crate::keynav::FREE, &format!("board-{}", first.id));
+        }
         for chunk in quests.chunks(columns) {
             let mut row = div().flex().flex_none().gap(px(crate::tokens::space::L));
             for q in chunk {
                 let action = q.id.clone();
-                let card = self
-                    .skin
-                    .control(
-                        format!("board-{}", q.id),
-                        format!("Inspect quest: {}", q.title),
-                        Skin::Completion(Theme::Questboard, Surface::Card),
-                        cx.listener(move |_, _, _, cx| cx.emit(Action::Quest(action.clone()))),
-                    )
-                    .p(px(16.))
-                    .w(px(w))
-                    .h(px(254.))
-                    .child(
-                        div()
-                            .relative()
-                            .h_full()
-                            .flex()
-                            .flex_col()
-                            .gap(px(crate::tokens::space::S))
-                            .child(
-                                div()
-                                    .flex()
-                                    .gap(px(crate::tokens::space::S))
-                                    .child(self.skin.art("completion/icons/quest_gold_16.png", 16.))
-                                    .child(
-                                        div()
-                                            .min_w_0()
-                                            .flex_1()
-                                            .text_size(px(crate::tokens::text::SECTION))
-                                            .text_color(color("gold"))
-                                            .line_clamp(2)
-                                            .text_ellipsis()
-                                            .child(q.title.clone()),
-                                    ),
-                            )
-                            .child(self.label(basename(&q.project).to_string()))
-                            .child(
-                                div().text_size(px(crate::tokens::text::EMPHASIS)).line_clamp(3).text_ellipsis().child(q.summary.clone()),
-                            )
-                            .child(div().flex_1())
-                            .child(self.estimates(q))
-                            .child(
-                                div()
-                                    .flex()
-                                    .items_center()
-                                    .gap(px(crate::tokens::space::S))
-                                    .child(crate::ui::portrait(&crate::ui::repo(), &q.author, "idle", 24., true))
-                                    .child(self.label(format!("Posted by {}", self.name(&q.author)))),
-                            ),
-                    );
+                let id = format!("board-{}", q.id);
+                let control = self.skin.control(
+                    id.clone(),
+                    format!("Inspect quest: {}", q.title),
+                    Skin::Completion(Theme::Questboard, Surface::Card),
+                    cx.listener(move |_, _, _, cx| cx.emit(Action::Quest(action.clone()))),
+                );
+                let card = self.spot(&id, control, cx).p(px(16.)).w(px(w)).h(px(254.)).child(
+                    div()
+                        .relative()
+                        .h_full()
+                        .flex()
+                        .flex_col()
+                        .gap(px(crate::tokens::space::S))
+                        .child(
+                            div()
+                                .flex()
+                                .gap(px(crate::tokens::space::S))
+                                .child(self.skin.art("completion/icons/quest_gold_16.png", 16.))
+                                .child(
+                                    div()
+                                        .min_w_0()
+                                        .flex_1()
+                                        .text_size(px(crate::tokens::text::SECTION))
+                                        .text_color(color("gold"))
+                                        .line_clamp(2)
+                                        .text_ellipsis()
+                                        .child(q.title.clone()),
+                                ),
+                        )
+                        .child(self.label(basename(&q.project).to_string()))
+                        .child(div().text_size(px(crate::tokens::text::EMPHASIS)).line_clamp(3).text_ellipsis().child(q.summary.clone()))
+                        .child(div().flex_1())
+                        .child(self.estimates(q))
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(px(crate::tokens::space::S))
+                                .child(crate::ui::portrait(&crate::ui::repo(), &q.author, "idle", 24., true))
+                                .child(self.label(format!("Posted by {}", self.name(&q.author)))),
+                        ),
+                );
                 row = row.child(card);
             }
             root = root.child(row);
@@ -167,18 +165,18 @@ impl MenuView {
         cx: &Context<Self>,
         step: impl Fn(&mut companion_state::journal::Estimates) + 'static,
     ) -> gpui::Stateful<Div> {
-        self.skin
-            .control(
-                id,
-                label.clone(),
-                Skin::Completion(self.page.theme(), if on { Surface::Selected } else { Surface::Control }),
-                cx.listener(move |v, _, _, cx| {
-                    step(&mut v.estimates);
-                    v.selected = None;
-                    v.scroll.set_offset(Default::default());
-                    cx.notify();
-                }),
-            )
+        let control = self.skin.control(
+            id,
+            label.clone(),
+            Skin::Completion(self.page.theme(), if on { Surface::Selected } else { Surface::Control }),
+            cx.listener(move |v, _, _, cx| {
+                step(&mut v.estimates);
+                v.selected = None;
+                v.scroll.set_offset(Default::default());
+                cx.notify();
+            }),
+        );
+        self.spot(id, control, cx)
             .min_h(px(crate::controls::DEFAULT))
             .px(px(crate::controls::PAD_X))
             // A chosen one carries the selection's bar on its left: the words keep clear of it.

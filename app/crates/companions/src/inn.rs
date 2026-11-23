@@ -23,6 +23,10 @@ pub struct InnView {
     error: Option<String>,
     brief: Entity<TextareaState>,
     set_brief: Option<String>,
+    /// The arrow keys' map of the inn's buttons, by where they are drawn.
+    nav: crate::keynav::KeyNav,
+    /// Just opened: the keyboard goes to Rest once the preview is read and the button is there.
+    entering: crate::keynav::Entering,
 }
 impl gpui::EventEmitter<Rested> for InnView {}
 
@@ -40,6 +44,12 @@ impl InnView {
             error: None,
             brief: cx.new(|cx| TextareaState::new(window, cx).auto_grow(6, 18).placeholder("What should the waifu continue with?")),
             set_brief: None,
+            nav: Default::default(),
+            entering: {
+                let mut e = crate::keynav::Entering::default();
+                e.start();
+                e
+            },
         };
         view.refresh(cx);
         view
@@ -136,10 +146,21 @@ impl InnView {
     }
 }
 
+impl InnView {
+    /// A button of the inn, in the arrow keys' map.
+    fn spot(&self, id: &str, el: gpui::Stateful<gpui::Div>, cx: &gpui::App) -> gpui::Stateful<gpui::Div> {
+        self.nav.attach(crate::keynav::FREE, id, el, cx)
+    }
+}
+
 impl Render for InnView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         if let Some(s) = self.set_brief.take() {
             self.brief.update(cx, |v, cx| v.set_value(s, window, cx));
+        }
+        self.nav.begin(&[crate::keynav::FREE]);
+        if self.entering.wants(window, cx) {
+            self.nav.want(&["inn-rest"]);
         }
         let same = self.agent == self.member.agent;
         let can_resume = same && self.preview.as_ref().is_some_and(|p| p["session"].as_str().is_some());
@@ -176,28 +197,34 @@ impl Render for InnView {
         if let Some(p) = &self.preview {
             el = el.child("Harness").child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(
                 [("claude", "Claude"), ("codex", "Codex"), ("opencode", "OpenCode")].into_iter().map(|(id, name)| {
-                    button(format!("inn-agent-{id}"), format!("{} {name}", if self.agent == id { "●" } else { "○" })).on_click(cx.listener(
-                        move |v, _, _, cx| {
-                            if !v.busy {
-                                v.agent = id.into();
-                                v.resume = v.agent == v.member.agent && v.preview.as_ref().is_some_and(|p| p["session"].is_string());
-                                cx.notify();
-                            }
-                        },
-                    ))
+                    self.spot(
+                        &format!("inn-agent-{id}"),
+                        button(format!("inn-agent-{id}"), format!("{} {name}", if self.agent == id { "●" } else { "○" })),
+                        cx,
+                    )
+                    .on_click(cx.listener(move |v, _, _, cx| {
+                        if !v.busy {
+                            v.agent = id.into();
+                            v.resume = v.agent == v.member.agent && v.preview.as_ref().is_some_and(|p| p["session"].is_string());
+                            cx.notify();
+                        }
+                    }))
                 }),
             ));
             if can_resume {
                 el = el.child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(
                     [(true, "Resume conversation"), (false, "Fresh start with handoff")].into_iter().map(|(resume, label)| {
-                        button(format!("inn-mode-{resume}"), format!("{} {label}", if self.resume == resume { "●" } else { "○" })).on_click(
-                            cx.listener(move |v, _, _, cx| {
-                                if !v.busy {
-                                    v.resume = resume;
-                                    cx.notify();
-                                }
-                            }),
+                        self.spot(
+                            &format!("inn-mode-{resume}"),
+                            button(format!("inn-mode-{resume}"), format!("{} {label}", if self.resume == resume { "●" } else { "○" })),
+                            cx,
                         )
+                        .on_click(cx.listener(move |v, _, _, cx| {
+                            if !v.busy {
+                                v.resume = resume;
+                                cx.notify();
+                            }
+                        }))
                     }),
                 ));
             }
@@ -226,15 +253,19 @@ impl Render for InnView {
                     .flex_wrap()
                     .gap(px(crate::tokens::space::S))
                     .child(
-                        primary_button(
-                            "inn-rest".into(),
-                            if self.busy {
-                                "Resting…".into()
-                            } else if self.resume {
-                                "Rest & resume".into()
-                            } else {
-                                "Rest & hand off".into()
-                            },
+                        self.spot(
+                            "inn-rest",
+                            primary_button(
+                                "inn-rest".into(),
+                                if self.busy {
+                                    "Resting…".into()
+                                } else if self.resume {
+                                    "Rest & resume".into()
+                                } else {
+                                    "Rest & hand off".into()
+                                },
+                            ),
+                            cx,
                         )
                         .opacity(if ready { 1. } else { 0.45 })
                         .on_click(cx.listener(move |v, _, _, cx| {
@@ -243,13 +274,29 @@ impl Render for InnView {
                             }
                         })),
                     )
-                    .child(button("inn-refresh".into(), "Refresh".into()).on_click(cx.listener(|v, _, _, cx| v.refresh(cx)))),
+                    .child(
+                        self.spot("inn-refresh", button("inn-refresh".into(), "Refresh".into()), cx)
+                            .on_click(cx.listener(|v, _, _, cx| v.refresh(cx))),
+                    ),
             );
         }
         if self.preview.is_none() && !self.loading {
-            el = el.child(button("inn-retry".into(), "Retry".into()).on_click(cx.listener(|v, _, _, cx| v.refresh(cx))));
+            el = el.child(
+                self.spot("inn-retry", button("inn-retry".into(), "Retry".into()), cx).on_click(cx.listener(|v, _, _, cx| v.refresh(cx))),
+            );
         }
-        el.children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s)))
+        let ended = self.nav.end(window, cx);
+        if ended.found {
+            self.entering.stop();
+        }
+        el.children(self.error.clone().map(|s| div().text_color(hex(crate::tokens::ERROR)).child(s))).on_key_down(cx.listener(
+            |v, ev: &gpui::KeyDownEvent, window, cx| {
+                if !ev.keystroke.modifiers.modified() && v.nav.arrow(&ev.keystroke.key, window, cx, &[]).is_some() {
+                    cx.stop_propagation();
+                    cx.notify();
+                }
+            },
+        ))
     }
 }
 

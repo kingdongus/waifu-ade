@@ -46,7 +46,7 @@ impl Main {
                     .gap(px(crate::tokens::space::S))
                     .items_center()
                     .child(text_box(&self.project_text, false).flex_1().min_w(px(160.)).py(px(4.)))
-                    .child(button("project-browse".into(), "Browse…".into()).on_click(cx.listener(|this, _, _, cx| this.browse_project(cx))))
+                    .child(self.reach("project-browse", button("project-browse".into(), "Browse…".into()), cx).on_click(cx.listener(|this, _, _, cx| this.browse_project(cx))))
                     .child(div().w(px(112.)).flex_none().child(Select::new(&self.project_agent).id("project-agent").placeholder("Harness")))
                     .child(
                         div().flex_none().child(Checkbox::new("project-main").label("Main checkout").checked(self.project_main).on_click(move |checked, _, cx| {
@@ -57,7 +57,7 @@ impl Main {
                         })),
                     )
                     .child(
-                        button("project-add".into(), if spawning { "Starting…".into() } else { "Add project".into() })
+                        self.reach("project-add", button("project-add".into(), if spawning { "Starting…".into() } else { "Add project".into() }), cx)
                             .when(spawning, |d| d.text_color(hex(DIM)))
                             .on_click(cx.listener(|this, _, _, cx| this.add_project(cx))),
                     ),
@@ -85,28 +85,44 @@ impl Main {
                 let (p1, n) = (project.clone(), local.len());
                 row = row
                     .child(
-                        button(format!("project-remove-yes-{project}"), format!("Dismiss {n} and remove"))
-                            .text_color(hex(crate::tokens::ERROR))
-                            .on_click(cx.listener(move |this, _, _, cx| {
-                                this.remove_project_confirm = None;
-                                this.remove_project(&p1, cx);
-                            })),
+                        self.reach(
+                            &format!("project-remove-yes-{project}"),
+                            button(format!("project-remove-yes-{project}"), format!("Dismiss {n} and remove")),
+                            cx,
+                        )
+                        .text_color(hex(crate::tokens::ERROR))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.remove_project_confirm = None;
+                            this.remove_project(&p1, cx);
+                        })),
                     )
-                    .child(button(format!("project-remove-no-{project}"), "Keep".into()).on_click(cx.listener(|this, _, _, cx| {
-                        this.remove_project_confirm = None;
-                        cx.notify();
-                    })));
+                    .child(
+                        self.reach(
+                            &format!("project-remove-no-{project}"),
+                            button(format!("project-remove-no-{project}"), "Keep".into()),
+                            cx,
+                        )
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.remove_project_confirm = None;
+                            cx.notify();
+                        })),
+                    );
             } else if local.is_empty() {
                 row = row.child(small("Remote only".into(), DIM)); // nothing here can be dismissed from this machine
             } else {
                 let p = project.clone();
-                row =
-                    row.child(button(format!("project-remove-{project}"), "Remove".into()).text_color(hex(crate::tokens::ERROR)).on_click(
-                        cx.listener(move |this, _, _, cx| {
+                row = row.child(
+                    self.reach(&format!("project-remove-{project}"), button(format!("project-remove-{project}"), "Remove".into()), cx)
+                        .text_color(hex(crate::tokens::ERROR))
+                        .on_click(cx.listener(move |this, _, _, cx| {
                             this.remove_project_confirm = Some(p.clone());
+                            // The keyboard waits on Keep, not on the button that dismisses the waifus.
+                            if let Some((nav, _)) = this.panel_scroll(crate::PanelKind::Projects) {
+                                nav.want(&[format!("project-remove-no-{p}")]);
+                            }
                             cx.notify();
-                        }),
-                    ));
+                        })),
+                );
             }
             section = section.child(row);
         }

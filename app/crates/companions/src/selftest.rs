@@ -957,7 +957,12 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                 let t = Instant::now();
                 let _ = cx.update_window(window.into(), |_, window, cx| {
                     for ks in keys {
-                        window.dispatch_keystroke(ks, cx);
+                        window.dispatch_keystroke(ks.clone(), cx);
+                        // Enter and Space come up again, as from a keyboard: a focused control's own click fires
+                        // then, so a control that also acts as the key goes down would be seen acting twice.
+                        if matches!(ks.key.as_str(), "enter" | "space") {
+                            window.dispatch_event(gpui::PlatformInput::KeyUp(gpui::KeyUpEvent { keystroke: ks }), cx);
+                        }
                     }
                 });
                 println!(

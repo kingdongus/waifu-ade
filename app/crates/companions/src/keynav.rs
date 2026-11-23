@@ -2,6 +2,9 @@
 //! detail), and while it draws, puts each control it wants reachable into a row of one of them. Up and Down
 //! go from row to row in a column, Left and Right along a row and, at its end, into the next column, where
 //! the keyboard lands on what it last had there, or on the column's home.
+//!
+//! A page whose controls do not stand in rows and columns (cards that wrap, buttons beside a heading) puts them
+//! in the column `FREE` instead: there the arrows go to the nearest control on that side, as they are drawn.
 use gpui::{App, Bounds, Div, FocusHandle, Pixels, ScrollHandle, Stateful, Window, canvas, prelude::*, px};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -23,6 +26,76 @@ impl Dir {
             "right" => Self::Right,
             _ => return None,
         })
+    }
+}
+
+/// The column whose controls are reached by where they are drawn, not by rows.
+pub const FREE: &str = "free";
+
+/// How far `to` is from `from` going `dir`, if it lies that way at all: the gap along the way, with a sideways
+/// gap counting thrice. `strict` asks for what lies wholly beyond `from`'s edge; otherwise for what reaches and
+/// is centred further that way (a tall card beside a short button).
+pub fn toward(from: Bounds<Pixels>, to: Bounds<Pixels>, dir: Dir, strict: bool) -> Option<f32> {
+    // Along: (from's near edge, to's far edge as met, their middles); across: both ranges.
+    let (f0, f1, t0, t1, fa0, fa1, ta0, ta1) = match dir {
+        Dir::Up | Dir::Down => (from.top(), from.bottom(), to.top(), to.bottom(), from.left(), from.right(), to.left(), to.right()),
+        Dir::Left | Dir::Right => (from.left(), from.right(), to.left(), to.right(), from.top(), from.bottom(), to.top(), to.bottom()),
+    };
+    let [f0, f1, t0, t1, fa0, fa1, ta0, ta1] = [f0, f1, t0, t1, fa0, fa1, ta0, ta1].map(f32::from);
+    let forward = matches!(dir, Dir::Down | Dir::Right);
+    let (fm, tm) = ((f0 + f1) / 2., (t0 + t1) / 2.);
+    let gap = if forward { t0 - f1 } else { f0 - t1 };
+    let beyond = if strict {
+        gap >= -2.
+    } else if forward {
+        tm > fm + 1. && t1 > f1 + 1.
+    } else {
+        tm < fm - 1. && t0 < f0 - 1.
+    };
+    if !beyond {
+        return None;
+    }
+    let side = (ta0 - fa1).max(fa0 - ta1).max(0.);
+    let off = ((ta0 + ta1) / 2. - (fa0 + fa1) / 2.).abs();
+    Some(gap.max(0.) + 3. * side + 0.01 * off)
+}
+
+/// Page Up or Page Down in a scrolling box: most of its height.
+pub fn page(handle: &ScrollHandle, down: bool) {
+    let (mut offset, max, by) = (handle.offset(), handle.max_offset(), handle.bounds().size.height * 0.85);
+    offset.y = if down { offset.y - by } else { offset.y + by }.max(-max.y).min(px(0.));
+    handle.set_offset(offset);
+}
+
+/// A page just opened, whose first control is to take the keyboard once it is drawn: only while the keyboard
+/// stays where it was at the page's first draw, and for a few seconds at most (what it shows may still be read).
+#[derive(Default)]
+pub struct Entering(Option<(Option<FocusHandle>, Option<std::time::Instant>)>);
+impl Entering {
+    pub fn start(&mut self) {
+        self.0 = Some((None, None));
+    }
+    pub fn stop(&mut self) {
+        self.0 = None;
+    }
+    /// At a draw: whether the page should still ask for the keyboard.
+    pub fn wants(&mut self, window: &Window, cx: &App) -> bool {
+        let focused = window.focused(cx);
+        match &mut self.0 {
+            None => false,
+            Some((before, since @ None)) => {
+                *before = focused;
+                *since = Some(std::time::Instant::now());
+                true
+            }
+            Some((before, Some(since))) => {
+                let still = *before == focused && since.elapsed() < std::time::Duration::from_secs(3);
+                if !still {
+                    self.0 = None;
+                }
+                still
+            }
+        }
     }
 }
 
@@ -123,9 +196,25 @@ pub struct KeyNav {
     inner: RefCell<Inner>,
     /// Where each control was last drawn, in window coordinates: to scroll it into view.
     bounds: Rc<RefCell<HashMap<String, Bounds<Pixels>>>>,
+    /// A control the keyboard was sent to while drawing: scrolled into view once it has been drawn.
+    pending: RefCell<Option<String>>,
 }
 
 impl KeyNav {
+    /// Scrolls into view, in whichever of `handles` holds it, the control the last draw sent the keyboard to.
+    /// For a page that calls it before drawing (`end` notes the control).
+    pub fn reveal_pending(&self, handles: &[&ScrollHandle]) {
+        if let Some(id) = self.pending.borrow_mut().take() {
+            self.reveal_in(&id, handles);
+        }
+    }
+    /// An arrow key pressed on a page (any other key: None): the keyboard moves on through the map, and what it
+    /// lands on is scrolled into view in whichever of `handles` holds it.
+    pub fn arrow(&self, key: &str, window: &mut Window, cx: &mut App, handles: &[&ScrollHandle]) -> Option<Place> {
+        let to = self.key(Dir::of(key)?, window, cx)?;
+        self.reveal_in(&to.1, handles);
+        Some(to)
+    }
     /// Starts a draw: the page's columns, left to right.
     pub fn begin(&self, tags: &[&'static str]) {
         let mut s = self.inner.borrow_mut();
@@ -152,6 +241,30 @@ impl KeyNav {
         }
         let (bounds, id) = (self.bounds.clone(), id.to_string());
         el.track_focus(&handle).child(
+            canvas(
+                move |b, _, _| {
+                    bounds.borrow_mut().insert(id.clone(), b);
+                },
+                |_, _, _, _| {},
+            )
+            .absolute()
+            .inset_0(),
+        )
+    }
+    /// As `attach`, for a control that keeps the keyboard with a handle of its own (`track_focus`ed already), which
+    /// it uses to come back to the control.
+    pub fn adopt(&self, tag: &str, id: &str, handle: &FocusHandle, el: Stateful<Div>) -> Stateful<Div> {
+        let mut s = self.inner.borrow_mut();
+        s.handles.insert(id.to_string(), handle.clone());
+        s.used.insert(id.to_string());
+        if let Some(col) = s.grid.cols.iter_mut().find(|c| c.tag == tag) {
+            match col.rows.last_mut() {
+                Some(row) => row.push(id.to_string()),
+                None => col.rows.push(vec![id.to_string()]),
+            }
+        }
+        let (bounds, id) = (self.bounds.clone(), id.to_string());
+        el.child(
             canvas(
                 move |b, _, _| {
                     bounds.borrow_mut().insert(id.clone(), b);
@@ -213,12 +326,43 @@ impl KeyNav {
     }
     /// An arrow key: where it moved the keyboard.
     pub fn key(&self, dir: Dir, window: &mut Window, cx: &mut App) -> Option<Place> {
-        let (_, from) = self.focused(window)?;
-        let to = {
+        let (tag, from) = self.focused(window)?;
+        let to = if tag == FREE {
+            self.nearest(&from, dir)?
+        } else {
             let s = self.inner.borrow();
             s.grid.step(&from, dir, &s.last)?
         };
         self.focus(&to, window, cx)
+    }
+    /// The control of the `FREE` column drawn nearest `from` on the side `dir`.
+    fn nearest(&self, from: &str, dir: Dir) -> Option<String> {
+        let (s, bounds) = (self.inner.borrow(), self.bounds.borrow());
+        let at = *bounds.get(from)?;
+        let col = s.grid.cols.iter().find(|c| c.tag == FREE)?;
+        let ids: Vec<(&String, Bounds<Pixels>)> =
+            col.rows.iter().flatten().filter(|id| id.as_str() != from).filter_map(|id| Some((id, *bounds.get(id)?))).collect();
+        [true, false].into_iter().find_map(|strict| {
+            ids.iter()
+                .filter_map(|(id, b)| Some((toward(at, *b, dir, strict)?, *id)))
+                .min_by(|a, b| a.0.total_cmp(&b.0))
+                .map(|(_, id)| id.clone())
+        })
+    }
+    /// Scrolls whichever of `handles` holds a control (the narrowest whose box spans it from side to side) so
+    /// that all of the control shows.
+    pub fn reveal_in(&self, id: &str, handles: &[&ScrollHandle]) {
+        let Some(b) = self.bounds(id) else { return };
+        let holder = handles
+            .iter()
+            .filter(|h| {
+                let v = h.bounds();
+                v.size.width > px(0.) && v.left() <= b.left() + px(1.) && v.right() >= b.right() - px(1.)
+            })
+            .min_by(|a, b| f32::from(a.bounds().size.width).total_cmp(&f32::from(b.bounds().size.width)));
+        if let Some(h) = holder {
+            self.reveal(id, h);
+        }
     }
     /// Sends the keyboard to a column's home now.
     pub fn go(&self, tag: &str, window: &mut Window, cx: &mut App) -> Option<Place> {
@@ -241,6 +385,7 @@ impl KeyNav {
             (to, wanted.is_some(), gone.is_some())
         };
         let moved = to.and_then(|to| self.focus(&to, window, cx));
+        *self.pending.borrow_mut() = moved.as_ref().map(|(_, id)| id.clone());
         let now = self.focused(window);
         let mut s = self.inner.borrow_mut();
         s.held = now.as_ref().and_then(|(_, id)| Some((id.clone(), s.grid.find(id)?, s.handles.get(id)?.clone())));
@@ -292,6 +437,20 @@ mod tests {
         let last = HashMap::from([("list", "c".to_string()), ("rail", "gone".to_string())]);
         assert_eq!(g.step("queue", Dir::Right, &last).as_deref(), Some("c"));
         assert_eq!(g.step("b", Dir::Left, &last).as_deref(), Some("queue"), "what went is not returned to");
+    }
+
+    #[test]
+    fn free_controls_are_reached_by_where_they_are_drawn() {
+        let b = |x: f32, y: f32, w: f32, h: f32| Bounds::new(gpui::point(px(x), px(y)), gpui::size(px(w), px(h)));
+        let (a, right, below, far_below) = (b(0., 0., 100., 40.), b(120., 0., 100., 40.), b(0., 60., 100., 40.), b(200., 200., 50., 40.));
+        assert!(toward(a, right, Dir::Right, true).is_some() && toward(a, right, Dir::Down, true).is_none());
+        assert!(toward(a, below, Dir::Down, true) < toward(a, far_below, Dir::Down, true), "straight below beats off to the side");
+        assert!(toward(below, a, Dir::Up, true).is_some() && toward(a, below, Dir::Up, true).is_none());
+        // A tall card beside a short button, starting lower: not wholly below it, but further down.
+        let tall = b(120., 20., 100., 300.);
+        assert!(toward(a, tall, Dir::Down, true).is_none() && toward(a, tall, Dir::Down, false).is_some());
+        // A button beside a tall card's top half is not above the card: it does not reach higher.
+        assert!(toward(b(0., 0., 100., 300.), b(120., 15., 100., 40.), Dir::Up, false).is_none());
     }
 
     #[test]

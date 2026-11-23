@@ -117,6 +117,10 @@ pub struct MachineView {
     group: Group,
     selected: Option<String>,
     scroll: ScrollHandle,
+    /// The arrow keys' map of the choices, the rows and their buttons, by where they are drawn.
+    nav: crate::keynav::KeyNav,
+    /// Just opened: the keyboard goes to the first row once there is one.
+    entering: crate::keynav::Entering,
     /// A redraw is already on its way.
     waking: bool,
 }
@@ -180,6 +184,8 @@ impl MachineView {
             group: Group::Waifus,
             selected: None,
             scroll: ScrollHandle::new(),
+            nav: Default::default(),
+            entering: Default::default(),
             waking: false,
         }
     }
@@ -208,6 +214,11 @@ impl MachineView {
     }
 
     /// One line for the self-test.
+    /// The panel was opened: the keyboard goes in once its rows are drawn.
+    pub(crate) fn open(&mut self, cx: &mut Context<Self>) {
+        self.entering.start();
+        cx.notify();
+    }
     pub(crate) fn debug_state(&self) -> String {
         format!(
             "rows={} sampled={} measured={} sort={} group={} quests={} recorded={} selected={:?} error={:?}",
@@ -544,8 +555,11 @@ impl MachineView {
         use crate::controls::{Tone, flat_toned};
         let mut row = div().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
         for (group, id, label) in GROUPS {
+            let key = format!("machine-group-{id}");
+            let button = flat_toned(key.clone(), label, if self.group == group { Tone::Chosen } else { Tone::Plain });
             row = row.child(
-                flat_toned(format!("machine-group-{id}"), label, if self.group == group { Tone::Chosen } else { Tone::Plain })
+                self.nav
+                    .attach(crate::keynav::FREE, &key, button.relative(), cx)
                     .tab_index(0)
                     .relative()
                     .children(crate::probe::mark(&format!("machine-group-{id}")))
@@ -558,8 +572,11 @@ impl MachineView {
         }
         row = row.child(dim("Heaviest first by").ml(px(crate::tokens::space::L)));
         for (sort, id, label) in SORTS {
+            let key = format!("machine-sort-{id}");
+            let button = flat_toned(key.clone(), label, if self.sort == sort { Tone::Chosen } else { Tone::Plain });
             row = row.child(
-                flat_toned(format!("machine-sort-{id}"), label, if self.sort == sort { Tone::Chosen } else { Tone::Plain })
+                self.nav
+                    .attach(crate::keynav::FREE, &key, button.relative(), cx)
                     .tab_index(0)
                     .relative()
                     .children(crate::probe::mark(&format!("machine-sort-{id}")))
@@ -662,9 +679,10 @@ impl MachineView {
                 .child(dim(r.place.clone()).truncate()),
         );
         let said = format!("{}, {}", r.name, r.place);
-        let line = div()
-            .id(SharedString::from(format!("machine-row-{}", r.key)))
-            .relative()
+        let row_id = format!("machine-row-{}", r.key);
+        let line = self
+            .nav
+            .attach(crate::keynav::FREE, &row_id, div().id(SharedString::from(row_id.clone())).relative(), cx)
             .children(crate::probe::mark(&format!("machine-row-{}", r.name)))
             .flex()
             .items_center()
@@ -676,7 +694,6 @@ impl MachineView {
             .bg(hex(if chosen { 0x2b2838 } else { 0x1d1b2a }))
             .hover(|s| s.bg(hex(0x2b2838)))
             .cursor_pointer()
-            .focusable()
             .tab_index(0)
             .role(gpui::Role::Button)
             .aria_label(said)
@@ -773,7 +790,7 @@ impl MachineView {
         if let Some(terminal) = self.member(&r.key).map(|m| m.terminal.clone()) {
             body = body.child(
                 crate::ui::icon_only(
-                    crate::controls::flat("machine-open", ""),
+                    self.nav.attach(crate::keynav::FREE, "machine-open", crate::controls::flat("machine-open", "").relative(), cx),
                     crate::ui::ActionIcon::Chat,
                     format!("Open {}'s chat", r.name),
                 )
@@ -829,7 +846,31 @@ fn span(ms: u64) -> String {
 }
 
 impl Render for MachineView {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        self.nav.reveal_pending(&[&self.scroll]);
+        self.nav.begin(&[crate::keynav::FREE]);
+        if self.entering.wants(window, cx) {
+            self.nav.want(&[crate::keynav::FREE]);
+        }
+        let body = self.draw(cx);
+        let ended = self.nav.end(window, cx);
+        if ended.found {
+            self.entering.stop();
+        }
+        if ended.moved.is_some() {
+            cx.notify();
+        }
+        body.on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
+            if !ev.keystroke.modifiers.modified() && v.nav.arrow(&ev.keystroke.key, window, cx, &[&v.scroll]).is_some() {
+                cx.stop_propagation();
+                cx.notify();
+            }
+        }))
+    }
+}
+
+impl MachineView {
+    fn draw(&mut self, cx: &mut Context<Self>) -> gpui::Stateful<gpui::Div> {
         // Opened after a pause: sample now, not at the loop's next turn.
         let fresh = !self.shown();
         self.seen = Some(Instant::now());
@@ -902,6 +943,10 @@ impl Render for MachineView {
                 dim(if self.group == Group::Quests { "No quest has spent anything on record yet." } else { "No waifu is on the field." })
                     .p(px(crate::tokens::space::M)),
             );
+        }
+        // The keyboard comes into the Machine on its first row.
+        if let Some(first) = rows.first() {
+            self.nav.home(crate::keynav::FREE, &format!("machine-row-{}", first.key));
         }
         for r in &rows {
             list = list.child(self.row(r, peak_cpu, peak_rss, cx));

@@ -239,6 +239,13 @@ pub(crate) struct Main {
     pub(crate) lineage_links: Entity<lineage_links::LineageLinks>,
     /// Where the rows of the waifus she spawned are scrolled to: the lines follow them.
     pub(crate) lineage_scroll: gpui::ScrollHandle,
+    /// The arrow keys' map of each panel Main draws itself (the Party, Broadcast, Projects, the Beacon), and what
+    /// its window scrolls with.
+    pub(crate) panel_nav: std::collections::HashMap<PanelKind, (std::rc::Rc<crate::keynav::KeyNav>, gpui::ScrollHandle)>,
+    /// Panels just opened whose first control is to take the keyboard once drawn.
+    pub(crate) panel_entering: std::collections::HashMap<PanelKind, crate::keynav::Entering>,
+    /// The map of the panel being drawn, which its controls join (`reach`).
+    pub(crate) building_nav: Option<std::rc::Rc<crate::keynav::KeyNav>>,
     pub inventory: Entity<inventory::InventoryView>,
     pub machine: Entity<machine::MachineView>,
     pub memories: Entity<memories::MemoryView>,
@@ -577,6 +584,9 @@ impl Main {
             arriving: None,
             lineage_links: cx.new(|_| lineage_links::LineageLinks::new()),
             lineage_scroll: gpui::ScrollHandle::new(),
+            panel_nav: Default::default(),
+            building_nav: None,
+            panel_entering: Default::default(),
             inventory,
             machine,
             memories,

@@ -16,6 +16,19 @@ use gpui_component::{
 /// Whether every word of the search is somewhere in `value`, whatever the case. No search finds
 /// everything.
 /// The two rules a worktree base can follow, as the selectors offer them.
+/// What moving the slider `key` to `value` asks for.
+fn slider_action(key: &str, value: u32) -> Action {
+    match key {
+        "Particle density" => Action::Density(value),
+        "Island growth" => Action::IslandGrowth(value),
+        "Weather cycle duration" => Action::WeatherDuration(value),
+        "Sky cycle duration" => Action::SkyDuration(value),
+        "Weather frequency" => Action::WeatherFrequency(value),
+        "Weather intensity" => Action::WeatherIntensity(value),
+        _ => Action::LightingValue("brightness", value),
+    }
+}
+
 pub(super) fn base_rules() -> Vec<(String, String)> {
     vec![(BASE_DEFAULT.into(), "Remote default branch".into()), (BASE_HEAD.into(), "Current checkout".into())]
 }
@@ -151,21 +164,7 @@ impl MenuView {
             let state = cx.new(|_| SliderState::new().min(min).max(max).step(5.).default_value(value as f32));
             cx.subscribe(&state, move |_, _, event: &SliderEvent, cx| {
                 if let SliderEvent::Change(value) = event {
-                    cx.emit(if key == "Particle density" {
-                        Action::Density(value.start().round() as u32)
-                    } else if key == "Island growth" {
-                        Action::IslandGrowth(value.start().round() as u32)
-                    } else if key == "Weather cycle duration" {
-                        Action::WeatherDuration(value.start().round() as u32)
-                    } else if key == "Sky cycle duration" {
-                        Action::SkyDuration(value.start().round() as u32)
-                    } else if key == "Weather frequency" {
-                        Action::WeatherFrequency(value.start().round() as u32)
-                    } else if key == "Weather intensity" {
-                        Action::WeatherIntensity(value.start().round() as u32)
-                    } else {
-                        Action::LightingValue("brightness", value.start().round() as u32)
-                    });
+                    cx.emit(slider_action(key, value.start().round() as u32));
                 }
             })
             .detach();
@@ -174,7 +173,73 @@ impl MenuView {
         if state.read(cx).value().start() != value as f32 {
             state.update(cx, |s, cx| s.set_value(value as f32, window, cx));
         }
-        div().w_full().py(px(8.)).child(Slider::new(state).accessibility_label(key)).into_any_element()
+        // Reached by the arrow keys too: Left and Right then move it a step, Up and Down go on.
+        let id = format!("slider-{key}");
+        let holder = div()
+            .id(SharedString::from(id.clone()))
+            .w_full()
+            .py(px(8.))
+            .px(px(4.))
+            .rounded(px(4.))
+            .border_1()
+            .border_color(gpui::transparent_black())
+            .focus_visible(|d| d.border_color(color("goldHighlight")))
+            .on_key_down(cx.listener(move |_, e: &gpui::KeyDownEvent, _, cx| {
+                let step = match e.keystroke.key.as_str() {
+                    "left" => -5.,
+                    "right" => 5.,
+                    _ => return,
+                };
+                if !e.keystroke.modifiers.modified() {
+                    cx.emit(slider_action(key, (value as f32 + step).clamp(min, max).round() as u32));
+                    cx.stop_propagation();
+                }
+            }))
+            .child(Slider::new(state).accessibility_label(key));
+        self.spot(&id, holder, cx).into_any_element()
+    }
+
+    /// A switch the arrow keys reach: Enter or Space turns it over, as a click does. `emit` says what turning it
+    /// to a state asks for.
+    pub(super) fn keyed_switch(
+        &self,
+        id: &str,
+        switch: Switch,
+        on: bool,
+        emit: impl Fn(bool) -> Action + 'static,
+        cx: &Context<Self>,
+    ) -> gpui::Stateful<Div> {
+        let emit = std::rc::Rc::new(emit);
+        let click = emit.clone();
+        // The holder is the switch's one place for the keyboard: a switch that took it itself would turn over
+        // once more as Enter or Space came up.
+        let switch = switch.tab_stop(false).on_click(cx.listener(move |_, on: &bool, _, cx| cx.emit(click(*on))));
+        let key = format!("{id}-key");
+        let (mine, pressed) = (key.clone(), key.clone());
+        let holder = div()
+            .id(SharedString::from(key.clone()))
+            .rounded(px(4.))
+            .border_1()
+            .border_color(gpui::transparent_black())
+            .focus_visible(|d| d.border_color(color("goldHighlight")))
+            // A click leaves the keyboard here too (after the switch took it), so that the arrows go on from it.
+            .on_mouse_down(
+                gpui::MouseButton::Left,
+                cx.listener(move |v, _, window, cx| {
+                    v.nav.focus(&pressed, window, cx);
+                }),
+            )
+            .on_key_down(cx.listener(move |v, e: &gpui::KeyDownEvent, window, cx| {
+                if matches!(e.keystroke.key.as_str(), "enter" | "space")
+                    && !e.keystroke.modifiers.modified()
+                    && v.nav.focused(window).is_some_and(|(_, id)| id == mine)
+                {
+                    cx.emit(emit(!on));
+                    cx.stop_propagation();
+                }
+            }))
+            .child(switch);
+        self.spot(&key, holder, cx)
     }
 
     pub(super) fn workshop(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
@@ -356,10 +421,13 @@ impl MenuView {
             if key != selected || !self.shows(section, &format!("{title} {help}")) {
                 continue;
             }
-            let toggle = Switch::new(SharedString::from(format!("setting-{key}")))
-                .label(title)
-                .checked(on)
-                .on_click(cx.listener(move |_, on: &bool, _, cx| cx.emit(Action::Toggle(key, *on))));
+            let toggle = self.keyed_switch(
+                &format!("setting-{key}"),
+                Switch::new(SharedString::from(format!("setting-{key}"))).label(title).checked(on),
+                on,
+                move |on| Action::Toggle(key, on),
+                cx,
+            );
             body =
                 body.child(
                     self.accessibility_card(key, s, cx.reduce_motion()).child(
@@ -406,12 +474,13 @@ impl MenuView {
                         .gap(px(crate::tokens::space::M))
                         .child(div().text_color(color("gold")).child("Time of day"))
                         .child(self.accessibility_notice("time-of-day", s, cx.reduce_motion()))
-                        .child(
-                            Switch::new("system-clock")
-                                .label("Sync time to system clock")
-                                .checked(light.system_clock)
-                                .on_click(cx.listener(|_, on: &bool, _, cx| cx.emit(Action::Toggle("system-clock", *on)))),
-                        )
+                        .child(self.keyed_switch(
+                            "system-clock",
+                            Switch::new("system-clock").label("Sync time to system clock").checked(light.system_clock),
+                            light.system_clock,
+                            |on| Action::Toggle("system-clock", on),
+                            cx,
+                        ))
                         .child(self.label(if light.system_clock {
                             "Following local time. Dawn and dusk blend smoothly; choosing a preset returns to manual time."
                         } else {
@@ -432,12 +501,13 @@ impl MenuView {
                 for (key, title, on) in
                     [("lighting-debug", "Show light bounds", light.debug), ("lighting-test", "Test light by the Tavern", light.test_light)]
                 {
-                    lab = lab.child(
-                        Switch::new(key)
-                            .label(title)
-                            .checked(on)
-                            .on_click(cx.listener(move |_, on: &bool, _, cx| cx.emit(Action::Toggle(key, *on)))),
-                    );
+                    lab = lab.child(self.keyed_switch(
+                        key,
+                        Switch::new(key).label(title).checked(on),
+                        on,
+                        move |on| Action::Toggle(key, on),
+                        cx,
+                    ));
                 }
                 for (key, title, value, step) in [
                     ("resolution", "Lightmap resolution %", light.resolution, 25),
@@ -854,10 +924,12 @@ impl MenuView {
                         input
                     })
                     .clone();
-                let switch = Switch::new(SharedString::from(format!("harness-{id}"))).label(title).checked(pref.enabled).on_click(
-                    cx.listener(move |_, on: &bool, _, cx| {
-                        cx.emit(Action::Harness(id.into(), "enabled".into(), on.to_string()));
-                    }),
+                let switch = self.keyed_switch(
+                    &format!("harness-{id}"),
+                    Switch::new(SharedString::from(format!("harness-{id}"))).label(title).checked(pref.enabled),
+                    pref.enabled,
+                    move |on| Action::Harness(id.into(), "enabled".into(), on.to_string()),
+                    cx,
                 );
                 let line =
                     div()
@@ -905,10 +977,14 @@ impl MenuView {
                 }
                 let pref = s.character_harnesses.get(&id).cloned().unwrap_or_default();
                 let toggle_id = id.clone();
-                let toggle = Switch::new(SharedString::from(format!("roster-{id}")))
-                    .label(name.clone())
-                    .checked(!s.disabled_characters.contains(&id))
-                    .on_click(cx.listener(move |_, on: &bool, _, cx| cx.emit(Action::RosterEnabled(toggle_id.clone(), *on))));
+                let enabled = !s.disabled_characters.contains(&id);
+                let toggle = self.keyed_switch(
+                    &format!("roster-{id}"),
+                    Switch::new(SharedString::from(format!("roster-{id}"))).label(name.clone()).checked(enabled),
+                    enabled,
+                    move |on| Action::RosterEnabled(toggle_id.clone(), on),
+                    cx,
+                );
                 let edit_id = id.clone();
                 let harness = self.selector(
                     format!("{name} launch harness"),

@@ -62,15 +62,17 @@ impl MenuView {
                 ((selected + 1 < self.chapters.len()).then_some(selected + 1), "Next chapter →"),
             ] {
                 if let Some(idx) = idx {
-                    nav = nav.child(self.skin.button(
-                        format!("chapter-{idx}"),
+                    let id = format!("chapter-{idx}");
+                    let button = self.skin.button(
+                        id.clone(),
                         label,
                         cx.listener(move |v, _, _, cx| {
                             v.section = idx.to_string();
                             v.scroll.set_offset(Default::default());
                             cx.notify();
                         }),
-                    ));
+                    );
+                    nav = nav.child(self.spot(&id, button, cx));
                 }
             }
             root = root.child(nav);

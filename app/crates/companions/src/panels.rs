@@ -208,6 +208,9 @@ fn button_styled(id: String, label: String, primary: bool) -> Stateful<Div> {
         .items_center()
         .justify_center()
         .text_color(crate::rpg::color(if primary { "gold" } else { "textPrimary" }))
+        // Where the arrow keys reach it (`Main::reach`), the keyboard's place shows; a button nothing focuses
+        // keeps its size.
+        .focus_visible(|d| d.border_1().border_color(crate::rpg::color("goldHighlight")))
         .cursor_pointer()
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
         .child(skin.control_background(crate::rpg::Skin::Button))
@@ -262,6 +265,96 @@ impl Main {
     /// A panel's body, by kind.
     pub(crate) fn panel_body(&mut self, kind: PanelKind, list_w: f64, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         self.sync_fields(window, cx);
+        // A panel Main draws itself has its own arrow keys' map: its controls join it while it is drawn.
+        let Some((nav, scroll)) = self.panel_scroll(kind) else { return self.panel_content(kind, list_w, window, cx) };
+        // The Bestiary scrolls its creatures and their detail itself.
+        let scrolls: Vec<gpui::ScrollHandle> = match kind {
+            PanelKind::Bestiary => vec![self.bestiary.scroll.clone(), self.bestiary.detail_scroll.clone()],
+            _ => vec![scroll],
+        };
+        let handles: Vec<&gpui::ScrollHandle> = scrolls.iter().collect();
+        nav.reveal_pending(&handles);
+        nav.begin(&[crate::keynav::FREE]);
+        // Just opened: its first control takes the keyboard once there is one (what it shows may still be on its
+        // way), unless the keyboard went elsewhere first.
+        if self.panel_entering.get_mut(&kind).is_some_and(|e| e.wants(window, cx)) {
+            nav.want(&[crate::keynav::FREE]);
+        }
+        self.building_nav = Some(nav.clone());
+        let body = self.panel_content(kind, list_w, window, cx);
+        self.building_nav = None;
+        let ended = nav.end(window, cx);
+        if ended.found {
+            self.panel_entering.remove(&kind);
+        }
+        if ended.moved.is_some() {
+            cx.notify();
+        }
+        div()
+            .w_full()
+            .min_w_0()
+            .on_key_down(cx.listener(move |this, ev: &gpui::KeyDownEvent, window, cx| {
+                let handles: Vec<&gpui::ScrollHandle> = scrolls.iter().collect();
+                if ev.keystroke.modifiers.modified() {
+                    return;
+                }
+                // An open creature's detail has the keyboard (as it opens): on to its first control.
+                if kind == PanelKind::Bestiary
+                    && crate::keynav::Dir::of(&ev.keystroke.key).is_some()
+                    && this.bestiary.detail_focus.as_ref().is_some_and(|f| f.is_focused(window))
+                {
+                    if let Some(first) = this.bestiary.detail_entry.clone()
+                        && nav.focus(&first, window, cx).is_some()
+                    {
+                        nav.reveal_in(&first, &handles);
+                    }
+                    cx.stop_propagation();
+                    cx.notify();
+                    return;
+                }
+                // From a field of the panel's own (a search), Down goes to its first control.
+                let into = ev.keystroke.key == "down" && nav.focused(window).is_none();
+                let moved = nav.arrow(&ev.keystroke.key, window, cx, &handles).or_else(|| {
+                    let to = into.then(|| nav.go(crate::keynav::FREE, window, cx)).flatten()?;
+                    nav.reveal_in(&to.1, &handles);
+                    Some(to)
+                });
+                if moved.is_some() {
+                    cx.stop_propagation();
+                    cx.notify();
+                }
+            }))
+            .child(body)
+            .into_any_element()
+    }
+
+    /// The arrow keys' map of a panel Main draws itself, and what its window scrolls with; None for a panel that
+    /// is a view of its own.
+    pub(crate) fn panel_scroll(&mut self, kind: PanelKind) -> Option<(std::rc::Rc<crate::keynav::KeyNav>, gpui::ScrollHandle)> {
+        matches!(
+            kind,
+            PanelKind::Party | PanelKind::Broadcast | PanelKind::Projects | PanelKind::Beacon | PanelKind::Waifudex | PanelKind::Bestiary
+        )
+        .then(|| self.panel_nav.entry(kind).or_insert_with(|| (Default::default(), gpui::ScrollHandle::new())).clone())
+    }
+
+    /// As `reach`, for a control that keeps the keyboard with a focus handle of its own.
+    pub(crate) fn reach_with(&self, id: &str, handle: &gpui::FocusHandle, el: Stateful<Div>) -> Stateful<Div> {
+        match &self.building_nav {
+            Some(nav) => nav.adopt(crate::keynav::FREE, id, handle, el),
+            None => el,
+        }
+    }
+
+    /// Puts a control of the panel being drawn in its arrow keys' map, reached by where it is drawn.
+    pub(crate) fn reach(&self, id: &str, el: Stateful<Div>, cx: &gpui::App) -> Stateful<Div> {
+        match &self.building_nav {
+            Some(nav) => nav.attach(crate::keynav::FREE, id, el.relative(), cx),
+            None => el,
+        }
+    }
+
+    fn panel_content(&mut self, kind: PanelKind, list_w: f64, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         match kind {
             PanelKind::Inn => {
                 self.inn.clone().map(|v| v.into_any_element()).unwrap_or_else(|| div().child("Choose a waifu to rest.").into_any_element())

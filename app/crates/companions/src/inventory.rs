@@ -27,6 +27,8 @@ pub struct InventoryView {
     pub(crate) width: f64,
     list_scroll: gpui::ScrollHandle,
     detail_scroll: gpui::ScrollHandle,
+    /// The arrow keys' map of the items and their buttons, by where they are drawn.
+    pub(super) nav: crate::keynav::KeyNav,
     query: Entity<gpui_component::input::InputState>,
     picker_query: Entity<gpui_component::input::InputState>,
     selected: Option<String>,
@@ -91,6 +93,7 @@ impl InventoryView {
             width: 900.,
             list_scroll: gpui::ScrollHandle::new(),
             detail_scroll: gpui::ScrollHandle::new(),
+            nav: Default::default(),
             query,
             picker_query,
             selected: None,
@@ -121,13 +124,14 @@ impl InventoryView {
     #[cfg(feature = "selftest")]
     pub fn scope_debug(&self, cx: &gpui::App) -> String {
         format!(
-            "key-items-scope: {:?} titles={:?} visible={} picker={} editing={} selected={:?}",
+            "key-items-scope: {:?} titles={:?} visible={} picker={} editing={} selected={:?} keyboard={:?}",
             self.scope,
             self.data.items.iter().filter(|i| self.scope.as_ref().is_none_or(|p| i.applies_to(p))).map(|i| &i.title).collect::<Vec<_>>(),
             self.filtered(cx).len(),
             self.picking,
             self.editing.is_some(),
-            self.selected
+            self.selected,
+            self.nav.held()
         )
     }
     pub(crate) fn closed(&mut self, cx: &mut Context<Self>) {
@@ -322,8 +326,12 @@ impl Render for InventoryView {
         if let Some(focus) = self.restore_focus.take() {
             window.focus(&focus, cx);
         }
+        self.nav.reveal_pending(&[&self.list_scroll, &self.detail_scroll]);
+        self.nav.begin(&[crate::keynav::FREE]);
         if self.picking {
-            return self.picker_view(window, cx);
+            let picker = self.picker_view(window, cx);
+            self.nav.end(window, cx);
+            return picker;
         }
         let mut el = div().id("inventory").size_full().min_h_0().flex().flex_col().gap(px(crate::tokens::space::M)).text_color(hex(TEXT));
         if self.editing.is_some() {
@@ -463,7 +471,37 @@ impl Render for InventoryView {
                 button("key-reload".into(), "Refresh (keeps your draft)".into()).on_click(cx.listener(|v, _, _, cx| v.load("", cx)))
             }),
         );
-        el.into_any_element()
+        if self.nav.end(window, cx).moved.is_some() {
+            cx.notify();
+        }
+        el
+            // The search keeps Up and Down for itself otherwise: read first, Down leaves it for the items.
+            .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
+                if ev.keystroke.key == "down"
+                    && !ev.keystroke.modifiers.modified()
+                    && gpui::Focusable::focus_handle(v.query.read(cx), cx).is_focused(window)
+                    && let Some((_, id)) = v.nav.go(crate::keynav::FREE, window, cx)
+                {
+                    v.nav.reveal_in(&id, &[&v.list_scroll, &v.detail_scroll]);
+                    cx.stop_propagation();
+                    cx.notify();
+                }
+            }))
+            .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
+                if ev.keystroke.modifiers.modified() {
+                    return;
+                }
+                let from = v.nav.focused(window);
+                if v.nav.arrow(&ev.keystroke.key, window, cx, &[&v.list_scroll, &v.detail_scroll]).is_some() {
+                    cx.stop_propagation();
+                    cx.notify();
+                } else if ev.keystroke.key == "up" && from.is_some() {
+                    // Up from the top: the search.
+                    v.query.update(cx, |s, cx| s.focus(window, cx));
+                    cx.stop_propagation();
+                }
+            }))
+            .into_any_element()
     }
 }
 

@@ -241,13 +241,14 @@ impl Main {
             .gap(px(crate::tokens::space::S))
             .child(div().flex_1().min_w(px(160.)).child(Input::new(&query).cleanable(true).aria_label("Search the Waifudex")));
         for (filter, label) in [(Filter::All, "All"), (Filter::Favorites, "Favorites"), (Filter::Deployed, "Deployed")] {
+            let filter_id = format!("dex-filter-{label}");
             toolbar = toolbar.child(
-                button(format!("dex-filter-{label}"), label.into()).when(self.waifudex.filter == filter, |d| d.bg(hex(0x565468))).on_click(
-                    cx.listener(move |m, _, _, cx| {
+                self.reach(&filter_id, button(filter_id.clone(), label.into()), cx)
+                    .when(self.waifudex.filter == filter, |d| d.bg(hex(0x565468)))
+                    .on_click(cx.listener(move |m, _, _, cx| {
                         m.waifudex.filter = filter;
                         cx.notify();
-                    }),
-                ),
+                    })),
             );
         }
         let gap = crate::tokens::space::L as f64;
@@ -255,6 +256,10 @@ impl Main {
         let columns = ((available + gap) / 276.).floor().max(1.);
         let width = ((available - (columns - 1.) * gap) / columns).min(340.) as f32;
         let mut grid = div().w_full().flex().flex_wrap().items_start().gap(px(crate::tokens::space::L));
+        // The keyboard comes into the Waifudex on its first card.
+        if let (Some(nav), Some(first)) = (&self.building_nav, ids.first()) {
+            nav.home(crate::keynav::FREE, &format!("waifudex-{first}-open"));
+        }
         for id in &ids {
             let c = self.roster.characters[id].clone();
             let rec = self.dex_record(id);
@@ -334,41 +339,47 @@ impl Main {
                     .flex_col()
                     .child(self.rpg.chrome(Skin::PartyCard))
                     .child(
-                        div()
-                            .id(SharedString::from(format!("waifudex-{id}-open")))
-                            .relative()
-                            .track_focus(&focus)
-                            .tab_index(0)
-                            .role(gpui::Role::Button)
-                            .aria_label(format!("Open {name} profile"))
-                            .cursor_pointer()
-                            .focus_visible(|s| s.bg(hex(0xe3d7a3)))
-                            .hover(|s| s.bg(gpui::rgba(0xe3d7a318)))
-                            .on_hover(move |over, _, cx| hover_mini.update(cx, |s, cx| s.play(*over, cx)))
-                            .on_click(cx.listener(move |m, _, w, cx| m.open_waifudex_preview(&open_id, snapshot.clone(), w, cx)))
-                            .on_key_down(cx.listener(move |m, e: &gpui::KeyDownEvent, w, cx| {
-                                if matches!(e.keystroke.key.as_str(), "enter" | "space") {
-                                    m.open_waifudex_preview(&key_id, key_snapshot.clone(), w, cx);
-                                    cx.stop_propagation();
-                                }
-                            }))
-                            .child(
-                                div()
-                                    .relative()
-                                    .h(px(52.))
-                                    .flex()
-                                    .items_center()
-                                    .justify_center()
-                                    .px(px(12.))
-                                    .py(px(10.))
-                                    .text_center()
-                                    .text_size(px(name_size))
-                                    .whitespace_nowrap()
-                                    .text_color(parse_hex(&c.plate))
-                                    .child(self.rpg.chrome(Skin::PartyName))
-                                    .child(div().relative().child(c.name.clone())),
-                            )
-                            .child(portrait),
+                        self.reach_with(
+                            &format!("waifudex-{id}-open"),
+                            &focus,
+                            div().id(SharedString::from(format!("waifudex-{id}-open"))).relative(),
+                        )
+                        .track_focus(&focus)
+                        .tab_index(0)
+                        .role(gpui::Role::Button)
+                        .aria_label(format!("Open {name} profile"))
+                        .cursor_pointer()
+                        .focus_visible(|s| s.bg(hex(0xe3d7a3)))
+                        .hover(|s| s.bg(gpui::rgba(0xe3d7a318)))
+                        .on_hover(move |over, _, cx| hover_mini.update(cx, |s, cx| s.play(*over, cx)))
+                        .on_click(cx.listener(move |m, ev: &gpui::ClickEvent, w, cx| {
+                            if !ev.is_keyboard() {
+                                m.open_waifudex_preview(&open_id, snapshot.clone(), w, cx)
+                            }
+                        }))
+                        .on_key_down(cx.listener(move |m, e: &gpui::KeyDownEvent, w, cx| {
+                            if matches!(e.keystroke.key.as_str(), "enter" | "space") {
+                                m.open_waifudex_preview(&key_id, key_snapshot.clone(), w, cx);
+                                cx.stop_propagation();
+                            }
+                        }))
+                        .child(
+                            div()
+                                .relative()
+                                .h(px(52.))
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .px(px(12.))
+                                .py(px(10.))
+                                .text_center()
+                                .text_size(px(name_size))
+                                .whitespace_nowrap()
+                                .text_color(parse_hex(&c.plate))
+                                .child(self.rpg.chrome(Skin::PartyName))
+                                .child(div().relative().child(c.name.clone())),
+                        )
+                        .child(portrait),
                     )
                     .child(
                         div()
@@ -423,21 +434,29 @@ impl Main {
                                     .items_center()
                                     .gap(px(crate::tokens::space::S))
                                     .child(
-                                        button(format!("dex-dispatch-{id}"), "Start session…".into())
-                                            .min_h(px(44.))
-                                            .flex_1()
-                                            .on_click(cx.listener(move |m, _, w, cx| m.open_dex_dispatch(&dispatch_id, w, cx))),
+                                        self.reach(
+                                            &format!("dex-dispatch-{id}"),
+                                            button(format!("dex-dispatch-{id}"), "Start session…".into()),
+                                            cx,
+                                        )
+                                        .min_h(px(44.))
+                                        .flex_1()
+                                        .on_click(cx.listener(move |m, _, w, cx| m.open_dex_dispatch(&dispatch_id, w, cx))),
                                     )
                                     .child(
-                                        button(format!("waifudex-{id}-memories"), "".into())
-                                            .aria_label("Memories")
-                                            .flex()
-                                            .items_center()
-                                            .justify_center()
-                                            .size(px(44.))
-                                            .flex_none()
-                                            .child(crate::memories::icon(&self.repo, 20))
-                                            .on_click(cx.listener(move |m, _, w, cx| m.dex_memories(&memory_id, w, cx))),
+                                        self.reach(
+                                            &format!("waifudex-{id}-memories"),
+                                            button(format!("waifudex-{id}-memories"), "".into()),
+                                            cx,
+                                        )
+                                        .aria_label("Memories")
+                                        .flex()
+                                        .items_center()
+                                        .justify_center()
+                                        .size(px(44.))
+                                        .flex_none()
+                                        .child(crate::memories::icon(&self.repo, 20))
+                                        .on_click(cx.listener(move |m, _, w, cx| m.dex_memories(&memory_id, w, cx))),
                                     ),
                             ),
                     ),
@@ -456,11 +475,13 @@ impl Main {
                     .gap(px(crate::tokens::space::M))
                     .items_center()
                     .child(div().text_color(hex(DIM)).child(format!("{} / {} waifus", ids.len(), self.roster.characters.len())))
-                    .child(button("dex-refresh".into(), "Refresh".into()).on_click(cx.listener(|m, _, _, cx| {
-                        m.waifudex.memory = None;
-                        m.refresh_observe(true, cx);
-                        cx.notify();
-                    }))),
+                    .child(self.reach("dex-refresh", button("dex-refresh".into(), "Refresh".into()), cx).on_click(cx.listener(
+                        |m, _, _, cx| {
+                            m.waifudex.memory = None;
+                            m.refresh_observe(true, cx);
+                            cx.notify();
+                        },
+                    ))),
             )
             .when(ids.is_empty(), |d| d.child(companion_hub::copy::no_match("waifus", "search or filter")))
             .children(self.notices.get("settings-save").cloned().map(|s| div().child(s)))

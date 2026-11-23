@@ -107,6 +107,7 @@ impl Main {
         }
         if let Some(i) = self.wins.iter().position(|w| matches!(&w.content, Content::Panel(k) if *k == kind)) {
             self.wins.remove(i);
+            self.panel_entering.remove(&kind);
             if kind == PanelKind::KeyItems {
                 self.inventory.update(cx, |v, cx| v.closed(cx));
             }
@@ -138,6 +139,9 @@ impl Main {
         if kind == PanelKind::Memories {
             self.memories.update(cx, |v, cx| v.reload(cx));
         }
+        if kind == PanelKind::Machine && !self.view_session.restoring {
+            self.machine.update(cx, |v, cx| v.open(cx));
+        }
         let n = self.wins.iter().filter(|w| matches!(w.content, Content::Panel(_))).count() as f64;
         let (w, h) = kind.size();
         let (vw, vh) = self.viewport;
@@ -149,6 +153,12 @@ impl Main {
         if matches!(kind, PanelKind::QuestBoard | PanelKind::Quests | PanelKind::Leaderboard | PanelKind::Party) {
             self.refresh_board(true, cx);
             self.refresh_observe(true, cx);
+        }
+        // The Party, the Beacon, the Waifudex and the Bestiary open with the keyboard on their first card
+        // (Broadcast and Projects leave it for their text fields).
+        if !self.view_session.restoring && matches!(kind, PanelKind::Party | PanelKind::Beacon | PanelKind::Waifudex | PanelKind::Bestiary)
+        {
+            self.panel_entering.entry(kind).or_default().start();
         }
         self.z += 1;
         self.wins.push(FloatingWin { key: format!("panel-{}", kind.id()), content: Content::Panel(kind), bx, folded: false, z: self.z });
@@ -614,6 +624,8 @@ impl Main {
                 }
                 (None, Some(kind)) => {
                     let list_w = f64::from(w) - if rpg_window { 48.0 } else { 32.0 };
+                    // What a panel Main draws itself scrolls with, so that its arrow keys can scroll it.
+                    let scroll = if let Body::Panel(k) = &kind { self.panel_scroll(*k).map(|(_, s)| s) } else { None };
                     let (id, inner) = match kind {
                         Body::Panel(kind) => (format!("panel-body-{}", kind.id()), self.panel_body(kind, list_w, window, cx)),
                         Body::Quest(id) => (format!("quest-body-{id}"), self.quest_detail(&id, window, cx)),
@@ -625,6 +637,7 @@ impl Main {
                         .min_w_0()
                         .min_h_0()
                         .when(!retained_panel, |d| d.overflow_y_scroll())
+                        .when_some(scroll.filter(|_| !retained_panel), |d, s| d.track_scroll(&s))
                         .when(retained_panel, |d| d.overflow_hidden())
                         .p(px(12.))
                         .flex()

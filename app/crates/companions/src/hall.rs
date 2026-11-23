@@ -68,6 +68,12 @@ pub struct HallView {
     scroll: ScrollHandle,
     detail_scroll: ScrollHandle,
     renders: usize,
+    /// The hall itself, which keeps the keyboard when none of its controls has it.
+    focus: FocusHandle,
+    /// The arrow keys' map: the waifus' cards and the detail's buttons, by where they are drawn.
+    nav: crate::keynav::KeyNav,
+    /// The first control of the detail as last drawn: where an arrow goes from the detail itself.
+    detail_entry: std::cell::RefCell<Option<String>>,
 }
 impl gpui::EventEmitter<HallEvent> for HallView {}
 impl HallView {
@@ -122,6 +128,9 @@ impl HallView {
             rank_focus: None,
             scroll: ScrollHandle::new(),
             detail_scroll: ScrollHandle::new(),
+            focus: cx.focus_handle(),
+            nav: Default::default(),
+            detail_entry: Default::default(),
             renders: 0,
         }
     }
@@ -235,7 +244,7 @@ impl HallView {
     }
     pub fn debug(&self) -> String {
         format!(
-            "hall: rows={} results={} selected={:?} project={:?} detail={} podium={} sidebar={} shown={} scroll={:?} renders={} first={:?} selected_rank={:?}",
+            "hall: rows={} results={} selected={:?} project={:?} detail={} podium={} sidebar={} shown={} scroll={:?} renders={} first={:?} selected_rank={:?} keyboard={:?}",
             self.rows.len(),
             self.indices().len(),
             self.selected,
@@ -247,8 +256,51 @@ impl HallView {
             self.scroll.offset(),
             self.renders,
             self.rows.first().map(|r| &r.character),
-            self.rows.iter().position(|r| Some(&r.character) == self.selected.as_ref()).map(|i| i + 1)
+            self.rows.iter().position(|r| Some(&r.character) == self.selected.as_ref()).map(|i| i + 1),
+            self.nav.held()
         )
+    }
+    /// Puts a control of the detail in the arrow keys' map, noting the first.
+    fn at_detail(&self, id: &str, el: gpui::Stateful<Div>, cx: &gpui::App) -> gpui::Stateful<Div> {
+        self.detail_entry.borrow_mut().get_or_insert_with(|| id.to_string());
+        self.at(id, el, cx)
+    }
+    /// Puts a control in the arrow keys' map.
+    fn at(&self, id: &str, el: gpui::Stateful<Div>, cx: &gpui::App) -> gpui::Stateful<Div> {
+        self.nav.attach(crate::keynav::FREE, id, el.relative(), cx)
+    }
+    /// The arrow keys: through the cards and the detail by where they are drawn; Down from the search goes to
+    /// the first card (or the chosen one), Up from the top back to the search.
+    fn key(&mut self, key: &str, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::keynav::{Dir, FREE};
+        let Some(dir) = Dir::of(key) else { return };
+        let handles = [&self.scroll, &self.detail_scroll];
+        let in_search = self.input.read(cx).focus_handle(cx).is_focused(window);
+        let from = self.nav.focused(window);
+        if in_search {
+            if dir != Dir::Down {
+                return;
+            }
+            if let Some((_, id)) = self.nav.go(FREE, window, cx) {
+                self.nav.reveal_in(&id, &handles);
+            }
+        } else if self.detail_focus.is_focused(window) {
+            // The detail itself has the keyboard (as it opens): on to its first control.
+            let Some(first) = self.detail_entry.borrow().clone() else { return };
+            if self.nav.focus(&first, window, cx).is_some() {
+                self.nav.reveal_in(&first, &handles);
+            }
+        } else if self.nav.arrow(key, window, cx, &handles).is_none() {
+            if from.is_none() && self.focus.is_focused(window) {
+                self.nav.go(FREE, window, cx);
+            } else if dir == Dir::Up && from.is_some() {
+                window.focus(&self.input.read(cx).focus_handle(cx), cx);
+            } else {
+                return;
+            }
+        }
+        cx.stop_propagation();
+        cx.notify();
     }
     fn stat(&self, label: &str, value: String, icon: &str) -> Div {
         div().min_w_0().flex_1().flex().items_center().gap(px(crate::tokens::space::S)).child(self.art(icon, 24.)).child(
@@ -285,13 +337,13 @@ impl HallView {
             .child(format!("{} average impact", fmt_metric(row.impact)))
             .children((self.selected.as_ref() == Some(&id)).then(|| div().text_color(color("gold")).child("Selected")));
         let selected_id = id.clone();
+        let details = self.skin.party_button(
+            format!("hall-details-{id}"),
+            "View contributions",
+            cx.listener(move |v, _, w, cx| v.select(&selected_id, w, cx)),
+        );
         let footer = div().w_full().child(
-            self.skin
-                .party_button(
-                    format!("hall-details-{id}"),
-                    "View contributions",
-                    cx.listener(move |v, _, w, cx| v.select(&selected_id, w, cx)),
-                )
+            self.at(&format!("hall-details-{id}"), details, cx)
                 .w_full()
                 .min_h(px(32.))
                 .py(px(4.))
@@ -312,6 +364,7 @@ impl HallView {
             body,
             footer,
             cx.listener(move |v, _, w, cx| v.select(&id, w, cx)),
+            Some(&self.nav),
             cx,
         )
         .into_any_element()
@@ -322,7 +375,8 @@ impl HallView {
         };
         let mut body = div().relative().flex().flex_col().gap(px(crate::tokens::space::M));
         if !sidebar {
-            body = body.child(self.skin.button("hall-back", "← Back to honor roll", cx.listener(|v, _, w, cx| v.back(w, cx))).w_full());
+            let back = self.skin.button("hall-back", "← Back to honor roll", cx.listener(|v, _, w, cx| v.back(w, cx)));
+            body = body.child(self.at_detail("hall-back", back, cx).w_full());
         }
         let side = 96.;
         body = body.child(self.heading("Waifu detail")).child(
@@ -386,10 +440,14 @@ impl HallView {
                             .gap(px(crate::tokens::space::S))
                             .child(
                                 crate::ui::icon_only(
-                                    self.skin.button(
-                                        format!("hall-chat-{chat}"),
-                                        "",
-                                        cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Chat(chat.clone()))),
+                                    self.at_detail(
+                                        &format!("hall-chat-{chat}"),
+                                        self.skin.button(
+                                            format!("hall-chat-{chat}"),
+                                            "",
+                                            cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Chat(chat.clone()))),
+                                        ),
+                                        cx,
                                     ),
                                     crate::ui::ActionIcon::Chat,
                                     "Open chat",
@@ -398,10 +456,14 @@ impl HallView {
                             )
                             .child(
                                 crate::ui::icon_only(
-                                    self.skin.button(
-                                        format!("hall-locate-{terminal}"),
-                                        "",
-                                        cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Locate(terminal.clone()))),
+                                    self.at_detail(
+                                        &format!("hall-locate-{terminal}"),
+                                        self.skin.button(
+                                            format!("hall-locate-{terminal}"),
+                                            "",
+                                            cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Locate(terminal.clone()))),
+                                        ),
+                                        cx,
                                     ),
                                     crate::ui::ActionIcon::Locate,
                                     "Locate on its island",
@@ -442,41 +504,39 @@ impl HallView {
         let available = quests.len();
         for q in quests.into_iter().take(self.contribution_limit) {
             let id = q.id.clone();
+            let quest = self.skin.control(
+                format!("hall-quest-{id}"),
+                format!("Open completed quest: {}", q.title),
+                Skin::HallLeader,
+                cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Quest(id.clone()))),
+            );
             body = body.child(
-                self.skin
-                    .control(
-                        format!("hall-quest-{id}"),
-                        format!("Open completed quest: {}", q.title),
-                        Skin::HallLeader,
-                        cx.listener(move |_, _, _, cx| cx.emit(HallEvent::Quest(id.clone()))),
-                    )
-                    .w_full()
-                    .p(px(12.))
-                    .child(
-                        div()
-                            .relative()
-                            .flex()
-                            .flex_col()
-                            .gap(px(crate::tokens::space::XS))
-                            .child(div().line_clamp(2).text_ellipsis().child(q.title.clone()))
-                            .child(
-                                div()
-                                    .text_color(color("textSecondary"))
-                                    .text_size(px(crate::tokens::text::CAPTION))
-                                    .child(format!("{} · Open quest ›", self.project_name(&q.project))),
-                            ),
-                    ),
+                self.at_detail(&format!("hall-quest-{}", q.id), quest, cx).w_full().p(px(12.)).child(
+                    div()
+                        .relative()
+                        .flex()
+                        .flex_col()
+                        .gap(px(crate::tokens::space::XS))
+                        .child(div().line_clamp(2).text_ellipsis().child(q.title.clone()))
+                        .child(
+                            div()
+                                .text_color(color("textSecondary"))
+                                .text_size(px(crate::tokens::text::CAPTION))
+                                .child(format!("{} · Open quest ›", self.project_name(&q.project))),
+                        ),
+                ),
             );
         }
         if available > self.contribution_limit {
-            body = body.child(self.skin.button(
+            let more = self.skin.button(
                 "hall-more-quests",
                 "More contributions",
                 cx.listener(|v, _, _, cx| {
                     v.contribution_limit += 12;
                     cx.notify()
                 }),
-            ));
+            );
+            body = body.child(self.at_detail("hall-more-quests", more, cx));
         }
         let missing = row.completed.saturating_sub(available as u64);
         if missing > 0 {
@@ -517,6 +577,13 @@ impl gpui::Render for HallView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.renders += 1;
         self.skin.begin();
+        self.nav.reveal_pending(&[&self.scroll, &self.detail_scroll]);
+        self.nav.begin(&[crate::keynav::FREE]);
+        self.detail_entry.borrow_mut().take();
+        // The keyboard comes into the honor roll on the chosen waifu's card, or the first.
+        if let Some(id) = self.selected.clone().or_else(|| self.indices().first().map(|i| self.rows[*i].character.clone())) {
+            self.nav.home(crate::keynav::FREE, &format!("hall-rank-{id}-open"));
+        }
         if self.focus_on_open {
             self.focus_on_open = false;
             self.launcher = window.focused(cx);
@@ -645,18 +712,15 @@ impl gpui::Render for HallView {
             }
             list = list.child(cards);
             if indices.len() > self.limit {
-                list = list.child(
-                    self.skin
-                        .button(
-                            "hall-more",
-                            format!("Show more · {} of {}", self.limit, indices.len()),
-                            cx.listener(|v, _, _, cx| {
-                                v.limit += model::PAGE_SIZE;
-                                cx.notify()
-                            }),
-                        )
-                        .w_full(),
+                let more = self.skin.button(
+                    "hall-more",
+                    format!("Show more · {} of {}", self.limit, indices.len()),
+                    cx.listener(|v, _, _, cx| {
+                        v.limit += model::PAGE_SIZE;
+                        cx.notify()
+                    }),
                 );
+                list = list.child(self.at("hall-more", more, cx).w_full());
             }
             div()
                 .flex_1()
@@ -668,9 +732,23 @@ impl gpui::Render for HallView {
                 .when(sidebar && self.selected.is_some(), |d| d.child(self.detail(true, cx)))
                 .into_any_element()
         };
+        let ended = self.nav.end(window, cx);
+        if ended.moved.is_some() {
+            cx.notify();
+        }
+        if ended.lost {
+            window.focus(&self.focus, cx);
+        }
         div()
             .id("hall-of-legends")
+            .track_focus(&self.focus)
             .tab_group()
+            // The search field keeps Down for itself otherwise: read first, it leaves the field.
+            .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
+                if ev.keystroke.key == "down" && !ev.keystroke.modifiers.modified() && v.input.read(cx).focus_handle(cx).is_focused(w) {
+                    v.key("down", w, cx);
+                }
+            }))
             .role(Role::Region)
             .aria_label("Hall of Legends, all-time completed quest rankings")
             .size_full()
@@ -690,6 +768,8 @@ impl gpui::Render for HallView {
                         cx.emit(HallEvent::Close)
                     }
                     cx.stop_propagation();
+                } else if !ev.keystroke.modifiers.modified() {
+                    v.key(ev.keystroke.key.as_str(), w, cx);
                 }
             }))
             .child(top)

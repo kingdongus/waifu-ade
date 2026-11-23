@@ -335,9 +335,11 @@ impl MenuView {
                     .hover(|d| d.text_color(color("gold")).bg(gpui::rgba(0xf0dfc214)))
                     .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Clear").build(w, cx))
                     .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                    .on_click(move |_, w, cx| {
+                    .on_click(move |ev, w, cx| {
                         cx.stop_propagation();
-                        click(&(), w, cx);
+                        if !ev.is_keyboard() {
+                            click(&(), w, cx);
+                        }
                     })
                     .on_key_down(move |e, w, cx| {
                         if matches!(e.keystroke.key.as_str(), "enter" | "space") {

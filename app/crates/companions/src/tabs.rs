@@ -135,6 +135,10 @@ impl Main {
         if let Tab::Panel { kind } = &self.tabs[i] {
             match kind.menu() {
                 Some(page) => self.menus[&page].update(cx, |v, cx| v.open(cx)),
+                None if *kind == crate::PanelKind::Machine => {
+                    window.blur(cx);
+                    self.machine.update(cx, |v, cx| v.open(cx));
+                }
                 None => window.blur(cx),
             }
         }
@@ -722,6 +726,7 @@ impl Main {
                     .child(self.quest_detail(&id, window, cx))
             });
             let width = f64::from(page_w - beside_w - pad * 2.).max(0.);
+            let scroll = self.panel_scroll(kind).map(|(_, s)| s);
             let body = self.panel_body(kind, width, window, cx);
             // A page lays out and scrolls its own parts; the others scroll as a whole.
             let own_scroll = kind.menu().is_some();
@@ -733,6 +738,7 @@ impl Main {
                 .min_h_0()
                 .when(own_scroll, |d| d.overflow_hidden())
                 .when(!own_scroll, |d| d.overflow_y_scroll())
+                .when_some(scroll.filter(|_| !own_scroll), |d, s| d.track_scroll(&s))
                 .p(px(pad))
                 .flex()
                 .flex_col()
@@ -913,7 +919,7 @@ impl Main {
             })
             .collect();
         format!(
-            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={}",
+            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={} panel_keyboard={:?}",
             self.active_tab,
             self.pinned_tabs,
             self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
@@ -922,7 +928,13 @@ impl Main {
             self.child_chat.as_ref().map(|(p, m, _)| format!("{p}>{}", m.terminal)),
             self.notifications.entries.len(),
             self.notifications.unseen(),
-            self.bell_open
+            self.bell_open,
+            {
+                // Where the keyboard is in each panel Main draws itself, by panel.
+                let mut held: Vec<(&str, String)> = self.panel_nav.iter().filter_map(|(k, (nav, _))| Some((k.id(), nav.held()?))).collect();
+                held.sort();
+                held
+            }
         )
     }
 }

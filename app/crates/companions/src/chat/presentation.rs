@@ -237,7 +237,12 @@ impl ChatView {
                             cx.stop_propagation();
                         }
                     }))
-                    .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Uber))),
+                    // Enter and Space act as they go down: not again as they come up.
+                    .on_click(cx.listener(|_, ev: &gpui::ClickEvent, _, cx| {
+                        if !ev.is_keyboard() {
+                            cx.emit(ChatEvent::Uber)
+                        }
+                    })),
             )
             .child(
                 control("chat-detach", "⧉")

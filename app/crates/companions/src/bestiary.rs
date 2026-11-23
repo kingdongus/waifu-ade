@@ -39,10 +39,12 @@ pub(crate) struct BestiaryState {
     selected: Option<Key>,
     hit: bool,
     hit_task: Option<Task<()>>,
-    scroll: ScrollHandle,
-    detail_scroll: ScrollHandle,
+    pub(crate) scroll: ScrollHandle,
+    pub(crate) detail_scroll: ScrollHandle,
     focuses: HashMap<Key, FocusHandle>,
-    detail_focus: Option<FocusHandle>,
+    pub(crate) detail_focus: Option<FocusHandle>,
+    /// The first control of the open creature's detail, as last drawn: where an arrow goes from the detail.
+    pub(crate) detail_entry: Option<String>,
     rasters: HashMap<(String, u32, bool), Arc<RenderImage>>,
 }
 impl Default for BestiaryState {
@@ -60,6 +62,7 @@ impl Default for BestiaryState {
             detail_scroll: ScrollHandle::new(),
             focuses: HashMap::new(),
             detail_focus: None,
+            detail_entry: None,
             rasters: HashMap::new(),
         }
     }
@@ -296,12 +299,10 @@ impl Main {
             );
         if let Some(error) = &self.bestiary_progress.error {
             root = root.child(
-                div()
-                    .flex()
-                    .flex_wrap()
-                    .gap(px(crate::tokens::space::S))
-                    .child(format!("Could not refresh progress: {error}"))
-                    .child(button("bestiary-retry", "Retry").on_click(cx.listener(|m, _, _, cx| m.refresh_bestiary(true, cx)))),
+                div().flex().flex_wrap().gap(px(crate::tokens::space::S)).child(format!("Could not refresh progress: {error}")).child(
+                    self.reach("bestiary-retry", button("bestiary-retry", "Retry"), cx)
+                        .on_click(cx.listener(|m, _, _, cx| m.refresh_bestiary(true, cx))),
+                ),
             );
         }
         if let Some(error) = self.hub.read(cx).progress_error() {
@@ -339,8 +340,9 @@ impl Main {
         );
         let mut filters = div().flex_none().flex().flex_wrap().items_center().gap(px(crate::tokens::space::S));
         for tier in 0..=5 {
+            let tier_id = format!("bestiary-tier-{tier}");
             filters = filters.child(
-                button(format!("bestiary-tier-{tier}"), if tier == 0 { "All" } else { "" })
+                self.reach(&tier_id, button(tier_id.clone(), if tier == 0 { "All" } else { "" }), cx)
                     .flex()
                     .items_center()
                     .justify_center()
@@ -380,8 +382,9 @@ impl Main {
             let count = all.iter().filter(|k| k.0 == b.id && progress(&snapshot, k).total > 0).count();
             let id = b.id.clone();
             let selected = id == self.bestiary.biome;
+            let biome_id = format!("bestiary-biome-{id}");
             rail = rail.child(
-                button(format!("bestiary-biome-{id}"), format!("{}  {count}/{total}", b.name))
+                self.reach(&biome_id, button(biome_id.clone(), format!("{}  {count}/{total}", b.name)), cx)
                     .flex_none()
                     .whitespace_nowrap()
                     .text_size(px(crate::tokens::text::BODY))
@@ -417,6 +420,10 @@ impl Main {
             .items_start()
             .content_start()
             .gap(px(crate::tokens::space::M));
+        // The keyboard comes into the Bestiary on its first creature.
+        if let (Some(nav), Some(first)) = (&self.building_nav, visible.first()) {
+            nav.home(crate::keynav::FREE, &format!("specimen-{}-{}", first.0, first.1));
+        }
         for key in &visible {
             let e = enemy(key);
             let p = progress(&snapshot, key);
@@ -428,10 +435,9 @@ impl Main {
             let keyboard_open = key.clone();
             let selected = self.bestiary.selected.as_ref() == Some(key);
             let stage = self.bestiary.stage(&self.repo, &key.0, e, card_w - 20., shown, false, w);
+            let specimen_id = format!("specimen-{}-{}", key.0, key.1);
             grid = grid.child(
-                div()
-                    .id(SharedString::from(format!("specimen-{}-{}", key.0, key.1)))
-                    .relative()
+                self.reach_with(&specimen_id, &focus, div().id(SharedString::from(specimen_id.clone())).relative())
                     .w(px(card_w))
                     .flex_none()
                     .p(px(10.))
@@ -448,7 +454,11 @@ impl Main {
                     .cursor_pointer()
                     .hover(|d| d.border_color(hex(0xb6ab92)))
                     .focus_visible(|d| d.border_color(hex(0xfff4d5)))
-                    .on_click(cx.listener(move |m, _, w, cx| m.open_specimen(open.clone(), w, cx)))
+                    .on_click(cx.listener(move |m, ev: &gpui::ClickEvent, w, cx| {
+                        if !ev.is_keyboard() {
+                            m.open_specimen(open.clone(), w, cx)
+                        }
+                    }))
                     .on_key_down(cx.listener(move |m, e: &gpui::KeyDownEvent, w, cx| {
                         if matches!(e.keystroke.key.as_str(), "enter" | "space") {
                             m.open_specimen(keyboard_open.clone(), w, cx);
@@ -503,6 +513,7 @@ impl Main {
         w: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        self.bestiary.detail_entry = None;
         let pane = div()
             .id("bestiary-detail")
             .relative()
@@ -570,18 +581,24 @@ impl Main {
         if revealed {
             let duration = if self.settings.reduced_motion { 120 } else { 160 };
             detail = detail
-                .child(button("bestiary-hit", "Preview hit").on_click(cx.listener(move |m, _, _, cx| {
-                    m.bestiary.stop_preview();
-                    m.bestiary.hit = true;
-                    m.bestiary.hit_task = Some(cx.spawn(async move |this, cx| {
-                        cx.background_executor().timer(Duration::from_millis(duration)).await;
-                        let _ = this.update(cx, |m, cx| {
-                            m.bestiary.hit = false;
-                            cx.notify();
-                        });
-                    }));
-                    cx.notify();
-                })))
+                .child(
+                    {
+                        self.bestiary.detail_entry.get_or_insert_with(|| "bestiary-hit".into());
+                        self.reach("bestiary-hit", button("bestiary-hit", "Preview hit"), cx)
+                    }
+                    .on_click(cx.listener(move |m, _, _, cx| {
+                        m.bestiary.stop_preview();
+                        m.bestiary.hit = true;
+                        m.bestiary.hit_task = Some(cx.spawn(async move |this, cx| {
+                            cx.background_executor().timer(Duration::from_millis(duration)).await;
+                            let _ = this.update(cx, |m, cx| {
+                                m.bestiary.hit = false;
+                                cx.notify();
+                            });
+                        }));
+                        cx.notify();
+                    })),
+                )
                 .child(div().relative().child(format!("Lifetime defeats: {}", p.total)))
                 .child(div().relative().child(format!("First defeated: {}", p.first_at.map(date).unwrap_or("Not recorded".into()))))
                 .child(div().relative().child(format!("First defeated by: {first_actor}")))
@@ -606,15 +623,21 @@ impl Main {
         let mut navigation = div().relative().flex_none().w_full().flex().justify_between().gap(px(crate::tokens::space::S));
         for (label, next) in [("← Previous", index.checked_sub(1)), ("Next →", (index + 1 < visible.len()).then_some(index + 1))] {
             let target = next.map(|i| visible[i].clone());
-            navigation = navigation.child(
-                button(format!("bestiary-nav-{label}"), label).when(target.is_none(), |d| d.opacity(0.4).tab_stop(false)).on_click(
-                    cx.listener(move |m, _, w, cx| {
-                        if let Some(key) = &target {
-                            m.open_specimen(key.clone(), w, cx);
-                        }
-                    }),
-                ),
-            );
+            // At either end of the list the button leads nowhere: not a place for the keyboard.
+            let id = format!("bestiary-nav-{label}");
+            let nav_button = if target.is_some() {
+                self.bestiary.detail_entry.get_or_insert_with(|| id.clone());
+                self.reach(&id, button(id.clone(), label), cx)
+            } else {
+                button(id.clone(), label)
+            };
+            navigation = navigation.child(nav_button.when(target.is_none(), |d| d.opacity(0.4).tab_stop(false)).on_click(cx.listener(
+                move |m, _, w, cx| {
+                    if let Some(key) = &target {
+                        m.open_specimen(key.clone(), w, cx);
+                    }
+                },
+            )));
         }
         pane.child(detail).child(navigation).into_any_element()
     }

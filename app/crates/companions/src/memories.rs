@@ -42,6 +42,8 @@ pub struct MemoryView {
     narrow_roster: bool,
     oldest: bool,
     roster_scroll: ScrollHandle,
+    /// The arrow keys' map of the waifus, memories and buttons, by where they are drawn.
+    nav: crate::keynav::KeyNav,
     list_scroll: HashMap<String, ScrollHandle>,
     search_scroll: ScrollHandle,
     detail_scroll: ScrollHandle,
@@ -57,7 +59,7 @@ impl MemoryView {
     #[cfg(feature = "selftest")]
     pub(crate) fn debug_state(&self, cx: &gpui::App) -> String {
         format!(
-            "actor={} selected={:?} search={} roster_search={} loading={} entries={} snapshot={} global_detail={}",
+            "actor={} selected={:?} search={} roster_search={} loading={} entries={} snapshot={} global_detail={} keyboard={:?}",
             self.character,
             self.selected,
             self.query.read(cx).value(),
@@ -65,7 +67,8 @@ impl MemoryView {
             self.loading,
             self.entries.values().map(Vec::len).sum::<usize>(),
             self.snapshot.len(),
-            self.search_detail
+            self.search_detail,
+            self.nav.held()
         )
     }
 
@@ -102,6 +105,7 @@ impl MemoryView {
             narrow_roster: false,
             oldest: false,
             roster_scroll: ScrollHandle::new(),
+            nav: Default::default(),
             list_scroll: HashMap::new(),
             search_scroll: ScrollHandle::new(),
             detail_scroll: ScrollHandle::new(),
@@ -212,8 +216,59 @@ impl MemoryView {
     }
 }
 
+impl MemoryView {
+    /// A button of the browser, in the arrow keys' map.
+    fn button(&self, id: String, label: String, cx: &gpui::App) -> gpui::Stateful<gpui::Div> {
+        self.nav.attach(crate::keynav::FREE, &id.clone(), button(id, label), cx)
+    }
+    /// Everything that scrolls here, for the arrow keys to bring a control into view.
+    fn scrolls(&self) -> Vec<ScrollHandle> {
+        [&self.roster_scroll, &self.search_scroll, &self.detail_scroll].into_iter().chain(self.list_scroll.values()).cloned().collect()
+    }
+}
+
 impl Render for MemoryView {
     fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let scrolls = self.scrolls();
+        self.nav.reveal_pending(&scrolls.iter().collect::<Vec<_>>());
+        self.nav.begin(&[crate::keynav::FREE]);
+        let body = self.draw(w, cx);
+        if self.nav.end(w, cx).moved.is_some() {
+            cx.notify();
+        }
+        div()
+            .size_full()
+            .min_h_0()
+            .flex()
+            .flex_col()
+            // From a search field, Down goes to the first waifu or memory (not from the fields of a memory being
+            // edited, where Down is for the text).
+            .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
+                if ev.keystroke.key == "down"
+                    && !ev.keystroke.modifiers.modified()
+                    && v.editing.is_none()
+                    && v.nav.focused(w).is_none()
+                    && let Some((_, id)) = v.nav.go(crate::keynav::FREE, w, cx)
+                {
+                    v.nav.reveal_in(&id, &v.scrolls().iter().collect::<Vec<_>>());
+                    cx.stop_propagation();
+                    cx.notify();
+                }
+            }))
+            .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
+                if !ev.keystroke.modifiers.modified()
+                    && v.nav.arrow(&ev.keystroke.key, w, cx, &v.scrolls().iter().collect::<Vec<_>>()).is_some()
+                {
+                    cx.stop_propagation();
+                    cx.notify();
+                }
+            }))
+            .child(body)
+    }
+}
+
+impl MemoryView {
+    fn draw(&mut self, w: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         if let Some(f) = self.restore_focus.take() {
             w.focus(&f, cx);
         }
@@ -236,7 +291,7 @@ impl Render for MemoryView {
                     div()
                         .flex()
                         .gap(px(crate::tokens::space::S))
-                        .child(button("memory-save".into(), "Save approved memory".into()).on_click(cx.listener(|v, _, _, cx| {
+                        .child(self.button("memory-save".into(), "Save approved memory".into(), cx).on_click(cx.listener(|v, _, _, cx| {
                             let Some(mut m) = v.editing.clone() else { return };
                             m.title = v.title.read(cx).value().trim().into();
                             m.body = v.body.read(cx).value().trim().into();
@@ -246,7 +301,7 @@ impl Render for MemoryView {
                             m.author = "user".into();
                             v.save(m, cx);
                         })))
-                        .child(button("memory-cancel".into(), "Cancel".into()).on_click(cx.listener(|v, _, _, cx| {
+                        .child(self.button("memory-cancel".into(), "Cancel".into(), cx).on_click(cx.listener(|v, _, _, cx| {
                             v.editing = None;
                             v.reload(cx);
                         }))),

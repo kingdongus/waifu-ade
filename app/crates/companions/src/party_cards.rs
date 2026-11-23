@@ -77,6 +77,7 @@ pub fn card(
     body: Div,
     footer: Div,
     open: impl Fn(&(), &mut Window, &mut App) + 'static,
+    nav: Option<&crate::keynav::KeyNav>,
     cx: &mut App,
 ) -> Stateful<Div> {
     let motion = crate::card_effects::state(&id, cx);
@@ -148,70 +149,77 @@ pub fn card(
         .flex()
         .flex_col()
         .child(skin.chrome(Skin::PartyCard))
-        .child(
-            div()
-                .id(SharedString::from(format!("{id}-open")))
-                .relative()
-                .children(crate::probe::mark(&format!("{id}-open")))
-                .w_full()
-                .flex_none()
-                .min_w_0()
-                .flex()
-                .flex_col()
-                .items_center()
-                .focusable()
-                .tab_index(0)
-                .role(gpui::Role::Button)
-                .aria_label(format!("Open {name}{}", if uber { ". Ubermode on" } else { "" }))
-                .focus_visible(|d| d.bg(hex(0xf0dfc2)))
-                .cursor_pointer()
-                .hover(|d| d.bg(gpui::rgba(0xf0dfc20a)))
-                .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .on_click(move |_, w, cx| {
-                    cx.stop_propagation();
+        .child({
+            // The arrow keys reach the card by its name and portrait, where there is a map for them.
+            let open_id = format!("{id}-open");
+            let opener = div().id(SharedString::from(open_id.clone())).relative();
+            match nav {
+                Some(nav) => nav.attach(crate::keynav::FREE, &open_id, opener, cx),
+                None => opener,
+            }
+            .children(crate::probe::mark(&format!("{id}-open")))
+            .w_full()
+            .flex_none()
+            .min_w_0()
+            .flex()
+            .flex_col()
+            .items_center()
+            .focusable()
+            .tab_index(0)
+            .role(gpui::Role::Button)
+            .aria_label(format!("Open {name}{}", if uber { ". Ubermode on" } else { "" }))
+            .focus_visible(|d| d.bg(hex(0xf0dfc2)))
+            .cursor_pointer()
+            .hover(|d| d.bg(gpui::rgba(0xf0dfc20a)))
+            .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            // Enter and Space act as they go down (below), not again as they come up.
+            .on_click(move |ev, w, cx| {
+                cx.stop_propagation();
+                if !ev.is_keyboard() {
                     click(&(), w, cx);
-                })
-                .on_key_down(move |e, w, cx| {
-                    if matches!(e.keystroke.key.as_str(), "enter" | "space") {
-                        cx.stop_propagation();
-                        key(&(), w, cx);
-                    }
-                })
-                .on_a11y_action(gpui::AccessibleAction::Click, move |_, w, cx| open(&(), w, cx))
-                .child(
-                    div()
-                        .relative()
-                        .w_full()
-                        .min_w_0()
-                        .h(px(54.))
-                        .flex_none()
-                        .px(px(12.))
-                        .py(px(8.))
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .font_family(crate::tokens::HEADING_FONT)
-                        .text_size(px(crate::tokens::text::READING))
-                        .line_height(px(19.))
-                        .text_color(plate)
-                        .text_center()
-                        .gap(px(crate::tokens::space::XS))
-                        .child(skin.chrome(Skin::PartyName))
-                        .child(div().relative().min_w_0().child(name))
-                        .children(unread.then(|| {
-                            div()
-                                .id(SharedString::from(format!("{id}-unread")))
-                                .relative()
-                                .flex_none()
-                                .text_color(hex(0x69cf9a))
-                                .text_size(px(crate::tokens::text::BODY))
-                                .aria_label("New reply")
-                                .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
-                                .child("●")
-                        })),
-                )
-                .child(portrait),
-        )
+                }
+            })
+            .on_key_down(move |e, w, cx| {
+                if matches!(e.keystroke.key.as_str(), "enter" | "space") {
+                    cx.stop_propagation();
+                    key(&(), w, cx);
+                }
+            })
+            .on_a11y_action(gpui::AccessibleAction::Click, move |_, w, cx| open(&(), w, cx))
+            .child(
+                div()
+                    .relative()
+                    .w_full()
+                    .min_w_0()
+                    .h(px(54.))
+                    .flex_none()
+                    .px(px(12.))
+                    .py(px(8.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .font_family(crate::tokens::HEADING_FONT)
+                    .text_size(px(crate::tokens::text::READING))
+                    .line_height(px(19.))
+                    .text_color(plate)
+                    .text_center()
+                    .gap(px(crate::tokens::space::XS))
+                    .child(skin.chrome(Skin::PartyName))
+                    .child(div().relative().min_w_0().child(name))
+                    .children(unread.then(|| {
+                        div()
+                            .id(SharedString::from(format!("{id}-unread")))
+                            .relative()
+                            .flex_none()
+                            .text_color(hex(0x69cf9a))
+                            .text_size(px(crate::tokens::text::BODY))
+                            .aria_label("New reply")
+                            .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
+                            .child("●")
+                    })),
+            )
+            .child(portrait)
+        })
         .child(
             div()
                 .relative()
@@ -292,8 +300,9 @@ impl Main {
         });
         let mut body = live_body(&self.repo, m, row, &id, place);
         let memory_member = m.clone();
+        let memories_id = format!("{id}-memories");
         body = body.child(
-            crate::panels::button(format!("{id}-memories"), "Memories".into())
+            self.reach(&memories_id, crate::panels::button(memories_id.clone(), "Memories".into()), cx)
                 .flex()
                 .items_center()
                 .gap(px(crate::tokens::space::XS))
@@ -312,16 +321,21 @@ impl Main {
             let dismiss = m.clone();
             let key = m.key();
             // Resting is an icon, which leaves the row to Dismiss: that ends the session and keeps its word.
+            let rest_id = format!("{id}-rest");
             foot = foot.child(
                 crate::ui::icon_only(
-                    self.rpg.control(
-                        format!("{id}-rest"),
-                        "",
-                        Skin::PartyAction,
-                        cx.listener(move |this, _, window, cx| {
-                            this.worktree_menu = None;
-                            this.open_inn(rest.clone(), window, cx);
-                        }),
+                    self.reach(
+                        &rest_id,
+                        self.rpg.control(
+                            rest_id.clone(),
+                            "",
+                            Skin::PartyAction,
+                            cx.listener(move |this, _, window, cx| {
+                                this.worktree_menu = None;
+                                this.open_inn(rest.clone(), window, cx);
+                            }),
+                        ),
+                        cx,
                     ),
                     crate::ui::ActionIcon::Rest,
                     format!("Rest {name} at the inn"),
@@ -331,22 +345,23 @@ impl Main {
                 .min_h(px(32.)),
             );
             let busy = self.is_busy(&format!("dismiss:{key}"));
+            let dismiss_id = format!("{id}-dismiss");
+            let dismiss_button = self.rpg.control(
+                dismiss_id.clone(),
+                format!("Dismiss {name}"),
+                if busy { Skin::PartyActionDisabled } else { Skin::PartyAction },
+                cx.listener(move |this, _, window, cx| {
+                    // Move to a stable surviving control before the asynchronous removal.
+                    if close_popup {
+                        this.worktree_popup_focus.focus(window, cx);
+                    } else {
+                        this.hearth_home_focus.focus(window, cx);
+                    }
+                    this.dismiss(&dismiss, cx);
+                }),
+            );
             foot = foot.child(
-                self.rpg
-                    .control(
-                        format!("{id}-dismiss"),
-                        format!("Dismiss {name}"),
-                        if busy { Skin::PartyActionDisabled } else { Skin::PartyAction },
-                        cx.listener(move |this, _, window, cx| {
-                            // Move to a stable surviving control before the asynchronous removal.
-                            if close_popup {
-                                this.worktree_popup_focus.focus(window, cx);
-                            } else {
-                                this.hearth_home_focus.focus(window, cx);
-                            }
-                            this.dismiss(&dismiss, cx);
-                        }),
-                    )
+                self.reach(&dismiss_id, dismiss_button, cx)
                     .flex_1()
                     .min_h(px(32.))
                     .flex()
@@ -387,6 +402,7 @@ impl Main {
                 }
                 cx.notify();
             }),
+            self.building_nav.as_deref(),
             cx,
         )
     }

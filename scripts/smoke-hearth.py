@@ -169,6 +169,13 @@ for name, pair in [("workshop-dispatch", ["workshop", "dispatch-hall"]), ("taver
             args=["--zoom",str(zoom)])
 
 CASES["journal"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--window", "1440x960"], journal_expect='tab=Active', window="panel:quests")
+# The Quest journal from the keyboard: Down from the search goes to the first quest, Right to the one beside
+# it, Enter opens it.
+CASES["journal-keys"] = dict(count=3, journal="mixed", seconds=6, args=["--panel", "quests", "--window", "1440x960","--steps","3.5 press down; 3.9 press right; 4.3 press enter"],
+    window="quest:journal-22")
+# Up from the top quest goes to the search, Up again to the tabs, where Right chooses the next tab.
+CASES["journal-keys-tabs"] = dict(count=3, journal="mixed", seconds=6, args=["--panel", "quests", "--window", "1440x960","--steps","3.5 press down; 3.9 press up; 4.3 press up; 4.7 press right"],
+    journal_expect="tab=In progress")
 CASES["journal-compact"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--window", "768x800"], journal_expect='columns=2')
 CASES["journal-phone"] = dict(count=3, journal="mixed", args=["--panel", "quests", "--window", "360x740"], journal_expect='columns=1')
 CASES["journal-completed"] = dict(count=3, journal="completed", args=["--panel", "quests"], journal_expect='tab=Completed')
@@ -189,6 +196,10 @@ CASES["journal-escape"] = dict(count=3, journal="mixed", args=["--panel", "quest
 # credit for dismissed cards. Unknown character IDs exercise large future rosters.
 for total in (0, 1, 2, 3, 10, 101):
     CASES[f"hall-{total}"] = dict(count=3, hall=total, args=["--panel", "leaderboard", "--window", "1440x960"], hall_expect=f"rows={total}", window="panel:leaderboard")
+# The Hall of Legends from the keyboard: Down from the search to the first card, Right to the next, Down to its
+# View contributions, Enter opens them, Down goes on into them.
+CASES["hall-keys"] = dict(count=3, hall=10, seconds=7, args=["--panel", "leaderboard", "--window", "1440x960","--steps","3.5 press down; 4.0 press right; 4.5 press down; 5.0 press enter; 5.5 press down"],
+    hall_expect='selected=Some("miso")', stdout_expect=['keyboard=Some("hall-chat-tH1")'])
 CASES["hall-compact"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "768x800"], hall_expect="podium=false sidebar=false")
 CASES["hall-phone"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "360x740"], hall_expect="podium=false sidebar=false")
 CASES["hall-detail"] = dict(count=3, hall=10, args=["--panel", "leaderboard", "--window", "600x740", "--press", "m i s o enter"], hall_expect='selected=Some("miso")', hall_detail=True)
@@ -218,6 +229,8 @@ CASES["wayfinder-tab"] = dict(count=3, palette='query=""', args=["--terminal","t
 CASES["chat-vitals-hover"] = dict(count=1,vitals="current",args=["--terminal","tH0","--click-at","120,188"],resources="health: Some(0.0), mana: Some(14.0)")
 CASES["waifudex"] = dict(count=2,args=["--panel","waifudex","--window","1440x960"],window="panel:waifudex")
 CASES["waifudex-card-controls"] = dict(CASES["waifudex"],args=CASES["waifudex"]["args"]+["--scroll-at","250,700,-220"])
+# The Waifudex opens with the keyboard on its first card; Right goes to the next, Enter opens her profile.
+CASES["waifudex-keys"] = dict(count=2,seconds=7,args=["--panel","waifudex","--window","1440x960","--steps","4.5 press right; 5.0 press enter"],preview="character=atlantic-ocean")
 CASES["waifudex-preview"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","180,350"],preview="character=amor")
 CASES["waifudex-preview-next"] = dict(CASES["waifudex-preview"],args=CASES["waifudex-preview"]["args"]+["--press-later","right"],preview="character=atlantic-ocean")
 CASES["waifudex-preview-previous"] = dict(CASES["waifudex-preview"],args=CASES["waifudex-preview"]["args"]+["--press-later","left"],preview="character=amor")
@@ -243,6 +256,12 @@ CASES["card-fx-normal"] = dict(CASES["party-cards-gallery"],uber=0,fx=True)
 CASES["card-fx-uber"] = dict(CASES["party-cards-gallery"],fx=True)
 CASES["card-fx-hover"] = dict(CASES["party-cards-gallery"],uber=0,fx=True,fx_hover=True,args=["--panel","party","--window","1440x960","--scroll-at","180,360,0"])
 CASES["card-fx-combined"] = dict(CASES["card-fx-hover"],uber=4)
+# The Party from the keyboard: it opens on the first waifu's card, Down goes to her Memories button, Up back,
+# and Enter opens her chat.
+CASES["party-keys"] = dict(count=3,seconds=6,args=["--panel","party","--window","1440x960","--steps","3.5 press down; 4.0 press up; 4.4 press enter"],
+    stdout_expect=['windows=["panel:party", "chat:tH0"]'])
+CASES["party-keys-down"] = dict(count=3,seconds=6,args=["--panel","party","--window","1440x960","--steps","3.5 press down"],
+    stdout_expect=['panel_keyboard=[("party", "party-tH0:hearth-smoke-memories")]'])
 CASES["card-fx-keyboard"] = dict(CASES["party-cards-gallery"],fx=True,fx_hover=True,args=["--panel","party","--window","1440x960","--click-at","180,580","--scroll-at","1300,850,0","--press-later","tab"])
 CASES["card-fx-reduced"] = dict(CASES["card-fx-combined"],reduced=True)
 CASES["card-fx-many"] = dict(CASES["party-cards-gallery"],count=20,uber=20,fx=True)
@@ -267,6 +286,8 @@ CASES["party-cards-partial"] = dict(CASES["party-cards-gallery"],vitals="partial
 CASES["party-cards-rest"] = dict(count=1,inn=True,args=["--panel","party","--window","1440x960","--steps","3.1 click party-*-rest"],window="panel:inn")
 CASES["inn"] = dict(count=1, inn=True, args=["--panel","inn"], window="panel:inn")
 CASES["inn-handoff"] = dict(count=1, inn="handoff", args=["--panel","inn","--window","600x620"], window="panel:inn")
+# The Inn opens with the keyboard on Rest once the preview is read; Right goes on to Refresh.
+CASES["inn-keys"] = dict(count=1, inn=True, seconds=6, args=["--panel","inn","--steps","4.5 press right"], window="panel:inn")
 CASES["inn-escape"] = dict(count=1, inn=True, args=["--panel","inn","--press","escape"], window="windows=[]")
 # Each toolbar item opens its panel. Clicked by its place in the bar's order, not by position on screen.
 for toolbar_id, toolbar_index, toolbar_panel in [
@@ -279,6 +300,10 @@ for toolbar_id, toolbar_index, toolbar_panel in [
 CASES["machine"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 click machine-group-projects; 6.2 click machine-sort-memory"], window="panel:machine",
     stdout_expect=["machine: rows=3 sampled=true measured=true sort=memory group=projects"])
 # It samples while it is closed too: opened late, it has its two samples already. Its rows can stand for quests.
+# The Machine opens with the keyboard on its first row: Up goes to the choice above its middle (Tokens / min),
+# Right to the next (Tokens), Enter chooses it.
+CASES["machine-keys"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 press up; 6.0 press right; 6.4 press enter"], window="panel:machine",
+    stdout_expect=["sort=tokens group=waifus"])
 CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 click toolbar-9; 13.0 click machine-group-quests"], window="panel:machine",
     stdout_expect=["machine: rows=3 sampled=true measured=true sort=processor group=quests"])
 # The Dispatch Hall and The Machine can each fill a tab: the title bar's button moves the panel there and its
@@ -320,6 +345,9 @@ CASES["toolbar-narrow-back"] = dict(toolbar_focus=0,count=3,args=["--window","43
 CASES["toolbar-day"] = dict(count=15,lighting={"preset":"day","frozen":True},args=["--click-at","40,830"],window="windows=[]")
 CASES["toolbar-escape"] = dict(count=0,args=["--click-at","40,830","--press-later","escape"],menu_collapsed=True)
 CASES["toolbar-tab"] = dict(count=0,args=["--click-at","40,830","--press-later","tab enter"],window="panel:quest-board")
+# Memories from the keyboard: after a waifu is chosen, Down goes on through the waifus below her.
+CASES["memories-keys"] = dict(CASES["memories"],seconds=6,args=["--panel","memories","--click-at","180,360","--steps","4.0 press down; 4.5 press down"],
+    stdout_expect=['keyboard=Some("memory-actor-azathoth")'])
 CASES["memories-actor"] = dict(CASES["memories"],args=["--panel","memories","--click-at","180,360"])
 CASES["memories-detail"] = dict(CASES["memories-actor"],args=CASES["memories-actor"]["args"]+["--click-later","600,355"])
 CASES["memories-global-search"] = dict(CASES["memories"],memories_multi=True,args=["--panel","memories","--click-at","200,145","--press-later","a n c h o r s"])
@@ -367,6 +395,11 @@ CASES["bestiary-populated"] = dict(CASES["bestiary"],progress_seed=True,progress
 CASES["bestiary-undefeated"] = dict(CASES["bestiary-populated"],args=CASES["bestiary"]["args"]+["--click-at","560,228"],bestiary_expect="biome=forest tier=0 undefeated=true shown=29 revealed=0")
 CASES["bestiary-skulls"] = dict(CASES["bestiary"],args=CASES["bestiary"]["args"]+["--click-at","465,225"],bestiary_expect="biome=forest tier=5 undefeated=false shown=6 revealed=0")
 CASES["bestiary-combined"] = dict(CASES["bestiary-volcano"],seconds=6,args=CASES["bestiary-volcano"]["args"]+["--click-later","255,225","--click-final","560,228"],bestiary_expect="biome=volcano tier=3 undefeated=true shown=6 revealed=0")
+# The Bestiary opens with the keyboard on its first creature (once they are read); Right and Enter open the next.
+CASES["bestiary-keys"] = dict(CASES["bestiary-populated"],seconds=7,args=CASES["bestiary"]["args"]+["--steps","4.5 press right; 5.0 press enter"],stdout_expect=["detail=true"])
+# From an open creature, Down goes into its own buttons, not back to the grid.
+CASES["bestiary-keys-detail"] = dict(CASES["bestiary-keys"],args=CASES["bestiary"]["args"]+["--steps","4.5 press right; 5.0 press enter; 5.6 press down"],
+    stdout_expect=["detail=true",'("bestiary", "bestiary-'])
 CASES["bestiary-revealed-detail"] = dict(CASES["bestiary-populated"],args=CASES["bestiary"]["args"]+["--click-at","510,350"],detail_expect="acorn_shieldling")
 CASES["bestiary-small-detail"] = dict(CASES["bestiary-small"],args=CASES["bestiary-small"]["args"]+["--click-at","270,380"],progress_seed=True,detail_expect="acorn_shieldling")
 CASES["bestiary-search-hidden"] = dict(CASES["bestiary"],args=CASES["bestiary"]["args"]+["--click-at","450,175","--press-later","a c o r n"],detail_expect="None",bestiary_expect="biome=forest tier=0 undefeated=false shown=0 revealed=0")
@@ -385,6 +418,8 @@ CASES["bestiary-load-error"] = dict(count=0,progress_error=True,args=CASES["best
 CASES["key-items"] = dict(count=3, inventory=True, args=["--panel", "key-items", "--focus-project", "/hearth-smoke/project-0"], window="panel:key-items")
 for count in [100,150]:
     CASES[f"key-artifacts-{count}"] = dict(count=3,inventory_count=count,args=["--panel","key-items"],window="panel:key-items")
+# Key Items from the keyboard: Down from the search goes to the chosen item, Down to the next, Enter shows it.
+CASES["key-items-keys"] = dict(CASES["key-artifacts-150"],seconds=6,args=["--panel","key-items","--click-at","180,160","--steps","3.8 press down; 4.2 press down; 4.6 press enter"],stdout_expect=["keyboard=Some(\"key-row-"])
 CASES["key-artifacts-search"] = dict(CASES["key-artifacts-150"],args=["--panel","key-items","--click-at","180,160","--press-later","n e e d l e"])
 CASES["key-artifacts-empty"] = dict(CASES["key-artifacts-150"],args=["--panel","key-items","--click-at","180,160","--press-later","z z z z z"])
 CASES["key-artifacts-picker"] = dict(CASES["key-artifacts-150"],args=["--panel","key-items","--steps","2.6 click key-edit; 3.6 click draft-art"])
@@ -517,11 +552,21 @@ CASES["light-board-selected"] = dict(count=3,journal="mixed",args=["--panel","qu
 CASES["light-board-focus"] = dict(count=3,journal="mixed",args=["--panel","quest-board","--press","tab"])
 CASES["ui-board-search"] = dict(count=3,journal="mixed",args=["--panel","quest-board","--press","c r y s t a l enter"],window="quest:journal-0")
 CASES["ui-board-scroll"] = dict(count=3,journal="mixed",args=["--panel","quest-board","--window","1440x960","--scroll-at","700,550,-600"],menu_scroll="Board")
+# The Quest Board from the keyboard: Down from the search goes to the first quest, Right to the one beside it,
+# Enter opens it.
+CASES["ui-board-keys"] = dict(count=3,journal="mixed",seconds=6,args=["--panel","quest-board","--steps","3.5 press down; 4.0 press right; 4.5 press enter"],
+    window="quest:journal-10")
+# The Workshop from the keyboard: Down goes to the first setting, Space turns it over, Down goes on to a
+# slider and Left moves it a step.
+CASES["ui-workshop-keys"] = dict(count=3,seconds=6,args=["--panel","settings","--steps","3.5 press down; 3.9 press space; 4.3 press down; 4.7 press left"],
+    saved_settings={"weather":False,"weather_intensity":95},stdout_expect=['keyboard=Some("slider-Weather intensity")'])
 CASES["ui-library-search"] = dict(count=3,args=["--panel","library","--press","c o m b a t"],menu_expect='page=Library section=0 query="combat"')
 CASES["ui-library-escape"] = dict(count=3,args=["--panel","library","--press","escape"],window="windows=[]")
 CASES["ui-library-drawer"] = dict(count=3,args=["--panel","library","--window","430x620","--click-at","80,140"],window="panel:library")
 # A switch on the page that opens first: clicked by its setting's key, and the setting is saved.
 CASES["ui-workshop-toggle"] = dict(count=3,args=["--panel","settings","--steps","3.1 click setting-weather"],saved_settings={"weather":False})
+# A switch clicked and then turned over with Space turns over once each time: back to how it was.
+CASES["ui-workshop-click-space"] = dict(count=3,seconds=6,args=["--panel","settings","--steps","3.1 click setting-weather; 3.8 press space"],saved_settings={"weather":True})
 CASES["ui-workshop-accessibility"] = dict(count=3,args=["--panel","settings","--steps","3.1 click menu-section-accessibility"],menu_expect='page=Workshop section=accessibility')
 CASES["usability-particles"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","p a r t i c l e"],menu_expect='query="particle"')
 CASES["usability-lighting"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","a m b i e n t space b r i g h t n e s s"],menu_expect='query="ambient brightness"')
@@ -1898,7 +1943,8 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
         if "expected_sends" in spec:
             assert spec.get("sent_texts", []) == spec["expected_sends"], (name, spec.get("sent_texts"))
         for text in spec.get("stdout_expect", []):
-            assert text in result.stdout, (name, text, result.stdout[-3000:])
+            # On a miss, the lines that speak of the same thing as well as the output's end.
+            assert text in result.stdout, (name, text, [l for l in result.stdout.splitlines() if text.split("=")[0] in l][:4], result.stdout[-3000:])
         # A step that could not find what it names says so; the case must not pass for another reason.
         assert "step: click failed" not in result.stdout, (name, [l for l in result.stdout.splitlines() if l.startswith("step:")])
         if spec.get("detail_expect"):

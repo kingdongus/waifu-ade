@@ -465,8 +465,9 @@ impl RpgUi {
             .cursor_pointer()
             .text_color(color("textPrimary"))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .on_click(move |_, window, cx| {
-                if !disabled {
+            // Enter and Space act as they go down (below); GPUI's own click as they come up would act again.
+            .on_click(move |ev, window, cx| {
+                if !disabled && !ev.is_keyboard() {
                     click(&(), window, cx);
                 }
             })

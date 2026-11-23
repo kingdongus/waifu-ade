@@ -391,7 +391,10 @@ impl HubView {
                             .child(div().text_size(px(12.)).child(label)),
                     ),
             )
-            .on_click(cx.listener(|h, _, window, cx| {
+            .on_click(cx.listener(|h, ev: &gpui::ClickEvent, window, cx| {
+                if ev.is_keyboard() {
+                    return; // Enter and Space act as they go down: not again as they come up.
+                }
                 h.uber_fx.focus.focus(window, cx);
                 h.cycle_awake(cx)
             }))

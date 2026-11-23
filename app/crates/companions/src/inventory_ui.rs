@@ -124,7 +124,9 @@ impl InventoryView {
             .child(div().flex_1().min_w(px(160.)).child(Input::new(&self.query).cleanable(true)))
             .child(self.filter_control(window, cx));
         for (kind, label) in [("note", "+ Key Item"), ("file", "+ File reference")] {
-            toolbar = toolbar.child(button(format!("key-add-{kind}"), label.into()).on_click(cx.listener(move |v, _, w, cx| {
+            let add_id = format!("key-add-{kind}");
+            let add = self.nav.attach(crate::keynav::FREE, &add_id, button(add_id.clone(), label.into()), cx);
+            toolbar = toolbar.child(add.on_click(cx.listener(move |v, _, w, cx| {
                 v.edit(
                     KeyItem {
                         id: format!("item-{}", crate::chat::now_ms()),
@@ -163,9 +165,13 @@ impl InventoryView {
                 cx.notify();
             });
             let current = Some(&id) == self.selected.as_ref();
-            let row = div()
-                .id(format!("key-row-{id}"))
-                .focusable()
+            let row_id = format!("key-row-{id}");
+            if current {
+                self.nav.home(crate::keynav::FREE, &row_id);
+            }
+            let row = self
+                .nav
+                .attach(crate::keynav::FREE, &row_id, div().id(SharedString::from(row_id.clone())).relative(), cx)
                 .tab_index(0)
                 .role(Role::Button)
                 .aria_label(title(item))
@@ -204,7 +210,10 @@ impl InventoryView {
                             d.child(div().text_size(px(crate::tokens::text::BODY)).text_color(hex(GOLD)).child("● Edited"))
                         }),
                 )
-                .on_click(cx.listener(move |v, _, _, cx| {
+                .on_click(cx.listener(move |v, ev: &gpui::ClickEvent, _, cx| {
+                    if ev.is_keyboard() {
+                        return; // Enter and Space act as they go down (below)
+                    }
                     v.selected = Some(id.clone());
                     v.detail_scroll.set_offset(gpui::point(px(0.), px(0.)));
                     v.narrow_detail = true;
@@ -232,10 +241,14 @@ impl InventoryView {
         }
         let mut detail = div().flex_none().p(px(24.)).flex().flex_col().gap(px(crate::tokens::space::L));
         if narrow {
-            detail = detail.child(button("key-back".into(), "← Back to items".into()).on_click(cx.listener(|v, _, _, cx| {
-                v.narrow_detail = false;
-                cx.notify();
-            })));
+            detail = detail.child(
+                self.nav.attach(crate::keynav::FREE, "key-back", button("key-back".into(), "← Back to items".into()), cx).on_click(
+                    cx.listener(|v, _, _, cx| {
+                        v.narrow_detail = false;
+                        cx.notify();
+                    }),
+                ),
+            );
         }
         if let Some(item) = selected {
             if !key_items::artifacts().iter().any(|a| Some(a.id.as_str()) == item.artwork.id.as_deref()) {
@@ -279,21 +292,28 @@ impl InventoryView {
                         .flex()
                         .gap(px(crate::tokens::space::M))
                         .child(
-                            button("key-edit".into(), "Edit".into()).on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
+                            self.nav
+                                .attach(crate::keynav::FREE, "key-edit", button("key-edit".into(), "Edit".into()), cx)
+                                .on_click(cx.listener(move |v, _, w, cx| v.edit(edit.clone(), w, cx))),
                         )
                         // Deleting stands apart from editing.
                         .child(
-                            crate::controls::danger(button("key-delete".into(), "Delete".into()))
-                                .ml(px(crate::controls::DANGER_GAP))
-                                .on_click(cx.listener(move |v, _, _, cx| {
-                                    let old = v.data.clone();
-                                    let mut next = old.clone();
-                                    next.items.retain(|i| i.id != remove);
-                                    if v.persist(next, cx) {
-                                        v.undo = Some(old);
-                                        v.notice = Some("Item removed. Undo is available below.".into());
-                                    }
-                                })),
+                            crate::controls::danger(self.nav.attach(
+                                crate::keynav::FREE,
+                                "key-delete",
+                                button("key-delete".into(), "Delete".into()),
+                                cx,
+                            ))
+                            .ml(px(crate::controls::DANGER_GAP))
+                            .on_click(cx.listener(move |v, _, _, cx| {
+                                let old = v.data.clone();
+                                let mut next = old.clone();
+                                next.items.retain(|i| i.id != remove);
+                                if v.persist(next, cx) {
+                                    v.undo = Some(old);
+                                    v.notice = Some("Item removed. Undo is available below.".into());
+                                }
+                            })),
                         ),
                 );
         } else {
@@ -328,12 +348,16 @@ impl InventoryView {
             )),
         );
         if self.undo.is_some() {
-            result = result.child(button("key-undo".into(), "Undo removal".into()).on_click(cx.listener(|v, _, _, cx| {
-                if let Some(mut old) = v.undo.clone() {
-                    old.revision = v.data.revision;
-                    v.persist(old, cx);
-                }
-            })));
+            result = result.child(
+                self.nav.attach(crate::keynav::FREE, "key-undo", button("key-undo".into(), "Undo removal".into()), cx).on_click(
+                    cx.listener(|v, _, _, cx| {
+                        if let Some(mut old) = v.undo.clone() {
+                            old.revision = v.data.revision;
+                            v.persist(old, cx);
+                        }
+                    }),
+                ),
+            );
         }
         result.into_any_element()
     }

@@ -58,6 +58,11 @@ pub struct JournalView {
     focus_on_open: bool,
     launcher: Option<FocusHandle>,
     warnings: Vec<String>,
+    /// The journal itself, which keeps the keyboard when none of its controls has it.
+    focus: FocusHandle,
+    /// The arrow keys' map: the quests and the project choices, by where they are drawn.
+    nav: crate::keynav::KeyNav,
+    projects_scroll: ScrollHandle,
 }
 impl gpui::EventEmitter<JournalEvent> for JournalView {}
 
@@ -126,6 +131,9 @@ impl JournalView {
             focus_on_open: false,
             launcher: None,
             warnings: vec![],
+            focus: cx.focus_handle(),
+            nav: Default::default(),
+            projects_scroll: ScrollHandle::new(),
         }
     }
     pub fn open(&mut self, cx: &mut Context<Self>) {
@@ -139,7 +147,7 @@ impl JournalView {
     }
     pub fn debug(&self) -> String {
         format!(
-            "journal: tab={} query={:?} scope={:?} sort={:?} results={} first={:?} scroll={:?} columns={}",
+            "journal: tab={} query={:?} scope={:?} sort={:?} results={} first={:?} scroll={:?} columns={} keyboard={:?}",
             self.filter.tab.label(),
             self.filter.query,
             self.filter.scope,
@@ -147,7 +155,8 @@ impl JournalView {
             self.indices.len(),
             self.indices.first().map(|i| &self.quests[*i].id),
             self.scroll.offset(),
-            companion_hub::rpg_ui::layout(self.width).1
+            companion_hub::rpg_ui::layout(self.width).1,
+            self.nav.held()
         )
     }
     /// What the quests have spent; the cards are drawn again when it changed.
@@ -236,6 +245,40 @@ impl JournalView {
         self.filter.tab = tab;
         self.refresh(true, cx);
     }
+    /// The arrow keys: through the quests and the project choices by where they are drawn, and from the top of
+    /// those up to the search field and the tabs (whose Left and Right choose a tab), and back down.
+    fn key(&mut self, key: &str, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::keynav::{Dir, FREE};
+        let Some(dir) = Dir::of(key) else { return };
+        let tab = Tab::ALL.iter().position(|t| *t == self.filter.tab).unwrap_or(0);
+        let on_tab = self.tabs.iter().any(|t| t.is_focused(window));
+        let in_search = gpui::Focusable::focus_handle(self.input.read(cx), cx).is_focused(window);
+        let search = |v: &mut Self, window: &mut Window, cx: &mut Context<Self>| v.input.update(cx, |s, cx| s.focus(window, cx));
+        match dir {
+            Dir::Down if on_tab => search(self, window, cx),
+            Dir::Up if in_search => window.focus(&self.tabs[tab], cx),
+            Dir::Down if in_search => {
+                if let Some((_, id)) = self.nav.go(FREE, window, cx) {
+                    self.nav.reveal_in(&id, &[&self.scroll, &self.projects_scroll]);
+                }
+            }
+            _ if on_tab || in_search => return,
+            _ => {
+                let from = self.nav.focused(window);
+                if self.nav.arrow(key, window, cx, &[&self.scroll, &self.projects_scroll]).is_none() {
+                    if from.is_none() && self.focus.is_focused(window) {
+                        self.nav.go(FREE, window, cx);
+                    } else if dir == Dir::Up && from.is_some() {
+                        search(self, window, cx);
+                    } else {
+                        return;
+                    }
+                }
+            }
+        }
+        cx.stop_propagation();
+        cx.notify();
+    }
     fn name(&self, id: &str) -> String {
         self.roster.characters.get(id).map(|c| c.name.clone()).unwrap_or_else(|| id.to_string())
     }
@@ -306,17 +349,22 @@ impl JournalView {
                 })
                 .child(div().min_w_0().text_size(px(crate::tokens::text::BODY)).text_color(color("textSecondary")).truncate().child(label))
         };
-        self.skin
-            .control(
-                format!("quest-item-{}", q.id),
-                format!("Open quest: {}", q.title),
-                if selected { Skin::SelectedCard } else { Skin::Card },
-                cx.listener(move |v, _, _, cx| {
-                    v.selected = Some(id.clone());
-                    cx.emit(JournalEvent::Open(id.clone()));
-                    cx.notify();
-                }),
-            )
+        let key = format!("quest-item-{}", q.id);
+        if selected {
+            self.nav.home(crate::keynav::FREE, &key);
+        }
+        let control = self.skin.control(
+            key.clone(),
+            format!("Open quest: {}", q.title),
+            if selected { Skin::SelectedCard } else { Skin::Card },
+            cx.listener(move |v, _, _, cx| {
+                v.selected = Some(id.clone());
+                cx.emit(JournalEvent::Open(id.clone()));
+                cx.notify();
+            }),
+        );
+        self.nav
+            .attach(crate::keynav::FREE, &key, control, cx)
             .w(px(width))
             .h(px(if compact { 232. } else { 264. }))
             .p(px(16.))
@@ -385,6 +433,8 @@ impl JournalView {
 impl Render for JournalView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.skin.begin();
+        self.nav.reveal_pending(&[&self.scroll, &self.projects_scroll]);
+        self.nav.begin(&[crate::keynav::FREE]);
         if self.focus_on_open {
             self.focus_on_open = false;
             self.launcher = window.focused(cx);
@@ -604,21 +654,18 @@ impl Render for JournalView {
                     .child(div().text_color(color("textSecondary")).child(message)),
             );
             if filtered {
-                empty = empty.child(
-                    self.skin
-                        .button(
-                            "journal-clear",
-                            "Clear filters",
-                            cx.listener(|v, _, window, cx| {
-                                v.filter.scope = Scope::All;
-                                v.filter.query.clear();
-                                v.input.update(cx, |s, cx| s.set_value("", window, cx));
-                                v.scope_input.update(cx, |s, cx| s.set_selected_index(Some(IndexPath::new(0)), window, cx));
-                                v.refresh(true, cx);
-                            }),
-                        )
-                        .mt(px(12.)),
+                let clear = self.skin.button(
+                    "journal-clear",
+                    "Clear filters",
+                    cx.listener(|v, _, window, cx| {
+                        v.filter.scope = Scope::All;
+                        v.filter.query.clear();
+                        v.input.update(cx, |s, cx| s.set_value("", window, cx));
+                        v.scope_input.update(cx, |s, cx| s.set_selected_index(Some(IndexPath::new(0)), window, cx));
+                        v.refresh(true, cx);
+                    }),
                 );
+                empty = empty.child(self.nav.attach(crate::keynav::FREE, "journal-clear", clear.relative(), cx).mt(px(12.)));
             }
             list = list.child(empty);
         }
@@ -657,6 +704,7 @@ impl Render for JournalView {
                     .child({
                         let mut choices = div()
                             .id("journal-projects")
+                            .track_scroll(&self.projects_scroll)
                             .flex_1()
                             .min_h_0()
                             .overflow_y_scroll()
@@ -672,18 +720,19 @@ impl Render for JournalView {
                                 Scope::Workspace { path, .. } => path.clone(),
                                 _ => "Across all projects".into(),
                             };
+                            let choice = self.skin.control(
+                                format!("journal-scope-{i}"),
+                                title.clone(),
+                                if is_on { Skin::SelectedCard } else { Skin::Card },
+                                cx.listener(move |v, _, window, cx| {
+                                    v.filter.scope = v.scopes[i].0.clone();
+                                    v.scope_input.update(cx, |s, cx| s.set_selected_index(Some(IndexPath::new(i)), window, cx));
+                                    v.refresh(true, cx);
+                                }),
+                            );
                             choices = choices.child(
-                                self.skin
-                                    .control(
-                                        format!("journal-scope-{i}"),
-                                        title.clone(),
-                                        if is_on { Skin::SelectedCard } else { Skin::Card },
-                                        cx.listener(move |v, _, window, cx| {
-                                            v.filter.scope = v.scopes[i].0.clone();
-                                            v.scope_input.update(cx, |s, cx| s.set_selected_index(Some(IndexPath::new(i)), window, cx));
-                                            v.refresh(true, cx);
-                                        }),
-                                    )
+                                self.nav
+                                    .attach(crate::keynav::FREE, &format!("journal-scope-{i}"), choice, cx)
                                     .p(px(12.))
                                     .w_full()
                                     .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(tooltip.clone()).build(w, cx))
@@ -713,14 +762,37 @@ impl Render for JournalView {
             content = content.child(sidebar);
         }
         content = content.child(list);
+        let ended = self.nav.end(window, cx);
+        if ended.moved.is_some() {
+            cx.notify();
+        }
+        if ended.lost {
+            window.focus(&self.focus, cx);
+        }
         div()
             .id("quest-board")
+            .track_focus(&self.focus)
             .tab_group()
-            .on_key_down(cx.listener(|_, ev: &gpui::KeyDownEvent, _, cx| {
+            // The search field keeps Up and Down for itself otherwise: read first, they leave it.
+            .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
+                let key = ev.keystroke.key.as_str();
+                if matches!(key, "up" | "down")
+                    && !ev.keystroke.modifiers.modified()
+                    && gpui::Focusable::focus_handle(v.input.read(cx), cx).is_focused(w)
+                {
+                    v.key(key, w, cx);
+                }
+            }))
+            .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, w, cx| {
                 if ev.keystroke.key == "escape" {
                     cx.emit(JournalEvent::Close);
                     cx.stop_propagation();
+                    return;
                 }
+                if ev.keystroke.modifiers.modified() {
+                    return;
+                }
+                v.key(ev.keystroke.key.as_str(), w, cx);
             }))
             .size_full()
             .min_w_0()

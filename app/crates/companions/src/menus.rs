@@ -158,6 +158,7 @@ pub struct MenuView {
     width: f32,
     scroll: ScrollHandle,
     details_scroll: ScrollHandle,
+    rail_scroll: ScrollHandle,
     /// The pending redraw that moves the signals' ages on.
     age_tick: Option<gpui::Task<()>>,
     focus: FocusHandle,
@@ -167,7 +168,8 @@ pub struct MenuView {
     renders: usize,
     /// The Quest Board's choice of quests by impact and effort, and its order.
     estimates: companion_state::journal::Estimates,
-    /// The arrow keys' map of the page (the Dispatch Hall's).
+    /// The arrow keys' map of the page: the Dispatch Hall's columns, or the other pages' controls by where they
+    /// are drawn.
     nav: crate::keynav::KeyNav,
     /// When the keyboard last moved on to the next signal by itself: an Enter that follows at once was meant
     /// for the signal before, and is not taken.
@@ -264,6 +266,7 @@ impl MenuView {
             width: 900.,
             scroll: ScrollHandle::new(),
             details_scroll: ScrollHandle::new(),
+            rail_scroll: ScrollHandle::new(),
             age_tick: None,
             focus: cx.focus_handle(),
             launcher: None,
@@ -353,16 +356,16 @@ impl MenuView {
     }
     fn button(&self, id: impl Into<SharedString>, title: impl Into<SharedString>, action: Action, cx: &Context<Self>) -> Stateful<Div> {
         let (id, title) = (id.into(), title.into());
-        self.skin
-            .control(
-                id,
-                title.clone(),
-                Skin::Completion(self.page.theme(), Surface::Control),
-                cx.listener(move |v, _, w, cx| {
-                    cx.emit(action.clone());
-                    v.after_decision(&action, w, cx);
-                }),
-            )
+        let control = self.skin.control(
+            id.clone(),
+            title.clone(),
+            Skin::Completion(self.page.theme(), Surface::Control),
+            cx.listener(move |v, _, w, cx| {
+                cx.emit(action.clone());
+                v.after_decision(&action, w, cx);
+            }),
+        );
+        self.spot(&id, control, cx)
             .min_h(px(crate::controls::DEFAULT))
             .px(px(crate::controls::PAD_X))
             .py(px(crate::controls::PAD_Y))
@@ -382,9 +385,10 @@ impl MenuView {
         action: Action,
         cx: &Context<Self>,
     ) -> Stateful<Div> {
-        crate::ui::icon_only(
+        let id: SharedString = id.into();
+        let control = crate::ui::icon_only(
             self.skin.control(
-                id.into(),
+                id.clone(),
                 "",
                 skin,
                 cx.listener(move |v, _, w, cx| {
@@ -396,14 +400,21 @@ impl MenuView {
             ),
             icon,
             label,
-        )
-        .flex_none()
-        .size(px(crate::controls::DEFAULT + 8.))
+        );
+        self.spot(&id, control, cx).flex_none().size(px(crate::controls::DEFAULT + 8.))
+    }
+    /// Puts a control of a page other than the Dispatch Hall in the arrow keys' map, reached by where it is drawn.
+    /// The Dispatch Hall places its own, in rows.
+    fn spot(&self, id: &str, el: Stateful<Div>, cx: &Context<Self>) -> Stateful<Div> {
+        if self.page == Page::Dispatch {
+            return el;
+        }
+        self.nav.attach(crate::keynav::FREE, id, el.relative(), cx)
     }
     /// Puts a control in a row of its own in a column of the arrow keys' map, on the page that has one.
     fn navigable(&self, tag: &'static str, id: &str, home: bool, el: Stateful<Div>, cx: &Context<Self>) -> Stateful<Div> {
         if self.page != Page::Dispatch {
-            return el;
+            return self.spot(id, el, cx);
         }
         self.nav.row(tag);
         if home {
@@ -413,6 +424,10 @@ impl MenuView {
     }
     /// Scrolls what holds the keyboard's control so that all of it shows, or as much of its top as fits.
     fn reveal(&self, (tag, id): &crate::keynav::Place) {
+        if *tag == crate::keynav::FREE || *tag == "rail" {
+            self.nav.reveal_in(id, &[&self.scroll, &self.rail_scroll]);
+            return;
+        }
         let handle = match (*tag, self.width >= 1000.) {
             ("list", true) => &self.scroll,
             ("detail", true) => &self.details_scroll,
@@ -420,6 +435,10 @@ impl MenuView {
             _ => return,
         };
         self.nav.reveal(id, handle);
+    }
+    /// The arrow keys' columns: the Dispatch Hall's three, or one whose controls are reached by where they are.
+    fn nav_columns(&self) -> &'static [&'static str] {
+        if self.page == Page::Dispatch { &["rail", "list", "detail"] } else { &[crate::keynav::FREE] }
     }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {
@@ -545,7 +564,16 @@ impl MenuView {
         self.panel()
             .p(px(16.))
             .h_full()
-            .child(div().id("menu-rail-scroll").relative().h_full().overflow_y_scrollbar().child(content))
+            .child(
+                div()
+                    .id("menu-rail-scroll")
+                    .track_scroll(&self.rail_scroll)
+                    .relative()
+                    .h_full()
+                    .overflow_y_scroll()
+                    .vertical_scrollbar(&self.rail_scroll)
+                    .child(content),
+            )
             .into_any_element()
     }
     fn empty(&self, title: &str, body: &str) -> AnyElement {
@@ -587,7 +615,7 @@ impl gpui::Render for MenuView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.renders += 1;
         self.skin.begin();
-        self.nav.begin(if self.page == Page::Dispatch { &["rail", "list", "detail"] } else { &[] });
+        self.nav.begin(self.nav_columns());
         // Drawn last time: now it can be scrolled to.
         if let Some(to) = self.reveal_next.take() {
             self.reveal(&to);
@@ -685,7 +713,7 @@ impl gpui::Render for MenuView {
         body = body.child(right);
         if self.rail_open && !wide {
             // Only the rail is drawn: only it takes the keyboard.
-            self.nav.begin(if self.page == Page::Dispatch { &["rail", "list", "detail"] } else { &[] });
+            self.nav.begin(self.nav_columns());
             body = div()
                 .flex_1()
                 .min_h_0()
@@ -733,19 +761,24 @@ impl gpui::Render for MenuView {
             }))
             .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
                 let key = ev.keystroke.key.as_str();
-                if v.page == Page::Dispatch && !ev.keystroke.modifiers.modified() {
+                if !ev.keystroke.modifiers.modified() {
                     let in_search = v.input.read(cx).focus_handle(cx).is_focused(window);
+                    let dispatch = v.page == Page::Dispatch;
                     if let Some(dir) = crate::keynav::Dir::of(key) {
                         let from = v.nav.focused(window);
                         let to = v.nav.key(dir, window, cx).or_else(|| match dir {
-                            // From the search field, Down goes into the list.
-                            crate::keynav::Dir::Down if in_search => v.nav.go("list", window, cx),
+                            // From the search field, Down goes into the list (on another page, to its first
+                            // control).
+                            crate::keynav::Dir::Down if in_search => {
+                                v.nav.go(if dispatch { "list" } else { crate::keynav::FREE }, window, cx)
+                            }
                             // The page itself has the keyboard (a button it was on went): back to the open
                             // signal, or the list.
-                            _ if from.is_none() && v.focus.is_focused(window) => v
+                            _ if from.is_none() && v.focus.is_focused(window) && dispatch => v
                                 .nav
                                 .go(if v.selected.is_some() { "detail" } else { "list" }, window, cx)
                                 .or_else(|| v.nav.go("rail", window, cx)),
+                            _ if from.is_none() && v.focus.is_focused(window) => v.nav.go(crate::keynav::FREE, window, cx),
                             _ => None,
                         });
                         if let Some(to) = to {
@@ -754,15 +787,24 @@ impl gpui::Render for MenuView {
                             cx.stop_propagation();
                             return;
                         }
-                        // Up from the top of the list goes to the search field.
-                        if dir == crate::keynav::Dir::Up && from.is_some_and(|(tag, _)| tag == "list") {
+                        // Up from the top of the list (of the page, elsewhere) goes to the search field.
+                        if dir == crate::keynav::Dir::Up && from.is_some_and(|(tag, _)| tag == "list" || tag == crate::keynav::FREE) {
                             v.input.update(cx, |s, cx| s.focus(window, cx));
                             cx.stop_propagation();
                             return;
                         }
                     }
-                    if key == "/" && !in_search {
+                    // "/" and the page keys belong to a text field that has the keyboard (a branch name, a model).
+                    let on_page = v.focus.is_focused(window) || v.nav.focused(window).is_some();
+                    if key == "/" && !in_search && on_page {
                         v.input.update(cx, |s, cx| s.focus(window, cx));
+                        cx.stop_propagation();
+                        return;
+                    }
+                    // Page Up and Page Down scroll the page's content (a chapter of the Library, the quests).
+                    if matches!(key, "pageup" | "pagedown") && !dispatch && on_page {
+                        crate::keynav::page(&v.scroll, key == "pagedown");
+                        cx.notify();
                         cx.stop_propagation();
                         return;
                     }

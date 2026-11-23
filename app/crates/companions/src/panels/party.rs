@@ -58,8 +58,9 @@ impl Main {
                 let name = if project.is_empty() { "All projects".to_string() } else { basename(&project).to_string() };
                 let chosen = self.party_project == project;
                 let p = project.clone();
+                let id = format!("party-filter-{project}");
                 rail = rail.child(
-                    button(format!("party-filter-{project}"), format!("{name} · {n}"))
+                    self.reach(&id, button(id.clone(), format!("{name} · {n}")), cx)
                         .w_full()
                         .when(chosen, |d| d.border_2().border_color(hex(crate::GOLD)))
                         .on_click(cx.listener(move |this, _, _, cx| {
@@ -88,6 +89,10 @@ impl Main {
                 }
             }
         };
+        // The keyboard comes into the Party on the first waifu's card.
+        if let (Some(nav), Some(first)) = (&self.building_nav, members.first()) {
+            nav.home(crate::keynav::FREE, &format!("party-{}-open", first.key()));
+        }
         let group_width = f64::max(1.0, list_w - 12.0);
         let card_w = crate::party_cards::width(group_width - 10.);
         let show_children = members.iter().any(|m| self.child_row(m).is_some_and(|r| !r.children.is_empty()));
@@ -114,13 +119,13 @@ impl Main {
             if let Some(source) = eligible {
                 let busy = self.is_busy(&format!("project-add:{project}"));
                 let (p, t, s) = (project.clone(), source.terminal.clone(), source.spawn.clone());
+                let id = format!("party-project-add-{project}");
                 header = header.child(
-                    button(format!("party-project-add-{project}"), if busy { "…".into() } else { "+".into() })
-                        .px(px(8.))
-                        .py(px(2.))
-                        .on_click(cx.listener(move |this, _, _, cx| {
+                    self.reach(&id, button(id.clone(), if busy { "…".into() } else { "+".into() }), cx).px(px(8.)).py(px(2.)).on_click(
+                        cx.listener(move |this, _, _, cx| {
                             this.project_add(&p, &t, &s, false, cx);
-                        })),
+                        }),
+                    ),
                 );
             }
             if let Some(n) = self.notices.get(&format!("project-add:{project}")) {
@@ -166,8 +171,11 @@ impl Main {
 
     pub(super) fn group_toggle(&self, key: &str, name: String, summary: &str, shut: bool, cx: &mut Context<Self>) -> Stateful<Div> {
         let k = key.to_string();
-        div()
-            .id(SharedString::from(format!("party-toggle-{key}")))
+        let id = format!("party-toggle-{key}");
+        self.reach(&id, div().id(SharedString::from(id.clone())), cx)
+            .focus_visible(|d| d.text_color(hex(crate::GOLD)))
+            // A click leaves the keyboard where it was (a text field), as a button's does.
+            .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
             .flex_1()
             .min_w_0()
             .overflow_hidden()
@@ -222,14 +230,16 @@ impl Main {
             let add_key = format!("add:{path}");
             let busy = self.is_busy(&add_key);
             let (p, t) = (path.to_string(), src.terminal.clone());
+            let id = format!("party-add-{path}");
             controls = controls.child(
-                button(format!("party-add-{path}"), if busy { "…".into() } else { "+".into() })
+                self.reach(&id, button(id.clone(), if busy { "…".into() } else { "+".into() }), cx)
                     .px(px(8.))
                     .py(px(2.))
                     .on_click(cx.listener(move |this, _, _, cx| this.add_companion(&p, &t, false, cx))),
             );
             let (m1, m2) = (src.clone(), src.clone());
-            controls = controls.child(button(format!("party-rename-{path}"), "✎".into()).px(px(8.)).py(px(2.)).on_click(cx.listener(
+            let id = format!("party-rename-{path}");
+            controls = controls.child(self.reach(&id, button(id.clone(), "✎".into()), cx).px(px(8.)).py(px(2.)).on_click(cx.listener(
                 move |this, ev: &gpui::ClickEvent, _, cx| {
                     let (ox, oy, _, _) = this.page_box.get();
                     this.rename_at = Some((f64::from(ev.position().x) - ox, f64::from(ev.position().y) - oy));
@@ -237,8 +247,9 @@ impl Main {
                 },
             )));
             let main = path == project;
+            let id = format!("party-nuke-{path}");
             controls = controls.child(
-                button(format!("party-nuke-{path}"), "☢".into())
+                self.reach(&id, button(id.clone(), "☢".into()), cx)
                     .px(px(8.))
                     .py(px(2.))
                     .text_color(hex(if main { 0xf0bc75 } else { crate::tokens::ERROR }))
@@ -310,8 +321,9 @@ impl Main {
                         "No waifus to reach".to_string()
                     }))
                     .children((n > 0).then(|| {
-                        div()
-                            .id("broadcast-show")
+                        self.reach("broadcast-show", div().id("broadcast-show"), cx)
+                            .focus_visible(|d| d.underline())
+                            .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
                             .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(GOLD))
                             .cursor_pointer()
@@ -323,9 +335,13 @@ impl Main {
                     }))
                     .child(div().flex_1())
                     .child(
-                        button("broadcast-send".into(), if busy { "Sending…".into() } else { "Send".into() })
-                            .when(n == 0 || busy, |d| d.text_color(hex(DIM)))
-                            .on_click(cx.listener(|this, _, _, cx| this.send_broadcast(cx))),
+                        self.reach(
+                            "broadcast-send",
+                            button("broadcast-send".into(), if busy { "Sending…".into() } else { "Send".into() }),
+                            cx,
+                        )
+                        .when(n == 0 || busy, |d| d.text_color(hex(DIM)))
+                        .on_click(cx.listener(|this, _, _, cx| this.send_broadcast(cx))),
                     ),
             );
         if self.broadcast_show {
@@ -351,8 +367,9 @@ impl Main {
             panel = panel.child(list);
         }
         panel = panel.child(
-            div()
-                .id("broadcast-everyone")
+            self.reach("broadcast-everyone", div().id("broadcast-everyone"), cx)
+                .focus_visible(|d| d.text_color(hex(GOLD)))
+                .on_mouse_down(gpui::MouseButton::Left, |_, _, cx| cx.stop_propagation())
                 .flex()
                 .gap(px(crate::tokens::space::S))
                 .items_center()

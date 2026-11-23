@@ -106,7 +106,10 @@ impl Main {
             .border_color(gpui::transparent_black())
             .focus_visible(|d| d.border_color(hex(0xe3d7a3)))
             .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(name.clone()).build(w, cx))
-            .on_click(cx.listener(move |this, _, w, cx| {
+            .on_click(cx.listener(move |this, ev: &gpui::ClickEvent, w, cx| {
+                if ev.is_keyboard() {
+                    return; // Enter and Space act as they go down: not again as they come up.
+                }
                 w.focus(if index == 0 { &this.hearth_home_focus } else { &this.menu_dock.items[index - 1] }, cx);
                 this.toolbar_activate(index, cx);
             }))
