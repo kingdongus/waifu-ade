@@ -523,6 +523,19 @@ impl ChatView {
                                 .flex_1()
                                 .min_h_0()
                                 .overflow_y_scroll()
+                                // A trackpad swipe moves along one axis: a sideways one drifting a little up or down
+                                // scrolls the block sideways only, and does not reach the chat behind it.
+                                .restrict_scroll_to_axis()
+                                .on_scroll({
+                                    let gesture = self.code_gesture.clone();
+                                    move |ev: &gpui::ScrollEvent, _, cx| {
+                                        let mut delta = ev.delta.pixel_delta(px(1.));
+                                        gesture.borrow_mut().filter(&mut delta, ev.touch_phase);
+                                        if delta.y == px(0.) && delta.x != px(0.) {
+                                            cx.stop_propagation();
+                                        }
+                                    }
+                                })
                                 .flex()
                                 .flex_col()
                                 // Each line as wide as its text, not the block's width: a longer one makes the block

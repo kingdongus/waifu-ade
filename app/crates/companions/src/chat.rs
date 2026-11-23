@@ -236,6 +236,9 @@ pub struct ChatView {
     notice: Option<(String, Instant)>,
 
     scroll: ScrollHandle,
+    /// The axis of the scroll gesture over a code block: a sideways one stays in the block instead of also moving
+    /// the chat up or down.
+    code_gesture: std::rc::Rc<std::cell::RefCell<gpui::OngoingScroll>>,
     /// The next render scrolls to the bottom (opened, a message sent, or new lines while at the bottom).
     stick: bool,
     /// Whether the reader has scrolled away from the bottom.
@@ -384,6 +387,7 @@ impl ChatView {
             focus_id: None,
             notice: None,
             scroll: ScrollHandle::new(),
+            code_gesture: Default::default(),
             stick: true,
             reader: Reader::default(),
             seen_size: (0.0, 0.0),
