@@ -479,6 +479,9 @@ impl ChatView {
             // and Copy takes the whole block.
             let copy_text = text.clone();
             let key = format!("{}#{n}", it.id);
+            // Copied says so on the button itself, so that nothing else in the chat moves.
+            let copied = self.copied_code.as_ref().is_some_and(|(k, _)| k == &key);
+            let copied_key = key.clone();
             return div()
                 .h(px(l.h as f32))
                 .w_full()
@@ -507,6 +510,7 @@ impl ChatView {
                                 .child(
                                     div()
                                         .id(SharedString::from(format!("code-copy-{key}")))
+                                        .relative()
                                         .tab_index(0)
                                         .role(gpui::Role::Button)
                                         .aria_label("Copy code")
@@ -515,11 +519,17 @@ impl ChatView {
                                         .hover(|d| d.text_color(hex(colors::LIGHT)))
                                         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                                         .on_click(_cx.listener(move |v, _, _, cx| {
-                                            cx.write_to_clipboard(ClipboardItem::new_string(copy_text.clone()));
-                                            v.notice = Some(("Copied".into(), Instant::now()));
+                                            if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
+                                                println!("copied: {:?}", copy_text);
+                                            } else {
+                                                cx.write_to_clipboard(ClipboardItem::new_string(copy_text.clone()));
+                                            }
+                                            v.copied_code = Some((copied_key.clone(), Instant::now()));
                                             cx.notify();
                                         }))
-                                        .child("Copy"),
+                                        .children(crate::probe::mark("code-copy"))
+                                        .when(copied, |d| d.text_color(hex(colors::LIGHT)))
+                                        .child(if copied { "Copied" } else { "Copy" }),
                                 ),
                         )
                         .child(

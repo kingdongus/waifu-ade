@@ -234,6 +234,8 @@ pub struct ChatView {
     error: Option<String>,
     focus_id: Option<String>,
     notice: Option<(String, Instant)>,
+    /// The code block whose Copy was last pressed, and when: its button says "Copied" for a moment.
+    copied_code: Option<(String, Instant)>,
 
     scroll: ScrollHandle,
     /// The axis of the scroll gesture over a code block: a sideways one stays in the block instead of also moving
@@ -386,6 +388,7 @@ impl ChatView {
             error: None,
             focus_id: None,
             notice: None,
+            copied_code: None,
             scroll: ScrollHandle::new(),
             code_gesture: Default::default(),
             stick: true,
@@ -547,6 +550,10 @@ impl ChatView {
         }
         if self.notice.as_ref().is_some_and(|(_, t)| t.elapsed() > Duration::from_secs(2)) {
             self.notice = None;
+            dirty = true;
+        }
+        if self.copied_code.as_ref().is_some_and(|(_, t)| t.elapsed() > Duration::from_secs(2)) {
+            self.copied_code = None;
             dirty = true;
         }
         if dirty {

@@ -459,6 +459,9 @@ CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True
 # A right-click on a link copies where it goes, and opens nothing.
 CASES["chat-link-copy"] = dict(CASES["chat-overhaul-wide"],chat_link=True,seconds=8,args=CASES["chat-overhaul-wide"]["args"]+["--right-click-link"],
     stdout_expect=['copied: "https://github.com/example/repo/pull/3323"'])
+# Copy on a code block says Copied in its place: the chat does not move for it.
+CASES["chat-code-copy"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,seconds=5.5,args=CASES["chat-overhaul-wide"]["args"]+["--steps","4.0 click code-copy"],
+    stdout_expect=['copied: "let path'])
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["wojak-kujo-pepe-platinum"])

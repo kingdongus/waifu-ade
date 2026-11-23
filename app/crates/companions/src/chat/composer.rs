@@ -696,8 +696,12 @@ impl ChatView {
         if self.interrupting {
             col = col.child(small("Interrupting…".into()));
         }
+        // A passing word (Copied, Link copied) sits over the bottom of the chat, without taking a line: the
+        // chat above does not move for it.
         if let Some((n, _)) = &self.notice {
-            col = col.child(small(n.clone()));
+            col = col.child(div().relative().h(px(0.)).child(
+                small(n.clone()).absolute().bottom(px(2.)).left_0().px(px(6.)).py(px(1.)).bg(hex(colors::FILL)).whitespace_nowrap(),
+            ));
         }
         if let Some(n) = note {
             col = col.child(small(n));
