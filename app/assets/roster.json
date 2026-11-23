@@ -975,7 +975,7 @@
       "fontStep": 8
     },
     "nyalathotep": {
-      "name": "Nyalathotep",
+      "name": "Nyarlathotep",
       "plate": "#C38CDA",
       "stage": [
         "he unveils the diff with a measured flourish",
@@ -1059,7 +1059,7 @@
       "walkSize": 136
     },
     "cthuga": {
-      "name": "Cthuga",
+      "name": "Cthugha",
       "plate": "#F5B65E",
       "stage": [
         "a warm pulse illuminates the diff",
@@ -1080,7 +1080,7 @@
       "walkSize": 136
     },
     "gathanothoa": {
-      "name": "Gathanothoa",
+      "name": "Ghatanothoa",
       "plate": "#C6A17D",
       "stage": [
         "he regards the diff in patient silence",
@@ -1421,7 +1421,7 @@
       "fontStep": 8
     },
     "prince-of-sayans": {
-      "name": "Prince of Sayans",
+      "name": "Prince of Saiyans",
       "plate": "#DE9389",
       "stage": [
         "he inspects the diff with concentrated approval",
@@ -1444,7 +1444,8 @@
       "name": "Brain Head",
       "plate": "#C8A3DE",
       "stage": [
-        "he turns a floating puzzle piece"
+        "he fits the diff together piece by piece",
+        "he turns the listing like a floating puzzle"
       ],
       "frames": [
         "idle",
@@ -1463,7 +1464,8 @@
       "name": "Bruce Fish",
       "plate": "#8EC9DF",
       "stage": [
-        "he studies a many-sided bubble"
+        "he holds the diff up like a many-sided bubble",
+        "he drifts slowly down the listing"
       ],
       "frames": [
         "idle",
@@ -1482,7 +1484,8 @@
       "name": "Capricorn",
       "plate": "#D7BC80",
       "stage": [
-        "he raises a magnifying glass"
+        "he examines the diff under his magnifying glass",
+        "he charts the listing like a patch of sky"
       ],
       "frames": [
         "idle",
@@ -1501,7 +1504,8 @@
       "name": "Carl",
       "plate": "#B7BD8B",
       "stage": [
-        "he pauses his meticulous polishing"
+        "he polishes the diff until it shines",
+        "he goes down the listing with unsettling calm"
       ],
       "frames": [
         "idle",
@@ -1517,10 +1521,11 @@
       "fontStep": 8
     },
     "chad-jakob-and-esau": {
-      "name": "Chad Jakob and Esau",
+      "name": "Chad Jacob and Esau",
       "plate": "#D8AC85",
       "stage": [
-        "the brothers exchange a determined nod"
+        "the brothers lift the diff between them",
+        "the brothers spot each other down the listing"
       ],
       "frames": [
         "idle",
@@ -1539,7 +1544,8 @@
       "name": "Charlie",
       "plate": "#C6B5DF",
       "stage": [
-        "he sets down his candy spoon"
+        "he sighs at the diff, then reads every line",
+        "he stirs through the listing with his candy spoon"
       ],
       "frames": [
         "idle",
@@ -1558,7 +1564,8 @@
       "name": "Cheeky Greed",
       "plate": "#EAC365",
       "stage": [
-        "he performs a tiny victory twirl"
+        "he pockets a good line from the diff with a grin",
+        "he scans the listing for anything shiny"
       ],
       "frames": [
         "idle",
@@ -1577,7 +1584,8 @@
       "name": "Delhitubbies",
       "plate": "#87CFA4",
       "stage": [
-        "the four line up for a synchronized step"
+        "the four step through the diff in time",
+        "the four count off the listing line by line"
       ],
       "frames": [
         "idle",
@@ -1596,7 +1604,8 @@
       "name": "Frogrus The Serpent",
       "plate": "#8CB77B",
       "stage": [
-        "he loops his tail around a ribbon"
+        "he ties a neat bow around the diff",
+        "he slides slowly down the listing, untangling as he goes"
       ],
       "frames": [
         "idle",
@@ -1615,7 +1624,8 @@
       "name": "High IQ Bro",
       "plate": "#C3D5DD",
       "stage": [
-        "he points to the simple solution"
+        "he points to the one line in the diff that matters",
+        "he skims the listing and taps the obvious spot"
       ],
       "frames": [
         "idle",
@@ -1634,7 +1644,8 @@
       "name": "Honse",
       "plate": "#CEAD89",
       "stage": [
-        "he carefully aligns his hoof stamp"
+        "he stamps the diff with careful precision",
+        "he files the listing in neat, labelled order"
       ],
       "frames": [
         "idle",
@@ -1653,7 +1664,8 @@
       "name": "Lord Bumbo",
       "plate": "#D6B46B",
       "stage": [
-        "he sorts a small pile of coins"
+        "he holds the diff up to the light like a new coin",
+        "he counts down the listing like his treasury"
       ],
       "frames": [
         "idle",
@@ -1672,7 +1684,8 @@
       "name": "Low IQ Bro",
       "plate": "#C9B69B",
       "stage": [
-        "he considers the banana thoughtfully"
+        "he looks at the diff and asks a very direct question",
+        "he points at one line in the listing, very sure of it"
       ],
       "frames": [
         "idle",
@@ -1691,7 +1704,8 @@
       "name": "Low Poly Pigeon",
       "plate": "#AEBECD",
       "stage": [
-        "it tilts its angular head"
+        "it tilts its angular head at the diff",
+        "it pecks along the listing, edge to edge"
       ],
       "frames": [
         "idle",
@@ -1710,7 +1724,8 @@
       "name": "Man with Red Egg",
       "plate": "#D89484",
       "stage": [
-        "he rests the stethoscope beside the egg"
+        "he listens to the diff through his stethoscope",
+        "he sets the egg beside the listing and studies both"
       ],
       "frames": [
         "idle",
@@ -1729,7 +1744,8 @@
       "name": "Mid IQ Bro",
       "plate": "#B0BDD5",
       "stage": [
-        "he checks a crowded page of calculations"
+        "he annotates the diff with one equation too many",
+        "he works through the listing on a crowded page of calculations"
       ],
       "frames": [
         "idle",
@@ -1748,7 +1764,8 @@
       "name": "Paul",
       "plate": "#D2A46F",
       "stage": [
-        "he unrolls another length of receipt"
+        "he unrolls the diff like another length of receipt",
+        "he reads the listing to the very end, eyebrow raised"
       ],
       "frames": [
         "idle",
@@ -1767,7 +1784,8 @@
       "name": "Pigeon Man",
       "plate": "#A4B5B9",
       "stage": [
-        "he selects one promising seed"
+        "he inspects the diff seed by seed",
+        "he picks one promising line from the listing"
       ],
       "frames": [
         "idle",
@@ -1786,7 +1804,8 @@
       "name": "Poggy Isaac",
       "plate": "#E7B8AB",
       "stage": [
-        "he breaks into a delighted little dance"
+        "he gasps at the diff, delighted",
+        "he dances a little way down the listing"
       ],
       "frames": [
         "idle",
@@ -1805,7 +1824,8 @@
       "name": "Side Eye Lady",
       "plate": "#C8A488",
       "stage": [
-        "she taps the calculator and raises an eyebrow"
+        "she gives the diff a long sideways look",
+        "she taps her calculator against the listing"
       ],
       "frames": [
         "idle",
@@ -1824,7 +1844,8 @@
       "name": "Tiger Pig",
       "plate": "#E9AC78",
       "stage": [
-        "it gives its butterfly wings a careful flutter"
+        "it flutters over the diff for a better view",
+        "it drifts lightly along the listing"
       ],
       "frames": [
         "idle",
@@ -1843,7 +1864,8 @@
       "name": "Tobacco Baby",
       "plate": "#D7B58D",
       "stage": [
-        "they pause while stacking oversized cartons"
+        "they stack the diff into neat, labelled piles",
+        "they tick off each box in the listing"
       ],
       "frames": [
         "idle",
@@ -1862,7 +1884,8 @@
       "name": "Piggofant",
       "plate": "#E3A4BB",
       "stage": [
-        "they pause while trumpeting"
+        "they lower the trumpet to read the diff closely",
+        "they nod along to each line of the listing"
       ],
       "frames": [
         "idle",
@@ -1881,7 +1904,8 @@
       "name": "Amor",
       "plate": "#D8AE83",
       "stage": [
-        "they lower the bow and consider their aim"
+        "they lower the bow and sight along the diff",
+        "they mark the one line in the listing worth aiming for"
       ],
       "frames": [
         "idle",
@@ -1900,7 +1924,8 @@
       "name": "Sexy Tomato Man",
       "plate": "#ED9B86",
       "stage": [
-        "they pause while flexing"
+        "they flex proudly beside a well-pruned diff",
+        "they check the listing like a row of ripening vines"
       ],
       "frames": [
         "idle",
@@ -1919,7 +1944,8 @@
       "name": "Stylish Bug",
       "plate": "#B7C98A",
       "stage": [
-        "they pause while combing his hair"
+        "he combs a stray line out of the diff",
+        "he smooths the listing with a fond little nod"
       ],
       "frames": [
         "idle",
@@ -1938,7 +1964,8 @@
       "name": "Pilates Hippo",
       "plate": "#B8ACD6",
       "stage": [
-        "they settle into a balanced Pilates pose"
+        "they settle into a balanced pose beside the diff",
+        "they breathe slowly through the listing, one line at a time"
       ],
       "frames": [
         "idle",
@@ -1957,7 +1984,8 @@
       "name": "Oda Madara",
       "plate": "#D99D86",
       "stage": [
-        "they assemble a burger with theatrical concentration"
+        "they stack the diff layer by layer with theatrical concentration",
+        "they inspect the listing like a burger with a suspicious middle"
       ],
       "frames": [
         "idle",
@@ -1976,7 +2004,8 @@
       "name": "Egg-shaped Man",
       "plate": "#DFCBA0",
       "stage": [
-        "they pause while licking"
+        "they give the diff a long, thoughtful taste-test of a look",
+        "they work through the listing like a plate of unfamiliar snacks"
       ],
       "frames": [
         "idle",
@@ -1995,7 +2024,8 @@
       "name": "Balaclava Titan",
       "plate": "#ADB9CC",
       "stage": [
-        "they pause while crushing a wall"
+        "they check whether the diff is load-bearing before touching it",
+        "they clear the rubble out of the listing, line by line"
       ],
       "frames": [
         "idle",
@@ -2014,7 +2044,8 @@
       "name": "Grumpy Bird",
       "plate": "#D4C28F",
       "stage": [
-        "they pause while looking REALLY grumpy"
+        "they peer at the diff with deep, grumpy suspicion",
+        "they jab a claw at the one line in the listing that bothers them"
       ],
       "frames": [
         "idle",
@@ -2033,7 +2064,8 @@
       "name": "Hensen Juang",
       "plate": "#A8C6BA",
       "stage": [
-        "they pause while inspecting a glowing graphics card"
+        "they hold the diff up to the light like a new graphics card",
+        "they benchmark the listing line by line"
       ],
       "frames": [
         "idle",
@@ -2052,7 +2084,8 @@
       "name": "Uchinga Modara",
       "plate": "#C9A5D9",
       "stage": [
-        "they pause while attempting a Susanoo aura with opposing forearms tattooed as the two halves of Madara’s face"
+        "they strike a stance over the diff and wait for the aura",
+        "they run through the listing like a sequence of forms"
       ],
       "frames": [
         "idle",
@@ -2071,7 +2104,8 @@
       "name": "Booty Ghost Man",
       "plate": "#B1CED7",
       "stage": [
-        "they pause while catching a cheeky ghost with an oversized ghost vacuum"
+        "they sweep the diff with the ghost vacuum, listening",
+        "they jot each rattle in the listing on a jar label"
       ],
       "frames": [
         "idle",
@@ -2090,7 +2124,8 @@
       "name": "Chad Cat",
       "plate": "#D6B08A",
       "stage": [
-        "they pause while DJing with tiny turntables beneath enormous paws"
+        "they nudge the diff gently into time",
+        "they bob their head along the listing, counting beats"
       ],
       "frames": [
         "idle",
@@ -2109,7 +2144,8 @@
       "name": "Round Horse",
       "plate": "#CEAF92",
       "stage": [
-        "they pause while jumping absurdly high over a small show-jumping hurdle"
+        "they take a run-up at the diff and clear it cleanly",
+        "they count the fences left in the listing"
       ],
       "frames": [
         "idle",
@@ -2128,7 +2164,8 @@
       "name": "Potato Kid",
       "plate": "#D4BB8B",
       "stage": [
-        "they pause while attempting a tiny scooter wheelie"
+        "they roll up to the diff on a tiny scooter",
+        "they try the listing one wobbly line at a time"
       ],
       "frames": [
         "idle",
@@ -2147,7 +2184,8 @@
       "name": "Mythical Tiger Chicken",
       "plate": "#E3B26F",
       "stage": [
-        "they pause while crowing a spectral tiger roar"
+        "they inspect the diff with a legend’s gravity",
+        "they count the latches in the listing one by one"
       ],
       "frames": [
         "idle",
@@ -2166,7 +2204,8 @@
       "name": "Deadliest Cat",
       "plate": "#C4B58C",
       "stage": [
-        "they pause while stalking a rubber duck with absurd seriousness"
+        "they crouch low and study the diff without blinking",
+        "they stalk slowly down the listing"
       ],
       "frames": [
         "idle",
@@ -2185,7 +2224,8 @@
       "name": "Knowing Moon",
       "plate": "#B6BEDC",
       "stage": [
-        "they pause while revealing a cosmic conspiracy diagram"
+        "they pin the diff to the diagram with a length of red string",
+        "they trace a thread through the listing"
       ],
       "frames": [
         "idle",
@@ -2204,7 +2244,8 @@
       "name": "White Buff Rabbit",
       "plate": "#D4CCD9",
       "stage": [
-        "they pause while curling an oversized carrot like a dumbbell"
+        "they spot you while you lift the diff",
+        "they check the form of each line in the listing"
       ],
       "frames": [
         "idle",
@@ -2223,7 +2264,8 @@
       "name": "Peachy Seel",
       "plate": "#E5AFC2",
       "stage": [
-        "they pause while balancing a peach on its nose"
+        "they balance the diff carefully on their nose",
+        "they steady each wobbly line in the listing"
       ],
       "frames": [
         "idle",
@@ -2242,7 +2284,8 @@
       "name": "Daveed Tamer of Worlds",
       "plate": "#AFC6E0",
       "stage": [
-        "they pause while spinning a miniature Earth like a battle top"
+        "they spin the diff gently to see every side of it",
+        "they plot the next move along the listing"
       ],
       "frames": [
         "idle",
@@ -2261,7 +2304,8 @@
       "name": "Comfy Egg",
       "plate": "#D4BD9A",
       "stage": [
-        "they pause while using a tiny laptop from bed without leaving the blanket"
+        "they tug the blanket closer and read the diff",
+        "they scroll the listing from under the covers"
       ],
       "frames": [
         "idle",
@@ -2280,7 +2324,8 @@
       "name": "Bunny Princess Man",
       "plate": "#E1B2D5",
       "stage": [
-        "they pause while hosting a formal tea party for bunny plush toys"
+        "they set the diff out like a place setting",
+        "they pour a fresh cup beside each guest in the listing"
       ],
       "frames": [
         "idle",
@@ -2299,7 +2344,8 @@
       "name": "Esoteric Egg",
       "plate": "#BEABD9",
       "stage": [
-        "they pause while levitating serenely inside an elaborate magic circle"
+        "they let the diff hover in the circle until it settles",
+        "they trace the listing slowly, line by line"
       ],
       "frames": [
         "idle",
@@ -2318,7 +2364,8 @@
       "name": "Lunk",
       "plate": "#B3C28C",
       "stage": [
-        "they pause while struggling to pull a sword from a tiny pot"
+        "they grip the diff with both hands and try from the other side",
+        "they march through the listing like a dungeon map"
       ],
       "frames": [
         "idle",
@@ -2337,7 +2384,8 @@
       "name": "Darth Frog",
       "plate": "#A4BD9A",
       "stage": [
-        "they pause while levitating a fly"
+        "they raise a webbed hand and lift the diff into view",
+        "they adjust the listing with a delicate twitch of the force"
       ],
       "frames": [
         "idle",
@@ -2356,7 +2404,8 @@
       "name": "Shrek Shirt Magician",
       "plate": "#BACB87",
       "stage": [
-        "they pause while making cookies disappear with suspicious crumbs left behind"
+        "they reveal the diff with a flourish and a few crumbs",
+        "they show the listing line by line, nothing up the sleeve"
       ],
       "frames": [
         "idle",
@@ -2375,7 +2424,8 @@
       "name": "Thicc Goth GF",
       "plate": "#C2A3D4",
       "stage": [
-        "they pause while summoning a tiny bat from a teacup"
+        "they stir their tea and study the diff",
+        "they let the bat hop along the listing and point"
       ],
       "frames": [
         "idle",
@@ -2394,7 +2444,8 @@
       "name": "Buff Peter",
       "plate": "#C9B393",
       "stage": [
-        "they pause while curling an absurdly heavy dumbbell"
+        "they set down the dumbbell to look at the diff",
+        "they count reps down the listing"
       ],
       "frames": [
         "idle",
@@ -2413,7 +2464,8 @@
       "name": "Griffigo",
       "plate": "#D5C6AE",
       "stage": [
-        "they pause while unleashing a dramatic sword slash"
+        "they draw one clean line through the diff",
+        "they mark the listing with a single precise brushstroke"
       ],
       "frames": [
         "idle",
@@ -2432,7 +2484,8 @@
       "name": "Tiger Belly Man",
       "plate": "#E1B382",
       "stage": [
-        "they pause while making his painted tiger roar"
+        "he lets the tiger roar softly at the diff",
+        "he points the tiger’s nose at a line in the listing"
       ],
       "frames": [
         "idle",
@@ -2451,7 +2504,8 @@
       "name": "Gluttony",
       "plate": "#D4AC93",
       "stage": [
-        "they pause while feeding a sandwich to his belly mouth"
+        "he sets his sandwich aside to read the diff",
+        "he works through the listing one bite at a time"
       ],
       "frames": [
         "idle",
@@ -2470,7 +2524,8 @@
       "name": "Intimidating Tax Man",
       "plate": "#D3B289",
       "stage": [
-        "straightens his pi shirt and picks up the phone"
+        "he runs a pencil down the diff, ticking each line",
+        "he checks the listing against his ledger"
       ],
       "frames": [
         "idle",
@@ -2489,7 +2544,8 @@
       "name": "Garlic Frog",
       "plate": "#B9C790",
       "stage": [
-        "steadies the garlic bulb on its back"
+        "it gives a line of the diff a gentle tug to see if it holds",
+        "it reaches across the listing to point at a stray line"
       ],
       "frames": [
         "idle",
@@ -2508,7 +2564,8 @@
       "name": "Mc Weedle",
       "plate": "#E4AE66",
       "stage": [
-        "offers a fry from the carton"
+        "Mc Weedle clips the diff to the ticket rail",
+        "Mc Weedle reads the listing back, line by line"
       ],
       "frames": [
         "idle",
@@ -2527,7 +2584,8 @@
       "name": "Balloon Rat",
       "plate": "#DAA0A9",
       "stage": [
-        "floats over a little map"
+        "Balloon Rat floats over the diff, tracing it like a map",
+        "Balloon Rat plants a tiny flag on one corner of the listing"
       ],
       "frames": [
         "idle",
@@ -2546,7 +2604,8 @@
       "name": "Frog Burglar",
       "plate": "#9CAF82",
       "stage": [
-        "tucks a notebook into a pocket"
+        "Frog Burglar slips a neat inventory of the diff from a pocket",
+        "Frog Burglar taps a loose latch in the listing"
       ],
       "frames": [
         "idle",
@@ -2565,7 +2624,8 @@
       "name": "Goose Medusa",
       "plate": "#91BBA8",
       "stage": [
-        "tilts her head as the snakes settle"
+        "she fixes the diff with a long, level stare",
+        "she tilts her head over the listing as the snakes settle"
       ],
       "frames": [
         "idle",
@@ -2584,7 +2644,8 @@
       "name": "Beholder",
       "plate": "#BD92BE",
       "stage": [
-        "trains an eyestalk on the margin"
+        "Beholder trains an eyestalk on the margin of the diff",
+        "Beholder’s eyes fan out across the listing, then settle on one line"
       ],
       "frames": [
         "idle",
@@ -2603,7 +2664,8 @@
       "name": "Thug Duo",
       "plate": "#E3B175",
       "stage": [
-        "exchange a glance beneath the beak and petals"
+        "they lean over the diff together, one pointing, one checking",
+        "they exchange a glance over the listing beneath the beak and petals"
       ],
       "frames": [
         "idle",
