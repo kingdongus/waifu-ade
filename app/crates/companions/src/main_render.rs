@@ -110,6 +110,21 @@ impl Render for Main {
                 h.deliver(&id, &key, coins, skulls);
             }
         });
+        // A waifu started from the Wayfinder: once she is on the field, the Hub follows her and her chat opens.
+        if let Some((terminal, since)) = self.arriving.clone() {
+            if let Some(member) = self.hub.read(cx).member_by_terminal(&terminal).cloned() {
+                self.arriving = None;
+                if self.active_tab == 0 {
+                    self.hub.update(cx, |h, cx| {
+                        h.focus_member(&terminal, cx);
+                    });
+                }
+                self.open_member(member, window, cx);
+            } else if since.elapsed() > std::time::Duration::from_secs(60) {
+                self.arriving = None;
+                self.toasts.push(("New waifu".into(), "She has not shown on the field after a minute: see the Party.".into()));
+            }
+        }
         self.refresh_board(false, cx);
         self.refresh_observe(false, cx);
         self.refresh_inbox(false, cx);

@@ -207,6 +207,8 @@ CASES["hall-pages"] = dict(count=3, hall=101, args=["--panel", "leaderboard", "-
 CASES["hall-live"] = dict(count=3, hall=10, hall_live=True, args=["--panel", "leaderboard", "--press", "m i s o enter"], seconds=8, hall_expect='selected=Some("miso")')
 CASES["wayfinder-outside"] = dict(count=3, palette="closed", args=["--press","cmd-k","--click-at","4,100"], window="windows=[]")
 CASES["wayfinder-click"] = dict(count=3, palette="closed", args=["--press","cmd-k m i n a","--click-at","590,190"], window="chat:tH0")
+# "Add waifu to …" from the Wayfinder: the Hub comes to the front, and the new waifu's chat opens when she arrives.
+CASES["wayfinder-add"] = dict(count=3, expected=4, fake_add=True, change="arrive", change_after=5.0, seconds=9, palette="closed", args=["--press","cmd-k a d d space w a i f u enter"], window="chat:tH3")
 CASES["wayfinder"] = dict(count=6, palette='query="mina"', args=["--press","cmd-k m i n a"])
 CASES["wayfinder-small"] = dict(count=3, palette='query=""', args=["--press","cmd-k","--window","600x620"])
 CASES["wayfinder-open-chat"] = dict(count=3, palette="closed", args=["--press","cmd-k m i n a enter"], window="chat:tH0")
@@ -1011,7 +1013,13 @@ def serve(listener, spec, errors):
                         frame(1,{"jsonrpc":"2.0","method":"event","params":{"seq":seq,"type":kind,"terminal":f"tH{i}","data":data}})
                     live_count=count
                     next_population=next(cycle,None)
-                if subscribed and spec.get("change") and not changed and time.monotonic()-subscribed > spec.get("change_after",3.0):
+                if subscribed and spec.get("change") == "arrive" and not changed and time.monotonic()-subscribed > spec.get("change_after",3.0):
+                    # A new waifu's terminal shows up, as after `companion-add`.
+                    changed = True
+                    seq += 1
+                    frame(1, {"jsonrpc": "2.0", "method": "event", "params": {
+                        "seq": seq, "type": "created", "terminal": f"tH{spec['count']}", "data": terminal(spec["count"])}})
+                if subscribed and spec.get("change") and spec["change"] != "arrive" and not changed and time.monotonic()-subscribed > spec.get("change_after",3.0):
                     changed = True
                     for i in range(0 if spec["change"] in ("removed", "replaced", "idle-all", "working") else 1, spec["count"]):
                         seq += 1
@@ -1084,6 +1092,12 @@ def run(name, spec, output, binary=None):
         home = root / "home"
         home.mkdir()
         (root / "state").mkdir()
+        if spec.get("fake_add"):
+            # `companion-add`: says which terminal the new waifu has (the fake core shows her a little later).
+            helper = home / "helpers/companion-add"
+            helper.parent.mkdir(exist_ok=True)
+            helper.write_text("#!/bin/sh\necho '" + json.dumps({"terminal": f"tH{spec['count']}", "character": "pepe", "warnings": []}) + "'\n")
+            helper.chmod(0o700)
         if spec.get("fake_dispatch"):
             helper = home / "helpers/companion-waifudex-dispatch"
             helper.parent.mkdir(exist_ok=True)

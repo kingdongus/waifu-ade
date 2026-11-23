@@ -119,7 +119,7 @@ impl Main {
                         .px(px(8.))
                         .py(px(2.))
                         .on_click(cx.listener(move |this, _, _, cx| {
-                            this.project_add(&p, &t, &s, cx);
+                            this.project_add(&p, &t, &s, false, cx);
                         })),
                 );
             }
@@ -226,7 +226,7 @@ impl Main {
                 button(format!("party-add-{path}"), if busy { "…".into() } else { "+".into() })
                     .px(px(8.))
                     .py(px(2.))
-                    .on_click(cx.listener(move |this, _, _, cx| this.add_companion(&p, &t, cx))),
+                    .on_click(cx.listener(move |this, _, _, cx| this.add_companion(&p, &t, false, cx))),
             );
             let (m1, m2) = (src.clone(), src.clone());
             controls = controls.child(button(format!("party-rename-{path}"), "✎".into()).px(px(8.)).py(px(2.)).on_click(cx.listener(
@@ -468,21 +468,28 @@ impl Main {
         .detach();
     }
 
-    /// A random companion in the worktree of this companion.
-    pub(crate) fn add_companion(&mut self, worktree: &str, terminal: &str, cx: &mut Context<Self>) {
+    /// A random companion in the worktree of this companion. `follow`: asked for away from where she will show
+    /// (the Wayfinder): say so, and open her chat on the Hub when she arrives.
+    pub(crate) fn add_companion(&mut self, worktree: &str, terminal: &str, follow: bool, cx: &mut Context<Self>) {
         let key = format!("add:{worktree}");
         let k = key.clone();
+        if follow {
+            self.toasts.push(("New waifu".into(), format!("A waifu is on her way to {}…", basename(worktree))));
+        }
         self.run_action(
             key,
             "companion-add",
             vec![terminal.to_string()],
             true,
             move |this, result, cx| {
-                if let Ok(v) = result {
-                    let w = helpers::warnings(&v);
+                if let Ok(v) = &result {
+                    let w = helpers::warnings(v);
                     if !w.is_empty() {
                         this.notices.insert(k, w);
                     }
+                }
+                if follow {
+                    this.follow_arrival(&result);
                 }
                 cx.notify();
             },
@@ -490,22 +497,39 @@ impl Main {
         );
     }
 
-    /// A new worktree off the main checkout with a random companion.
-    pub(crate) fn project_add(&mut self, project: &str, terminal: &str, spawn: &str, cx: &mut Context<Self>) {
+    /// After a waifu was asked for from the Wayfinder: her chat opens when she is on the field, or it says why not.
+    fn follow_arrival(&mut self, result: &Result<serde_json::Value, String>) {
+        match result {
+            Ok(v) => match v.get("terminal").and_then(|t| t.as_str()) {
+                Some(t) => self.arriving = Some((t.to_string(), std::time::Instant::now())),
+                None => self.toasts.push(("New waifu".into(), "She was started, but the helper did not say where.".into())),
+            },
+            Err(e) => self.toasts.push(("New waifu".into(), format!("No waifu could be started: {e}"))),
+        }
+    }
+
+    /// A new worktree off the main checkout with a random companion. `follow`: as for `add_companion`.
+    pub(crate) fn project_add(&mut self, project: &str, terminal: &str, spawn: &str, follow: bool, cx: &mut Context<Self>) {
         let key = format!("project-add:{project}");
         let (k, pkey) = (key.clone(), format!("project:{project}"));
+        if follow {
+            self.toasts.push(("New worktree".into(), format!("A waifu is on her way to a new worktree in {}…", basename(project))));
+        }
         self.run_action(
             key,
             "companion-project-add",
             vec![terminal.to_string(), spawn.to_string()],
             true,
             move |this, result, cx| {
-                if let Ok(v) = result {
+                if let Ok(v) = &result {
                     this.party_collapsed.remove(&pkey);
-                    let w = helpers::warnings(&v);
+                    let w = helpers::warnings(v);
                     if !w.is_empty() {
                         this.notices.insert(k, w);
                     }
+                }
+                if follow {
+                    this.follow_arrival(&result);
                 }
                 cx.notify();
             },

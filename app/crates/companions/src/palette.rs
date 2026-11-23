@@ -430,8 +430,27 @@ impl Main {
                 self.open_quest(&id, window, cx);
             }
             Target::Rest(m) => self.open_inn(m, window, cx),
-            Target::AddCompanion(m) => self.add_companion(&m.worktree, &m.terminal, cx),
-            Target::AddWorktree(m) => self.project_add(&m.project, &m.terminal, &m.spawn, cx),
+            // The Hub comes to the front at the project, where she will show; her chat opens when she does.
+            Target::AddCompanion(m) => {
+                self.show_where_she_goes(&m.terminal, window, cx);
+                self.add_companion(&m.worktree, &m.terminal, true, cx)
+            }
+            Target::AddWorktree(m) => {
+                self.show_where_she_goes(&m.terminal, window, cx);
+                self.project_add(&m.project, &m.terminal, &m.spawn, true, cx)
+            }
         }
+    }
+}
+
+impl Main {
+    /// The Hub, at the island of the waifu a new one is asked for beside.
+    fn show_where_she_goes(&mut self, terminal: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if self.active_tab != 0 {
+            self.activate_tab(0, window, cx);
+        }
+        self.hub.update(cx, |h, cx| {
+            h.focus_member(terminal, cx);
+        });
     }
 }

@@ -231,6 +231,8 @@ pub(crate) struct Main {
     pub(crate) chat_beside: Option<(String, panels::PanelKind)>,
     /// The chat of a waifu she spawned, shown beside hers in her tab: her terminal, the spawned waifu, her chat.
     pub(crate) child_chat: Option<(String, Member, Entity<ChatView>)>,
+    /// A waifu started from the Wayfinder, by terminal, and since when: her chat opens on the Hub when she arrives.
+    pub(crate) arriving: Option<(String, std::time::Instant)>,
     /// The lines that join her chat to theirs in her tab.
     pub(crate) lineage_links: Entity<lineage_links::LineageLinks>,
     /// Where the rows of the waifus she spawned are scrolled to: the lines follow them.
@@ -417,8 +419,8 @@ impl Main {
                 this.menu = Some((m.clone(), f64::from(at.x) - ox, f64::from(at.y) - oy));
                 cx.notify();
             }
-            HubEvent::Add { worktree, terminal } => this.add_companion(worktree, terminal, cx),
-            HubEvent::ProjectAdd { project, terminal, spawn } => this.project_add(project, terminal, spawn, cx),
+            HubEvent::Add { worktree, terminal } => this.add_companion(worktree, terminal, false, cx),
+            HubEvent::ProjectAdd { project, terminal, spawn } => this.project_add(project, terminal, spawn, false, cx),
             // The main checkout cannot be deleted; its ☢ removes the project from the Hub instead.
             HubEvent::Nuke(m) => {
                 this.edit_worktree(m, if m.worktree == m.project { WorktreeMode::RemoveProject } else { WorktreeMode::Delete }, cx)
@@ -570,6 +572,7 @@ impl Main {
             board_quest: None,
             chat_beside: None,
             child_chat: None,
+            arriving: None,
             lineage_links: cx.new(|_| lineage_links::LineageLinks::new()),
             lineage_scroll: gpui::ScrollHandle::new(),
             inventory,
