@@ -276,6 +276,7 @@ impl ChatView {
                 _ => hex(colors::TEXT).into(),
             }
         };
+        let this = cx.entity().downgrade();
         let seg = |sg: &Seg, letter: &mut usize| -> AnyElement {
             let color = color_of(sg);
             if sg.k.as_deref() == Some("fx") {
@@ -332,11 +333,17 @@ impl ChatView {
                         .left_0()
                         .size_full()
                     });
+                    let (this, copied) = (this.clone(), url.clone());
                     el.relative()
                         .cursor_pointer()
                         .on_mouse_down(MouseButton::Left, move |_, _, cx| {
                             cx.stop_propagation();
                             crate::open_link(&url, cx);
+                        })
+                        // A right-click copies where it goes.
+                        .on_mouse_down(MouseButton::Right, move |_, _, cx| {
+                            cx.stop_propagation();
+                            let _ = this.update(cx, |v, cx| v.copy_link(copied.clone(), cx));
                         })
                         .children(spot)
                         .into_any_element()

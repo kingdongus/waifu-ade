@@ -270,7 +270,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                             println!("select-demo: fewer than two lines drawn");
                         }
                     }
-                    if a.click_link && !clicked_link && elapsed > 6.0 {
+                    if (a.click_link || a.right_click_link) && !clicked_link && elapsed > 6.0 {
                         clicked_link = true;
                         // In a terminal tab: its first link, ⌘-clicked (a plain click would take the terminal over).
                         let term = main.read(cx).active_terminal_view(cx);
@@ -282,6 +282,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                             .or_else(|| if in_terminal { None } else { LINK_SPOTS.lock().ok().and_then(|s| s.last().cloned()) });
                         match spot {
                             Some((x, y, url)) => {
+                                let button = if a.right_click_link { MouseButton::Right } else { MouseButton::Left };
                                 println!("click-link: {url} at ({x:.0}, {y:.0}){}", if cmd { " with ⌘" } else { "" });
                                 let at = gpui::point(px(x), px(y));
                                 let m = gpui::Modifiers { platform: cmd, ..Default::default() };
@@ -291,14 +292,14 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                                     modifiers: m,
                                 }));
                                 events_now.push(gpui::PlatformInput::MouseDown(gpui::MouseDownEvent {
-                                    button: MouseButton::Left,
+                                    button,
                                     position: at,
                                     modifiers: m,
                                     click_count: 1,
                                     first_mouse: false,
                                 }));
                                 events_now.push(gpui::PlatformInput::MouseUp(gpui::MouseUpEvent {
-                                    button: MouseButton::Left,
+                                    button,
                                     position: at,
                                     modifiers: m,
                                     click_count: 1,

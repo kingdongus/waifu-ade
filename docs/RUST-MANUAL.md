@@ -36,7 +36,7 @@ Select text to copy, or right-click a message for its copy action. Code blocks h
 
 **Notifications** that popped up are kept for eight hours behind the ✉ button in the tab bar, newest first, with the full text of a waifu's notice; the button counts what came since you last opened it, and a waifu's notification opens her chat while she is still there. Older ones are removed once an hour.
 
-In a chat, text you mark with the mouse is copied at once, in the terminal too. With a waifu's terminal open in her chat, **Escape** folds it and puts the keyboard back in the message field; **Shift+Escape** sends Escape to her session.
+In a chat, text you mark with the mouse is copied at once, in the terminal too. A click on a link opens it; a right-click copies where it goes. With a waifu's terminal open in her chat, **Escape** folds it and puts the keyboard back in the message field; **Shift+Escape** sends Escape to her session.
 
 **Tabs** are put in order by dragging one onto another. The pin on a tab puts it in front of the others, after the Hub, drawn as its sign and its pin alone; click the pin again to unpin. Pinned tabs keep their order among themselves, are restored pinned, and are not closed by ⌘W or a chat's ×: unpin one first.
 

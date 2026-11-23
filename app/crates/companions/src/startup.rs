@@ -82,6 +82,8 @@ pub(crate) struct Args {
     pub(crate) remove_demo: bool,
     /// `--click-link`: at 6 s, a real mouse click (move, down, up) on the last chat link drawn.
     pub(crate) click_link: bool,
+    /// The self-test right-clicks the chat's last link, as `click_link` clicks it.
+    pub(crate) right_click_link: bool,
     /// `--zoom Z`: the Hub's camera zooms to Z around the view's centre at 1.5 s.
     pub(crate) zoom: Option<f64>,
     /// Self-test: focus the Hearth, optionally click a building through real input dispatch.
@@ -185,6 +187,7 @@ pub(crate) fn args() -> Args {
             "--reward-demo" => a.reward_demo = true,
             "--rename-demo" => a.rename_demo = true,
             "--click-link" => a.click_link = true,
+            "--right-click-link" => a.right_click_link = true,
             "--remove-demo" => a.remove_demo = true,
             "--select-demo" => a.select_demo = true,
             "--nuke-demo" => a.nuke_demo = it.next(),

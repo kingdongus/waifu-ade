@@ -456,6 +456,9 @@ CASES["chat-relayed"] = dict(CASES["chat-overhaul-wide"],chat_relayed="vera",cha
 CASES["chat-relayed-narrow"] = dict(CASES["chat-overhaul-minimum"],chat_relayed="vera",chat_expect="sender_faces=0/1")
 CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True)
 # A code line longer than its block scrolls sideways under the pointer.
+# A right-click on a link copies where it goes, and opens nothing.
+CASES["chat-link-copy"] = dict(CASES["chat-overhaul-wide"],chat_link=True,seconds=8,args=CASES["chat-overhaul-wide"]["args"]+["--right-click-link"],
+    stdout_expect=['copied: "https://github.com/example/repo/pull/3323"'])
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["wojak-kujo-pepe-platinum"])
@@ -1151,6 +1154,11 @@ def run(name, spec, output, binary=None):
             if spec.get("chat_rich"):
                 records[-1]["blocks"]=[dict(t="p",spans=[dict(s="A long code line stays inside this message:")]),dict(t="code",language="rust",text='let path = "'+"a_very_long_component/"*12+'";\nprintln!("{}", path);'),dict(t="p",spans=[dict(s="Text after the code remains readable.")])]
                 records[-2]["attachments"]=[dict(path=str(REPO/"app/assets/portraits/mina/idle.png"),preview="fixture-image",width=128,height=128)]
+            if spec.get("chat_link"):
+                text = "See [#3323](https://github.com/example/repo/pull/3323) for the change."
+                records[-1]["text"] = text
+                records[-1]["parts"] = [dict(t="say", s=text)]
+                records[-1]["blocks"]=[dict(t="p",spans=[dict(s="See "),dict(s="#3323",k="link"),dict(s=" for the change.")])]
             if spec.get("chat_fx"):
                 records[-1]["blocks"]=[dict(t="p",spans=[dict(s="They look good. I'll "),dict(s="forgive product",k="fx",fx="wave"),dict(s=".")])]
             if spec.get("chat_relayed"):

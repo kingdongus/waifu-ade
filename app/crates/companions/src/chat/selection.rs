@@ -104,6 +104,15 @@ impl ChatView {
                     cx.notify();
                 }),
             )
+            .on_mouse_down(
+                MouseButton::Right,
+                cx.listener(|v, ev: &gpui::MouseDownEvent, _, cx| {
+                    if let Some(url) = v.spot_at(ev.position, false).and_then(|at| v.link_at(&at)) {
+                        cx.stop_propagation();
+                        v.copy_link(url, cx);
+                    }
+                }),
+            )
             .when(pieces.iter().any(|p| p.link.is_some()), |d| d.cursor_pointer())
             .child(styled)
             .child(
@@ -183,6 +192,17 @@ impl ChatView {
     }
 
     /// Copies the chat's selected text, if any (the self-test prints it instead).
+    /// A right-click on a link copies where it goes.
+    pub(super) fn copy_link(&mut self, url: String, cx: &mut Context<Self>) {
+        if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
+            println!("copied: {url:?}");
+        } else {
+            cx.write_to_clipboard(gpui::ClipboardItem::new_string(url));
+        }
+        self.notice = Some(("Link copied".into(), Instant::now()));
+        cx.notify();
+    }
+
     pub(super) fn copy_selection(&mut self, cx: &mut Context<Self>) -> bool {
         let Some(text) = self.selected_text() else { return false };
         if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
