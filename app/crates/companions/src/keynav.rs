@@ -2,7 +2,7 @@
 //! detail), and while it draws, puts each control it wants reachable into a row of one of them. Up and Down
 //! go from row to row in a column, Left and Right along a row and, at its end, into the next column, where
 //! the keyboard lands on what it last had there, or on the column's home.
-use gpui::{App, Bounds, Div, FocusHandle, Pixels, Stateful, Window, canvas, prelude::*};
+use gpui::{App, Bounds, Div, FocusHandle, Pixels, ScrollHandle, Stateful, Window, canvas, prelude::*, px};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
@@ -184,6 +184,19 @@ impl KeyNav {
     pub fn bounds(&self, id: &str) -> Option<Bounds<Pixels>> {
         self.bounds.borrow().get(id).copied()
     }
+    /// Scrolls `handle` so that all of a control shows, or as much of its top as fits.
+    pub fn reveal(&self, id: &str, handle: &ScrollHandle) {
+        let Some(b) = self.bounds(id) else { return };
+        let (view, mut offset, max) = (handle.bounds(), handle.offset(), handle.max_offset());
+        if b.bottom() > view.bottom() {
+            offset.y -= b.bottom() - view.bottom();
+        }
+        if b.top() < view.top() {
+            offset.y += view.top() - b.top();
+        }
+        offset.y = offset.y.max(-max.y).min(px(0.));
+        handle.set_offset(offset);
+    }
     /// The control that has the keyboard, and its column.
     pub fn focused(&self, window: &Window) -> Option<Place> {
         let s = self.inner.borrow();
@@ -191,7 +204,8 @@ impl KeyNav {
         let (c, _, _) = s.grid.find(id)?;
         Some((s.grid.cols[c].tag, id.clone()))
     }
-    fn focus(&self, id: &str, window: &mut Window, cx: &mut App) -> Option<Place> {
+    /// Gives a control the keyboard now.
+    pub fn focus(&self, id: &str, window: &mut Window, cx: &mut App) -> Option<Place> {
         let handle = self.inner.borrow().handles.get(id).cloned()?;
         window.focus(&handle, cx);
         let s = self.inner.borrow();

@@ -11,8 +11,8 @@ use companion_state::StateDir;
 use companion_state::transcripts::{self, Agent, Entry, Roots, Session};
 use gpui::prelude::*;
 use gpui::{
-    AnyElement, Context, Entity, FollowMode, FontWeight, HighlightStyle, Hsla, ListAlignment, ListState, MouseButton, SharedString,
-    StyledText, WeakEntity, Window, div, list, px,
+    AnyElement, Context, Entity, FocusHandle, Focusable, FollowMode, FontWeight, HighlightStyle, Hsla, ListAlignment, ListOffset,
+    ListState, MouseButton, ScrollHandle, SharedString, StyledText, WeakEntity, Window, div, list, px,
 };
 use gpui_component::input::{InputEvent, Textarea, TextareaState};
 use std::collections::HashSet;
@@ -65,7 +65,22 @@ pub(crate) struct ArchiveView {
     lines_for: Option<(Rc<Vec<Entry>>, Rc<HashSet<usize>>)>,
     /// When marked text was last copied: a word says so for a moment.
     copied_at: Option<std::time::Instant>,
+    /// The page itself, which keeps the keyboard when none of its controls has it.
+    focus: FocusHandle,
+    /// The arrow keys' map: the sidebar (its two lists' buttons, then the sessions) and the log.
+    nav: crate::keynav::KeyNav,
+    /// The entry the keyboard is on in the log.
+    cursor: Option<usize>,
+    /// The tab was just brought to the front: the keyboard goes to the open session once it is listed.
+    entering: bool,
+    /// A control the keyboard was sent to while drawing: scrolled into view once it is drawn.
+    reveal_next: Option<crate::keynav::Place>,
+    sessions_scroll: ScrollHandle,
 }
+
+/// The arrow keys' columns, and the one control of the log's.
+const NAV: [&str; 2] = ["side", "log"];
+const LOG: &str = "log";
 
 impl ArchiveView {
     pub(crate) fn new(state: StateDir, roster: Arc<Roster>, repo: PathBuf, window: &mut Window, cx: &mut Context<Self>) -> ArchiveView {
@@ -116,6 +131,12 @@ impl ArchiveView {
             select: Default::default(),
             lines_for: None,
             copied_at: None,
+            focus: cx.focus_handle(),
+            nav: Default::default(),
+            cursor: None,
+            entering: false,
+            reveal_next: None,
+            sessions_scroll: ScrollHandle::new(),
         };
         // Scrolling decides whether "Jump to bottom" shows.
         let weak = cx.entity().downgrade();
@@ -231,6 +252,7 @@ impl ArchiveView {
         // Marked text belongs to the session it was marked in.
         self.select = Default::default();
         self.lines_for = None;
+        self.cursor = None;
         self.log.reset(0);
         let task = cx.background_executor().spawn({
             let path = path.clone();
@@ -285,6 +307,7 @@ impl ArchiveView {
     /// Shows the current match, opening its tool run when the text is inside one.
     fn reveal(&mut self, _cx: &mut Context<Self>) {
         let Some(&ix) = self.matches.get(self.current) else { return };
+        self.cursor = Some(ix);
         if matches!(self.entries.get(ix), Some(Entry::Tools(_))) && !self.expanded.contains(&ix) {
             Rc::make_mut(&mut self.expanded).insert(ix);
             self.log.splice(ix..ix + 1, 1);
@@ -347,7 +370,7 @@ impl ArchiveView {
 
     pub(crate) fn debug(&self, cx: &gpui::App) -> String {
         format!(
-            "archive: sessions={} companions={} shown={} open={:?} entries={} matches={} found={:?} at_end={} following={} marked={}",
+            "archive: sessions={} companions={} shown={} open={:?} entries={} matches={} found={:?} at_end={} following={} marked={} keyboard={:?} cursor={:?}",
             self.sessions.len(),
             self.sessions.iter().filter(|s| s.companion.is_some()).count(),
             self.shown(cx).len(),
@@ -358,7 +381,294 @@ impl ArchiveView {
             self.at_end,
             self.log.is_following_tail(),
             self.select.active(),
+            self.nav.held(),
+            self.cursor,
         )
+    }
+
+    /// The tab came to the front: the keyboard goes to the open session in the list.
+    pub(crate) fn open(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        window.focus(&self.focus, cx);
+        self.entering = true;
+        cx.notify();
+    }
+
+    /// The keyboard stops at every entry of the log but the context lines a prompt carries.
+    fn stop(&self, ix: usize) -> bool {
+        self.entries.get(ix).is_some_and(|e| !matches!(e, Entry::Prompt { context: true, .. }))
+    }
+
+    /// The entries that show in the log, top to bottom.
+    fn on_screen(&self) -> Vec<usize> {
+        let view = self.log.viewport_bounds();
+        (self.log.logical_scroll_top().item_ix..self.entries.len())
+            .map_while(|ix| self.log.bounds_for_item(ix).filter(|b| b.top() < view.bottom()).map(|b| (ix, b)))
+            .filter(|(ix, b)| b.bottom() > view.top() && self.stop(*ix))
+            .map(|(ix, _)| ix)
+            .collect()
+    }
+
+    /// Up or Down in the log: an entry taller than the log is read through first, then the next one is
+    /// taken. Where the keyboard's entry was scrolled out of view, it starts again from what shows.
+    fn log_step(&mut self, down: bool) {
+        let shown = self.on_screen();
+        let Some(at) = self.cursor.filter(|ix| shown.contains(ix)) else {
+            self.cursor = if down { shown.first() } else { shown.last() }.copied();
+            return;
+        };
+        let view = self.log.viewport_bounds();
+        let step = view.size.height / 3.;
+        if let Some(b) = self.log.bounds_for_item(at) {
+            if down && b.bottom() > view.bottom() + px(1.) {
+                self.scroll_log((b.bottom() - view.bottom()).min(step));
+                return;
+            }
+            if !down && b.top() < view.top() - px(1.) {
+                self.scroll_log(-(view.top() - b.top()).min(step));
+                return;
+            }
+        }
+        let next = if down { (at + 1..self.entries.len()).find(|&ix| self.stop(ix)) } else { (0..at).rev().find(|&ix| self.stop(ix)) };
+        if let Some(next) = next {
+            self.cursor = Some(next);
+            self.reveal_entry(next, down);
+        }
+    }
+
+    /// Scrolls the log so that an entry the keyboard went to shows: all of it, or, for one taller than the log,
+    /// its start going down and its end going up (Up then reads on through it).
+    fn reveal_entry(&mut self, ix: usize, down: bool) {
+        let view = self.log.viewport_bounds();
+        let by = match self.log.bounds_for_item(ix) {
+            Some(b) if b.size.height > view.size.height && down => b.top() - view.top(),
+            Some(b) if b.size.height > view.size.height => (b.bottom() - view.bottom()).max(px(0.)),
+            Some(b) if b.top() < view.top() => b.top() - view.top(),
+            Some(b) => (b.bottom() - view.bottom()).max(px(0.)),
+            // Wholly above the log, where the list keeps no place for it: a step up shows its end.
+            None if !down => -(view.size.height / 3.),
+            None => {
+                self.log.pause_following_tail();
+                self.log.scroll_to(ListOffset { item_ix: ix, offset_in_item: px(0.) });
+                self.at_end = false;
+                return;
+            }
+        };
+        self.scroll_log(by);
+    }
+
+    /// Scrolls the log by `by` (down when positive); "Jump to latest" then says whether it reached the end.
+    fn scroll_log(&mut self, by: gpui::Pixels) {
+        if by == px(0.) {
+            return;
+        }
+        let (from, max) = (-self.log.scroll_px_offset_for_scrollbar().y, self.log.max_offset_for_scrollbar().y);
+        self.log.pause_following_tail();
+        self.log.scroll_by(by);
+        self.at_end = from + by >= max - px(1.);
+    }
+
+    /// The log is longer than its place: it scrolls.
+    fn scrolls(&self) -> bool {
+        self.log.max_offset_for_scrollbar().y > px(0.)
+    }
+
+    /// Page Up and Page Down (and Space): most of the log's height, with the keyboard's entry left where it was.
+    fn log_page(&mut self, down: bool) {
+        if !self.scrolls() {
+            return;
+        }
+        let by = self.log.viewport_bounds().size.height * 0.85;
+        self.scroll_log(if down { by } else { -by });
+    }
+
+    /// Home and End: the log's first entry or its newest.
+    fn log_edge(&mut self, end: bool) {
+        if end {
+            self.cursor = (0..self.entries.len()).rev().find(|&ix| self.stop(ix));
+            self.log.set_follow_mode(FollowMode::Tail);
+            self.at_end = true;
+        } else {
+            self.cursor = (0..self.entries.len()).find(|&ix| self.stop(ix));
+            if self.scrolls() {
+                self.log.scroll_to(ListOffset { item_ix: 0, offset_in_item: px(0.) });
+                self.at_end = false;
+            }
+        }
+    }
+
+    /// The text of the log's entry the keyboard is on, as it was written: ⌘C copies it.
+    fn entry_text(&self, ix: usize) -> Option<String> {
+        Some(match self.entries.get(ix)? {
+            Entry::Prompt { text, .. } | Entry::Reply { text, .. } => text.clone(),
+            Entry::Tools(calls) if self.expanded.contains(&ix) => calls
+                .iter()
+                .flat_map(|c| [format!("{} {}", c.name, c.detail), c.output.trim_end().to_string()])
+                .filter(|s| !s.trim().is_empty())
+                .collect::<Vec<_>>()
+                .join("\n"),
+            Entry::Tools(calls) => transcripts::tools_summary(calls),
+        })
+    }
+
+    /// Copies text, saying so for a moment over the log's corner (the self-test prints it instead).
+    fn copy_text(&mut self, text: String, cx: &mut Context<Self>) {
+        if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
+            println!("copied: {text:?}");
+        } else {
+            cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
+        }
+        self.copied_at = Some(std::time::Instant::now());
+        cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
+            let _ = this.update(cx, |v, cx| {
+                if v.copied_at.is_some_and(|t| t.elapsed() >= std::time::Duration::from_secs(2)) {
+                    v.copied_at = None;
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+        cx.notify();
+    }
+
+    /// The keys of a text field the page reads first: Down and Escape leave the field.
+    fn field_key(&mut self, ev: &gpui::KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
+        let key = ev.keystroke.key.as_str();
+        if ev.keystroke.modifiers.modified() || !matches!(key, "down" | "escape") {
+            return;
+        }
+        let to = if self.filter.read(cx).focus_handle(cx).is_focused(window) {
+            "side"
+        } else if self.find.read(cx).focus_handle(cx).is_focused(window) {
+            LOG
+        } else {
+            return;
+        };
+        if let Some(place) = self.nav.go(to, window, cx).or_else(|| self.nav.go("side", window, cx)) {
+            self.reveal_place(&place);
+            cx.stop_propagation();
+            cx.notify();
+        }
+    }
+
+    /// Enter or Space on a control of the sidebar: a session opens and the keyboard goes on into its log.
+    fn activate(&mut self, id: &str, cx: &mut Context<Self>) {
+        match id {
+            "archive-companions" => self.set_all(false, cx),
+            "archive-all" => self.set_all(true, cx),
+            _ => {
+                if let Some(path) = self.shown(cx).iter().find(|s| session_nav_id(&s.path) == id).map(|s| s.path.clone()) {
+                    self.nav.want(&[LOG]);
+                    self.select(path, cx);
+                }
+            }
+        }
+    }
+
+    fn reveal_place(&self, (tag, id): &crate::keynav::Place) {
+        if *tag == "side" {
+            self.nav.reveal(id, &self.sessions_scroll);
+        }
+    }
+
+    fn key(&mut self, ev: &gpui::KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
+        let (key, m) = (ev.keystroke.key.as_str(), &ev.keystroke.modifiers);
+        let in_log = self.nav.focused(window).is_some_and(|(tag, _)| tag == LOG);
+        let done = |cx: &mut Context<Self>| {
+            cx.stop_propagation();
+            cx.notify();
+        };
+        if m.platform && !m.shift && !m.alt && !m.control {
+            match key {
+                // The find field is drawn over an open session only.
+                "f" if self.open.is_some() => {
+                    self.find.update(cx, |s, cx| s.focus(window, cx));
+                    done(cx);
+                }
+                "c" if in_log => {
+                    if let Some(text) = self.select.text().or_else(|| self.cursor.and_then(|ix| self.entry_text(ix))) {
+                        self.copy_text(text, cx);
+                    }
+                    done(cx);
+                }
+                _ => {}
+            }
+            return;
+        }
+        // A text field keeps its keys (the page reads the few that leave it first, in `field_key`).
+        if m.platform
+            || m.alt
+            || m.control
+            || self.filter.read(cx).focus_handle(cx).is_focused(window)
+            || self.find.read(cx).focus_handle(cx).is_focused(window)
+        {
+            return;
+        }
+        if in_log {
+            // Text marked with the mouse is let go once the keyboard moves on: ⌘C then copies the entry.
+            if matches!(key, "up" | "down" | "home" | "end") && self.select.active() {
+                self.select = Default::default();
+                self.lines_for = None;
+            }
+            match key {
+                "up" | "down" => self.log_step(key == "down"),
+                "pageup" | "pagedown" => self.log_page(key == "pagedown"),
+                "space" => self.log_page(!m.shift),
+                "home" | "end" => self.log_edge(key == "end"),
+                "enter" => {
+                    if let Some(ix) = self.cursor.filter(|ix| matches!(self.entries.get(*ix), Some(Entry::Tools(_)))) {
+                        self.toggle_tools(ix, cx);
+                    }
+                }
+                "escape" => {
+                    if let Some(place) = self.nav.go("side", window, cx) {
+                        self.reveal_place(&place);
+                    }
+                }
+                _ => {
+                    if key == "left"
+                        && let Some(place) = self.nav.key(crate::keynav::Dir::Left, window, cx)
+                    {
+                        self.reveal_place(&place);
+                        done(cx);
+                    }
+                    if key == "/" {
+                        self.filter.update(cx, |s, cx| s.focus(window, cx));
+                        done(cx);
+                    }
+                    return;
+                }
+            }
+            done(cx);
+            return;
+        }
+        if matches!(key, "enter" | "space")
+            && let Some((_, id)) = self.nav.focused(window)
+        {
+            self.activate(&id, cx);
+            done(cx);
+            return;
+        }
+        if let Some(dir) = crate::keynav::Dir::of(key) {
+            let from = self.nav.focused(window);
+            let to = self.nav.key(dir, window, cx).or_else(|| {
+                // The page itself has the keyboard: into the list.
+                (from.is_none() && self.focus.is_focused(window)).then(|| self.nav.go("side", window, cx)).flatten()
+            });
+            if let Some(place) = to {
+                self.reveal_place(&place);
+                done(cx);
+            } else if dir == crate::keynav::Dir::Up && from.is_some_and(|(tag, _)| tag == "side") {
+                // Up from the top of the sidebar: its search.
+                self.filter.update(cx, |s, cx| s.focus(window, cx));
+                done(cx);
+            }
+            return;
+        }
+        if key == "/" {
+            self.filter.update(cx, |s, cx| s.focus(window, cx));
+            done(cx);
+        }
     }
 
     fn sidebar(&self, cx: &mut Context<Self>) -> AnyElement {
@@ -381,7 +691,29 @@ impl ArchiveView {
                 None => format!("{} {}", shown.len(), if shown.len() == 1 { "session" } else { "sessions" }),
             }
         };
-        let mut rows = div().id("archive-sessions").flex_1().min_h_0().overflow_y_scroll().flex().flex_col();
+        // The two lists' buttons come first in the arrow keys' map, as they are drawn above the sessions.
+        let lists = {
+            self.nav.row("side");
+            let waifus = seg("archive-companions", "Waifus", !self.all).relative();
+            let all = seg("archive-all", "All sessions", self.all).relative();
+            div()
+                .flex()
+                .gap(px(crate::tokens::space::S))
+                .child(self.nav.attach("side", "archive-companions", waifus, cx).on_click(cx.listener(
+                    |v, ev: &gpui::ClickEvent, _, cx| {
+                        if !ev.is_keyboard() {
+                            v.set_all(false, cx)
+                        }
+                    },
+                )))
+                .child(self.nav.attach("side", "archive-all", all, cx).on_click(cx.listener(|v, ev: &gpui::ClickEvent, _, cx| {
+                    if !ev.is_keyboard() {
+                        v.set_all(true, cx)
+                    }
+                })))
+        };
+        let mut rows =
+            div().id("archive-sessions").track_scroll(&self.sessions_scroll).flex_1().min_h_0().overflow_y_scroll().flex().flex_col();
         for (i, s) in shown.iter().enumerate() {
             let on = self.open.as_ref() == Some(&s.path);
             let (who, plate) = match &s.companion {
@@ -393,9 +725,15 @@ impl ArchiveView {
             let when = relative(s.updated, now, offset);
             let project = Path::new(&s.cwd).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
             let path = s.path.clone();
+            let nav_id = session_nav_id(&s.path);
+            self.nav.row("side");
+            if on {
+                self.nav.home("side", &nav_id);
+            }
+            let row = div().id(SharedString::from(format!("archive-row-{i}"))).relative();
             rows = rows.child(
-                div()
-                    .id(SharedString::from(format!("archive-row-{i}")))
+                self.nav
+                    .attach("side", &nav_id, row, cx)
                     .flex_none()
                     .flex()
                     .items_center()
@@ -406,8 +744,14 @@ impl ArchiveView {
                     .border_color(hex(if on { GOLD } else { SIDE_BG }))
                     .bg(hex(if on { 0x1e2322 } else { SIDE_BG }))
                     .hover(|d| d.bg(hex(0x181d1d)))
+                    .focus_visible(|d| d.bg(hex(0x2e3534)).border_color(hex(0xfff4d5)))
                     .cursor_pointer()
-                    .on_click(cx.listener(move |v, _, _, cx| v.select(path.clone(), cx)))
+                    // Enter and Space are read as they go down, in `key`.
+                    .on_click(cx.listener(move |v, ev: &gpui::ClickEvent, _, cx| {
+                        if !ev.is_keyboard() {
+                            v.select(path.clone(), cx)
+                        }
+                    }))
                     .child(avatar(&self.repo, s))
                     .child(
                         div()
@@ -469,13 +813,7 @@ impl ArchiveView {
                             .text_size(px(crate::tokens::text::BODY))
                             .child(Textarea::new(&self.filter).appearance(false).text_size(px(crate::tokens::text::BODY))),
                     )
-                    .child(
-                        div()
-                            .flex()
-                            .gap(px(crate::tokens::space::S))
-                            .child(seg("archive-companions", "Waifus", !self.all).on_click(cx.listener(|v, _, _, cx| v.set_all(false, cx))))
-                            .child(seg("archive-all", "All sessions", self.all).on_click(cx.listener(|v, _, _, cx| v.set_all(true, cx)))),
-                    )
+                    .child(lists)
                     .child(div().text_size(px(crate::tokens::text::CAPTION)).text_color(hex(DIM)).child(status)),
             )
             .child(rows)
@@ -593,43 +931,23 @@ impl ArchiveView {
 
     /// The button came up: what was marked is copied at once, as in a chat.
     fn end_marking(&mut self, cx: &mut Context<Self>) {
-        let Some(text) = self.select.release() else { return };
-        if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
-            println!("copied: {text:?}");
-        } else {
-            cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
+        if let Some(text) = self.select.release() {
+            self.copy_text(text, cx);
         }
-        self.copied_at = Some(std::time::Instant::now());
-        cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
-            let _ = this.update(cx, |v, cx| {
-                if v.copied_at.is_some_and(|t| t.elapsed() >= std::time::Duration::from_secs(2)) {
-                    v.copied_at = None;
-                    cx.notify();
-                }
-            });
-        })
-        .detach();
-        cx.notify();
     }
 
-    fn body(&self, cx: &mut Context<Self>) -> AnyElement {
+    /// The log, with the entry the keyboard is on marked when `cursor` says so.
+    fn body(&self, cursor: Option<usize>, cx: &mut Context<Self>) -> AnyElement {
         if self.open.is_none() {
             let text = if self.indexing { "Loading sessions…" } else { "No sessions here yet." };
             return div().flex_1().flex().items_center().justify_center().text_color(hex(DIM)).child(text).into_any_element();
         }
-        if self.reading {
-            return div().flex_1().flex().items_center().justify_center().text_color(hex(DIM)).child("Loading the log…").into_any_element();
-        }
-        if self.entries.is_empty() {
-            return div()
-                .flex_1()
-                .flex()
-                .items_center()
-                .justify_center()
-                .text_color(hex(DIM))
-                .child("Nothing was said in this session.")
-                .into_any_element();
+        self.nav.row(LOG);
+        if self.reading || self.entries.is_empty() {
+            // Still the log's place in the arrow keys' map: the keyboard can go there before it is read.
+            let text = if self.reading { "Loading the log…" } else { "Nothing was said in this session." };
+            let note = div().id("archive-log").relative().flex_1().flex().items_center().justify_center().text_color(hex(DIM)).child(text);
+            return self.nav.attach(LOG, LOG, note, cx).into_any_element();
         }
         let entries = self.entries.clone();
         let expanded = self.expanded.clone();
@@ -669,14 +987,23 @@ impl ArchiveView {
         });
         let log = list(self.log.clone(), move |ix, _window, _cx| {
             let Some(entry) = entries.get(ix) else { return div().into_any_element() };
-            let mark = if Some(ix) == current {
+            let keyboard = Some(ix) == cursor;
+            let mark = if keyboard {
+                Some(hex(0xeee0ad))
+            } else if Some(ix) == current {
                 Some(hex(GOLD))
             } else if matched.contains(&ix) {
                 Some(hex(EDGE))
             } else {
                 None
             };
-            let row = div().w_full().px(px(24.)).pt(px(10.)).border_l_2().border_color(mark.unwrap_or(hex(BG)));
+            let row = div()
+                .w_full()
+                .px(px(24.))
+                .pt(px(10.))
+                .border_l_2()
+                .border_color(mark.unwrap_or(hex(BG)))
+                .when(keyboard, |d| d.bg(hex(0x161c1c)));
             let el = match entry {
                 Entry::Prompt { text, ts, context: false } => row.child(
                     div()
@@ -818,18 +1145,17 @@ impl ArchiveView {
             .absolute()
             .size_0()
         });
-        div()
-            .id("archive-log")
-            .relative()
-            .flex_1()
-            .min_h_0()
-            // Marking text: a press on it starts, a drag extends, the button coming up copies.
+        let holder = div().id("archive-log").relative().flex_1().min_h_0();
+        self.nav
+            .attach(LOG, LOG, holder, cx)
+            // Marking text: a press on it starts, a drag extends, the button coming up copies. The keys then
+            // reach the log too (⌘C, the arrows).
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(|v, ev: &gpui::MouseDownEvent, _, cx| {
-                    if v.select.press(ev.position) {
-                        cx.notify();
-                    }
+                cx.listener(|v, ev: &gpui::MouseDownEvent, window, cx| {
+                    v.nav.focus(LOG, window, cx);
+                    v.select.press(ev.position);
+                    cx.notify();
                 }),
             )
             .on_mouse_move(cx.listener(|v, ev: &gpui::MouseMoveEvent, _, cx| {
@@ -848,9 +1174,37 @@ impl ArchiveView {
 }
 
 impl Render for ArchiveView {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.sync_lines();
+        // The entry the keyboard is on shows while the log has the keyboard and the keyboard was last used.
+        let cursor = self.cursor.filter(|_| window.last_input_was_keyboard() && self.nav.focused(window).is_some_and(|(t, _)| t == LOG));
+        self.nav.begin(&NAV);
+        // Drawn last time: now it can be scrolled to.
+        if let Some(to) = self.reveal_next.take() {
+            self.reveal_place(&to);
+        }
+        // The tab came to the front: the keyboard goes to the open session once the list holds one (or to
+        // the list's buttons when there is none), unless it went elsewhere meanwhile.
+        if self.entering && (!self.focus.is_focused(window) || self.open.is_some() || !self.indexing) {
+            if self.focus.is_focused(window) {
+                self.nav.want(&["side"]);
+            }
+            self.entering = false;
+        }
+        let sidebar = self.sidebar(cx);
+        let page = div().flex_1().min_w_0().h_full().min_h_0().flex().flex_col().child(self.header(cx)).child(self.body(cursor, cx));
+        let ended = self.nav.end(window, cx);
+        if let Some(to) = ended.moved {
+            self.reveal_next = Some(to);
+            cx.notify();
+        }
+        if ended.lost {
+            // Nothing is left where the keyboard was: the page keeps it, so that the arrows still work.
+            window.focus(&self.focus, cx);
+        }
         div()
+            .id("archive")
+            .track_focus(&self.focus)
             .size_full()
             .min_h_0()
             .min_w_0()
@@ -858,9 +1212,16 @@ impl Render for ArchiveView {
             .bg(hex(BG))
             .font_family(MONO)
             .text_size(px(crate::tokens::text::BODY))
-            .child(self.sidebar(cx))
-            .child(div().flex_1().min_w_0().h_full().min_h_0().flex().flex_col().child(self.header(cx)).child(self.body(cx)))
+            .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| v.field_key(ev, window, cx)))
+            .on_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| v.key(ev, window, cx)))
+            .child(sidebar)
+            .child(page)
     }
+}
+
+/// A session's place in the arrow keys' map: its log's path, which stays while the list is filtered.
+fn session_nav_id(path: &Path) -> String {
+    format!("session:{}", path.display())
 }
 
 /// The companion's portrait, or the agent's initial in a ring.

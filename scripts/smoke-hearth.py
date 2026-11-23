@@ -465,6 +465,23 @@ CASES["chat-code-copy"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,second
 # Text in a saved session is marked with the mouse and copied as the button comes up, as in a chat.
 CASES["archive-select"] = dict(count=1,archive_log=True,seconds=12,args=["--archive-pick","0","--select-demo"],
     stdout_expect=["copied: ","marked=true"])
+# The Archive from the keyboard: the list's buttons, a session opened with Enter, the log stepped through
+# with the arrows and an entry copied with Cmd-C, and Escape back to the session in the list.
+CASES["archive-keys"] = dict(count=1,archive_log=True,seconds=12,
+    args=["--archive-pick","0","--steps","9.0 press down enter; 9.8 press up up; 10.4 press cmd-c; 10.8 press escape"],
+    stdout_expect=['copied: "Please summarise what changed in the release."','keyboard=Some("session:','cursor=Some(0)'])
+# A two-entry log that fits: stepping through it scrolls nothing, and "Jump to latest" does not show.
+CASES["archive-keys-short"] = dict(CASES["archive-keys"],args=["--archive-pick","0","--steps","9.0 press down enter; 9.8 press up up"],stdout_expect=["cursor=Some(0)","at_end=true"])
+# A long log, opened at its end: Up steps back through what shows and scrolls to what does not; Home goes
+# to the first entry.
+CASES["archive-keys-long"] = dict(CASES["archive-keys"],archive_long=30,
+    args=["--archive-pick","0","--steps","9.0 press down enter; 9.6 press up up up up up up up up; 10.2 press home"],
+    stdout_expect=["cursor=Some(0)","at_end=false","following=false",'keyboard=Some("log")'])
+# A reply far taller than the log, in the middle of it: Down from the first entry reads through it (the
+# log scrolls a third of its height a step) and goes on to the newest entry, at the log's end.
+CASES["archive-keys-tall"] = dict(CASES["archive-keys"],archive_long=3,archive_tall=1,seconds=13,
+    args=["--archive-pick","0","--steps","9.0 press down enter; 9.6 press home; 10.0 press "+" ".join(["down"]*24)],
+    stdout_expect=["cursor=Some(7)","at_end=true",'keyboard=Some("log")'])
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["wojak-kujo-pepe-platinum"])
@@ -1377,6 +1394,14 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                               message=dict(role="user", content="Please summarise what changed in the release.")),
                          dict(type="assistant", sessionId="archive-smoke", timestamp=stamp,
                               message=dict(id="m1", role="assistant", content=[dict(type="text", text="The release adds keyboard navigation to the Dispatch Hall.\nIt also keeps the chat still while copying.")]))]
+                # A longer log before them, to scroll through: replies of several lines each.
+                earlier = []
+                for i in range(spec.get("archive_long", 0)):
+                    earlier += [dict(type="user", sessionId="archive-smoke", cwd="/tmp/archive-smoke", timestamp=stamp,
+                                     message=dict(role="user", content=f"Question {i}: what does step {i} do?")),
+                                dict(type="assistant", sessionId="archive-smoke", timestamp=stamp,
+                                     message=dict(id=f"e{i}", role="assistant", content=[dict(type="text", text="\n".join(f"Step {i}, line {j}." for j in range(60 if i == spec.get("archive_tall") else 6)))]))]
+                lines = earlier + lines
                 (project / "archive-smoke.jsonl").write_text("\n".join(map(json.dumps, lines)) + "\n")
                 env.update(CLAUDE_CONFIG_DIR=str(root / "claude"), CODEX_HOME=str(root / "codex"))
             env.update(HC_SOCKET=str(endpoint), WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"))

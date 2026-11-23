@@ -152,6 +152,9 @@ impl Main {
                 });
             }
         }
+        if let Tab::Archive { view } = &self.tabs[i] {
+            view.update(cx, |v, cx| v.open(window, cx));
+        }
         if let Tab::Terminal { view, .. } = &self.tabs[i] {
             let focus = view.read(cx).focus.clone();
             window.focus(&focus, cx);

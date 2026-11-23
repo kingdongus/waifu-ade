@@ -419,21 +419,7 @@ impl MenuView {
             ("list" | "detail", false) => &self.scroll,
             _ => return,
         };
-        let Some(b) = self.nav.bounds(id) else { return };
-        let (view, mut offset, max) = (handle.bounds(), handle.offset(), handle.max_offset());
-        if b.bottom() > view.bottom() {
-            offset.y -= b.bottom() - view.bottom();
-        }
-        if b.top() < view.top() {
-            offset.y += view.top() - b.top();
-        }
-        if offset.y < -max.y {
-            offset.y = -max.y;
-        }
-        if offset.y > px(0.) {
-            offset.y = px(0.);
-        }
-        handle.set_offset(offset);
+        self.nav.reveal(id, handle);
     }
     fn projects(&self) -> Vec<String> {
         let mut p: Vec<_> = match self.page {
