@@ -461,24 +461,52 @@ impl TerminalView {
         mods.set(Mods::ALT, m.alt);
         mods.set(Mods::CTRL, m.control);
         let text = k.key_char.clone().filter(|t| !t.chars().any(char::is_control));
+        let unshifted = k.key.chars().next().filter(|_| k.key.chars().count() == 1);
+        if self.press(key, mods, text, unshifted, ev.is_held, window, cx) {
+            cx.stop_propagation();
+        }
+    }
+
+    /// Tab and Shift-Tab arrive as actions: the window's own Tab binding (moving the focus) would
+    /// otherwise take them before the terminal's key handler, and the shell would never complete.
+    fn tab(&mut self, shift: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let mut mods = Mods::empty();
+        mods.set(Mods::SHIFT, shift);
+        self.press(Key::Tab, mods, None, None, false, window, cx);
+    }
+
+    /// Encodes one key for the program, as its keyboard modes ask, and sends it. Whether it sent anything.
+    #[allow(clippy::too_many_arguments)]
+    fn press(
+        &mut self,
+        key: Key,
+        mods: Mods,
+        text: Option<String>,
+        unshifted: Option<char>,
+        held: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> bool {
         self.keys.set_options_from_terminal(&self.emu);
         self.key_ev
-            .set_action(if ev.is_held { key::Action::Repeat } else { key::Action::Press })
+            .set_action(if held { key::Action::Repeat } else { key::Action::Press })
             .set_key(key)
             .set_mods(mods)
             .set_utf8(text.clone());
-        if let Some(c) = k.key.chars().next().filter(|_| k.key.chars().count() == 1) {
+        if let Some(c) = unshifted {
             self.key_ev.set_unshifted_codepoint(c);
         }
         let mut out = vec![];
         if self.keys.encode_to_vec(&self.key_ev, &mut out).is_ok() && !out.is_empty() {
             self.selection = None;
             self.input(&out, cx);
-            cx.stop_propagation();
             window.refresh();
+            true
         } else if let Some(t) = text {
             self.input(t.as_bytes(), cx);
-            cx.stop_propagation();
+            true
+        } else {
+            false
         }
     }
 
@@ -863,6 +891,8 @@ impl Render for TerminalView {
             .track_focus(&self.focus)
             .key_context("CompanionTerminal")
             .on_key_down(cx.listener(|v, ev: &KeyDownEvent, window, cx| v.on_key(ev, window, cx)))
+            .on_action(cx.listener(|v, _: &crate::TerminalTab, window, cx| v.tab(false, window, cx)))
+            .on_action(cx.listener(|v, _: &crate::TerminalBackTab, window, cx| v.tab(true, window, cx)))
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(|v, ev: &MouseDownEvent, window, cx| {
@@ -1064,5 +1094,11 @@ mod tests {
         out.clear();
         enc.encode_to_vec(&ev, &mut out).unwrap();
         assert_eq!(out, b"\x03");
+        // Tab is a key without text: the shell's completion needs its HT.
+        let mut tab = key::Event::new().unwrap();
+        tab.set_action(key::Action::Press).set_key(Key::Tab);
+        out.clear();
+        enc.encode_to_vec(&tab, &mut out).unwrap();
+        assert_eq!(out, b"\t");
     }
 }

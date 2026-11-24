@@ -961,6 +961,8 @@ CASES["chat-width-wide"] = dict(count=1,chat_history=12,chat_expect="width=1768"
 CASES["chat-width-small"] = dict(count=1,chat_history=12,chat_expect="width=568",args=["--terminal","tH0","--tab","chat","--window","600x620"])
 
 CASES["shortcut-terminal"] = dict(count=0,plain_terminal=True,seconds=6,args=["--press","cmd-t","--press-later","p w d enter"])
+# Tab reaches the shell (for its completion) instead of moving the focus out of the terminal.
+CASES["shortcut-terminal-tab"] = dict(CASES["shortcut-terminal"],args=["--press","cmd-t","--press-later","p tab enter"],stdout_expect=["Shell completed with tab"])
 CASES["shortcut-close-terminal"] = dict(count=0,plain_terminal=True,shell_closed=True,seconds=6,args=["--press","cmd-t","--press-later","cmd-w"])
 CASES["shortcut-close-hub"] = dict(count=0,args=["--press","cmd-w"])
 _character_pin = {"gigachad":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}}
@@ -1035,6 +1037,9 @@ def serve(listener, spec, errors):
                     data = bytes(pending[9:9+length])
                     del pending[:9+length]
                     if spec.get("plain_terminal") and channel == 2 and kind == 0:
+                        if b"\t" in data:
+                            reply=b"\r\nShell completed with tab"
+                            conn.sendall(struct.pack("<IBI",2,0,len(reply))+reply)
                         if b"\r" in data:
                             reply=b"\r\nShell received keyboard input\r\n$ "
                             conn.sendall(struct.pack("<IBI",2,0,len(reply))+reply)

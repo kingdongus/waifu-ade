@@ -94,7 +94,20 @@ use tabs::{TAB_H, Tab};
 // a handler with nothing to do propagates to the field's binding (see chat.rs).
 gpui::actions!(
     companions,
-    [Quit, ChatHistoryUp, ChatHistoryDown, ChatRecallUp, ChatRecallDown, ChatComplete, ChatStop, ChatPaste, HearthNext, HearthPrevious]
+    [
+        Quit,
+        ChatHistoryUp,
+        ChatHistoryDown,
+        ChatRecallUp,
+        ChatRecallDown,
+        ChatComplete,
+        ChatStop,
+        ChatPaste,
+        HearthNext,
+        HearthPrevious,
+        TerminalTab,
+        TerminalBackTab
+    ]
 );
 
 /// Whether open chats tell the hooks they can take permission questions
@@ -865,6 +878,9 @@ fn main() {
             gpui::KeyBinding::new("cmd-v", ChatPaste, Some("Input")),
             gpui::KeyBinding::new("tab", HearthNext, Some("Hearth")),
             gpui::KeyBinding::new("shift-tab", HearthPrevious, Some("Hearth")),
+            // A terminal keeps Tab for its program (completion), over the window's focus traversal.
+            gpui::KeyBinding::new("tab", TerminalTab, Some("CompanionTerminal")),
+            gpui::KeyBinding::new("shift-tab", TerminalBackTab, Some("CompanionTerminal")),
         ]);
         cx.set_menus([gpui::Menu::new("Waifu ADE").items([gpui::MenuItem::action("Quit Waifu ADE", Quit)])]);
         load_fonts(cx);
