@@ -397,6 +397,7 @@ impl Main {
     }
     fn new(core: Entity<Core>, roster: Arc<Roster>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let hub = cx.new(|cx| HubView::new(core.clone(), roster.clone(), cx));
+        cx.observe(&core, |this, _, cx| this.farewell_departed(cx)).detach();
         // A hidden field still reads the files once a second; when its members change, the tab chips must
         // follow, and they are drawn by this view.
         cx.observe(&hub, |this, _, cx| {

@@ -1,7 +1,7 @@
 //! The Party panel: waifus by project and worktree, a message to several at once, adding one and dismissing one.
 use super::{button, small, text_box};
 use crate::ui::hex;
-use crate::{Content, DIM, GOLD, Main, WorktreeMode, helpers};
+use crate::{Content, DIM, GOLD, Main, Tab, WorktreeMode, helpers};
 use companion_chat::colors;
 use companion_hub::world::{Member, basename, worktree_label};
 use gpui::prelude::*;
@@ -559,14 +559,60 @@ impl Main {
     pub(crate) fn farewell(&mut self, leaving: &[(String, String)], cx: &mut Context<Self>) {
         for (terminal, name) in leaving {
             self.toasts.push((String::new(), format!("{name} waves goodbye…")));
-            self.wins.retain(|w| !matches!(&w.content, Content::Chat { member, .. } if &member.terminal == terminal));
-            while let Some(i) = self.tab_of(terminal) {
-                if self.remove_tab(i).is_none() {
-                    break;
-                }
-            }
+            self.close_chats_of(terminal);
         }
         cx.notify();
+    }
+
+    fn close_chats_of(&mut self, terminal: &str) {
+        self.wins.retain(|w| !matches!(&w.content, Content::Chat { member, .. } if member.terminal == terminal));
+        while let Some(i) = self.tab_of(terminal) {
+            if self.remove_tab(i).is_none() {
+                break;
+            }
+        }
+    }
+
+    /// Companions dismissed outside this window (from the command line, or by an agent that started
+    /// them): a chat whose terminal no longer carries a waifu closes, as the app's own Dismiss closes
+    /// it. A session that only ended keeps its labels and its chat; a remote one may just be out of
+    /// reach; and without the core nothing is known.
+    pub(crate) fn farewell_departed(&mut self, cx: &mut Context<Self>) {
+        let core = self.core.read(cx);
+        if core.down.is_some() {
+            return;
+        }
+        let gone = |terminal: &str| !terminal.contains('/') && core.terminal(terminal).and_then(|t| t.companion()).is_none();
+        let mut leaving: Vec<(String, String)> = self
+            .wins
+            .iter()
+            .filter_map(|w| match &w.content {
+                Content::Chat { member, .. } => Some(member),
+                _ => None,
+            })
+            .chain(self.tabs.iter().filter_map(|t| match t {
+                Tab::Chat { member, .. } => Some(member),
+                _ => None,
+            }))
+            .filter(|m| gone(&m.terminal))
+            .map(|m| (m.terminal.clone(), m.character.clone()))
+            .collect();
+        if leaving.is_empty() {
+            return;
+        }
+        leaving.sort();
+        leaving.dedup();
+        // A Dismiss or a worktree removal under way here says goodbye itself once it is done.
+        let ours = self.worktree_edit.as_ref().is_some_and(|e| e.busy) || self.busy.iter().any(|k| k.starts_with("dismiss:"));
+        if ours {
+            for (terminal, _) in &leaving {
+                self.close_chats_of(terminal);
+            }
+            cx.notify();
+        } else {
+            let leaving: Vec<_> = leaving.into_iter().map(|(t, c)| (t, self.name_of(&c).0)).collect();
+            self.farewell(&leaving, cx);
+        }
     }
 
     /// Stop one companion, keep its worktree, archive its chat.

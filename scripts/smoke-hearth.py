@@ -963,6 +963,12 @@ CASES["chat-width-small"] = dict(count=1,chat_history=12,chat_expect="width=568"
 CASES["shortcut-terminal"] = dict(count=0,plain_terminal=True,seconds=6,args=["--press","cmd-t","--press-later","p w d enter"])
 # Tab reaches the shell (for its completion) instead of moving the focus out of the terminal.
 CASES["shortcut-terminal-tab"] = dict(CASES["shortcut-terminal"],args=["--press","cmd-t","--press-later","p tab enter"],stdout_expect=["Shell completed with tab"])
+# A waifu dismissed outside the app (her terminal goes from the core) takes her open chat with her;
+# one whose state only changes keeps it.
+CASES["chat-dismissed-outside"] = dict(count=2, change="removed", change_after=3, expected=0, seconds=6,
+    args=["--terminal","tH0","--tab","chat"], stdout_expect=['tabs=["hub"]'])
+CASES["chat-kept-on-change"] = dict(CASES["chat-dismissed-outside"], change="working", expected=2,
+    stdout_expect=['tabs=["hub", "tH0"]'])
 CASES["shortcut-close-terminal"] = dict(count=0,plain_terminal=True,shell_closed=True,seconds=6,args=["--press","cmd-t","--press-later","cmd-w"])
 CASES["shortcut-close-hub"] = dict(count=0,args=["--press","cmd-w"])
 _character_pin = {"gigachad":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}}
