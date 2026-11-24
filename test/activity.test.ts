@@ -88,6 +88,25 @@ test("Activity stays on the final reply and survives Stop-before-MessageDisplay 
   assert.deepEqual(items[1].activity, activity);
 });
 
+test("A queued message logged by the prompt hook is not logged again when the turn hands it over", () => {
+  process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-queued-"));
+  const ctx = { terminal: "t5", character: "soleil", agent: "claude", spawn: "s", now: 1000 };
+  applyTap({ you: { id: "p1", text: "cheems" } }, ctx);
+  applyTap({ steered: [{ id: "queued-1200-abcd1234", text: "what are you committing", ts: 1200 }] }, ctx);
+  applyTap({ steered: [{ id: "queued-d1", text: "what are you committing", ts: 1150 }] }, { ...ctx, now: 3000 });
+  // The same words sent again later are another message.
+  applyTap({ steered: [{ id: "queued-d2", text: "what are you committing", ts: 9000 }] }, { ...ctx, now: 9100 });
+  const items = readItems("t5");
+  assert.deepEqual(
+    items.map((i) => [i.id, i.text, i.queued ?? false]),
+    [
+      ["p1", "cheems", false],
+      ["queued-1200-abcd1234", "what are you committing", true],
+      ["queued-d2", "what are you committing", true],
+    ],
+  );
+});
+
 test("Codex outer exec results retain nested shell failures", () => {
   const activity = codexActivity(
     jsonl([

@@ -260,6 +260,38 @@ export function queuedPrompts(transcript: string | any[], terminal: string, now 
   return out;
 }
 
+/**
+ * Whether the prompt hook ran for a message queued behind a running turn. Claude Code can run the
+ * hook as it queues the message, with the running turn's prompt id; that turn's own prompt is in
+ * the transcript under the same id, in other words. Taken as the message's own id, it would be
+ * dropped as a repeat of that prompt, and a later message would take the id of its turn.
+ */
+export function queuedBehind(path: string, promptId: string, text: string): boolean {
+  let tail: string;
+  try {
+    tail = section(path, true, 2 * 1024 * 1024);
+  } catch {
+    return false;
+  }
+  const marker = `"promptId":${JSON.stringify(promptId)}`;
+  if (!tail.includes(marker)) return false;
+  for (const line of tail.split("\n")) {
+    if (!line.includes(marker)) continue;
+    let e: any;
+    try {
+      e = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (e?.promptId !== promptId || !startsTurn(e)) continue;
+    const started = promptText(e.message?.content).trim();
+    const sent = text.trim();
+    // A prompt can be stored with more around it (pasted images): only other words mean another message.
+    return started !== "" && !started.includes(sent) && !sent.includes(started);
+  }
+  return false;
+}
+
 /** The newest turn of a transcript file, read from the end and widened until its prompt is in view. */
 export function lastTurnFromFile(path: string): any[] {
   const size = statSync(path).size;
@@ -314,7 +346,17 @@ export const claude: Adapter = {
       if (!text.trim()) return { status: "working" };
       const id = String(input.prompt_id ?? `p-${Date.now()}`);
       const harness = harnessPrompt(text, terminal);
-      return { status: "working", you: harness ? { id, ...harness } : { id, text } };
+      const words = harness ?? { text };
+      if (
+        typeof input.prompt_id === "string" &&
+        typeof input.transcript_path === "string" &&
+        queuedBehind(input.transcript_path, input.prompt_id, text)
+      ) {
+        // Not a turn of its own (yet): logged as a message sent into the running turn, under its own id.
+        const now = Date.now();
+        return { steered: [{ id: `queued-${now}-${createHash("sha256").update(text).digest("hex").slice(0, 8)}`, ts: now, ...words }] };
+      }
+      return { status: "working", you: { id, ...words } };
     }
     if (event === "say") {
       if (!input.message_id) return {};

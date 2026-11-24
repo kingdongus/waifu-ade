@@ -138,6 +138,9 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
       }
       for (const s of steered) {
         if (ids.has(s.id)) continue;
+        // The prompt hook can log a queued message as it is queued, and the turn's transcript again as
+        // it is handed over, under another id: the same words sent at the same moment are one message.
+        if (out.some((m) => m.kind === "you" && m.queued && m.text === s.text && Math.abs(m.ts - s.ts) <= 5000)) continue;
         const at = out.findIndex((m) => m.ts > s.ts); // by send time: hooks and Claude share the clock
         if (at < 0) out.push(s);
         else out.splice(at, 0, s);

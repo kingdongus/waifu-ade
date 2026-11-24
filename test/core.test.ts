@@ -196,6 +196,60 @@ test("claude adapter: launch argv carries persona + hooks for prompts, each mess
   assert.match(q.hooks.Stop[0].hooks[0].command, /^'\/path with space\/node' 'it'\\''s' /);
 });
 
+test("claude adapter: a prompt hooked while queued behind a running turn is a queued message, not that turn's prompt", () => {
+  const dir = mkdtempSync(join(tmpdir(), "companion-queued-hook-"));
+  const tr = join(dir, "s.jsonl");
+  const entry = (content: unknown, promptId: string) => JSON.stringify({ type: "user", message: { role: "user", content }, promptId });
+  writeFileSync(
+    tr,
+    [
+      entry("earlier", "p0"),
+      entry("cheems", "p1"),
+      JSON.stringify({ type: "user", message: { content: [{ type: "tool_result", tool_use_id: "x", content: "ok" }] }, promptId: "p1" }),
+    ].join("\n") + "\n",
+  );
+  const hook = (prompt: string, prompt_id: string) =>
+    claude.tap({ event: "prompt", stdin: JSON.stringify({ prompt, prompt_id, transcript_path: tr }), args: [], terminal: "t4" });
+  // Claude Code ran the hook with the running turn's id: the message waits behind that turn.
+  const queued = hook("what are you committing", "p1");
+  assert.equal(queued.you, undefined);
+  assert.equal(queued.status, undefined, "the running turn goes on");
+  assert.equal(queued.steered?.length, 1);
+  assert.equal(queued.steered![0].text, "what are you committing");
+  assert.match(queued.steered![0].id, /^queued-\d+-[0-9a-f]{8}$/);
+  // A prompt of its own, or the turn's own prompt stored already, starts a turn as before.
+  assert.deepEqual(hook("next", "p2"), { status: "working", you: { id: "p2", text: "next" } });
+  assert.deepEqual(hook("cheems", "p1"), { status: "working", you: { id: "p1", text: "cheems" } });
+  writeFileSync(
+    join(dir, "image.jsonl"),
+    entry(
+      [
+        { type: "image", source: {} },
+        { type: "text", text: "[Image #1] what is this?" },
+      ],
+      "p3",
+    ) + "\n",
+  );
+  const image = claude.tap({
+    event: "prompt",
+    stdin: JSON.stringify({ prompt: "what is this?", prompt_id: "p3", transcript_path: join(dir, "image.jsonl") }),
+    args: [],
+    terminal: "t4",
+  });
+  assert.equal(image.you?.id, "p3", "the same words with an image around them are the same prompt");
+  assert.equal(hook("gone", "p9").you?.id, "p9");
+  assert.equal(
+    claude.tap({
+      event: "prompt",
+      stdin: JSON.stringify({ prompt: "x", prompt_id: "p1", transcript_path: join(dir, "missing") }),
+      args: [],
+      terminal: "t4",
+    }).you?.id,
+    "p1",
+    "without a transcript the hook's id is taken as it is",
+  );
+});
+
 test("claude adapter: prompt → you line; MessageDisplay flushes join into one message; stop ends the turn", () => {
   const prompt = claude.tap({ event: "prompt", stdin: JSON.stringify({ prompt: "fix it", prompt_id: "p1" }), args: [], terminal: "t4" });
   assert.deepEqual(prompt, { status: "working", you: { id: "p1", text: "fix it" } });
