@@ -454,6 +454,19 @@ impl Satellites {
         desired
     }
 }
+/// How much of the way to its target a clearing travels in one step of `dt` seconds, `distance` away
+/// and growing by `growth`. While one of its waifus holds her ground (`held`: an encounter, a
+/// question, the pointer), it travels only as far as it grows: the old circle stays inside the new
+/// one, so she stays inside it too. Not travelling at all would keep a clearing that must move to
+/// grow at its old size for as long as anyone there works.
+fn travel_fraction(dt: f64, distance: f64, growth: f64, held: bool) -> f64 {
+    if distance <= 0.001 {
+        return 0.;
+    }
+    let fraction = (dt * 32. / distance).min(1.);
+    if held { fraction.min(growth.max(0.) / distance) } else { fraction }
+}
+
 impl HubView {
     pub(crate) fn satellite_diagnostic(&self) -> serde_json::Value {
         let projects: Vec<_> = self
@@ -524,13 +537,16 @@ impl HubView {
                 let delta = (wanted - c.r).clamp(-dt * 32., dt * 48.);
                 let travel = Pt { x: target.home.x - (c.x - old_r), y: target.home.y - (c.y - old_r) };
                 let distance = travel.x.hypot(travel.y);
-                let fraction = if distance > 0.001 { (dt * 32. / distance).min(1.) } else { 0. };
+                let fraction = travel_fraction(dt, distance, delta, blocked);
                 let shift = Pt { x: travel.x * fraction, y: travel.y * fraction };
                 if delta.abs() < 0.001 && distance < 0.001 {
                     moving |= control.active(target.radius / (target.radius + 256.));
                     continue;
                 }
                 moving = true;
+                if delta.abs() < 0.001 && shift.x.hypot(shift.y) < 0.001 {
+                    continue; // held where it is until she is free
+                }
                 // Preserve the spire sanctuary even during the interpolation.
                 let next =
                     (c.r + delta).min((c.x - old_r + shift.x).hypot(c.y - old_r + shift.y) - companion_hub::resonance::SANCTUARY).max(48.);
@@ -788,5 +804,32 @@ mod tests {
             }
         }
         std::fs::remove_dir_all(home).unwrap();
+    }
+
+    /// A clearing made for one waifu, close to the spire, that must move outward to grow for three
+    /// still grows while one of them fights: each step it moves no further than it
+    /// grows, so the circle it had stays inside the one it gets.
+    #[test]
+    fn a_clearing_grows_while_one_of_its_waifus_fights() {
+        let target: (f64, f64, f64) = (160., 347., 122.);
+        let (mut x, mut y, mut r): (f64, f64, f64) = (12., 142., 64.);
+        let mut control = companion_hub::lifecycle::SizeController::new(r / (r + 256.));
+        for _ in 0..(60 * 30) {
+            let dt = 1. / 30.;
+            let eased = control.update(target.2 / (target.2 + 256.), dt, true).min(0.999);
+            let growth = (eased * 256. / (1. - eased) - r).clamp(-dt * 32., dt * 48.);
+            let (tx, ty) = (target.0 - x, target.1 - y);
+            let distance = tx.hypot(ty);
+            let fraction = travel_fraction(dt, distance, growth, true);
+            let (sx, sy) = (tx * fraction, ty * fraction);
+            let next = (r + growth).min((x + sx).hypot(y + sy) - companion_hub::resonance::SANCTUARY).max(48.);
+            assert!(sx.hypot(sy) <= next - r + 1e-9, "moved {} but grew {}", sx.hypot(sy), next - r);
+            (x, y, r) = (x + sx, y + sy, next);
+        }
+        let wanted = 0.3 * 256. / 0.7; // the size controller's step for 122 px
+        assert!((r - wanted).abs() < 0.5, "a minute of fighting and the clearing is {r:.0} px, not {wanted:.0}");
+        // Free again, it travels the rest of the way at its usual pace.
+        assert_eq!(travel_fraction(1. / 30., 100., 0., false), 32. / 30. / 100.);
+        assert_eq!(travel_fraction(1. / 30., 100., 0., true), 0.);
     }
 }
