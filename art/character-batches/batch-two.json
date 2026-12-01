@@ -11,13 +11,6 @@
   },
   "characters": [
     {
-      "id": "biscuit",
-      "portraits": "cheems_complete",
-      "sheet": "cheems_complete/cheems_walk_4x4_32.png",
-      "cell": 32,
-      "change": "replacement"
-    },
-    {
       "id": "gilgamesh",
       "portraits": "gilgamesh_maurice_complete/gilgamesh",
       "sheet": "gilgamesh_maurice_complete/gilgamesh/gilgamesh_walk_4x4_64.png",
@@ -30,13 +23,6 @@
       "sheet": "maurice_complete/maurice_walk_4x4_16.png",
       "cell": 16,
       "change": "refresh"
-    },
-    {
-      "id": "black-mage",
-      "portraits": "black_mage_complete_set_v2",
-      "sheet": "black_mage_bunny_wojak_walks/black_mage_walk_4x4_32.png",
-      "cell": 32,
-      "change": "new"
     },
     {
       "id": "phrongo",
@@ -78,27 +64,6 @@
       "portraits": "big_cheese",
       "sheet": "big_cheese/rat_rapper_walk_4x4_16.png",
       "cell": 16,
-      "change": "new"
-    },
-    {
-      "id": "sanic",
-      "portraits": "sanic",
-      "sheet": "sanic/blue_meme_walk_4x4_32.png",
-      "cell": 32,
-      "change": "new"
-    },
-    {
-      "id": "handsome-squid",
-      "portraits": "handsome_squid_complete",
-      "sheet": "handsome_squid_complete/handsome_squid_walk_4x4_32.png",
-      "cell": 32,
-      "change": "new"
-    },
-    {
-      "id": "trollface",
-      "portraits": "trollface_complete",
-      "sheet": "trollface_complete/trollface_walk_4x4_32.png",
-      "cell": 32,
       "change": "new"
     },
     {

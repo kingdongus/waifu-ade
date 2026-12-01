@@ -164,7 +164,8 @@ export function restCompanion(
     if (request.mode === "handoff" && (!request.brief?.trim() || request.brief.length > 20000))
       throw new Error("Review a handoff of 1–20,000 characters first.");
     const agent = adapter(request.agent),
-      character = findCharacter(rec.character)!;
+      character = findCharacter(rec.character);
+    if (!character) throw new Error(`${rec.character} is not in the cast any more: build the pack that has her (waifu pack list).`);
     const command = agentCommand(agent.program); // Fail before stopping anything if not installed.
     companionPrompt(character, preview.project); // Likewise corrupt/oversized memory.
     const extra = [

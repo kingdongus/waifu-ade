@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_FONT, ROSTER, STATES } from "../src/roster/characters.ts";
+import { BASE_ROSTER, DEFAULT_FONT, STATES, type Character } from "../src/roster/characters.ts";
 import { BASE, LOOKS } from "../art/looks.ts";
 import { SIZE, portrait } from "../art/portrait.ts";
 import { decodePng, encodePng, preparePortrait, type Image } from "../src/png.ts";
@@ -27,11 +27,13 @@ export const SMALL_PX = 192;
 /** Optional extra frames: mouth open while a box types, eyes closed now and then. */
 export const EXTRA_FRAMES = ["talk", "blink"] as const;
 export const ART_DIR = join(root, "art/portraits");
-const OUT_DIR = join(root, "app/assets/portraits");
+export const WALKS_DIR = join(root, "art/walks");
+/** Where the base cast's built art goes: portraits/, roster.json (and, from build-walks, walks/ and walk-bounds.json). */
+export const ASSETS_DIR = join(root, "app/assets");
 
-function proceduralImage(id: string, state: (typeof STATES)[number]): Image {
+function proceduralImage(id: string, state: (typeof STATES)[number], artDir: string): Image {
   const look = LOOKS[id];
-  if (!look) throw new Error(`art/looks.ts has no look for ${id}, and art/portraits/${id}/ doesn't exist`);
+  if (!look) throw new Error(`${join(artDir, id)}/ doesn't exist, and art/looks.ts has no look for ${id}`);
   const pal = { ...BASE, ...look.colors };
   const g = portrait(look, state);
   const data = new Uint8Array(SIZE * SIZE * 4);
@@ -52,11 +54,12 @@ export interface Built {
   report: string[];
 }
 
-export function build(artDir = ART_DIR): Built {
+/** Portraits and the character table for `roster` (the base cast, or a pack's characters with its own folders). */
+export function build(artDir = ART_DIR, cast: readonly Character[] = BASE_ROSTER, walksDir = WALKS_DIR): Built {
   const files = new Map<string, Buffer>();
   const report: string[] = [];
   const chars: Record<string, unknown> = {};
-  for (const c of ROSTER) {
+  for (const c of cast) {
     const dir = join(artDir, c.id);
     const own = existsSync(dir);
     const frames: string[] = [];
@@ -66,8 +69,8 @@ export function build(artDir = ART_DIR): Built {
       let img: Image | null = null;
       if (own && existsSync(file)) img = decodePng(readFileSync(file));
       else if (own && (STATES as readonly string[]).includes(state))
-        throw new Error(`art/portraits/${c.id}/ has no ${state}.png (needs ${STATES.join(", ")})`);
-      else if (!own && (STATES as readonly string[]).includes(state)) img = proceduralImage(c.id, state as (typeof STATES)[number]);
+        throw new Error(`${dir}/ has no ${state}.png (needs ${STATES.join(", ")})`);
+      else if (!own && (STATES as readonly string[]).includes(state)) img = proceduralImage(c.id, state as (typeof STATES)[number], artDir);
       if (!img) continue;
       const p = preparePortrait(img, PORTRAIT_PX);
       if (own)
@@ -80,7 +83,7 @@ export function build(artDir = ART_DIR): Built {
       frames.push(state);
     }
     const font = c.font ?? DEFAULT_FONT;
-    const walkManifest = join(root, "art/walks", c.id, "manifest.json");
+    const walkManifest = join(walksDir, c.id, "manifest.json");
     const walkSize = existsSync(walkManifest) ? walkCanvasSize(JSON.parse(readFileSync(walkManifest, "utf8"))) / 2 : 72;
     chars[c.id] = {
       name: c.name,
@@ -101,15 +104,15 @@ export function build(artDir = ART_DIR): Built {
   return { files, roster, report };
 }
 
-function sheet(b: Built): Buffer {
+function sheet(b: Built, roster: readonly Character[] = BASE_ROSTER): Buffer {
   const cell = PORTRAIT_PX / 2,
     pad = 6;
   const cols = STATES.length + EXTRA_FRAMES.length;
   const w = cols * (cell + pad) + pad,
-    h = ROSTER.length * (cell + pad) + pad;
+    h = roster.length * (cell + pad) + pad;
   const data = new Uint8Array(w * h * 4);
   for (let i = 0; i < w * h; i++) data.set([40, 40, 52, 255], i * 4);
-  ROSTER.forEach((c, row) => {
+  roster.forEach((c, row) => {
     [...STATES, ...EXTRA_FRAMES].forEach((s, col) => {
       const png = b.files.get(`${c.id}/${s}.png`);
       if (!png) return;
@@ -127,13 +130,14 @@ function sheet(b: Built): Buffer {
   return encodePng({ width: w, height: h, data });
 }
 
-/** Writes (or checks) app/assets/portraits and app/assets/roster.json. Returns stale paths in check mode. */
-export function writeBuild(b: Built, check = false): string[] {
+/** Writes (or checks) `<out>/portraits` and `<out>/roster.json`. Returns the stale paths (in check mode, without writing). */
+export function writeBuild(b: Built, check = false, out = ASSETS_DIR): string[] {
   const stale: string[] = [];
-  const rosterPath = join(root, "app/assets/roster.json");
-  const want = new Map([...b.files].map(([k, v]) => [join(OUT_DIR, k), v]));
-  const have = existsSync(OUT_DIR)
-    ? readdirSync(OUT_DIR, { recursive: true, withFileTypes: true })
+  const rosterPath = join(out, "roster.json");
+  const portraits = join(out, "portraits");
+  const want = new Map([...b.files].map(([k, v]) => [join(portraits, k), v]));
+  const have = existsSync(portraits)
+    ? readdirSync(portraits, { recursive: true, withFileTypes: true })
         .filter((e) => e.isFile())
         .map((e) => join(e.parentPath, e.name))
     : [];
@@ -155,7 +159,10 @@ export function writeBuild(b: Built, check = false): string[] {
   const current = existsSync(rosterPath) ? readFileSync(rosterPath, "utf8") : null;
   if (current !== b.roster) {
     stale.push(rosterPath);
-    if (!check) writeFileSync(rosterPath, b.roster);
+    if (!check) {
+      mkdirSync(out, { recursive: true });
+      writeFileSync(rosterPath, b.roster);
+    }
   }
   return stale;
 }

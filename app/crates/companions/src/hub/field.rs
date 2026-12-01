@@ -590,7 +590,7 @@ impl HubView {
                 window,
             )));
         }
-        let sprite = self.repo.join(format!("app/assets/walks/{}/{}-{}.png", m.character, direction, frame));
+        let sprite = crate::ui::walk_path(&self.repo, &m.character, &format!("{direction}-{frame}"));
         let sprite_at = Pt { x: (placement::INSET + pose.x) * s, y: (-hop - held + pose.y) * s };
         if visible_uber {
             raster(

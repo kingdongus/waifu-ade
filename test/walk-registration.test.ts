@@ -210,7 +210,7 @@ test("every roster export preserves all source pixels; Miso's upward cycle has n
 });
 
 test("rectangular ensemble atlas preserves every member and source pixel", () => {
-  const dir = join(root, "art/walks/delhitubbies");
+  const dir = join(root, "art/walks/thug-duo");
   const meta = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
   const source = decodePng(readFileSync(join(dir, "sheet.png")));
   assert.equal(meta.frameWidth, 64);
@@ -220,5 +220,5 @@ test("rectangular ensemble atlas preserves every member and source pixel", () =>
     Array.from({ length: 4 }, (_, f) => walkingFrame(source, meta, registration, d, f)),
   );
   assert.ok(frames.every((f) => f.width === 144 && f.height === 144));
-  assert.deepEqual(colours(frames, 2), colours([source]), "all four members remain intact without stretching");
+  assert.deepEqual(colours(frames, 2), colours([source]), "every member remains intact without stretching");
 });

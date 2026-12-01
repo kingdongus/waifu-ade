@@ -89,10 +89,10 @@ function node(code: string) {
   });
 }
 const modulePath = resolve("src/quest-board.ts");
-test("quest assignment resolves Cheems to the preserved session key", () => {
+test("quest assignment resolves an alias to the character's stable id", () => {
   const q = post();
-  const accepted = reserveQuest(q.id, q.revision, "cheems");
-  assert.equal(attempt(accepted)!.character, "biscuit");
+  const accepted = reserveQuest(q.id, q.revision, "nyarlathotep");
+  assert.equal(attempt(accepted)!.character, "nyalathotep");
 });
 
 test("the quest's first task lets the companion push its branch and open a pull request, never merge or touch main", () => {
@@ -173,13 +173,13 @@ function lineageSetup() {
   writeSpawn({
     terminal: "t2",
     spawn: "s2",
-    character: "gigachad",
+    character: "stonksworth",
     agent: "claude",
     cwd: process.env.HOME!,
     ts: Date.now(),
     parent: { terminal: "t3", spawn: "s3" },
   });
-  writeSpawn({ terminal: "t4", spawn: "s4", character: "pepe", agent: "claude", cwd: process.env.HOME!, ts: Date.now() });
+  writeSpawn({ terminal: "t4", spawn: "s4", character: "phrongo", agent: "claude", cwd: process.env.HOME!, ts: Date.now() });
   const posted = postQuest({
     effort: 2,
     impact: 4,
@@ -188,7 +188,7 @@ function lineageSetup() {
     details: "",
     project: process.env.HOME!,
     agent: "claude",
-    author: "gigachad",
+    author: "stonksworth",
     parent: { terminal: "t2", spawn: "s2" },
   });
   const reserved = reserveQuest(posted.id, posted.revision, "mina"),
@@ -307,7 +307,7 @@ test("a supervisor can fail a running attempt; an older attempt finds its lineag
     delete attempt(b.quests.find((x) => x.id === q.id)!)!.supervisors;
   });
   rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t1.json"));
-  const gigachad = postQuest({
+  const stonks = postQuest({
     effort: 1,
     impact: 1,
     title: "Earlier",
@@ -320,11 +320,11 @@ test("a supervisor can fail a running attempt; an older attempt finds its lineag
   });
   editBoard((b) => {
     b.quests
-      .find((x) => x.id === gigachad.id)!
+      .find((x) => x.id === stonks.id)!
       .attempts.push({
         id: "g",
         spawn: "s2",
-        character: "gigachad",
+        character: "stonksworth",
         name: "quest-earlier-s2",
         worktree: "/gone",
         ts: 1,
@@ -340,7 +340,7 @@ test("a supervisor can fail a running attempt; an older attempt finds its lineag
 test("restart rejects stale completion and stale failure; GC leaves the board intact", () => {
   const { q, a, h } = active();
   failSessionQuests("t1", a.spawn, "stopped");
-  const next = reserveQuest(q.id, questById(q.id).revision, "pepe");
+  const next = reserveQuest(q.id, questById(q.id).revision, "phrongo");
   assert.notEqual(attempt(next)?.worktree, a.worktree);
   assert.equal(failQuest(q.id, a.id, "late error"), false);
   assert.throws(() => reportQuest(q.id, a.id, "late result", true, h), /assigned/);
@@ -486,7 +486,7 @@ test("gate never starts a dismissed attempt and reports child exit despite live 
   assert.equal(questGate(f.q.id, f.a.id, command), 0);
   assert.ok(existsSync(output));
   assert.equal(questById(f.q.id).state, "failed");
-  const q = reserveQuest(f.q.id, questById(f.q.id).revision, "pepe"),
+  const q = reserveQuest(f.q.id, questById(f.q.id).revision, "phrongo"),
     a = attempt(q)!;
   dismissQuest(q.id, q.revision);
   rmSync(output);
@@ -567,17 +567,17 @@ test("quest posts require explicit bounded estimates and preserve unknown", () =
 test("a quest accepted as Random picks a character absent from its project; a named one is kept", () => {
   const q = post("/repo/alpha");
   const live = (rows: object[]) => new Herdr(() => ({ code: 0, stderr: "", stdout: JSON.stringify({ terminals: rows }) }));
-  const others = ROSTER.filter((c) => c.id !== "pepe");
-  // everyone but pepe works in this project; pepe is busy elsewhere, so pepe is the only one free here
+  const others = ROSTER.filter((c) => c.id !== "phrongo");
+  // everyone but phrongo works in this project; phrongo is busy elsewhere, so phrongo is the only one free here
   const cast = [
     ...others.map((c, i) => ({
       address: `t${i}`,
       state: "live",
       labels: { "companion.character": c.id, "companion.project": "/repo/alpha" },
     })),
-    { address: "t99", state: "live", labels: { "companion.character": "pepe", "companion.project": "/repo/beta" } },
+    { address: "t99", state: "live", labels: { "companion.character": "phrongo", "companion.project": "/repo/beta" } },
   ];
-  assert.equal(questCharacter(q.id, "random", live(cast)), "pepe");
+  assert.equal(questCharacter(q.id, "random", live(cast)), "phrongo");
   assert.equal(questCharacter(q.id, "mina", live(cast)), "mina", "a named character is not second-guessed");
   const free = chooseCharacter([], {}).id;
   assert.ok(ROSTER.some((c) => c.id === free));

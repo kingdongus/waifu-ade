@@ -37,6 +37,7 @@ import os
 from pathlib import Path
 import re
 import select
+import shutil
 import socket
 import sqlite3
 import struct
@@ -47,7 +48,7 @@ import time
 
 REPO = Path(__file__).resolve().parents[1]
 CASES = {
-    "combat-worm-crowded": dict(count=6, characters=["worm-fushiguro","soleil","shub-niggurath","wojak-kujo-pepe-platinum","boggi","peter-fushiguro"],same_project=True,combat="working",all_foes=True,hearth=False,biomes={"/hearth-smoke/project-0":"poison_swamp"},args=["--focus-project","project-0","--zoom","1.33"]),
+    "combat-worm-crowded": dict(count=6, characters=["stonksworth","soleil","shub-niggurath","mythical-tiger-chicken","boggi","pilates-hippo"],same_project=True,combat="working",all_foes=True,hearth=False,biomes={"/hearth-smoke/project-0":"poison_swamp"},args=["--focus-project","project-0","--zoom","1.33"]),
     "memories-approve": dict(count=2, memories=True, memory_expect="approved",args=["--panel","memories","--click-at","164,405"]),
     "memories-edit-save": dict(count=2, memories=True, memory_expect="approved",args=["--panel","memories","--click-at","95,405","--click-later","140,560"]),
     "memories-reject": dict(count=2, memories=True, memory_expect="removed",args=["--panel","memories","--click-at","365,405"]),
@@ -248,10 +249,10 @@ CASES["waifudex-dispatch-submit"] = dict(CASES["waifudex-dispatch"],seconds=6,de
 CASES["waifudex-dispatch-cancel"] = dict(CASES["waifudex-dispatch"],seconds=6,dex_dispatch="closed",args=CASES["waifudex-dispatch"]["args"]+["--steps","4.6 click dex-dispatch-cancel"])
 CASES["waifudex-random"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","91,788"],saved_settings={"disabled_characters":["amor"]})
 CASES["waifudex-reduced"] = dict(CASES["waifudex-preview"],reduced=True,args=CASES["waifudex-preview"]["args"]+["--click-later","980,550"])
-CASES["party-long-names"] = dict(count=2,characters=["wojak-kujo-pepe-platinum","boggi"],same_project=True,vitals="current",args=["--panel","party"],window="panel:party")
+CASES["party-long-names"] = dict(count=2,characters=["mythical-tiger-chicken","boggi"],same_project=True,vitals="current",args=["--panel","party"],window="panel:party")
 CASES["party-cards-unread"] = dict(CASES["party-long-names"],idle=True,expected=0,unread_card=True)
 CASES["party-cards-small"] = dict(CASES["party-long-names"],args=["--panel","party","--window","430x800"])
-CASES["party-cards-gallery"] = dict(count=4,characters=["cthuga","boggi","miso","pepe"],same_project=True,vitals="current",uber=4,args=["--panel","party","--window","1440x960"],window="panel:party")
+CASES["party-cards-gallery"] = dict(count=4,characters=["cthuga","boggi","miso","phrongo"],same_project=True,vitals="current",uber=4,args=["--panel","party","--window","1440x960"],window="panel:party")
 CASES["card-fx-normal"] = dict(CASES["party-cards-gallery"],uber=0,fx=True)
 CASES["card-fx-uber"] = dict(CASES["party-cards-gallery"],fx=True)
 CASES["card-fx-hover"] = dict(CASES["party-cards-gallery"],uber=0,fx=True,fx_hover=True,args=["--panel","party","--window","1440x960","--scroll-at","180,360,0"])
@@ -521,7 +522,7 @@ CASES["archive-keys-tall"] = dict(CASES["archive-keys"],archive_long=3,archive_t
     stdout_expect=["cursor=Some(7)","at_end=true",'keyboard=Some("log")'])
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
-CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["wojak-kujo-pepe-platinum"])
+CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["mythical-tiger-chicken"])
 CASES["chat-history"] = dict(count=1, chat_history=1000, chat_expect="at_bottom=true", args=["--terminal", "tH0", "--tab", "chat"])
 CASES["chat-portrait-bottom"] = dict(count=1, chat_history=2, chat_reply_repeat=15,
     args=["--terminal","tH0","--tab","chat","--window","900x700"])
@@ -751,7 +752,7 @@ for start in range(0,len(batch_six),5):
     cast=[c["id"] for c in batch_six[start:start+5]]
     CASES[f"roster-six-walks-{start//5}"] = dict(count=len(cast),characters=cast,same_project=True,idle=True,expected=0,hearth=False,
         args=["--window","1600x1000","--focus-project","project-0","--zoom","1.2"])
-for character in ["tobacco-baby","piggofant","peachy-seel","griffigo"]:
+for character in ["tobacco-baby","piggofant","peachy-seel","balaclava-titan"]:
     CASES["roster-six-"+character] = dict(count=1,characters=[character],idle=True,expected=0,hearth=False,
         chat_history=2,window="chat:tH0",args=["--focus-project","project-0","--zoom","1","--terminal","tH0"])
 CASES["roster-six-waifudex"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","180,175","--press-later","p e a c h y"])
@@ -765,7 +766,7 @@ CASES["dispatch-lower-left-small"] = dict(CASES["dispatch-lower-left"],args=["--
 
 # Registering a sprite must update its real pointer target as well as its art.
 # Exercise a small, regular and large body; use the live target, never old coordinates.
-for character in ("miso", "maurice", "gigachad", "azathoth", "wojak-kujo-pepe-platinum", "mcsquirtle"):
+for character in ("miso", "maurice", "stonksworth", "azathoth", "thug-duo", "big-cheese"):
     base = dict(count=1, characters=[character], idle=True, expected=0, hearth=False)
     aim = ["--focus-project", "project-0", "--zoom", "1", "--pointer-companion", "tH0"]
     CASES["walk-alignment-click-"+character] = dict(base, window="chat:tH0", args=aim+["--click-at", "591,428"])
@@ -923,7 +924,7 @@ CASES["identity-disconnect"]=dict(CASES["satellite-disconnect"],
 for zoom in ("0.65","1.25"):
     CASES["swamp-drag-"+zoom]=dict(CASES["swamp-small"],window="windows=[]",characters=["miso"],
         args=["--focus-project","project-0","--zoom",zoom,"--pointer-companion","tH0","--drag-at","591,428,850,310"])
-for character in ("miso","maurice","gigachad"):
+for character in ("miso","maurice","stonksworth"):
     for zoom in ("0.65","1.25"):
         aim=["--focus-project","project-0","--zoom",zoom,"--pointer-companion","tH0"]
         CASES[f"satellite-click-{character}-{zoom}"]=dict(count=1,characters=[character],idle=True,expected=0,
@@ -965,6 +966,11 @@ CASES["chat-width-small"] = dict(count=1,chat_history=12,chat_expect="width=568"
 CASES["shortcut-terminal"] = dict(count=0,plain_terminal=True,seconds=6,args=["--press","cmd-t","--press-later","p w d enter"])
 # Tab reaches the shell (for its completion) instead of moving the focus out of the terminal.
 CASES["shortcut-terminal-tab"] = dict(CASES["shortcut-terminal"],args=["--press","cmd-t","--press-later","p tab enter"],stdout_expect=["Shell completed with tab"])
+# A waifu from a pack (docs/PACKS.md) walks on her island and has her face and name in her chat.
+CASES["pack-waifu"] = dict(count=1, characters=["pack-waifu"], pack=True, idle=True, expected=0, hearth=False, chat_history=2,
+    window="chat:tH0", args=["--focus-project", "project-0", "--zoom", "1.4", "--terminal", "tH0"])
+CASES["pack-waifu-walk"] = dict(count=1, characters=["pack-waifu"], pack=True, same_project=True, idle=True, expected=0, hearth=False,
+    args=["--window", "1600x1000", "--focus-project", "project-0", "--zoom", "2"])
 # A waifu dismissed outside the app (her terminal goes from the core) takes her open chat with her;
 # one whose state only changes keeps it.
 CASES["chat-dismissed-outside"] = dict(count=2, change="removed", change_after=3, expected=0, seconds=6,
@@ -973,10 +979,10 @@ CASES["chat-kept-on-change"] = dict(CASES["chat-dismissed-outside"], change="wor
     stdout_expect=['tabs=["hub", "tH0"]'])
 CASES["shortcut-close-terminal"] = dict(count=0,plain_terminal=True,shell_closed=True,seconds=6,args=["--press","cmd-t","--press-later","cmd-w"])
 CASES["shortcut-close-hub"] = dict(count=0,args=["--press","cmd-w"])
-_character_pin = {"gigachad":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}}
+_character_pin = {"stonksworth":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}}
 for suffix, overrides, harnesses in [("default",{},{}),("pinned",_character_pin,{}),("disabled",_character_pin,{"codex":{"enabled":False}})]:
     CASES["character-"+suffix] = dict(count=3,harness_catalog=True,character_harnesses=overrides,harnesses=harnesses,
-        args=["--panel","settings","--click-at","350,140","--press-later","g i g a c h a d"],menu_expect='query="gigachad"')
+        args=["--panel","settings","--click-at","350,140","--press-later","s t o n k s w o r t h"],menu_expect='query="stonksworth"')
 CASES["character-small"] = dict(CASES["character-disabled"],args=["--panel","settings","--window","600x620","--click-at","350,140","--press-later","g i g a c h a d"])
 CASES["character-select"] = dict(count=3,harness_catalog=True,seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*harness; 4.6 press down down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}}})
 CASES["character-reset"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}},seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*harness; 4.6 press up up enter"],saved_settings={"character_harnesses":{}})
@@ -988,7 +994,7 @@ CASES["roster-settings"] = dict(count=3,args=["--panel","settings","--click-at",
 CASES["plain-terminal"] = dict(count=0,plain_terminal=True,seconds=6,args=["--click-at","98,20","--press-later","p w d enter"])
 
 def terminal(i, idle=False, same_project=False, characters=None, project_count=3):
-    cast = characters or ["mina", "miso", "soleil", "boggi", "pepe"]
+    cast = characters or ["mina", "miso", "soleil", "boggi", "phrongo"]
     character = cast[i % len(cast)]
     project = f"/hearth-smoke/project-{0 if same_project else i % project_count}"
     return {"address": f"tH{i}", "state": "live", "created_ms": i, "cwd": project,
@@ -1149,7 +1155,7 @@ CASES["uber-keyboard"]=dict(CASES["uber-multi"],args=["--focus-project","project
 CASES["uber-pan"]=dict(CASES["uber-single"],args=["--focus-project","project-0","--zoom","1","--pan-demo","x"])
 CASES["uber-remove-one"]=dict(CASES["uber-multi"],population_cycle=[(3,1)],uber_expected=1)
 CASES["uber-disconnected"]=dict(CASES["uber-single"],disconnect_after=3)
-CASES["uber-long-name"]=dict(CASES["uber-small"],characters=["wojak-kujo-pepe-platinum"])
+CASES["uber-long-name"]=dict(CASES["uber-small"],characters=["mythical-tiger-chicken"])
 CASES["uber-cthuga"]=dict(CASES["uber-single"],characters=["cthuga"])
 CASES["uber-tiny"]=dict(CASES["uber-small"],args=["--focus-project","project-0","--zoom","0.7","--window","430x620"])
 CASES["uber-reentry"]=dict(CASES["uber-single"],seconds=7,args=["--focus-project","project-0","--zoom","1","--terminal","tH0","--uber-toggle-at","2,2.7"])
@@ -1187,7 +1193,7 @@ def run(name, spec, output, binary=None):
             # `companion-add`: says which terminal the new waifu has (the fake core shows her a little later).
             helper = home / "helpers/companion-add"
             helper.parent.mkdir(exist_ok=True)
-            helper.write_text("#!/bin/sh\necho '" + json.dumps({"terminal": f"tH{spec['count']}", "character": "pepe", "warnings": []}) + "'\n")
+            helper.write_text("#!/bin/sh\necho '" + json.dumps({"terminal": f"tH{spec['count']}", "character": "phrongo", "warnings": []}) + "'\n")
             helper.chmod(0o700)
         if spec.get("fake_dispatch"):
             helper = home / "helpers/companion-waifudex-dispatch"
@@ -1378,7 +1384,7 @@ def run(name, spec, output, binary=None):
                 q = dict(id="journal-" + str(i), revision=1, title=titles[i % len(titles)] if i < 6 else "A follow-up worth exploring " + str(i),
                          summary="A subtle shader artifact appears when the camera pans." if i == 0 else "Keep the interface clear while companions work. Verify the narrow layout and preserve the draft when switching between projects. This description is deliberately long enough to exercise truncation.",
                          details="Check the render pipeline.\n\n```rust\nlet viewport = camera.world_to_screen(point);\n```\n\nPreserve native text and keyboard controls.",
-                         state=state, project=project, author=["biscuit", "mina", "miso"][i % 3], ts=1794000000000 + i * 1000,
+                         state=state, project=project, author=["sir-wilt", "mina", "miso"][i % 3], ts=1794000000000 + i * 1000,
                          updated=1794000100000 + i * 1000, agent="codex")
                 if i % 3:
                     q.update(effort=1+i%5, impact=5-i%5)
@@ -1392,7 +1398,7 @@ def run(name, spec, output, binary=None):
             helper.write_text("#!/usr/bin/env python3\nimport json\nprint(json.dumps(" + repr({"quests":{"quests":quests,"preferences":{},"completed":[]}}) + "))\n")
             helper.chmod(0o700)
         if "hall" in spec:
-            characters=["mina", "miso", "soleil", "joseph", "roxie", "vera", "maurice", "pepe", "mimi", "the-archivist"]
+            characters=["mina", "miso", "soleil", "marina", "roxie", "vera", "maurice", "phrongo", "mimi", "the-archivist"]
             groups=[]; quests=[]
             for i in range(spec["hall"]):
                 character=characters[i] if i<len(characters) else f"legend-{i:03}"
@@ -1464,6 +1470,15 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 lines = earlier + lines
                 (project / "archive-smoke.jsonl").write_text("\n".join(map(json.dumps, lines)) + "\n")
                 env.update(CLAUDE_CONFIG_DIR=str(root / "claude"), CODEX_HOME=str(root / "codex"))
+            if spec.get("pack"):
+                # A built pack with one waifu of its own: Mina's art under a new id and name.
+                build = home / "packs" / "smoke-pack" / "build"
+                assets = REPO / "app/assets"
+                for kind in ("portraits", "walks"):
+                    shutil.copytree(assets / kind / "mina", build / kind / "pack-waifu")
+                mina = json.loads((assets / "roster.json").read_text())["characters"]["mina"]
+                (build / "roster.json").write_text(json.dumps(dict(portraitPx=384, smallPx=192, characters={"pack-waifu": dict(mina, name="Packed Waifu")})))
+                (build / "walk-bounds.json").write_text(json.dumps({"pack-waifu": json.loads((assets / "walk-bounds.json").read_text())["mina"]}))
             env.update(HC_SOCKET=str(endpoint), WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"))
             if name == "lighting-record" or spec.get("record") or spec.get("record_world"):
                 frames = output / ("wisp-frames" if name == "lighting-record" else name+"-frames")

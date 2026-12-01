@@ -70,14 +70,13 @@ test("roster: ids are unique and every persona ends with the voice-only clause",
   }
 });
 
-test("Cheems replaces Biscuit without losing the stored session identity or duplicating the cast", () => {
-  const cheems = findCharacter("cheems")!;
-  assert.equal(cheems, findCharacter("biscuit"));
-  assert.equal(pickCharacter([], "cheems").id, "biscuit");
-  assert.equal(cheems.name, "Cheems");
-  assert.equal(ROSTER.filter((c) => c.name === "Cheems").length, 1);
-  assert.match(personaPrompt(cheems), /Cheems/);
-  assert.doesNotMatch(personaPrompt(cheems), /Biscuit|Golden Retriever/);
+test("an alias finds the character by its stable id without duplicating the cast", () => {
+  const nyarlathotep = findCharacter("nyarlathotep")!;
+  assert.equal(nyarlathotep, findCharacter("nyalathotep"));
+  assert.equal(pickCharacter([], "nyarlathotep").id, "nyalathotep");
+  assert.equal(nyarlathotep.name, "Nyarlathotep");
+  assert.equal(ROSTER.filter((c) => c.name === "Nyarlathotep").length, 1);
+  assert.match(personaPrompt(nyarlathotep), /Nyarlathotep/);
 });
 
 test("character choice: free everywhere, else free in the project, else free in the worktree, else anyone; a draw, not the next in line", () => {
@@ -126,7 +125,7 @@ test("character choice: free everywhere, else free in the project, else free in 
   assert.deepEqual(
     castOf([
       { address: "t1", state: "live", labels: { "companion.character": "mina", "companion.project": "/p", "companion.worktree": "/p/w" } },
-      { address: "t2", state: "finished", labels: { "companion.character": "pepe" } },
+      { address: "t2", state: "finished", labels: { "companion.character": "phrongo" } },
       { address: "vps/t3", state: "live", cwd: "/r", labels: { "companion.character": "miso" } },
     ] as any),
     [
@@ -1740,7 +1739,7 @@ test("broadcast sends one message to every live companion and reports each outco
           terminals: [
             { address: "t1", state: "live", labels: { "companion.character": "soleil", "companion.spawn": "a" } },
             { address: "t2", state: "live", labels: { "companion.character": "mina", "companion.spawn": "b" } },
-            { address: "t3", state: "finished", labels: { "companion.character": "pepe", "companion.spawn": "c" } },
+            { address: "t3", state: "finished", labels: { "companion.character": "phrongo", "companion.spawn": "c" } },
             { address: "t4", state: "live", labels: {} },
             { address: "vps/t5", state: "live", labels: { "companion.character": "rosalie", "companion.spawn": "d" } },
             { address: "t6", state: "live", labels: { "companion.character": "miso", "companion.spawn": "e", "companion.parent": "t1:a" } },
@@ -1752,7 +1751,7 @@ test("broadcast sends one message to every live companion and reports each outco
             {
               address: "vps/t8",
               state: "live",
-              labels: { "companion.character": "pepe", "companion.spawn": "g", "companion.parent": "t5:d" },
+              labels: { "companion.character": "phrongo", "companion.spawn": "g", "companion.parent": "t5:d" },
             },
           ],
         }),

@@ -74,7 +74,7 @@ fn same(what: &str, ours: impl Serialize, theirs: &Value) {
 }
 
 fn demo(n: usize) -> Vec<Member> {
-    let chars = ["soleil", "miso", "maurice", "mina", "vera", "boggi", "joseph"];
+    let chars = ["soleil", "miso", "maurice", "mina", "vera", "boggi", "marina"];
     let states = ["working", "blocked", "idle"];
     (0..n)
         .map(|i| Member {

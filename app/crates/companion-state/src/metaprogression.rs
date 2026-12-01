@@ -130,14 +130,13 @@ fn migrate_roster(db: &mut Connection, home: &Path) -> Result<(), String> {
 fn valid(k: &Defeat) -> bool {
     static ENEMIES: LazyLock<serde_json::Value> =
         LazyLock::new(|| serde_json::from_str(include_str!("../../../assets/combat/enemies.json")).unwrap());
-    static ACTORS: LazyLock<serde_json::Value> =
-        LazyLock::new(|| serde_json::from_str(include_str!("../../../assets/roster.json")).unwrap());
     !k.event.is_empty()
         && !k.instance.is_empty()
         && k.occurred_at > 0
         && k.occurred_at <= now().saturating_add(300_000)
         && ENEMIES[&k.biome].as_array().is_some_and(|es| es.iter().any(|e| e["id"].as_str() == Some(&k.enemy)))
-        && k.actor.as_ref().is_none_or(|a| ACTORS["characters"].get(a).is_some())
+        // A waifu of the base cast or of a pack (crate::packs): any well-formed character id.
+        && k.actor.as_ref().is_none_or(|a| crate::packs::valid_id(a))
 }
 pub fn record_defeat(home: &Path, k: &Defeat) -> Result<bool, String> {
     if !valid(k) {

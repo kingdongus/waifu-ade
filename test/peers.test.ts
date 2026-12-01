@@ -25,7 +25,7 @@ test("peer discovery is live, worktree-scoped, identifies duplicate names and in
     terminal("t1", "mina", "/project"),
     terminal("t2", "miso", "/project"),
     terminal("t3", "miso", "/project"),
-    terminal("t4", "biscuit", "/other", "/project"),
+    terminal("t4", "blobfish", "/other", "/project"),
     terminal("t5", "vera", "/unrelated"),
     { ...terminal("t6", "soleil", "/project"), state: "finished" },
     terminal("remote/t7", "mina", "/project"),

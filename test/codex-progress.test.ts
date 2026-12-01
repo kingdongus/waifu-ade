@@ -50,7 +50,7 @@ function setup(terminal: string, cwd: string) {
   process.env.CODEX_HOME = mkdtempSync(join(tmpdir(), "progress-codex-"));
   const dir = join(process.env.CODEX_HOME, "sessions", "2026", "11", "10");
   mkdirSync(dir, { recursive: true });
-  writeSpawn({ terminal, character: "joseph", spawn: "s", agent: "codex", cwd, ts: start });
+  writeSpawn({ terminal, character: "marina", spawn: "s", agent: "codex", cwd, ts: start });
   return dir;
 }
 
@@ -60,7 +60,7 @@ test("Codex: a running turn reaches the chat before it ends, and the turn-end ta
   writeFileSync(
     file,
     meta("thread1", "/repo") +
-      persona("joseph") +
+      persona("marina") +
       started("T1", 2) +
       user("Read your brief at .companion/brief.md.", 2) +
       said("A", "Reading the brief.", 10),
@@ -103,7 +103,7 @@ test("Codex: a running turn reaches the chat before it ends, and the turn-end ta
       }),
     ],
   });
-  applyTap(r, { terminal: "t2v", character: "joseph", agent: "codex", spawn: "s", now: start + 62_000 });
+  applyTap(r, { terminal: "t2v", character: "marina", agent: "codex", spawn: "s", now: start + 62_000 });
   const end = readItems("t2v");
   assert.deepEqual(
     end.map((m) => m.id),
@@ -124,7 +124,7 @@ test("Codex: everything new at once still lands in the order it happened (relay 
   writeFileSync(
     join(dir, "rollout-x-thread1.jsonl"),
     meta("thread1", "/repo") +
-      persona("joseph") +
+      persona("marina") +
       started("T1", 2) +
       user("The brief.", 2) +
       said("A", "Reading.", 10) +
@@ -156,7 +156,7 @@ test("Codex: a session file that has no persona yet is asked again once it has g
   // Codex creates the file at start and writes the persona with the first turn.
   writeFileSync(file, meta("late", "/repo"));
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 5_000), { t2v: "not its session" }, "not yet");
-  appendFileSync(file, persona("joseph") + started("T1", 6) + user("Are you there?", 6) + said("A", "Here.", 8));
+  appendFileSync(file, persona("marina") + started("T1", 6) + user("Are you there?", 6) + said("A", "Here.", 8));
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 10_000), { t2v: "logged 2" }, "the earlier no was not final");
   assert.deepEqual(
     readItems("t2v").map((i) => i.kind),
@@ -168,7 +168,7 @@ test("Codex: a session file that has no persona yet is asked again once it has g
 test("Codex: no prompt yet, or an interrupted turn: nothing to log", () => {
   const dir = setup("t2w", "/repo2");
   const file = join(dir, "rollout-x-thread2.jsonl");
-  writeFileSync(file, meta("thread2", "/repo2") + persona("joseph") + started("T1", 2) + said("A", "Thinking.", 10));
+  writeFileSync(file, meta("thread2", "/repo2") + persona("marina") + started("T1", 2) + said("A", "Thinking.", 10));
   assert.deepEqual(
     syncCodexProgress(subagentSnapshot(), start + 20_000),
     { t2w: "idle" },

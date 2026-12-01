@@ -224,9 +224,9 @@ mod tests {
 
     #[test]
     fn character_launch_settings_survive_round_trip_without_enabling_the_harness() {
-        let saved: AppSettings = serde_json::from_str(r#"{"harnesses":{"codex":{"enabled":false}},"character_harnesses":{"gigachad":{"harness":"codex","model":"astra-6","efforts":{"astra-6":"medium"}}}}"#).unwrap();
+        let saved: AppSettings = serde_json::from_str(r#"{"harnesses":{"codex":{"enabled":false}},"character_harnesses":{"stonksworth":{"harness":"codex","model":"astra-6","efforts":{"astra-6":"medium"}}}}"#).unwrap();
         assert!(!saved.harnesses["codex"].enabled);
-        assert_eq!(saved.character_harnesses["gigachad"].efforts["astra-6"], "medium");
+        assert_eq!(saved.character_harnesses["stonksworth"].efforts["astra-6"], "medium");
         assert_eq!(serde_json::from_str::<AppSettings>(&serde_json::to_string(&saved).unwrap()).unwrap(), saved);
         assert!(serde_json::from_str::<AppSettings>("{}").unwrap().character_harnesses.is_empty());
     }

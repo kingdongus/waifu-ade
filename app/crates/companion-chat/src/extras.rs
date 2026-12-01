@@ -302,6 +302,38 @@ impl Roster {
     pub fn parse(json: &str) -> Result<Roster, serde_json::Error> {
         serde_json::from_str(json)
     }
+
+    /// Adds a pack's characters (companion_state::packs) whose ids are free and returns their ids. A
+    /// waifu already here keeps her entry: sessions are keyed by these ids.
+    pub fn absorb(&mut self, pack: Roster) -> Vec<String> {
+        let mut added = vec![];
+        for (id, c) in pack.characters {
+            if let std::collections::btree_map::Entry::Vacant(slot) = self.characters.entry(id.clone()) {
+                slot.insert(c);
+                added.push(id);
+            }
+        }
+        added
+    }
+}
+
+#[cfg(test)]
+mod roster_tests {
+    use super::*;
+
+    #[test]
+    fn a_pack_adds_waifus_but_never_replaces_one() {
+        let roster = |names: &[(&str, &str)]| {
+            let characters: serde_json::Map<String, serde_json::Value> =
+                names.iter().map(|(id, name)| (id.to_string(), serde_json::json!({ "name": name, "plate": "#ffffff" }))).collect();
+            Roster::parse(&serde_json::json!({ "portraitPx": 384, "smallPx": 192, "characters": characters }).to_string()).unwrap()
+        };
+        let mut base = roster(&[("mina", "Mina")]);
+        let added = base.absorb(roster(&[("mina", "Not Mina"), ("pepe", "Pepe")]));
+        assert_eq!(added, vec!["pepe".to_string()]);
+        assert_eq!(base.characters["mina"].name, "Mina");
+        assert_eq!(base.characters["pepe"].name, "Pepe");
+    }
 }
 
 /// A character's box font and size.

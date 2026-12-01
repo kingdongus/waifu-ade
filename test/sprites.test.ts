@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LOOKS } from "../art/looks.ts";
 import { SIZE, encode, mergeRects, portrait } from "../art/portrait.ts";
-import { ROSTER, STATES } from "../src/roster/characters.ts";
+import { BASE_ROSTER as ROSTER, STATES } from "../src/roster/characters.ts";
 import { ART_DIR, PORTRAIT_PX, build, writeBuild } from "../scripts/build-sprites.ts";
 import { blockSize, decodePng, encodePng, preparePortrait, type Image } from "../src/png.ts";
 import { checkCharacter } from "../src/art.ts";
@@ -135,7 +135,7 @@ test("mergeRects merges runs vertically (kept for the art tools)", () => {
 });
 
 test("all imported characters have consistent canvases and seven frames", () => {
-  assert.equal(ROSTER.length, 134);
+  assert.equal(ROSTER.length, 85);
   for (const c of ROSTER) {
     const check = checkCharacter(join(ART_DIR, c.id));
     assert.deepEqual(check.problems, [], c.id);

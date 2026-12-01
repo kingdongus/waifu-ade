@@ -107,22 +107,6 @@
       "packageChecksumsSha256": "06b55482ce2ea24307b53d8ea554193b085534900773c8407ceed1b73eab4a5e"
     },
     {
-      "id": "oda-madara",
-      "change": "new",
-      "portraits": "oda_madara/package/portraits",
-      "sheet": "oda_madara/package/sprites/oda_madara_walk_4x4_64x64.png",
-      "cell": 64,
-      "height": 64,
-      "registration": "authored",
-      "anchor": {
-        "x": 32,
-        "y": 63
-      },
-      "durationMs": 160,
-      "size": "large",
-      "packageChecksumsSha256": "7a5f4326e4d01801aed8cfe94f35753cc3159ec1ee401b8553048f117a69666f"
-    },
-    {
       "id": "egg-shaped-man",
       "change": "new",
       "portraits": "egg_shaped_man/package/portraits",
@@ -169,38 +153,6 @@
       "durationMs": 160,
       "size": "small",
       "packageChecksumsSha256": "f59599b31cb745f4cf2170d68a2d5b183726ff75cab32f3fb4ae85065edcbec5"
-    },
-    {
-      "id": "hensen-juang",
-      "change": "new",
-      "portraits": "hensen_juang/package/portraits",
-      "sheet": "hensen_juang/package/sprites/hensen_juang_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "size": "normal",
-      "packageChecksumsSha256": "d800cdc9d8e664f28f1f5dc74d638f2569d3f6b6e60788dfd33c3f04a327e57b"
-    },
-    {
-      "id": "uchinga-modara",
-      "change": "new",
-      "portraits": "uchinga_modara/package/portraits",
-      "sheet": "uchinga_modara/package/sprites/uchinga_modara_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "size": "normal",
-      "packageChecksumsSha256": "012e41756ae5676f6555ae7579f02481773fc9666bf47505a6905f1f09f63e2c"
     },
     {
       "id": "booty-ghost-man",
@@ -411,54 +363,6 @@
       "packageChecksumsSha256": "f4d2c1caf4028dddffaea7a5016e76349035be5157aaabe8e56b473467d5d1e6"
     },
     {
-      "id": "lunk",
-      "change": "new",
-      "portraits": "lunk/package/portraits",
-      "sheet": "lunk/package/sprites/lunk_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "size": "normal",
-      "packageChecksumsSha256": "84dbcd31dfd010697b71d2053c6cba5e6697b7a1d328cb6b0f74f7acc4eb3d47"
-    },
-    {
-      "id": "darth-frog",
-      "change": "new",
-      "portraits": "darth_frog/package/portraits",
-      "sheet": "darth_frog/package/sprites/darth_frog_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "size": "normal",
-      "packageChecksumsSha256": "f89041fac50d7f689e1137d8456122e9cbf870efdad1530dbc17ed8de8b02b36"
-    },
-    {
-      "id": "shrek-shirt-magician",
-      "change": "new",
-      "portraits": "shrek_shirt_magician/package/portraits",
-      "sheet": "shrek_shirt_magician/package/sprites/shrek_shirt_magician_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "size": "normal",
-      "packageChecksumsSha256": "cfefb6eff7dbf62885faa2a9a1f28578c8ef2964b12720a0ecae7a029ed59796"
-    },
-    {
       "id": "thicc-goth-gf",
       "change": "new",
       "portraits": "thicc_goth_gf/package/portraits",
@@ -473,38 +377,6 @@
       "durationMs": 160,
       "size": "normal",
       "packageChecksumsSha256": "e2e70637f5402f30fe25fd00b0ec619698c2046a3cb20859e91ee8c96e68fbfa"
-    },
-    {
-      "id": "buff-peter",
-      "change": "new",
-      "portraits": "buff_peter/package/portraits",
-      "sheet": "buff_peter/package/sprites/buff_peter_walk_4x4_64x64.png",
-      "cell": 64,
-      "height": 64,
-      "registration": "authored",
-      "anchor": {
-        "x": 32,
-        "y": 63
-      },
-      "durationMs": 160,
-      "size": "large",
-      "packageChecksumsSha256": "af4cad8aedc806e3e67ee66ced6a1e21717cd56309f8df78a03b95a6fb32739f"
-    },
-    {
-      "id": "griffigo",
-      "change": "new",
-      "portraits": "griffigo/package/portraits",
-      "sheet": "griffigo/package/sprites/griffigo_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "size": "medium",
-      "packageChecksumsSha256": "c5fb051e555b1e7b0a72c76729a71bb17b64c1e1f53d0cffd59148555e70204f"
     },
     {
       "id": "tiger-belly-man",

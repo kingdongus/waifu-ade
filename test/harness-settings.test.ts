@@ -74,7 +74,7 @@ test("character launch overrides pin enabled harness/model/effort; disabled pins
   const { characterLaunch } = await import("../src/harness-settings.ts");
   const settings = {
     harnesses: { codex: { model: "global-model", efforts: { "global-model": "low" } }, claude: { model: "sonnet" } },
-    character_harnesses: { gigachad: { harness: "codex", model: "astra-6", efforts: { "astra-6": "medium" } } },
+    character_harnesses: { stonksworth: { harness: "codex", model: "astra-6", efforts: { "astra-6": "medium" } } },
   };
   let draws = 0;
   const fallback = () => {
@@ -82,7 +82,7 @@ test("character launch overrides pin enabled harness/model/effort; disabled pins
     return "claude";
   };
   assert.deepEqual(
-    characterLaunch("gigachad", fallback, [], settings, () => true),
+    characterLaunch("stonksworth", fallback, [], settings, () => true),
     { agent: "codex", extra: ["--model", "astra-6", "-c", 'model_reasoning_effort="medium"'] },
   );
   assert.equal(draws, 0);
@@ -92,17 +92,18 @@ test("character launch overrides pin enabled harness/model/effort; disabled pins
   );
   const disabled = { ...settings, harnesses: { ...settings.harnesses, codex: { ...settings.harnesses.codex, enabled: false } } };
   assert.deepEqual(
-    characterLaunch("gigachad", fallback, [], disabled, () => true),
+    characterLaunch("stonksworth", fallback, [], disabled, () => true),
     { agent: "claude", extra: ["--model", "sonnet"] },
   );
   assert.deepEqual(
-    characterLaunch("gigachad", fallback, [], settings, () => false),
+    characterLaunch("stonksworth", fallback, [], settings, () => false),
     { agent: "claude", extra: ["--model", "sonnet"] },
   );
-  assert.equal(settings.character_harnesses.gigachad.model, "astra-6");
-  assert.deepEqual(characterLaunch("gigachad", fallback, ["--model", "explicit"], settings, () => true).extra, ["--model", "explicit"]);
+  assert.equal(settings.character_harnesses.stonksworth.model, "astra-6");
+  assert.deepEqual(characterLaunch("stonksworth", fallback, ["--model", "explicit"], settings, () => true).extra, ["--model", "explicit"]);
   assert.deepEqual(
-    characterLaunch("gigachad", fallback, [], { ...settings, character_harnesses: { gigachad: { harness: "codex" } } }, () => true).extra,
+    characterLaunch("stonksworth", fallback, [], { ...settings, character_harnesses: { stonksworth: { harness: "codex" } } }, () => true)
+      .extra,
     [],
   );
 });

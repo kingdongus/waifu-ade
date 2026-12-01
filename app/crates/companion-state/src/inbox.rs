@@ -216,7 +216,7 @@ mod tests {
              kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, url TEXT NOT NULL, key TEXT NOT NULL, state TEXT NOT NULL);
              INSERT INTO notices VALUES ('a', 1, 1, 't1', 's1', 'mina', 'claude', '/r', '/w', 'needs-you', 'Which?', '', '', '', 'unread');
              INSERT INTO notices VALUES ('b', 2, 3, 't1', 's1', 'mina', 'claude', '/r', '/w', 'pr', 'PR #1', '', 'https://x/1', 'pr-1', 'unread');
-             INSERT INTO notices VALUES ('c', 2, 2, 't2', 's2', 'pepe', 'codex', '/r', '/w', 'done', 'Done', '', '', '', 'dismissed');",
+             INSERT INTO notices VALUES ('c', 2, 2, 't2', 's2', 'phrongo', 'codex', '/r', '/w', 'done', 'Done', '', '', '', 'dismissed');",
         )
         .unwrap();
         state

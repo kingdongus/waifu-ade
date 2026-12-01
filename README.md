@@ -78,30 +78,30 @@ meet them.
 
 ## Pick your party 🎭
 
-**134 personalities** in the Waifudex. You can favorite them, take them out of the
-random draw, and give each one a preferred harness, model and effort. Some are original
-characters, some you will recognise from the internet. Here are twelve:
+**85 personalities** in the Waifudex. You can favorite them, take them out of the
+random draw, and give each one a preferred harness, model and effort. Here are twelve:
 
 <table>
   <tr>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/soleil/idle.sm.png" width="96" height="96" alt="Soleil"><br><b>Soleil</b><br>Stylish, teasing, perceptive</td>
-    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/gigachad/idle.sm.png" width="96" height="96" alt="Gigachad"><br><b>Gigachad</b><br>Calm strength, kind words</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/maurice/idle.sm.png" width="96" height="96" alt="Maurice"><br><b>Maurice</b><br>An ordinary ladybug, deadpan</td>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/mina/idle.sm.png" width="96" height="96" alt="Mina"><br><b>Mina</b><br>Warm, observant, playful</td>
-    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/gold-pepe/idle.sm.png" width="96" height="96" alt="Gold Pepe"><br><b>Gold Pepe</b><br>Exquisite taste, generous praise</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/goose-medusa/idle.sm.png" width="96" height="96" alt="Goose Medusa"><br><b>Goose Medusa</b><br>A stare that stops a room</td>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/miso/idle.sm.png" width="96" height="96" alt="Miso"><br><b>Miso</b><br>Curious, mischievous catgirl</td>
-    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/harambe/idle.sm.png" width="96" height="96" alt="Harambe"><br><b>Harambe</b><br>Immense presence, patient warmth</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/the-archivist/idle.sm.png" width="96" height="96" alt="The Archivist"><br><b>The Archivist</b><br>Ancient, patient, precise</td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/shrenka/idle.sm.png" width="96" height="96" alt="Shrenka"><br><b>Shrenka</b><br>Earthy confidence and mischief</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/phrongo/idle.sm.png" width="96" height="96" alt="Phrongo"><br><b>Phrongo</b><br>Pond philosopher, very round</td>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/vera/idle.sm.png" width="96" height="96" alt="Vera"><br><b>Vera</b><br>Analytical, guarded, funny</td>
-    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/biscuit/idle.sm.png" width="96" height="96" alt="Cheems"><br><b>Cheems</b><br>Anxious, kind, tries again</td>
+    <td align="center" valign="top" width="16%"><img src="app/assets/portraits/sexy-tomato-man/idle.sm.png" width="96" height="96" alt="Sexy Tomato Man"><br><b>Sexy Tomato Man</b><br>Celebrates good work</td>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/mimi/idle.sm.png" width="96" height="96" alt="Mimi"><br><b>Mimi</b><br>Sweet, energetic, mischievous</td>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/knowing-moon/idle.sm.png" width="96" height="96" alt="Knowing Moon"><br><b>Knowing Moon</b><br>Always asks the next question</td>
     <td align="center" valign="top" width="16%"><img src="app/assets/portraits/kadane/idle.sm.png" width="96" height="96" alt="Kadane"><br><b>Kadane</b><br>Curious, quietly determined</td>
   </tr>
 </table>
 
-`waifu roster` lists the full cast.
+`waifu roster` lists the full cast. To add waifus of your own (a portrait set, a walking sheet
+and a voice), put them in a pack: [Character packs](docs/PACKS.md).
 
 ## Jump in 🚀
 

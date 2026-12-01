@@ -122,7 +122,7 @@ python3 scripts/smoke-hearth.py satellite-cycle satellite-held satellite-disconn
   combat-crowded combat-waiting combat-success combat-failed combat-cancelled \
   walk-alignment-click-miso walk-alignment-drag-miso \
   satellite-click-miso-0.65 satellite-click-miso-1.25 \
-  satellite-click-maurice-0.65 satellite-click-gigachad-1.25 \
+  satellite-click-maurice-0.65 satellite-click-stonksworth-1.25 \
   --output /tmp/satellite-native
 ```
 

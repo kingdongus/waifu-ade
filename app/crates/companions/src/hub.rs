@@ -319,9 +319,10 @@ impl HubView {
         let cat = Arc::new(
             Catalogue::parse(&std::fs::read_to_string(repo.join("app/assets/biomes.json")).expect("biomes.json")).expect("biomes"),
         );
-        let bounds: WalkBounds =
+        let bounds: WalkBounds = companion_hub::scene::with_pack_bounds(
             serde_json::from_str(&std::fs::read_to_string(repo.join("app/assets/walk-bounds.json")).expect("walk-bounds.json"))
-                .expect("walk bounds");
+                .expect("walk bounds"),
+        );
         // Housekeeping only. Visible animation uses the display's next-frame
         // callback, so a second timer cannot update/redraw between refreshes.
         let timer = cx.spawn(async move |this, cx| {

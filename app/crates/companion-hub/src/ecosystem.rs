@@ -145,8 +145,9 @@ fn clear(
     }
     let rect = screen(&prop.asset, foot, t.r, proj);
     // Sprite height is readability space, not a navigation collider. Preserve the core and every encounter.
-    static BOUNDS: LazyLock<crate::scene::WalkBounds> =
-        LazyLock::new(|| serde_json::from_str(include_str!("../../../assets/walk-bounds.json")).expect("actor bounds"));
+    static BOUNDS: LazyLock<crate::scene::WalkBounds> = LazyLock::new(|| {
+        crate::scene::with_pack_bounds(serde_json::from_str(include_str!("../../../assets/walk-bounds.json")).expect("actor bounds"))
+    });
     let protected = std::iter::once((t.r, t.r, 64., 96., 48.)).chain(t.camps.iter().map(|c| {
         let height =
             c.members.iter().flat_map(|m| BOUNDS.get(&m.character)).flat_map(|frames| frames.values()).map(|b| b[3]).fold(30., f64::max);

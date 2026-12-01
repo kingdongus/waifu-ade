@@ -223,6 +223,21 @@ pub fn abyss_stars(width: f64, height: f64) -> Vec<(f64, f64, f64, &'static str,
 /// Opaque sprite bounds per character and frame (`WALK_BOUNDS`): `[x, y, w, h]`.
 pub type WalkBounds = BTreeMap<String, BTreeMap<String, [f64; 4]>>;
 
+static PACK_BOUNDS: std::sync::OnceLock<WalkBounds> = std::sync::OnceLock::new();
+
+/// The walking bounds of the waifus from the user's packs, set once at startup before anything walks.
+pub fn register_pack_bounds(bounds: WalkBounds) {
+    let _ = PACK_BOUNDS.set(bounds);
+}
+
+/// `base` (the shipped cast's bounds) with the packs' waifus added; a base waifu keeps her own.
+pub fn with_pack_bounds(mut base: WalkBounds) -> WalkBounds {
+    for (id, frames) in PACK_BOUNDS.get().into_iter().flatten() {
+        base.entry(id.clone()).or_insert_with(|| frames.clone());
+    }
+    base
+}
+
 /// Circle radius needed by the largest pose. Oversized actors must also be
 /// able to stand with their feet at the clearing's reserved dry centre, rather
 /// than being forced toward a bank by the height of their own sprite.

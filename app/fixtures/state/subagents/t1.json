@@ -1,1 +1,1 @@
-{"spawn":"s-miso","children":[{"id":"sub-1","name":"Explore tests","state":"running"},{"id":"sub-2","name":"Lint","state":"done"}]}
+{"spawn":"s-miso","children":[{"id":"sub-1","startedAt":1794000000000,"name":"Explore tests","state":"running"},{"id":"sub-2","name":"Lint","state":"done"}]}

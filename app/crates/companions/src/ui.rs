@@ -167,9 +167,26 @@ pub fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
 }
 
+static PACK_ASSETS: std::sync::OnceLock<std::collections::HashMap<String, PathBuf>> = std::sync::OnceLock::new();
+
+/// Which waifus come from a pack, and that pack's `build/` folder (companion_state::packs). Set once at startup.
+pub fn register_pack_assets(assets: std::collections::HashMap<String, PathBuf>) {
+    let _ = PACK_ASSETS.set(assets);
+}
+
+/// The folder laid out like `app/assets` that holds a waifu's portraits and walking frames.
+fn assets_of(repo: &Path, character: &str) -> PathBuf {
+    PACK_ASSETS.get().and_then(|m| m.get(character)).cloned().unwrap_or_else(|| repo.join("app/assets"))
+}
+
 pub fn portrait_path(repo: &Path, character: &str, state: &str, small: bool) -> PathBuf {
     let file = if small { format!("{state}.sm.png") } else { format!("{state}.png") };
-    repo.join("app/assets/portraits").join(character).join(file)
+    assets_of(repo, character).join("portraits").join(character).join(file)
+}
+
+/// One walking frame: `frame` is `<direction>-<n>`, with `-hover` for the outlined one.
+pub fn walk_path(repo: &Path, character: &str, frame: &str) -> PathBuf {
+    assets_of(repo, character).join("walks").join(character).join(format!("{frame}.png"))
 }
 
 /// One portrait image filling a square of `side` px.

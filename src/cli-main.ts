@@ -32,6 +32,7 @@ import { tapMain } from "./tap.ts";
 import { subagentSnapshot } from "./subagents.ts";
 import { observe } from "./observe.ts";
 import { artStatus, importArt } from "./art.ts";
+import { packCLI } from "./pack-command.ts";
 
 const HELP = `waifu — the command line of Waifu ADE: start, list and stop the waifus the app shows
 
@@ -58,6 +59,7 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
                                    bring in portrait art: <dir>/<character>/<state>.png
                                    (idle working blocked done error; optional talk blink)
   waifu art status                 where each character's portraits come from
+  waifu pack help                  your own waifus in packs outside the repository: list, new, build
   waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
   waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup
@@ -402,6 +404,8 @@ export function main(argv: string[]): number {
       console.log(`Imported. ${written.length} portrait file(s) rebuilt. Restart the app to see them.`);
       return 0;
     }
+    case "pack":
+      return packCLI(pos);
     case "install":
       for (const n of install({ bin: opt["no-bin"] !== true })) console.log(n);
       return 0;

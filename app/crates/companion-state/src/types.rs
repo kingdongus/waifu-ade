@@ -314,6 +314,9 @@ pub struct RelayEvent {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Subagent {
     pub id: String,
+    /// When a running subagent started (ms), so an interruption older than its start is not taken for it.
+    #[serde(default, rename = "startedAt", skip_serializing_if = "Option::is_none")]
+    pub started_at: Option<f64>,
     pub name: String,
     /// running or done.
     pub state: String,

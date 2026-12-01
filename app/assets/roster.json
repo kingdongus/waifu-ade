@@ -119,52 +119,12 @@
       "fontSize": 17,
       "ligatures": false
     },
-    "biscuit": {
-      "name": "Cheems",
-      "plate": "#E7B66C",
-      "stage": [
-        "he nudges the diff over with a hopeful look",
-        "he places a paw beside the changed line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Pixelify Sans",
-      "fontSize": 17,
-      "ligatures": false
-    },
     "roxie": {
       "name": "Roxie",
       "plate": "#FF8B83",
       "stage": [
         "she sets the diff down with a confident nod",
         "she pulls up the listing beside you"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Jersey 15",
-      "fontSize": 27,
-      "fontStep": 13.5
-    },
-    "joseph": {
-      "name": "Tequila J",
-      "plate": "#DD9CFF",
-      "stage": [
-        "he dramatically reveals the diff",
-        "he gestures at the listing with magnificent confidence"
       ],
       "frames": [
         "idle",
@@ -219,26 +179,6 @@
       "fontSize": 17,
       "ligatures": false
     },
-    "gonku": {
-      "name": "Gonku",
-      "plate": "#36D9CF",
-      "stage": [
-        "he grins and points out the next step",
-        "he lays out the changes with bright enthusiasm"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Jersey 15",
-      "fontSize": 27,
-      "fontStep": 13.5
-    },
     "gilgamesh": {
       "name": "Gilgamesh",
       "plate": "#C6A0FF",
@@ -279,66 +219,6 @@
       "font": "DotGothic16",
       "fontSize": 16
     },
-    "pepe": {
-      "name": "Pepe",
-      "plate": "#82C878",
-      "stage": [
-        "he slides over the diff with a tired nod",
-        "he points at the offending line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Pixelify Sans",
-      "fontSize": 17,
-      "ligatures": false
-    },
-    "gigachad": {
-      "name": "Gigachad",
-      "plate": "#B7B7C5",
-      "stage": [
-        "he calmly points out the changed lines",
-        "he offers the diff with an encouraging nod"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "shrenka": {
-      "name": "Shrenka",
-      "plate": "#91BE70",
-      "stage": [
-        "she slides the diff across with a grin",
-        "she taps the relevant line with one enormous finger"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "monke": {
       "name": "Monke",
       "plate": "#C78E61",
@@ -378,45 +258,6 @@
       "font": "PxPlus IBM VGA 8x16",
       "fontSize": 16,
       "fontStep": 8
-    },
-    "ugandan-knuckles": {
-      "name": "Ugandan Knuckles",
-      "plate": "#F25C59",
-      "stage": [
-        "he points at the diff",
-        "he nods at the changed line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "black-mage": {
-      "name": "Black Mage",
-      "plate": "#9E91E8",
-      "stage": [
-        "she illuminates the relevant line",
-        "she sets an annotated diff beside you"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "DotGothic16",
-      "fontSize": 16
     },
     "phrongo": {
       "name": "Phrongo",
@@ -538,66 +379,6 @@
       "fontSize": 27,
       "fontStep": 13.5
     },
-    "sanic": {
-      "name": "Sanic",
-      "plate": "#639CFF",
-      "stage": [
-        "he skids to a halt beside the diff",
-        "he points out the next change with a grin"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Pixelify Sans",
-      "fontSize": 17,
-      "ligatures": false
-    },
-    "handsome-squid": {
-      "name": "Handsome Squid",
-      "plate": "#7AC8BD",
-      "stage": [
-        "he presents a carefully arranged diff",
-        "he indicates the line that needs refinement"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "trollface": {
-      "name": "Trollface",
-      "plate": "#D3E785",
-      "stage": [
-        "he reveals the surprisingly sensible diff",
-        "he points out the assumption hiding in the listing"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "forever-alone": {
       "name": "Forever Alone",
       "plate": "#A8B1D4",
@@ -676,123 +457,6 @@
       ],
       "font": "DotGothic16",
       "fontSize": 16
-    },
-    "harambe": {
-      "name": "Harambe",
-      "plate": "#E8D798",
-      "stage": [
-        "he places the diff within easy reach",
-        "he rests a broad hand beside the relevant line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "DotGothic16",
-      "fontSize": 16
-    },
-    "handsome-starfish": {
-      "name": "Handsome Starfish",
-      "plate": "#F0A0B8",
-      "stage": [
-        "he presents the diff with a languid flourish",
-        "he indicates a surprisingly elegant little change"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Pixelify Sans",
-      "fontSize": 17,
-      "ligatures": false
-    },
-    "bee-pepe": {
-      "name": "Bee Pepe",
-      "plate": "#F3CE67",
-      "stage": [
-        "he hovers beside the useful change",
-        "he sets a neatly arranged diff in front of you"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "Pixelify Sans",
-      "fontSize": 17,
-      "ligatures": false
-    },
-    "chad-pepe": {
-      "name": "Chad Pepe",
-      "plate": "#9CC97A",
-      "stage": [
-        "he sets the diff down with a small nod",
-        "he taps the relevant line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "DotGothic16",
-      "fontSize": 16
-    },
-    "gold-pepe": {
-      "name": "Gold Pepe",
-      "plate": "#EAC15B",
-      "stage": [
-        "he presents the polished diff with quiet satisfaction",
-        "he points out a particularly neat detail"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "DotGothic16",
-      "fontSize": 16
-    },
-    "ugandan-pepe": {
-      "name": "Ugandan Pepe",
-      "plate": "#E97866",
-      "stage": [
-        "he points to the useful bit",
-        "he turns the diff the right way up"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
     },
     "blobfish": {
       "name": "Blobfish",
@@ -934,46 +598,6 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "mermaid-pepe": {
-      "name": "Mermaid Pepe",
-      "plate": "#79D7BE",
-      "stage": [
-        "he glides the diff into view",
-        "he adds a small flourish beside the finished change"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "mysterious-art-pepe": {
-      "name": "Mysterious Art Pepe",
-      "plate": "#C3ACDE",
-      "stage": [
-        "he studies the diff from another angle",
-        "he frames the relevant detail"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "nyalathotep": {
       "name": "Nyarlathotep",
       "plate": "#C38CDA",
@@ -1100,46 +724,6 @@
       "fontStep": 8,
       "walkSize": 136
     },
-    "diego-brando": {
-      "name": "Diego Brando",
-      "plate": "#EAC56D",
-      "stage": [
-        "he reveals the diff with theatrical confidence",
-        "he points out the opening in the problem"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "wojak-kujo-pepe-platinum": {
-      "name": "Wojak Kujo & Pepe Platinum",
-      "plate": "#A9A8EF",
-      "stage": [
-        "Wojak slides the diff over as Platinum nods",
-        "he quietly points out the fix"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "grenade-dog": {
       "name": "Grenade Dog",
       "plate": "#C0C58A",
@@ -1160,112 +744,12 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "patrick-kujo": {
-      "name": "Patrick Kujo",
-      "plate": "#EDA3B8",
-      "stage": [
-        "he studies the diff with surprising concentration",
-        "he points to the part that finally makes sense"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "giorno-bobsponga-patrik-requiem": {
-      "name": "Giorno Bobsponga & Patrik Requiem",
-      "plate": "#E7C85C",
-      "stage": [
-        "Giorno presents the diff with a bright flourish",
-        "Patrik nods as Giorno indicates the finished detail"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "mcsquirtle": {
-      "name": "McSquirtle",
-      "plate": "#83D4E2",
-      "stage": [
-        "he hops beside the finished diff",
-        "he tips the relevant change into view"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "aws-owo": {
-      "name": "AWS OwO",
-      "plate": "#F4B45E",
-      "stage": [
-        "they bob beside the completed diff",
-        "a small bounce draws attention to the relevant line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "friendly-brown-pig": {
       "name": "Friendly Brown Pig",
       "plate": "#D6A174",
       "stage": [
         "he nudges the useful detail into view",
         "he settles happily beside the finished diff"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "green-m": {
-      "name": "Green M",
-      "plate": "#9DD077",
-      "stage": [
-        "she slides the diff over with a knowing smile",
-        "she indicates the particularly neat change"
       ],
       "frames": [
         "idle",
@@ -1306,126 +790,6 @@
       "stage": [
         "he swings gently toward the relevant line",
         "he reports the finished change with a satisfied nod"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "worm-fushiguro": {
-      "name": "Worm Fushiguro",
-      "plate": "#C19BD7",
-      "stage": [
-        "he regards the diff with tired approval",
-        "he nudges the useful change into view"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "gojo-petero": {
-      "name": "Gojo Petero",
-      "plate": "#91CBEF",
-      "stage": [
-        "he reveals the fix with an extravagant grin",
-        "he lowers his glasses toward the interesting detail"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "peter-fushiguro": {
-      "name": "Peter Fushiguro",
-      "plate": "#A5B88C",
-      "stage": [
-        "he lays out the diff without ceremony",
-        "he indicates the change that matters"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "peterkuna": {
-      "name": "Peterkuna",
-      "plate": "#ED927F",
-      "stage": [
-        "he presents the diff as though granting an audience",
-        "he marks the clever change with unmistakable approval"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "suguru-peter": {
-      "name": "Suguru Peter",
-      "plate": "#BEA2DB",
-      "stage": [
-        "he arranges the diff into a clear sequence",
-        "he indicates the detail that joins the plan together"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "prince-of-sayans": {
-      "name": "Prince of Saiyans",
-      "plate": "#DE9389",
-      "stage": [
-        "he inspects the diff with concentrated approval",
-        "he points out the improvement without wasting a word"
       ],
       "frames": [
         "idle",
@@ -1500,92 +864,12 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "carl": {
-      "name": "Carl",
-      "plate": "#B7BD8B",
-      "stage": [
-        "he polishes the diff until it shines",
-        "he goes down the listing with unsettling calm"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "chad-jakob-and-esau": {
-      "name": "Chad Jacob and Esau",
-      "plate": "#D8AC85",
-      "stage": [
-        "the brothers lift the diff between them",
-        "the brothers spot each other down the listing"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "charlie": {
       "name": "Charlie",
       "plate": "#C6B5DF",
       "stage": [
         "he sighs at the diff, then reads every line",
         "he stirs through the listing with his candy spoon"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "cheeky-greed": {
-      "name": "Cheeky Greed",
-      "plate": "#EAC365",
-      "stage": [
-        "he pockets a good line from the diff with a grin",
-        "he scans the listing for anything shiny"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "delhitubbies": {
-      "name": "Delhitubbies",
-      "plate": "#87CFA4",
-      "stage": [
-        "the four step through the diff in time",
-        "the four count off the listing line by line"
       ],
       "frames": [
         "idle",
@@ -1646,26 +930,6 @@
       "stage": [
         "he stamps the diff with careful precision",
         "he files the listing in neat, labelled order"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "lord-bumbo": {
-      "name": "Lord Bumbo",
-      "plate": "#D6B46B",
-      "stage": [
-        "he holds the diff up to the light like a new coin",
-        "he counts down the listing like his treasury"
       ],
       "frames": [
         "idle",
@@ -1760,52 +1024,12 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "paul": {
-      "name": "Paul",
-      "plate": "#D2A46F",
-      "stage": [
-        "he unrolls the diff like another length of receipt",
-        "he reads the listing to the very end, eyebrow raised"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "pigeon-man": {
       "name": "Pigeon Man",
       "plate": "#A4B5B9",
       "stage": [
         "he inspects the diff seed by seed",
         "he picks one promising line from the listing"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "poggy-isaac": {
-      "name": "Poggy Isaac",
-      "plate": "#E7B8AB",
-      "stage": [
-        "he gasps at the diff, delighted",
-        "he dances a little way down the listing"
       ],
       "frames": [
         "idle",
@@ -1980,26 +1204,6 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "oda-madara": {
-      "name": "Oda Madara",
-      "plate": "#D99D86",
-      "stage": [
-        "they stack the diff layer by layer with theatrical concentration",
-        "they inspect the listing like a burger with a suspicious middle"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "egg-shaped-man": {
       "name": "Egg-shaped Man",
       "plate": "#DFCBA0",
@@ -2046,46 +1250,6 @@
       "stage": [
         "they peer at the diff with deep, grumpy suspicion",
         "they jab a claw at the one line in the listing that bothers them"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "hensen-juang": {
-      "name": "Hensen Juang",
-      "plate": "#A8C6BA",
-      "stage": [
-        "they hold the diff up to the light like a new graphics card",
-        "they benchmark the listing line by line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "uchinga-modara": {
-      "name": "Uchinga Modara",
-      "plate": "#C9A5D9",
-      "stage": [
-        "they strike a stance over the diff and wait for the aura",
-        "they run through the listing like a sequence of forms"
       ],
       "frames": [
         "idle",
@@ -2360,112 +1524,12 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "lunk": {
-      "name": "Lunk",
-      "plate": "#B3C28C",
-      "stage": [
-        "they grip the diff with both hands and try from the other side",
-        "they march through the listing like a dungeon map"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "darth-frog": {
-      "name": "Darth Frog",
-      "plate": "#A4BD9A",
-      "stage": [
-        "they raise a webbed hand and lift the diff into view",
-        "they adjust the listing with a delicate twitch of the force"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "shrek-shirt-magician": {
-      "name": "Shrek Shirt Magician",
-      "plate": "#BACB87",
-      "stage": [
-        "they reveal the diff with a flourish and a few crumbs",
-        "they show the listing line by line, nothing up the sleeve"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "thicc-goth-gf": {
       "name": "Thicc Goth GF",
       "plate": "#C2A3D4",
       "stage": [
         "they stir their tea and study the diff",
         "they let the bat hop along the listing and point"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "buff-peter": {
-      "name": "Buff Peter",
-      "plate": "#C9B393",
-      "stage": [
-        "they set down the dumbbell to look at the diff",
-        "they count reps down the listing"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "griffigo": {
-      "name": "Griffigo",
-      "plate": "#D5C6AE",
-      "stage": [
-        "they draw one clean line through the diff",
-        "they mark the listing with a single precise brushstroke"
       ],
       "frames": [
         "idle",
@@ -2560,26 +1624,6 @@
       "fontSize": 16,
       "fontStep": 8
     },
-    "mc-weedle": {
-      "name": "Mc Weedle",
-      "plate": "#E4AE66",
-      "stage": [
-        "Mc Weedle clips the diff to the ticket rail",
-        "Mc Weedle reads the listing back, line by line"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
     "balloon-rat": {
       "name": "Balloon Rat",
       "plate": "#DAA0A9",
@@ -2626,26 +1670,6 @@
       "stage": [
         "she fixes the diff with a long, level stare",
         "she tilts her head over the listing as the snakes settle"
-      ],
-      "frames": [
-        "idle",
-        "working",
-        "blocked",
-        "done",
-        "error",
-        "talk",
-        "blink"
-      ],
-      "font": "PxPlus IBM VGA 8x16",
-      "fontSize": 16,
-      "fontStep": 8
-    },
-    "beholder": {
-      "name": "Beholder",
-      "plate": "#BD92BE",
-      "stage": [
-        "Beholder trains an eyestalk on the margin of the diff",
-        "Beholder’s eyes fan out across the listing, then settle on one line"
       ],
       "frames": [
         "idle",

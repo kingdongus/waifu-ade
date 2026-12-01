@@ -50,32 +50,6 @@
       "portraits": "Capricorn/portraits"
     },
     {
-      "id": "carl",
-      "change": "new",
-      "sheet": "Carl/sprites/carl_walk_4x4_32.png",
-      "cell": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "portraits": "Carl/portraits"
-    },
-    {
-      "id": "chad-jakob-and-esau",
-      "change": "new",
-      "sheet": "Chad_Jakob_and_Esau/sprites/chad_jakob_and_esau_walk_4x4_64x64.png",
-      "cell": 64,
-      "registration": "authored",
-      "anchor": {
-        "x": 32,
-        "y": 63
-      },
-      "durationMs": 160,
-      "portraits": "Chad_Jakob_and_Esau/portraits"
-    },
-    {
       "id": "charlie",
       "change": "new",
       "sheet": "Charlie/sprites/charlie_walk_4x4_32.png",
@@ -87,33 +61,6 @@
       },
       "durationMs": 160,
       "portraits": "Charlie/portraits"
-    },
-    {
-      "id": "cheeky-greed",
-      "change": "new",
-      "sheet": "Cheeky_Greed/sprites/cheeky_greed_walk_4x4_64x64.png",
-      "cell": 64,
-      "registration": "authored",
-      "anchor": {
-        "x": 32,
-        "y": 63
-      },
-      "durationMs": 160,
-      "portraits": "Cheeky_Greed/portraits"
-    },
-    {
-      "id": "delhitubbies",
-      "change": "new",
-      "sheet": "Delhitubbies/sprites/delhitubbies_walk_4x4_64x32.png",
-      "cell": 64,
-      "registration": "authored",
-      "anchor": {
-        "x": 32,
-        "y": 31
-      },
-      "durationMs": 160,
-      "height": 32,
-      "portraits": "Delhitubbies/portraits"
     },
     {
       "id": "frogrus-the-serpent",
@@ -168,19 +115,6 @@
       "portraits": "Honse/portraits"
     },
     {
-      "id": "lord-bumbo",
-      "change": "new",
-      "sheet": "Lord_Bumbo/sprites/lord_bumbo_walk_4x4_32x32.png",
-      "cell": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "portraits": "Lord_Bumbo/portraits"
-    },
-    {
       "id": "low-iq-bro",
       "change": "new",
       "sheet": "Low_IQ_Bro/sprites/low_iq_bro_walk_4x4_32x32.png",
@@ -233,19 +167,6 @@
       "portraits": "Mid_IQ_Bro/portraits"
     },
     {
-      "id": "paul",
-      "change": "new",
-      "sheet": "Paul/sprites/paul_walk_4x4_32.png",
-      "cell": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "portraits": "Paul/portraits"
-    },
-    {
       "id": "pigeon-man",
       "change": "new",
       "sheet": "Pigeon_Man/sprites/pigeon_man_walk_4x4_32.png",
@@ -257,19 +178,6 @@
       },
       "durationMs": 160,
       "portraits": "Pigeon_Man/portraits"
-    },
-    {
-      "id": "poggy-isaac",
-      "change": "new",
-      "sheet": "Poggy_Isaac/sprites/poggy_isaac_walk_4x4_32x32.png",
-      "cell": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160,
-      "portraits": "Poggy_Isaac/portraits"
     },
     {
       "id": "side-eye-lady",

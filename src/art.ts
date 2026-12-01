@@ -9,7 +9,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import { decodePng, preparePortrait } from "./png.ts";
-import { ROSTER, STATES } from "./roster/characters.ts";
+import { BASE_ROSTER as ROSTER, STATES } from "./roster/characters.ts";
 import { ART_DIR, EXTRA_FRAMES, PORTRAIT_PX, build, writeBuild } from "../scripts/build-sprites.ts";
 
 const KNOWN = [...STATES, ...EXTRA_FRAMES] as string[];

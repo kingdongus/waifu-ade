@@ -860,10 +860,33 @@ impl SelectItem for CharacterChoice {
     }
 }
 
+/// Adds the waifus of the user's built packs (companion_state::packs) to `roster`, and tells the drawing
+/// where their art is. A pack that cannot be read is left out; a waifu without walking frames too.
+fn load_packs(roster: &mut Roster) {
+    let mut assets = std::collections::HashMap::new();
+    let mut bounds = companion_hub::scene::WalkBounds::new();
+    for build in companion_state::packs::pack_builds(&companion_state::waifu_home()) {
+        let Some(mut pack) = std::fs::read_to_string(build.join("roster.json")).ok().and_then(|j| Roster::parse(&j).ok()) else {
+            continue;
+        };
+        let walks: companion_hub::scene::WalkBounds =
+            std::fs::read_to_string(build.join("walk-bounds.json")).ok().and_then(|j| serde_json::from_str(&j).ok()).unwrap_or_default();
+        pack.characters.retain(|id, _| companion_state::packs::valid_id(id) && walks.contains_key(id));
+        for id in roster.absorb(pack) {
+            bounds.insert(id.clone(), walks[&id].clone());
+            assets.insert(id, build.clone());
+        }
+    }
+    ui::register_pack_assets(assets);
+    companion_hub::scene::register_pack_bounds(bounds);
+}
+
 fn main() {
     let args = args();
     let roster_json = std::fs::read_to_string(ui::repo().join("app/assets/roster.json")).expect("app/assets/roster.json");
-    let roster = Arc::new(Roster::parse(&roster_json).expect("roster.json"));
+    let mut roster = Roster::parse(&roster_json).expect("roster.json");
+    load_packs(&mut roster);
+    let roster = Arc::new(roster);
     gpui_platform::application().run(move |cx: &mut App| {
         gpui_component::init(cx);
         theme(cx);

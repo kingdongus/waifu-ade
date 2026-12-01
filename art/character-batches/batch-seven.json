@@ -37,19 +37,6 @@
       "durationMs": 160
     },
     {
-      "id": "mc-weedle",
-      "portraits": "mc_weedle/package/portraits",
-      "sheet": "mc_weedle/package/sprites/mc_weedle_walk_4x4_16x16.png",
-      "cell": 16,
-      "height": 16,
-      "registration": "authored",
-      "anchor": {
-        "x": 8,
-        "y": 15
-      },
-      "durationMs": 160
-    },
-    {
       "id": "balloon-rat",
       "portraits": "balloon_rat/package/portraits",
       "sheet": "balloon_rat/package/sprites/balloon_rat_walk_4x4_32x32.png",
@@ -79,19 +66,6 @@
       "id": "goose-medusa",
       "portraits": "goose_medusa/package/portraits",
       "sheet": "goose_medusa/package/sprites/goose_medusa_walk_4x4_32x32.png",
-      "cell": 32,
-      "height": 32,
-      "registration": "authored",
-      "anchor": {
-        "x": 16,
-        "y": 31
-      },
-      "durationMs": 160
-    },
-    {
-      "id": "beholder",
-      "portraits": "beholder/package/portraits",
-      "sheet": "beholder/package/sprites/beholder_walk_4x4_32x32.png",
       "cell": 32,
       "height": 32,
       "registration": "authored",

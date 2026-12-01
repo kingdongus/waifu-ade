@@ -25,6 +25,8 @@ import { DatabaseSync } from "node:sqlite";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "app", "fixtures");
+// One clock for every run: a store function that stamps the time (a subagent's start) writes the same file each time.
+Date.now = () => 1794000000000;
 const work = mkdtempSync(join(tmpdir(), "companion-fixtures-"));
 process.env.COMPANION_STATE_DIR = join(work, "state");
 

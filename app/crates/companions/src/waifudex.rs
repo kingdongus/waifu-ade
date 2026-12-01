@@ -789,10 +789,10 @@ mod tests {
     use super::*;
     #[test]
     fn search_and_filters_combine_without_changing_identity() {
-        let favorites = BTreeSet::from(["bee-pepe".into()]);
-        assert!(includes("Bee Pepe", "bee-pepe", "PEP", Filter::Favorites, &favorites, false));
-        assert!(!includes("Bee Pepe", "bee-pepe", "ocean", Filter::Favorites, &favorites, true));
-        assert!(!includes("Bee Pepe", "bee-pepe", "", Filter::Deployed, &favorites, false));
-        assert!(includes("Bee Pepe", "bee-pepe", "", Filter::Deployed, &favorites, true));
+        let favorites = BTreeSet::from(["blobfish".into()]);
+        assert!(includes("Blobfish", "blobfish", "BLO", Filter::Favorites, &favorites, false));
+        assert!(!includes("Blobfish", "blobfish", "ocean", Filter::Favorites, &favorites, true));
+        assert!(!includes("Blobfish", "blobfish", "", Filter::Deployed, &favorites, false));
+        assert!(includes("Blobfish", "blobfish", "", Filter::Deployed, &favorites, true));
     }
 }
