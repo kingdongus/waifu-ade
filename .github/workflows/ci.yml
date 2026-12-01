@@ -46,6 +46,13 @@ jobs:
           echo "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d  zig-aarch64-macos-0.17.1.tar.xz" | shasum -a 256 -c
           tar xf zig-aarch64-macos-0.17.1.tar.xz
           echo "ZIG=$PWD/zig-aarch64-macos-0.17.1/zig" >> "$GITHUB_ENV"
+      # The terminal library's Zig build fetches its packages over the network; a cache keeps a server's
+      # bad moment from failing the build.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/zig
+          key: zig-${{ runner.os }}-${{ hashFiles('app/Cargo.lock') }}
+          restore-keys: zig-${{ runner.os }}-
       - uses: actions/setup-node@v4
         with:
           node-version: 24
