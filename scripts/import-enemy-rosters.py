@@ -7,7 +7,7 @@ import struct
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--source', type=Path, default=Path('~/Downloads/assets/v2/handoffs'))
+parser.add_argument('--source', type=Path, default=Path.home() / 'Downloads/assets/v2/handoffs')
 parser.add_argument('--check', action='store_true')
 args = parser.parse_args()
 dest = Path(__file__).resolve().parents[1] / 'app/assets/combat'

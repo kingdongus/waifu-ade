@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { decodePng, encodePng } from "../src/png.ts";
-const root = resolve(process.argv[2] || "~/Downloads/assets/v2/handoffs");
+const root = resolve(process.argv[2] || `${process.env.HOME}/Downloads/assets/v2/handoffs`);
 const biomes = JSON.parse(readFileSync("app/assets/biomes.json", "utf8")).biomes;
 const result: any = { version: 1, biomes: {} };
 for (const biome of biomes) {

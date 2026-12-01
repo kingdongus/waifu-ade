@@ -7,7 +7,7 @@ import shutil
 import sys
 
 root = Path(__file__).resolve().parents[1]
-source = Path(sys.argv[1] if len(sys.argv) > 1 else '~/Downloads/assets/v2/handoffs')
+source = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / 'Downloads/assets/v2/handoffs'
 profiles = {}
 for package in sorted(source.glob('*_weather_surface_response')):
     biome = package.name.removesuffix('_weather_surface_response')

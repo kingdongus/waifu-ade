@@ -1,6 +1,6 @@
 """Import original idle illumination assets and profiles without modifying pixels."""
 import hashlib, json, pathlib, shutil, sys
-source = pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '~/Downloads/assets/v2/handoffs')
+source = pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path.home() / 'Downloads/assets/v2/handoffs'
 target = pathlib.Path(__file__).resolve().parents[1]/'app/assets/idle_illumination'
 profiles={}; hashes={}
 for folder in sorted(source.glob('*_idle_illumination')):
