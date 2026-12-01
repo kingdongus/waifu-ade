@@ -485,7 +485,11 @@ pub fn index(roots: &Roots, state: &StateDir, characters: &HashSet<String>, cach
     store.entries = entries;
     if let Ok(text) = serde_json::to_string(&store) {
         let tmp = cache.with_extension(format!("json.{}.tmp", std::process::id()));
-        if fs::write(&tmp, text).is_ok() {
+        // The index names the user's sessions and folders: their account's alone.
+        let written = std::os::unix::fs::OpenOptionsExt::mode(fs::OpenOptions::new().write(true).create(true).truncate(true), 0o600)
+            .open(&tmp)
+            .and_then(|mut f| io::Write::write_all(&mut f, text.as_bytes()));
+        if written.is_ok() {
             let _ = fs::rename(&tmp, cache);
         }
     }

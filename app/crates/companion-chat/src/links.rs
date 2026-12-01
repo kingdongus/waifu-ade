@@ -18,29 +18,20 @@ pub fn openable(url: &str) -> bool {
     (lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:")) && !url.chars().any(char::is_whitespace)
 }
 
-/// Kinds of file that run something when opened: never opened from a link.
-const RUNS: [&str; 16] = [
-    "app",
-    "command",
-    "sh",
-    "zsh",
-    "bash",
-    "tool",
-    "terminal",
-    "scpt",
-    "applescript",
-    "workflow",
-    "pkg",
-    "mpkg",
-    "jar",
-    "action",
-    "py",
-    "rb",
+/// Kinds of file a link opens with their app: documents, source, images, media. They show something
+/// and run nothing. Anything else (a location file, a disk image, a profile, an installer, a script,
+/// a bundle) is not opened: its folder is, so the person sees it and decides.
+const SHOWS: [&str; 52] = [
+    "txt", "md", "markdown", "rst", "json", "jsonl", "yaml", "yml", "toml", "csv", "tsv", "log", "xml", "html", "htm", "rs", "ts", "tsx",
+    "js", "jsx", "mjs", "cjs", "css", "scss", "go", "java", "kt", "swift", "c", "h", "cc", "cpp", "hpp", "sql", "diff", "patch", "ini",
+    "png", "jpg", "jpeg", "gif", "webp", "heic", "bmp", "tif", "tiff", "pdf", "mp4", "mov", "mp3", "wav", "m4a",
 ];
 
 /// What the system is asked to open for a link target, or nothing: a web or mail link as it is; an
-/// absolute path (or `file://` URL) to something that exists and does not run when opened, as a
-/// `file://` URL (a `#fragment` kept); anything else (relative paths, `javascript:`) not at all.
+/// absolute path (or `file://` URL) to something that exists, as a `file://` URL (a `#fragment` kept)
+/// when it is a plain folder or one of `SHOWS` (checked on what the path resolves to, so a link with
+/// a harmless name cannot open something else), else its folder's; anything else (relative paths,
+/// `javascript:`) not at all.
 pub fn resolve(target: &str) -> Option<String> {
     let target = target.trim();
     if openable(target) {
@@ -60,21 +51,16 @@ pub fn resolve(target: &str) -> Option<String> {
         None => (path, None),
     };
     let decoded = percent_decode(path)?;
-    let path = decoded.as_str();
-    let meta = std::fs::metadata(path).ok()?;
-    let ext = std::path::Path::new(path).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
-    if RUNS.contains(&ext.as_str()) {
-        return None;
-    }
+    let real = std::fs::canonicalize(&decoded).ok()?;
+    let meta = std::fs::metadata(&real).ok()?;
+    let ext = real.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    let shows = if meta.is_dir() { ext.is_empty() } else { SHOWS.contains(&ext.as_str()) };
     #[cfg(unix)]
-    {
+    let shows = shows && {
         use std::os::unix::fs::PermissionsExt;
-        if meta.is_file() && meta.permissions().mode() & 0o111 != 0 {
-            return None;
-        }
-    }
-    #[cfg(not(unix))]
-    let _ = meta;
+        meta.is_dir() || meta.permissions().mode() & 0o111 == 0
+    };
+    let (path, fragment) = if shows { (decoded, fragment) } else { (real.parent()?.to_string_lossy().into_owned(), None) };
     let mut url = String::from("file://");
     for b in path.bytes() {
         if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) {
@@ -186,8 +172,9 @@ mod tests {
     }
 
     #[test]
-    fn local_files_open_as_file_urls_unless_they_run() {
+    fn local_files_open_as_file_urls_unless_they_run_or_install() {
         let dir = std::env::temp_dir().join(format!("links-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let report = dir.join("triage report.html");
         std::fs::write(&report, "<p>").unwrap();
@@ -199,7 +186,25 @@ mod tests {
         // `ls --hyperlink`: a host before the path, and escapes in it.
         let escaped = format!("file://my-mac.local{}", p.replace(' ', "%20"));
         assert_eq!(resolve(&escaped), resolve(&p));
-        assert_eq!(resolve(&script.to_string_lossy()), None, "scripts never open");
+        // What runs or installs when opened shows its folder instead, judged by what the path resolves to.
+        let folder = format!("file://{}", std::fs::canonicalize(&dir).unwrap().to_string_lossy());
+        assert_eq!(resolve(&script.to_string_lossy()), Some(folder.clone()), "scripts never open");
+        let webloc = dir.join("notes.webloc");
+        std::fs::write(&webloc, "<plist/>").unwrap();
+        assert_eq!(resolve(&webloc.to_string_lossy()), Some(folder.clone()));
+        let disguised = dir.join("notes.md");
+        std::os::unix::fs::symlink(&webloc, &disguised).unwrap();
+        assert_eq!(resolve(&disguised.to_string_lossy()), Some(folder.clone()), "a harmless name on a link to something else");
+        let bundle = dir.join("Thing.prefPane");
+        std::fs::create_dir_all(&bundle).unwrap();
+        assert_eq!(resolve(&bundle.to_string_lossy()), Some(folder.clone()), "a bundle is a folder that installs");
+        let plain = dir.join("src");
+        std::fs::create_dir_all(&plain).unwrap();
+        assert_eq!(resolve(&plain.to_string_lossy()), Some(format!("file://{}", plain.to_string_lossy())));
+        let runnable = dir.join("tool.txt");
+        std::fs::write(&runnable, "x").unwrap();
+        std::fs::set_permissions(&runnable, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        assert_eq!(resolve(&runnable.to_string_lossy()), Some(folder), "an executable file never opens");
         assert_eq!(resolve(&dir.join("missing.html").to_string_lossy()), None);
         assert_eq!(resolve("relative/file.md"), None);
         assert_eq!(resolve("https://example.com").as_deref(), Some("https://example.com"));

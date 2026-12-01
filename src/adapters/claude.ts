@@ -9,7 +9,7 @@
 //                      Deny / Answer in terminal; no box open or no answer in
 //                      time → Claude's own prompt in the terminal
 
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { MD_HOOK, STATUS_HOOK, paths, stateDir, home } from "../paths.ts";
 import { companionPrompt } from "../instructions.ts";
@@ -82,7 +82,12 @@ export function installStatusDispatcher() {
   } else writeForward("global", saved.statusLine ?? null);
   saved.statusLine = { ...saved.statusLine, type: "command", command, refreshInterval: saved.statusLine?.refreshInterval ?? 30 };
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify(saved, null, 2) + "\n", { mode: 0o600 });
+  // Through a temporary file and a rename, so a crash cannot leave the user's settings cut short; onto the
+  // file a link points to, so a settings file kept elsewhere (dotfiles) stays where it is.
+  const target = existsSync(file) ? realpathSync(file) : file;
+  const tmp = `${target}.${process.pid}.tmp`;
+  writeFileSync(tmp, JSON.stringify(saved, null, 2) + "\n", { mode: existsSync(file) ? statSync(target).mode & 0o777 : 0o600 });
+  renameSync(tmp, target);
 }
 
 /** Preserve the previous terminal status line while our wrapper records usage. */

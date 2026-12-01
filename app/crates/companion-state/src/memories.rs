@@ -121,7 +121,8 @@ fn locked(home: &Path, m: &Memory) -> Result<(PathBuf, Lock), String> {
         return Err("Invalid memory identity".into());
     }
     let dir = folder(home, &m.character)?;
-    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    // Only the user's account reads what the waifus remember.
+    std::os::unix::fs::DirBuilderExt::mode(fs::DirBuilder::new().recursive(true), 0o700).create(&dir).map_err(|e| e.to_string())?;
     let lock = dir.join(format!("{}.lock", m.id));
     fs::OpenOptions::new()
         .write(true)

@@ -73,7 +73,6 @@ export function isTitleGeneration(prompt: string, reply: string): boolean {
 export const codexHome = () => process.env.CODEX_HOME || join(home(), ".codex");
 
 /** The TOML quoted-key spelling Codex uses for a project path. */
-const trustKey = (folder: string) => folder.replaceAll("\\", "\\\\").replaceAll('"', '\\"');
 const unquote = (k: string) => (k.startsWith("'") ? k.slice(1, -1) : JSON.parse(k.replaceAll("\\'", "'")));
 
 /** Project paths that have a trust entry: `[projects."/p"]` headers, `projects."/p".trust_level` lines and `"/p" = {…}` rows under `[projects]`. */
@@ -144,7 +143,7 @@ export function trustFolder(folder: string, root = codexHome()): "trusted" | "pr
     if (trustedEntries(text).some((k) => k === key || k === folder)) return "present";
     appendFileSync(
       file,
-      `${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}[projects."${trustKey(key)}"]\ntrust_level = "trusted"\n`,
+      `${text && !text.endsWith("\n") ? "\n" : ""}${text ? "\n" : ""}[projects.${toml(key)}]\ntrust_level = "trusted"\n`,
     );
     return "trusted";
   } finally {

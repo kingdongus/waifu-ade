@@ -134,7 +134,7 @@ export function proposeMemory(context: MemoryContext, input: unknown, notify?: M
   // Each unverified proposal is a request to the user: a bounded number may wait.
   if (m.status === "proposed" && all.filter((e) => e.status === "proposed").length >= PROPOSALS_MAX)
     throw Error(`${PROPOSALS_MAX} of your memories already await the user's review. Wait for a decision before proposing more.`);
-  mkdirSync(folder(context.character), { recursive: true });
+  mkdirSync(folder(context.character), { recursive: true, mode: 0o700 });
   const path = join(folder(context.character), m.id + ".json"),
     tmp = path + "." + randomUUID() + ".tmp";
   try {

@@ -66,6 +66,16 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
   waifu tap ...                    hook entry point (used by agents, not people)
 `;
 
+/**
+ * Refuses what only the user may do when called from a waifu's terminal (`HC_TERMINAL_ID`): an agent there
+ * could otherwise start sessions with looser permissions, replace a peer's session or delete a worktree.
+ * The app runs its helpers without that variable, and a terminal of your own has none.
+ */
+export function userOnly(what: string): void {
+  if (process.env.HC_TERMINAL_ID)
+    throw new Error(`${what} is for you, not for a waifu: run it from the app or from a terminal of your own.`);
+}
+
 function flags(args: string[]): { pos: string[]; opt: Record<string, string | true>; extra: string[] } {
   const pos: string[] = [],
     opt: Record<string, string | true> = {};
@@ -154,6 +164,7 @@ export function main(argv: string[]): number {
   }
   if (cmd === "worktree-admin") {
     const [action, ...args] = rest;
+    if (["delete", "perform"].includes(action ?? "")) userOnly("Deleting a worktree");
     let result: unknown;
     if (action === "rename" && args.length === 3) result = renameWorktree(args[0], args[1], args[2]);
     else if (action === "inspect" && args.length === 2) result = nukePreview(args[0], args[1]);
@@ -183,6 +194,7 @@ export function main(argv: string[]): number {
         console.error("usage: waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID]");
         return 2;
       }
+      if (extra.length) userOnly("Passing launch options to the harness (after --)");
       // A flag this command does not know would take the next word as its value: refuse it.
       const unknown = Object.keys(opt).filter((k) => !["cwd", "character", "no-worktree", "worktree-name", "base", "json"].includes(k));
       if (unknown.length || pos.length > 1) {
@@ -244,6 +256,7 @@ export function main(argv: string[]): number {
         throw new Error(
           "Usage: waifu rest preview|apply <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]",
         );
+      if (pos[0] === "apply") userOnly("Restarting a waifu (rest apply)");
       const result =
         pos[0] === "preview"
           ? restPreview(pos[1], pos[2])

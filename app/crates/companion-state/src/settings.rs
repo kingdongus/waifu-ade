@@ -214,7 +214,9 @@ pub fn write_settings(app_home: &Path, settings: &AppSettings) -> io::Result<()>
         fs::create_dir_all(dir)?;
     }
     let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
-    fs::write(&tmp, serde_json::to_string_pretty(settings)?)?;
+    let mut file =
+        std::os::unix::fs::OpenOptionsExt::mode(fs::OpenOptions::new().write(true).create(true).truncate(true), 0o600).open(&tmp)?;
+    io::Write::write_all(&mut file, serde_json::to_string_pretty(settings)?.as_bytes())?;
     fs::rename(&tmp, &path)
 }
 

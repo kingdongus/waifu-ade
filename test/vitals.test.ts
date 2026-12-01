@@ -1,6 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdtempSync,
+  readFileSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -97,6 +108,31 @@ test("Claude status collector preserves existing output, is idempotent, and igno
   forgetTerminal("t1");
   assert.ok(!existsSync(paths.vitals("t1")));
   assert.ok(!existsSync(paths.statusForward("new")));
+});
+
+test("the status dispatcher writes Claude's settings through a link onto its target, keeping its mode", () => {
+  const previousHome = process.env.HOME;
+  const previousState = process.env.COMPANION_STATE_DIR;
+  process.env.HOME = mkdtempSync(join(tmpdir(), "status-dispatch-home-"));
+  process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "status-dispatch-state-"));
+  const dotfiles = join(process.env.HOME, "dotfiles/claude-settings.json");
+  mkdirSync(join(process.env.HOME, "dotfiles"));
+  writeFileSync(dotfiles, JSON.stringify({ theme: "dark" }), { mode: 0o640 });
+  mkdirSync(join(process.env.HOME, ".claude"));
+  const file = join(process.env.HOME, ".claude/settings.json");
+  symlinkSync(dotfiles, file);
+  try {
+    installStatusDispatcher();
+    assert.ok(lstatSync(file).isSymbolicLink(), "the link stays a link");
+    assert.equal(JSON.parse(readFileSync(dotfiles, "utf8")).theme, "dark");
+    assert.match(JSON.parse(readFileSync(dotfiles, "utf8")).statusLine.command, /companion-statusline/);
+    assert.equal(statSync(dotfiles).mode & 0o777, 0o640);
+    assert.deepEqual(readdirSync(join(process.env.HOME, "dotfiles")), ["claude-settings.json"], "no temporary file left");
+  } finally {
+    process.env.HOME = previousHome;
+    if (previousState === undefined) delete process.env.COMPANION_STATE_DIR;
+    else process.env.COMPANION_STATE_DIR = previousState;
+  }
 });
 
 test("watched status dispatcher preserves other settings/output and routes only companion usage", () => {
