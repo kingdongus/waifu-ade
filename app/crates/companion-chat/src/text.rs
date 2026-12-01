@@ -145,13 +145,14 @@ pub struct SplitPrompt {
     pub attachments: Option<Vec<ImageAttachment>>,
 }
 
-/// Only our UUID-named attachment files become image cards.
+/// Only our UUID-named attachment files become image cards. Whitespace after the last one is allowed:
+/// a harness can leave a line break there when it unwraps a paste.
 pub fn split_image_prompt(raw: &str) -> SplitPrompt {
     let plain = || SplitPrompt { text: raw.to_string(), attachments: None };
     let marker = format!("\n\n{IMAGE_NOTE}\n");
     let Some(at) = raw.rfind(&marker) else { return plain() };
     let mut attachments = vec![];
-    for line in raw[at + marker.len()..].split('\n') {
+    for line in raw[at + marker.len()..].trim_end().split('\n') {
         let Ok(Some(m)) = IMAGE_LINE.captures(line) else { return plain() };
         attachments.push(ImageAttachment {
             path: m[1].to_string(),

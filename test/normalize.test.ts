@@ -151,4 +151,5 @@ test("image attachment transport preserves multiline text and leaves unrelated m
   const many = (n: number) => Array.from({ length: n }, () => a);
   assert.equal(splitImagePrompt(imagePrompt("x", many(MAX_IMAGES))).attachments?.length, 12, "twelve images become cards");
   assert.equal(splitImagePrompt(imagePrompt("x", many(MAX_IMAGES + 1))).attachments, undefined, "more than the app sends stay text");
+  assert.deepEqual(splitImagePrompt(imagePrompt("x", [a]) + "\n"), { text: "x", attachments: [a] }, "a line break after the links");
 });

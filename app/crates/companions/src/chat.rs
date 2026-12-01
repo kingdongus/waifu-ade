@@ -61,10 +61,18 @@ fn acknowledge_prompts(pending: &mut Vec<Pending>, items: &[Item]) {
                 .filter(|prev| item.agent == "claude" && prev.spawn == item.spawn && prev.sender.is_none())
                 .and_then(|prev| item.text.strip_prefix(prev.text.as_str()));
             let eligible = |p: &Pending| !p.known.contains(&item.id) && item.ts.saturating_add(2000) >= p.ts;
+            // Last, a prompt that ends with the message on lines of its own: a harness can submit it together
+            // with text that was still in its input. "please move on" does not end with the line "move on".
+            let holds = |p: &Pending| {
+                let text = p.text.trim();
+                !text.is_empty()
+                    && item.text.trim_end().strip_suffix(text).is_some_and(|before| before.is_empty() || before.ends_with('\n'))
+            };
             let index = pending
                 .iter()
                 .position(|p| eligible(p) && p.text == item.text)
-                .or_else(|| pending.iter().position(|p| eligible(p) && Some(p.text.as_str()) == restored));
+                .or_else(|| pending.iter().position(|p| eligible(p) && Some(p.text.as_str()) == restored))
+                .or_else(|| pending.iter().position(|p| eligible(p) && holds(p)));
             if let Some(i) = index {
                 pending.remove(i);
                 if pending.is_empty() {
@@ -945,6 +953,34 @@ mod tests {
         items[1] = prompt("corrected", "push onemove on");
         acknowledge_prompts(&mut pending, &items);
         assert!(pending.is_empty());
+    }
+
+    /// Claude Code can submit a message together with text still in its input: the stored prompt ends
+    /// with the message, which then is no longer waiting.
+    #[test]
+    fn a_send_merged_with_earlier_input_is_acknowledged() {
+        let prompt = |id: &str, raw: &str| -> Item {
+            let item: Item = serde_json::from_value(serde_json::json!({
+                "v": 2, "kind": "you", "id": id, "text": raw, "raw": raw, "agent": "claude", "ts": 1000
+            }))
+            .unwrap();
+            companion_chat::text::display_item(item)
+        };
+        let link = "![Attached image](</u/.config/waifu/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png>)";
+        let note = companion_chat::text::IMAGE_NOTE;
+        let message = "I can see it now.\n\nTwo files attached.";
+        let pending = || vec![Pending { text: message.into(), attachments: vec![], ts: 1000, known: HashSet::new() }];
+        let merged = format!(
+            "\n\n<pasted_content id=\"408e\">\nleft in the input\n</pasted_content id=\"408e\">\n\n\n<pasted_content id=\"408e\">\n{message}\n\n{note}\n{link}\n</pasted_content id=\"408e\">\n"
+        );
+        let item = prompt("merged", &merged);
+        assert_eq!(item.attachments.as_ref().map(Vec::len), Some(1), "the image is still a card");
+        let mut waiting = pending();
+        acknowledge_prompts(&mut waiting, &[item]);
+        assert!(waiting.is_empty());
+        let mut waiting = pending();
+        acknowledge_prompts(&mut waiting, &[prompt("quoted", &format!("Did you mean: {message}"))]);
+        assert_eq!(waiting.len(), 1, "a message quoted inside a line is someone else's");
     }
 
     /// The bug: the list was put back on its last line while within 48 px of it, so the first

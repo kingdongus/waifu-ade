@@ -270,7 +270,11 @@ export function imagePrompt(text: string, images: ImageAttachment[]): string {
 export function splitImagePrompt(raw: string): { text: string; attachments?: ImageAttachment[] } {
   const at = raw.lastIndexOf(`\n\n${IMAGE_NOTE}\n`);
   if (at < 0) return { text: raw };
-  const lines = raw.slice(at + IMAGE_NOTE.length + 3).split("\n");
+  // Whitespace after the last link is allowed: a harness can leave a line break there when it unwraps a paste.
+  const lines = raw
+    .slice(at + IMAGE_NOTE.length + 3)
+    .trimEnd()
+    .split("\n");
   const attachments: ImageAttachment[] = [];
   for (const line of lines) {
     const match = line.match(/^!\[Attached image\]\(<(\/[^<>\r\n]*\/attachments\/companion\/([a-f0-9-]{36}\.png))>\)$/);
