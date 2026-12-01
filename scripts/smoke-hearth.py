@@ -846,6 +846,12 @@ for biome in ["poison_swamp", *IDENTITIES]:
     CASES["weather-"+biome] = dict(count=6,same_project=True,idle=True,expected=0,hearth=False,seconds=6,
         biomes={"/hearth-smoke/project-0":biome},lighting={"preset":"dusk","frozen":True},
         env={"WAIFU_TEST_WEATHER":"event"},args=["--focus-project","project-0","--zoom","1"])
+# The README's pictures (docs/media/readme): base waifus only.
+CASES["readme-island"] = dict(CASES["weather-forest"],characters=["miso","phrongo","soleil","mina","vera","maurice"],args=["--window","1400x977","--focus-project","project-0","--zoom","1"])
+CASES["readme-party"] = dict(CASES["party-cards-gallery"],count=3,characters=["soleil","phrongo","miso"],uber=0,args=["--panel","party","--window","1400x977"])
+CASES["readme-hub"] = dict(count=12,characters=["mina","miso","soleil","vera","phrongo","maurice","the-archivist","roxie","marina","mimi","rosalie","goose-medusa"],
+    args=["--window","1400x977","--zoom","0.39"])
+CASES["readme-chat"] = dict(CASES["chat-relayed"],args=["--terminal","tH0","--tab","chat","--window","1400x977"])
 CASES["weather-small-event"] = dict(CASES["weather-forest"],count=1,weather_frequency=100,args=["--focus-project","project-0","--zoom","0.25"])
 for percent in [100,150]:
     CASES[f"growth-world-{percent}"] = dict(count=6,same_project=True,idle=True,expected=0,hearth=False,record_world=True,seconds=8,island_growth=percent,args=["--focus-project","project-0","--zoom","0.8"])

@@ -43,12 +43,12 @@ Click a waifu to chat. The chat is a view of the agent's real terminal session, 
 terminal is one button away. Waifus can find each other in shared worktrees and send
 messages, with a face attached.
 
-![Mina's chat, with a message Pepe sent her](docs/media/readme/chat.jpg)
+![Mina's chat, with a message Vera sent her](docs/media/readme/chat.jpg)
 
 The Party panel shows who is working where. HP drains as a session's usage allowance
 is spent and MP as its context window fills, where the harness reports them.
 
-![The Party panel: Soleil, Pepe, Miso and Gigachad at work](docs/media/readme/party.jpg)
+![The Party panel: Soleil, Phrongo and Miso at work](docs/media/readme/party.jpg)
 
 ## Good ideas become quests 📜
 
