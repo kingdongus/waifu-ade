@@ -110,8 +110,8 @@ impl ChatView {
                 crate::file_selection::append_reference(&mut draft, path);
                 continue;
             }
-            if self.attachments.len() >= 4 {
-                self.error = Some("Up to four images per message.".into());
+            if self.attachments.len() >= companion_chat::text::MAX_IMAGES {
+                self.error = Some(format!("Up to {} images per message.", companion_chat::text::MAX_IMAGES));
                 continue;
             }
             let result = (|| -> Result<ImageAttachment, String> {

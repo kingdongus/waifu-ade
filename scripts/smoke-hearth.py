@@ -490,6 +490,8 @@ CASES["chat-fx-still"] = dict(CASES["chat-overhaul-wide"],idle=True,expected=0,c
 CASES["chat-relayed"] = dict(CASES["chat-overhaul-wide"],chat_relayed="vera",chat_expect="sender_faces=1/1")
 CASES["chat-relayed-narrow"] = dict(CASES["chat-overhaul-minimum"],chat_relayed="vera",chat_expect="sender_faces=0/1")
 CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True)
+# A message with twelve images shows them in rows of four, and its bubble is as tall as the rows.
+CASES["chat-images-twelve"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,chat_images=12)
 # A code line longer than its block scrolls sideways under the pointer.
 # A right-click on a link copies where it goes, and opens nothing.
 CASES["chat-link-copy"] = dict(CASES["chat-overhaul-wide"],chat_link=True,seconds=8,args=CASES["chat-overhaul-wide"]["args"]+["--right-click-link"],
@@ -1232,7 +1234,9 @@ def run(name, spec, output, binary=None):
                                     text=text, parts=[dict(t="say", s=text)]))
             if spec.get("chat_rich"):
                 records[-1]["blocks"]=[dict(t="p",spans=[dict(s="A long code line stays inside this message:")]),dict(t="code",language="rust",text='let path = "'+"a_very_long_component/"*12+'";\nprintln!("{}", path);'),dict(t="p",spans=[dict(s="Text after the code remains readable.")])]
-                records[-2]["attachments"]=[dict(path=str(REPO/"app/assets/portraits/mina/idle.png"),preview="fixture-image",width=128,height=128)]
+                faces = ["idle","blink","blocked","done","error"]
+                records[-2]["attachments"]=[dict(path=str(REPO/f"app/assets/portraits/mina/{faces[n % len(faces)]}.png"),preview="fixture-image",width=128,height=128)
+                                            for n in range(spec.get("chat_images", 1))]
             if spec.get("chat_link"):
                 text = "See [#3323](https://github.com/example/repo/pull/3323) for the change."
                 records[-1]["text"] = text

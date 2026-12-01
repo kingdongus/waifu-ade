@@ -259,6 +259,8 @@ export interface ImageAttachment {
   height?: number;
 }
 const IMAGE_NOTE = "Attached images — open these files to inspect their visual contents:";
+/** How many images one message may carry; the app's `MAX_IMAGES` (companion-chat/src/text.rs) is the same. */
+export const MAX_IMAGES = 12;
 /** Plain markdown transport. Only our UUID-named attachment files become image cards. */
 export function imagePrompt(text: string, images: ImageAttachment[]): string {
   return images.length
@@ -275,5 +277,5 @@ export function splitImagePrompt(raw: string): { text: string; attachments?: Ima
     if (!match) return { text: raw };
     attachments.push({ path: match[1], preview: `attachments/companion/${match[2]}` });
   }
-  return attachments.length && attachments.length <= 4 ? { text: raw.slice(0, at), attachments } : { text: raw };
+  return attachments.length && attachments.length <= MAX_IMAGES ? { text: raw.slice(0, at), attachments } : { text: raw };
 }

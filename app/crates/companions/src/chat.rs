@@ -850,7 +850,7 @@ impl ChatView {
                 }
             }
             let content = row.lines.iter().map(|l| l.h).sum::<f64>();
-            let attachments = item.is_some_and(|i| i.attachments.as_ref().is_some_and(|a| !a.is_empty()));
+            let images = item.and_then(|i| i.attachments.as_ref()).map_or(0, Vec::len);
             // A message another waifu sent has her face beside the bubble and its buttons, and is at least as tall.
             let from_waifu = outgoing && item.is_some_and(|i| self.sender_character(i).is_some());
             let face = if from_waifu { sender_face(side, column_w, you_width).unwrap_or(0.) } else { 0. };
@@ -858,7 +858,7 @@ impl ChatView {
             sender_faces += usize::from(face > 0.);
             row.nameplate = Some(true);
             row.height = if outgoing {
-                26. + (content + 20. + if attachments { 104. } else { 0. } + 36.).max(face)
+                26. + (content + 20. + companion_chat::text::image_rows_height(images) + 36.).max(face)
             } else {
                 (content + 26.).max(side) + 36.
             } + 22.;

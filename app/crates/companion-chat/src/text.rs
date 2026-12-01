@@ -114,6 +114,17 @@ pub fn relay_message(text: &str) -> Relay {
 
 pub const IMAGE_NOTE: &str = "Attached images — open these files to inspect their visual contents:";
 
+/// How many images one message may carry. `src/rich.ts` reads sent messages back with the same number.
+pub const MAX_IMAGES: usize = 12;
+/// A sent message shows its images in rows of this many, each row `IMAGE_ROW_H` tall.
+pub const IMAGES_PER_ROW: usize = 4;
+pub const IMAGE_ROW_H: f64 = 104.;
+
+/// The height the images of a sent message take in its bubble.
+pub fn image_rows_height(images: usize) -> f64 {
+    images.div_ceil(IMAGES_PER_ROW) as f64 * IMAGE_ROW_H
+}
+
 /// The prompt that carries attached images (plain markdown transport).
 pub fn image_prompt(text: &str, images: &[ImageAttachment]) -> String {
     if images.is_empty() {
@@ -149,7 +160,7 @@ pub fn split_image_prompt(raw: &str) -> SplitPrompt {
             height: None,
         });
     }
-    if attachments.is_empty() || attachments.len() > 4 {
+    if attachments.is_empty() || attachments.len() > MAX_IMAGES {
         return plain();
     }
     SplitPrompt { text: raw[..at].to_string(), attachments: Some(attachments) }
@@ -216,7 +227,7 @@ pub fn display_item(mut it: Item) -> Item {
 
 #[cfg(test)]
 mod question_reply_tests {
-    use super::question_reply;
+    use super::*;
 
     #[test]
     fn an_answer_to_a_question_reads_as_the_question_and_its_answer() {
@@ -236,5 +247,23 @@ mod question_reply_tests {
         ] {
             assert_eq!(question_reply(plain), None, "{plain}");
         }
+    }
+
+    #[test]
+    fn up_to_twelve_images_read_back_as_cards() {
+        let a = ImageAttachment {
+            path: "/a/attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png".into(),
+            preview: "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png".into(),
+            width: None,
+            height: None,
+        };
+        let shown = |n: usize| split_image_prompt(&image_prompt("x", &vec![a.clone(); n])).attachments.map(|v| v.len());
+        assert_eq!(shown(MAX_IMAGES), Some(12));
+        assert_eq!(shown(MAX_IMAGES + 1), None);
+        assert_eq!(image_rows_height(1), IMAGE_ROW_H);
+        assert_eq!(image_rows_height(4), IMAGE_ROW_H);
+        assert_eq!(image_rows_height(5), 2. * IMAGE_ROW_H);
+        assert_eq!(image_rows_height(12), 3. * IMAGE_ROW_H);
+        assert_eq!(image_rows_height(0), 0.);
     }
 }

@@ -37,7 +37,13 @@ impl ChatView {
                 s.set_selected_range(end..end, cx);
             }
         });
-        self.attachments = saved.attachments.iter().filter(|a| std::path::Path::new(&a.path).is_file()).take(4).cloned().collect();
+        self.attachments = saved
+            .attachments
+            .iter()
+            .filter(|a| std::path::Path::new(&a.path).is_file())
+            .take(companion_chat::text::MAX_IMAGES)
+            .cloned()
+            .collect();
         self.set_terminal(saved.terminal_open, cx);
         cx.notify();
     }

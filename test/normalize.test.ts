@@ -147,4 +147,8 @@ test("image attachment transport preserves multiline text and leaves unrelated m
   assert.equal(splitImagePrompt("![Attached image](</tmp/test.png>)").attachments, undefined);
   const bad = imagePrompt("literal", [{ ...a, path: "/tmp/test.png" }]);
   assert.deepEqual(splitImagePrompt(bad), { text: bad });
+  const { MAX_IMAGES } = await import("../src/rich.ts");
+  const many = (n: number) => Array.from({ length: n }, () => a);
+  assert.equal(splitImagePrompt(imagePrompt("x", many(MAX_IMAGES))).attachments?.length, 12, "twelve images become cards");
+  assert.equal(splitImagePrompt(imagePrompt("x", many(MAX_IMAGES + 1))).attachments, undefined, "more than the app sends stay text");
 });

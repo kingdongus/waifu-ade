@@ -446,8 +446,8 @@ impl ChatView {
         let Some(image) = item.entries().iter().find_map(|e| if let ClipboardEntry::Image(i) = e { Some(i.clone()) } else { None }) else {
             return false;
         };
-        if self.attachments.len() >= 4 {
-            self.error = Some("Up to four images per message.".into());
+        if self.attachments.len() >= text::MAX_IMAGES {
+            self.error = Some(format!("Up to {} images per message.", text::MAX_IMAGES));
             cx.notify();
             return true;
         }

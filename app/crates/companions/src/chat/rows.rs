@@ -4,7 +4,7 @@ use crate::ui::{Frame, hex, hsla, parse_hex, portrait};
 use companion_chat::extras::Character;
 use companion_chat::layout::{self, Line, Row, Seg};
 use companion_chat::portrait::{FaceInputs, face_word, portrait_state};
-use companion_chat::{colors, defaults, fx};
+use companion_chat::{colors, defaults, fx, text};
 use companion_state::{Face, Item, ItemKind};
 use gpui::prelude::*;
 use gpui::{AnyElement, App, ClipboardItem, Context, Hsla, MouseButton, SharedString, div, img, px};
@@ -126,22 +126,28 @@ impl ChatView {
             .font_family(UI_FONT)
             .text_color(hex(0xe9e6f0));
         if !attachments.is_empty() {
-            bubble = bubble.child(div().h(px(104.)).flex().gap(px(crate::tokens::space::XS)).children(attachments.iter().map(|a| {
-                div()
-                    .id(SharedString::from(format!("image-{}-{}", r.item, a.path)))
-                    .tab_index(0)
-                    .role(gpui::Role::Button)
-                    .aria_label("Open attached image")
-                    .cursor_pointer()
-                    .child(img(PathBuf::from(&a.path)).size(px((bubble_width as f32 / attachments.len() as f32 - 8.).min(96.))))
-                    .on_click(cx.listener({
-                        let path = a.path.clone();
-                        move |v, _, _, cx| {
-                            v.image_preview = Some(path.clone());
-                            cx.notify();
-                        }
-                    }))
-            })));
+            let per_row = attachments.len().min(text::IMAGES_PER_ROW);
+            let side = (bubble_width as f32 / per_row as f32 - 8.).min(96.);
+            for chunk in attachments.chunks(text::IMAGES_PER_ROW) {
+                bubble = bubble.child(div().h(px(text::IMAGE_ROW_H as f32)).flex().gap(px(crate::tokens::space::XS)).children(
+                    chunk.iter().map(|a| {
+                        div()
+                            .id(SharedString::from(format!("image-{}-{}", r.item, a.path)))
+                            .tab_index(0)
+                            .role(gpui::Role::Button)
+                            .aria_label("Open attached image")
+                            .cursor_pointer()
+                            .child(img(PathBuf::from(&a.path)).size(px(side)))
+                            .on_click(cx.listener({
+                                let path = a.path.clone();
+                                move |v, _, _, cx| {
+                                    v.image_preview = Some(path.clone());
+                                    cx.notify();
+                                }
+                            }))
+                    }),
+                ));
+            }
         }
         for (n, l) in r.lines.iter().enumerate() {
             bubble = bubble.child(div().h(px(l.h as f32)).pl(px(l.indent as f32)).whitespace_nowrap().child(self.text_line(

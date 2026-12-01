@@ -455,11 +455,11 @@ pub fn layout_rows(items: &[ChatItem], g: &Grid) -> Vec<Row> {
                         ));
                     }
                 }
-                let attachments = it.attachments.as_ref().is_some_and(|a| !a.is_empty());
+                let images = it.attachments.as_ref().map_or(0, Vec::len);
                 let sender = it.sender.is_some();
                 let text = lines.len() as f64 * g.small_line_h
                     + g.you_pad
-                    + if attachments { 104.0 } else { 0.0 }
+                    + crate::text::image_rows_height(images)
                     + if sender { g.plate_h } else { 0.0 };
                 let height = f64::max(text, if sender { g.small_box } else { 0.0 }) + g.gap;
                 rows.push(Row { item: it.id.clone(), sep: false, label: None, lines, nameplate: Some(false), big: None, height });
