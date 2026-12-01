@@ -83,7 +83,8 @@ export function trustedEntries(toml: string): string[] {
   for (const raw of toml.split("\n")) {
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
-    const header = line.match(/^\[\[?\s*([^\]]*?)\s*\]\]?/);
+    // A table header; a quoted key in it may hold "]" (a folder named "Project [WIP]").
+    const header = line.match(/^\[\[?\s*((?:"(?:[^"\\]|\\.)*"|'[^']*'|[^\]"'])*?)\s*\]\]?/);
     if (header) {
       table = header[1];
       const key = table.match(new RegExp(`^projects\\s*\\.\\s*${quoted}$`));

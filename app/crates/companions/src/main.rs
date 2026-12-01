@@ -123,7 +123,10 @@ pub static LINK_SPOTS: std::sync::Mutex<Vec<(f32, f32, String)>> = std::sync::Mu
 pub static TEXT_SPOTS: std::sync::Mutex<Vec<(f32, f32, f32, f32)>> = std::sync::Mutex::new(Vec::new());
 
 /// Opens a resolved link (`companion_chat::links::resolve`) with the system; the self-test prints it instead.
+/// It is resolved again here: a file may have changed between the link being shown and the click.
 pub fn open_link(url: &str, cx: &mut App) {
+    let Some(url) = companion_chat::links::resolve(url) else { return };
+    let url = url.as_str();
     if SELFTEST.load(std::sync::atomic::Ordering::Relaxed) {
         println!("open: {url}");
     } else {

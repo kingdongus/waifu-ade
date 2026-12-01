@@ -18,20 +18,45 @@ pub fn openable(url: &str) -> bool {
     (lower.starts_with("https://") || lower.starts_with("http://") || lower.starts_with("mailto:")) && !url.chars().any(char::is_whitespace)
 }
 
-/// Kinds of file a link opens with their app: documents, source, images, media. They show something
-/// and run nothing. Anything else (a location file, a disk image, a profile, an installer, a script,
-/// a bundle) is not opened: its folder is, so the person sees it and decides.
-const SHOWS: [&str; 52] = [
-    "txt", "md", "markdown", "rst", "json", "jsonl", "yaml", "yml", "toml", "csv", "tsv", "log", "xml", "html", "htm", "rs", "ts", "tsx",
-    "js", "jsx", "mjs", "cjs", "css", "scss", "go", "java", "kt", "swift", "c", "h", "cc", "cpp", "hpp", "sql", "diff", "patch", "ini",
-    "png", "jpg", "jpeg", "gif", "webp", "heic", "bmp", "tif", "tiff", "pdf", "mp4", "mov", "mp3", "wav", "m4a",
+/// Kinds of file a link opens with their app: documents, source, images, media, and files without an
+/// extension (README, Makefile) that are not executable. They show something and run nothing. Anything
+/// else (a location file, a disk image, a profile, an installer, a script, a bundle) is not opened: its
+/// folder is, so the person sees it and decides.
+const SHOWS: [&str; 59] = [
+    "txt", "md", "markdown", "rst", "json", "jsonl", "yaml", "yml", "toml", "csv", "tsv", "log", "xml", "html", "htm", "svg", "rs", "ts",
+    "tsx", "js", "jsx", "mjs", "cjs", "css", "scss", "vue", "go", "java", "kt", "swift", "c", "h", "cc", "cpp", "hpp", "php", "lua", "sql",
+    "diff", "patch", "ini", "cfg", "conf", "png", "jpg", "jpeg", "gif", "webp", "heic", "bmp", "tif", "tiff", "pdf", "mp4", "mov", "mp3",
+    "wav", "m4a", "",
+];
+
+/// Folders macOS treats as one thing that runs or installs when opened.
+const BUNDLES: [&str; 18] = [
+    "app",
+    "appex",
+    "prefpane",
+    "bundle",
+    "plugin",
+    "kext",
+    "qlgenerator",
+    "saver",
+    "xpc",
+    "framework",
+    "mdimporter",
+    "systemextension",
+    "workflow",
+    "action",
+    "pkg",
+    "mpkg",
+    "component",
+    "service",
 ];
 
 /// What the system is asked to open for a link target, or nothing: a web or mail link as it is; an
-/// absolute path (or `file://` URL) to something that exists, as a `file://` URL (a `#fragment` kept)
-/// when it is a plain folder or one of `SHOWS` (checked on what the path resolves to, so a link with
-/// a harmless name cannot open something else), else its folder's; anything else (relative paths,
-/// `javascript:`) not at all.
+/// absolute path (or `file://` URL) to something that exists, as a `file://` URL of what it resolves to
+/// (a `#fragment` kept) when it is a folder that is not a bundle or a file of a kind in `SHOWS`, else of
+/// its folder; anything else (relative paths, `javascript:`) not at all. The URL names the resolved
+/// target, and the app resolves it again when it opens it (`open_link`), so a link swapped after it was
+/// shown opens nothing it was not checked as.
 pub fn resolve(target: &str) -> Option<String> {
     let target = target.trim();
     if openable(target) {
@@ -54,13 +79,18 @@ pub fn resolve(target: &str) -> Option<String> {
     let real = std::fs::canonicalize(&decoded).ok()?;
     let meta = std::fs::metadata(&real).ok()?;
     let ext = real.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
-    let shows = if meta.is_dir() { ext.is_empty() } else { SHOWS.contains(&ext.as_str()) };
+    let shows = if meta.is_dir() {
+        !BUNDLES.contains(&ext.as_str()) && !real.join("Contents/Info.plist").exists()
+    } else {
+        SHOWS.contains(&ext.as_str())
+    };
     #[cfg(unix)]
     let shows = shows && {
         use std::os::unix::fs::PermissionsExt;
         meta.is_dir() || meta.permissions().mode() & 0o111 == 0
     };
-    let (path, fragment) = if shows { (decoded, fragment) } else { (real.parent()?.to_string_lossy().into_owned(), None) };
+    let (path, fragment) = if shows { (real, fragment) } else { (real.parent()?.to_path_buf(), None) };
+    let path = path.to_string_lossy();
     let mut url = String::from("file://");
     for b in path.bytes() {
         if b.is_ascii_alphanumeric() || b"/-._~".contains(&b) {
@@ -181,7 +211,8 @@ mod tests {
         let script = dir.join("go.command");
         std::fs::write(&script, "echo").unwrap();
         let p = report.to_string_lossy().to_string();
-        assert_eq!(resolve(&format!("{p}#top")), Some(format!("file://{}#top", p.replace(' ', "%20"))));
+        let real = std::fs::canonicalize(&report).unwrap().to_string_lossy().to_string();
+        assert_eq!(resolve(&format!("{p}#top")), Some(format!("file://{}#top", real.replace(' ', "%20"))));
         assert_eq!(resolve(&format!("file://{p}")).map(|u| u.starts_with("file://")), Some(true));
         // `ls --hyperlink`: a host before the path, and escapes in it.
         let escaped = format!("file://my-mac.local{}", p.replace(' ', "%20"));
@@ -198,9 +229,20 @@ mod tests {
         let bundle = dir.join("Thing.prefPane");
         std::fs::create_dir_all(&bundle).unwrap();
         assert_eq!(resolve(&bundle.to_string_lossy()), Some(folder.clone()), "a bundle is a folder that installs");
-        let plain = dir.join("src");
-        std::fs::create_dir_all(&plain).unwrap();
-        assert_eq!(resolve(&plain.to_string_lossy()), Some(format!("file://{}", plain.to_string_lossy())));
+        let real_dir = std::fs::canonicalize(&dir).unwrap().to_string_lossy().to_string();
+        for name in ["src", "next.js", "Makefile"] {
+            let at = dir.join(name);
+            if name == "Makefile" {
+                std::fs::write(&at, "all:").unwrap();
+            } else {
+                std::fs::create_dir_all(&at).unwrap();
+            }
+            assert_eq!(resolve(&at.to_string_lossy()), Some(format!("file://{real_dir}/{name}")), "{name} opens itself");
+        }
+        let unnamed_bundle = dir.join("Tool");
+        std::fs::create_dir_all(unnamed_bundle.join("Contents")).unwrap();
+        std::fs::write(unnamed_bundle.join("Contents/Info.plist"), "<plist/>").unwrap();
+        assert_eq!(resolve(&unnamed_bundle.to_string_lossy()), Some(folder.clone()), "a bundle without its extension");
         let runnable = dir.join("tool.txt");
         std::fs::write(&runnable, "x").unwrap();
         std::fs::set_permissions(&runnable, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();

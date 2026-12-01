@@ -128,6 +128,11 @@ test("the status dispatcher writes Claude's settings through a link onto its tar
     assert.match(JSON.parse(readFileSync(dotfiles, "utf8")).statusLine.command, /companion-statusline/);
     assert.equal(statSync(dotfiles).mode & 0o777, 0o640);
     assert.deepEqual(readdirSync(join(process.env.HOME, "dotfiles")), ["claude-settings.json"], "no temporary file left");
+    // A link whose target is gone is written through too, not replaced by a file.
+    rmSync(dotfiles);
+    installStatusDispatcher();
+    assert.ok(lstatSync(file).isSymbolicLink());
+    assert.match(readFileSync(dotfiles, "utf8"), /companion-statusline/);
   } finally {
     process.env.HOME = previousHome;
     if (previousState === undefined) delete process.env.COMPANION_STATE_DIR;

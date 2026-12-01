@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { proposeMemory, readMemories, memoryPrompt, memoryCLI } from "../src/memories.ts";
@@ -10,7 +10,10 @@ test("character memory scopes, approval, provenance and append-only agent tools"
   process.env.WAIFU_HOME = home;
   try {
     const context = { character: "miso", project: "/projects/a", terminal: "t1", spawn: "s1" };
+    // A memories folder made with the default mode (before it was tightened) is the user's alone after a write.
+    mkdirSync(join(home, "memories", "miso"), { recursive: true, mode: 0o755 });
     const a = proposeMemory(context, { title: "Renderer", body: "Implemented lighting." });
+    for (const dir of ["memories", "memories/miso"]) assert.equal(statSync(join(home, dir)).mode & 0o777, 0o700, dir);
     const general = proposeMemory(context, { title: "Technique", body: "Measure before optimizing.", general: true });
     proposeMemory({ ...context, project: "/projects/b" }, { title: "Other project", body: "Private project detail." });
     proposeMemory({ ...context, character: "boggi" }, { title: "Other character", body: "Different history." });

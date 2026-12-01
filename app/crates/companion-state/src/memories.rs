@@ -123,6 +123,10 @@ fn locked(home: &Path, m: &Memory) -> Result<(PathBuf, Lock), String> {
     let dir = folder(home, &m.character)?;
     // Only the user's account reads what the waifus remember.
     std::os::unix::fs::DirBuilderExt::mode(fs::DirBuilder::new().recursive(true), 0o700).create(&dir).map_err(|e| e.to_string())?;
+    // A folder made before kept the default mode.
+    for d in [dir.parent().unwrap_or(&dir), dir.as_path()] {
+        let _ = fs::set_permissions(d, std::os::unix::fs::PermissionsExt::from_mode(0o700));
+    }
     let lock = dir.join(format!("{}.lock", m.id));
     fs::OpenOptions::new()
         .write(true)

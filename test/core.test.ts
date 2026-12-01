@@ -1391,7 +1391,7 @@ test("codex: the companion's folder is trusted in config.toml before launch, onc
     `model = "x"\n[projects."/u/other"]\ntrust_level = "untrusted"\n\n[projects."/u/new"]\ntrust_level = "trusted"\n`,
   );
   // A line break or tab in a folder's name is escaped, so the TOML stays valid and the entry is found again.
-  for (const odd of ["/u/line\nbreak", "/u/tab\there"]) {
+  for (const odd of ["/u/line\nbreak", "/u/tab\there", "/u/Project [WIP]"]) {
     assert.equal(trustFolder(odd, root), "trusted");
     assert.equal(trustFolder(odd, root), "present");
   }
