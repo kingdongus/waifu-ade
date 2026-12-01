@@ -983,7 +983,7 @@ _character_pin = {"stonksworth":{"harness":"codex","model":"test-model","efforts
 for suffix, overrides, harnesses in [("default",{},{}),("pinned",_character_pin,{}),("disabled",_character_pin,{"codex":{"enabled":False}})]:
     CASES["character-"+suffix] = dict(count=3,harness_catalog=True,character_harnesses=overrides,harnesses=harnesses,
         args=["--panel","settings","--click-at","350,140","--press-later","s t o n k s w o r t h"],menu_expect='query="stonksworth"')
-CASES["character-small"] = dict(CASES["character-disabled"],args=["--panel","settings","--window","600x620","--click-at","350,140","--press-later","g i g a c h a d"])
+CASES["character-small"] = dict(CASES["character-disabled"],args=["--panel","settings","--window","600x620","--click-at","350,140","--press-later","s t o n k s w o r t h"])
 CASES["character-select"] = dict(count=3,harness_catalog=True,seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*harness; 4.6 press down down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}}})
 CASES["character-reset"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":"medium"}}},seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*harness; 4.6 press up up enter"],saved_settings={"character_harnesses":{}})
 CASES["character-model"] = dict(count=3,harness_catalog=True,character_harnesses={"atlantic-ocean":{"harness":"codex","model":"","efforts":{}}},seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-companions; 3.9 click select:Atlantic*model; 4.6 press down enter"],saved_settings={"character_harnesses":{"atlantic-ocean":{"harness":"codex","model":"test-model","efforts":{"test-model":""}}}})
@@ -1479,6 +1479,7 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 mina = json.loads((assets / "roster.json").read_text())["characters"]["mina"]
                 (build / "roster.json").write_text(json.dumps(dict(portraitPx=384, smallPx=192, characters={"pack-waifu": dict(mina, name="Packed Waifu")})))
                 (build / "walk-bounds.json").write_text(json.dumps({"pack-waifu": json.loads((assets / "walk-bounds.json").read_text())["mina"]}))
+                (build / "characters.json").write_text(json.dumps(dict(name="Smoke pack", characters=[])))
             env.update(HC_SOCKET=str(endpoint), WAIFU_HOME=str(home), COMPANION_STATE_DIR=str(root / "state"))
             if name == "lighting-record" or spec.get("record") or spec.get("record_world"):
                 frames = output / ("wisp-frames" if name == "lighting-record" else name+"-frames")

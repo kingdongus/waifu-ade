@@ -65,8 +65,15 @@ export function characterProblem(c: unknown): string | null {
   return null;
 }
 
-/** Every pack in `dir`, after the base cast: valid characters with free ids, and what was skipped. */
-export function readPacks(base: readonly Character[], dir = packsDir()): PackReport {
+/** Where a pack's characters are read from: what the user writes, or what `waifu pack build` checked and wrote. */
+export type PackSource = "pack.json" | "build/characters.json";
+
+/**
+ * Every pack in `dir`, after the base cast: valid characters with free ids, and what was skipped. The cast
+ * (src/roster/characters.ts) reads `build/characters.json`, so the CLI knows the same waifus the app draws
+ * (it reads only `build/`); `waifu pack` reads `pack.json`. Never throws: a broken pack is a problem line.
+ */
+export function readPacks(base: readonly Character[], dir = packsDir(), source: PackSource = "pack.json"): PackReport {
   const taken = new Set(base.flatMap((c) => [c.id, ...(c.aliases ?? [])]));
   const packs: Pack[] = [];
   const problems: string[] = [];
@@ -81,7 +88,7 @@ export function readPacks(base: readonly Character[], dir = packsDir()): PackRep
   }
   for (const id of names) {
     const packDir = join(dir, id);
-    const file = join(packDir, "pack.json");
+    const file = join(packDir, source);
     if (!existsSync(file)) continue;
     if (!ID.test(id)) {
       problems.push(`${id}: a pack's folder name must be lower-case letters, digits and dashes`);
@@ -91,11 +98,11 @@ export function readPacks(base: readonly Character[], dir = packsDir()): PackRep
     try {
       raw = JSON.parse(readFileSync(file, "utf8"));
     } catch (e) {
-      problems.push(`${id}: pack.json is not valid JSON (${(e as Error).message})`);
+      problems.push(`${id}: ${source} is not valid JSON (${(e as Error).message})`);
       continue;
     }
-    if (!Array.isArray(raw.characters)) {
-      problems.push(`${id}: pack.json has no "characters" list`);
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.characters)) {
+      problems.push(`${id}: ${source} has no "characters" list`);
       continue;
     }
     const characters: Character[] = [];

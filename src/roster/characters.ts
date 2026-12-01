@@ -459,8 +459,11 @@ export const BASE_ROSTER: readonly Character[] = [
   ...BATCH_SEVEN,
 ];
 
-/** Everyone: the base cast, then the characters of the user's packs (src/roster/packs.ts). */
-export const ROSTER: readonly Character[] = [...BASE_ROSTER, ...readPacks(BASE_ROSTER).packs.flatMap((p) => p.characters)];
+/** Everyone: the base cast, then the built characters of the user's packs (src/roster/packs.ts). */
+export const ROSTER: readonly Character[] = [
+  ...BASE_ROSTER,
+  ...readPacks(BASE_ROSTER, undefined, "build/characters.json").packs.flatMap((p) => p.characters),
+];
 
 export function findCharacter(id: string): Character | undefined {
   return ROSTER.find((c) => c.id === id || c.aliases?.includes(id));

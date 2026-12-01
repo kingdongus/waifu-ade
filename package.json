@@ -11,7 +11,7 @@
     "waifu": "bin/waifu"
   },
   "scripts": {
-    "test": "node --test --test-timeout=20000 --disable-warning=ExperimentalWarning test/*.test.ts",
+    "test": "WAIFU_HOME=\"$(mktemp -d)\" node --test --test-timeout=20000 --disable-warning=ExperimentalWarning test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "sprites": "node --disable-warning=ExperimentalWarning scripts/build-sprites.ts",
     "check": "npm run typecheck && npm run format:check && npm test",

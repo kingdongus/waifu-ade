@@ -8,7 +8,7 @@ import { buildWalks } from "../scripts/build-walks.ts";
 
 export const PACK_HELP = `waifu pack: your own waifus, kept outside the repository (docs/PACKS.md)
 
-  waifu pack list                  your packs, their characters, what is not built yet and what was skipped
+  waifu pack list                  your packs, their characters, what changed since the last build, what was skipped
   waifu pack new <pack>            start a pack: ${"<packs>"}/<pack>/pack.json with one example character
   waifu pack build [<pack> ...]    check and build the art the app draws (all packs without a name)
 
@@ -18,9 +18,16 @@ prompts: install packs you trust, as you would a script. Restart the app after a
 /** Builds one pack's art into `<pack>/build`. Returns the stale paths (in check mode, without writing). */
 export function buildPack(pack: Pack, check = false): string[] {
   const out = join(pack.dir, "build");
-  // Walking frames first: the app shows a pack's waifus from its roster.json, written last.
+  // Walking frames first, then portraits and roster.json (what the app reads), and last characters.json (what the
+  // CLI reads): a build that fails on the way leaves the previous one whole.
   const stale = buildWalks(pack.characters, join(pack.dir, "walks"), out, check);
   stale.push(...writeBuild(build(join(pack.dir, "portraits"), pack.characters, join(pack.dir, "walks")), check, out));
+  const definitions = join(out, "characters.json");
+  const text = JSON.stringify({ name: pack.name, characters: pack.characters }, null, 2) + "\n";
+  if (!existsSync(definitions) || readFileSync(definitions, "utf8") !== text) {
+    stale.push(definitions);
+    if (!check) writeFileSync(definitions, text);
+  }
   // Walking frames of a character the pack no longer has.
   const walks = join(out, "walks");
   const keep = new Set(pack.characters.map((c) => c.id));
@@ -32,15 +39,17 @@ export function buildPack(pack: Pack, check = false): string[] {
   return stale;
 }
 
-/** The ids a pack's build holds: what the app shows of it. */
-function builtIds(pack: Pack): Set<string> {
+/** The characters of a pack's last build: what the CLI and the app know of it. */
+function built(pack: Pack): Map<string, string> {
   try {
-    return new Set(Object.keys(JSON.parse(readFileSync(join(pack.dir, "build", "roster.json"), "utf8")).characters ?? {}));
+    const defs = JSON.parse(readFileSync(join(pack.dir, "build", "characters.json"), "utf8")).characters as unknown[];
+    return new Map(defs.map((c) => [(c as { id: string }).id, JSON.stringify(c)]));
   } catch {
-    return new Set();
+    return new Map();
   }
 }
 
+/** What `waifu pack new` writes. The example waifu is in the cast only once the pack is built. */
 const EXAMPLE = {
   name: "My waifus",
   characters: [
@@ -69,11 +78,13 @@ export function packCLI(args: string[]): number {
     const { packs, problems } = readPacks(BASE_ROSTER, dir);
     if (!packs.length && !problems.length) console.log(`No packs in ${dir}. Start one with: waifu pack new <pack>`);
     for (const p of packs) {
-      const built = builtIds(p);
-      const missing = p.characters.filter((c) => !built.has(c.id)).map((c) => c.id);
+      const last = built(p);
+      const changed = p.characters.filter((c) => last.get(c.id) !== JSON.stringify(c)).map((c) => c.id);
+      const gone = [...last.keys()].filter((id) => !p.characters.some((c) => c.id === id));
       console.log(`${p.id}: ${p.name} — ${p.characters.length} waifu(s) (${p.dir})`);
       for (const c of p.characters) console.log(`  ${c.id.padEnd(24)} ${c.name}`);
-      if (missing.length) console.log(`  not built yet: ${missing.join(", ")} (waifu pack build ${p.id})`);
+      if (changed.length) console.log(`  new or changed since the last build: ${changed.join(", ")} (waifu pack build ${p.id})`);
+      if (gone.length) console.log(`  built but no longer in pack.json: ${gone.join(", ")} (waifu pack build ${p.id})`);
     }
     for (const line of problems) console.log(`skipped: ${line}`);
     return 0;

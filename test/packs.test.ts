@@ -35,6 +35,8 @@ test("a pack adds valid waifus and skips what is broken or already taken", () =>
   writeFileSync(join(dir, "Bad Name", "pack.json"), "{}");
   mkdirSync(join(dir, "broken"));
   writeFileSync(join(dir, "broken", "pack.json"), "{ not json");
+  mkdirSync(join(dir, "empty"));
+  writeFileSync(join(dir, "empty", "pack.json"), "null");
   mkdirSync(join(dir, "no-manifest"));
   const { packs, problems } = readPacks(BASE_ROSTER, dir);
   assert.deepEqual(
@@ -53,12 +55,13 @@ test("a pack adds valid waifus and skips what is broken or already taken", () =>
     /beta\/astrid: "astrid" is already/,
     /Bad Name: a pack's folder name/,
     /broken: pack.json is not valid JSON/,
+    /empty: pack.json has no "characters" list/,
   ])
     assert.ok(
       problems.some((p) => expected.test(p)),
       `${expected} in ${problems.join("; ")}`,
     );
-  assert.equal(problems.length, 7);
+  assert.equal(problems.length, 8);
   assert.deepEqual(readPacks(BASE_ROSTER, join(dir, "missing")), { packs: [], problems: [] });
 });
 
@@ -72,7 +75,13 @@ test("a built pack holds the same art the base cast's build makes from the same 
   cpSync(join(root, "art/portraits/mina"), join(packDir, "portraits/mina-copy"), { recursive: true });
   cpSync(join(root, "art/walks/mina"), join(packDir, "walks/mina-copy"), { recursive: true });
   const [loaded] = readPacks(BASE_ROSTER, dir).packs;
+  assert.deepEqual(readPacks(BASE_ROSTER, dir, "build/characters.json").packs, [], "not in the cast before its build");
   assert.ok(buildPack(loaded).length > 0);
+  assert.deepEqual(
+    readPacks(BASE_ROSTER, dir, "build/characters.json").packs.map((p) => p.characters.map((c) => c.name)),
+    [["Mina Copy"]],
+    "in the cast after it",
+  );
   assert.deepEqual(buildPack(loaded, true), [], "a second build finds nothing stale");
   const built = join(packDir, "build");
   for (const file of [
@@ -97,18 +106,27 @@ test("a pack without art fails its build with what is missing, and writes no ros
   assert.throws(() => readFileSync(join(packDir, "build/roster.json")));
 });
 
-test("the CLI finds a pack's waifus by id and alias", () => {
+test("the CLI finds a built pack's waifus by id and alias, and an unbuilt change only after a build", () => {
   const home = mkdtempSync(join(tmpdir(), "waifu-home-"));
-  pack(join(home, "packs"), "mine", [{ ...mina, id: "astrid", name: "Astrid", aliases: ["star"] }]);
+  const packDir = pack(join(home, "packs"), "mine", [{ ...mina, id: "astrid", name: "Astrid", aliases: ["star"] }]);
+  cpSync(join(root, "art/portraits/mina"), join(packDir, "portraits/astrid"), { recursive: true });
+  cpSync(join(root, "art/walks/mina"), join(packDir, "walks/astrid"), { recursive: true });
   const run = (...args: string[]) =>
     spawnSync(process.execPath, ["--disable-warning=ExperimentalWarning", join(root, "src/cli.ts"), ...args], {
       env: { ...process.env, WAIFU_HOME: home, HC_TERMINAL_ID: "" },
       encoding: "utf8",
     });
+  assert.notEqual(run("persona", "star").status, 0, "not a waifu before the build");
+  assert.match(run("pack", "list").stdout, /new or changed since the last build: astrid/);
+  assert.equal(run("pack", "build", "mine").status, 0);
   const persona = run("persona", "star");
   assert.equal(persona.status, 0, persona.stderr);
   assert.match(persona.stdout, /Astrid/);
   const list = run("pack", "list");
   assert.match(list.stdout, /mine: Pack mine — 1 waifu/);
-  assert.match(list.stdout, /not built yet: astrid/);
+  assert.doesNotMatch(list.stdout, /since the last build/);
+  // A broken pack.json leaves the built waifus as they were, for the CLI and the app alike.
+  writeFileSync(join(packDir, "pack.json"), "null");
+  assert.match(run("persona", "star").stdout, /Astrid/);
+  assert.match(run("pack", "list").stdout, /skipped: mine: pack.json has no "characters" list/);
 });

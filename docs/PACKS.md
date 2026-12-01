@@ -8,7 +8,7 @@ waifus, and you can have several packs.
 waifu pack new my-waifus        # ~/.config/waifu/packs/my-waifus/ with an example pack.json
 # edit pack.json, add the art (below)
 waifu pack build my-waifus      # check everything and build the art the app draws
-waifu pack list                 # what is there, what is not built, what was skipped and why
+waifu pack list                 # what is there, what changed since the last build, what was skipped and why
 ```
 
 Restart the app after a build. A new waifu can then be launched by name
@@ -29,8 +29,12 @@ the islands like everyone else.
   portraits/<id>/blink.png      eyes closed now and then when idle     optional
   walks/<id>/sheet.png          a 4×4 walking sheet
   walks/<id>/manifest.json      what the sheet holds
-  build/                        written by `waifu pack build`; the app reads only this
+  build/                        written by `waifu pack build`: what the CLI and the app read
 ```
+
+A change to `pack.json` or the art counts once the pack is built: until then the CLI and the app both
+keep the last build, so a typo while editing never takes a waifu away mid-session. `waifu pack list`
+says what changed since the last build.
 
 The folder's name is the pack's id: lower-case letters, digits and dashes.
 

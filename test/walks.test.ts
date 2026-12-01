@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROSTER } from "../src/roster/characters.ts";
+import { BASE_ROSTER as ROSTER } from "../src/roster/characters.ts";
 import { decodePng } from "../src/png.ts";
 import { walkCanvasSize } from "../src/walks.ts";
 const root = join(import.meta.dirname, "..");
