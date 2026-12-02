@@ -14,7 +14,7 @@ import { claude, hookSettings, lastAssistantText, harnessPrompt, queuedPrompts, 
 import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
-import { codex, findRollout, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
+import { asyncQuestion, codex, findRollout, questionReply, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
 import { randomAdapter } from "../src/adapters/index.ts";
 import { broadcast, dismiss, addProjectWorktree, addToWorktree, pickCharacter, spawn, release } from "../src/commands.ts";
 import { castOf, chooseCharacter } from "../src/cast.ts";
@@ -668,6 +668,57 @@ test("codex rollout: only this turn's public content and original user text", ()
     ],
     queued: [],
   });
+});
+
+test("codex: a question asked without stopping the turn shows in the chat, and its answer as the user wrote it", () => {
+  const user = (text: string) => ({
+    type: "response_item",
+    payload: {
+      type: "message",
+      role: "user",
+      content: [{ type: "input_text", text }],
+      internal_chat_message_metadata_passthrough: { content_item_kinds: ["user.text"] },
+    },
+  });
+  const reply = (answers: { answer: string; question: string }[]) =>
+    `<send_user_message_question_reply>\n${JSON.stringify(answers.map((a, i) => ({ ...a, questionItemId: `q${i}` })))}\n</send_user_message_question_reply>`;
+  const rollout = [
+    { type: "event_msg", payload: { type: "task_started", turn_id: "T" } },
+    user("build the portal side"),
+    {
+      type: "response_item",
+      payload: {
+        type: "function_call",
+        name: "request_user_input_async",
+        call_id: "call_1",
+        arguments: JSON.stringify({
+          questions: [{ title: "Who may create a Beratung?", options: ["An integration role", "Each advisor"] }],
+        }),
+      },
+    },
+    { type: "response_item", payload: { type: "function_call", name: "exec_command", call_id: "call_2", arguments: "{}" } },
+    user(reply([{ answer: "the MCP role", question: "Who may create a Beratung?" }])),
+    user(
+      reply([
+        { answer: "yes", question: "Ship it?" },
+        { answer: "Friday", question: "When?" },
+      ]),
+    ),
+  ]
+    .map((x) => JSON.stringify(x))
+    .join("\n");
+  const c = turnContent(rollout, "T", 5);
+  assert.deepEqual(c.messages, [{ id: "call_1", text: "Who may create a Beratung?\n- An integration role\n- Each advisor" }]);
+  assert.deepEqual(
+    c.queued.map((q) => q.text),
+    ["the MCP role", "Ship it?: yes\nWhen?: Friday"],
+  );
+  // Text that only looks like a reply stays as it is.
+  assert.equal(
+    questionReply("<send_user_message_question_reply>not json</send_user_message_question_reply>"),
+    "<send_user_message_question_reply>not json</send_user_message_question_reply>",
+  );
+  assert.equal(asyncQuestion("{broken"), "");
 });
 
 test("tap: a turn becomes you + A + B + C with frozen faces; the last gets done at turn end", () => {

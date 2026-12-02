@@ -138,7 +138,8 @@ impl ChatView {
         let Some(ch) = self.character(&cid).cloned() else {
             return root.child(div().text_color(hex(colors::DIM)).child(format!("Unknown waifu {cid}.")));
         };
-        let status = self.status_word(cx).or_else(|| self.file_status.map(|f| face_word(f).to_string()));
+        // The queue's own word for the waifu's state: work that only goes on in the background is rest here too.
+        let status = self.rest_word(cx).or_else(|| self.file_status.map(|f| face_word(f).to_string()));
         let last_is_prompt = self.items.last().is_some_and(|i| i.kind == ItemKind::You) || !self.pending.is_empty();
         let new_reply = {
             let items = &self.items;
@@ -147,7 +148,14 @@ impl ChatView {
         let mut waiting = self.waiting.take();
         let indicator = reply_indicator(
             &mut waiting,
-            ReplyInputs { status: status.as_deref(), alive, asking: self.asking(), last_is_prompt, now_ms: now_ms() },
+            ReplyInputs {
+                status: status.as_deref(),
+                alive,
+                asking: self.asking(),
+                last_is_prompt,
+                now_ms: now_ms(),
+                last_ms: self.items.last().map(|i| i.ts),
+            },
             new_reply,
         );
         self.waiting = waiting;

@@ -48,6 +48,10 @@ struct Pending {
     known: HashSet<String>,
 }
 
+/// How soon after a send a prompt in other words must be recorded to stand for it: a harness records what it is
+/// given at once.
+const REWORDED_WITHIN_MS: u64 = 10_000;
+
 /// Each transcript prompt acknowledges at most one send. After an interrupt Claude can leave
 /// the previous prompt in its input, so the next paste is recorded with that exact prefix.
 fn acknowledge_prompts(pending: &mut Vec<Pending>, items: &[Item]) {
@@ -55,7 +59,7 @@ fn acknowledge_prompts(pending: &mut Vec<Pending>, items: &[Item]) {
         return;
     }
     let mut previous: Option<&Item> = None;
-    for item in items.iter().filter(|item| item.kind == ItemKind::You) {
+    for (at, item) in items.iter().enumerate().filter(|(_, item)| item.kind == ItemKind::You) {
         if item.sender.is_none() {
             let restored = previous
                 .filter(|prev| item.agent == "claude" && prev.spawn == item.spawn && prev.sender.is_none())
@@ -72,7 +76,18 @@ fn acknowledge_prompts(pending: &mut Vec<Pending>, items: &[Item]) {
                 .iter()
                 .position(|p| eligible(p) && p.text == item.text)
                 .or_else(|| pending.iter().position(|p| eligible(p) && Some(p.text.as_str()) == restored))
-                .or_else(|| pending.iter().position(|p| eligible(p) && holds(p)));
+                .or_else(|| pending.iter().position(|p| eligible(p) && holds(p)))
+                // Last, a prompt in other words than were sent (a harness that wraps an answer to its question,
+                // keys typed into its input as well), recorded as the send went out and answered since: it stands
+                // for the oldest send waiting whose own words do not come later. Without this a bubble whose words
+                // never come back stays for good. Something typed in the terminal a while later does not stand in.
+                .or_else(|| {
+                    let later = &items[at + 1..];
+                    let answered = later.iter().any(|i| i.kind == ItemKind::Say);
+                    let comes_later = |p: &Pending| later.iter().any(|i| i.kind == ItemKind::You && i.sender.is_none() && i.text == p.text);
+                    let at_send = |p: &Pending| item.ts <= p.ts.saturating_add(REWORDED_WITHIN_MS);
+                    answered.then(|| pending.iter().position(|p| eligible(p) && at_send(p) && !comes_later(p))).flatten()
+                });
             if let Some(i) = index {
                 pending.remove(i);
                 if pending.is_empty() {
@@ -572,6 +587,14 @@ impl ChatView {
             self.copied_code = None;
             dirty = true;
         }
+        if self.watched {
+            // Rows and text that change with time alone, also when nothing moves: "Still working…" once the
+            // waifu has been quiet a while, and the queue's "working for 4 min".
+            let working = self.rest_word(cx).as_deref() == Some("working");
+            let quiet = self.items.last().is_some_and(|i| now_ms().saturating_sub(i.ts) >= companion_chat::portrait::STILL_WORKING_MS);
+            dirty |= working && quiet && !self.indicator_shown && self.tick_n.is_multiple_of(6);
+            dirty |= working && !self.queue.is_empty() && self.tick_n.is_multiple_of(250);
+        }
         if dirty {
             cx.notify();
         }
@@ -961,6 +984,49 @@ mod tests {
         items[1] = prompt("corrected", "push onemove on");
         acknowledge_prompts(&mut pending, &items);
         assert!(pending.is_empty());
+    }
+
+    /// A prompt recorded in other words than were sent (Codex wraps an answer to its question, keys typed in its
+    /// terminal join the paste) stands for the send once the waifu has answered it; before that it may be someone else's.
+    #[test]
+    fn a_send_recorded_in_other_words_is_acknowledged_once_answered() {
+        let item = |kind: &str, id: &str, text: &str, ts: u64| -> Item {
+            serde_json::from_value(serde_json::json!({ "v": 2, "kind": kind, "id": id, "text": text, "agent": "codex", "ts": ts })).unwrap()
+        };
+        let pending =
+            || vec![Pending { text: "I am talking mcp role".into(), attachments: vec![], ts: 5000, known: HashSet::from(["old".into()]) }];
+        let prompt = item("you", "reply", "I am tI am talking mcp role", 5100);
+        let mut waiting = pending();
+        acknowledge_prompts(&mut waiting, &[item("you", "old", "build it", 1000), prompt.clone()]);
+        assert_eq!(waiting.len(), 1, "not answered yet");
+        acknowledge_prompts(&mut waiting, &[prompt.clone(), item("say", "s", "Understood.", 5200)]);
+        assert!(waiting.is_empty());
+        // A prompt older than the send, or one that was there when it was sent, is not its record.
+        let mut waiting = pending();
+        acknowledge_prompts(&mut waiting, &[item("you", "old", "build it", 1000), item("say", "s", "On it.", 1100)]);
+        assert_eq!(waiting.len(), 1);
+        let mut waiting = pending();
+        acknowledge_prompts(&mut waiting, &[item("you", "early", "other", 2000), item("say", "s", "Yes.", 6000)]);
+        assert_eq!(waiting.len(), 1);
+        // Typed in the terminal a while after the send, which still sits in the harness's input: not its record.
+        let mut waiting = pending();
+        acknowledge_prompts(&mut waiting, &[item("you", "typed", "z", 5000 + REWORDED_WITHIN_MS + 1), item("say", "s", "Yes.", 30_000)]);
+        assert_eq!(waiting.len(), 1);
+        // A send whose own words come later is left for them; the other one waiting is not taken by them either.
+        let two = || {
+            vec![
+                Pending { text: "a".into(), attachments: vec![], ts: 5000, known: HashSet::new() },
+                Pending { text: "b".into(), attachments: vec![], ts: 5001, known: HashSet::new() },
+            ]
+        };
+        let mut waiting = two();
+        let log =
+            [item("you", "z", "z", 5100), item("say", "s1", "Hm.", 5200), item("you", "a", "a", 5300), item("say", "s2", "Ok.", 5400)];
+        acknowledge_prompts(&mut waiting, &log);
+        assert_eq!(waiting.iter().map(|p| p.text.as_str()).collect::<Vec<_>>(), Vec::<&str>::new(), "z stands for b, a is a");
+        let mut waiting = two();
+        acknowledge_prompts(&mut waiting, &log[2..]);
+        assert_eq!(waiting.iter().map(|p| p.text.as_str()).collect::<Vec<_>>(), vec!["b"], "b never arrived");
     }
 
     /// Claude Code can submit a message together with text still in its input: the stored prompt ends

@@ -29,6 +29,17 @@ pub fn turn_label(ts_ms: u64, now_ms: u64, utc_offset_min: i64) -> String {
     format!("{} {d}, {time}", MONTHS[m as usize - 1])
 }
 
+/// How long something has gone on, for a line of text: "under a minute", "4 min", "1 h 5 min".
+pub fn span(ms: u64) -> String {
+    let mins = ms / 60_000;
+    match mins {
+        0 => "under a minute".into(),
+        m if m < 60 => format!("{m} min"),
+        m if m % 60 == 0 => format!("{} h", m / 60),
+        m => format!("{} h {} min", m / 60, m % 60),
+    }
+}
+
 /// This machine's current offset from UTC in minutes (macOS/Linux `localtime_r`).
 pub fn local_utc_offset_min() -> i64 {
     #[repr(C)]
@@ -92,6 +103,15 @@ pub fn full_local_label(ts_ms: u64) -> String {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn spans_read_in_minutes_and_hours() {
+        assert_eq!(span(59_999), "under a minute");
+        assert_eq!(span(4 * 60_000 + 30_000), "4 min");
+        assert_eq!(span(60 * 60_000), "1 h");
+        assert_eq!(span(65 * 60_000), "1 h 5 min");
+    }
+
     use super::*;
 
     #[test]

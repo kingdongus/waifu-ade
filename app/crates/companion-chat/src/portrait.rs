@@ -118,7 +118,13 @@ pub struct ReplyInputs<'a> {
     pub last_is_prompt: bool,
     /// The time now, on the clock `Waiting::sent_ms` is on.
     pub now_ms: u64,
+    /// When the newest item was written, on the same clock.
+    pub last_ms: Option<u64>,
 }
+
+/// How long a session must keep working after its last message before the chat says it is still at it:
+/// long enough that the end of an ordinary turn, which reports rest a moment after its reply, shows no row.
+pub const STILL_WORKING_MS: u64 = 5_000;
 
 /// How long a session may stay at rest after a prompt was sent before the chat says that the prompt does
 /// not seem to have arrived (a dialog in the terminal can take the keys meant for the prompt).
@@ -130,7 +136,13 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
     if waiting.as_ref().is_some_and(&new_reply_since) {
         *waiting = None;
     }
-    if waiting.is_none() && (!i.last_is_prompt || !matches!(i.status, Some("working" | "blocked"))) {
+    if waiting.is_none() && !i.last_is_prompt {
+        // A message in the middle of a turn ("I'll keep watching CI") reads like its end: while the session
+        // works on after it, the row says so.
+        let quiet = i.last_ms.is_some_and(|t| i.now_ms.saturating_sub(t) >= STILL_WORKING_MS);
+        return (i.alive && i.status == Some("working") && quiet).then_some(Indicator { state: Face::Working, text: "Still working…" });
+    }
+    if waiting.is_none() && !matches!(i.status, Some("working" | "blocked")) {
         return None;
     }
     if !i.alive {
@@ -206,7 +218,8 @@ mod tests {
         new_reply: bool,
         now_ms: u64,
     ) -> Option<&'static str> {
-        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms }, |_| new_reply).map(|i| i.text)
+        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms, last_ms: Some(0) }, |_| new_reply)
+            .map(|i| i.text)
     }
 
     #[test]
@@ -238,5 +251,21 @@ mod tests {
         assert_eq!(ri(&mut None, Some("working"), true, false, false), None);
         assert_eq!(ri(&mut None, Some("working"), false, true, false), Some("Session ended before a reply arrived."));
         assert_eq!(ri(&mut None, Some("idle"), true, true, false), None);
+    }
+
+    #[test]
+    fn a_turn_that_goes_on_after_a_message_says_so() {
+        let still = Some("Still working…");
+        // Right after the message the turn may be about to end: no row yet.
+        assert_eq!(ri_at(&mut None, Some("working"), true, false, false, STILL_WORKING_MS - 1), None);
+        assert_eq!(ri_at(&mut None, Some("working"), true, false, false, STILL_WORKING_MS), still);
+        // At rest, waiting for the user, or gone: nothing to say here.
+        assert_eq!(ri_at(&mut None, Some("done"), true, false, false, STILL_WORKING_MS), None);
+        assert_eq!(ri_at(&mut None, Some("blocked"), true, false, false, STILL_WORKING_MS), None);
+        assert_eq!(ri_at(&mut None, Some("working"), false, false, false, STILL_WORKING_MS), None);
+        // An empty chat has no message to go on after.
+        let empty =
+            ReplyInputs { status: Some("working"), alive: true, asking: false, last_is_prompt: false, now_ms: 9_000, last_ms: None };
+        assert_eq!(reply_indicator(&mut None, empty, |_| false), None);
     }
 }

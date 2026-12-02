@@ -176,6 +176,47 @@ export function findRollout(threadId: string, home = codexHome()): string | null
   return null;
 }
 
+/** The questions of a `request_user_input_async` call, as a message: each question with its choices under it. */
+export function asyncQuestion(args: unknown): string {
+  let parsed: any;
+  try {
+    parsed = typeof args === "string" ? JSON.parse(args) : args;
+  } catch {
+    return "";
+  }
+  const questions: any[] = Array.isArray(parsed?.questions) ? parsed.questions : [];
+  return questions
+    .map((q) => {
+      const title = String(q?.title ?? q?.question ?? "").trim();
+      const options = (Array.isArray(q?.options) ? q.options : []).map((o: any) => String(o?.label ?? o).trim()).filter(Boolean);
+      return [title, ...options.map((o: string) => `- ${o}`)].filter(Boolean).join("\n");
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+/**
+ * The answer as the user wrote it, when a message answered a `request_user_input_async` question: Codex wraps it
+ * as `<send_user_message_question_reply>[{answer, question}]</…>`. Several answers are given one per line, each
+ * after its question. Any other text is returned as it is.
+ */
+export function questionReply(text: string): string {
+  const m = /^\s*<send_user_message_question_reply>\s*([\s\S]*?)\s*<\/send_user_message_question_reply>\s*$/.exec(text);
+  if (!m) return text;
+  let replies: unknown;
+  try {
+    replies = JSON.parse(m[1]);
+  } catch {
+    return text;
+  }
+  const answers = (Array.isArray(replies) ? replies : [])
+    .map((r: any) => ({ answer: String(r?.answer ?? "").trim(), question: String(r?.question ?? "").trim() }))
+    .filter((r) => r.answer);
+  if (!answers.length) return text;
+  if (answers.length === 1) return answers[0].answer;
+  return answers.map((r) => (r.question ? `${r.question}: ${r.answer}` : r.answer)).join("\n");
+}
+
 /** What one turn of a Codex session file says, in public. Times are the file's own, when it has them. */
 export interface TurnContent {
   messages: { id: string; text: string; ts?: number }[];
@@ -209,9 +250,22 @@ export function turnContent(rollout: string, turnId: string, now = Date.now()): 
     const p = e?.payload;
     if (e?.type === "event_msg" && p?.type === "task_started") activeTurn = p.turn_id ?? "";
     if (e?.type === "turn_context") activeTurn = p?.turn_id ?? "";
-    if (e?.type !== "response_item" || p?.type !== "message") continue;
-    const meta = p.internal_chat_message_metadata_passthrough;
-    if ((meta?.turn_id ?? p.turn_id ?? activeTurn) !== turnId) continue;
+    if (e?.type !== "response_item") continue;
+    const meta = p?.internal_chat_message_metadata_passthrough;
+    if ((meta?.turn_id ?? p?.turn_id ?? activeTurn) !== turnId) continue;
+    if (p?.type === "function_call" && p.name === "request_user_input_async") {
+      // A question asked without stopping the turn: it shows in the terminal only, and the next message the
+      // user sends is its answer. The chat shows it as one of the waifu's messages, so that the answer has its question.
+      const text = asyncQuestion(p.arguments);
+      const id = String(p.call_id ?? p.id ?? `${turnId}-q${messages.length}`);
+      const ts = time(e);
+      if (text && !seen.has(id)) {
+        seen.add(id);
+        messages.push({ id, text, ...(ts !== undefined ? { ts } : {}) });
+      }
+      continue;
+    }
+    if (p?.type !== "message") continue;
     if (p.role === "assistant") {
       if (p.phase && !["commentary", "final", "final_answer"].includes(p.phase)) continue;
       const text = (Array.isArray(p.content) ? p.content : [])
@@ -229,7 +283,7 @@ export function turnContent(rollout: string, turnId: string, now = Date.now()): 
         .filter((c: any, i: number) => meta.content_item_kinds[i] === "user.text" && typeof c.text === "string")
         .map((c: any) => c.text)
         .join("\n");
-      if (text.trim()) prompts.push({ text, ts: time(e) });
+      if (text.trim()) prompts.push({ text: questionReply(text), ts: time(e) });
     }
   }
   // A queued message without a time of its own is dated with the turn's prompt (never 0: the log drops what predates the spawn).

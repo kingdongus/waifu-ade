@@ -31,7 +31,7 @@ impl ChatView {
     }
 
     /// Claude's terminal can keep reporting work after its foreground Stop hook fires.
-    fn rest_word(&self, cx: &App) -> Option<String> {
+    pub(super) fn rest_word(&self, cx: &App) -> Option<String> {
         if let Some(terminal) = self.core.read(cx).terminal(&self.terminal)
             && background_work(terminal)
             && let Some(face @ (companion_state::Face::Done | companion_state::Face::Idle)) = self.file_status
@@ -52,6 +52,16 @@ impl ChatView {
             self.sending || self.interrupting,
             self.last_sent.map(|(at, started)| (started, now.saturating_sub(at))),
         )
+    }
+
+    /// When the turn under way began, while there is one: at the newest prompt in the chat (the user's, a
+    /// waifu's, a quest's), else at the last message sent from here.
+    pub(super) fn turn_began(&self, cx: &App) -> Option<u64> {
+        if self.rest_word(cx).as_deref() != Some("working") {
+            return None;
+        }
+        let prompt = self.items.iter().rev().find(|i| i.kind == ItemKind::You).map(|i| i.ts);
+        prompt.max(self.last_sent.map(|(at, _)| at)).or(Some(now_ms()))
     }
 
     /// Puts the draft in the queue: it is sent when she is at rest again, after what is queued before it.
@@ -100,7 +110,7 @@ impl ChatView {
         if !self.term_info(cx).3 {
             self.error = Some("This session has ended.".into());
         } else if self.asking() || self.status_word(cx).as_deref() == Some("blocked") {
-            self.error = Some("She is waiting for your answer: answer her first, then send this.".into());
+            self.error = Some("There is a question waiting for your answer: answer it first, then send this.".into());
         } else if self.core.read(cx).client.is_none() {
             self.error = Some(companion_hub::copy::NOT_CONNECTED.into());
         } else {
@@ -560,7 +570,11 @@ impl ChatView {
         let head = if self.queue_paused {
             format!("{} queued · paused", self.queue.len())
         } else if self.status_word(cx).as_deref() == Some("error") {
-            format!("{} queued · held: her last turn failed. Send a message to go on.", self.queue.len())
+            format!("{} queued · held: the last turn failed. Send a message to go on.", self.queue.len())
+        } else if let Some(since) = self.turn_began(cx) {
+            // A long turn (watching CI, say) holds the queue as long as it lasts: the heading says why it waits.
+            let span = companion_chat::time::span(now_ms().saturating_sub(since));
+            format!("{} queued · {} has been working for {span} · sent when the turn ends", self.queue.len(), ch.name)
         } else {
             format!("{} queued · sent when {} is at rest", self.queue.len(), ch.name)
         };
@@ -603,7 +617,7 @@ impl ChatView {
                     .child(
                         crate::controls::hint(
                             presentation::control(format!("queue-send-{i}"), "Send now"),
-                            "Send it without waiting for her to be at rest",
+                            "Send it without waiting for the turn to end",
                         )
                         .relative()
                         .children(crate::probe::mark(&format!("queue-send-{i}")))
