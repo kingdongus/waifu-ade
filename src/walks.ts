@@ -166,7 +166,7 @@ export function registerWalks(image: Image, meta: WalkAtlas): WalkRegistration {
       return median(bottoms);
     });
     // One ground line per facing. Preserve within-cycle vertical motion (and
-    // leave genuinely regular sheets such as Blobfish and Bee Pepe alone).
+    // leave genuinely regular sheets such as Blobfish alone).
     const ground = baselines[meta.directionRows.down];
     rows.forEach((row, r) => {
       row.dy = Math.round(ground - baselines[r]);

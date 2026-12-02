@@ -15,7 +15,7 @@ Never assume all sheets share a frame resolution. The included examples range fr
 
 Map the source frame's anchor onto the stage contact point: destinationTopLeft = contactPoint − sourceAnchor * displaySize/frameSize. Scale the entire square frame uniformly. Preserve transparent padding across frames; independent trimming causes jitter. Use nearest-neighbor sampling. Do not redraw or regenerate walking sprites merely to match the concept illustration.
 
-Atlantic Ocean anchor(32,63) in64px and Azathoth anchor(64,124) in128px come from their source manifests. Bee Pepe 32px and AWS OwO 16px use center-bottom anchors(16,31)/(8,15) as preview conventions because their copied packages lack equivalent anchor manifests; check these against the native renderer. The sample draws 224px square frames in its 640px detail canvas, around126px on a 360px displayed stage. stage_profile.json contains recommended starting sizes, not a claim all species should have the same physical size.
+Atlantic Ocean anchor(32,63) in64px and Azathoth anchor(64,124) in128px come from their source manifests. A 32px and a 16px sample use center-bottom anchors (16,31)/(8,15) as preview conventions because their copied packages lack equivalent anchor manifests; check these against the native renderer. The sample draws 224px square frames in its 640px detail canvas, around126px on a 360px displayed stage. stage_profile.json contains recommended starting sizes, not a claim all species should have the same physical size.
 
 Idle fallback is the first walking frame; no separate idle animation is supplied by this handover. The actual source sprites can differ from the generated concept's miniature depictions. The functional preview intentionally uses the existing art.
 

@@ -342,7 +342,7 @@ project editors are still fields of `Main`.
 
 ## 6. Mod parity: decided, the Rust client stands alone
 
-**Decision (2026-11-14, Sascha).** The Rust app and the Herdr mod do not have to be bit-identical.
+**Decision (2026-11-14, the owner).** The Rust app and the Herdr mod do not have to be bit-identical.
 That requirement existed only to get the mod ported to Rust. The port is done, so from here on
 deviations are acceptable, and work on the app may proceed as if only the Rust client existed.
 
@@ -444,7 +444,7 @@ reward, is compiled into every build.
   marked the world as changed but did not ask for a new packing, and the packing is the only
   place that rebuilds `satellites.obstacles` (project to biome), so clearings and routes kept
   avoiding the old biome's obstacles until a companion joined or left or the window was resized.
-  Fixed (2026-11-14, on Sascha's word): a biome change asks for a new packing. Two review passes
+  Fixed (2026-11-14, on the owner's word): a biome change asks for a new packing. Two review passes
   read the code this way and the smoke cases that pick a biome pass; the stale map itself was not
   reproduced in a running app before the fix. Side effects of the fix, all the ordinary effects of
   a packing: a camera that follows the window is refitted, the islands' satellites settle again,

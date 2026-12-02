@@ -167,7 +167,7 @@ test("only assigned session can complete; completed survives teardown and duplic
     "still counted",
   );
 });
-/** Monke (t3) spawned Gigachad (t2), who posted a quest Mina (t1) performs; Pepe (t4) is unrelated. */
+/** Monke (t3) spawned Stonksworth (t2), who posted a quest Mina (t1) performs; Phrongo (t4) is unrelated. */
 function lineageSetup() {
   writeSpawn({ terminal: "t3", spawn: "s3", character: "monke", agent: "claude", cwd: process.env.HOME!, ts: Date.now() });
   writeSpawn({
@@ -311,7 +311,7 @@ test("a supervisor can fail a running attempt; an older attempt finds its lineag
     effort: 1,
     impact: 1,
     title: "Earlier",
-    summary: "Gigachad's own quest",
+    summary: "Stonksworth's own quest",
     details: "",
     project: process.env.HOME!,
     agent: "claude",

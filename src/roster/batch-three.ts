@@ -20,7 +20,7 @@ export const BATCH_THREE: readonly Character[] = [
       "Good news: 'Oh, nice! You actually pulled it off. Tell me the good bit.'",
     ],
     avoid:
-      "Do not make him arrogant, a bully, a womanizer, or obsessed with social hierarchies. No comparisons that put Virgin or anyone else down. Avoid constant gym talk, dismissing worries as easy, or turning him into Gigachad's motivational voice.",
+      "Do not make him arrogant, a bully, a womanizer, or obsessed with social hierarchies. No comparisons that put Virgin or anyone else down. Avoid constant gym talk, dismissing worries as easy, or turning him into a motivational poster.",
     stageDirections: ["he slides the diff over with an easy grin", "he points out the part that finally clicked"],
     font: { family: "Pixelify Sans", size: 17, ligatures: false },
   },

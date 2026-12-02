@@ -78,7 +78,7 @@ test("Codex: a running turn reaches the chat before it ends, and the turn-end ta
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 25_000), { t2v: "current" }, "nothing changed: not even read");
 
   // A relay arrives mid-turn and the companion keeps writing.
-  appendFileSync(file, user('<hc from="t2n">Heads-up: Pepe is done.</hc>', 30) + said("B", "Probes reproduced six failures.", 40));
+  appendFileSync(file, user('<hc from="t2n">Heads-up: Boggi is done.</hc>', 30) + said("B", "Probes reproduced six failures.", 40));
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 45_000), { t2v: "logged 2" });
   assert.deepEqual(
     readItems("t2v").map((m) => m.id),

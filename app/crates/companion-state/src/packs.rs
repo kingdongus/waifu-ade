@@ -48,7 +48,7 @@ mod tests {
         let builds = pack_builds(&home);
         assert_eq!(builds, vec![home.join("packs/mine/build")]);
         assert!(pack_builds(&home.join("nowhere")).is_empty());
-        assert!(valid_id("pepe-2") && !valid_id("-x") && !valid_id("A") && !valid_id("../x") && !valid_id(""));
+        assert!(valid_id("astrid-2") && !valid_id("-x") && !valid_id("A") && !valid_id("../x") && !valid_id(""));
         let _ = std::fs::remove_dir_all(&home);
     }
 }

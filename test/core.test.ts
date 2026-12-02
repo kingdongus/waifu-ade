@@ -1472,7 +1472,7 @@ test("codex questions: an unanswered request_user_input call is pending until ev
     [1],
     "the first question answered in the terminal leaves the second",
   );
-  assert.equal(pendingQuestions([call, accepted, codexReply("call_1", 0, "Blue"), codexReply("call_1", 1, "Sascha")].join("\n")), null);
+  assert.equal(pendingQuestions([call, accepted, codexReply("call_1", 0, "Blue"), codexReply("call_1", 1, "Robin")].join("\n")), null);
   const blocking = codexQuestionCall(
     "call_2",
     [{ title: "Tea or coffee?", options: [{ label: "Tea" }, { label: "Coffee" }] }],
@@ -1617,7 +1617,7 @@ test("codex questions: the observer pass asks in the chat, holds Needs you, and 
       answer: {
         answers: {
           "Pick a color": "blue",
-          "Your name?": "Sascha Dash",
+          "Your name?": "Robin Dash",
           "Mood?": "so-so",
           "Which?": "Option 10",
           "Which? (2)": "none of them",
@@ -1632,7 +1632,7 @@ test("codex questions: the observer pass asks in the chat, holds Needs you, and 
     [
       ["hc", "keys", "--json", "t9", "shift+left"],
       ["hc", "keys", "--json", "t9", "2", "enter"],
-      ["hc", "send", "--json", "--force", "t9", "Sascha Dash"],
+      ["hc", "send", "--json", "--force", "t9", "Robin Dash"],
       ["hc", "keys", "--json", "t9", "2"],
       ["hc", "send", "--json", "--force", "t9", "so-so"],
       ["hc", "keys", "--json", "t9", ...down(9), "enter"],

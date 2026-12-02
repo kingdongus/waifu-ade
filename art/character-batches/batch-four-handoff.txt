@@ -117,8 +117,6 @@ Seven-expression portrait pack — 256×256 PNG
 Talking and blinking are derived by compositing generated local edits onto the approved idle at final resolution. QA verifies zero changed RGBA pixels outside the supplied edit regions. The GIF uses a shared palette so surrounding pixels do not flicker. PNGs are the full-color production assets; GIF is a palette-limited preview.
 
 Atlantic: speech is a turquoise ocean ripple, blinking is a brief calm/dim ripple in the same small area. Its geography stays fixed.
-Mysterious Art Pepe: speech moves the lower-right mouth only; blinking closes both eyes.
-Mermaid Pepe wears a craft apron only in the working pose.
 
 No walking sprites are included in this portrait delivery.
 
@@ -137,11 +135,10 @@ The engine moves this anchor through world space; never center or trim individua
 
 Per character: both sheets, individual frames, direction strips, manifest, per-direction GIF previews, combined direction preview, sheet preview and QA report.
 
-Art Pepe glides with flowing cloth; Mermaid Pepe swims with tail strokes;
 Atlantic glides as a living atlas with wave curls; Welder walks in boots.
 Each direction has four distinct frames. Upper character cores are pixel-identical within each loop, eliminating horizontal and vertical core drift. The welder's boot baseline remains y=60 in 64px frames. Lower appendages intentionally move. PNG alpha is binary and all frames have transparent margins.
 
-Combined preview: rows Art Pepe / Mermaid Pepe / Atlantic / Welder;
+Combined preview: one row per character, Atlantic and Welder among them;
 columns down / left / right / up. Preview is enlarged 2×.
 Original portraits are unchanged. Generated sprite artwork was normalized, aligned and composited for final export. Generation prompts are saved alongside this delivery.
 
@@ -187,17 +184,6 @@ Missing: 04_happy, 05_devastated
 
 
 
---- mcsquirtle_complete/README.txt ---
-McSquirtle complete set
-
-Seven 256x256 PNG portraits, named after poses. Working: serving fries from his open box.
-06_idle_talking and 07_idle_blink use the approved idle image, with zero pixel changes outside localized facial masks.
-
-Movement: mcsquirtle_walk_4x4_16.png is a transparent 64x64 sheet with sixteen 16x16 cells. Rows down/front, left, right, up/back; columns four hopping phases. No limbs. Suggested playback 180ms per frame; use nearest-neighbour scaling.
-
-Portrait and movement GIF previews included. Built-in image generation used; prompts saved in generation_prompts.json. High-resolution sources retained in workspace and excluded from ZIP.
-
-
 --- meme_six_complete/README.txt ---
 Six complete character sets
 
@@ -205,29 +191,14 @@ Each character: seven 256x256 PNG portraits, transparent 4x4 walking spritesheet
 Portraits: 01 idle closed, 02 working, 03 worried waiting, 04 happy, 05 devastated, 06 idle talking, 07 idle blink.
 Speech and blink are localized composites of the approved idle: zero changed pixels outside their facial masks.
 
-AWS OwO: 16x16 cells, 64x64 sheet, bouncing wobble.
-Other five: 32x32 cells, 128x128 sheets. Turret Frog remains suspended and sways with gun and red ribbon included.
+32x32 cells, 128x128 sheets. Turret Frog remains suspended and sways with gun and red ribbon included.
 Rows: down/front, left, right, up/back. Columns: four movement phases.
 Playback suggestion: 180ms per movement frame. Use nearest-neighbour sprite scaling.
 
-Working: Worm Fushiguro sword practice; Green M phone call; Turret Frog firing; Kadane studying; friendly brown pig eating apples; AWS OwO cloud upload.
+Working: Turret Frog firing; Kadane studying; friendly brown pig eating apples.
 
 Artwork generated with built-in image generation. Exact prompts in generation_prompts.json.
 High-resolution generation sources are retained alongside the export in each character sources folder; excluded from ZIP to keep game-asset download compact.
-
-
---- peter_quartet_complete/README.txt ---
-Peter quartet complete sets
-
-Four characters, each with seven 256x256 PNG portraits and a transparent 128x128 walking spritesheet.
-Sprite cells: 32x32 pixels. Four rows: down/front, left, right, up/back. Four columns: alternating movement phases. Suggested playback: 180ms per frame. Use nearest-neighbour sprite scaling.
-
-Portraits: 01 idle closed, 02 working, 03 worried waiting, 04 happy, 05 devastated, 06 idle talking, 07 idle blink.
-Speech and blink derived from identical idle image, with zero changed pixels outside localized facial masks.
-
-Working poses: Suguru Peter summoning a demon; Gojo Petero firing an energy blast with glasses off; Peterkuna firing an arrow toward viewer from a bow of fire; Peter Fushiguro swinging sword at extreme speed.
-
-Individual and combined animation previews included. Built-in image generation used; prompts in generation_prompts.json. High-resolution sources retained in workspace sources folders, excluded from ZIP.
 
 
 --- prince_of_sayans/README.txt ---

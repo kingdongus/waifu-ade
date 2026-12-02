@@ -3,7 +3,7 @@
   "actors": [
     {
       "id": "actor-example-bee",
-      "displayName": "Bee Pepe",
+      "displayName": "Example Bee",
       "portraitRef": "existing-actor-portrait",
       "memoryCount": 1
     }

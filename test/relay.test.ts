@@ -15,7 +15,7 @@ const source = "uds:/tmp/cc-socks/90556.sock";
 const raw = `<cross-session-message from="${source}" from-name="herdr-companions-69" from-mode="prompting">\nHello everyone.\nSecond line.\n</cross-session-message>`;
 
 test("hc envelopes accept base-36 and remote terminal IDs, preserving content and sender", () => {
-  const body = "Message from Biscuit.\n\nTequila J, you're cool. No reply needed!";
+  const body = "Message from Boggi.\n\nMarina, you're cool. No reply needed!";
   for (const terminal of ["t10", "t1h", "tzz", "studio-mac/t1h"]) {
     const wrapped = `<hc from="${terminal}">${body}</hc>`;
     assert.deepEqual(relayMessage(wrapped), { text: body, terminal });
@@ -33,8 +33,8 @@ test("Claude and Codex snapshot the companion behind an alphanumeric sender ID",
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-hc-relay-"));
   writeSpawn({ terminal: "t1h", character: "sir-wilt", agent: "claude", spawn: "sir-wilt-session", cwd: "/", ts: 100 });
   for (const agent of ["claude", "codex"]) {
-    const content = promptContent('<hc from="t1h">Hello, Tequila J.\n\nNo reply needed!</hc>', agent);
-    assert.equal(content.raw, "Hello, Tequila J.\n\nNo reply needed!");
+    const content = promptContent('<hc from="t1h">Hello, Marina.\n\nNo reply needed!</hc>', agent);
+    assert.equal(content.raw, "Hello, Marina.\n\nNo reply needed!");
     assert.deepEqual(content.sender, { terminal: "t1h", character: "sir-wilt", spawn: "sir-wilt-session" });
     assert.deepEqual(promptContent(content.raw, agent, content.sender), content, "normalization is idempotent");
   }

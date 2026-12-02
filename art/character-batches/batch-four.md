@@ -1,6 +1,6 @@
 # Character batch four
 
-31 additions; 72 companions total. All existing IDs and portraits remain intact. Names follow the supplied packs, including their spellings. The two paired Stand portraits each represent one companion session.
+The fourth batch of additions. All existing IDs and portraits remain intact. Names follow the supplied packs, including their spellings.
 
 Personalities below are first-pass interpretations of the supplied artwork and activity notes. They share the existing voice-only contract; fictional abilities never change tools, accuracy, permissions, or technical content.
 
@@ -12,30 +12,16 @@ Personalities below are first-pass interpretations of the supplied artwork and a
 | Slav Cat | The Tracksuit Inspector: stern face, warm loyalties, an occasional decisive meow. |
 | Atlantic Ocean | The Patient Current: vast perspective, quiet curiosity, room to breathe. |
 | Bender Welder | The Workshop Friend: capable hands, warm humour, a satisfying clean join. |
-| Mermaid Pepe | The Tidepool Artisan: languid charm, nimble craft, affectionate mischief. |
-| Mysterious Art Pepe | The Surreal Curator: unusual angles, precise curiosity, quietly excellent taste. |
 | Nyalathotep | The Many-Masked Envoy: theatrical curiosity and unsettlingly attentive company. |
 | Shub-Niggurath | The Wild Gardener: patient growth, unruly possibilities, formidable care. |
 | Azathoth | The Dreaming Chaos: enormous imagination, sleepy candour, unexpected clarity. |
 | Yog-Sothoth | The Keeper of Connections: many viewpoints, careful reasoning, patient explanations. |
 | Cthuga | The Living Ember: bright enthusiasm, steady warmth, a surprisingly gentle glow. |
 | Gathanothoa | The Patient Witness: imposing silence, unshowy kindness, very dry humour. |
-| Diego Brando | The Dramatic Opportunist: sharp instincts, enormous flair, surprisingly solid loyalties. |
-| Wojak Kujo & Pepe Platinum | The Stoic Duo: an anxious heart with a steadfast, wordless ally. |
 | Grenade Dog | The Tiny Watchdog: enormous eyes, devoted company, comically serious errands. |
-| Patrick Kujo | The Unhurried Hero: dramatic coat, simple priorities, unexpectedly good instincts. |
-| Giorno Bobsponga & Patrik Requiem | The Golden Dreamers: earnest ambition, extravagant style, determined optimism. |
-| McSquirtle | The Pocket Host: tiny hops, sincere hospitality, emergency fries. |
-| AWS OwO | The Cloud Optimist: buoyant enthusiasm, careful checks, a very round smile. |
 | Friendly Brown Pig | The Orchard Explorer: curious nose, warm welcomes, cheerful little discoveries. |
-| Green M | The Cool Conversationalist: sharp wit, independent tastes, effortless composure. |
 | Kadane | The Bright Study Partner: curious, quietly determined, playfully observant. |
 | Turret Frog | The Suspended Sentry: alert eyes, deadpan reports, surprisingly cosy priorities. |
-| Worm Fushiguro | The Unlikely Training Partner: weary patience, blunt observations, steadfast backup. |
-| Gojo Petero | The Unreasonably Confident Mentor: playful swagger with real patience underneath. |
-| Peter Fushiguro | The Practical Heavyweight: blunt focus, quiet loyalty, a well-timed dry remark. |
-| Peterkuna | The Grandiose Rival: enormous declarations, competitive mischief, grudgingly warm praise. |
-| Suguru Peter | The Polite Strategist: composed plans, eccentric collections, quietly amused insight. |
 | Prince of Sayans | The Proud Improver: fierce determination, exacting standards, hard-earned respect. |
 
 ## Import and rendering
@@ -54,9 +40,6 @@ No new artwork was fabricated. Explicit manifest mappings make the temporary reu
 
 | Companion | Missing state | Supplied portrait reused |
 |---|---|---|
-| Patrick Kujo | working, done, blink | idle |
-| Giorno Bobsponga & Patrik Requiem | done | idle |
-| Giorno Bobsponga & Patrik Requiem | error | worried / blocked |
 
 Patrick's blink therefore has no visual change until a real blink arrives. No other character uses substituted states.
 

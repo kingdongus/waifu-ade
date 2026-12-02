@@ -329,10 +329,10 @@ mod roster_tests {
             Roster::parse(&serde_json::json!({ "portraitPx": 384, "smallPx": 192, "characters": characters }).to_string()).unwrap()
         };
         let mut base = roster(&[("mina", "Mina")]);
-        let added = base.absorb(roster(&[("mina", "Not Mina"), ("pepe", "Pepe")]));
-        assert_eq!(added, vec!["pepe".to_string()]);
+        let added = base.absorb(roster(&[("mina", "Not Mina"), ("astrid", "Astrid")]));
+        assert_eq!(added, vec!["astrid".to_string()]);
         assert_eq!(base.characters["mina"].name, "Mina");
-        assert_eq!(base.characters["pepe"].name, "Pepe");
+        assert_eq!(base.characters["astrid"].name, "Astrid");
     }
 }
 

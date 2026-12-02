@@ -184,7 +184,7 @@ Waifu batch five added 21 waifus (93 at that release). Its import manifest is
 `art/character-batches/batch-five.json`; `src/roster/batch-five.ts` contains
 first-pass voices inferred from the supplied art and working-pose notes.
 Gilgamesh retains his existing identity with the supplied replacement portraits
-and 128×128 walking sprites. Delhitubbies preserves its authored 64×32 ensemble grid.
+and 128×128 walking sprites.
 The importer accepts independent frame width and height; generated display frames
 retain source pixels at 2× and use the same bounds for rendering and interaction.
 
