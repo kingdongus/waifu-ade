@@ -59,12 +59,18 @@ pub enum ActionIcon {
     Clear,
     /// Look something up.
     Search,
+    /// Attach files.
+    Attach,
+    /// Locked: nothing dismisses this waifu.
+    Lock,
+    /// Not locked.
+    Unlock,
 }
 
 /// An action's icon at its drawn size, 16 px. The files' paths are made once.
 pub fn action_icon(icon: ActionIcon) -> AnyElement {
     use ActionIcon::*;
-    const ALL: [ActionIcon; 8] = [Terminal, Chat, Locate, Rest, Dismiss, Link, Clear, Search];
+    const ALL: [ActionIcon; 11] = [Terminal, Chat, Locate, Rest, Dismiss, Link, Clear, Search, Attach, Lock, Unlock];
     let file = |icon| match icon {
         Terminal => "action_terminal",
         Chat => "action_chat",
@@ -74,6 +80,9 @@ pub fn action_icon(icon: ActionIcon) -> AnyElement {
         Link => "action_link",
         Clear => "close",
         Search => "search",
+        Attach => "action_attach",
+        Lock => "action_lock",
+        Unlock => "action_unlock",
     };
     static PATHS: std::sync::OnceLock<Vec<(ActionIcon, std::sync::Arc<Path>)>> = std::sync::OnceLock::new();
     let paths = PATHS.get_or_init(|| {

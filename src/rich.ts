@@ -257,6 +257,8 @@ export interface ImageAttachment {
   preview: string;
   width?: number;
   height?: number;
+  /** "Image #N" in the message: the text can name it ("[Image #2]"), and its link carries the same words. */
+  number?: number;
 }
 const IMAGE_NOTE = "Attached images — open these files to inspect their visual contents:";
 /** How many images one message may carry; the app's `MAX_IMAGES` (companion-chat/src/text.rs) is the same. */
@@ -264,7 +266,7 @@ export const MAX_IMAGES = 12;
 /** Plain markdown transport. Only our UUID-named attachment files become image cards. */
 export function imagePrompt(text: string, images: ImageAttachment[]): string {
   return images.length
-    ? `${text || "What does this image show?"}\n\n${IMAGE_NOTE}\n${images.map((a) => `![Attached image](<${a.path}>)`).join("\n")}`
+    ? `${text || "What does this image show?"}\n\n${IMAGE_NOTE}\n${images.map((a) => `![${a.number ? `Image #${a.number}` : "Attached image"}](<${a.path}>)`).join("\n")}`
     : text;
 }
 export function splitImagePrompt(raw: string): { text: string; attachments?: ImageAttachment[] } {
@@ -277,9 +279,11 @@ export function splitImagePrompt(raw: string): { text: string; attachments?: Ima
     .split("\n");
   const attachments: ImageAttachment[] = [];
   for (const line of lines) {
-    const match = line.match(/^!\[Attached image\]\(<(\/[^<>\r\n]*\/attachments\/companion\/([a-f0-9-]{36}\.png))>\)$/);
+    const match = line.match(
+      /^!\[(?:Attached image|Image #([1-9]\d{0,8}))\]\(<(\/[^<>\r\n]*\/attachments\/companion\/([a-f0-9-]{36}\.png))>\)$/,
+    );
     if (!match) return { text: raw };
-    attachments.push({ path: match[1], preview: `attachments/companion/${match[2]}` });
+    attachments.push({ path: match[2], preview: `attachments/companion/${match[3]}`, ...(match[1] ? { number: Number(match[1]) } : {}) });
   }
   return attachments.length && attachments.length <= MAX_IMAGES ? { text: raw.slice(0, at), attachments } : { text: raw };
 }

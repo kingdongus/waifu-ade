@@ -131,12 +131,19 @@ pub fn image_prompt(text: &str, images: &[ImageAttachment]) -> String {
         return text.to_string();
     }
     let lead = if text.is_empty() { "What does this image show?" } else { text };
-    let links: Vec<String> = images.iter().map(|a| format!("![Attached image](<{}>)", a.path)).collect();
+    let links: Vec<String> = images
+        .iter()
+        .map(|a| match a.number {
+            Some(n) => format!("![Image #{n}](<{}>)", a.path),
+            None => format!("![Attached image](<{}>)", a.path),
+        })
+        .collect();
     format!("{lead}\n\n{IMAGE_NOTE}\n{}", links.join("\n"))
 }
 
-static IMAGE_LINE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^!\[Attached image\]\(<(/[^<>\r\n]*/attachments/companion/([a-f0-9-]{36}\.png))>\)$").unwrap());
+static IMAGE_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^!\[(?:Attached image|Image #([1-9]\d{0,8}))\]\(<(/[^<>\r\n]*/attachments/companion/([a-f0-9-]{36}\.png))>\)$").unwrap()
+});
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct SplitPrompt {
@@ -155,10 +162,11 @@ pub fn split_image_prompt(raw: &str) -> SplitPrompt {
     for line in raw[at + marker.len()..].trim_end().split('\n') {
         let Ok(Some(m)) = IMAGE_LINE.captures(line) else { return plain() };
         attachments.push(ImageAttachment {
-            path: m[1].to_string(),
-            preview: format!("attachments/companion/{}", &m[2]),
+            path: m[2].to_string(),
+            preview: format!("attachments/companion/{}", &m[3]),
             width: None,
             height: None,
+            number: m.get(1).and_then(|n| n.as_str().parse().ok()),
         });
     }
     if attachments.is_empty() || attachments.len() > MAX_IMAGES {
@@ -257,9 +265,15 @@ mod question_reply_tests {
             preview: "attachments/companion/0f8fad5b-d9cb-469f-a165-70867728950e.png".into(),
             width: None,
             height: None,
+            number: None,
         };
         let shown = |n: usize| split_image_prompt(&image_prompt("x", &vec![a.clone(); n])).attachments.map(|v| v.len());
         assert_eq!(shown(MAX_IMAGES), Some(12));
+        // A numbered image goes as "Image #N", which the text can name, and reads back with its number.
+        let numbered = ImageAttachment { number: Some(2), ..a.clone() };
+        let sent = image_prompt("Compare [Image #2] with the first.", &[a.clone(), numbered.clone()]);
+        assert!(sent.ends_with(&format!("![Attached image](<{}>)\n![Image #2](<{}>)", a.path, a.path)), "{sent}");
+        assert_eq!(split_image_prompt(&sent).attachments, Some(vec![a.clone(), numbered]));
         assert_eq!(shown(MAX_IMAGES + 1), None);
         assert_eq!(image_rows_height(1), IMAGE_ROW_H);
         assert_eq!(image_rows_height(4), IMAGE_ROW_H);

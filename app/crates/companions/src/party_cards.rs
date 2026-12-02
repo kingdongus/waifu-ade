@@ -344,13 +344,41 @@ impl Main {
                 .w(px(44.))
                 .min_h(px(32.)),
             );
+            let locked = self.is_locked(m);
+            let (lock_member, lock_id) = (m.clone(), format!("{id}-lock"));
+            foot = foot.child(
+                crate::ui::icon_only(
+                    self.reach(
+                        &lock_id,
+                        self.rpg.control(
+                            lock_id.clone(),
+                            "",
+                            Skin::PartyAction,
+                            cx.listener(move |this, _, _, cx| this.set_locked(&lock_member, !locked, cx)),
+                        ),
+                        cx,
+                    ),
+                    if locked { crate::ui::ActionIcon::Lock } else { crate::ui::ActionIcon::Unlock },
+                    if locked {
+                        format!("{name} is locked: nothing dismisses her · unlock")
+                    } else {
+                        format!("Lock {name} against dismissal")
+                    },
+                )
+                .flex_none()
+                .w(px(44.))
+                .min_h(px(32.)),
+            );
             let busy = self.is_busy(&format!("dismiss:{key}"));
             let dismiss_id = format!("{id}-dismiss");
             let dismiss_button = self.rpg.control(
                 dismiss_id.clone(),
                 format!("Dismiss {name}"),
-                if busy { Skin::PartyActionDisabled } else { Skin::PartyAction },
+                if busy || locked { Skin::PartyActionDisabled } else { Skin::PartyAction },
                 cx.listener(move |this, _, window, cx| {
+                    if locked {
+                        return;
+                    }
                     // Move to a stable surviving control before the asynchronous removal.
                     if close_popup {
                         this.worktree_popup_focus.focus(window, cx);
@@ -371,8 +399,13 @@ impl Main {
                     .text_size(px(crate::tokens::text::EMPHASIS))
                     .text_color(hex(0xc2bccf))
                     .gap(px(crate::tokens::space::XS))
-                    .child(div().relative().when(busy, |d| d.opacity(0.5)).child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)))
-                    .child(div().relative().child(if busy { "Dismissing…" } else { "Dismiss" })),
+                    .child(
+                        div()
+                            .relative()
+                            .when(busy || locked, |d| d.opacity(0.5))
+                            .child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)),
+                    )
+                    .child(div().relative().when(locked, |d| d.opacity(0.5)).child(if busy { "Dismissing…" } else { "Dismiss" })),
             );
         }
         let mut body = body;

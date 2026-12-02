@@ -463,7 +463,7 @@ CASES["combat-choreography-recoil"] = dict(CASES["enemy-roster-desert"], seconds
 CASES["combat-choreography-absorb"] = dict(CASES["enemy-v2-landmark-dreamscape"], seconds=16, record_world=True, counter="block")
 CASES["combat-choreography-crowded"] = dict(CASES["combat-worm-crowded"], seconds=16)
 CASES["chat-overhaul-wide"] = dict(count=1, chat_history=6, args=["--terminal","tH0","--tab","chat","--window","960x900"])
-CASES["chat-file-drop"] = dict(count=1, args=["--terminal","tH0","--type","Review","--steps",f"3.2 drop 460,370 {REPO}/README.md|{REPO}/app/assets/portraits/mina/idle.png|{REPO}/AGENTS.md"], stdout_expect=[f'draft="Review\\n{REPO}/README.md\\n{REPO}/AGENTS.md"'])
+CASES["chat-file-drop"] = dict(count=1, args=["--terminal","tH0","--type","Review","--steps",f"3.2 drop 460,370 {REPO}/README.md|{REPO}/app/assets/portraits/mina/idle.png|{REPO}/AGENTS.md"], stdout_expect=[f'draft="Review\\n{REPO}/README.md\\n[Image #1]\\n{REPO}/AGENTS.md"'])
 CASES["chat-overhaul-narrow"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","460x900"])
 CASES["chat-overhaul-minimum"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","320x800"])
 CASES["chat-overhaul-uber"] = dict(CASES["chat-overhaul-wide"],uber=1)
@@ -523,6 +523,9 @@ CASES["archive-keys-tall"] = dict(CASES["archive-keys"],archive_long=3,archive_t
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["mythical-tiger-chicken"])
+# A locked waifu: her chat's lock is on and its Dismiss waits; her Party card says the same.
+CASES["chat-locked"] = dict(CASES["chat-overhaul-wide"],locked=True)
+CASES["party-locked"] = dict(count=3,locked=True,args=["--panel","party","--window","1440x960"],window="panel:party")
 CASES["chat-history"] = dict(count=1, chat_history=1000, chat_expect="at_bottom=true", args=["--terminal", "tH0", "--tab", "chat"])
 CASES["chat-portrait-bottom"] = dict(count=1, chat_history=2, chat_reply_repeat=15,
     args=["--terminal","tH0","--tab","chat","--window","900x700"])
@@ -1011,9 +1014,11 @@ def terminal(i, idle=False, same_project=False, characters=None, project_count=3
 
 
 def lineage(t, i, spec):
-    """With `children=N`, the N terminals after tH0 were spawned by it."""
+    """With `children=N`, the N terminals after tH0 were spawned by it. With `locked=True`, tH0 is locked."""
     if 0 < i <= spec.get("children", 0):
         t["labels"]["companion.parent"] = "tH0:hearth-smoke"
+    if i == 0 and spec.get("locked"):
+        t["labels"]["companion.locked"] = "1"
     return t
 
 

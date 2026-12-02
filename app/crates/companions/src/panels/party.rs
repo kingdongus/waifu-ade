@@ -615,9 +615,78 @@ impl Main {
         }
     }
 
+    /// The locked waifus, as the core's labels say: called whenever the core changes, it redraws only when they did.
+    pub(crate) fn sync_locks(&mut self, cx: &mut Context<Self>) {
+        let core = self.core.read(cx);
+        if core.down.is_some() {
+            return;
+        }
+        let now: std::collections::BTreeSet<String> =
+            core.companions().into_iter().filter(|t| t.companion().is_some_and(|c| c.locked)).map(|t| t.address).collect();
+        if now != self.locked {
+            self.locked = now;
+            cx.notify();
+        }
+    }
+
+    /// Whether a waifu is locked: nothing dismisses it until it is unlocked.
+    pub(crate) fn is_locked(&self, member: &Member) -> bool {
+        self.locked.contains(&member.terminal)
+    }
+
+    /// Locks or unlocks one local waifu (`waifu lock|unlock`). A failure shows in the Party and in its chat.
+    pub(crate) fn set_locked(&mut self, member: &Member, on: bool, cx: &mut Context<Self>) {
+        if member.terminal.contains('/') {
+            return;
+        }
+        let terminal = member.terminal.clone();
+        self.run_action(
+            format!("lock:{}", member.key()),
+            if on { "lock" } else { "unlock" },
+            vec![member.terminal.clone(), member.spawn.clone()],
+            false,
+            move |this, result, cx| {
+                match result {
+                    Ok(_) => {
+                        // The label's event follows; the set changes now, so no frame shows the old state.
+                        if on {
+                            this.locked.insert(terminal.clone());
+                        } else {
+                            this.locked.remove(&terminal);
+                        }
+                    }
+                    Err(e) => this.chat_error(&terminal, e, cx),
+                }
+            },
+            cx,
+        );
+    }
+
+    /// Shows an action's failure in a waifu's chat, if one is open: the chat's buttons have no notice of their own.
+    pub(crate) fn chat_error(&mut self, terminal: &str, error: String, cx: &mut Context<Self>) {
+        if let Some(chat) = self.chat(terminal) {
+            chat.update(cx, |v, cx| {
+                v.error = Some(error);
+                cx.notify();
+            });
+        }
+    }
+
     /// Stop one companion, keep its worktree, archive its chat.
     pub(crate) fn dismiss(&mut self, member: &Member, cx: &mut Context<Self>) {
         if member.terminal.contains('/') {
+            return;
+        }
+        if self.is_locked(member) {
+            let (name, _) = self.name_of(&member.character);
+            let said = format!("{name} is locked: unlock {name} to dismiss.");
+            // A removal waiting on this dismissal stops waiting, and says why.
+            if let Some(e) = self.worktree_edit.as_mut().filter(|e| e.busy) {
+                e.busy = false;
+                e.error = Some(said.clone());
+            }
+            self.notices.insert("dismiss".into(), said);
+            cx.notify();
             return;
         }
         let key = format!("dismiss:{}", member.key());
@@ -641,7 +710,9 @@ impl Main {
                         this.farewell(&[(terminal.clone(), name.clone())], cx);
                     }
                     Err(e) => {
-                        this.notices.insert("dismiss".into(), format!("Dismiss {name}: {e}"));
+                        let e = format!("Dismiss {name}: {e}");
+                        this.chat_error(&terminal, e.clone(), cx);
+                        this.notices.insert("dismiss".into(), e);
                     }
                 }
                 this.project_dismissed(&gone, cx);

@@ -107,6 +107,9 @@ pub struct ImageAttachment {
     pub width: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub height: Option<u32>,
+    /// "Image #N" in its message: the text can name it ("[Image #2]"), and its link carries the same words.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub number: Option<u32>,
 }
 
 /// (src/activity.ts `ToolActivity`)

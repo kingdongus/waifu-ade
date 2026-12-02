@@ -696,6 +696,16 @@ impl Main {
                 this.raise("panel-memories");
                 this.memories.update(cx, |v, cx| v.open_character(&original.character, &project, w, cx));
             }
+            ChatEvent::Lock(on) => {
+                let m = this.hub.read(cx).member_by_terminal(&chat.read(cx).terminal).cloned().unwrap_or_else(|| original.clone());
+                this.set_locked(&m, *on, cx);
+            }
+            ChatEvent::Dismiss => {
+                // The live session, not the one the chat opened on: a rest gives her a new spawn.
+                if let Some(m) = this.hub.read(cx).member_by_terminal(&chat.read(cx).terminal).cloned() {
+                    this.dismiss(&m, cx);
+                }
+            }
             ChatEvent::Rest => {
                 let m = this.hub.read(cx).member_by_terminal(&chat.read(cx).terminal).cloned().unwrap_or_else(|| original.clone());
                 this.open_inn(m, w, cx);

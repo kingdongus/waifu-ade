@@ -213,14 +213,16 @@ impl Main {
     /// Open chat, and ☢ to remove this companion (its worktree stays). Clicking elsewhere closes it.
     pub(crate) fn sprite_menu(&self, m: Member, x: f64, y: f64, cx: &mut Context<Self>) -> AnyElement {
         let (vw, vh) = self.viewport;
-        // Padding, four buttons, four gaps, and the rule above Dismiss with its margins.
-        let (w, h) = (200.0, 6.0 * 2.0 + 4.0 * 38.0 + 4.0 * 4.0 + 1.0 + 2.0 * 4.0);
+        // Padding, the buttons (Lock only for a waifu of this Mac) and their gaps, and the rule above Dismiss with its margins.
+        let remote = m.terminal.contains('/');
+        let buttons = if remote { 4.0 } else { 5.0 };
+        let (w, h) = (200.0, 6.0 * 2.0 + buttons * 38.0 + buttons * 4.0 + 1.0 + 2.0 * 4.0);
         let (uber_key, uber_on) = (m.key(), self.settings.uber.contains(&m.key()));
         let (x, y) = (x.min(vw - w - 8.0).max(0.0), y.min(vh - h - 8.0).max(0.0));
-        let remote = m.terminal.contains('/');
         let busy = self.busy.contains(&format!("dismiss:{}", m.key()));
+        let locked = self.is_locked(&m);
         let name = self.roster.characters.get(&m.character).map_or(m.character.clone(), |c| c.name.clone());
-        let (open, open_tab, remove) = (m.clone(), m.clone(), m);
+        let (open, open_tab, lock, remove) = (m.clone(), m.clone(), m.clone(), m);
         div()
             .id("sprite-menu-layer")
             .absolute()
@@ -281,14 +283,39 @@ impl Main {
                                 this.toggle_uber(&uber_key, cx);
                             })),
                     )
+                    .when(!remote, |menu| {
+                        menu.child(
+                            panels::button("sprite-menu-lock".into(), if locked { "Unlock".into() } else { "Lock".into() })
+                                .gap(px(crate::tokens::space::XS))
+                                .child(crate::ui::action_icon(if locked {
+                                    crate::ui::ActionIcon::Lock
+                                } else {
+                                    crate::ui::ActionIcon::Unlock
+                                }))
+                                .tooltip(move |window, cx| {
+                                    gpui_component::tooltip::Tooltip::new(if locked {
+                                        "Locked: nothing dismisses her until she is unlocked"
+                                    } else {
+                                        "Lock against dismissal"
+                                    })
+                                    .build(window, cx)
+                                })
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    this.menu = None;
+                                    this.set_locked(&lock, !locked, cx);
+                                })),
+                        )
+                    })
                     // Dismissing ends the session: a rule sets it apart from what comes before.
                     .child(div().h(px(1.)).my(px(crate::tokens::space::XS)).bg(hex(EDGE)))
                     .child(
                         panels::button("sprite-menu-remove".into(), if busy { "Dismissing…".into() } else { format!("☢ Dismiss {name}") })
-                            .text_color(hex(if remote || busy { DIM } else { crate::tokens::ERROR }))
+                            .text_color(hex(if remote || busy || locked { DIM } else { crate::tokens::ERROR }))
                             .tooltip(move |window, cx| {
                                 gpui_component::tooltip::Tooltip::new(if remote {
                                     "Remote waifus cannot be dismissed here"
+                                } else if locked {
+                                    "Locked: unlock her to dismiss"
                                 } else {
                                     "Dismiss only this waifu; keep the worktree"
                                 })
@@ -296,7 +323,7 @@ impl Main {
                             })
                             .on_click(cx.listener(move |this, _, _, cx| {
                                 this.menu = None;
-                                if !remote {
+                                if !remote && !locked {
                                     this.dismiss(&remove, cx);
                                 }
                                 cx.notify();

@@ -65,6 +65,7 @@ fn prompt_transforms() {
         preview: "x".into(),
         width: None,
         height: None,
+        number: None,
     };
     same("imagePrompt", text::image_prompt("hi", &[img]), &golden("imagePrompt"));
 }

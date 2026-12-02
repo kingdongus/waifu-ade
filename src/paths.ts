@@ -15,6 +15,8 @@ export const LABEL = {
   branch: "companion.branch",
   /** `<terminal>:<spawn>` of the companion that spawned this one (or posted its quest). */
   parent: "companion.parent",
+  /** Non-empty while the companion is locked: nothing dismisses it until it is unlocked (`setLocked`). */
+  locked: "companion.locked",
 } as const;
 
 export function home(): string {

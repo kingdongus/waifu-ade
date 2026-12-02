@@ -369,6 +369,10 @@ test("nuke protects main and locked worktrees, and rejects changed previews befo
   git(root, "worktree", "lock", linked.worktree!);
   assert.throws(() => admin.nukePreview("t1", "s1", h), /locked/);
   git(root, "worktree", "unlock", linked.worktree!);
+  // A locked waifu in it blocks the removal too: Mina works in a subfolder of the worktree.
+  (terminals[1].labels as Record<string, string>)["companion.locked"] = "1";
+  assert.throws(() => admin.nukePreview("t1", "s1", h), /Mina is locked: unlock Mina before removing this worktree/);
+  delete (terminals[1].labels as Record<string, string>)["companion.locked"];
   const plan = admin.nukePreview("t1", "s1", h);
   writeFileSync(join(linked.cwd, "changed.txt"), "new");
   assert.throws(() => admin.nukeWorktree("t1", "s1", plan.token, plan.phrase, h), /changed/);

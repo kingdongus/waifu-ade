@@ -95,6 +95,8 @@ pub struct CompanionLabels {
     pub branch: Option<String>,
     /// The companion session that spawned this one (or posted its quest).
     pub parent: Option<ParentRef>,
+    /// Locked: nothing dismisses it until it is unlocked (`waifu lock`, src/lock.ts).
+    pub locked: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -112,6 +114,8 @@ pub mod label {
     pub const BRANCH: &str = "companion.branch";
     /// `<terminal>:<spawn>`.
     pub const PARENT: &str = "companion.parent";
+    /// Non-empty while the companion is locked.
+    pub const LOCKED: &str = "companion.locked";
 }
 
 impl CompanionLabels {
@@ -129,6 +133,7 @@ impl CompanionLabels {
                 let (terminal, spawn) = v.rsplit_once(':')?;
                 (!terminal.is_empty() && !spawn.is_empty()).then(|| ParentRef { terminal: terminal.into(), spawn: spawn.into() })
             }),
+            locked: get(label::LOCKED).is_some(),
         })
     }
 }
@@ -235,5 +240,8 @@ mod tests {
     fn malformed_parent_label_is_ignored() {
         let labels = BTreeMap::from([(label::CHARACTER.into(), "mina".into()), (label::PARENT.into(), "t1b".into())]);
         assert_eq!(CompanionLabels::from_labels(&labels).unwrap().parent, None);
+        assert!(!CompanionLabels::from_labels(&labels).unwrap().locked);
+        let locked = BTreeMap::from([(label::CHARACTER.into(), "mina".into()), (label::LOCKED.into(), "1".into())]);
+        assert!(CompanionLabels::from_labels(&locked).unwrap().locked);
     }
 }

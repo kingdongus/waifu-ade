@@ -1,6 +1,7 @@
 import { characterLaunch } from "./harness-settings.ts";
 import { failSessionQuests } from "./quest-board.ts";
 import { worktreeName, workspaceFor } from "./workspace-admin.ts";
+import { isLocked, lockedError } from "./lock.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 import { ObserverCache } from "./observer-cache.ts";
 import { workspaceDisplay } from "./workspace-observer.ts";
@@ -292,6 +293,7 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
   const rec = readSpawn(terminal);
   if (!target || !target.labels[LABEL.character] || target.labels[LABEL.spawn] !== expectedSpawn || (rec && rec.spawn !== expectedSpawn))
     throw new Error("This companion session has changed. Refresh the party and try again.");
+  if (isLocked(target)) throw lockedError(target, "dismissing it");
   const archive = join(stateDir(), "archives", `${fileKey(terminal)}-${fileKey(expectedSpawn)}.jsonl`);
   if (target.state === "live") h.stop(terminal);
   const stopped = h.terminal(terminal);
@@ -313,6 +315,7 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
     [LABEL.project]: "",
     [LABEL.worktree]: "",
     [LABEL.branch]: "",
+    [LABEL.locked]: "",
   });
   forgetTerminal(terminal);
   const warnings: string[] = [];
@@ -322,6 +325,14 @@ export function dismiss(terminal: string, expectedSpawn: string, h = new Herdr()
 export function release(terminal: string, h = new Herdr()): string[] {
   const notes: string[] = [];
   const rec = readSpawn(terminal);
+  // Unread, a lock could not be honoured: nothing is released then.
+  let target: HcTerminal;
+  try {
+    target = h.terminal(terminal);
+  } catch (e) {
+    throw new Error(`Could not read ${terminal} to check its lock: ${(e as Error).message}`);
+  }
+  if (isLocked(target)) throw lockedError(target, "releasing it");
   try {
     h.label(terminal, {
       [LABEL.character]: "",
@@ -330,6 +341,7 @@ export function release(terminal: string, h = new Herdr()): string[] {
       [LABEL.project]: "",
       [LABEL.worktree]: "",
       [LABEL.branch]: "",
+      [LABEL.locked]: "",
     });
   } catch (e) {
     notes.push(`labels not cleared: ${(e as Error).message}`);
@@ -427,6 +439,8 @@ export function installActionHelpers(dir: string) {
     "waifudex-dispatch",
     "rest",
     "harnesses",
+    "lock",
+    "unlock",
   ]) {
     const path = join(dir, `companion-${action}`);
     writeFileSync(path, "#!/bin/sh\nexec " + [...cli, action].map(shellQuote).join(" ") + ' "$@"\n', { mode: 0o700 });

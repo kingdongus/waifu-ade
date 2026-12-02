@@ -441,7 +441,7 @@ impl ChatView {
     }
 
     /// Cmd+V with an image on the clipboard: save it as an attachment (replaces the Swift helper).
-    pub(super) fn paste_image(&mut self, cx: &mut Context<Self>) -> bool {
+    pub(super) fn paste_image(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let Some(item) = cx.read_from_clipboard() else { return false };
         let Some(image) = item.entries().iter().find_map(|e| if let ClipboardEntry::Image(i) = e { Some(i.clone()) } else { None }) else {
             return false;
@@ -471,15 +471,39 @@ impl ChatView {
         if std::fs::create_dir_all(&dir).and_then(|_| std::fs::write(&path, &png)).is_err() {
             self.error = Some("Could not save the pasted image.".into());
         } else {
+            let number = self.next_image_number();
             self.attachments.push(ImageAttachment {
                 path: path.to_string_lossy().into(),
                 preview: format!("attachments/companion/{name}"),
                 width: None,
                 height: None,
+                number: Some(number),
             });
+            self.insert_image_ref(number, window, cx);
         }
         cx.notify();
         true
+    }
+
+    /// What the next image of this draft is called: one past the highest still attached, so an image
+    /// keeps its number when another is removed and the text that names it stays right.
+    pub(super) fn next_image_number(&self) -> u32 {
+        self.attachments.iter().filter_map(|a| a.number).max().unwrap_or(0) + 1
+    }
+
+    /// Types "[Image #N]" where the cursor is (over a selection, as a paste would), spaced from the words
+    /// around it, so the message can say which image it means.
+    pub(super) fn insert_image_ref(&mut self, number: u32, window: &mut Window, cx: &mut Context<Self>) {
+        self.input.update(cx, |s, cx| {
+            let value = s.value().to_string();
+            let range = s.selected_range();
+            let before = value.get(..range.start).and_then(|t| t.chars().last());
+            let after = value.get(range.end..).and_then(|t| t.chars().next());
+            let lead = if before.is_some_and(|c| !c.is_whitespace()) { " " } else { "" };
+            let tail = if after.is_some_and(char::is_whitespace) { "" } else { " " };
+            s.replace(format!("{lead}{}{tail}", image_ref(number)), window, cx);
+        });
+        self.flush_draft(cx);
     }
 
     pub(super) fn composing(&self, window: &mut Window, cx: &mut Context<Self>) -> bool {
@@ -523,8 +547,8 @@ impl ChatView {
         cx.notify();
     }
 
-    pub(super) fn on_paste(&mut self, cx: &mut Context<Self>) {
-        if !self.paste_image(cx) {
+    pub(super) fn on_paste(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.paste_image(window, cx) {
             cx.propagate(); // plain text: the field pastes it
             return;
         }
@@ -639,10 +663,19 @@ impl ChatView {
                             .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(colors::LIGHT))
                             .cursor_pointer()
-                            .child(format!("Image {} · Remove", i + 1))
-                            .on_click(cx.listener(move |v, _, _, cx| {
+                            .child(format!("{} · Remove", a.number.map_or_else(|| format!("Image {}", i + 1), |n| format!("Image #{n}"))))
+                            .on_click(cx.listener(move |v, _, window, cx| {
                                 if !v.sending && i < v.attachments.len() {
                                     let removed = v.attachments.remove(i);
+                                    // The words that named it go with it.
+                                    if let Some(n) = removed.number {
+                                        let draft = v.draft(cx);
+                                        let without = without_image_ref(&draft, n);
+                                        if without != draft {
+                                            v.set_draft(&without, window, cx);
+                                            v.flush_draft(cx);
+                                        }
+                                    }
                                     let path = PathBuf::from(removed.path);
                                     let cache = companion_state::waifu_home().join("attachments/companion");
                                     if path.parent() == Some(cache.as_path()) {
@@ -730,7 +763,7 @@ impl ChatView {
                         cx.propagate();
                     }
                 }))
-                .on_action(cx.listener(|v, _: &crate::ChatPaste, _, cx| v.on_paste(cx)))
+                .on_action(cx.listener(|v, _: &crate::ChatPaste, window, cx| v.on_paste(window, cx)))
                 .child(Textarea::new(&self.input).appearance(false)),
         )
         .child(
@@ -739,7 +772,10 @@ impl ChatView {
                 .flex_wrap()
                 .gap(px(crate::tokens::space::S))
                 .items_center()
-                .child(presentation::control("chat-attach", "Attach").on_click(cx.listener(|v, _, w, cx| v.pick_files(w, cx))))
+                .child(
+                    crate::ui::icon_only(presentation::control("chat-attach", ""), crate::ui::ActionIcon::Attach, "Attach files")
+                        .on_click(cx.listener(|v, _, w, cx| v.pick_files(w, cx))),
+                )
                 .child(
                     crate::ui::icon_only(
                         presentation::control("term-toggle", ""),
@@ -798,5 +834,29 @@ mod tests {
         assert!(!background_work(&terminal));
         terminal.records.clear();
         assert!(!background_work(&terminal));
+    }
+}
+
+/// How a message names its image number `n`.
+pub(super) fn image_ref(n: u32) -> String {
+    format!("[Image #{n}]")
+}
+
+/// The draft without the words that name image `n` (and the space typed after them).
+fn without_image_ref(draft: &str, n: u32) -> String {
+    let token = image_ref(n);
+    let with_space = format!("{token} ");
+    if draft.contains(&with_space) { draft.replacen(&with_space, "", 1) } else { draft.replacen(&token, "", 1) }
+}
+
+#[cfg(test)]
+mod image_ref_tests {
+    use super::*;
+
+    #[test]
+    fn removing_an_image_takes_its_name_out_of_the_draft() {
+        assert_eq!(without_image_ref("Compare [Image #1] with [Image #2] please", 1), "Compare with [Image #2] please");
+        assert_eq!(without_image_ref("See [Image #12]", 12), "See ");
+        assert_eq!(without_image_ref("See [Image #1]", 2), "See [Image #1]", "another image's name stays");
     }
 }

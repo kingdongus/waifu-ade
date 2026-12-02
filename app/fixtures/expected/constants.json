@@ -10,6 +10,7 @@
     "worktree": "companion.worktree",
     "project": "companion.project",
     "branch": "companion.branch",
-    "parent": "companion.parent"
+    "parent": "companion.parent",
+    "locked": "companion.locked"
   }
 }

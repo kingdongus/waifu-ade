@@ -26,6 +26,7 @@ import {
   uninstall,
   broadcast,
 } from "./commands.ts";
+import { setLocked } from "./lock.ts";
 import { ROSTER, findCharacter } from "./roster/characters.ts";
 import { personaPrompt } from "./roster/persona.ts";
 import { tapMain } from "./tap.ts";
@@ -49,6 +50,8 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
   waifu rest preview|apply <terminal> <spawn>  restart in place with resume or reviewed handoff
   waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
   waifu release <terminal>         free a character without stopping its agent
+  waifu lock|unlock [<terminal> [<spawn>]]  a locked waifu cannot be dismissed or released
+                                   (from a waifu's terminal: only its own lock)
   waifu peers [--project] [--terminal ADDRESS]  live companions sharing your worktree (JSON)
   waifu ls                         live companions
   waifu broadcast <text> [--all] [--json]  one message to every top-level companion (--all: everyone), as from you
@@ -272,6 +275,13 @@ export function main(argv: string[]): number {
     case "dismiss": {
       if (pos.length !== 2) throw new Error("usage: waifu dismiss <terminal> <spawn>");
       console.log(JSON.stringify(dismiss(pos[0], pos[1])));
+      return 0;
+    }
+    case "lock":
+    case "unlock": {
+      const terminal = pos[0] ?? process.env.HC_TERMINAL_ID;
+      if (!terminal || pos.length > 2) throw new Error(`usage: waifu ${cmd} [<terminal> [<spawn>]]`);
+      console.log(JSON.stringify(setLocked(terminal, cmd === "lock", pos[1])));
       return 0;
     }
     case "release": {

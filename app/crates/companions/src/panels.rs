@@ -502,8 +502,11 @@ impl Main {
         self.busy.insert(key.clone());
         self.notices.remove(&key);
         cx.notify();
-        let app_home = self.app_home.clone();
-        let task = cx.background_executor().spawn(async move { helpers::run_helper(&app_home, helper, &args) });
+        let (repo, app_home) = (self.repo.clone(), self.app_home.clone());
+        // The installed helper when there is one, else the checkout's CLI: an action added after the last
+        // `waifu install` works without another.
+        let action = helper.strip_prefix("companion-").unwrap_or(helper);
+        let task = cx.background_executor().spawn(async move { helpers::run_cli(&repo, &app_home, action, &args) });
         cx.spawn(async move |this, cx| {
             let result = task.await;
             let _ = this.update(cx, |m, cx| {

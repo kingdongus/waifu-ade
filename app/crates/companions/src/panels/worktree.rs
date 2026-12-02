@@ -10,6 +10,16 @@ use serde_json::Value;
 use std::time::Duration;
 
 impl Main {
+    /// Which of these waifus are locked, said as the reason nothing can be dismissed yet; None when none is.
+    fn locked_names(&self, members: &[Member]) -> Option<String> {
+        let names: Vec<String> = members.iter().filter(|m| self.is_locked(m)).map(|m| self.name_of(&m.character).0).collect();
+        match names.len() {
+            0 => None,
+            1 => Some(format!("{} is locked: unlock her first.", names[0])),
+            _ => Some(format!("Locked: {}. Unlock them first.", names.join(", "))),
+        }
+    }
+
     pub(crate) fn worktree_editor(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         self.sync_fields(window, cx);
         let Some(edit) = self.worktree_edit.clone() else {
@@ -34,6 +44,7 @@ impl Main {
             let names: Vec<String> = local.iter().map(|m| self.name_of(&m.character).0).collect();
             let n = local.len();
             let busy = edit.busy || local.iter().any(|m| self.is_busy(&format!("dismiss:{}", m.key())));
+            let locked = self.locked_names(&local);
             return root
                 .child(div().text_size(px(crate::tokens::text::EMPHASIS)).text_color(hex(0xf0bc75)).child(format!("{name} is already gone")))
                 .child(div().text_color(hex(DIM)).child(path.clone()))
@@ -45,12 +56,13 @@ impl Main {
                 } else {
                     format!("Still running in it: {}. Dismiss them to clear it from the Hub; their chats are archived.", names.join(", "))
                 }))
+                .children(locked.clone().map(|l| div().text_color(hex(crate::tokens::ERROR)).child(l)))
                 .children(edit.error.clone().map(|e| div().text_color(hex(crate::tokens::ERROR)).child(e)))
                 .child(
                     div()
                         .flex()
                         .gap(px(crate::tokens::space::S))
-                        .when(n > 0, |d| {
+                        .when(n > 0 && locked.is_none(), |d| {
                             d.child(
                                 button("worktree-gone-dismiss".into(), if busy { "Dismissing…".into() } else { format!("Dismiss {n}") })
                                     .text_color(hex(crate::tokens::ERROR))
@@ -84,6 +96,7 @@ impl Main {
             let names: Vec<String> = local.iter().map(|m| self.name_of(&m.character).0).collect();
             let n = local.len();
             let busy = edit.busy || local.iter().any(|m| self.is_busy(&format!("dismiss:{}", m.key())));
+            let locked = self.locked_names(&local);
             let p = project.clone();
             return root
                 .child(div().text_size(px(crate::tokens::text::EMPHASIS)).text_color(hex(0xf0bc75)).child(format!("Remove {} from the Hub?", basename(&project))))
@@ -94,12 +107,13 @@ impl Main {
                     format!("Dismisses its {n} local waifu{}: {}. Their chats are archived.", if n == 1 { "" } else { "s" }, names.join(", "))
                 }))
                 .child(div().text_color(hex(DIM)).child("Nothing on disk changes: the checkout, its branches and its worktrees stay. Start a waifu there to bring the island back."))
+                .children(locked.clone().map(|l| div().text_color(hex(crate::tokens::ERROR)).child(l)))
                 .children(edit.error.clone().map(|e| div().text_color(hex(crate::tokens::ERROR)).child(e)))
                 .child(
                     div()
                         .flex()
                         .gap(px(crate::tokens::space::S))
-                        .when(n > 0, |d| {
+                        .when(n > 0 && locked.is_none(), |d| {
                             d.child(
                                 button("project-remove-confirm".into(), if busy { "Dismissing…".into() } else { format!("Dismiss {n} and remove") })
                                     .text_color(hex(crate::tokens::ERROR))

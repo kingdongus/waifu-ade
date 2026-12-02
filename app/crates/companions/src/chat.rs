@@ -142,6 +142,9 @@ pub enum ChatEvent {
     Drag(gpui::Point<gpui::Pixels>),
     Memories,
     KeyItems(Option<Box<Item>>),
+    /// Lock (true) or unlock her against dismissal.
+    Lock(bool),
+    Dismiss,
 }
 impl gpui::EventEmitter<ChatEvent> for ChatView {}
 
@@ -239,7 +242,7 @@ pub struct ChatView {
     /// seen to start. The queue's own record: `waiting` is the row's, and a reply of the turn before
     /// can clear that one early.
     last_sent: Option<(u64, bool)>,
-    error: Option<String>,
+    pub(crate) error: Option<String>,
     focus_id: Option<String>,
     notice: Option<(String, Instant)>,
     /// The code block whose Copy was last pressed, and when: its button says "Copied" for a moment.
@@ -470,6 +473,11 @@ impl ChatView {
             }
             None => (None, None, None, false),
         }
+    }
+
+    /// Locked against dismissal, as her terminal's labels say.
+    pub(crate) fn locked(&self, cx: &App) -> bool {
+        self.core.read(cx).terminal(&self.terminal).and_then(|t| t.companion()).is_some_and(|c| c.locked)
     }
 
     fn status_word(&self, cx: &App) -> Option<String> {

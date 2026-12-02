@@ -307,6 +307,8 @@ pub(crate) struct Main {
     pub busy: HashSet<String>,
     /// Their outcomes, by the same keys (and `dismiss` for the party's shared notice).
     pub notices: HashMap<String, String>,
+    /// The local terminals whose waifu is locked (`companion.locked`): nothing here offers to dismiss them.
+    pub locked: std::collections::BTreeSet<String>,
     pub party_collapsed: HashSet<String>,
     /// The project the Party shows, chosen in its rail; empty for all.
     pub(crate) party_project: String,
@@ -400,7 +402,11 @@ impl Main {
     }
     fn new(core: Entity<Core>, roster: Arc<Roster>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let hub = cx.new(|cx| HubView::new(core.clone(), roster.clone(), cx));
-        cx.observe(&core, |this, _, cx| this.farewell_departed(cx)).detach();
+        cx.observe(&core, |this, _, cx| {
+            this.farewell_departed(cx);
+            this.sync_locks(cx);
+        })
+        .detach();
         // A hidden field still reads the files once a second; when its members change, the tab chips must
         // follow, and they are drawn by this view.
         cx.observe(&hub, |this, _, cx| {
@@ -639,6 +645,7 @@ impl Main {
             observe_error: None,
             busy: HashSet::new(),
             notices: HashMap::new(),
+            locked: Default::default(),
             party_collapsed: HashSet::new(),
             party_project: String::new(),
             bestiary: Default::default(),

@@ -126,10 +126,20 @@ impl ChatView {
                     preview: format!("attachments/companion/{name}"),
                     width: Some(image.width()),
                     height: Some(image.height()),
+                    number: None,
                 })
             })();
             match result {
-                Ok(a) => self.attachments.push(a),
+                // Named on a line of its own where the files dropped with it are, in the order they came.
+                Ok(mut a) => {
+                    let number = self.next_image_number();
+                    a.number = Some(number);
+                    self.attachments.push(a);
+                    if !draft.is_empty() && !draft.ends_with('\n') {
+                        draft.push('\n');
+                    }
+                    draft.push_str(&super::composer::image_ref(number));
+                }
                 Err(e) => self.error = Some(format!("Could not attach image: {e}")),
             }
         }
@@ -218,6 +228,9 @@ impl ChatView {
         // In a window, the buttons stand at the top right, where the folded bar has them: folding and unfolding
         // do not move them from under the pointer.
         let pinned_top = self.placement == ChatPlacement::Floating && !stack_actions;
+        // A remote waifu is locked and dismissed on its own Mac.
+        let remote = self.terminal.contains('/');
+        let locked = self.locked(cx);
         let actions = div()
             .flex()
             .flex_wrap()
@@ -244,6 +257,38 @@ impl ChatView {
                         }
                     })),
             )
+            .when(!remote, |row| {
+                let (icon, said) = if locked {
+                    (crate::ui::ActionIcon::Lock, "Locked: nothing dismisses her · click to unlock")
+                } else {
+                    (crate::ui::ActionIcon::Unlock, "Not locked · click to lock against dismissal")
+                };
+                row.child(
+                    crate::ui::icon_only(control("chat-lock", ""), icon, said)
+                        .when(locked, |d| d.bg(hex(0x4a4430)).border_color(hex(crate::GOLD)))
+                        .relative()
+                        .children(crate::probe::mark("chat-lock"))
+                        .on_click(cx.listener(move |_, _, _, cx| cx.emit(ChatEvent::Lock(!locked)))),
+                )
+                // Dismissing ends the session: it keeps its word, stands apart, and waits while she is locked.
+                .child({
+                    let said = if locked { "Locked: unlock her to dismiss" } else { "Dismiss her: end the session, keep the worktree" };
+                    let button = control("chat-dismiss", "")
+                        .ml(px(crate::controls::DANGER_GAP - crate::tokens::space::S))
+                        .mr(px(crate::controls::DANGER_GAP - crate::tokens::space::S))
+                        .aria_label(said)
+                        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said).build(w, cx))
+                        .child(div().when(locked, |d| d.opacity(0.4)).child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)))
+                        .child("Dismiss")
+                        .relative()
+                        .children(crate::probe::mark("chat-dismiss"));
+                    if locked {
+                        button.text_color(hex(crate::DIM)).cursor_default()
+                    } else {
+                        crate::controls::danger(button).on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Dismiss)))
+                    }
+                })
+            })
             .child(
                 control("chat-detach", "⧉")
                     .aria_label(if self.placement != ChatPlacement::Floating { "Detach to Hub" } else { "Open in a tab" })

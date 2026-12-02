@@ -6,6 +6,7 @@ import { basename, join, relative, isAbsolute } from "node:path";
 import { waifuHome, CLI_ENTRY, LABEL } from "./paths.ts";
 import { forgetTerminal, readSpawn } from "./store.ts";
 import { Herdr } from "./herdr.ts";
+import { isLocked, lockedError } from "./lock.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 const nameFile = (path: string) => join(waifuHome(), "worktree-names", createHash("sha256").update(path).digest("hex") + ".json");
 export function worktreeName(path: string): string {
@@ -101,7 +102,10 @@ function removalInfo(path: string) {
 export function nukePreview(terminal: string, spawn: string, h = new Herdr()) {
   const w = workspaceFor(terminal, spawn, h, true),
     info = removalInfo(w.path);
-  const terminals = affectedTerminals(info.path, h)
+  const affected = affectedTerminals(info.path, h);
+  const locked = affected.find(isLocked);
+  if (locked) throw lockedError(locked, "removing this worktree");
+  const terminals = affected
     .map((t) => ({ terminal: t.address, spawn: t.labels[LABEL.spawn] || "", name: t.labels[LABEL.character] || t.name || "Terminal" }))
     .sort((a, b) => a.terminal.localeCompare(b.terminal));
   const token = createHash("sha256")
