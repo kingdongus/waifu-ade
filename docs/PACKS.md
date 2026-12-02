@@ -50,10 +50,10 @@ The folder's name is the pack's id: lower-case letters, digits and dashes.
       "plate": "#8FD3FF",
       "tagline": "The Navigator: calm, exact, quietly funny.",
       "personality": "Four or five sentences of temperament …",
-      "idioms": ["How she talks …", "Typical phrases (use naturally, not as a checklist): “…” · “…”"],
+      "idioms": ["How the character talks …", "Typical phrases (use naturally, not as a checklist): “…” · “…”"],
       "examples": ["Bad day: “…”", "What are you doing? “…”", "Good news: “…”"],
-      "avoid": "The caricature her archetype slides into, and what must survive it.",
-      "stageDirections": ["she points at the diff", "she taps the changed line"],
+      "avoid": "The caricature the archetype slides into, and what must survive it.",
+      "stageDirections": ["points at the diff", "taps the changed line"],
       "font": { "family": "Pixelify Sans", "size": 17 }
     }
   ]

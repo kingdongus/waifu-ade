@@ -1161,7 +1161,7 @@ pub fn insights(rows: &[Row]) -> Vec<String> {
     let mut idle: Vec<&Row> = rows.iter().filter(|r| r.idle && r.load.rss_kb >= 1024 * 1024).collect();
     idle.sort_by_key(|r| std::cmp::Reverse(r.load.rss_kb));
     if let Some(r) = idle.first() {
-        let more = if idle.len() > 1 { format!(" ({} more like her)", idle.len() - 1) } else { String::new() };
+        let more = if idle.len() > 1 { format!(" ({} more like that)", idle.len() - 1) } else { String::new() };
         out.push(format!("{} is not working and holds {}{more}.", r.name, memory(r.load.rss_kb)));
     }
     // A long session that reads little of its input from the cache pays for it again each turn.
@@ -1171,7 +1171,7 @@ pub fn insights(rows: &[Row]) -> Vec<String> {
         .filter(|(_, s)| *s < 0.5)
         .min_by(|a, b| a.1.total_cmp(&b.1))
     {
-        out.push(format!("{} reads only {:.0}% of her input from the cache.", r.name, share * 100.0));
+        out.push(format!("{} reads only {:.0}% of the session's input from the cache.", r.name, share * 100.0));
     }
     out
 }
@@ -1511,7 +1511,7 @@ mod tests {
             [
                 "rustc under Mina keeps 2.5 cores busy.",
                 "Miso is not working and holds 2.0 GB.",
-                "Mina reads only 25% of her input from the cache."
+                "Mina reads only 25% of the session's input from the cache."
             ]
         );
         assert!(insights(&[]).is_empty());

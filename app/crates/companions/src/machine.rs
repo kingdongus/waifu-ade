@@ -745,7 +745,7 @@ impl MachineView {
             );
         }
         if r.remote {
-            programs = programs.child(dim("She runs on another machine: its processes are not read here."));
+            programs = programs.child(dim("This waifu runs on another machine: its processes are not read here."));
         }
         let mut spent = div().flex().flex_col().gap(px(2.)).w(px(250.)).flex_none();
         match r.tokens {

@@ -547,7 +547,7 @@ impl Main {
         let key = format!("add:{worktree}");
         let k = key.clone();
         if follow {
-            self.toasts.push(("New waifu".into(), format!("A waifu is on her way to {}…", basename(worktree))));
+            self.toasts.push(("New waifu".into(), format!("A waifu is on the way to {}…", basename(worktree))));
         }
         self.run_action(
             key,
@@ -575,7 +575,7 @@ impl Main {
         match result {
             Ok(v) => match v.get("terminal").and_then(|t| t.as_str()) {
                 Some(t) => self.arriving = Some((t.to_string(), std::time::Instant::now())),
-                None => self.toasts.push(("New waifu".into(), "She was started, but the helper did not say where.".into())),
+                None => self.toasts.push(("New waifu".into(), "The waifu was started, but the helper did not say where.".into())),
             },
             Err(e) => self.toasts.push(("New waifu".into(), format!("No waifu could be started: {e}"))),
         }
@@ -586,7 +586,7 @@ impl Main {
         let key = format!("project-add:{project}");
         let (k, pkey) = (key.clone(), format!("project:{project}"));
         if follow {
-            self.toasts.push(("New worktree".into(), format!("A waifu is on her way to a new worktree in {}…", basename(project))));
+            self.toasts.push(("New worktree".into(), format!("A waifu is on the way to a new worktree in {}…", basename(project))));
         }
         self.run_action(
             key,

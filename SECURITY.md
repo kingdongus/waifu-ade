@@ -17,7 +17,7 @@ What an agent cannot do on its own:
 - Launch a harness with its own options (`waifu spawn … -- <options>`), restart a waifu
   (`waifu rest apply`) or delete a worktree. From a waifu's terminal these are refused.
 - Lock or unlock another waifu. A locked waifu cannot be dismissed, released or stopped for
-  a worktree removal until you unlock her.
+  a worktree removal until you unlock that waifu.
 - Open anything by a link in a chat other than plain folders, documents, source, images
   and media. A link to an app, script, installer or similar opens its folder instead.
 
@@ -32,10 +32,10 @@ you do not trust.
 - **Status lines.** A waifu's Claude Code session shows the status line its project's
   `.claude/settings.json` sets: a cloned repository can run a command of its choosing
   that way.
-- **Quests.** A waifu can post a quest and she or another waifu can accept it. Quests
+- **Quests.** A waifu can post a quest, and that waifu or another can accept it. Quests
   organise work between waifus; no approval step sits between posting and accepting.
 - **Who is asking.** The CLI tells a waifu from you by `HC_TERMINAL_ID`, the variable
-  herdr-core sets in her terminal, and the lock is a label on that terminal. An agent that
+  herdr-core sets in the waifu's terminal, and the lock is a label on that terminal. An agent that
   unsets the variable or rewrites the label gets past those checks: they stop mistakes,
   not an agent set on getting around them.
 - **Permission answers.** Your answers to a permission prompt in a chat travel as files in

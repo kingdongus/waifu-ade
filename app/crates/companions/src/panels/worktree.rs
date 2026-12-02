@@ -15,7 +15,7 @@ impl Main {
         let names: Vec<String> = members.iter().filter(|m| self.is_locked(m)).map(|m| self.name_of(&m.character).0).collect();
         match names.len() {
             0 => None,
-            1 => Some(format!("{} is locked: unlock her first.", names[0])),
+            1 => Some(format!("{0} is locked: unlock {0} first.", names[0])),
             _ => Some(format!("Locked: {}. Unlock them first.", names.join(", "))),
         }
     }

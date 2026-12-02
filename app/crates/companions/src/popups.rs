@@ -315,7 +315,7 @@ impl Main {
                                 gpui_component::tooltip::Tooltip::new(if remote {
                                     "Remote waifus cannot be dismissed here"
                                 } else if locked {
-                                    "Locked: unlock her to dismiss"
+                                    "Locked: unlock to dismiss"
                                 } else {
                                     "Dismiss only this waifu; keep the worktree"
                                 })

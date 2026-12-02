@@ -122,7 +122,7 @@ impl Render for Main {
                 self.open_member(member, window, cx);
             } else if since.elapsed() > std::time::Duration::from_secs(60) {
                 self.arriving = None;
-                self.toasts.push(("New waifu".into(), "She has not shown on the field after a minute: see the Party.".into()));
+                self.toasts.push(("New waifu".into(), "The new waifu has not shown on the field after a minute: see the Party.".into()));
             }
         }
         self.refresh_board(false, cx);

@@ -257,7 +257,7 @@ pub fn lock_button(button: Stateful<Div>, locked: bool) -> Stateful<Div> {
 /// no click.
 pub fn dismiss_button(button: Stateful<Div>, locked: bool) -> Stateful<Div> {
     use gpui::prelude::FluentBuilder;
-    let said = if locked { "Locked: unlock her to dismiss" } else { "Dismiss her: end the session, keep the worktree" };
+    let said = if locked { "Locked: unlock to dismiss" } else { "Dismiss: end the session, keep the worktree" };
     let gap = crate::controls::DANGER_GAP - crate::tokens::space::S;
     let button = button
         .ml(px(gap))

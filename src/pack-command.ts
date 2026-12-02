@@ -59,14 +59,14 @@ const EXAMPLE = {
       plate: "#8FD3FF",
       tagline: "The Example: one line for the Party panel and `waifu roster`.",
       personality:
-        "Four or five sentences of temperament: three or four plain traits, what she enjoys, one soft spot, and how she takes praise. No instructions to the model here.",
+        "Four or five sentences of temperament: three or four plain traits, what the character enjoys, one soft spot, and how praise lands. No instructions to the model here.",
       idioms: [
-        "How she talks: sentence length, rhythm, the kind of humour.",
+        "How the character talks: sentence length, rhythm, the kind of humour.",
         "Typical phrases (use naturally, not as a checklist): “Okay.” · “Let me see.”",
       ],
       examples: ["Bad day: “…”", "What are you doing? “…”", "Good news: “…”"],
-      avoid: "The caricature her archetype slides into, and what must survive it.",
-      stageDirections: ["she points at the diff", "she taps the changed line"],
+      avoid: "The caricature the archetype slides into, and what must survive it.",
+      stageDirections: ["points at the diff", "taps the changed line"],
     },
   ],
 };
