@@ -472,6 +472,22 @@ impl Main {
                         .on_click(cx.listener(move |this, _, _, cx| this.toggle_uber(&session, cx))),
                 );
             }
+            // Lock and Dismiss, as the open chat has them: folding the window keeps its actions.
+            if let Some(m) = self.hub.read(cx).member_by_terminal(&member.terminal).filter(|m| !m.terminal.contains('/')).cloned() {
+                let locked = self.is_locked(&m);
+                let (lock, dismiss) = (m.clone(), m);
+                title_bar = title_bar
+                    .child(
+                        crate::ui::lock_button(button(format!("lock-{key}"), ""), locked)
+                            .relative()
+                            .children(crate::probe::mark(&format!("lock-{key}")))
+                            .on_click(cx.listener(move |this, _, _, cx| this.set_locked(&lock, !locked, cx))),
+                    )
+                    .child({
+                        let b = crate::ui::dismiss_button(button(format!("dismiss-{key}"), ""), locked);
+                        if locked { b } else { b.on_click(cx.listener(move |this, _, _, cx| this.dismiss(&dismiss, cx))) }
+                    });
+            }
             title_bar = title_bar.child(
                 button(format!("tab-{key}"), "⧉")
                     .tooltip(|window, cx| gpui_component::tooltip::Tooltip::new("Open in a tab").build(window, cx))

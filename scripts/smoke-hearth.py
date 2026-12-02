@@ -523,6 +523,13 @@ CASES["archive-keys-tall"] = dict(CASES["archive-keys"],archive_long=3,archive_t
 CASES["chat-code-scroll"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,args=CASES["chat-overhaul-wide"]["args"]+["--scroll-at","500,593,40,-400"])
 CASES["chat-overhaul-breakpoint"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","720x620"])
 CASES["chat-header-long-name"] = dict(CASES["chat-overhaul-breakpoint"],characters=["mythical-tiger-chicken"])
+# A chat folded to its bar keeps Lock and Dismiss; locked, Dismiss waits there too.
+CASES["chat-folded-locked"] = dict(CASES["chat-floating-folded"],locked=True)
+# The Party's filters: Locked shows only tH0 (locked); Ubermode only tH0 and tH1.
+CASES["party-filter-locked"] = dict(count=3,locked=True,uber=2,args=["--panel","party","--window","1440x960","--steps","3.0 click party-only-locked"],window="panel:party",stdout_expect=["party_only=(true,false)"])
+# Wayfinder's "Find all …": the Party opens with that filter alone, or, open already, has its filters replaced.
+CASES["wayfinder-find-locked"] = dict(count=3,locked=True,uber=2,palette="closed",args=["--window","1440x960","--press","cmd-k f i n d space a l l space l o c k e d enter"],window="panel:party",stdout_expect=["party_only=(true,false)"])
+CASES["wayfinder-find-uber"] = dict(count=3,locked=True,uber=2,palette="closed",args=["--panel","party","--window","1440x960","--steps","3.0 click party-only-locked","--press-later","cmd-k f i n d space a l l space u b e r enter"],window="panel:party",stdout_expect=["party_only=(false,true)"])
 # A locked waifu: her chat's lock is on and its Dismiss waits; her Party card says the same.
 CASES["chat-locked"] = dict(CASES["chat-overhaul-wide"],locked=True)
 CASES["party-locked"] = dict(count=3,locked=True,args=["--panel","party","--window","1440x960"],window="panel:party")

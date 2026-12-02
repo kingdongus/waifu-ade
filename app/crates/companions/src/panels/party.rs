@@ -74,6 +74,47 @@ impl Main {
         let list_w = if with_rail { list_w - rail_w - f64::from(crate::tokens::space::L) } else { list_w };
         let members: Vec<Member> =
             members.into_iter().filter(|m| !with_rail || self.party_project.is_empty() || m.project == self.party_project).collect();
+        // Locked and Ubermode narrow the cards further, each on its own or both together; each says how many it would show.
+        let uber = |m: &Member| self.settings.uber.contains(&m.key());
+        let (locked_n, uber_n) = (members.iter().filter(|m| self.is_locked(m)).count(), members.iter().filter(|m| uber(m)).count());
+        let mut filters = div().flex().flex_wrap().gap(px(crate::tokens::space::S)).items_center();
+        for (id, label, n, on, icon) in [
+            ("party-only-locked", "Locked", locked_n, self.party_locked, crate::ui::action_icon(crate::ui::ActionIcon::Lock)),
+            (
+                "party-only-uber",
+                "Ubermode",
+                uber_n,
+                self.party_uber,
+                div().children(crate::ui::uber_rune(&self.repo, 16., true)).into_any_element(),
+            ),
+        ] {
+            filters = filters.child(
+                self.reach(id, button(id.into(), format!("{label} · {n}")), cx)
+                    .gap(px(crate::tokens::space::XS))
+                    .child(icon)
+                    .when(on, |d| d.border_2().border_color(hex(crate::GOLD)))
+                    .aria_label(format!("Show only {} waifus ({n})", label.to_lowercase()))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        if id == "party-only-locked" {
+                            this.party_locked = !this.party_locked;
+                        } else {
+                            this.party_uber = !this.party_uber;
+                        }
+                        cx.notify();
+                    })),
+            );
+        }
+        root = root.child(filters);
+        let members: Vec<Member> =
+            members.into_iter().filter(|m| (!self.party_locked || self.is_locked(m)) && (!self.party_uber || uber(m))).collect();
+        if members.is_empty() {
+            let which = match (self.party_locked, self.party_uber) {
+                (true, true) => "No waifu here is both locked and in Ubermode.",
+                (true, false) => "No waifu here is locked.",
+                _ => "No waifu here is in Ubermode.",
+            };
+            root = root.child(small(which.into(), DIM));
+        }
         if let Some(n) = self.notices.get("dismiss") {
             root = root.child(small(n.clone(), 0xeee5d3));
         }

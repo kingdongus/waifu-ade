@@ -25,6 +25,10 @@ enum Target {
     Rest(Member),
     AddCompanion(Member),
     AddWorktree(Member),
+    /// The Party with only the locked (true) or only the Ubermode (false) waifus, every other filter off.
+    PartyOnly {
+        locked: bool,
+    },
 }
 struct Row {
     entry: Entry,
@@ -285,6 +289,20 @@ impl Main {
                 Target::Panel(p),
             ));
         }
+        rows.push(row(
+            "Find all locked",
+            "Action · the Party, locked waifus only",
+            "lock locked party filter waifus",
+            "✧",
+            Target::PartyOnly { locked: true },
+        ));
+        rows.push(row(
+            "Find all uber mode",
+            "Action · the Party, waifus in Ubermode only",
+            "ubermode uber awake party filter waifus",
+            "✧",
+            Target::PartyOnly { locked: false },
+        ));
         rows.push(row("The Archive", "Action · full conversation history", "sessions transcripts search logs", "▤", Target::Archive));
         for p in [PanelKind::QuestBoard, PanelKind::NeedsYou, PanelKind::Machine] {
             rows.push(row(
@@ -398,6 +416,13 @@ impl Main {
         }
         match target {
             Target::Hearth => self.return_to_hearth(cx),
+            // The filters are replaced, not added to: the project rail goes back to all, the other filter off.
+            Target::PartyOnly { locked } => {
+                self.party_project.clear();
+                self.party_locked = locked;
+                self.party_uber = !locked;
+                self.run_palette(Target::Panel(PanelKind::Party), window, cx);
+            }
             // A panel that fills a tab is shown there.
             Target::Panel(p) if self.panel_tab(p).is_some() => self.panel_to_tab(p, window, cx),
             Target::Panel(p) => {

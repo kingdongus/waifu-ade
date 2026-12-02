@@ -537,7 +537,7 @@ impl Main {
             })
             .collect();
         format!(
-            "page={:?} questing={} windows={kinds:?} quests={} observed={} observe_error={:?} children={} workspaces={} broadcast_report={} busy={:?} menu={} worktree_popup={} repo={} edits={:?} quest_notices={:?}",
+            "page={:?} questing={} windows={kinds:?} quests={} observed={} observe_error={:?} children={} workspaces={} broadcast_report={} busy={:?} menu={} worktree_popup={} repo={} edits={:?} quest_notices={:?} party_only=({},{})",
             self.page_box.get(),
             self.quest_watch.questing().len(),
             self.quests().len(),
@@ -555,7 +555,9 @@ impl Main {
                 .iter()
                 .filter(|(k, _)| k.starts_with("quest:"))
                 .map(|(_, v)| v.chars().take(40).collect::<String>())
-                .collect::<Vec<_>>()
+                .collect::<Vec<_>>(),
+            self.party_locked,
+            self.party_uber
         )
     }
 }

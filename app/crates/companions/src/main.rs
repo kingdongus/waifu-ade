@@ -312,6 +312,9 @@ pub(crate) struct Main {
     pub party_collapsed: HashSet<String>,
     /// The project the Party shows, chosen in its rail; empty for all.
     pub(crate) party_project: String,
+    /// The Party shows only locked waifus, only those in Ubermode, or (both on) only those that are both.
+    pub(crate) party_locked: bool,
+    pub(crate) party_uber: bool,
     pub bestiary: bestiary::BestiaryState,
     pub bestiary_progress: bestiary::ProgressCache,
     pub waifudex: waifudex::Collection,
@@ -648,6 +651,8 @@ impl Main {
             locked: Default::default(),
             party_collapsed: HashSet::new(),
             party_project: String::new(),
+            party_locked: false,
+            party_uber: false,
             bestiary: Default::default(),
             bestiary_progress: Default::default(),
             waifudex: Default::default(),

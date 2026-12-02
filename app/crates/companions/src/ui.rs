@@ -238,3 +238,32 @@ pub fn uber_button(id: impl Into<SharedString>, repo: &Path, on: bool) -> Statef
         .children(uber_rune(repo, 16., on))
         .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said).build(w, cx))
 }
+
+/// A waifu's lock toggle on a flat button (a chat's bar, open or folded): the closed padlock, lit, while
+/// nothing may dismiss her.
+pub fn lock_button(button: Stateful<Div>, locked: bool) -> Stateful<Div> {
+    use gpui::prelude::FluentBuilder;
+    let (icon, said) = if locked {
+        (ActionIcon::Lock, "Locked: nothing dismisses her · click to unlock")
+    } else {
+        (ActionIcon::Unlock, "Not locked · click to lock against dismissal")
+    };
+    icon_only(button, icon, said).when(locked, |d| d.bg(hex(0x4a4430)).border_color(hex(crate::GOLD)))
+}
+
+/// Dismiss on a flat button (a chat's bar, open or folded): it ends the session, so it keeps its word, in
+/// red, and stands apart from its neighbours. Locked, it is greyed and says why; the caller then gives it
+/// no click.
+pub fn dismiss_button(button: Stateful<Div>, locked: bool) -> Stateful<Div> {
+    use gpui::prelude::FluentBuilder;
+    let said = if locked { "Locked: unlock her to dismiss" } else { "Dismiss her: end the session, keep the worktree" };
+    let gap = crate::controls::DANGER_GAP - crate::tokens::space::S;
+    let button = button
+        .ml(px(gap))
+        .mr(px(gap))
+        .aria_label(said)
+        .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said).build(w, cx))
+        .child(div().when(locked, |d| d.opacity(0.4)).child(action_icon(ActionIcon::Dismiss)))
+        .child("Dismiss");
+    if locked { button.text_color(hex(crate::DIM)).cursor_default() } else { crate::controls::danger(button) }
+}
