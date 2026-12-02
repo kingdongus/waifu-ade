@@ -2,7 +2,7 @@
   "name": "waifu-ade",
   "version": "0.1.0",
   "private": true,
-  "description": "An RPG companion Hub for Claude Code and Codex in Herdr, with floating biome islands, worktrees, and quests.",
+  "description": "A native macOS app that turns Claude Code, Codex and OpenCode sessions into a party of waifus on floating islands, with worktrees and quests.",
   "type": "module",
   "engines": {
     "node": ">=24"

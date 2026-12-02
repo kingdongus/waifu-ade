@@ -67,7 +67,7 @@ change to anything drawn also needs a look at the result: see "Checking what is 
   sessions and saved history are keyed by them.
 - **Agents are real.** Nothing may answer a permission prompt, delete a worktree or change what
   every session reads (Key Items, instructions) without the user's decision.
-  `docs/SECURITY-REVIEW.md` lists what is known.
+  `SECURITY.md` lists what an agent can and cannot do, and the known limits.
 - **Performance is a feature.** Panning, zooming and scrolling are measured
   (`docs/PERFORMANCE.md`). A change to the Hub's drawing is compared against the commit before.
 - **Generated files follow their sources**: `npm run check:assets`.

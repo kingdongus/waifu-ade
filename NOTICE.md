@@ -13,7 +13,12 @@ notices remain applicable:
 - The bundled Jersey 15, DotGothic16, Pixelify Sans, and Rubik Microbe fonts are
   third-party Google Fonts releases under SIL Open Font License 1.1. Their
   original notices are preserved in [the fonts directory](app/assets/fonts/README.md).
-- PxPlus IBM VGA 8x16 is referenced from Herdr; its font file is not bundled here.
+- PxPlus IBM VGA 8x16 is named as the chat's default font; its font file is not
+  bundled here, and a Mac without it shows the system font.
+- `app/crates/hc-client/schema/hc-0.1.19.openrpc.json` is herdr-core's protocol
+  description (`schema/released.openrpc.json` at 0.1.19), unchanged, under Apache-2.0;
+  its license is beside it. herdr-core itself is not included: it is installed separately
+  from [its repository](https://github.com/herdrdev/herdr-core).
 - Node.js development dependencies retain their own licenses. `node_modules`
   is not included in the repository or source release.
 - `app/vendor/gpui-pre` and `app/vendor/gpui-pre-apple` contain GPUI 0.3.12
@@ -21,6 +26,6 @@ notices remain applicable:
   original licensing is preserved; this code is not covered by the AI-generation
   statement above. Other Rust dependencies retain their respective licenses.
 
-Herdr, Claude Code, Codex, and character/franchise names remain associated with
+Herdr, Claude Code, Codex, OpenCode, and character/franchise names remain associated with
 their respective owners. This is an independent community project. The project
 license does not grant third-party trademark or character rights.

@@ -1,8 +1,7 @@
-# Private preview and release checklist
+# Release checklist
 
-The initial GitHub snapshot has one root commit. The development repository's
-previous commits are deliberately excluded; this does not delete local history.
-Keep the repository private until the remaining manual checks are complete.
+The public repository started from a one-commit snapshot of the development repository;
+the development history is not part of it.
 
 ## Supported setup
 
@@ -12,7 +11,7 @@ Keep the repository private until the remaining manual checks are complete.
 - Rust app: OpenCode 1.19.5, using its per-process plugin API. OpenCode 2 is not yet validated.
 - An authenticated Claude Code or Codex installation. Provider access and usage
   costs are separate; no account or API credentials ship with this project.
-- Linux, Windows, and Intel Macs have not been validated for this preview.
+- Linux, Windows, and Intel Macs have not been validated.
 
 ## Validation before a release
 
@@ -56,16 +55,18 @@ isolated installer test. Have someone unfamiliar with the project perform them:
 - Existing character/franchise references are not claims of affiliation. AI
   generation and the project's MIT license do not grant third-party rights.
 - Uninstall retains transcripts, attachments, instructions, helpers, worktrees,
-  and running agents; see README and SECURITY.md before sharing diagnostics.
+  and running agents; see SECURITY.md before sharing diagnostics.
+- What an agent can and cannot do through the app, and the known limits, are in
+  SECURITY.md.
 
 ## Publishing
 
-1. Verify CI on the private `kingdongus/waifu-ade` repository.
+1. Verify CI on the commit to be released.
 2. Complete the fresh-tester acceptance above and record the tested versions.
-3. Review the repository snapshot, images, notices, and release description.
-4. Tag the tested commit `v0.1.0-preview.1` and create a prerelease with the
-   changelog and known limitations. GitHub provides source archives.
-5. Make the repository public only when ready. Verify secret scanning/push
-   protection and private vulnerability reporting in repository settings.
+3. Review the images, notices, and release description.
+4. Tag the tested commit (`v0.1.0-preview.1` for the first) and create a prerelease
+   with the changelog and known limitations. GitHub provides source archives.
+5. Keep secret scanning, push protection and private vulnerability reporting on in
+   the repository's settings.
 
 `package.json` remains `private: true`: this is installed from GitHub, not npm.

@@ -14,7 +14,6 @@ Kept up to date with the code. If one of these disagrees with the app, that is a
 | [INSTALL.md](INSTALL.md) | Prerequisites, building and starting the app, updating |
 | [RELEASE.md](RELEASE.md) | Tested versions and known limitations |
 | [PERFORMANCE.md](PERFORMANCE.md) | What a frame costs, how it is measured, and every measurement taken so far |
-| [SECURITY-REVIEW.md](SECURITY-REVIEW.md) | What the app and CLI can do on the user's behalf, and the open findings |
 | [UX-CONSISTENCY-REVIEW.md](UX-CONSISTENCY-REVIEW.md) | The glossary of interface words, and the review that set it |
 
 ## How a part of the app works

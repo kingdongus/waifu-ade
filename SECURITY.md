@@ -1,13 +1,58 @@
-# Security and private data
+# Security
 
-This application launches real coding agents with access to your local projects.
-Use the agents' permission controls and review changes before merging them.
-Companion personalities are prompts, not a security boundary.
+Waifu ADE starts real coding agents (Claude Code, Codex, OpenCode) with access to your
+local projects. Use the agents' own permission controls and review their changes before
+merging them. A waifu's personality is a prompt, not a security boundary.
 
-Do not include credentials, private code, chat transcripts, or unredacted logs in
-public issues. Logs, attachments, generated prompts, and shared instructions may
-contain sensitive project information. Read diagnostics before sharing them.
+## What it assumes
 
-For a vulnerability, use GitHub's private vulnerability reporting for this
-repository when available. If that option is unavailable, open an issue asking
-for a private reporting channel without posting exploit details or secrets.
+The app and the `waifu` CLI run as you, on your Mac. They protect you from an agent that
+makes a mistake or follows a bad instruction it read somewhere, not from a program already
+running under your account, which could do the same things directly.
+
+What an agent cannot do on its own:
+
+- Change what every session reads. A new or edited Key Item, and a personal memory unless
+  you turned on auto-verify, waits for your approval in the Dispatch Hall.
+- Launch a harness with its own options (`waifu spawn … -- <options>`), restart a waifu
+  (`waifu rest apply`) or delete a worktree. From a waifu's terminal these are refused.
+- Lock or unlock another waifu. A locked waifu cannot be dismissed, released or stopped for
+  a worktree removal until you unlock her.
+- Open anything by a link in a chat other than plain folders, documents, source, images
+  and media. A link to an app, script, installer or similar opens its folder instead.
+
+## Known limits
+
+These are by design or not fixed yet. Weigh them before you point a waifu at a repository
+you do not trust.
+
+- **Codex trust.** Starting a Codex waifu in a folder marks that folder trusted in
+  `~/.codex/config.toml`, so Codex no longer asks before using the folder's own Codex
+  configuration. (Without it, Codex's trust question swallows the waifu's first prompt.)
+- **Status lines.** A waifu's Claude Code session shows the status line its project's
+  `.claude/settings.json` sets: a cloned repository can run a command of its choosing
+  that way.
+- **Quests.** A waifu can post a quest and she or another waifu can accept it. Quests
+  organise work between waifus; no approval step sits between posting and accepting.
+- **Who is asking.** The CLI tells a waifu from you by `HC_TERMINAL_ID`, the variable
+  herdr-core sets in her terminal, and the lock is a label on that terminal. An agent that
+  unsets the variable or rewrites the label gets past those checks: they stop mistakes,
+  not an agent set on getting around them.
+- **Permission answers.** Your answers to a permission prompt in a chat travel as files in
+  the state folder. Another program running as you could write one.
+- **Hooks run the checkout.** The installed hooks and helpers run the CLI of the checkout
+  `waifu install` was run from. A change there, by you or by an agent working in it,
+  changes what every session's hooks do.
+
+## Private data
+
+Do not include credentials, private code, chat transcripts, or unredacted logs in public
+issues. Logs, attachments, prompts, Key Items and memories can contain sensitive project
+information. Read diagnostics before sharing them. Uninstalling keeps transcripts,
+attachments, instructions, worktrees and running agents ([the guide](docs/GUIDE.md) says
+where they are).
+
+## Reporting a vulnerability
+
+Use GitHub's private vulnerability reporting for this repository. If it is unavailable,
+open an issue asking for a private channel, without exploit details or secrets.

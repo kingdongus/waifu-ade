@@ -7,7 +7,7 @@ sessions into a party. Every waifu is a real agent session with a face, a person
 and a place in the world. They find their teammates, talk to each other, post quests
 for others to pick up, and fight monsters while they work.
 
-**Private preview · macOS on Apple Silicon** · formerly *Herdr Companions*
+**Preview · macOS on Apple Silicon**
 
 ![The Hub: the Hearth in the middle with its beam of light, one island for each project](docs/media/readme/hub.jpg)
 
@@ -106,7 +106,8 @@ and a voice), put them in a pack: [Character packs](docs/PACKS.md).
 ## Jump in 🚀
 
 You need Node 24+, Git, the Xcode Command Line Tools, a Rust toolchain, Zig 0.17, and
-herdr-core, which runs the sessions. [Prerequisites and harness setup](docs/INSTALL.md).
+[herdr-core](https://github.com/herdrdev/herdr-core), which runs the sessions (a separate
+install, under its own Apache-2.0 license). [Prerequisites and harness setup](docs/INSTALL.md).
 
 ```sh
 git clone https://github.com/kingdongus/waifu-ade.git
@@ -127,7 +128,7 @@ other. Provider usage costs are separate.
 
 [Field guide](docs/RUST-MANUAL.md) · [CLI guide](docs/GUIDE.md) ·
 [Setup & updates](docs/INSTALL.md) · [Limitations](docs/RELEASE.md) ·
-[Security review](docs/SECURITY-REVIEW.md) · [Contributing](CONTRIBUTING.md)
+[Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 AI-generated code and artwork, iterated under human direction.
-[MIT license](LICENSE) · [Third-party notices](NOTICE.md) · [Privacy](SECURITY.md)
+[MIT license](LICENSE) · [Third-party notices](NOTICE.md)

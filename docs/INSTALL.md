@@ -4,7 +4,7 @@ This preview supports macOS on Apple Silicon. Install Node 24+, Git, and
 Xcode Command Line Tools (`xcode-select --install`) if needed. The installer
 compiles a small Swift clipboard helper.
 
-Install herdr-core (`hc`), which runs the agents' terminals:
+Install [herdr-core](https://github.com/herdrdev/herdr-core) (`hc`, Apache-2.0), which runs the agents' terminals:
 
 ```sh
 curl -fsSL https://releases.herdr.dev/core/install.sh | sh
@@ -19,7 +19,7 @@ To build the app you also need a Rust toolchain (1.95 or newer, from
 [rustup](https://rustup.rs)) and [Zig 0.17](https://ziglang.org/download/), which the
 terminal emulator is built with. Put `zig` on your PATH or set `ZIG` to its path.
 
-Clone, install the CLI and build the app (private-repository access is currently required):
+Clone, install the CLI and build the app:
 
 ```sh
 git clone https://github.com/kingdongus/waifu-ade.git
