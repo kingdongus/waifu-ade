@@ -326,7 +326,8 @@ impl HubView {
         };
         let name = self.roster.characters.get(&m.character).map_or(m.character.clone(), |c| c.name.clone());
         let n = self.uber_fx.state.ids.len();
-        let label = if n > 1 { format!("{name} · {n} sources") } else { name.clone() };
+        // One source is named; several are counted, and activating the plaque visits them in turn.
+        let label = if n > 1 { format!("{n} sources") } else { name.clone() };
         let status = if self.uber_fx.held {
             "System sleep prevented"
         } else if self.uber_fx.failed {
@@ -334,16 +335,14 @@ impl HubView {
         } else {
             "Sleep prevention pending"
         };
-        // As wide as its words need (the title, or the name if longer), up to 270: padding, sigil and gap take 76.
-        let text_w = (label.chars().count() as f64 * 7.).max(88.);
-        let w = (76. + text_w + 8.).clamp(180., 280.).min((self.viewport.width - 24.).max(1.));
-        let lines = ((label.chars().count() as f64 * 7.) / (w - 76.)).ceil().max(1.);
+        // One size whatever it says: a long name is cut short rather than widening or wrapping the plaque.
+        let w = 220_f64.min((self.viewport.width - 24.).max(1.));
         // That sleep is held off is what Ubermode is, and is said in the tooltip; only a state that is not that
         // has a line of its own.
         let shown = (!self.uber_fx.held).then_some(status);
-        // Padding 2 × 16 inside the frame, the title's line (20) and the name's (17 each); a status line adds 16.
+        // Padding 2 × 16 inside the frame, the title's line (20) and the label's (17); a status line adds 16.
         // The words are centred in that height, so the frame's edge never crowds them.
-        let h = 32. + 20. + lines * 17. + if shown.is_some() { 16. } else { 0. };
+        let h = 32. + 20. + 17. + if shown.is_some() { 16. } else { 0. };
         let d = window.scale_factor();
         let panel = self.uber_fx.panel(&self.repo, (w * d as f64).round() as u32, (h * d as f64).round() as u32, window);
         let icon = self.uber_fx.draw("ui/awake_sigil", [0., 0., 32., 32.], 1.);
@@ -356,7 +355,11 @@ impl HubView {
             .w(px(w as f32))
             .min_h(px(h as f32))
             .cursor_pointer()
-            .aria_label(format!("Ubermode on. {status}. Locate {name}."))
+            .aria_label(if n > 1 {
+                format!("Ubermode on. {status}. {n} sources: locate them in turn.")
+            } else {
+                format!("Ubermode on. {status}. Locate {name}.")
+            })
             .track_focus(&self.uber_fx.focus)
             .tab_index(0)
             .border_1()
@@ -366,8 +369,12 @@ impl HubView {
             .hover(|d| d.opacity(1.))
             .active(|d| d.opacity(0.88))
             .tooltip(move |window, cx| {
-                gpui_component::tooltip::Tooltip::new(format!("Ubermode on. {status}. Locate {name}. Activate again to cycle sources."))
-                    .build(window, cx)
+                gpui_component::tooltip::Tooltip::new(if n > 1 {
+                    format!("Ubermode on. {status}. {n} sources: click to locate them in turn.")
+                } else {
+                    format!("Ubermode on. {status}. Locate {name}.")
+                })
+                .build(window, cx)
             })
             .child(panel)
             .child(
@@ -388,7 +395,7 @@ impl HubView {
                             .text_color(hex(0xf0dfc2))
                             .child(div().text_size(px(15.)).child("UBER MODE"))
                             .children(shown.map(|status| div().text_size(px(11.)).child(status)))
-                            .child(div().text_size(px(12.)).child(label)),
+                            .child(div().text_size(px(12.)).whitespace_nowrap().overflow_hidden().text_ellipsis().child(label)),
                     ),
             )
             .on_click(cx.listener(|h, ev: &gpui::ClickEvent, window, cx| {
