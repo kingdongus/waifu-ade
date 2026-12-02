@@ -294,9 +294,9 @@ impl Main {
                                 }))
                                 .tooltip(move |window, cx| {
                                     gpui_component::tooltip::Tooltip::new(if locked {
-                                        "Locked: nothing dismisses her until she is unlocked"
+                                        "Locked - cannot be dismissed"
                                     } else {
-                                        "Lock against dismissal"
+                                        "Not locked"
                                     })
                                     .build(window, cx)
                                 })

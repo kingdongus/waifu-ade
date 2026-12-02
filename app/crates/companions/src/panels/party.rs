@@ -152,22 +152,21 @@ impl Main {
             let mut header = div()
                 .w_full()
                 .min_w_0()
-                .h(px(26.))
+                .min_h(px(crate::controls::DEFAULT))
                 .flex()
                 .gap(px(crate::tokens::space::M))
                 .items_center()
-                .child(self.group_toggle(&pkey, basename(&project).to_string(), &summary(&group), shut, cx));
+                .child(self.group_toggle(&pkey, basename(&project).to_string(), &summary(&group), shut, true, cx));
             if let Some(source) = eligible {
                 let busy = self.is_busy(&format!("project-add:{project}"));
                 let (p, t, s) = (project.clone(), source.terminal.clone(), source.spawn.clone());
                 let id = format!("party-project-add-{project}");
-                header = header.child(
-                    self.reach(&id, button(id.clone(), if busy { "…".into() } else { "+".into() }), cx).px(px(8.)).py(px(2.)).on_click(
+                header =
+                    header.child(square(self.reach(&id, button(id.clone(), if busy { "…".into() } else { "+".into() }), cx)).on_click(
                         cx.listener(move |this, _, _, cx| {
                             this.project_add(&p, &t, &s, false, cx);
                         }),
-                    ),
-                );
+                    ));
             }
             if let Some(n) = self.notices.get(&format!("project-add:{project}")) {
                 header = header.child(small(n.clone(), 0xeee5d3));
@@ -210,7 +209,17 @@ impl Main {
         }
     }
 
-    pub(super) fn group_toggle(&self, key: &str, name: String, summary: &str, shut: bool, cx: &mut Context<Self>) -> Stateful<Div> {
+    /// A project's or a worktree's heading, which folds its group: the chevron, the name in the panels'
+    /// heading face (a project's larger), and how many work there.
+    pub(super) fn group_toggle(
+        &self,
+        key: &str,
+        name: String,
+        summary: &str,
+        shut: bool,
+        project: bool,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
         let k = key.to_string();
         let id = format!("party-toggle-{key}");
         self.reach(&id, div().id(SharedString::from(id.clone())), cx)
@@ -220,11 +229,9 @@ impl Main {
             .flex_1()
             .min_w_0()
             .overflow_hidden()
-            .h(px(22.))
             .flex()
             .gap(px(crate::tokens::space::S))
             .items_center()
-            .text_size(px(crate::tokens::text::CAPTION))
             .text_color(hex(colors::LIGHT))
             .cursor_pointer()
             .on_click(cx.listener(move |this, _, _, cx| {
@@ -233,12 +240,23 @@ impl Main {
                 }
                 cx.notify();
             }))
-            .child(div().flex_1().min_w_0().whitespace_nowrap().overflow_hidden().child(format!("{} {name}", if shut { "▸" } else { "▾" })))
+            .child(crate::ui::action_icon(if shut { crate::ui::ActionIcon::Folded } else { crate::ui::ActionIcon::Unfolded }))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .whitespace_nowrap()
+                    .overflow_hidden()
+                    .text_ellipsis()
+                    .font_family(crate::tokens::HEADING_FONT)
+                    .text_size(px(if project { crate::tokens::text::SECTION } else { crate::tokens::text::EMPHASIS }))
+                    .child(name),
+            )
             .child(
                 div()
                     .flex_none()
                     .whitespace_nowrap()
-                    .text_size(px(crate::tokens::text::CAPTION))
+                    .text_size(px(crate::tokens::text::BODY))
                     .text_color(hex(DIM))
                     .child(summary.to_string()),
             )
@@ -266,21 +284,19 @@ impl Main {
         let source = group.iter().find(|m| m.can_launch()).cloned();
         let wkey = format!("worktree:{path}");
         let shut = self.party_collapsed.contains(&wkey);
-        let mut controls = div().flex_none().h(px(22.)).flex().gap(px(crate::tokens::space::S)).items_center();
+        let mut controls = div().flex_none().flex().gap(px(crate::tokens::space::S)).items_center();
         if let Some(src) = &source {
             let add_key = format!("add:{path}");
             let busy = self.is_busy(&add_key);
             let (p, t) = (path.to_string(), src.terminal.clone());
             let id = format!("party-add-{path}");
             controls = controls.child(
-                self.reach(&id, button(id.clone(), if busy { "…".into() } else { "+".into() }), cx)
-                    .px(px(8.))
-                    .py(px(2.))
+                square(self.reach(&id, button(id.clone(), if busy { "…".into() } else { "+".into() }), cx))
                     .on_click(cx.listener(move |this, _, _, cx| this.add_companion(&p, &t, false, cx))),
             );
             let (m1, m2) = (src.clone(), src.clone());
             let id = format!("party-rename-{path}");
-            controls = controls.child(self.reach(&id, button(id.clone(), "✎".into()), cx).px(px(8.)).py(px(2.)).on_click(cx.listener(
+            controls = controls.child(square(self.reach(&id, button(id.clone(), "✎".into()), cx)).on_click(cx.listener(
                 move |this, ev: &gpui::ClickEvent, _, cx| {
                     let (ox, oy, _, _) = this.page_box.get();
                     this.rename_at = Some((f64::from(ev.position().x) - ox, f64::from(ev.position().y) - oy));
@@ -290,9 +306,7 @@ impl Main {
             let main = path == project;
             let id = format!("party-nuke-{path}");
             controls = controls.child(
-                self.reach(&id, button(id.clone(), "☢".into()), cx)
-                    .px(px(8.))
-                    .py(px(2.))
+                square(self.reach(&id, button(id.clone(), "☢".into()), cx))
                     .text_color(hex(if main { 0xf0bc75 } else { crate::tokens::ERROR }))
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.edit_worktree(&m2, if main { WorktreeMode::RemoveProject } else { WorktreeMode::Delete }, cx);
@@ -306,19 +320,20 @@ impl Main {
             .min_w_0()
             .flex()
             .flex_col()
-            .gap(px(crate::tokens::space::XS))
-            .px(px(4.))
+            .gap(px(crate::tokens::space::M))
+            .p(px(crate::tokens::space::M))
+            .rounded(px(4.))
             .border_1()
             .border_color(hex(colors::DARK))
             .child(
                 div()
                     .w_full()
                     .min_w_0()
-                    .h(px(26.))
+                    .min_h(px(crate::controls::DEFAULT))
                     .flex()
                     .gap(px(crate::tokens::space::M))
                     .items_center()
-                    .child(self.group_toggle(&wkey, heading, &summary(group), shut, cx))
+                    .child(self.group_toggle(&wkey, heading, &summary(group), shut, false, cx))
                     .child(controls),
             );
         if let Some(n) = self.notices.get(&format!("add:{path}")) {
@@ -762,4 +777,9 @@ impl Main {
             cx,
         );
     }
+}
+
+/// A panel button with a sign for a label (+, ✎, ☢): square, at a panel button's height, the sign in its middle.
+fn square(button: Stateful<Div>) -> Stateful<Div> {
+    button.w(px(crate::controls::DEFAULT)).h(px(crate::controls::DEFAULT)).px_0().py_0().justify_center().items_center()
 }

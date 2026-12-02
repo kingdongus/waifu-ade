@@ -65,12 +65,15 @@ pub enum ActionIcon {
     Lock,
     /// Not locked.
     Unlock,
+    /// A folded group (a chevron to the right) and an open one (pointing down).
+    Folded,
+    Unfolded,
 }
 
 /// An action's icon at its drawn size, 16 px. The files' paths are made once.
 pub fn action_icon(icon: ActionIcon) -> AnyElement {
     use ActionIcon::*;
-    const ALL: [ActionIcon; 11] = [Terminal, Chat, Locate, Rest, Dismiss, Link, Clear, Search, Attach, Lock, Unlock];
+    const ALL: [ActionIcon; 13] = [Terminal, Chat, Locate, Rest, Dismiss, Link, Clear, Search, Attach, Lock, Unlock, Folded, Unfolded];
     let file = |icon| match icon {
         Terminal => "action_terminal",
         Chat => "action_chat",
@@ -83,6 +86,8 @@ pub fn action_icon(icon: ActionIcon) -> AnyElement {
         Attach => "action_attach",
         Lock => "action_lock",
         Unlock => "action_unlock",
+        Folded => "action_folded",
+        Unfolded => "action_unfolded",
     };
     static PATHS: std::sync::OnceLock<Vec<(ActionIcon, std::sync::Arc<Path>)>> = std::sync::OnceLock::new();
     let paths = PATHS.get_or_init(|| {
@@ -243,11 +248,7 @@ pub fn uber_button(id: impl Into<SharedString>, repo: &Path, on: bool) -> Statef
 /// nothing may dismiss her.
 pub fn lock_button(button: Stateful<Div>, locked: bool) -> Stateful<Div> {
     use gpui::prelude::FluentBuilder;
-    let (icon, said) = if locked {
-        (ActionIcon::Lock, "Locked: nothing dismisses her · click to unlock")
-    } else {
-        (ActionIcon::Unlock, "Not locked · click to lock against dismissal")
-    };
+    let (icon, said) = if locked { (ActionIcon::Lock, "Locked - cannot be dismissed") } else { (ActionIcon::Unlock, "Not locked") };
     icon_only(button, icon, said).when(locked, |d| d.bg(hex(0x4a4430)).border_color(hex(crate::GOLD)))
 }
 

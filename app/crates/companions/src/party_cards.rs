@@ -240,24 +240,16 @@ pub fn card(
 }
 
 /// `place`: where she works, shown in place of her sub-agents' counts (the card has room for one line).
-pub fn live_body(repo: &Path, m: &Member, row: Option<&ChildRow>, id: &str, place: Option<String>) -> Div {
-    let (label, _) = status(m);
+pub fn live_body(repo: &Path, row: Option<&ChildRow>, id: &str, place: Option<String>) -> Div {
+    // Her state is the mark beside her name; the body starts with her meters.
     div()
         .w_full()
         .min_w_0()
         .flex()
         .flex_col()
         .gap(px(crate::tokens::space::XS))
+        .mt(px(3.))
         .text_color(hex(0xeee9dd))
-        .child(
-            div()
-                .mt(px(3.))
-                .font_family(crate::tokens::HEADING_FONT)
-                .text_size(px(crate::tokens::text::SECTION))
-                .line_height(px(22.))
-                .text_center()
-                .child(label),
-        )
         .child(crate::vitals::party_meters(repo, row.and_then(|r| r.vitals.as_ref()), id))
         .child(
             div()
@@ -298,7 +290,7 @@ impl Main {
                 companion_hub::world::worktree_label(companion_hub::world::basename(&m.worktree))
             )
         });
-        let mut body = live_body(&self.repo, m, row, &id, place);
+        let mut body = live_body(&self.repo, row, &id, place);
         let memory_member = m.clone();
         let memories_id = format!("{id}-memories");
         body = body.child(
@@ -359,11 +351,7 @@ impl Main {
                         cx,
                     ),
                     if locked { crate::ui::ActionIcon::Lock } else { crate::ui::ActionIcon::Unlock },
-                    if locked {
-                        format!("{name} is locked: nothing dismisses her · unlock")
-                    } else {
-                        format!("Lock {name} against dismissal")
-                    },
+                    if locked { "Locked - cannot be dismissed" } else { "Not locked" },
                 )
                 .flex_none()
                 .w(px(44.))
