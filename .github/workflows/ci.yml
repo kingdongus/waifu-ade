@@ -15,7 +15,7 @@ jobs:
       - run: npm test
       - run: npm run check:assets
 
-  # The Rust client (app/, see app/PROGRESS.md). The fixture check runs the TS
+  # The Rust client (app/, see app/AGENTS.md). The fixture check runs the TS
   # store against app/fixtures: a state-format change on the TS side must be
   # regenerated (node scripts/build-state-fixtures.ts) and the Rust types follow.
   rust:

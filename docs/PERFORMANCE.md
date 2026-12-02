@@ -548,9 +548,8 @@ once an island; a mist bank with no strength is not painted; a biome's manifest 
 the pillar layer joins its file paths once.
 
 **What this does not cover.** The fixture runs the weather's natural cycle, with no event
-forced and few fights. The suspicions in `docs/PERFORMANCE-SUGGESTIONS.md` about a forced
-weather event at full particle budget, thirty fighters and an island materialising are untested
-by these cases and still open.
+forced and few fights. A forced weather event at full particle budget, thirty fighters and an
+island materialising are untested by these cases.
 
 ## The sky beam and the denser flow (2026-11-17)
 

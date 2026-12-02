@@ -1,5 +1,5 @@
 {
-  "name": "Hearth RPG UI \u2014 P0 V1",
+  "name": "Hearth RPG UI — P0 V1",
   "version": "1.0.0",
   "assets": [
     {
@@ -970,34 +970,6 @@
       "tileGridPx": 16
     },
     {
-      "path": "reference_icons/02_quest_journal_32.png",
-      "width": 32,
-      "height": 32,
-      "format": "RGBA",
-      "tileGridPx": 16
-    },
-    {
-      "path": "reference_icons/03_party_32.png",
-      "width": 32,
-      "height": 32,
-      "format": "RGBA",
-      "tileGridPx": 16
-    },
-    {
-      "path": "reference_icons/04_instruction_manual_32.png",
-      "width": 32,
-      "height": 32,
-      "format": "RGBA",
-      "tileGridPx": 16
-    },
-    {
-      "path": "reference_icons/05_settings_32.png",
-      "width": 32,
-      "height": 32,
-      "format": "RGBA",
-      "tileGridPx": 16
-    },
-    {
       "path": "sprites/hall/nine_slice/hall_sidebar_48.png",
       "width": 48,
       "height": 48,
@@ -1289,6 +1261,6 @@
   "notes": {
     "previewIsRuntimeAsset": false,
     "journalImplementation": "native UI layout styled with sprites",
-    "9slice": "Slice 16px on 48\u00d748 source; repeat middle edges; draw texture fill underneath"
+    "9slice": "Slice 16px on 48×48 source; repeat middle edges; draw texture fill underneath"
   }
 }

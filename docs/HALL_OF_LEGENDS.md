@@ -25,8 +25,7 @@ Locate and Chat actions; quest links reuse the journal's existing detail window.
 Selection, search, project filter and scroll positions survive ordinary live
 updates and closing/reopening the Hall. Details expose selectable names/values.
 
-Artwork comes from `docs/art/hall-of-legends`. Only 38 new runtime PNGs were
-imported; P0 assets are shared. Nine-slice masters and ornaments use the same
+The Hall has 38 PNGs of its own and shares the rest with the other panels. Nine-slice masters and ornaments use the same
 bounded, device-resolution cache as the journal, with nearest-neighbour art and
 native text. The Hall is a retained view, independent of world animation.
 

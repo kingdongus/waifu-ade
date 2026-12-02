@@ -34,26 +34,8 @@ place to look before changing that part.
 | Party cards, the Hall of Legends | [PARTY_CARDS.md](PARTY_CARDS.md), [HALL_OF_LEGENDS.md](HALL_OF_LEGENDS.md) |
 | Key Items, memories | [KEY_ITEMS_ARTIFACTS.md](KEY_ITEMS_ARTIFACTS.md), [CHARACTER_MEMORIES.md](CHARACTER_MEMORIES.md) |
 
-Many of these name a "handoff": a package of artwork with its own manifest, imported by a
-script in `scripts/import-*`. The document records how that package was fitted in.
-
-## Records of a moment
-
-True when written, not maintained since. Read them for why something is as it is, not for
-what the code does now.
-
-| File | Written | What it is |
-|---|---|---|
-| [RUST-ARCHITECTURE.md](RUST-ARCHITECTURE.md) | 2026-11-14 | A review of the app's structure with six suggestions; progress is recorded under each. Its line counts are of that day |
-| [PERFORMANCE-SUGGESTIONS.md](PERFORMANCE-SUGGESTIONS.md) | 2026-11-16 | Unmeasured suspicions about what the newer features cost; its status note says which were settled |
-| [PUBLICATION-AUDIT.md](PUBLICATION-AUDIT.md) | 2026-11-08 | What was checked before the first private snapshot |
-| [FEATURE_QUEUE.md](FEATURE_QUEUE.md) | | The queue of requested features: nothing pending, and what was completed from it |
-| [`../app/PROGRESS.md`](../app/PROGRESS.md) | through November 2026 | The log of building the Rust app, newest first |
 
 ## Folders
 
-- `art/` holds the handoff packages as delivered, one folder for each (weather, pillars,
-  flora-readability, memories and so on), with `art/ASSET_RETENTION.md` on what is kept and
-  why. They are sources: the app reads what the import scripts made of them, not these.
 - `media/readme/` holds the README's screenshots. The other folders of `media/` and its
   `*.json` files are the captures and measurements that the documents above cite.

@@ -57,8 +57,7 @@ settings, task events or reward semantics. Cached terrain and Hearth buildings
 remain independent of ambient animation.
 
 Art lives in `app/assets/ambient`; all 30 atlases, 90 strips and 360 source frames
-are retained unchanged. V1's 96 PNG files remain byte-identical. Source handoff
-documents are in `docs/art/ambient-life` and its `v2` subfolder.
+are kept as delivered.
 Pure Rust tests verify pixel equivalence, seeds, timing, motion caps, clearance,
 real scene placement and paused clocks. Native checks:
 

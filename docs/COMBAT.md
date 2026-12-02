@@ -89,14 +89,10 @@ combat-reduced combat-waiting combat-needs-input combat-success combat-cancelled
 combat-failed combat-historical combat-click combat-drag combat-mail` exercises
 isolated native windows; no live agent tasks are sent by these checks.
 
-## Enemy roster import
+## Enemy rosters
 
-`scripts/import-enemy-rosters.py` imports the 13 replacement handoffs and the Forest
-handoff from the asset staging folder. Only runtime PNGs and source manifests are
-copied into `app/assets/combat/rosters`; source art and previews stay outside the
-app. Every imported PNG is SHA-256 checked against its handoff. Legacy PNGs remain
-on disk but are not selected by the new catalogue. The renderer loads chosen
-frames on demand through its existing bounded pixel cache.
+Each biome's roster is in `app/assets/combat/rosters`: runtime PNGs and their manifests.
+The renderer loads chosen frames on demand through its existing bounded pixel cache.
 
 Native `enemy-roster-<biome>` smoke cases require at least one hit-pose draw, in
 addition to the existing combat lifecycle and interaction checks. Pure tests check

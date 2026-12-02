@@ -5,18 +5,8 @@ Saved layout choices from earlier versions are ignored and dropped on the next
 settings save. All other preferences are preserved. Test previews and native
 benchmarks use this same scene.
 
-The supplied native art and handoff are in `app/assets/hearth/sanctuary_v2`.
-Reimport from the art team's working directory with:
-
-```sh
-node scripts/import-hearth-v2.ts /path/to/assets/v2
-node scripts/import-hearth-v2.ts /path/to/assets/v2 --check
-```
-
-The importer validates dimensions, anchors, source hashes, binary transparency
-and the 16-color palette before writing. It copies the native PNGs unchanged;
-source cutout masks and high-resolution illustrations are not reapplied. The
-32 drawable sprites include the five reference assemblies, body layers, common
+The native art is in `app/assets/hearth/sanctuary_v2`: PNGs with binary transparency in a
+16-colour palette. The 32 drawable sprites include the five reference assemblies, body layers, common
 foundation and crown pieces. Emission masks retain their authored coverage.
 
 ## Composition and navigation

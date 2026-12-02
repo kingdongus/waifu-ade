@@ -173,30 +173,15 @@ one a second at its busiest; two to five of its packets fly at once, at most 18 
 all islands. A busier island's packets are larger and brighter. Pauses discard timing debt.
 Sources gather for 0.55 seconds, follow stable world-space curves for 2–5 seconds,
 and produce a capped 0.8-second additive reception. Existing idle light stays intact.
-All 14 biome profiles and five Beacon receiving masks come from the handoffs;
-`scripts/import-resonance-flow.py` preserves source assets and writes checksums.
+Each of the 14 biomes has its own packet profile, and the Beacon has five receiving masks.
 
 Chat transcripts measure their own panel bounds and use the available width, reserving
 side padding, the waifu portrait and a Pin gutter. Resizing reflows cached rows.
 
 
-Waifu batch five added 21 waifus (93 at that release). Its import manifest is
-`art/character-batches/batch-five.json`; `src/roster/batch-five.ts` contains
-first-pass voices inferred from the supplied art and working-pose notes.
-Gilgamesh retains his existing identity with the supplied replacement portraits
-and 128×128 walking sprites.
-The importer accepts independent frame width and height; generated display frames
-retain source pixels at 2× and use the same bounds for rendering and interaction.
-
-Waifu batch six adds 33 completed waifus, bringing the roster to 126. Its
-manifest is `art/character-batches/batch-six.json`; the first-pass voices in
-`src/roster/batch-six.ts` are inferred from supplied design and working-pose notes.
-All seven portrait states and four-direction walking atlases are imported unchanged,
-with authored registration, frame timing, and sizes. Small waifus retain their
-smaller footprint inside the supplied 32×32 cells. Insane Baby is not imported:
-the source manifest lists it as unfinished and supplies no complete package.
-
-Batch seven brings the roster to 134. Thug Duo shares one 64×32 walking frame per pose so both partners move together. Until the two missing expressions arrive, its blocked portrait uses devastated and its done portrait uses neutral. The replacements are listed in `art/character-batches/batch-seven.json`.
+Walking frames keep their source pixels and size, from 16 to 128 pixels a frame, so a small
+waifu stays small beside a large one. Thug Duo shares one 64×32 walking frame per pose so
+both partners move together.
 
 All Hearth buildings use their opaque silhouettes for pointer interaction, allowing
 clicks and hover transitions through transparent overlapping corners.

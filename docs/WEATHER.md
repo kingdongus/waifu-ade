@@ -10,7 +10,7 @@ Clocks pause when the world is hidden, paused, weather is disabled, or reduced m
 
 ## Rendering
 
-All 14 handoffs are archived under `docs/art/weather`; their checksummed masks are in `app/assets/weather`. Forest's differently shaped profile is normalized in `profiles.json`; the original is retained. Masks keep their full animation canvases and are uploaded once. GPU nearest sampling handles tiny effects without overlapping pixel stamps at low zoom; finite mist uses linear sampling.
+Each biome's weather masks are in `app/assets/weather`. Forest's differently shaped profile is normalized in `profiles.json`; the original is retained. Masks keep their full animation canvases and are uploaded once. GPU nearest sampling handles tiny effects without overlapping pixel stamps at low zoom; finite mist uses linear sampling.
 
 Receiver candidates occupy a stable 30-world-unit hashed grid. Growth reveals candidates rather than shifting them. Current rendered terrain support, material fields and scenery alpha masks reject unsupported/covered receivers. Opaque canopy/roof columns suppress precipitation below them, preventing duplicate ground hits. Ground splash frames follow the corresponding drop's final 150ms, never an independent timer. No water impacts are fabricated.
 

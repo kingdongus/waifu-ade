@@ -8,6 +8,6 @@ Search covers titles and full content, including file paths in the existing file
 
 Manual artwork selection counts usage excluding the current item, sorts unused choices first, allows reuse, and affects only that item. Cosmetic edits do not add projects to the broadcast audience. Editing and choosing artwork use inline views, not modal overlays. Escape returns from the picker/editor before closing the library; Cancel discards a draft. Global scope remains explicitly distinct from dormant (empty project scope), honoring the existing product behavior.
 
-Runtime assets are in `app/assets/ui/key_items`; source handoff guidance and checksum inventory are in `docs/art/key-items`. All package checksums were verified before importing the 640 artifact exports and six reusable UI assets. Source atlases and demo data are not runtime assets.
+The 640 artifact images and six reusable UI assets are in `app/assets/ui/key_items`.
 
 Validation: Rust storage tests (4) and TypeScript inventory tests (7) pass, along with TypeScript type checking and a release build. Native isolated fixtures cover 100/150-item libraries, narrow and project-scoped panels, content search and empty results, global filtering, artwork selection/persistence, picker Escape, draft cancellation, and targeted/global/removed-scope/dormant/partial-failure broadcasts. Native screenshots were inspected on the available high-density display. Full assistive-technology certification and physical 1× display review remain outside this validation.

@@ -60,7 +60,6 @@ extent 340, then their material/feature masks. All use the same camera scale.
 Separate grayscale and light/dark alpha sheets accompany each profile.
 
 ```sh
-node scripts/import-terrain-identity.ts /path/to/forest_terrain_identity --check
 cargo test --manifest-path app/Cargo.toml -p companion-hub --test identities --locked --offline
 cargo run --manifest-path app/Cargo.toml -p companion-hub --example identity-review \
   --locked --offline -- forest /tmp/forest-review

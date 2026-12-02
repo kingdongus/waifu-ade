@@ -1,9 +1,8 @@
 # Ecological growth
 
-The native Hub uses the 14 `*_ecological_growth` handoffs from the v2 asset delivery. Thirty plant families share one reversible growth model. The importer copies 60 supplied PNGs unchanged, generates one mirrored moss patch, and records source SHA-256 hashes, alpha bounds, dimensions and anchors in `app/assets/ecology/catalogue.json`. Mature endpoints continue to use the existing biome library.
+Thirty plant families share one reversible growth model. Their 61 PNGs (one a mirrored moss patch), with alpha bounds, dimensions and anchors, are listed in `app/assets/ecology/catalogue.json`. Mature endpoints use the biome library.
 
 ```sh
-node scripts/import-ecology.ts /path/to/v2/handoffs
 cargo test --manifest-path app/Cargo.toml -p companion-hub --offline
 python3 scripts/smoke-hearth.py ecology-forest-cycle ecology-swamp-held ecology-forest-night
 cargo run --manifest-path app/Cargo.toml -p companion-hub --example ecology-proof -- /tmp/ecology-verified

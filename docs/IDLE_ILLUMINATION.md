@@ -82,7 +82,6 @@ cover these materials. `WAIFU_LIGHTING_EMITTER` isolates `beacon`,
 mask paths and pool data. The Hub log reports whether idle illumination is on.
 
 ```sh
-python3 scripts/import-idle-illumination.py /path/to/handoffs
 python3 scripts/smoke-hearth.py idle-hearth-night-off idle-hearth-night-on --output /tmp/idle-review
 cargo run --manifest-path app/Cargo.toml -p companion-hub --example idle-proof --offline -- /tmp/idle-review
 ```

@@ -20,7 +20,7 @@ Peripheral props use a support-margin opacity envelope: they resolve inside supp
 
 Ground, background scenery and foreground scenery are separately retained. Lifecycle alpha is applied once per contribution; UI remains outside it. Spire and scenery lights fade with their owners and retain their normal baseline during settled growth. Existing resonance packets can drain while outgoing activity stops through the unchanged flow system; lifecycle never creates accounting or reception events.
 
-The twelve verified handoff masks live under `app/assets/lifecycle`, with provenance under `docs/art/island-lifecycle`. Forest uses sage binding traces and loam fragments; Crystal Cavern uses violet facet stitches and chips. Other biomes receive the shared lifecycle/support behavior without invented biome-specific art.
+The twelve masks live under `app/assets/lifecycle`. Forest uses sage binding traces and loam fragments; Crystal Cavern uses violet facet stitches and chips. Other biomes receive the shared lifecycle/support behavior without invented biome-specific art.
 
 Traces are gated to changing boundary samples or presence transitions. Active combat suppresses edge decoration on its island; actor/label regions and nearby resonance packets are excluded. Fragments move inward/outward by at most ten world units. Limits: twelve per island, forty-eight across visible islands; no tiny effects below 100px island width or offscreen. Assets retain their registered canvases, use nearest sampling and ordinary alpha blending, and follow ambient daylight. There are no extra lights or settled-state breathing effects.
 

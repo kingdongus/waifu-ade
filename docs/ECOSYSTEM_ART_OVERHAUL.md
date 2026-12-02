@@ -1,12 +1,10 @@
-# Ecosystem art overhaul
+# Ecosystem art
 
-The native satellite renderer integrates all fourteen `*_ecosystem_art_overhaul` packages from the v2 handoffs. The remaining-clutter collection indexes the thirteen non-forest packages; it does not supply another set to scatter. Existing terrain-identity profiles, fauna, work accounting, navigation, and spires remain authoritative.
+Each of the fourteen biomes has its own props on its islands. Terrain-identity profiles, fauna, work accounting, navigation, and spires decide where they may go.
 
-## Imported art
+## The art
 
-`scripts/import-ecosystem.ts` imports 230 prepared individual props unchanged, including 42 landmark alternatives, 30 explicit growth families (89 stage images), and 28 aligned R8 emission masks. It verifies dimensions, source SHA-256, binary alpha, palette size, occupied bottom rows, and emission registration. Runtime sprites live in `app/assets/ecosystem`; manifests, placement contracts, migration maps, masks and implementation notes live in `app/assets/ecosystem`.
-
-Run `node --disable-warning=ExperimentalWarning scripts/import-ecosystem.ts [handoffs-directory]` to reproduce the import. Original generation canvases, review compositions, and source ZIPs are not runtime assets.
+`app/assets/ecosystem` holds 230 individual props, including 42 landmark alternatives, 30 growth families (89 stage images), and 28 aligned R8 emission masks, with their manifests, placement contracts and migration maps.
 
 ## Placement and migration
 

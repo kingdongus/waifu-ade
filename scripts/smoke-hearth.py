@@ -706,71 +706,22 @@ CASES["lighting-record"] = dict(CASES["lighting-dusk"], seconds=6.5)
 
 CASES["hearth-settings"] = dict(count=3, args=["--window","1440x960","--panel","settings"], menu_expect="page=Workshop section=graphics")
 
-# Every imported character gets a real chat/portrait and walking-sprite check.
-batch_cast = [c["id"] for c in json.loads((REPO / "art/character-batches/batch-two.json").read_text())["characters"]]
-for character in batch_cast:
+# Every waifu of the base cast gets a chat/portrait check, and her walking sprite one in a group of five.
+roster_cast = list(json.loads((REPO / "app/assets/roster.json").read_text())["characters"])
+for character in roster_cast:
     CASES["roster-"+character] = dict(count=1, characters=[character], idle=True, expected=0, hearth=False,
         chat_history=2, window="chat:tH0", args=["--focus-project", "project-0", "--zoom", "1", "--terminal", "tH0"])
-CASES["roster-batch-party"] = dict(count=len(batch_cast), characters=batch_cast, idle=True, expected=0,
-    args=["--panel", "party", "--window", "1440x960"], window="panel:party")
-for group in range(3):
-    CASES[f"roster-walks-{group}"] = dict(count=5, characters=batch_cast[group*5:group*5+5], same_project=True,
-        idle=True, expected=0, hearth=False, args=["--focus-project", "project-0", "--zoom", "0.8"])
-
-# Batch three: new/refresh portraits, plus every replaced walking atlas.
-batch_three = json.loads((REPO / "art/character-batches/batch-three.json").read_text())["characters"]
-for character in (c["id"] for c in batch_three if c.get("portraits")):
-    CASES["roster-three-"+character] = dict(count=1, characters=[character], idle=True, expected=0, hearth=False,
-        chat_history=2, window="chat:tH0", args=["--focus-project", "project-0", "--zoom", "1", "--terminal", "tH0"])
-new_cast = [c["id"] for c in batch_three if c["change"] == "new"]
-CASES["roster-three-party"] = dict(count=len(new_cast), characters=new_cast, idle=True, expected=0,
-    args=["--panel", "party", "--window", "1440x960"], window="panel:party")
-for start in range(0, len(batch_three), 5):
-    cast = [c["id"] for c in batch_three[start:start+5]]
-    CASES[f"roster-three-walks-{start//5}"] = dict(count=len(cast), characters=cast, same_project=True,
-        idle=True, expected=0, hearth=False, args=["--focus-project", "project-0", "--zoom", "1.2"])
-
-# Batch four includes full-size 128px cosmic creatures and multi-body sprites.
-batch_four = json.loads((REPO / "art/character-batches/batch-four.json").read_text())["characters"]
-for character in (c["id"] for c in batch_four):
-    CASES["roster-four-"+character] = dict(count=1, characters=[character], idle=True, expected=0, hearth=False,
-        chat_history=2, window="chat:tH0", args=["--focus-project", "project-0", "--zoom", "1", "--terminal", "tH0"])
-CASES["roster-four-party"] = dict(count=len(batch_four), characters=[c["id"] for c in batch_four], idle=True, expected=0,
-    args=["--panel", "party", "--window", "1440x960"], window="panel:party")
-for start in range(0, len(batch_four), 5):
-    cast = [c["id"] for c in batch_four[start:start+5]]
-    CASES[f"roster-four-walks-{start//5}"] = dict(count=len(cast), characters=cast, same_project=True,
-        idle=True, expected=0, hearth=False, args=["--window", "1600x1000", "--focus-project", "project-0", "--zoom", "0.9"])
-CASES["roster-four-scale"] = dict(count=4, characters=["miso", "maurice", "nyalathotep", "azathoth"], same_project=True,
+for start in range(0, len(roster_cast), 5):
+    cast = roster_cast[start:start+5]
+    CASES[f"roster-walks-{start//5}"] = dict(count=len(cast), characters=cast, same_project=True, idle=True, expected=0,
+        hearth=False, args=["--window", "1600x1000", "--focus-project", "project-0", "--zoom", "0.9"])
+# Small, regular and 128px waifus side by side, and a large one arriving and leaving.
+CASES["roster-scale"] = dict(count=4, characters=["miso", "maurice", "nyalathotep", "azathoth"], same_project=True,
     idle=True, expected=0, hearth=False, args=["--window", "1600x1000", "--focus-project", "project-0", "--zoom", "1"])
-CASES["roster-four-live-size"] = dict(count=1, characters=["miso", "azathoth"], same_project=True,
+CASES["roster-live-size"] = dict(count=1, characters=["miso", "azathoth"], same_project=True,
     idle=True, expected=0, hearth=False, record_world=True, population_cycle=[(2., 2), (9., 1)], seconds=24,
     args=["--focus-project", "project-0", "--zoom", "0.8"])
-
-# Batch five keeps the rectangular ensemble and enlarged spider at source scale.
-batch_five = json.loads((REPO / "art/character-batches/batch-five.json").read_text())["characters"]
-for character in (c["id"] for c in batch_five):
-    CASES["roster-five-"+character] = dict(count=1,characters=[character],idle=True,expected=0,hearth=False,
-        chat_history=2,window="chat:tH0",args=["--focus-project","project-0","--zoom","1","--terminal","tH0"])
-for start in range(0,len(batch_five),5):
-    cast=[c["id"] for c in batch_five[start:start+5]]
-    CASES[f"roster-five-walks-{start//5}"] = dict(count=len(cast),characters=cast,same_project=True,idle=True,expected=0,hearth=False,
-        args=["--window","1600x1000","--focus-project","project-0","--zoom","0.9"])
-# Batch six: every completed source package participates in native roster checks.
-batch_six = json.loads((REPO / "art/character-batches/batch-six.json").read_text())["characters"]
-for start in range(0,len(batch_six),5):
-    cast=[c["id"] for c in batch_six[start:start+5]]
-    CASES[f"roster-six-walks-{start//5}"] = dict(count=len(cast),characters=cast,same_project=True,idle=True,expected=0,hearth=False,
-        args=["--window","1600x1000","--focus-project","project-0","--zoom","1.2"])
-for character in ["tobacco-baby","piggofant","peachy-seel","balaclava-titan"]:
-    CASES["roster-six-"+character] = dict(count=1,characters=[character],idle=True,expected=0,hearth=False,
-        chat_history=2,window="chat:tH0",args=["--focus-project","project-0","--zoom","1","--terminal","tH0"])
-CASES["roster-six-waifudex"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","180,175","--press-later","p e a c h y"])
-batch_seven = json.loads((REPO / "art/character-batches/batch-seven.json").read_text())["characters"]
-for start in range(0, len(batch_seven), 4):
-    cast = [c["id"] for c in batch_seven[start:start + 4]]
-    CASES[f"roster-seven-walks-{start // 4}"] = dict(CASES["roster-six-walks-0"], count=len(cast), characters=cast)
-CASES["roster-seven-thug-duo"] = dict(CASES["roster-six-piggofant"], characters=["thug-duo"])
+CASES["roster-waifudex"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","180,175","--press-later","p e a c h y"])
 CASES["dispatch-lower-left"] = dict(count=0,target="dispatch-hall",spot="lower-left",window="panel:needs-you")
 CASES["dispatch-lower-left-small"] = dict(CASES["dispatch-lower-left"],args=["--zoom","0.38"])
 

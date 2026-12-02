@@ -1,20 +1,8 @@
-# Enemy roster revision 2
+# Enemy rosters
 
-All 14 biome rosters now use the revision-two handoffs: 420 enemies, five tiers of
-six per biome, with 840 normal/hit PNGs. Only runtime exports and manifests are
-bundled; high-resolution sources and review media remain in the external archive.
-
-## Reproduction
-
-Run `python3 scripts/import-enemy-rosters.py --source <handoffs>` to import, or add
-`--check` to verify without changing files. Both the original biome handoffs and
-revision-two handoffs are required: original ordering preserves seeded encounter
-slots. All manifests, tier mappings, hashes and dimensions are checked before
-writes. Stale runtime PNGs are removed after a successful import.
-
-`app/assets/combat/roster_revision_2_map.json` normalizes the handoffs' differing
-mapping schemas. The revision-one collection-number list is retained as a small
-build input; the importer maps it into `app/assets/bestiary/entry_ids.json`.
+The 14 biome rosters hold 420 enemies, five tiers of six per biome, with 840 normal/hit
+PNGs. `app/assets/combat/roster_revision_2_map.json` maps them to tiers and encounter
+slots; `app/assets/bestiary/entry_ids.json` numbers them for the Bestiary.
 
 ## Save migration
 

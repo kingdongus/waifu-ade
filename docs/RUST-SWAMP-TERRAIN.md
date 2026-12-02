@@ -94,7 +94,6 @@ existing label-overlap limitations.
 ## Reproduce
 
 ```sh
-node scripts/import-swamp-terrain.ts /path/to/swamp_terrain_identity --check
 cargo test --manifest-path app/Cargo.toml -p companion-hub --test swamp --locked --offline
 cargo run --manifest-path app/Cargo.toml -p companion-hub --example swamp-review \
   --locked --offline -- /tmp/swamp-review
