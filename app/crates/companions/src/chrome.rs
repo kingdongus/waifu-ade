@@ -68,6 +68,8 @@ pub(crate) enum Chip {
         plate: Option<String>,
         /// The colour of the companion's state dot.
         status: u32,
+        /// The waifu waits for the user: it asks, or has a reply not yet read. The tab shows a dot.
+        waiting: bool,
         /// The project's folder name.
         project: String,
         /// The worktree's name as the user knows it; empty in the project's own folder.
@@ -154,6 +156,10 @@ impl Main {
                             name: ch.map_or_else(|| live.character.clone(), |c| c.name.clone()),
                             plate: ch.map(|c| c.plate.clone()),
                             status: world::Status::of(live.state.as_deref(), live.news).color(),
+                            waiting: matches!(
+                                world::Status::of(live.state.as_deref(), live.news),
+                                world::Status::NeedsYou | world::Status::NewReply
+                            ),
                             project: basename(&live.project).to_string(),
                             worktree: if live.worktree == live.project {
                                 String::new()

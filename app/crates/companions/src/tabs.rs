@@ -447,9 +447,7 @@ impl Main {
                 .on_drop(wire.listener(move |this, d: &TabDrag, _, cx| this.move_tab(d.from, i, cx)));
             if pinned {
                 chip = match t {
-                    Chip::Chat { character, .. } => {
-                        chip.child(div().flex_none().size(px(18.)).child(crate::ui::portrait(repo, character, "idle", 18., true)))
-                    }
+                    Chip::Chat { character, status, waiting, .. } => chip.child(waiting_face(repo, character, *status, *waiting)),
                     Chip::Terminal { .. } => chip.child("›_"),
                     Chip::Panel(kind) => chip.child(img(repo.join("app/assets/icons/menu").join(kind.icon())).size(px(16.)).flex_none()),
                     _ => chip.child(img(repo.join("app/assets/ui/sprites/decor/archive_seal_32.png")).size(px(18.)).flex_none()),
@@ -514,13 +512,13 @@ impl Main {
                         );
                 }
                 // Her face says who; the words say where: the project, then the worktree. Her name is in the tooltip.
-                Chip::Chat { character, name: _, plate, status: _, project, worktree, agent: _, terminal } => {
+                Chip::Chat { character, name: _, plate, status, waiting, project, worktree, agent: _, terminal } => {
                     let plate = plate.as_ref().map_or(hex(colors::LIGHT), |p| parse_hex(p));
                     let place = if worktree.is_empty() { project.clone() } else { format!("{project} · {worktree}") };
                     let said = title.clone();
                     chip = chip
                         .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(said.clone()).build(w, cx))
-                        .child(div().flex_none().size(px(18.)).child(crate::ui::portrait(repo, character, "idle", 18., true)))
+                        .child(waiting_face(repo, character, *status, *waiting))
                         .child(
                             div()
                                 .min_w_0()
@@ -1017,6 +1015,14 @@ fn reorder(n: usize, from: usize, to: usize, active: usize) -> Option<(usize, us
 fn shell_directory(home: &std::path::Path) -> std::path::PathBuf {
     let developer = home.join("Developer");
     if developer.is_dir() { developer } else { home.to_owned() }
+}
+
+/// A chat tab's face, with a dot in the state's colour on it while the waifu waits for you: it asks, or its
+/// reply is unread.
+fn waiting_face(repo: &std::path::Path, character: &str, status: u32, waiting: bool) -> gpui::Div {
+    div().relative().flex_none().size(px(18.)).child(crate::ui::portrait(repo, character, "idle", 18., true)).children(waiting.then(|| {
+        div().absolute().top(px(-3.)).right(px(-3.)).size(px(8.)).rounded_full().border_1().border_color(hex(0x1a1626)).bg(hex(status))
+    }))
 }
 
 #[cfg(test)]

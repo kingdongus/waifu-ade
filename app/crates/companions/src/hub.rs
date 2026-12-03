@@ -562,6 +562,27 @@ impl HubView {
         self.reports.pending()
     }
 
+    /// The waifus waiting for the user, longest first: one that asks (a permission, a question) since it
+    /// asked, one with a reply not yet read since its turn ended.
+    pub fn waiting(&self) -> Vec<companion_hub::waiting::Waiting> {
+        let waiting = self
+            .members
+            .iter()
+            .filter_map(|m| {
+                let status_ts = self.reports.status_ts(&m.terminal, &m.spawn);
+                let since = if m.state.as_deref() == Some("blocked") {
+                    self.reports.pending().get(&m.terminal).map(|a| a.ts).or(status_ts).unwrap_or(0)
+                } else if m.news {
+                    status_ts.unwrap_or(0)
+                } else {
+                    return None;
+                };
+                Some(companion_hub::waiting::Waiting { terminal: m.terminal.clone(), since })
+            })
+            .collect();
+        companion_hub::waiting::order(waiting)
+    }
+
     /// A broadcast reached these terminals: a letter flies from the Signal Bell to each waifu who stands on the field.
     pub fn bell_mail(&mut self, terminals: &[String], cx: &mut Context<Self>) {
         let to: Vec<Party> = self

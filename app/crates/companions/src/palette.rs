@@ -25,6 +25,8 @@ enum Target {
     Rest(Member),
     AddCompanion(Member),
     AddWorktree(Member),
+    /// ⌘J: the chat of the waifu waiting longest.
+    NextWaiting,
     /// The Party with only the locked (true) or only the Ubermode (false) waifus, every other filter off.
     PartyOnly {
         locked: bool,
@@ -248,7 +250,10 @@ impl Main {
             return;
         }
         self.palette_focus = window.focused(cx);
-        let mut rows = vec![row("Return to The Hearth", "Navigation", "home hub beacon", "⌂", Target::Hearth)];
+        let mut rows = vec![
+            row("Return to The Hearth", "Navigation", "home hub beacon", "⌂", Target::Hearth),
+            row("Next waiting waifu", "Navigation · ⌘J", "jump waiting needs you unread reply next attention", "!", Target::NextWaiting),
+        ];
         for p in [
             PanelKind::NeedsYou,
             PanelKind::Quests,
@@ -416,6 +421,7 @@ impl Main {
         }
         match target {
             Target::Hearth => self.return_to_hearth(cx),
+            Target::NextWaiting => self.next_waiting(window, cx),
             // The filters are replaced, not added to: the project rail goes back to all, the other filter off.
             Target::PartyOnly { locked } => {
                 self.party_project.clear();

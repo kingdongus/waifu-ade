@@ -250,6 +250,13 @@ CASES["waifudex-dispatch-cancel"] = dict(CASES["waifudex-dispatch"],seconds=6,de
 CASES["waifudex-random"] = dict(count=0,args=["--panel","waifudex","--window","1440x960","--click-at","91,788"],saved_settings={"disabled_characters":["amor"]})
 CASES["waifudex-reduced"] = dict(CASES["waifudex-preview"],reduced=True,args=CASES["waifudex-preview"]["args"]+["--click-later","980,550"])
 CASES["party-long-names"] = dict(count=2,characters=["mythical-tiger-chicken","boggi"],same_project=True,vitals="current",args=["--panel","party"],window="panel:party")
+# ⌘J goes to the waifu waiting longest: tH2's reply has waited ten minutes, tH1's one, and tH0 asks since now.
+CASES["jump-waiting"] = dict(count=3, idle=True, expected=0, seconds=5, pending_input=True, unread_ages={"tH1": 60, "tH2": 600},
+    args=["--steps","3.0 press cmd-j"], window="chat:tH2")
+# Her reply is read once her chat shows, so the next press goes on to the next longest wait.
+CASES["jump-waiting-again"] = dict(CASES["jump-waiting"], seconds=7, args=["--steps","3.0 press cmd-j; 5.0 press cmd-j"], window="chat:tH1")
+# A chat tab whose waifu asks for you has a dot on her face.
+CASES["tab-waiting-dot"] = dict(count=1, idle=True, expected=0, seconds=4, pending_input=True, args=["--terminal","tH0","--tab","chat"])
 CASES["party-cards-unread"] = dict(CASES["party-long-names"],idle=True,expected=0,unread_card=True)
 CASES["party-cards-small"] = dict(CASES["party-long-names"],args=["--panel","party","--window","430x800"])
 CASES["party-cards-gallery"] = dict(count=4,characters=["cthuga","boggi","miso","phrongo"],same_project=True,vitals="current",uber=4,args=["--panel","party","--window","1440x960"],window="panel:party")
@@ -1177,6 +1184,11 @@ def run(name, spec, output, binary=None):
             destinations = [] if spec["fake_dispatch"] == "empty" else [dict(project="/tmp/project-one",projectName="Project One",workspace="/tmp/project-one",branch="main"), dict(project="/tmp/project-one",projectName="Project One",workspace="/tmp/project-one-feature",branch="feature"), dict(project="/tmp/project-two",projectName="Project Two",workspace="/tmp/project-two",branch="main")]
             helper.write_text("#!/usr/bin/env python3\nimport json,sys\nfrom pathlib import Path\nif sys.argv[1]=='create': Path(" + repr(str(root / "dispatch-request.json")) + ").write_text(sys.argv[2])\nprint(json.dumps(" + repr({"destinations":destinations}) + " if sys.argv[1]=='destinations' else {'status':'created','terminal':'fake-dispatch','project':'/tmp/project-one','branch':'main'}))\n")
             helper.chmod(0o700)
+        if spec.get("unread_ages"):
+            # `unread_ages`: {terminal: seconds}: that waifu finished a turn so long ago, and nobody has read it.
+            status = root / "state/status"; status.mkdir(exist_ok=True)
+            for t, age in spec["unread_ages"].items():
+                (status / f"{t}.json").write_text(json.dumps(dict(status="done",ts=round(time.time()*1000)-age*1000,spawn="hearth-smoke")))
         if spec.get("unread_card"):
             status = root / "state/status"; status.mkdir()
             (status / "tH0.json").write_text(json.dumps(dict(status="done",ts=round(time.time()*1000),spawn="hearth-smoke")))

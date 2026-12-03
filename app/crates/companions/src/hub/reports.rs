@@ -34,6 +34,11 @@ impl Reports {
         self.statuses.get(terminal).filter(|s| s.spawn == spawn).map(|s| &s.status)
     }
 
+    /// When the session `spawn` on `terminal` last reported its state, in ms.
+    pub fn status_ts(&self, terminal: &str, spawn: &str) -> Option<u64> {
+        self.statuses.get(terminal).filter(|s| s.spawn.is_empty() || s.spawn == spawn).map(|s| s.ts)
+    }
+
     /// Whether that session finished a turn the user has not seen.
     pub fn has_news(&self, terminal: &str, spawn: &str) -> bool {
         seen::has_news(self.statuses.get(terminal), terminal, spawn, &self.seen)

@@ -239,6 +239,8 @@ pub(crate) struct Main {
     quest_restore_focus: Option<gpui::FocusHandle>,
     pub palette: Option<Entity<palette::PaletteView>>,
     pub palette_focus: Option<gpui::FocusHandle>,
+    /// The waifu ⌘J went to last: pressing it again goes on to the next one waiting.
+    pub jumped_to: Option<companion_hub::waiting::Waiting>,
     pub inn: Option<Entity<inn::InnView>>,
     /// The chat shown beside the Dispatch Hall while the Hall fills a tab: who, and her chat. It is the same
     /// chat as her window or tab has, when she has one: a terminal has one chat, wherever it is shown.
@@ -602,6 +604,7 @@ impl Main {
             quest_restore_focus: None,
             palette: None,
             palette_focus: None,
+            jumped_to: None,
             inn: None,
             hall_chat: None,
             board_quest: None,
@@ -973,6 +976,10 @@ fn main() {
                                 if main.active_tab != 0 {
                                     main.close_tab(main.active_tab, window, cx);
                                 }
+                                return true;
+                            }
+                            "j" => {
+                                main.next_waiting(window, cx);
                                 return true;
                             }
                             _ => {}

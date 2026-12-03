@@ -39,6 +39,7 @@ pub mod atmosphere;
 pub mod idle_illumination;
 
 pub mod uber;
+pub mod waiting;
 
 pub mod weather;
 

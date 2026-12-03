@@ -117,6 +117,8 @@ Windows, lanterns, crystals, the Beacon and Resonance Spires illuminate nearby s
 
 **Cmd+T** opens and activates a new terminal tab. **Cmd+W** closes the current tab; it does nothing on the Hub.
 
+**Cmd+J** opens the chat of the waifu who has waited longest for you: one that asks (a permission, a question) since it asked, one whose reply you have not read since its turn ended. Press it again for the next one; once a reply is read, that waifu leaves the list. With nobody waiting, a toast says so. "Next waiting waifu" in the command palette does the same. A chat tab whose waifu waits for you has a dot on the waifu's face, in the colour of its state; the Hub shows the same with **!** or **✦** on the nameplate.
+
 Workshop → **Waifus → Roster** controls which waifus may be randomly spawned. Each waifu starts enabled. The toggle controls future random spawns and random quest assignments; existing waifus and explicit waifu choices are unaffected. Each roster row also offers **Random · global settings** or a character-specific harness, model, and effort. Waifu launch overrides apply to fresh sessions only, including new quest waifus. Selecting Random clears the override. A warning marker identifies overrides targeting disabled or unavailable harnesses; those choices stay saved while the normal launch selection is used. Existing sessions and their resume configuration stay unchanged. Search the Workshop by waifu name to find a row quickly.
 
 **Cmd+K** opens the command palette. Use it to find a waifu or an application action. **Rest at the inn** helps prepare a session handoff; **Key Items** holds useful saved context. Key Items replaces the old Shared Instructions panel.

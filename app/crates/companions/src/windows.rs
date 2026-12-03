@@ -87,6 +87,23 @@ impl Main {
         cx.notify();
     }
 
+    /// ⌘J: the chat of the waifu who has waited longest for the user; again, the next one.
+    pub(crate) fn next_waiting(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let waiting = self.hub.read(cx).waiting();
+        match companion_hub::waiting::next(&waiting, self.jumped_to.as_ref()).cloned() {
+            Some(to) => {
+                let terminal = to.terminal.clone();
+                self.jumped_to = Some(to);
+                self.open_terminal(&terminal, window, cx);
+            }
+            None => {
+                self.jumped_to = None;
+                self.toasts.push(("Nobody is waiting".into(), "No waifu needs you, and every reply has been read.".into()));
+                cx.notify();
+            }
+        }
+    }
+
     /// `--terminal T`: one chat for a companion named on the command line, as the Hub knows it.
     pub(crate) fn open_terminal(&mut self, terminal: &str, window: &mut Window, cx: &mut Context<Self>) {
         let Some(member) = self.hub.read(cx).member_by_terminal(terminal).cloned() else { return };
