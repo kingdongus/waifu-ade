@@ -502,6 +502,9 @@ CASES["chat-queue"] = dict(count=1, idle=True, expected=0, accept_send=True, sec
 # Written while the waifu works: it waits, and the heading says for how long the turn has run.
 CASES["chat-queue-working"] = dict(CASES["chat-queue"], idle=False, expected=1, seconds=5, args=["--terminal","tH0","--type","What is in this folder?","--send"], stdout_expect=["queued=1"])
 # A queued message can be sent at once ("Send now"), for a turn that will not end by itself.
+# Escape in an empty chat window with nothing to stop closes it; with words in the field it stays.
+CASES["chat-escape-closes"] = dict(count=1, idle=True, expected=0, seconds=4.5, args=["--terminal","tH0","--steps","3.0 press escape"], window="windows=[]")
+CASES["chat-escape-keeps-draft"] = dict(count=1, idle=True, expected=0, seconds=4.5, args=["--terminal","tH0","--type","Not sent yet","--steps","3.0 press escape"], window="chat:tH0")
 # A queue outlasts its chat: closed with a message waiting, the chat still sends it once the waifu is at rest
 # (here: once the first message's turn was not seen to start within the grace).
 CASES["chat-queue-closed"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=27, expected_sends=["What is in this folder?", "and then"],

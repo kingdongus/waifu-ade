@@ -378,7 +378,22 @@ impl ChatView {
         self.focus_id = None;
         cx.notify();
         let working = self.status_word(cx).as_deref() == Some("working");
-        if self.interrupting || (!working && self.waiting.is_none()) || !self.term_info(cx).3 {
+        let nothing_to_stop = (!working && self.waiting.is_none()) || !self.term_info(cx).3;
+        // A chat window with nothing in it to lose (no words, no images, nothing queued) and nothing to stop
+        // closes, as a dialog would. A chat in a tab stays: ⌘W closes a tab.
+        if nothing_to_stop
+            && !had_focus
+            && !self.interrupting
+            && !self.sending
+            && self.placement == super::ChatPlacement::Floating
+            && self.queue.is_empty()
+            && self.attachments.is_empty()
+            && self.draft(cx).trim().is_empty()
+        {
+            cx.emit(super::ChatEvent::Close);
+            return true;
+        }
+        if self.interrupting || nothing_to_stop {
             return had_focus;
         }
         let Some(client) = self.core.read(cx).client.clone() else { return had_focus };
