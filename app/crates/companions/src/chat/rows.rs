@@ -137,7 +137,12 @@ impl ChatView {
                             .role(gpui::Role::Button)
                             .aria_label("Open attached image")
                             .cursor_pointer()
-                            .child(img(PathBuf::from(&a.path)).size(px(side)))
+                            // A square cell the whole image fits inside. Without a square aspect of its own,
+                            // `img` takes the picture's aspect and a tall one grows over the text below.
+                            .size(px(side))
+                            .flex_none()
+                            .overflow_hidden()
+                            .child(img(PathBuf::from(&a.path)).size(px(side)).aspect_square().object_fit(gpui::ObjectFit::Contain))
                             .on_click(cx.listener({
                                 let path = a.path.clone();
                                 move |v, _, _, cx| {

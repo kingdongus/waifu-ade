@@ -495,6 +495,8 @@ CASES["chat-relayed-narrow"] = dict(CASES["chat-overhaul-minimum"],chat_relayed=
 CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True)
 # A message with twelve images shows them in rows of four, and its bubble is as tall as the rows.
 CASES["chat-images-twelve"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,chat_images=12)
+# An image taller than it is wide stays inside its row and does not cover the text below it.
+CASES["chat-image-tall"] = dict(count=1, chat_history=2, chat_rich=True, chat_image_tall=True, seconds=7, args=["--terminal","tH0","--tab","chat","--window","960x900","--chat-scroll-top"])
 # A code line longer than its block scrolls sideways under the pointer.
 # A right-click on a link copies where it goes, and opens nothing.
 CASES["chat-link-copy"] = dict(CASES["chat-overhaul-wide"],chat_link=True,seconds=8,args=CASES["chat-overhaul-wide"]["args"]+["--right-click-link"],
@@ -1214,6 +1216,8 @@ def run(name, spec, output, binary=None):
                 faces = ["idle","blink","blocked","done","error"]
                 records[-2]["attachments"]=[dict(path=str(REPO/f"app/assets/portraits/mina/{faces[n % len(faces)]}.png"),preview="fixture-image",width=128,height=128)
                                             for n in range(spec.get("chat_images", 1))]
+                if spec.get("chat_image_tall"):
+                    records[-2]["attachments"]=[dict(path=str(REPO/"app/assets/ecosystem/ancient_ruins/landmark_colossus_fragment.png"),preview="fixture-image",width=142,height=280)]
             if spec.get("chat_link"):
                 text = "See [#3323](https://github.com/example/repo/pull/3323) for the change."
                 records[-1]["text"] = text

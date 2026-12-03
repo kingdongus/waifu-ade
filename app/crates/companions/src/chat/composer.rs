@@ -671,34 +671,42 @@ impl ChatView {
         if !self.attachments.is_empty() {
             col = col.child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(self.attachments.iter().enumerate().map(
                 |(i, a)| {
-                    div().flex().flex_col().gap(px(crate::tokens::space::XS)).child(img(PathBuf::from(&a.path)).size(px(96.))).child(
-                        div()
-                            .id(SharedString::from(format!("rm-img-{i}")))
-                            .text_size(px(crate::tokens::text::BODY))
-                            .text_color(hex(colors::LIGHT))
-                            .cursor_pointer()
-                            .child(format!("{} · Remove", a.number.map_or_else(|| format!("Image {}", i + 1), |n| format!("Image #{n}"))))
-                            .on_click(cx.listener(move |v, _, window, cx| {
-                                if !v.sending && i < v.attachments.len() {
-                                    let removed = v.attachments.remove(i);
-                                    // The words that named it go with it.
-                                    if let Some(n) = removed.number {
-                                        let draft = v.draft(cx);
-                                        let without = without_image_ref(&draft, n);
-                                        if without != draft {
-                                            v.set_draft(&without, window, cx);
-                                            v.flush_draft(cx);
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(crate::tokens::space::XS))
+                        .child(img(PathBuf::from(&a.path)).size(px(96.)).aspect_square().object_fit(gpui::ObjectFit::Contain))
+                        .child(
+                            div()
+                                .id(SharedString::from(format!("rm-img-{i}")))
+                                .text_size(px(crate::tokens::text::BODY))
+                                .text_color(hex(colors::LIGHT))
+                                .cursor_pointer()
+                                .child(format!(
+                                    "{} · Remove",
+                                    a.number.map_or_else(|| format!("Image {}", i + 1), |n| format!("Image #{n}"))
+                                ))
+                                .on_click(cx.listener(move |v, _, window, cx| {
+                                    if !v.sending && i < v.attachments.len() {
+                                        let removed = v.attachments.remove(i);
+                                        // The words that named it go with it.
+                                        if let Some(n) = removed.number {
+                                            let draft = v.draft(cx);
+                                            let without = without_image_ref(&draft, n);
+                                            if without != draft {
+                                                v.set_draft(&without, window, cx);
+                                                v.flush_draft(cx);
+                                            }
+                                        }
+                                        let path = PathBuf::from(removed.path);
+                                        let cache = companion_state::waifu_home().join("attachments/companion");
+                                        if path.parent() == Some(cache.as_path()) {
+                                            let _ = std::fs::remove_file(path);
                                         }
                                     }
-                                    let path = PathBuf::from(removed.path);
-                                    let cache = companion_state::waifu_home().join("attachments/companion");
-                                    if path.parent() == Some(cache.as_path()) {
-                                        let _ = std::fs::remove_file(path);
-                                    }
-                                }
-                                cx.notify();
-                            })),
-                    )
+                                    cx.notify();
+                                })),
+                        )
                 },
             )));
         }
