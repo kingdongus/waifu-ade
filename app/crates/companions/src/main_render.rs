@@ -39,6 +39,9 @@ impl Render for Main {
             self.record_notification(&title, &message, None, cx);
             window.push_notification(Notification::new().message(message).title(title).autohide(false), cx);
         }
+        for (title, message) in std::mem::take(&mut self.hints) {
+            window.push_notification(Notification::new().message(message).title(title), cx);
+        }
         for (title, message) in std::mem::take(&mut self.toasts) {
             self.record_notification(&title, &message, None, cx);
             let note = Notification::new().message(message);
@@ -65,6 +68,16 @@ impl Render for Main {
         let members = self.hub.read(cx).members();
         if members != self.hub_members.as_slice() {
             self.hub_members = members.to_vec();
+            // A queue whose waifu has left the field has nobody to go to. An empty field is a lost connection
+            // to herdr-core, not every waifu gone: the queues are kept through it.
+            let live = &self.hub_members;
+            if !live.is_empty() {
+                self.queued_chats.retain(|(t, _)| live.iter().any(|m| m.terminal == *t));
+            }
+            if !self.queues_restored && !self.hub_members.is_empty() {
+                self.queues_restored = true;
+                self.restore_queues(window, cx);
+            }
             if self.snapshot.is_none() {
                 self.rebuild_quests(); // the board fallback reads the field's sessions
             }

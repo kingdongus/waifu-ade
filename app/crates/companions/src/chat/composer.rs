@@ -68,6 +68,9 @@ impl ChatView {
 
     /// Puts the draft in the queue: it is sent when she is at rest again, after what is queued before it.
     fn enqueue(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.queue.is_empty() {
+            self.queue_spawn = self.term_info(cx).1;
+        }
         let body = self.draft(cx).trim().to_string();
         if body.is_empty() && self.attachments.is_empty() {
             return;
@@ -83,6 +86,49 @@ impl ChatView {
         self.history = None;
         self.error = None;
         cx.notify();
+    }
+
+    /// Saves the queue with the draft as soon as it changed, and tells the app whether messages wait. A
+    /// message taken out to be sent is saved gone at once: an app quit then never sends it twice.
+    pub(crate) fn has_queue(&self) -> bool {
+        !self.queue.is_empty()
+    }
+
+    /// Returns false when the save failed.
+    pub(super) fn save_queue(&mut self, cx: &mut Context<Self>) -> bool {
+        let now = (self.queue.len(), self.queue_paused);
+        let saved = now == self.queue_saved || self.flush_draft(cx);
+        if saved {
+            self.queue_saved = now;
+        }
+        // Held while messages wait, and while one is on its way: a send that fails puts it back.
+        let hold = !self.queue.is_empty() || self.sending;
+        if hold != self.queue_held {
+            self.queue_held = hold;
+            cx.emit(super::ChatEvent::Queue(hold));
+        }
+        saved
+    }
+
+    /// The queue is for the session it was written for. When another session takes the terminal (the waifu
+    /// rested, or another was started there), what waits is not sent by itself: it is paused, and the user
+    /// chooses to send it on or to remove it.
+    pub(super) fn follow_queue_session(&mut self, cx: &mut Context<Self>) {
+        let spawn = self.term_info(cx).1;
+        if spawn.is_none() {
+            return;
+        }
+        if self.queue.is_empty() || self.queue_spawn.is_none() {
+            self.queue_spawn = spawn;
+        } else if spawn != self.queue_spawn {
+            self.queue_spawn = spawn;
+            self.queue_paused = true;
+            self.error = Some(
+                "This waifu's session changed: the queue was written for the one before, so it waits. Send queued to send it to this one."
+                    .into(),
+            );
+            cx.notify();
+        }
     }
 
     /// Sends the first queued message once she is at rest. A failed send keeps the message, first in line.
@@ -130,6 +176,13 @@ impl ChatView {
             return;
         }
         let next = self.queue.remove(i);
+        // Saved gone before it is sent: a quit then never sends it twice. Not saved, not sent.
+        if !self.save_queue(cx) {
+            self.queue.insert(i, next);
+            self.queue_paused = true;
+            self.error = Some("A queued message was not sent: the queue could not be saved.".into());
+            return cx.notify();
+        }
         let shown = if next.text.is_empty() { "What does this image show?".to_string() } else { next.text.clone() };
         let payload = text::image_prompt(&next.text, &next.attachments);
         let known: HashSet<String> = self.items.iter().map(|m| m.id.clone()).collect();

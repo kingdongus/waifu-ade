@@ -103,10 +103,8 @@ fn acknowledge_prompts(pending: &mut Vec<Pending>, items: &[Item]) {
 }
 
 /// A message that waits for its turn.
-struct Queued {
-    text: String,
-    attachments: Vec<ImageAttachment>,
-}
+/// A queued message, as it is saved with the chat's draft.
+type Queued = companion_state::workspace_view::QueuedMessage;
 
 struct HistoryBrowse {
     entries: Vec<String>,
@@ -159,6 +157,9 @@ pub enum ChatEvent {
     KeyItems(Option<Box<Item>>),
     /// Lock (true) or unlock her against dismissal.
     Lock(bool),
+    /// The queue has messages waiting (true), or none (false): while it has some, the app keeps this chat,
+    /// also when it is closed, so that they are sent.
+    Queue(bool),
     Dismiss,
 }
 impl gpui::EventEmitter<ChatEvent> for ChatView {}
@@ -251,6 +252,13 @@ pub struct ChatView {
     interrupting: bool,
     /// Messages written while she works, oldest first: each is sent when she is at rest again.
     queue: Vec<Queued>,
+    /// The queue's length and whether it is paused as last saved: any change to the queue changes one of
+    /// them, and is saved on the next tick.
+    queue_saved: (usize, bool),
+    /// What the app was last told: this chat has messages waiting or one on its way, so keep it.
+    queue_held: bool,
+    /// The session the queued messages were written for: they are not sent to another one by themselves.
+    queue_spawn: Option<String>,
     /// The user stopped her: what is queued waits for the user to send something or to resume it.
     queue_paused: bool,
     /// The prompt last sent to her, by hand or from the queue: when, and whether her turn for it was
@@ -414,6 +422,9 @@ impl ChatView {
             sending: false,
             interrupting: false,
             queue: vec![],
+            queue_saved: (0, false),
+            queue_held: false,
+            queue_spawn: None,
             queue_paused: false,
             last_sent: None,
             error: None,
@@ -556,7 +567,9 @@ impl ChatView {
         }
         // Queued messages go one at a time, also while the chat is out of view. That her turn began is
         // noted on every tick, with or without a queue: a later message is then not held for a turn long over.
+        self.follow_queue_session(cx);
         self.advance_queue(cx);
+        self.save_queue(cx);
         if self.tick_n % 50 == 1 && self.term_info(cx).3 && crate::HEARTBEAT.load(std::sync::atomic::Ordering::Relaxed) {
             let _ = self.state.write_heartbeat(&self.terminal, now_ms()); // every 2 s: the hooks may ask here
         }

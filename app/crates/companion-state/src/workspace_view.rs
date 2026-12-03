@@ -110,6 +110,19 @@ pub struct SavedSession {
     pub attachments: Vec<ImageAttachment>,
     #[serde(default)]
     pub terminal_open: bool,
+    /// Messages waiting to be sent when the waifu is at rest, oldest first: they outlast the chat and the app.
+    #[serde(default)]
+    pub queue: Vec<QueuedMessage>,
+    /// The user stopped the waifu, or a queued message failed: the queue waits until the user goes on.
+    #[serde(default)]
+    pub queue_paused: bool,
+}
+/// A message in a chat's queue.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct QueuedMessage {
+    pub text: String,
+    #[serde(default)]
+    pub attachments: Vec<ImageAttachment>,
 }
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SavedSelection {
@@ -262,7 +275,19 @@ mod tests {
             selection: Some(SavedSelection { start: 7, end: 14, reversed: true }),
             attachments: vec![],
             terminal_open: true,
+            queue: vec![],
+            queue_paused: false,
         }
+    }
+    #[test]
+    fn a_queue_is_kept_with_its_session_and_older_drafts_read_without_one() {
+        let mut saved = session();
+        saved.queue = vec![QueuedMessage { text: "Then run the tests".into(), attachments: vec![] }];
+        saved.queue_paused = true;
+        let back: SavedSession = serde_json::from_str(&serde_json::to_string(&saved).unwrap()).unwrap();
+        assert_eq!(back, saved);
+        let older: SavedSession = serde_json::from_str(r#"{"terminal":"t1","spawn":"s1","draft":"hi"}"#).unwrap();
+        assert!(older.queue.is_empty() && !older.queue_paused);
     }
     #[test]
     fn shell_tabs_roundtrip_without_losing_identity_or_active_tab() {

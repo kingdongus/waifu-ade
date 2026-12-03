@@ -241,6 +241,11 @@ pub(crate) struct Main {
     pub palette_focus: Option<gpui::FocusHandle>,
     /// The waifu ⌘J went to last: pressing it again goes on to the next one waiting.
     pub jumped_to: Option<companion_hub::waiting::Waiting>,
+    /// Chats with messages in their queue, by terminal: kept while closed, so that the messages are sent when
+    /// the waifu is at rest. Opening the chat again takes up the same one.
+    pub(crate) queued_chats: Vec<(String, Entity<ChatView>)>,
+    /// The queues saved when the app last ran have been taken up again.
+    pub(crate) queues_restored: bool,
     pub inn: Option<Entity<inn::InnView>>,
     /// The chat shown beside the Dispatch Hall while the Hall fills a tab: who, and her chat. It is the same
     /// chat as her window or tab has, when she has one: a terminal has one chat, wherever it is shown.
@@ -337,6 +342,8 @@ pub(crate) struct Main {
     /// Toasts (title, message; no title shows the message alone) for actions that finished in the
     /// background; posted at the next render, which has the window they need.
     pub toasts: Vec<(String, String)>,
+    /// Toasts that answer what the user just did ("Nobody is waiting"): shown, not kept with the notifications.
+    pub hints: Vec<(String, String)>,
     /// Every notification shown in the last eight hours, and whether its list is open.
     pub(crate) notifications: companion_state::notification_log::Log,
     pub(crate) bell_open: bool,
@@ -605,6 +612,8 @@ impl Main {
             palette: None,
             palette_focus: None,
             jumped_to: None,
+            queued_chats: vec![],
+            queues_restored: false,
             inn: None,
             hall_chat: None,
             board_quest: None,
@@ -668,6 +677,7 @@ impl Main {
             worktree_edit: None,
             rename_at: None,
             toasts: vec![],
+            hints: vec![],
             notifications,
             bell_open: false,
             sticky_toasts: vec![],

@@ -19,6 +19,8 @@ impl ChatView {
             }),
             attachments: self.attachments.clone(),
             terminal_open: self.term_open,
+            queue: self.queue.clone(),
+            queue_paused: self.queue_paused,
         }
     }
 

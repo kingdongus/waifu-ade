@@ -8,7 +8,7 @@ pub(super) fn control(id: impl Into<SharedString>, label: impl Into<SharedString
     crate::controls::flat(id, label).tab_index(0)
 }
 impl ChatView {
-    pub(super) fn sync_local_draft(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn sync_local_draft(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let (actor, spawn, ..) = self.term_info(cx);
         let scope = actor.zip(spawn).map(|(a, s)| (a, format!("{}:{s}", self.terminal)));
         if self.draft_scope == scope {
@@ -29,6 +29,12 @@ impl ChatView {
                         if self.draft(cx).is_empty() && self.attachments.is_empty() {
                             self.restore_session(&saved, window, cx);
                         }
+                        // What was queued for this session, in a chat closed since or before the app quit.
+                        if self.queue.is_empty() && !saved.queue.is_empty() {
+                            self.queue = saved.queue.clone();
+                            self.queue_paused = saved.queue_paused;
+                            self.queue_spawn = Some(saved.spawn.clone());
+                        }
                         self.draft_saved = Some(payload);
                     }
                     Err(e) => self.error = Some(format!("Could not restore draft: {e}")),
@@ -42,7 +48,10 @@ impl ChatView {
         let Some((actor, session)) = &self.draft_scope else {
             return true;
         };
-        let saved = self.saved_session(self.term_info(cx).1.as_deref().unwrap_or(""), cx);
+        // Under the session's own key, with that session's spawn, also when another has taken the terminal
+        // since (a chat kept out of view does not move to the new one until it is shown).
+        let spawn = session.rsplit_once(':').map_or("", |(_, spawn)| spawn).to_owned();
+        let saved = self.saved_session(&spawn, cx);
         let Ok(payload) = serde_json::to_string(&saved) else {
             return false;
         };
@@ -284,6 +293,8 @@ impl ChatView {
             )
             .child(
                 crate::controls::hint(control("chat-close", "×").aria_label("Close chat"), "Close")
+                    .relative()
+                    .children(crate::probe::mark("chat-close"))
                     .on_click(cx.listener(|_, _, _, cx| cx.emit(ChatEvent::Close))),
             );
         div()

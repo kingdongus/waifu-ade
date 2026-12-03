@@ -87,6 +87,31 @@ impl Main {
         cx.notify();
     }
 
+    /// Takes up the queues saved when the app last ran, for the sessions still on the field: each one's chat
+    /// is made, out of view, and sends them as a chat left open would.
+    pub(crate) fn restore_queues(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let saved = match companion_state::chat_drafts::all(&companion_state::waifu_home()) {
+            Ok(saved) => saved,
+            Err(e) => {
+                self.toasts.push(("Queued messages".into(), format!("Could not read the saved queues: {e}")));
+                return;
+            }
+        };
+        for (_, _, payload) in saved {
+            let Ok(session) = serde_json::from_str::<companion_state::workspace_view::SavedSession>(&payload) else { continue };
+            if session.queue.is_empty() || self.chat(&session.terminal).is_some() {
+                continue;
+            }
+            let Some(member) = self.hub_members.iter().find(|m| session.matches(&m.terminal, &m.spawn)).cloned() else { continue };
+            let view = self.make_chat(&member, window, cx);
+            view.update(cx, |v, cx| v.sync_local_draft(window, cx));
+            self.queued_chats.retain(|(t, _)| *t != member.terminal);
+            if view.read(cx).has_queue() {
+                self.queued_chats.push((member.terminal.clone(), view));
+            }
+        }
+    }
+
     /// ⌘J: the chat of the waifu who has waited longest for the user; again, the next one.
     pub(crate) fn next_waiting(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let waiting = self.hub.read(cx).waiting();
@@ -98,7 +123,7 @@ impl Main {
             }
             None => {
                 self.jumped_to = None;
-                self.toasts.push(("Nobody is waiting".into(), "No waifu needs you, and every reply has been read.".into()));
+                self.hints.push(("Nobody is waiting".into(), "No waifu needs you, and every reply has been read.".into()));
                 cx.notify();
             }
         }

@@ -552,6 +552,10 @@ impl Main {
         .detach();
     }
     pub(crate) fn make_chat(&mut self, m: &Member, window: &mut Window, cx: &mut Context<Self>) -> Entity<ChatView> {
+        // A chat closed with messages still queued lives on: it is opened again as it is.
+        if let Some((_, view)) = self.queued_chats.iter().find(|(t, _)| *t == m.terminal) {
+            return view.clone();
+        }
         let view = cx.new(|cx| ChatView::new(m.terminal.clone(), self.core.clone(), self.roster.clone(), window, cx));
         let original = m.clone();
         let project = m.project.clone();
@@ -699,6 +703,12 @@ impl Main {
             ChatEvent::Lock(on) => {
                 let m = this.hub.read(cx).member_by_terminal(&chat.read(cx).terminal).cloned().unwrap_or_else(|| original.clone());
                 this.set_locked(&m, *on, cx);
+            }
+            ChatEvent::Queue(waiting) => {
+                this.queued_chats.retain(|(_, v)| v != chat);
+                if *waiting {
+                    this.queued_chats.push((chat.read(cx).terminal.clone(), chat.clone()));
+                }
             }
             ChatEvent::Dismiss => {
                 // The live session, not the one the chat opened on: a rest gives her a new spawn.

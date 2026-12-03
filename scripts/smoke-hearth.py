@@ -253,6 +253,8 @@ CASES["party-long-names"] = dict(count=2,characters=["mythical-tiger-chicken","b
 # ⌘J goes to the waifu waiting longest: tH2's reply has waited ten minutes, tH1's one, and tH0 asks since now.
 CASES["jump-waiting"] = dict(count=3, idle=True, expected=0, seconds=5, pending_input=True, unread_ages={"tH1": 60, "tH2": 600},
     args=["--steps","3.0 press cmd-j"], window="chat:tH2")
+# With nobody waiting, ⌘J says so.
+CASES["jump-nobody"] = dict(count=1, idle=True, expected=0, seconds=4, args=["--steps","2.5 press cmd-j"], window="windows=[]")
 # Her reply is read once her chat shows, so the next press goes on to the next longest wait.
 CASES["jump-waiting-again"] = dict(CASES["jump-waiting"], seconds=7, args=["--steps","3.0 press cmd-j; 5.0 press cmd-j"], window="chat:tH1")
 # A chat tab whose waifu asks for you has a dot on her face.
@@ -490,6 +492,12 @@ CASES["chat-queue"] = dict(count=1, idle=True, expected=0, accept_send=True, sec
 # Written while the waifu works: it waits, and the heading says for how long the turn has run.
 CASES["chat-queue-working"] = dict(CASES["chat-queue"], idle=False, expected=1, seconds=5, args=["--terminal","tH0","--type","What is in this folder?","--send"], stdout_expect=["queued=1"])
 # A queued message can be sent at once ("Send now"), for a turn that will not end by itself.
+# A queue outlasts its chat: closed with a message waiting, the chat still sends it once the waifu is at rest
+# (here: once the first message's turn was not seen to start within the grace).
+CASES["chat-queue-closed"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=27, expected_sends=["What is in this folder?", "and then"],
+    args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 4.8 click chat-close"], window="windows=[]")
+# And the app: a queue saved when it last quit is sent on the next start, with no chat open.
+CASES["chat-queue-restored"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=5, saved_queue=["Saved before the app quit"], expected_sends=["Saved before the app quit"], window="windows=[]")
 CASES["chat-queue-send-now"] = dict(CASES["chat-queue"], seconds=7, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 5.2 click queue-send-0"], stdout_expect=["queued=0"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")
 # Words with an effect move: a reply that has some keeps the chat drawing while it is in view.
@@ -1184,6 +1192,15 @@ def run(name, spec, output, binary=None):
             destinations = [] if spec["fake_dispatch"] == "empty" else [dict(project="/tmp/project-one",projectName="Project One",workspace="/tmp/project-one",branch="main"), dict(project="/tmp/project-one",projectName="Project One",workspace="/tmp/project-one-feature",branch="feature"), dict(project="/tmp/project-two",projectName="Project Two",workspace="/tmp/project-two",branch="main")]
             helper.write_text("#!/usr/bin/env python3\nimport json,sys\nfrom pathlib import Path\nif sys.argv[1]=='create': Path(" + repr(str(root / "dispatch-request.json")) + ").write_text(sys.argv[2])\nprint(json.dumps(" + repr({"destinations":destinations}) + " if sys.argv[1]=='destinations' else {'status':'created','terminal':'fake-dispatch','project':'/tmp/project-one','branch':'main'}))\n")
             helper.chmod(0o700)
+        if spec.get("saved_queue"):
+            # `saved_queue`: messages queued for tH0's session when the app last quit, as the chat saves them.
+            import sqlite3
+            home.mkdir(parents=True, exist_ok=True)
+            db = sqlite3.connect(home / "chat-pins.sqlite3")
+            db.execute("CREATE TABLE IF NOT EXISTS drafts(actor TEXT NOT NULL, session TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(actor,session))")
+            saved = dict(terminal="tH0", spawn="hearth-smoke", draft="", queue=[dict(text=t, attachments=[]) for t in spec["saved_queue"]], queue_paused=False)
+            db.execute("INSERT OR REPLACE INTO drafts VALUES (?,?,?)", ("mina", "tH0:hearth-smoke", json.dumps(saved)))
+            db.commit(); db.close()
         if spec.get("unread_ages"):
             # `unread_ages`: {terminal: seconds}: that waifu finished a turn so long ago, and nobody has read it.
             status = root / "state/status"; status.mkdir(exist_ok=True)
