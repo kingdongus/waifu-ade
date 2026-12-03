@@ -72,8 +72,9 @@ Waifu ADE  <── the state directory            the chat logs and questions
 ## The memory allocation
 
 Everything started through Waifu ADE, the sessions and every program they run, shares one memory
-allocation: 60% of the Mac's memory unless set otherwise in the app's settings (`memory_percent`, or
-`memory_gb` for a fixed size, in `~/.config/waifu/app-settings.json`). macOS has no limit for a
+allocation: 60% of the Mac's memory unless set otherwise in Workshop → **Memory allocation** (saved as
+`memory_percent`, or `memory_gb` for a fixed size, in `~/.config/waifu/app-settings.json`). The Machine
+shows what is in use against it and every heavy command that runs, is paused or waits. macOS has no limit for a
 tree of processes, so it is kept by measuring and by deciding what may start. There is no daemon:
 the commands that wait and run keep to it themselves, and agree through files in
 `~/.local/state/waifu/memory/`, so it holds while the app is closed too.

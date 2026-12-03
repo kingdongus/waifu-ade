@@ -525,6 +525,7 @@ impl Main {
         let machine = cx.new(|cx| {
             machine::MachineView::new(crate::ui::repo(), app_home.clone(), roster.clone(), StateDir::discover(), core.clone(), cx)
         });
+        machine.update(cx, |m, cx| m.set_settings(&settings, cx));
         // A quest's card shows what it spent: drawn again when that changed.
         cx.subscribe(&machine, |_, _, _: &machine::Recorded, cx| cx.notify()).detach();
         cx.subscribe_in(&machine, window, |this, _, ev: &machine::Open, w, cx| {

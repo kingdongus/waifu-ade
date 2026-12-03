@@ -309,6 +309,16 @@ for toolbar_id, toolbar_index, toolbar_panel in [
 # give the processor's use, and the rows can be put together by project.
 CASES["machine"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 click machine-group-projects; 6.2 click machine-sort-memory"], window="panel:machine",
     stdout_expect=["machine: rows=3 sampled=true measured=true sort=memory group=projects"])
+# The memory allocation: in use against it, and the heavy commands the gate runs and holds back.
+CASES["machine-allocation"] = dict(count=3, seconds=6, memory_percent=40, memory_jobs=[
+        ("running", "tH0", "next typegen && NODE_OPTIONS=--max-old-space-size=8192 tsc -p tsconfig.tests-lib.json --noEmit", 8_589_934_592),
+        ("waiting", "tH1", "pnpm exec vitest run tests/components", 3_221_225_472)],
+    args=["--panel","machine"], window="panel:machine")
+CASES["settings-allocation"] = dict(count=0, seconds=5, args=["--panel","settings","--steps","3.1 click menu-section-allocation"], menu_expect="section=allocation")
+CASES["settings-allocation-fixed"] = dict(CASES["settings-allocation"], memory_gb=24)
+# From the keyboard: Down to the share's slider, Left a step: saved at once.
+CASES["settings-allocation-keys"] = dict(count=0, seconds=6, args=["--panel","settings","--steps","3.1 click menu-section-allocation; 3.8 press down; 4.3 press left"],
+    saved_settings={"memory_percent":55}, stdout_expect=['keyboard=Some("slider-Memory allocation")'])
 # It samples while it is closed too: opened late, it has its two samples already. Its rows can stand for quests.
 # The Machine opens with the keyboard on its first row: Up goes to the choice above its middle (Tokens / min),
 # Right to the next (Tokens), Enter chooses it.
@@ -1292,6 +1302,17 @@ def run(name, spec, output, binary=None):
                     now=round(time.time()*1000)
                     combat_record(0,"working",now, {"id":"tool-error-a","kind":"tool_error","ts":now} if mode=="tool-error" else None, now if mode=="start" else None)
                 combat_timer=threading.Timer(3.6,activity_event)
+        if spec.get("memory_jobs"):
+            # The footprint helper, and heavy commands the gate runs or holds back, tied to this runner's own
+            # process so that they count as alive: what the Machine shows of the memory allocation.
+            helpers = home / "helpers"; helpers.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["/usr/bin/swiftc", "-O", str(REPO / "native/process-memory.swift"), "-o", str(helpers / "companion-process-memory")], check=True)
+            jobs = root / "state/memory/jobs"; jobs.mkdir(parents=True, exist_ok=True)
+            now = round(time.time()*1000)
+            for n, (state, terminal, command, reserve) in enumerate(spec["memory_jobs"]):
+                (jobs / f"{os.getpid()}-{n}.json").write_text(json.dumps(dict(pid=os.getpid(), pgid=os.getpgid(0) if state != "waiting" else 0,
+                    command=command, cwd="/hearth-smoke/project-0", key="k", reserve=reserve, peak=0, current=0, state=state,
+                    queued_at=now - 60000 + n, started_at=now - 50000 if state != "waiting" else 0, terminal=terminal)))
         if "pillar_stage" in spec:
             (home / "biome-pillars.json").write_text(json.dumps({"/hearth-smoke/project-0":{"stage":spec["pillar_stage"]}}))
         (home / "app-settings.json").write_text(json.dumps({
@@ -1301,6 +1322,8 @@ def run(name, spec, output, binary=None):
             "harnesses": spec.get("harnesses", {}),
             "character_harnesses": spec.get("character_harnesses", {}),
             "pause_unfocused": spec.get("pause_unfocused",False),
+            "memory_percent": spec.get("memory_percent", 60),
+            "memory_gb": spec.get("memory_gb", 0),
             "reduced_motion": spec.get("reduced", False),
             "background_depth": spec.get("background_depth", True),
             "idle_illumination": spec.get("idle_illumination", True),

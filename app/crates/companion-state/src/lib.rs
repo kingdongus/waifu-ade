@@ -6,6 +6,7 @@
 //! `scripts/build-state-fixtures.ts`; `tests/fixtures.rs` reads it, so a format
 //! change on the TS side fails the Rust tests.
 
+pub mod allocation;
 pub mod chat_drafts;
 pub mod inbox;
 pub mod journal;

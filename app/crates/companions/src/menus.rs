@@ -65,6 +65,10 @@ pub enum Action {
     Select(Option<Member>, bool),
     Toggle(&'static str, bool),
     Density(u32),
+    /// The memory allocation as a share of the Mac's memory, in percent.
+    MemoryPercent(u32),
+    /// The memory allocation as a fixed size in GB; 0: the share.
+    MemoryGb(u32),
     WeatherIntensity(u32),
     WeatherFrequency(u32),
     SkyDuration(u32),
@@ -467,6 +471,7 @@ impl MenuView {
                 ("graphics".into(), "World rendering".into()),
                 ("lighting".into(), "Light & atmosphere".into()),
                 ("accessibility".into(), "Accessibility".into()),
+                ("allocation".into(), "Memory allocation".into()),
                 ("projects".into(), "Projects & biomes".into()),
                 ("metaprogression".into(), "Metaprogression".into()),
                 ("debug".into(), "Debug islands".into()),

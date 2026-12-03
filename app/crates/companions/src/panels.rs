@@ -467,6 +467,7 @@ impl Main {
     /// unless that file could not be read: a broken file is never replaced by defaults.
     pub(crate) fn apply_settings(&mut self, cx: &mut Context<Self>) {
         let settings = self.settings.clone();
+        self.machine.update(cx, |m, cx| m.set_settings(&settings, cx));
         self.hub.update(cx, |h, _| h.set_settings(settings));
         if self.settings_error.is_none() {
             match write_settings(&self.app_home, &self.settings) {

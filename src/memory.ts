@@ -720,7 +720,8 @@ export async function gateCommand(argv: string[]): Promise<number> {
 /** The watcher behind a gate: the job of a shell's process group, until no process is left in it. */
 export async function gateWatch(argv: string[]): Promise<number> {
   const handed = JSON.parse(argv[0] ?? "{}") as Job;
-  const job: Job = { ...handed, pid: process.pid };
+  // The watcher's own pid and start: the gate's start would make it look like a pid used again after a wait.
+  const job: Job = { ...handed, pid: process.pid, pid_start: ownStart() };
   writeJob(job);
   rmSync(jobFile(handed.pid), { force: true });
   const say = () => {}; // the session sees its command's output, not the watcher's

@@ -280,6 +280,16 @@ impl crate::Main {
                 self.settings.weather_intensity = (*value).min(100);
                 self.apply_settings(cx);
             }
+            Action::MemoryPercent(percent) => {
+                let bounds = companion_state::settings::MEMORY_PERCENT;
+                self.settings.memory_percent = (*percent).clamp(*bounds.start(), *bounds.end());
+                self.apply_settings(cx);
+            }
+            Action::MemoryGb(gb) => {
+                let installed = companion_state::allocation::installed_bytes() / companion_state::allocation::GB;
+                self.settings.memory_gb = if installed > 0 { (*gb).min(installed as u32) } else { *gb };
+                self.apply_settings(cx);
+            }
             Action::Density(density) => {
                 self.settings.particle_density = (*density).clamp(10, 400);
                 self.apply_settings(cx);

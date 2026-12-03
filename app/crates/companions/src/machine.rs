@@ -76,6 +76,8 @@ struct Sampled {
     snapshot: Snapshot,
     spends: HashMap<String, Spend>,
     ram_kb: Option<u64>,
+    /// The memory allocation, measured as the CLI measures it; none without the footprint helper.
+    usage: Option<companion_state::allocation::Usage>,
 }
 
 pub struct MachineView {
@@ -112,6 +114,9 @@ pub struct MachineView {
     spending: Arc<Mutex<Spending>>,
     cores: usize,
     ram_kb: u64,
+    /// The settings the allocation is read from.
+    settings: companion_state::settings::AppSettings,
+    usage: Option<companion_state::allocation::Usage>,
     error: Option<String>,
     sort: Sort,
     group: Group,
@@ -123,6 +128,35 @@ pub struct MachineView {
     entering: crate::keynav::Entering,
     /// A redraw is already on its way.
     waking: bool,
+}
+
+/// How long the process table and the footprint helper may take: a sample that hangs would stop all the
+/// ones after it, since one runs at a time.
+const SAMPLE_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// A command's output, read as it comes (a long table fills a pipe), or an error once `limit` has passed.
+fn output_within(command: &mut std::process::Command, limit: Duration) -> std::io::Result<std::process::Output> {
+    use std::io::Read;
+    let mut child = command.stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::null()).spawn()?;
+    let mut stdout = child.stdout.take().ok_or_else(|| std::io::Error::other("no output"))?;
+    let reader = std::thread::spawn(move || {
+        let mut out = Vec::new();
+        let _ = stdout.read_to_end(&mut out);
+        out
+    });
+    let began = Instant::now();
+    let status = loop {
+        if let Some(status) = child.try_wait()? {
+            break status;
+        }
+        if began.elapsed() > limit {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(std::io::Error::new(std::io::ErrorKind::TimedOut, "it did not answer in time"));
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    };
+    Ok(std::process::Output { status, stdout: reader.join().unwrap_or_default(), stderr: Vec::new() })
 }
 
 fn now_ms() -> u64 {
@@ -179,6 +213,8 @@ impl MachineView {
             spending: Arc::new(Mutex::new(Spending::default())),
             cores: std::thread::available_parallelism().map_or(1, |n| n.get()),
             ram_kb: 0,
+            settings: companion_state::settings::AppSettings::default(),
+            usage: None,
             error: None,
             sort: Sort::Processor,
             group: Group::Waifus,
@@ -238,6 +274,17 @@ impl MachineView {
         self.seen.is_some_and(|at| at.elapsed() < SHOWN)
     }
 
+    /// The settings changed: the allocation shown follows at once.
+    pub fn set_settings(&mut self, settings: &companion_state::settings::AppSettings, cx: &mut Context<Self>) {
+        if (settings.memory_percent, settings.memory_gb) != (self.settings.memory_percent, self.settings.memory_gb) {
+            self.settings = settings.clone();
+            if let Some(u) = self.usage.as_mut() {
+                u.allocation = companion_state::allocation::allocation_bytes(settings, u.installed);
+            }
+            cx.notify();
+        }
+    }
+
     /// Takes a sample: every turn of the loop while the view is shown, and now and then while it is not.
     fn tick(&mut self, cx: &mut Context<Self>) {
         let since = self.before.as_ref().map(|b| now_ms().saturating_sub(b.at_ms));
@@ -264,15 +311,31 @@ impl MachineView {
             })
             .collect();
         let (state, spending, before, need_ram) = (self.state.clone(), self.spending.clone(), self.before.clone(), self.ram_kb == 0);
+        let (helper, settings) = (crate::helpers::helper_path(&self.app_home, "companion-process-memory"), self.settings.clone());
         let task = cx.background_executor().spawn(async move {
-            let out = std::process::Command::new("/bin/ps")
-                .args(machine::PS_ARGS)
-                .output()
+            let out = output_within(std::process::Command::new("/bin/ps").args(machine::PS_ARGS), SAMPLE_TIMEOUT)
                 .map_err(|e| format!("Could not read the process table: {e}"))?;
-            let sample = Sample { at_ms: now_ms(), procs: machine::parse_ps(&String::from_utf8_lossy(&out.stdout)) };
+            let mut sample = Sample { at_ms: now_ms(), procs: machine::parse_ps(&String::from_utf8_lossy(&out.stdout)) };
             if sample.procs.is_empty() {
                 return Err("The process table came back empty.".to_string());
             }
+            // Footprints, as `top` and Activity Monitor show them: resident sizes leave out what macOS has
+            // compressed, which under memory pressure is most of it. The same reading measures the allocation.
+            let footprints = output_within(&mut std::process::Command::new(&helper), SAMPLE_TIMEOUT)
+                .ok()
+                .filter(|o| o.status.success())
+                .map(|o| companion_state::allocation::parse_helper(&String::from_utf8_lossy(&o.stdout)))
+                .filter(|procs| !procs.is_empty());
+            let usage = footprints.as_ref().map(|procs| {
+                let by_pid: HashMap<u32, u64> = procs.iter().map(|p| (p.pid, p.footprint)).collect();
+                for p in &mut sample.procs {
+                    // The helper says 0 where it could not read a process: its resident size stays.
+                    if let Some(bytes) = by_pid.get(&p.pid).filter(|b| **b > 0) {
+                        p.rss_kb = bytes / 1024;
+                    }
+                }
+                companion_state::allocation::Usage::measure(&settings, companion_state::allocation::installed_bytes(), procs, state.path())
+            });
             let seats: Vec<Seat> =
                 sessions.iter().map(|(_, s)| Seat { key: s.key.clone(), foreground: s.foreground, root_before: s.root_before }).collect();
             let roots = machine::roots(&sample.procs, &seats);
@@ -287,7 +350,7 @@ impl MachineView {
                 .flatten()
                 .and_then(|o| String::from_utf8_lossy(&o.stdout).trim().parse::<u64>().ok())
                 .map(|bytes| bytes / 1024);
-            Ok(Sampled { roots, sample, snapshot, spends, ram_kb })
+            Ok(Sampled { roots, sample, snapshot, spends, ram_kb, usage })
         });
         cx.spawn(async move |this, cx| {
             let result = task.await;
@@ -351,6 +414,11 @@ impl MachineView {
         self.measured = self.before.is_some();
         if let Some(ram) = s.ram_kb {
             self.ram_kb = ram;
+        }
+        self.usage = s.usage.clone();
+        // A setting changed while the sample was taken: the allocation is the one set now.
+        if let Some(u) = self.usage.as_mut() {
+            u.allocation = companion_state::allocation::allocation_bytes(&self.settings, u.installed);
         }
         let at = s.sample.at_ms;
         self.series.retain(|key, _| s.snapshot.sessions.contains_key(key) || s.spends.contains_key(key));
@@ -449,6 +517,9 @@ fn dollars(cost: f64) -> String {
     if cost >= 100.0 { format!("${cost:.0}") } else { format!("${cost:.2}") }
 }
 
+/// A bar over the allocation.
+const OVER: u32 = 0xe07a6a;
+
 /// The widths of the table's columns after the first, which takes what is left.
 const COLS: [(&str, f32); 6] =
     [("Processor", 150.), ("Memory", 140.), ("Tokens / min", 96.), ("Tokens", 84.), ("Cost", 70.), ("Heaviest", 170.)];
@@ -477,6 +548,35 @@ impl MachineView {
             )
             // A note may have several lines: one each.
             .children(note.split('\n').map(|line| dim(line.to_string())).collect::<Vec<_>>())
+    }
+
+    /// The heavy commands the memory gate runs, has paused, or holds back: whose, what it holds or needs.
+    fn jobs(&self) -> Option<gpui::Div> {
+        let u = self.usage.as_ref().filter(|u| !u.jobs.is_empty())?;
+        let who = |terminal: &str| {
+            self.members
+                .iter()
+                .find(|m| m.terminal == terminal)
+                .and_then(|m| self.roster.characters.get(&m.character).map(|c| c.name.clone()))
+                .unwrap_or_else(|| if terminal.is_empty() { "A shell".into() } else { terminal.to_string() })
+        };
+        let gb = |b: u64| machine::memory(b / 1024);
+        Some(div().flex().flex_col().gap(px(2.)).children(u.jobs.iter().map(|(j, holds)| {
+            let (mark, what) = match j.state.as_str() {
+                "running" => ("▶", format!("holds {}, expects up to {}", gb(*holds), gb(j.reserve))),
+                "paused" => ("⏸", format!("paused to make room, holds {}", gb(*holds))),
+                _ => ("…", format!("waits for room, needs about {}", gb(j.reserve))),
+            };
+            let command: String = j.command.chars().take(90).collect();
+            div()
+                .flex()
+                .gap(px(crate::tokens::space::S))
+                .text_size(px(crate::tokens::text::BODY))
+                .child(div().w(px(14.)).flex_none().text_color(hex(MEMORY)).child(mark))
+                .child(div().flex_none().text_color(hex(TEXT)).child(who(&j.terminal)))
+                .child(div().flex_none().text_color(hex(DIM)).child(what))
+                .child(div().min_w_0().overflow_hidden().whitespace_nowrap().text_color(hex(DIM)).child(command))
+        })))
     }
 
     fn totals(&self, snapshot: &Snapshot) -> gpui::Div {
@@ -511,9 +611,44 @@ impl MachineView {
             .child(Self::tile(
                 "Memory · the waifus",
                 machine::memory(rss),
-                if self.ram_kb > 0 { format!("of {} in this Mac", machine::memory(self.ram_kb)) } else { "resident memory".into() },
-                Some(bar(rss as f64, self.ram_kb as f64, MEMORY, 120.).into_any_element()),
+                match (self.ram_kb > 0, self.usage.is_some()) {
+                    (true, true) => format!("of {} in this Mac", machine::memory(self.ram_kb)),
+                    (true, false) => format!("of {} in this Mac · resident memory, which reads low", machine::memory(self.ram_kb)),
+                    _ => "resident memory".into(),
+                },
+                Some(bar(rss as f64, self.ram_kb as f64, MEMORY, 80.).into_any_element()),
             ))
+            .children(self.usage.as_ref().map(|u| {
+                let over = u.in_use > u.allocation;
+                let rule = if self.settings.memory_gb > 0 {
+                    "a fixed size".to_string()
+                } else {
+                    format!("{}% of {}", self.settings.memory_percent, machine::memory(u.installed / 1024))
+                };
+                let running = u.jobs.iter().filter(|(j, _)| j.state == "running").count();
+                let paused = u.jobs.iter().filter(|(j, _)| j.state == "paused").count();
+                let counts = [(running, "running"), (paused, "paused"), (u.waiting(), "waiting")]
+                    .iter()
+                    .filter(|(n, _)| *n > 0)
+                    .map(|(n, what)| format!("{n} {what}"))
+                    .collect::<Vec<_>>();
+                Self::tile(
+                    "Memory allocation",
+                    machine::memory(u.in_use / 1024),
+                    format!(
+                        "of {} · {rule}{}\n{}",
+                        machine::memory(u.allocation / 1024),
+                        if over { " · over it: new work waits" } else { "" },
+                        if counts.is_empty() {
+                            "No heavy command runs or waits".into()
+                        } else {
+                            format!("Heavy commands: {}", counts.join(", "))
+                        }
+                    ),
+                    // Narrower than a sparkline: its value ("24.1 GB") is wider than a processor share.
+                    Some(bar(u.in_use as f64, u.allocation as f64, if over { OVER } else { MEMORY }, 80.).into_any_element()),
+                )
+            }))
             .child(Self::tile(
                 "Tokens · last 5 minutes",
                 rate.map_or("—".into(), |r| format!("{} / min", machine::count(r))),
@@ -928,6 +1063,7 @@ impl MachineView {
                 notes.into_iter().map(|n| div().text_size(px(crate::tokens::text::EMPHASIS)).text_color(hex(GOLD)).child(format!("◆ {n}"))),
             ));
         }
+        root = root.children(self.jobs());
         root = root.child(self.head(cx)).child(Self::columns());
         let mut list = div()
             .id("machine-rows")

@@ -25,6 +25,8 @@ fn slider_action(key: &str, value: u32) -> Action {
         "Sky cycle duration" => Action::SkyDuration(value),
         "Weather frequency" => Action::WeatherFrequency(value),
         "Weather intensity" => Action::WeatherIntensity(value),
+        "Memory allocation" => Action::MemoryPercent(value),
+        "Fixed memory size" => Action::MemoryGb(value),
         _ => Action::LightingValue("brightness", value),
     }
 }
@@ -160,8 +162,22 @@ impl MenuView {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        self.stepped_slider(key, value, min, max, 5., window, cx)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn stepped_slider(
+        &mut self,
+        key: &'static str,
+        value: u32,
+        min: f32,
+        max: f32,
+        step: f32,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         let state = self.sliders.entry(key.into()).or_insert_with(|| {
-            let state = cx.new(|_| SliderState::new().min(min).max(max).step(5.).default_value(value as f32));
+            let state = cx.new(|_| SliderState::new().min(min).max(max).step(step).default_value(value as f32));
             cx.subscribe(&state, move |_, _, event: &SliderEvent, cx| {
                 if let SliderEvent::Change(value) = event {
                     cx.emit(slider_action(key, value.start().round() as u32));
@@ -186,8 +202,8 @@ impl MenuView {
             .focus_visible(|d| d.border_color(color("goldHighlight")))
             .on_key_down(cx.listener(move |_, e: &gpui::KeyDownEvent, _, cx| {
                 let step = match e.keystroke.key.as_str() {
-                    "left" => -5.,
-                    "right" => 5.,
+                    "left" => -step,
+                    "right" => step,
                     _ => return,
                 };
                 if !e.keystroke.modifiers.modified() {
@@ -271,6 +287,7 @@ impl MenuView {
                 body = self.workshop_lighting(body, &s, window, cx);
             }
         }
+        let body = self.workshop_allocation(body, &s, window, cx);
         let body = self.workshop_projects(body, &s, window, cx);
         let body = self.workshop_harnesses(body, &s, window, cx);
         let body = self.workshop_roster(body, &s, window, cx);
@@ -528,6 +545,50 @@ impl MenuView {
                 body = body.child(self.card().child(lab));
             }
         }
+        body
+    }
+
+    /// The memory allocation: the share of the Mac's memory everything the waifus run may use, or a fixed size.
+    pub(super) fn workshop_allocation(&mut self, mut body: Div, s: &AppSettings, window: &mut Window, cx: &mut Context<Self>) -> Div {
+        if !self.shows("allocation", "memory allocation ram limit share size fixed gb heavy type-check tests builds waifus wait pause") {
+            return body;
+        }
+        let installed = companion_state::allocation::installed_bytes();
+        let gb = |bytes: u64| format!("{:.0} GB", bytes as f64 / companion_state::allocation::GB as f64);
+        let allocation = companion_state::allocation::allocation_bytes(s, installed);
+        let fixed = s.memory_gb > 0;
+        let headline = if fixed {
+            format!("Memory allocation · {} of {}", gb(allocation), gb(installed))
+        } else {
+            format!("Memory allocation · {}% · {} of {}", s.memory_percent, gb(allocation), gb(installed))
+        };
+        let mut card =
+            self.card().flex().flex_col().gap(px(crate::tokens::space::S)).child(div().text_color(color("gold")).child(headline)).child(
+                self.label(
+                    "Everything the waifus run shares this allocation. A type-check, a test run or a build waits until it has room \
+                 for what it needs at its peak; when the allocation is exceeded, the newest of them pauses until the others are \
+                 done; a new waifu waits for room too. Nothing is ended. It applies at once, also to running work, and holds \
+                 while the app is closed. The Machine shows what is in use and what waits.",
+                ),
+            );
+        if !fixed {
+            let (min, max) = (*companion_state::settings::MEMORY_PERCENT.start(), *companion_state::settings::MEMORY_PERCENT.end());
+            card = card.child(self.slider("Memory allocation", s.memory_percent, min as f32, max as f32, window, cx));
+        }
+        let rounded = ((allocation as f64 / companion_state::allocation::GB as f64).round() as u32).max(1);
+        card = card.child(self.keyed_switch(
+            "memory-fixed",
+            Switch::new("memory-fixed-switch").label("Use a fixed size instead").checked(fixed),
+            fixed,
+            // A fixed size starts where the share stood, so turning it on changes nothing until it is moved.
+            move |on| Action::MemoryGb(if on { rounded } else { 0 }),
+            cx,
+        ));
+        if fixed {
+            let most = ((installed / companion_state::allocation::GB) as u32).max(s.memory_gb);
+            card = card.child(self.stepped_slider("Fixed memory size", s.memory_gb, 1., most as f32, 1., window, cx));
+        }
+        body = body.child(card);
         body
     }
 
