@@ -63,6 +63,8 @@ pub struct AppSettings {
     pub memory_percent: u32,
     /// The allocation as an absolute size in GB instead; 0: the share applies.
     pub memory_gb: u32,
+    /// Coming back to the app after a long while shows what each waifu did meanwhile.
+    pub away_digest: bool,
 }
 
 /// The bounds of [`AppSettings::memory_percent`].
@@ -122,6 +124,7 @@ impl Default for AppSettings {
             worktree_bases: BTreeMap::new(),
             memory_percent: 60,
             memory_gb: 0,
+            away_digest: true,
         }
     }
 }
@@ -298,6 +301,7 @@ mod tests {
             worktree_bases: BTreeMap::from([("/p".to_string(), "origin/release".to_string())]),
             memory_percent: 50,
             memory_gb: 0,
+            away_digest: false,
         };
         write_settings(&home, &s).unwrap();
         assert_eq!(read_settings(&home).unwrap(), s);
@@ -306,6 +310,7 @@ mod tests {
         assert!(!r.auto_verify_memories);
         assert!(r.ambient_life && r.combat_visuals, "older settings retain the full scene");
         assert!(!r.reduced_motion);
+        assert!(r.away_digest, "an older file reads as the card on");
         assert!(!r.particles, "an older file reads as particles off");
         assert_eq!(r.particle_density, 100, "and at the usual density");
         assert!(!r.pause_unfocused, "and animating in the background");

@@ -917,7 +917,7 @@ impl Main {
             })
             .collect();
         format!(
-            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={} panel_keyboard={:?}",
+            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={} panel_keyboard={:?} away={:?}",
             self.active_tab,
             self.pinned_tabs,
             self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
@@ -932,7 +932,8 @@ impl Main {
                 let mut held: Vec<(&str, String)> = self.panel_nav.iter().filter_map(|(k, (nav, _))| Some((k.id(), nav.held()?))).collect();
                 held.sort();
                 held
-            }
+            },
+            self.away.as_ref().map(|a| a.lines.iter().map(|l| format!("{}: {}", l.name, l.text)).collect::<Vec<_>>()),
         )
     }
 }

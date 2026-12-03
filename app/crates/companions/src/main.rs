@@ -21,6 +21,7 @@
 
 mod archive;
 mod awake;
+mod away;
 mod bestiary;
 mod card_effects;
 mod chat;
@@ -239,6 +240,14 @@ pub(crate) struct Main {
     quest_restore_focus: Option<gpui::FocusHandle>,
     pub palette: Option<Entity<palette::PaletteView>>,
     pub palette_focus: Option<gpui::FocusHandle>,
+    /// Since when the window has been out of focus, and what each session had spent then: coming back after a
+    /// long while shows what happened meanwhile (`away`).
+    pub(crate) unfocused_since: Option<u64>,
+    pub(crate) costs_when_left: HashMap<String, f64>,
+    pub(crate) away: Option<crate::away::Away>,
+    /// The card's keyboard focus, and where the keyboard was before it opened.
+    pub(crate) away_focus: gpui::FocusHandle,
+    pub(crate) away_return: Option<gpui::FocusHandle>,
     /// The waifu ⌘J went to last: pressing it again goes on to the next one waiting.
     pub jumped_to: Option<companion_hub::waiting::Waiting>,
     /// Chats with messages in their queue, by terminal: kept while closed, so that the messages are sent when
@@ -526,6 +535,33 @@ impl Main {
             machine::MachineView::new(crate::ui::repo(), app_home.clone(), roster.clone(), StateDir::discover(), core.clone(), cx)
         });
         machine.update(cx, |m, cx| m.set_settings(&settings, cx));
+        // Away and back: what happened meanwhile.
+        cx.observe_window_activation(
+            window,
+            |this: &mut Main, window, cx| {
+                if window.is_window_active() { this.came_back(window, cx) } else { this.went_away(cx) }
+            },
+        )
+        .detach();
+        // Away with the app in front (from the desk, the Mac asleep or locked): no input for that long counts
+        // too, from when the input stopped; the first input after it is coming back.
+        cx.spawn_in(window, async move |this, cx| {
+            loop {
+                cx.background_executor().timer(std::time::Duration::from_secs(10)).await;
+                let idle = crate::away::idle_seconds();
+                let Ok(()) = this.update_in(cx, |m, window, cx| {
+                    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
+                    if idle * 1000. >= companion_hub::away::AWAY_MS as f64 {
+                        m.went_away_at(now.saturating_sub((idle * 1000.) as u64), cx);
+                    } else if idle < 15. && window.is_window_active() && m.unfocused_since.is_some() {
+                        m.came_back(window, cx);
+                    }
+                }) else {
+                    break;
+                };
+            }
+        })
+        .detach();
         // A quest's card shows what it spent: drawn again when that changed.
         cx.subscribe(&machine, |_, _, _: &machine::Recorded, cx| cx.notify()).detach();
         cx.subscribe_in(&machine, window, |this, _, ev: &machine::Open, w, cx| {
@@ -613,6 +649,11 @@ impl Main {
             palette: None,
             palette_focus: None,
             jumped_to: None,
+            unfocused_since: None,
+            costs_when_left: HashMap::new(),
+            away: None,
+            away_focus: cx.focus_handle(),
+            away_return: None,
             queued_chats: vec![],
             queues_restored: false,
             inn: None,
@@ -1021,6 +1062,11 @@ fn main() {
                 && let Some(Some(root)) = window.root::<gpui_component::Root>()
                 && let Ok(main) = root.read(cx).view().clone().downcast::<Main>()
                 && main.update(cx, |m, cx| {
+                    // The "While you were away" card is over everything.
+                    if m.away.is_some() {
+                        m.close_away(window, cx);
+                        return true;
+                    }
                     // A debug island's settings are over everything on the Hub: Escape closes them first.
                     if m.debug_menu.take().is_some() {
                         cx.notify();

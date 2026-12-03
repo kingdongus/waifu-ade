@@ -110,6 +110,21 @@ impl StateDir {
         self.messages_path(terminal).and_then(|p| fs::read_to_string(p).ok()).map(|t| parse_items(&t)).unwrap_or_default()
     }
 
+    /// The text of the newest reply in the chat log, read from its end only: a log can be hundreds of KB.
+    pub fn last_reply(&self, terminal: &str) -> Option<String> {
+        use std::io::{Read, Seek, SeekFrom};
+        const TAIL: u64 = 256 * 1024;
+        let mut file = fs::File::open(self.messages_path(terminal)?).ok()?;
+        let len = file.metadata().ok()?.len();
+        file.seek(SeekFrom::Start(len.saturating_sub(TAIL))).ok()?;
+        let mut bytes = Vec::new();
+        file.read_to_end(&mut bytes).ok()?;
+        let text = String::from_utf8_lossy(&bytes);
+        // Started in the middle of a line: that line is not whole.
+        let text = if len > TAIL { text.split_once('\n').map_or("", |(_, rest)| rest) } else { &text };
+        parse_items(text).into_iter().rev().find(|i| i.kind == ItemKind::Say).map(|i| i.text)
+    }
+
     pub fn read_status(&self, terminal: &str) -> Option<StatusRecord> {
         read_json(&self.status_path(terminal)?)
     }
@@ -307,6 +322,28 @@ mod tests {
         assert_eq!(file_key(""), None);
         assert_eq!(file_key("t 7"), None);
         assert_eq!(file_key(&"x".repeat(65)), None);
+    }
+
+    #[test]
+    fn the_last_reply_is_read_from_the_end_of_a_long_log() {
+        let dir = std::env::temp_dir().join(format!("last-reply-{}", std::process::id()));
+        let state = StateDir::new(&dir);
+        let path = state.messages_path("t1").unwrap();
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        let line = |id: usize, kind: &str, text: &str| {
+            format!("{{\"v\":2,\"id\":\"m{id}\",\"kind\":\"{kind}\",\"ts\":{id},\"text\":\"{text}\"}}\n")
+        };
+        let mut log = String::new();
+        for i in 0..4000 {
+            log.push_str(&line(i, "say", &format!("Reply {i} with some padding to make the log long enough")));
+        }
+        log.push_str(&line(4000, "say", "The newest reply."));
+        log.push_str(&line(4001, "you", "Thanks"));
+        fs::write(&path, &log).unwrap();
+        assert!(log.len() > 256 * 1024);
+        assert_eq!(state.last_reply("t1").as_deref(), Some("The newest reply."));
+        assert_eq!(state.last_reply("t2"), None);
+        let _ = fs::remove_dir_all(dir);
     }
 
     #[test]

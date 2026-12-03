@@ -274,6 +274,11 @@ impl MachineView {
         self.seen.is_some_and(|at| at.elapsed() < SHOWN)
     }
 
+    /// What each session has spent so far by its own report, in US dollars, by session key.
+    pub fn costs(&self) -> HashMap<String, f64> {
+        self.spends.iter().filter_map(|(k, s)| s.cost.map(|c| (k.clone(), c))).collect()
+    }
+
     /// The settings changed: the allocation shown follows at once.
     pub fn set_settings(&mut self, settings: &companion_state::settings::AppSettings, cx: &mut Context<Self>) {
         if (settings.memory_percent, settings.memory_gb) != (self.settings.memory_percent, self.settings.memory_gb) {

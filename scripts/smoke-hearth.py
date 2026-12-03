@@ -253,6 +253,14 @@ CASES["party-long-names"] = dict(count=2,characters=["mythical-tiger-chicken","b
 # ⌘J goes to the waifu waiting longest: tH2's reply has waited ten minutes, tH1's one, and tH0 asks since now.
 CASES["jump-waiting"] = dict(count=3, idle=True, expected=0, seconds=5, pending_input=True, unread_ages={"tH1": 60, "tH2": 600},
     args=["--steps","3.0 press cmd-j"], window="chat:tH2")
+# Back after two hours: a card says what each waifu did meanwhile, the one who asks first; a line opens that chat.
+CASES["away-card"] = dict(count=3, idle=True, expected=0, seconds=6, pending_input=True, unread_ages={"tH1": 60},
+    args=["--away","120"], window="windows=[]", stdout_expect=['away=Some(["Mina: asks for you: Read README.md?", "Miso: finished; the reply is unread"])'])
+CASES["away-open"] = dict(CASES["away-card"], seconds=7, args=["--away","120","--steps","5.2 click away-line-1"], window="chat:tH1", stdout_expect=["away=None"])
+# The card has the keyboard: typing while it is open goes to no chat under it.
+CASES["away-typing"] = dict(CASES["away-card"], seconds=6.5, args=["--terminal","tH0","--tab","chat","--away","120","--steps","5.2 press h i"],
+    window="windows=[]", stdout_expect=['draft=""', 'away=Some('])
+CASES["away-short"] = dict(CASES["away-card"], args=["--away","10"], stdout_expect=["away=None"])
 # With nobody waiting, ⌘J says so.
 CASES["jump-nobody"] = dict(count=1, idle=True, expected=0, seconds=4, args=["--steps","2.5 press cmd-j"], window="windows=[]")
 # Her reply is read once her chat shows, so the next press goes on to the next longest wait.

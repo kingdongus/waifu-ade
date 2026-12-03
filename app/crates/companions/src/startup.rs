@@ -29,6 +29,8 @@ pub(crate) struct Args {
     pub(crate) term_type: Option<String>,
     /// `--chat-scroll-top`: at 5 s the chat scrolls to its oldest lines ("Jump to bottom" shows).
     pub(crate) chat_scroll_top: bool,
+    /// `--away MINUTES`: at 3 s the window comes back as if it had been out of focus that long.
+    pub(crate) away_minutes: Option<u64>,
     /// `--jump-to`: at 6 s the `--terminal` chat's "Locate" centres the Hub on its companion.
     pub(crate) jump_to: bool,
     /// `--uber-demo`: Ubermode on for the `--terminal` companion at 4 s, off again at 8 s.
@@ -231,6 +233,7 @@ pub(crate) fn args() -> Args {
             "--open-terminal" => a.open_terminal = true,
             "--term-type" => a.term_type = it.next(),
             "--chat-scroll-top" => a.chat_scroll_top = true,
+            "--away" => a.away_minutes = it.next().and_then(|v| v.parse().ok()),
             "--jump-to" => a.jump_to = true,
             "--uber-demo" => a.uber_demo = true,
             "--uber-toggle-at" => a.uber_toggle_at = it.next().unwrap_or_default().split(',').filter_map(|s| s.parse().ok()).collect(),

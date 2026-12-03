@@ -255,7 +255,8 @@ impl Render for Main {
         let inbox = self.bell_open.then(|| self.notifications_layer(window, cx));
         if let Some(body) = self.tab_body(window, cx) {
             let page = div().id("page").relative().flex_1().min_h_0().min_w_0().child(ruler).child(body);
-            return root().child(tab_bar).child(page).children(inbox).children(palette);
+            let away = self.away_layer(cx);
+            return root().child(tab_bar).child(page).children(inbox).children(away).children(palette);
         }
         let mut order: Vec<(u32, usize)> = self.wins.iter().enumerate().map(|(i, w)| (w.z, i)).collect();
         order.sort();
@@ -320,6 +321,7 @@ impl Render for Main {
             .children((!skip("bar")).then_some(bar))
             .children(self.waifudex_preview.clone())
             .children(self.waifudex_dispatch.clone());
-        root().children((!skip("tabbar")).then_some(tab_bar)).child(page).children(inbox).children(palette)
+        let away = self.away_layer(cx);
+        root().children((!skip("tabbar")).then_some(tab_bar)).child(page).children(inbox).children(away).children(palette)
     }
 }

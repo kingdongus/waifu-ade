@@ -270,6 +270,7 @@ impl MenuView {
             ("graphics", "Life and activity", &["ambient-life", "combat-visuals", "resonance-flow"]),
             ("lighting", "World lighting", &["lighting", "local-lights", "idle-illumination", "animated-lighting"]),
             ("memories", "Personal memories", &["auto-verify-memories"]),
+            ("companions", "Coming back", &["away-digest"]),
             ("accessibility", "Motion and power", &["reduced-motion", "pause-unfocused"]),
         ];
         for &(section, title, keys) in groups {
@@ -417,6 +418,13 @@ impl MenuView {
                 "Auto-verify new memories",
                 "Automatically approve new waifu proposals for future sessions. Existing unverified memories still need review. Waifus can read this setting.",
                 s.auto_verify_memories,
+            ),
+            (
+                "companions",
+                "away-digest",
+                "While you were away",
+                "Coming back to the app after half an hour or more shows what each waifu did meanwhile: who asks for you, who finished, what they opened and spent. A line opens that waifu's chat.",
+                s.away_digest,
             ),
             ("graphics", "particles", "Island particles", "Glowing motes falling from island edges.", s.particles),
             (

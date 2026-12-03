@@ -186,6 +186,7 @@ impl crate::Main {
                     "static-background" => self.settings.static_background = *on,
                     "combat-visuals" => self.settings.combat_visuals = *on,
                     "auto-verify-memories" => self.settings.auto_verify_memories = *on,
+                    "away-digest" => self.settings.away_digest = *on,
                     _ => return,
                 }
                 self.apply_settings(cx);

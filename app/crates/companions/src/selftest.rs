@@ -39,6 +39,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
         let mut selected = false;
         let (mut archive_opened, mut archive_searched, mut archive_picked) = (false, false, false);
         let mut scrolled_up = false;
+        let mut came_back = false;
         let mut scrolled_at = false;
         let mut scroll_camera = None;
         let mut jumped = false;
@@ -120,6 +121,18 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                         main.update(cx, |m, cx| {
                             m.toasts.push(("Worktree deleted".into(), "demo worktree: Worktree, branch and companions removed.".into()));
                             m.farewell(&[("no-such-terminal".into(), "Mimi".into())], cx);
+                        });
+                    }
+                    if let Some(minutes) = a.away_minutes
+                        && !came_back
+                        && elapsed > 3.0
+                    {
+                        came_back = true;
+                        main.update(cx, |m, cx| {
+                            let now =
+                                std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
+                            m.unfocused_since = Some(now.saturating_sub(minutes * 60_000));
+                            m.came_back(window, cx);
                         });
                     }
                     if a.chat_scroll_top

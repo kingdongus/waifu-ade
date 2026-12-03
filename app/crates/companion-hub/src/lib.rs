@@ -8,6 +8,7 @@
 #![allow(clippy::manual_clamp, clippy::should_implement_trait)]
 
 pub mod ambient;
+pub mod away;
 pub mod card_effects;
 pub mod combat;
 pub mod copy;

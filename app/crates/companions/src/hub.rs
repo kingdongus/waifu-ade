@@ -553,9 +553,22 @@ impl HubView {
         self.redraw(cx);
     }
 
+    /// Reads the asks and the statuses now, also while the Hub is paused out of view: the user is back, and
+    /// what is shown must say how things stand.
+    pub fn refresh_now(&mut self, cx: &mut Context<Self>) {
+        self.refresh_asks();
+        self.reports.read_statuses(&self.state, &self.app_home, &self.members, &self.shown);
+        cx.notify();
+    }
+
     /// Re-reads permission asks (blocked companions) about once a second.
     fn refresh_asks(&mut self) {
         self.reports.read_asks(&self.state, &self.members);
+    }
+
+    /// When the session `spawn` on `terminal` last reported its state, in ms.
+    pub fn status_ts(&self, terminal: &str, spawn: &str) -> Option<u64> {
+        self.reports.status_ts(terminal, spawn)
     }
 
     pub fn pending_requests(&self) -> &HashMap<String, companion_state::types::AskRecord> {
