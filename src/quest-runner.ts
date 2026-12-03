@@ -1,3 +1,4 @@
+import { admitSession } from "./memory.ts";
 import { castOf, chooseCharacter, type CastMember } from "./cast.ts";
 import { spawn as spawnProcess, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
@@ -150,6 +151,7 @@ export function performQuest(id: string, token: string, h = new Herdr()) {
     )
       return;
     ownsLaunch = true;
+    admitSession();
     spawn(
       {
         // The harness is chosen as for any waifu started at random: her own choice in Settings if it is enabled

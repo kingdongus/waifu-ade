@@ -5,6 +5,7 @@ import { execFile } from "node:child_process";
 import { appendFile, mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join, dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
+import { gated } from "./heavy.ts";
 
 interface Options {
   tap: string[];
@@ -13,6 +14,8 @@ interface Options {
   stateDir: string;
   imagesDir?: string;
   prompt: string;
+  /** The `waifu` launcher that heavy shell commands are gated with; empty: they are not. */
+  gate?: string;
 }
 interface Request {
   id: string;
@@ -219,6 +222,13 @@ export default async function companionPlugin({ client }: { client: any }, optio
       if (timer) clearTimeout(timer);
       await queue;
       await clearAsk();
+    },
+    // A heavy shell command waits for room in the memory allocation (`waifu gate; <command>`).
+    async "tool.execute.before"(input: any, output: any) {
+      if (input?.tool !== "bash" || typeof output?.args?.command !== "string") return;
+      if (!options.gate) return;
+      const next = gated(output.args.command, options.gate);
+      if (next) output.args.command = next;
     },
     async "chat.message"(input: any, output: any) {
       await serial(async () => {

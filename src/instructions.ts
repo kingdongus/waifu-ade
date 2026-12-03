@@ -5,6 +5,7 @@ import { NOTIFY_INSTRUCTIONS } from "./inbox.ts";
 import { personaPrompt } from "./roster/persona.ts";
 import type { Character } from "./roster/characters.ts";
 import { keyItemsPrompt, KEY_ITEM_INSTRUCTIONS } from "./key-items.ts";
+import { MEMORY_INSTRUCTIONS as MEMORY_ALLOCATION_INSTRUCTIONS } from "./memory.ts";
 
 /** Read on each launch, never cached: saved edits apply to the next companion. */
 export function companionPrompt(character: Character, project?: string): string {
@@ -19,6 +20,7 @@ export function companionPrompt(character: Character, project?: string): string 
     QUEST_INSTRUCTIONS +
     PEER_INSTRUCTIONS +
     NOTIFY_INSTRUCTIONS +
+    MEMORY_ALLOCATION_INSTRUCTIONS +
     KEY_ITEM_INSTRUCTIONS +
     keyItemsPrompt(project) +
     MEMORY_INSTRUCTIONS +

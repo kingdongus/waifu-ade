@@ -34,6 +34,21 @@ import { subagentSnapshot } from "./subagents.ts";
 import { observe } from "./observe.ts";
 import { artStatus, importArt } from "./art.ts";
 import { packCLI } from "./pack-command.ts";
+import { shellQuote } from "./adapters/claude.ts";
+import {
+  WAIFU_BIN,
+  GATE_NOTE,
+  RULE,
+  admitSession,
+  describe,
+  gateCommand,
+  gateWatch,
+  gated,
+  isHeavy,
+  rememberGated,
+  runCommand,
+  snapshot,
+} from "./memory.ts";
 
 const HELP = `waifu — the command line of Waifu ADE: start, list and stop the waifus the app shows
 
@@ -63,6 +78,8 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
                                    (idle working blocked done error; optional talk blink)
   waifu art status                 where each character's portraits come from
   waifu pack help                  your own waifus in packs outside the repository: list, new, build
+  waifu run -- <command...>        run a heavy command (type-check, tests, build) once the memory allocation has room for it
+  waifu allocation [--json]        the memory allocation, what is in use, and the commands running or waiting
   waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
   waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup
@@ -186,6 +203,51 @@ export function main(argv: string[]): number {
     return 0;
   }
   if (cmd === "tap") return tapMain(rest);
+  if (cmd === "run") {
+    // Waits for room in the memory allocation, then runs: the exit code comes when the command ends.
+    runCommand(rest).then(
+      (code) => (process.exitCode = code),
+      (e) => {
+        console.error(`waifu run: ${(e as Error).message}`);
+        process.exitCode = 1;
+      },
+    );
+    return 0;
+  }
+  if (cmd === "gate" || cmd === "gate-watch") {
+    // `waifu gate [id] && <command>`: waits for room, then a watcher keeps the shell's command to the allocation.
+    (cmd === "gate" ? gateCommand(rest) : gateWatch(rest)).then(
+      (code) => (process.exitCode = code),
+      (e) => {
+        console.error(`waifu ${cmd}: ${(e as Error).message}`);
+        process.exitCode = 0; // never stand in the way of the command
+      },
+    );
+    return 0;
+  }
+  if (cmd === "gate-hook") {
+    // Claude Code's PreToolUse hook for Bash: a heavy command gets the gate in front of it.
+    const input = JSON.parse(readText(0, "utf8") || "{}");
+    const command = input.tool_input?.command;
+    if (input.tool_name !== "Bash" || typeof command !== "string" || !isHeavy(command)) return 0;
+    const next = gated(command, shellQuote(WAIFU_BIN), rememberGated(command, typeof input.cwd === "string" ? input.cwd : process.cwd()));
+    if (!next) return 0;
+    console.log(
+      JSON.stringify({
+        hookSpecificOutput: {
+          hookEventName: "PreToolUse",
+          updatedInput: { ...input.tool_input, command: next },
+          additionalContext: GATE_NOTE,
+        },
+      }),
+    );
+    return 0;
+  }
+  if (cmd === "allocation") {
+    const s = snapshot();
+    console.log(rest.includes("--json") ? JSON.stringify({ ...s, rule: RULE }) : describe(s));
+    return 0;
+  }
   const { pos, opt, extra } = flags(rest);
   switch (cmd) {
     case "waifudex-dispatch":
@@ -204,6 +266,7 @@ export function main(argv: string[]): number {
         console.error(`waifu spawn: unknown ${unknown.length ? `option --${unknown[0]}` : `argument ${pos[1]}`}. See waifu help.`);
         return 2;
       }
+      admitSession();
       const r = spawn({
         agent,
         cwd: typeof opt.cwd === "string" ? opt.cwd : undefined,
@@ -235,6 +298,7 @@ export function main(argv: string[]): number {
     }
     case "project-add": {
       if (pos.length !== 2) throw new Error("usage: waifu project-add <terminal> <spawn>");
+      admitSession();
       const result = addProjectWorktree(pos[0], pos[1]);
       console.log(
         JSON.stringify({
@@ -250,6 +314,7 @@ export function main(argv: string[]): number {
     }
     case "add": {
       if (pos.length !== 1) throw new Error("usage: waifu add <terminal>");
+      admitSession();
       const result = addToWorktree(pos[0]);
       console.log(JSON.stringify({ terminal: result.terminal, character: result.character.id, warnings: result.warnings }));
       return 0;

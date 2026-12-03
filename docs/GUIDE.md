@@ -19,6 +19,8 @@ waifu ls                                 # who is where
 waifu dismiss t7 SPAWN                   # stop one session; keep its worktree, archive its chat
 waifu release t7                         # free a character without stopping its agent
 waifu broadcast "text"                   # one message to every top-level waifu (--all: everyone)
+waifu run -- pnpm run type-check         # a heavy command, once the memory allocation has room for it
+waifu allocation                         # the memory allocation, what is in use, what runs and waits
 waifu roster                             # the characters
 waifu doctor                             # check the setup
 waifu help                               # everything else
@@ -66,6 +68,38 @@ Waifu ADE  <── the state directory            the chat logs and questions
   instructions, the app's settings, Key Items, worktree names and pasted images are in
   `~/.config/waifu` (`WAIFU_HOME` overrides it). Agents contact their providers according to
   their own settings. Review logs and screenshots before sharing them.
+
+## The memory allocation
+
+Everything started through Waifu ADE, the sessions and every program they run, shares one memory
+allocation: 60% of the Mac's memory unless set otherwise in the app's settings (`memory_percent`, or
+`memory_gb` for a fixed size, in `~/.config/waifu/app-settings.json`). macOS has no limit for a
+tree of processes, so it is kept by measuring and by deciding what may start. There is no daemon:
+the commands that wait and run keep to it themselves, and agree through files in
+`~/.local/state/waifu/memory/`, so it holds while the app is closed too.
+
+- **Heavy commands wait.** A type-check, a test run, a build or a type-aware lint can need several
+  GB at its peak. In Claude Code and OpenCode sessions the hooks put `waifu gate; ` in front of
+  such a command: it waits until what is in use, what running commands may still grow by and the
+  command's own expected peak fit the allocation. Anywhere else, `waifu run -- <command>` does the
+  same. The expected peak is the most that command needed before in the same repository (any of its
+  worktrees), else the Node heap cap it sets (`--max-old-space-size`), else 3 GB. With nothing else
+  running, a command starts whatever it needs, so the queue never waits for ever.
+- **Over the allocation, the newest pauses.** While they run, these commands watch the total. When it
+  goes over, or macOS reports memory pressure, the newest one is paused (SIGSTOP: it keeps its memory
+  but stops growing) so that the older ones can finish; paused ones go on, oldest first, when there is
+  room. Nothing is ended.
+- **New waifus wait.** `waifu spawn`, the app's quick-add buttons and quest acceptance wait up to a
+  minute for room for another session (1 GB), then refuse with what is in use.
+- **What counts.** Footprints, as `top` and Activity Monitor show them (compressed memory included),
+  of herdr-core and everything under it, of whatever runs in a companion worktree (also a command
+  whose parent has exited), and of the gated commands. A native helper reads them
+  (`~/.config/waifu/helpers/companion-process-memory`, built by `waifu install` or on first use);
+  without it, resident sizes stand in and read low.
+- **Agents know.** Every session's instructions name the allocation and the rule, and
+  `waifu allocation` (`--json`) shows it, so an orchestrator can size its fan-out first.
+
+Running sessions get the hooks and instructions when they start again (a rest, a new spawn).
 
 ## Worktrees
 

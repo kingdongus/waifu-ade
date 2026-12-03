@@ -1,0 +1,12 @@
+#!/bin/sh
+# Claude Code PreToolUse hook for Bash, fast path. It runs before every shell command, so it must be quick:
+# a command that names nothing heavy passes untouched with no Node start; one that might be heavy goes to
+# `waifu gate-hook`, which decides exactly and puts `waifu gate && ` in front of it.
+#
+#   companion-gate <cli argv...>     (stdin: the hook's JSON)
+input=$(cat)
+case "$input" in
+  *tsc*|*vitest*|*jest*|*mocha*|*eslint*|*playwright*|*build*|*test*|*lint*|*check*|*cargo*) ;;
+  *) exit 0 ;;
+esac
+printf '%s' "$input" | "$@"

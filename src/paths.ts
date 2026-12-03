@@ -100,6 +100,8 @@ export const paths = {
 export const MD_HOOK = join(REPO, "bin/companion-md");
 /** The shell status line: keeps Claude's report for companions and runs the previous status line. */
 export const STATUS_HOOK = join(REPO, "bin/companion-statusline");
+/** Claude Code's PreToolUse hook for Bash: a shell fast path that starts Node only for a heavy command. */
+export const GATE_HOOK = join(REPO, "bin/companion-gate");
 
 /** The node + entry point that hooks call back into, independent of PATH. */
 export function tapCommand(): string[] {

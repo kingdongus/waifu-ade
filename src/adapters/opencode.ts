@@ -1,5 +1,6 @@
 // OpenCode 1.x: a per-process plugin streams public messages and approvals.
 // User providers, models, tools and permissions keep their normal configuration.
+import { WAIFU_BIN } from "../memory.ts";
 import { pathToFileURL } from "node:url";
 import { join, dirname } from "node:path";
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
@@ -7,6 +8,14 @@ import { companionPrompt } from "../instructions.ts";
 import { REPO, paths, stateDir, imagesDir } from "../paths.ts";
 import type { Adapter, TapResult } from "./types.ts";
 import { companionsDir } from "../worktrees.ts";
+
+/** Whether OpenCode runs shell commands without asking under this permission setting: none, or "allow". */
+export function bashRunsUnasked(permission: unknown): boolean {
+  if (permission === undefined || permission === "allow") return true;
+  if (typeof permission !== "object" || permission === null) return false;
+  const bash = (permission as Record<string, unknown>).bash;
+  return bash === undefined || bash === "allow";
+}
 
 export const opencode: Adapter = {
   id: "opencode",
@@ -52,6 +61,9 @@ export const opencode: Adapter = {
             stateDir: stateDir(),
             imagesDir: imagesDir(),
             prompt: companionPrompt(ctx.character, ctx.project ?? ctx.cwd),
+            // The memory gate is put in front of heavy shell commands only where they run without asking
+            // (OpenCode's default): under rules of the user's the gate would be asked for, or refused.
+            gate: bashRunsUnasked(inline.permission) ? WAIFU_BIN : "",
           },
         ],
       ],

@@ -1,3 +1,4 @@
+import { buildHelper } from "./memory.ts";
 import { characterLaunch } from "./harness-settings.ts";
 import { failSessionQuests } from "./quest-board.ts";
 import { worktreeName, workspaceFor } from "./workspace-admin.ts";
@@ -464,6 +465,9 @@ export function install(opts: { bin?: boolean } = {}): string[] {
       throw new Error(`Could not build image-paste helper: ${build.stderr || build.error || "Swift compiler unavailable"}`);
     chmodSync(helper, 0o700);
     notes.push("installed macOS image-paste helper");
+    // `waifu run` and the app measure memory with it: footprints, which resident sizes understate.
+    if (buildHelper(undefined, true)) notes.push("installed the memory helper");
+    else notes.push("could not build the memory helper: memory is measured as resident size");
   }
   const observerDir = join(waifuHome(), "helpers");
   mkdirSync(observerDir, { recursive: true });

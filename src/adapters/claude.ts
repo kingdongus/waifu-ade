@@ -9,6 +9,7 @@
 //                      Deny / Answer in terminal; no box open or no answer in
 //                      time → Claude's own prompt in the terminal
 
+import { WAIFU_BIN } from "../memory.ts";
 import {
   existsSync,
   lstatSync,
@@ -22,7 +23,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { MD_HOOK, STATUS_HOOK, paths, stateDir, home } from "../paths.ts";
+import { GATE_HOOK, MD_HOOK, STATUS_HOOK, paths, stateDir, home } from "../paths.ts";
 import { companionPrompt } from "../instructions.ts";
 import type { Adapter, Launch, LaunchContext, TapInput, TapResult } from "./types.ts";
 import type { Item } from "../store.ts";
@@ -63,7 +64,16 @@ export function hookSettings(ctx: LaunchContext): object {
       SubagentStart: hook(tap("child-start")),
       SubagentStop: hook(tap("child-stop")),
       PermissionRequest: hook(tap("ask"), ASK_TIMEOUT_S + 30),
+      // A heavy command waits for room in the memory allocation (`waifu gate; <command>`).
+      PreToolUse: [
+        {
+          matcher: "Bash",
+          hooks: [{ type: "command", command: cmd(["/bin/sh", GATE_HOOK, ...ctx.tap.slice(0, -1), "gate-hook"]), timeout: 10 }],
+        },
+      ],
     },
+    // The gate only waits: it may always run. The command after it is checked against the user's rules as before.
+    permissions: { allow: [`Bash(${shellQuote(WAIFU_BIN)} gate)`, `Bash(${shellQuote(WAIFU_BIN)} gate *)`] },
   };
 }
 

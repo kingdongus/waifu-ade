@@ -57,7 +57,16 @@ pub struct AppSettings {
     pub worktree_base: String,
     /// A project's own choice, by project path: `default`, `head` or a branch name. Absent: `worktree_base`.
     pub worktree_bases: BTreeMap<String, String>,
+    /// The memory allocation for everything started through the app (sessions and what they run), as a
+    /// share of installed memory in percent: work that would go beyond it waits. `src/memory.ts` reads it,
+    /// with the same bounds.
+    pub memory_percent: u32,
+    /// The allocation as an absolute size in GB instead; 0: the share applies.
+    pub memory_gb: u32,
 }
+
+/// The bounds of [`AppSettings::memory_percent`].
+pub const MEMORY_PERCENT: std::ops::RangeInclusive<u32> = 10..=95;
 
 /// The remote's default branch, fetched when the worktree is made (the local one without a remote).
 pub const BASE_DEFAULT: &str = "default";
@@ -111,6 +120,8 @@ impl Default for AppSettings {
             uber: BTreeSet::new(),
             worktree_base: BASE_DEFAULT.into(),
             worktree_bases: BTreeMap::new(),
+            memory_percent: 60,
+            memory_gb: 0,
         }
     }
 }
@@ -201,6 +212,7 @@ pub fn read_settings(app_home: &Path) -> Result<AppSettings, String> {
                 s.worktree_base = BASE_DEFAULT.into();
             }
             s.worktree_bases.retain(|_, base| valid_base(base));
+            s.memory_percent = s.memory_percent.clamp(*MEMORY_PERCENT.start(), *MEMORY_PERCENT.end());
             Ok(s)
         }
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(AppSettings::default()),
@@ -231,6 +243,21 @@ mod tests {
         assert_eq!(saved.character_harnesses["stonksworth"].efforts["astra-6"], "medium");
         assert_eq!(serde_json::from_str::<AppSettings>(&serde_json::to_string(&saved).unwrap()).unwrap(), saved);
         assert!(serde_json::from_str::<AppSettings>("{}").unwrap().character_harnesses.is_empty());
+    }
+
+    #[test]
+    fn the_memory_allocation_round_trips_and_stays_in_bounds() {
+        let home = std::env::temp_dir().join(format!("settings-memory-{}", std::process::id()));
+        assert_eq!((AppSettings::default().memory_percent, AppSettings::default().memory_gb), (60, 0));
+        let s = AppSettings { memory_percent: 45, memory_gb: 24, ..AppSettings::default() };
+        write_settings(&home, &s).unwrap();
+        let back = read_settings(&home).unwrap();
+        assert_eq!((back.memory_percent, back.memory_gb), (45, 24));
+        fs::write(settings_path(&home), r#"{"memory_percent":3}"#).unwrap();
+        assert_eq!(read_settings(&home).unwrap().memory_percent, 10);
+        fs::write(settings_path(&home), r#"{"memory_percent":400}"#).unwrap();
+        assert_eq!(read_settings(&home).unwrap().memory_percent, 95);
+        let _ = fs::remove_dir_all(home);
     }
 
     #[test]
@@ -269,6 +296,8 @@ mod tests {
             uber: BTreeSet::from(["t1:abcd1234".to_string()]),
             worktree_base: BASE_HEAD.into(),
             worktree_bases: BTreeMap::from([("/p".to_string(), "origin/release".to_string())]),
+            memory_percent: 50,
+            memory_gb: 0,
         };
         write_settings(&home, &s).unwrap();
         assert_eq!(read_settings(&home).unwrap(), s);
