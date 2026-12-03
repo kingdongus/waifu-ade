@@ -513,6 +513,20 @@ CASES["chat-queue-working"] = dict(CASES["chat-queue"], idle=False, expected=1, 
 # Escape in an empty chat window with nothing to stop closes it; with words in the field it stays.
 CASES["chat-escape-closes"] = dict(count=1, idle=True, expected=0, seconds=4.5, args=["--terminal","tH0","--steps","3.0 press escape"], window="windows=[]")
 CASES["chat-escape-keeps-draft"] = dict(count=1, idle=True, expected=0, seconds=4.5, args=["--terminal","tH0","--type","Not sent yet","--steps","3.0 press escape"], window="chat:tH0")
+# Snippets: /name words fills the blanks and sends; from the list, Tab goes blank to blank.
+REVIEW_SNIPPET = [{"name": "review-pr", "description": "Review a pull request", "text": "Review PR {pr} against {base}"}]
+CASES["chat-snippet-typed"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=5, snippets=REVIEW_SNIPPET,
+    expected_sends=["Review PR 3214 against main"], args=["--terminal","tH0","--type","/review-pr 3214 main","--steps","3.6 press enter"])
+CASES["chat-snippet-blanks"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=6.5, snippets=REVIEW_SNIPPET,
+    expected_sends=["Review PR 42 against main"],
+    args=["--terminal","tH0","--type","/rev","--steps","3.6 press tab; 4.0 press 4 2; 4.4 press tab; 4.8 press m a i n; 5.4 press enter"])
+# A harness command typed in full is sent as it is, though a snippet's name begins the same way.
+CASES["chat-snippet-exact"] = dict(CASES["chat-snippet-typed"], expected_sends=["/review"], args=["--terminal","tH0","--type","/review","--steps","3.6 press enter"])
+CASES["chat-snippet-list"] = dict(count=1, idle=True, expected=0, seconds=4.5, snippets=REVIEW_SNIPPET, args=["--terminal","tH0","--type","/r"])
+# Save as snippet beside a message of yours: the Workshop's Snippets open with its text, for a name.
+CASES["chat-save-snippet"] = dict(count=1, chat_history=2, seconds=6, args=["--terminal","tH0","--tab","chat","--window","1500x900","--steps","3.6 click snippet-perf-0"],
+    window="windows=", stdout_expect=["page=Workshop section=snippets"])
+CASES["settings-snippets"] = dict(count=0, seconds=5, snippets=REVIEW_SNIPPET, args=["--panel","settings","--steps","3.1 click menu-section-snippets"], menu_expect="section=snippets")
 # A queue outlasts its chat: closed with a message waiting, the chat still sends it once the waifu is at rest
 # (here: once the first message's turn was not seen to start within the grace).
 CASES["chat-queue-closed"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=27, expected_sends=["What is in this folder?", "and then"],
@@ -1313,6 +1327,9 @@ def run(name, spec, output, binary=None):
                     now=round(time.time()*1000)
                     combat_record(0,"working",now, {"id":"tool-error-a","kind":"tool_error","ts":now} if mode=="tool-error" else None, now if mode=="start" else None)
                 combat_timer=threading.Timer(3.6,activity_event)
+        if spec.get("snippets"):
+            home.mkdir(parents=True, exist_ok=True)
+            (home / "snippets.json").write_text(json.dumps({"snippets": spec["snippets"]}))
         if spec.get("memory_jobs"):
             # The footprint helper, and heavy commands the gate runs or holds back, tied to this runner's own
             # process so that they count as alive: what the Machine shows of the memory allocation.

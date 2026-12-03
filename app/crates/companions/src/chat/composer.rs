@@ -27,6 +27,9 @@ impl ChatView {
     }
 
     pub(super) fn set_draft(&mut self, value: &str, window: &mut Window, cx: &mut Context<Self>) {
+        // Whatever puts other words in the field ends a snippet's blanks (a snippet sets them again after).
+        self.snippet_open = false;
+        self.snippet_warned = false;
         self.input.update(cx, |s, cx| s.set_value(value.to_string(), window, cx));
     }
 
@@ -240,6 +243,19 @@ impl ChatView {
         // A second Enter while the first is on its way sends nothing: its draft is still in the field.
         if self.sending {
             return;
+        }
+        // A snippet with a blank left: said once; Enter again sends it as it is.
+        if self.snippet_open {
+            let draft = self.draft(cx);
+            if let Some((_, name)) = companion_chat::snippets::blanks(&draft).into_iter().next()
+                && !self.snippet_warned
+            {
+                self.snippet_warned = true;
+                self.error = Some(format!("Fill {{{name}}} first: Tab goes to the next blank. Enter again sends it as it is."));
+                return cx.notify();
+            }
+            self.snippet_open = false;
+            self.snippet_warned = false;
         }
         if !self.term_info(cx).3 {
             self.error = Some("This session has ended.".into());
@@ -517,7 +533,67 @@ impl ChatView {
             return vec![];
         }
         let agent = self.term_info(cx).2.unwrap_or_default();
-        slash_matches(&agent, &d)
+        // The user's snippets first: they work in every harness, since the app writes them out itself.
+        let typed = d.starts_with('/') && d[1..].chars().all(|c| c.is_ascii_alphabetic() || c == '-');
+        let lower = d.to_lowercase();
+        let mut options: Vec<companion_chat::extras::SlashCommand> = if typed {
+            companion_state::snippets::cached(&companion_state::waifu_home())
+                .into_iter()
+                .filter(|s| format!("/{}", s.name).starts_with(&lower))
+                .map(|s| companion_chat::extras::SlashCommand {
+                    command: format!("/{}", s.name),
+                    description: format!(
+                        "Snippet · {}",
+                        if s.description.trim().is_empty() { s.text.lines().next().unwrap_or("").to_string() } else { s.description }
+                    ),
+                    snippet: true,
+                })
+                .collect()
+        } else {
+            vec![]
+        };
+        options.extend(slash_matches(&agent, &d));
+        options
+    }
+
+    /// Writes a snippet's text into the field, its first blank selected, or sends it at once when it has none
+    /// and `send` asks for that.
+    fn use_snippet(&mut self, name: &str, send: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(s) = companion_state::snippets::cached(&companion_state::waifu_home()).into_iter().find(|s| s.name == name) else {
+            return;
+        };
+        self.write_snippet(&s.text, send, window, cx);
+    }
+
+    fn write_snippet(&mut self, text: &str, send: bool, window: &mut Window, cx: &mut Context<Self>) {
+        self.set_draft(text, window, cx);
+        self.slash_dismissed = Some(text.to_string());
+        match companion_chat::snippets::next_blank(text, 0) {
+            Some(blank) => {
+                self.snippet_open = true;
+                self.snippet_warned = false;
+                self.input.update(cx, |s, cx| s.set_selected_range(blank, cx));
+            }
+            None if send => self.send(window, cx),
+            None => {}
+        }
+        cx.notify();
+    }
+
+    /// `/name words…`: the named snippet with its blanks filled from the words. Sent when none is left.
+    fn typed_snippet(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        let draft = self.draft(cx);
+        let snippets = companion_state::snippets::cached(&companion_state::waifu_home());
+        let names: Vec<String> = snippets.iter().map(|s| s.name.clone()).collect();
+        let Some((name, words)) = companion_chat::snippets::invocation(draft.trim(), &names) else { return false };
+        // A harness's own command of that name is not taken over (a snippets file written by hand may have one).
+        if companion_chat::extras::is_harness_command(&name) {
+            return false;
+        }
+        let Some(s) = snippets.iter().find(|s| s.name == name) else { return false };
+        let (text, _left) = companion_chat::snippets::fill(&s.text, words);
+        self.write_snippet(&text, true, window, cx);
+        true
     }
 
     /// Cmd+V with an image on the clipboard: save it as an attachment (replaces the Swift helper).
@@ -595,6 +671,19 @@ impl ChatView {
             return;
         }
         let slash = self.slash_options(cx);
+        // A name typed in full is what is meant, whichever entry the list has highlighted.
+        let draft = self.draft(cx);
+        let chosen = slash.iter().find(|c| c.command == draft.trim()).or(slash.get(self.slash_index.min(slash.len().saturating_sub(1))));
+        if let Some(chosen) = chosen.filter(|c| c.snippet) {
+            let name = chosen.command.trim_start_matches('/').to_string();
+            return self.use_snippet(&name, true, window, cx);
+        }
+        if slash.iter().any(|c| c.command == draft.trim()) {
+            return self.send(window, cx);
+        }
+        if slash.is_empty() && self.typed_snippet(window, cx) {
+            return;
+        }
         if !slash.is_empty() && self.draft(cx) != slash[self.slash_index.min(slash.len() - 1)].command {
             let cmd = slash[self.slash_index.min(slash.len() - 1)].command.clone();
             self.set_draft(&cmd, window, cx);
@@ -619,8 +708,21 @@ impl ChatView {
     pub(super) fn on_complete(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let slash = self.slash_options(cx);
         if slash.is_empty() {
+            // In a snippet just written out: to the next blank.
+            let draft = self.draft(cx);
+            if self.snippet_open
+                && let Some(blank) = companion_chat::snippets::next_blank(&draft, self.input.read(cx).selected_range().end)
+            {
+                self.input.update(cx, |s, cx| s.set_selected_range(blank, cx));
+                cx.notify();
+                return;
+            }
             cx.propagate();
             return;
+        }
+        if let Some(chosen) = slash.get(self.slash_index.min(slash.len() - 1)).filter(|c| c.snippet) {
+            let name = chosen.command.trim_start_matches('/').to_string();
+            return self.use_snippet(&name, false, window, cx);
         }
         let cmd = slash[self.slash_index.min(slash.len() - 1)].command.clone();
         self.set_draft(&cmd, window, cx);

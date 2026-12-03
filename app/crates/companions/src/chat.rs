@@ -157,6 +157,8 @@ pub enum ChatEvent {
     KeyItems(Option<Box<Item>>),
     /// Lock (true) or unlock her against dismissal.
     Lock(bool),
+    /// Save this text of the user's as a snippet: the Workshop's form opens with it.
+    SaveSnippet(String),
     /// The queue has messages waiting (true), or none (false): while it has some, the app keeps this chat,
     /// also when it is closed, so that they are sent.
     Queue(bool),
@@ -248,6 +250,10 @@ pub struct ChatView {
     attachments: Vec<ImageAttachment>,
     slash_dismissed: Option<String>,
     slash_index: usize,
+    /// A snippet was just written into the field: Tab goes from blank to blank, and the first Enter with a
+    /// blank left says so (the second sends it as it is).
+    snippet_open: bool,
+    snippet_warned: bool,
     sending: bool,
     interrupting: bool,
     /// Messages written while she works, oldest first: each is sent when she is at rest again.
@@ -418,6 +424,8 @@ impl ChatView {
             sent_history: vec![],
             attachments: vec![],
             slash_dismissed: None,
+            snippet_open: false,
+            snippet_warned: false,
             slash_index: 0,
             sending: false,
             interrupting: false,

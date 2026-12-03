@@ -704,6 +704,25 @@ impl Main {
                 let m = this.hub.read(cx).member_by_terminal(&chat.read(cx).terminal).cloned().unwrap_or_else(|| original.clone());
                 this.set_locked(&m, *on, cx);
             }
+            ChatEvent::SaveSnippet(text) => {
+                // The Workshop where it is: in a tab of its own, else on the Hub, in front and unfolded.
+                if this.panel_tab(PanelKind::Settings).is_some() {
+                    this.panel_to_tab(PanelKind::Settings, w, cx);
+                } else {
+                    this.active_tab = 0;
+                    if !this.panel_open(PanelKind::Settings) {
+                        this.toggle_panel(PanelKind::Settings, cx);
+                    }
+                    this.raise("panel-settings");
+                    if let Some(win) = this.wins.iter_mut().find(|win| matches!(win.content, crate::Content::Panel(PanelKind::Settings))) {
+                        win.folded = false;
+                    }
+                }
+                if let Some(menu) = this.menus.get(&crate::menus::Page::Workshop).cloned() {
+                    menu.update(cx, |m, cx| m.prefill_snippet(text.clone(), cx));
+                }
+                cx.notify();
+            }
             ChatEvent::Queue(waiting) => {
                 this.queued_chats.retain(|(_, v)| v != chat);
                 if *waiting {

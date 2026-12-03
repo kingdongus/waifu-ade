@@ -11,6 +11,7 @@ pub mod fx;
 pub mod layout;
 pub mod links;
 pub mod portrait;
+pub mod snippets;
 pub mod text;
 pub mod thinking;
 pub mod time;

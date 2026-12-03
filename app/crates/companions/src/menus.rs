@@ -147,6 +147,12 @@ pub struct MenuView {
     custom_models: HashMap<String, Entity<InputState>>,
     /// The branch-name field of each project's worktree base, by project path.
     base_inputs: HashMap<String, Entity<InputState>>,
+    /// The snippet form: name, description, text; the name of the snippet being edited; what went wrong.
+    snippet_form: Option<(Entity<InputState>, Entity<InputState>, Entity<gpui_component::input::TextareaState>)>,
+    snippet_was: Option<String>,
+    snippet_error: Option<String>,
+    /// A text to put in the snippet form when it is next drawn (Save as snippet in a chat).
+    snippet_prefill: Option<String>,
     page: Page,
     skin: RpgUi,
     roster: Arc<Roster>,
@@ -248,6 +254,10 @@ impl MenuView {
             sliders: HashMap::new(),
             custom_models: HashMap::new(),
             base_inputs: HashMap::new(),
+            snippet_form: None,
+            snippet_was: None,
+            snippet_error: None,
+            snippet_prefill: None,
             harness_catalog: vec![],
             page,
             skin,
@@ -306,6 +316,16 @@ impl MenuView {
             self.nav.held()
         )
     }
+    /// Opens the Snippets section with a new snippet's text filled in, for the user to name it.
+    pub fn prefill_snippet(&mut self, text: String, cx: &mut Context<Self>) {
+        self.section = "snippets".into();
+        self.query.clear();
+        self.snippet_was = None;
+        self.snippet_error = None;
+        self.snippet_prefill = Some(text);
+        cx.notify();
+    }
+
     pub fn open(&mut self, cx: &mut Context<Self>) {
         self.focus_on_open = true;
         self.reset_armed = false;
@@ -472,6 +492,7 @@ impl MenuView {
                 ("lighting".into(), "Light & atmosphere".into()),
                 ("accessibility".into(), "Accessibility".into()),
                 ("allocation".into(), "Memory allocation".into()),
+                ("snippets".into(), "Snippets".into()),
                 ("projects".into(), "Projects & biomes".into()),
                 ("metaprogression".into(), "Metaprogression".into()),
                 ("debug".into(), "Debug islands".into()),

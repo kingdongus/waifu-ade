@@ -289,6 +289,7 @@ impl MenuView {
             }
         }
         let body = self.workshop_allocation(body, &s, window, cx);
+        let body = self.workshop_snippets(body, window, cx);
         let body = self.workshop_projects(body, &s, window, cx);
         let body = self.workshop_harnesses(body, &s, window, cx);
         let body = self.workshop_roster(body, &s, window, cx);
@@ -553,6 +554,159 @@ impl MenuView {
                 body = body.child(self.card().child(lab));
             }
         }
+        body
+    }
+
+    /// The user's prompt snippets: offered in every chat's `/` list, whatever the harness.
+    pub(super) fn workshop_snippets(&mut self, mut body: Div, window: &mut Window, cx: &mut Context<Self>) -> Div {
+        if !self.shows("snippets", "snippets prompts templates blanks slash commands saved messages") {
+            return body;
+        }
+        use companion_state::snippets::{self, Snippet};
+        let home = companion_state::waifu_home();
+        let (name, description, text) = self
+            .snippet_form
+            .get_or_insert_with(|| {
+                (
+                    cx.new(|cx| InputState::new(window, cx).placeholder("review-pr")),
+                    cx.new(|cx| InputState::new(window, cx).placeholder("What it is for (optional)")),
+                    cx.new(|cx| {
+                        gpui_component::input::TextareaState::new(window, cx)
+                            .auto_grow(3, 10)
+                            .placeholder("Review PR {pr}: read the diff, run the tests, and say what you would change.")
+                    }),
+                )
+            })
+            .clone();
+        if let Some(prefill) = self.snippet_prefill.take() {
+            name.update(cx, |s, cx| {
+                s.set_value("", window, cx);
+                s.focus(window, cx);
+            });
+            description.update(cx, |s, cx| s.set_value("", window, cx));
+            text.update(cx, |s, cx| s.set_value(prefill, window, cx));
+        }
+        let (all, broken) = match snippets::read(&home) {
+            Ok(all) => (all, None),
+            Err(e) => (vec![], Some(e)),
+        };
+        let mut card =
+            self.card().flex().flex_col().gap(px(crate::tokens::space::S)).child(div().text_color(color("gold")).child("Snippets")).child(
+                self.label(
+                    "Type / in any chat, whatever its harness, to use one. Blanks in braces, like {pr}, are filled in the \
+                 field: Tab goes from one to the next. /review-pr 3214 fills them in order and sends it at once.",
+                ),
+            );
+        if let Some(e) = broken {
+            card = card.child(div().text_color(color("gold")).child(format!("⚑ The snippets file cannot be read: {e}")));
+        }
+        for (i, sn) in all.iter().enumerate() {
+            let first = sn.text.lines().next().unwrap_or("").to_string();
+            let (edit, gone) = (sn.clone(), sn.name.clone());
+            card = card.child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(crate::tokens::space::S))
+                    .child(div().flex_none().w(px(150.)).text_color(color("gold")).child(format!("/{}", sn.name)))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .overflow_hidden()
+                            .whitespace_nowrap()
+                            .text_color(color("textSecondary"))
+                            .child(if sn.description.is_empty() { first } else { format!("{} · {first}", sn.description) }),
+                    )
+                    .child(crate::panels::button(format!("snippet-edit-{i}"), "Edit".into()).on_click(cx.listener(
+                        move |v, _, window, cx| {
+                            if let Some((n, d, t)) = v.snippet_form.clone() {
+                                n.update(cx, |s, cx| s.set_value(edit.name.clone(), window, cx));
+                                d.update(cx, |s, cx| s.set_value(edit.description.clone(), window, cx));
+                                t.update(cx, |s, cx| s.set_value(edit.text.clone(), window, cx));
+                            }
+                            v.snippet_was = Some(edit.name.clone());
+                            v.snippet_error = None;
+                            cx.notify();
+                        },
+                    )))
+                    .child(crate::panels::button(format!("snippet-delete-{i}"), "Delete".into()).on_click(cx.listener(
+                        move |v, _, window, cx| {
+                            v.snippet_error = snippets::remove(&companion_state::waifu_home(), &gone).err();
+                            // The one being edited: its form empties too, so that Save does not bring it back.
+                            if v.snippet_was.as_deref() == Some(gone.as_str()) {
+                                v.snippet_was = None;
+                                if let Some((n, d, t)) = v.snippet_form.clone() {
+                                    n.update(cx, |s, cx| s.set_value("", window, cx));
+                                    d.update(cx, |s, cx| s.set_value("", window, cx));
+                                    t.update(cx, |s, cx| s.set_value("", window, cx));
+                                }
+                            }
+                            cx.notify();
+                        },
+                    ))),
+            );
+        }
+        let editing = self.snippet_was.clone();
+        card = card
+            .child(div().mt(px(crate::tokens::space::S)).text_color(color("gold")).child(match &editing {
+                Some(n) => format!("Edit /{n}"),
+                None => "New snippet".into(),
+            }))
+            .child(
+                div()
+                    .flex()
+                    .gap(px(crate::tokens::space::S))
+                    .child(div().w(px(200.)).flex_none().child(Input::new(&name)))
+                    .child(div().flex_1().min_w_0().child(Input::new(&description))),
+            )
+            .child(div().id("snippet-text").child(gpui_component::input::Textarea::new(&text)))
+            .children(self.snippet_error.clone().map(|e| div().text_color(color("gold")).child(format!("⚑ {e}"))));
+        let (n, d, t) = (name.clone(), description.clone(), text.clone());
+        let mut buttons = div().flex().gap(px(crate::tokens::space::S)).child(
+            crate::panels::button("snippet-save".into(), if editing.is_some() { "Save changes".into() } else { "Add snippet".into() })
+                .children(crate::probe::mark("snippet-save"))
+                .on_click(cx.listener(move |v, _, window, cx| {
+                    let snippet = Snippet {
+                        name: n.read(cx).value().trim().to_string(),
+                        description: d.read(cx).value().trim().to_string(),
+                        text: t.read(cx).value().trim_end().to_string(),
+                    };
+                    let taken = companion_chat::extras::is_harness_command(&snippet.name);
+                    let saved = if taken {
+                        Err(format!("/{} is a command of a harness: choose another name.", snippet.name))
+                    } else {
+                        snippets::save(&companion_state::waifu_home(), v.snippet_was.as_deref(), snippet)
+                    };
+                    match saved {
+                        Ok(()) => {
+                            for input in [&n, &d] {
+                                input.update(cx, |s, cx| s.set_value("", window, cx));
+                            }
+                            t.update(cx, |s, cx| s.set_value("", window, cx));
+                            v.snippet_was = None;
+                            v.snippet_error = None;
+                        }
+                        Err(e) => v.snippet_error = Some(e),
+                    }
+                    cx.notify();
+                })),
+        );
+        if editing.is_some() {
+            let (n, d, t) = (name, description, text);
+            buttons = buttons.child(crate::panels::button("snippet-cancel".into(), "Cancel".into()).on_click(cx.listener(
+                move |v, _, window, cx| {
+                    for input in [&n, &d] {
+                        input.update(cx, |s, cx| s.set_value("", window, cx));
+                    }
+                    t.update(cx, |s, cx| s.set_value("", window, cx));
+                    v.snippet_was = None;
+                    v.snippet_error = None;
+                    cx.notify();
+                },
+            )));
+        }
+        body = body.child(card.child(buttons));
         body
     }
 

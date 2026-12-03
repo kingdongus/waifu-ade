@@ -178,7 +178,27 @@ impl ChatView {
             .child(img(self.repo.join("app/assets/chat/assets/icons/copy_40.png")).size(px(20.)))
             .track_focus(&focus)
             .on_click(cx.listener(move |v, _, _, cx| v.copy(&copy_id, cx)));
-        div().h(px(36.)).flex_none().flex().items_center().child(copy).into_any_element()
+        // A message of the user's can become a snippet: what was written, without the note on attached images.
+        let save = (item.kind == ItemKind::You && item.sender.is_none()).then(|| {
+            let text = item.text.split(companion_chat::text::IMAGE_NOTE).next().unwrap_or("").trim().to_string();
+            control(format!("snippet-{}", item.id), "")
+                .aria_label("Save as snippet")
+                .size(px(32.))
+                .min_h(px(32.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .border_0()
+                .bg(gpui::transparent_black())
+                .text_size(px(crate::tokens::text::BODY))
+                .text_color(hex(companion_chat::colors::DIM))
+                .hover(|d| d.text_color(hex(companion_chat::colors::TEXT)))
+                .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("Save as snippet").build(w, cx))
+                .children(crate::probe::mark(&format!("snippet-{}", item.id)))
+                .child("{ }")
+                .on_click(cx.listener(move |_, _, _, cx| cx.emit(ChatEvent::SaveSnippet(text.clone()))))
+        });
+        div().h(px(36.)).flex_none().flex().items_center().child(copy).children(save).into_any_element()
     }
     pub(super) fn header(&self, cid: &str, ch: &Character, alive: bool, cx: &mut Context<Self>) -> AnyElement {
         let narrow = self.size.0 <= 720.;

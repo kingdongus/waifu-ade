@@ -20,6 +20,7 @@ pub mod packs;
 pub mod reviews;
 pub mod seen;
 pub mod settings;
+pub mod snippets;
 pub mod transcripts;
 pub mod types;
 pub mod vitals;

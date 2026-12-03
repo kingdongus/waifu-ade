@@ -67,10 +67,18 @@ const OPENCODE: &[(&str, &str)] = &[
     ("update", "Check for updates"),
 ];
 
-#[derive(Debug, Clone, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SlashCommand {
     pub command: String,
     pub description: String,
+    /// One of the user's snippets: chosen, its text is written into the message (`snippets`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub snippet: bool,
+}
+
+/// Whether `/name` is a built-in command of any harness: a snippet may not take such a name.
+pub fn is_harness_command(name: &str) -> bool {
+    [COMMON, CLAUDE, CODEX, OPENCODE].iter().any(|list| list.iter().any(|(n, _)| *n == name))
 }
 
 /// Commands matching a draft like `/co` (nothing once the draft has a space).
@@ -90,7 +98,7 @@ pub fn slash_matches(agent: &str, draft: &str) -> Vec<SlashCommand> {
     let lower = draft.to_lowercase();
     // JS sorts with localeCompare; for these lowercase ASCII names that is byte order.
     all.into_iter()
-        .map(|(name, d)| SlashCommand { command: format!("/{name}"), description: d.into() })
+        .map(|(name, d)| SlashCommand { command: format!("/{name}"), description: d.into(), snippet: false })
         .filter(|c| c.command.starts_with(&lower))
         .collect()
 }
