@@ -40,6 +40,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
         let (mut archive_opened, mut archive_searched, mut archive_picked) = (false, false, false);
         let mut scrolled_up = false;
         let mut came_back = false;
+        let mut picked = false;
         let mut scrolled_at = false;
         let mut scroll_camera = None;
         let mut jumped = false;
@@ -121,6 +122,15 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                         main.update(cx, |m, cx| {
                             m.toasts.push(("Worktree deleted".into(), "demo worktree: Worktree, branch and companions removed.".into()));
                             m.farewell(&[("no-such-terminal".into(), "Mimi".into())], cx);
+                        });
+                    }
+                    if !a.pick.is_empty() && !picked && elapsed > 2.5 {
+                        picked = true;
+                        let hub = main.read(cx).hub.clone();
+                        hub.update(cx, |h, cx| {
+                            for m in h.members().to_vec().iter().filter(|m| a.pick.contains(&m.terminal)) {
+                                h.toggle_pick(&m.key(), cx);
+                            }
                         });
                     }
                     if let Some(minutes) = a.away_minutes
@@ -891,7 +901,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                                 );
                             }
                         }
-                        println!("main: {} {}", main.read(cx).debug_state(), main.read(cx).tabs_debug());
+                        println!("main: {} {}", main.read(cx).debug_state(), main.read(cx).tabs_debug(cx));
                         #[cfg(feature = "selftest")]
                         println!("bestiary-focus: {}", main.read(cx).bestiary.focus_debug(window, cx));
                         println!(

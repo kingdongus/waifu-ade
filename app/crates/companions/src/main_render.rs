@@ -322,6 +322,7 @@ impl Render for Main {
             .children(self.waifudex_preview.clone())
             .children(self.waifudex_dispatch.clone());
         let away = self.away_layer(cx);
-        root().children((!skip("tabbar")).then_some(tab_bar)).child(page).children(inbox).children(away).children(palette)
+        let bulk = self.bulk_bar(window, cx);
+        root().children((!skip("tabbar")).then_some(tab_bar)).child(page).children(bulk).children(inbox).children(away).children(palette)
     }
 }

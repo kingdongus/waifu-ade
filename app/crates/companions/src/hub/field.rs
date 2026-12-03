@@ -532,6 +532,16 @@ impl HubView {
             items.push(ring(5., 8., 3., 0.35));
             items.push(ring(2., 5., 2., if blocked { (0.6 + 0.4 * (hop / 10.0)) as f32 } else { 0.9 }));
         }
+        // Picked for an action on several: a gold ring outside the others.
+        if self.is_picked(&key) {
+            let at = in_camp(placement::INSET + bx - 9., by - lift - 9.);
+            items.push(sprites::Item::Paint(sprites::Paint::Ring {
+                rect: [at.x, at.y, (bw + 18.) * s, (bh + 18.) * s],
+                radius: 12. * s,
+                width: 2.5 * s,
+                color: parse_hex("#e8c46a").into(),
+            }));
+        }
         let uber_gain = self.uber_fx.state.local(&key, reduced);
         let foot = stance.foot();
         let aura_scale = (ch.walk_size / 128.).clamp(0.45, 1.5);

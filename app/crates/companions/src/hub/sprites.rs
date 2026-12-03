@@ -159,6 +159,11 @@ pub(super) fn hit_layer(hits: Vec<Hit>, hovered: Option<String>, rank: usize, hu
                 let Some(i) = over(&down_hits, window) else { return };
                 let (_, key, member) = &down_hits[i];
                 match ev.button {
+                    // Shift+click picks the waifu for an action on several (or puts it back): no chat, no carry.
+                    MouseButton::Left if ev.modifiers.shift => {
+                        cx.stop_propagation();
+                        let _ = down_hub.update(cx, |h, cx| h.toggle_pick(key, cx));
+                    }
                     MouseButton::Left => {
                         cx.stop_propagation();
                         let at = (f32::from(ev.position.x), f32::from(ev.position.y));

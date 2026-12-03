@@ -261,6 +261,13 @@ CASES["away-open"] = dict(CASES["away-card"], seconds=7, args=["--away","120","-
 CASES["away-typing"] = dict(CASES["away-card"], seconds=6.5, args=["--terminal","tH0","--tab","chat","--away","120","--steps","5.2 press h i"],
     window="windows=[]", stdout_expect=['draft=""', 'away=Some('])
 CASES["away-short"] = dict(CASES["away-card"], args=["--away","10"], stdout_expect=["away=None"])
+# Waifus picked on the Hub (as Shift+click would): rings, and a bar to message, rest or dismiss them all.
+CASES["hub-pick"] = dict(count=3, idle=True, expected=0, seconds=4.5, args=["--pick","tH0,tH1"], window="windows=[]", stdout_expect=["picked=2"])
+CASES["hub-pick-rings"] = dict(count=3, idle=True, expected=0, seconds=4.5, same_project=True, args=["--pick","tH0,tH1","--focus-project","project-0","--zoom","1.6"], window="windows=[]", stdout_expect=["picked=2"])
+CASES["hub-pick-send"] = dict(CASES["hub-pick"], accept_send=True, seconds=6, expected_sends=["hi there", "hi there"],
+    args=["--pick","tH0,tH1","--steps","3.4 click bulk-message; 3.8 press h i space t h e r e; 4.6 click bulk-send"])
+CASES["hub-pick-dismiss"] = dict(CASES["hub-pick"], seconds=5, args=["--pick","tH0,tH1","--steps","3.5 click bulk-dismiss"])
+CASES["hub-pick-escape"] = dict(CASES["hub-pick"], seconds=5, args=["--pick","tH0,tH1","--steps","3.6 press escape"], stdout_expect=["picked=0"])
 # With nobody waiting, ⌘J says so.
 CASES["jump-nobody"] = dict(count=1, idle=True, expected=0, seconds=4, args=["--steps","2.5 press cmd-j"], window="windows=[]")
 # Her reply is read once her chat shows, so the next press goes on to the next longest wait.

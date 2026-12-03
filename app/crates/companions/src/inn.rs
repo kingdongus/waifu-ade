@@ -301,6 +301,46 @@ impl Render for InnView {
 }
 
 impl Main {
+    /// A waifu rested (at the Inn, or picked on the Hub): its chats, tabs and Ubermode follow it to the new
+    /// session. Returns it as it is now.
+    pub(crate) fn rested(
+        &mut self,
+        old: &Member,
+        result: &serde_json::Value,
+        _window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Option<Member> {
+        let terminal = result["terminal"].as_str()?;
+        let mut member = old.clone();
+        member.terminal = terminal.into();
+        member.spawn = result["spawn"].as_str().unwrap_or_default().into();
+        member.agent = result["agent"].as_str().unwrap_or_default().into();
+        member.state = Some("idle".into());
+        if let Some(view) = self.chat(&old.terminal) {
+            view.update(cx, |v, cx| v.rebind_terminal(terminal, cx));
+        }
+        for w in &mut self.wins {
+            if let Content::Chat { member: m, .. } = &mut w.content
+                && m.terminal == old.terminal
+            {
+                *m = member.clone();
+                w.key = format!("chat-{}", m.key());
+            }
+        }
+        for t in &mut self.tabs {
+            if let crate::tabs::Tab::Chat { member: m, .. } = t
+                && m.terminal == old.terminal
+            {
+                *m = member.clone();
+            }
+        }
+        if self.settings.uber.remove(&old.key()) {
+            self.settings.uber.insert(member.key());
+            self.apply_settings(cx);
+        }
+        Some(member)
+    }
+
     pub(crate) fn open_inn(&mut self, member: Member, window: &mut Window, cx: &mut Context<Self>) {
         if self.inn.as_ref().is_some_and(|v| v.read(cx).busy) {
             self.active_tab = 0;
@@ -312,34 +352,7 @@ impl Main {
         }
         let view = cx.new(|cx| InnView::new(member, self.repo.clone(), self.app_home.clone(), window, cx));
         cx.subscribe_in(&view, window, |this, _, Rested(old, result), window, cx| {
-            let Some(terminal) = result["terminal"].as_str() else { return };
-            let mut member = old.clone();
-            member.terminal = terminal.into();
-            member.spawn = result["spawn"].as_str().unwrap_or_default().into();
-            member.agent = result["agent"].as_str().unwrap_or_default().into();
-            member.state = Some("idle".into());
-            if let Some(view) = this.chat(&old.terminal) {
-                view.update(cx, |v, cx| v.rebind_terminal(terminal, cx));
-            }
-            for w in &mut this.wins {
-                if let Content::Chat { member: m, .. } = &mut w.content
-                    && m.terminal == old.terminal
-                {
-                    *m = member.clone();
-                    w.key = format!("chat-{}", m.key());
-                }
-            }
-            for t in &mut this.tabs {
-                if let crate::tabs::Tab::Chat { member: m, .. } = t
-                    && m.terminal == old.terminal
-                {
-                    *m = member.clone();
-                }
-            }
-            if this.settings.uber.remove(&old.key()) {
-                this.settings.uber.insert(member.key());
-                this.apply_settings(cx);
-            }
+            let Some(member) = this.rested(old, result, window, cx) else { return };
             if this.panel_open(PanelKind::Inn) {
                 this.toggle_panel(PanelKind::Inn, cx);
             }

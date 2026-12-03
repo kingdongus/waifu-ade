@@ -76,6 +76,8 @@ const MAIN_BG: u32 = 0x17352a;
 const MAIN_TEXT: u32 = 0xa9f0c1;
 
 pub enum HubEvent {
+    /// The waifus picked on the field (Shift+click, Shift+drag) changed: the selection's bar follows.
+    Picked,
     /// A Hearth building uses the same panel action as the bottom toolbar.
     Hearth(hearth::Target),
     /// Leave the cached world's keyboard navigation for the toolbar.
@@ -251,6 +253,10 @@ pub struct HubView {
     settings: AppSettings,
     /// The view's own box, measured at prepaint: the window holds a bar below the field.
     measured: Rc<std::cell::Cell<(f64, f64)>>,
+    /// Where the field is in the window: pointer events come in window coordinates, the field's points are its own.
+    origin: Rc<std::cell::Cell<(f64, f64)>>,
+    /// The waifus picked for an action on all of them, by session key.
+    picked: std::collections::BTreeSet<String>,
     /// Actions under way in the owner (`add:<worktree>`, `project-add:<project>`): their buttons show "…".
     pub busy: HashSet<String>,
     /// Particles (the setting): the simulation, the layout it last took the islands' emitters from, and
@@ -419,6 +425,8 @@ impl HubView {
             shown: HashSet::new(),
             settings: AppSettings::default(),
             measured: Rc::new(std::cell::Cell::new((0.0, 0.0))),
+            origin: Rc::new(std::cell::Cell::new((0.0, 0.0))),
+            picked: std::collections::BTreeSet::new(),
             busy: HashSet::new(),
             particles: Particles::new(1500),
             motes_synced: false,
@@ -1173,14 +1181,60 @@ impl HubView {
                 self.set_camera(camera);
                 self.redraw(cx);
             }
+            Some(gestures::Motion::Marquee) => cx.notify(),
             None => {}
         }
     }
 
-    /// The button released anywhere: panning and sprite carries end.
+    /// The button released anywhere: panning and sprite carries end, and a selection box picks the waifus in it.
     fn mouse_up(&mut self, cx: &mut Context<Self>) {
         self.gestures.release();
+        if let Some((a, b)) = self.gestures.take_marquee() {
+            let ((ox, oy), (w, h)) = (self.origin.get(), self.measured.get());
+            // Within the field as it is shown: a waifu drawn beyond its edge is not picked unseen.
+            let (x0, x1) = ((f64::from(a.0.min(b.0)) - ox).max(0.), (f64::from(a.0.max(b.0)) - ox).min(w));
+            let (y0, y1) = ((f64::from(a.1.min(b.1)) - oy).max(0.), (f64::from(a.1.max(b.1)) - oy).min(h));
+            let inside: Vec<String> = self
+                .members
+                .iter()
+                .filter(|m| !m.terminal.contains('/'))
+                .filter(|m| self.companion_targets.get(&m.terminal).is_some_and(|p| p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1))
+                .map(Member::key)
+                .collect();
+            self.picked.extend(inside);
+            cx.emit(HubEvent::Picked);
+        }
         self.redraw(cx);
+    }
+
+    /// Shift+click on a waifu: in the selection, or out of it again.
+    pub fn toggle_pick(&mut self, key: &str, cx: &mut Context<Self>) {
+        // A waifu on another machine: none of the bar's actions reach it.
+        if key.split_once(':').is_some_and(|(terminal, _)| terminal.contains('/')) {
+            return;
+        }
+        if !self.picked.remove(key) {
+            self.picked.insert(key.to_owned());
+        }
+        cx.emit(HubEvent::Picked);
+        self.redraw(cx);
+    }
+
+    pub fn clear_picks(&mut self, cx: &mut Context<Self>) {
+        if !self.picked.is_empty() {
+            self.picked.clear();
+            cx.emit(HubEvent::Picked);
+            self.redraw(cx);
+        }
+    }
+
+    pub fn is_picked(&self, key: &str) -> bool {
+        self.picked.contains(key)
+    }
+
+    /// The picked waifus still on the field, in the field's order.
+    pub fn picked_members(&self) -> Vec<Member> {
+        self.members.iter().filter(|m| self.picked.contains(&m.key())).cloned().collect()
     }
 
     /// The member on this terminal, as the field knows it now.

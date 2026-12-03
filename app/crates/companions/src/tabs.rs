@@ -904,7 +904,7 @@ impl Main {
         Some(div().size_full().min_w_0().min_h_0().child(chat).into_any_element())
     }
 
-    pub(crate) fn tabs_debug(&self) -> String {
+    pub(crate) fn tabs_debug(&self, cx: &gpui::App) -> String {
         let names: Vec<String> = self
             .tabs
             .iter()
@@ -917,7 +917,7 @@ impl Main {
             })
             .collect();
         format!(
-            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={} panel_keyboard={:?} away={:?}",
+            "tabs={names:?} active={} pinned={} beside_hall={:?} beside_board={:?} beside_chat={:?} beside_child={:?} notifications={} unseen={} inbox_open={} panel_keyboard={:?} away={:?} picked={}",
             self.active_tab,
             self.pinned_tabs,
             self.hall_chat.as_ref().map(|(m, _)| m.terminal.as_str()),
@@ -934,6 +934,7 @@ impl Main {
                 held
             },
             self.away.as_ref().map(|a| a.lines.iter().map(|l| format!("{}: {}", l.name, l.text)).collect::<Vec<_>>()),
+            self.hub.read(cx).picked_members().len(),
         )
     }
 }

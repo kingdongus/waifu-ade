@@ -6,7 +6,6 @@ use companion_chat::colors;
 use companion_hub::world::{Member, basename, worktree_label};
 use gpui::prelude::*;
 use gpui::{AnyElement, Context, Div, SharedString, Stateful, div, px};
-use serde_json::{Value, json};
 
 /// What the last broadcast did, per recipient.
 pub struct BroadcastReport {
@@ -505,23 +504,7 @@ impl Main {
         cx.notify();
         let sends: Vec<(String, String)> = receivers.iter().map(|m| (m.terminal.clone(), m.character.clone())).collect();
         let message = text.clone();
-        let task = cx.background_executor().spawn(async move {
-            sends
-                .into_iter()
-                .map(|(terminal, character)| {
-                    let r = client.call::<Value>("terminal.send", json!({"terminal": terminal, "text": message}));
-                    match r {
-                        Ok(_) => (terminal, character, true, "sent".to_string()),
-                        Err(e) => (
-                            terminal,
-                            character,
-                            false,
-                            if e.kind() == Some("blocked") { "waiting on you in their terminal".to_string() } else { e.to_string() },
-                        ),
-                    }
-                })
-                .collect::<Vec<_>>()
-        });
+        let task = cx.background_executor().spawn(async move { crate::bulk::send_each(&client, sends, &message) });
         cx.spawn(async move |this, cx| {
             let results = task.await;
             let _ = this.update(cx, |m, cx| {

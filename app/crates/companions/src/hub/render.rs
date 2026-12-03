@@ -95,11 +95,16 @@ impl Render for HubView {
             let vs = window.viewport_size();
             Viewport { width: f64::from(vs.width), height: f64::from(vs.height) }
         };
-        let measured = self.measured.clone();
-        let ruler =
-            canvas(move |b: Bounds<Pixels>, _, _| measured.set((f64::from(b.size.width), f64::from(b.size.height))), |_, _, _, _| ())
-                .absolute()
-                .size_full();
+        let (measured, origin) = (self.measured.clone(), self.origin.clone());
+        let ruler = canvas(
+            move |b: Bounds<Pixels>, _, _| {
+                measured.set((f64::from(b.size.width), f64::from(b.size.height)));
+                origin.set((f64::from(b.origin.x), f64::from(b.origin.y)));
+            },
+            |_, _, _, _| (),
+        )
+        .absolute()
+        .size_full();
         if self.members.is_empty() && self.last_refresh.elapsed() >= Duration::from_secs(1) {
             self.last_refresh = Instant::now();
             self.refresh_members(cx);
@@ -307,7 +312,9 @@ impl Render for HubView {
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(|h, ev: &MouseDownEvent, _, _| {
-                    h.gestures.press_ground((f32::from(ev.position.x), f32::from(ev.position.y)), h.camera);
+                    let at = (f32::from(ev.position.x), f32::from(ev.position.y));
+                    // Shift and a drag draws a box to pick waifus with; without it, the field pans.
+                    if ev.modifiers.shift { h.gestures.press_marquee(at) } else { h.gestures.press_ground(at, h.camera) }
                 }),
             )
             .on_mouse_move(cx.listener(|h, ev: &MouseMoveEvent, _, cx| h.mouse_move(ev.position, cx)))
@@ -350,6 +357,21 @@ impl Render for HubView {
             .children(banner)
             .children(quiet)
             .children(hooks)
+            // The selection box while Shift+drag draws it, in the field's own coordinates.
+            .children(self.gestures.marquee().map(|(a, b)| {
+                let (ox, oy) = self.origin.get();
+                let (x, y) = (f64::from(a.0.min(b.0)) - ox, f64::from(a.1.min(b.1)) - oy);
+                let (w, h) = (f64::from((a.0 - b.0).abs()), f64::from((a.1 - b.1).abs()));
+                div()
+                    .absolute()
+                    .left(px(x as f32))
+                    .top(px(y as f32))
+                    .w(px(w as f32))
+                    .h(px(h as f32))
+                    .border_1()
+                    .border_color(hex(0xe8c46a))
+                    .bg(gpui::hsla(0.12, 0.7, 0.65, 0.08))
+            }))
             .children((self.settings.lighting.debug && lighting_lab()).then(|| {
                 div()
                     .absolute()

@@ -30,6 +30,8 @@ struct Pan {
 /// What a pointer move asks for.
 #[derive(Debug, PartialEq)]
 pub(super) enum Motion {
+    /// The selection box grew or shrank.
+    Marquee,
     /// The carried companion wants to stand here in its clearing.
     Carry { key: String, to: Pt },
     /// The view wants this camera.
@@ -45,6 +47,8 @@ pub(super) struct Gestures {
     menu_target: Option<String>,
     carry: Option<Carry>,
     pan: Option<Pan>,
+    /// Shift and a drag on the ground: a box from where the button went down to the pointer.
+    marquee: Option<(At, At)>,
     /// The companion just set down: the click that ends its carry does not open its chat.
     suppress_click: Option<String>,
     /// The companion the button went down on: a release on the same one is a click.
@@ -132,6 +136,25 @@ impl Gestures {
         self.clicking = Some(key.to_owned());
     }
 
+    /// The button went down on the ground with Shift held: a selection box begins there.
+    pub fn press_marquee(&mut self, at: At) {
+        self.clicking = None;
+        self.pan = None;
+        if self.carry.is_none() {
+            self.marquee = Some((at, at));
+        }
+    }
+
+    /// The selection box while it is drawn: where it began, and where the pointer is.
+    pub fn marquee(&self) -> Option<(At, At)> {
+        self.marquee
+    }
+
+    /// The box at the release, taken: what is inside is selected.
+    pub fn take_marquee(&mut self) -> Option<(At, At)> {
+        self.marquee.take()
+    }
+
     /// The button went down on the field itself. A press on a companion reaches the field too:
     /// it is a carry, not a pan.
     pub fn press_ground(&mut self, at: At, camera: Camera) {
@@ -149,6 +172,10 @@ impl Gestures {
     /// The pointer moved to `at`. `zoom` is the camera's; `flatten` is how much the islands'
     /// projection shortens the way down the screen.
     pub fn moved(&mut self, at: At, zoom: f64, flatten: f64) -> Option<Motion> {
+        if let Some((_, to)) = &mut self.marquee {
+            *to = at;
+            return Some(Motion::Marquee);
+        }
         if let Some(c) = &mut self.carry {
             let (dx, dy) = (f64::from(at.0 - c.from.0) / zoom, f64::from(at.1 - c.from.1) / zoom / flatten);
             if (dx * dx + dy * dy).sqrt() * zoom > CARRY_AFTER {
@@ -201,7 +228,7 @@ impl Gestures {
     /// A pan or a press on a companion is under way: moves and the release are followed
     /// window-wide, over whatever the pointer crosses.
     pub fn active(&self) -> bool {
-        self.pan.is_some() || self.carry.is_some()
+        self.pan.is_some() || self.carry.is_some() || self.marquee.is_some()
     }
 
     /// The pressed companion's clearing moved under it by this much.
@@ -265,6 +292,22 @@ mod tests {
         g.release();
         assert!(!g.active());
         assert_eq!(g.moved((300., 300.), 0.5, 1.), None);
+    }
+
+    #[test]
+    fn shift_and_a_drag_draws_a_box_instead_of_panning() {
+        let mut g = Gestures::default();
+        g.press_marquee((100., 100.));
+        assert!(g.active(), "followed window-wide like a pan");
+        assert_eq!(g.moved((180., 150.), 0.5, 1.), Some(Motion::Marquee), "no pan");
+        assert_eq!(g.marquee(), Some(((100., 100.), (180., 150.))));
+        g.release();
+        assert_eq!(g.take_marquee(), Some(((100., 100.), (180., 150.))), "the box is there to be taken at the release");
+        assert!(!g.active() && g.marquee().is_none());
+        // A carry under way is not turned into a box.
+        g.press_companion("mina", (10., 10.), Pt { x: 0., y: 0. });
+        g.press_marquee((10., 10.));
+        assert!(g.marquee().is_none());
     }
 
     #[test]

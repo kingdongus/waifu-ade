@@ -23,6 +23,7 @@ mod archive;
 mod awake;
 mod away;
 mod bestiary;
+mod bulk;
 mod card_effects;
 mod chat;
 mod chrome;
@@ -314,6 +315,12 @@ pub(crate) struct Main {
     pub broadcast_busy: bool,
     pub broadcast_report: Option<BroadcastReport>,
     pub clear_broadcast_text: bool,
+    /// The bar for the waifus picked on the Hub: its message field, an action asking for a yes, a send or rest
+    /// on its way, and the field to empty once a message went out.
+    pub(crate) bulk_text: Entity<gpui_component::input::InputState>,
+    pub(crate) bulk_confirm: Option<bulk::Confirm>,
+    pub(crate) bulk_busy: bool,
+    pub(crate) bulk_clear: bool,
     /// The field's members as of this frame (the Hub's), for the panels.
     pub hub_members: Vec<Member>,
     /// The observer helper's last answer: quests with attempts, workspaces, children and vitals.
@@ -438,6 +445,10 @@ impl Main {
         .detach();
         cx.subscribe_in(&hub, window, |this, _, ev: &HubEvent, window, cx| match ev {
             _ if this.debug_event(ev, cx) => {}
+            HubEvent::Picked => {
+                this.bulk_confirm = None;
+                cx.notify();
+            }
             HubEvent::DebugIsland(project, at) => {
                 let (ox, oy, _, _) = this.page_box.get();
                 this.menu = None;
@@ -503,6 +514,7 @@ impl Main {
         };
         hub.update(cx, |h, _| h.set_settings(settings.clone()));
         // Field state is made here, never in render (the kit refuses).
+        let bulk_text = Main::bulk_input(window, cx);
         let broadcast_text = cx.new(|cx| {
             TextareaState::new(window, cx)
                 .auto_grow(3, 6)
@@ -692,6 +704,10 @@ impl Main {
             settings_error,
             quest_collapsed: HashSet::new(),
             broadcast_text,
+            bulk_text,
+            bulk_confirm: None,
+            bulk_busy: false,
+            bulk_clear: false,
             broadcast_everyone: false,
             broadcast_show: false,
             broadcast_busy: false,
@@ -1065,6 +1081,15 @@ fn main() {
                     // The "While you were away" card is over everything.
                     if m.away.is_some() {
                         m.close_away(window, cx);
+                        return true;
+                    }
+                    // Waifus picked on the Hub: Escape lets them go (a question about them first), when no window over
+                    // the field could want it (a chat stops its turn with Escape); Clear does it always.
+                    if m.active_tab == 0 && m.wins.iter().all(|w| w.folded) && !m.hub.read(cx).picked_members().is_empty() {
+                        if m.bulk_confirm.take().is_none() {
+                            m.hub.update(cx, |h, cx| h.clear_picks(cx));
+                        }
+                        cx.notify();
                         return true;
                     }
                     // A debug island's settings are over everything on the Hub: Escape closes them first.
