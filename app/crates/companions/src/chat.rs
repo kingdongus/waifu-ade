@@ -284,8 +284,13 @@ pub struct ChatView {
     /// The frame last drawn showed something that moves by itself (the emitter round a working waifu's
     /// portrait): the clock then asks for the next frame.
     moving: std::cell::Cell<bool>,
+    /// The busy row's emitter: the tick time last drawn, and how far round it has gone. Its pace changes
+    /// with the row's stage, so it moves on by the time since, and does not jump when a stage begins.
+    emitter: std::cell::Cell<(f64, f64)>,
     /// The row that says a reply is due is in the list: it is the newest row then.
     indicator_shown: bool,
+    /// How far the busy row under the chat has escalated, while it shows ([`companion_chat::busy`]).
+    indicator_step: Option<usize>,
     watched: bool,
     /// Its window is minimized: this view draws only the droplets under the bar, and those only
     /// in Ubermode and while `dripping_minimized` (the Hub is in view).
@@ -428,7 +433,9 @@ impl ChatView {
             visible_rows: 0,
             sender_faces: (0, 0),
             moving: std::cell::Cell::new(false),
+            emitter: std::cell::Cell::new((0., 0.)),
             indicator_shown: false,
+            indicator_step: None,
             watched: true,
             minimized: false,
             dripping_minimized: false,
@@ -588,12 +595,13 @@ impl ChatView {
             dirty = true;
         }
         if self.watched {
-            // Rows and text that change with time alone, also when nothing moves: "Still working…" once the
-            // waifu has been quiet a while, and the queue's "working for 4 min".
+            // Rows and text that change with time alone, also when nothing moves: the busy row once the waifu
+            // has been quiet a while and each time it escalates, and the queue's "working for 4 min".
             let working = self.rest_word(cx).as_deref() == Some("working");
             let quiet = self.items.last().is_some_and(|i| now_ms().saturating_sub(i.ts) >= companion_chat::portrait::STILL_WORKING_MS);
             dirty |= working && quiet && !self.indicator_shown && self.tick_n.is_multiple_of(6);
             dirty |= working && !self.queue.is_empty() && self.tick_n.is_multiple_of(250);
+            dirty |= self.indicator_step.is_some() && self.tick_n.is_multiple_of(125);
         }
         if dirty {
             cx.notify();

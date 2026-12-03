@@ -371,8 +371,10 @@ impl ChatView {
         if working.is_some() {
             self.moving.set(true);
         }
+        // The busy row moves more the longer the turn runs (`busy`): the words, the emitter, the portrait.
+        let motion = companion_chat::busy::motion(companion_chat::busy::stage(self.indicator_step.filter(|_| temporary).unwrap_or(0)));
         let mut body = div().flex().flex_col().w_full();
-        // One line of words can wave; a wrapped one stays as it is laid out.
+        // One line of words can move; a wrapped one stays as it is laid out.
         match (working.filter(|_| temporary), lines.as_slice()) {
             (Some(t), [only]) => {
                 let words: String = only.segs.iter().map(|sg| sg.s.as_str()).collect::<String>().replace('*', "");
@@ -386,8 +388,18 @@ impl ChatView {
                         .text_size(px(m.size as f32))
                         .text_color(hex(colors::DIM))
                         .children(words.chars().enumerate().map(|(i, c)| {
-                            let l = fx::letter("wave", i, Some(t), size);
-                            div().flex_none().relative().top(px(l.dy as f32)).whitespace_nowrap().child(c.to_string())
+                            let l = companion_chat::busy::letter(&motion, i, t, size, &ch.plate);
+                            let letter = div()
+                                .flex_none()
+                                .relative()
+                                .left(px(l.dx as f32))
+                                .top(px(l.dy as f32))
+                                .whitespace_nowrap()
+                                .child(c.to_string());
+                            match l.color {
+                                Some(color) => letter.text_color(parse_hex(&color)),
+                                None => letter,
+                            }
                         })),
                 );
             }
@@ -442,32 +454,65 @@ impl ChatView {
                     .flex()
                     .items_start()
                     .gap(px(if self.size.0 > 720. { 18. } else { 12. }))
-                    .child(div().relative().flex_none().size(px(m.side as f32)).child(portrait).children(working.map(|t| {
-                        let (plate, light) = (parse_hex(&ch.plate), parse_hex(&plate_light));
-                        let reach = companion_chat::thinking::REACH as f32;
-                        // Where the motes are is decided here; the canvas only paints them. It reaches a
-                        // little past the portrait, where they drift.
-                        let motes = companion_chat::thinking::motes(t, m.side);
-                        gpui::canvas(
-                            |_, _, _| (),
-                            move |b: gpui::Bounds<gpui::Pixels>, _, window, _| {
-                                for mote in &motes {
-                                    let mut color = if mote.head { light } else { plate };
-                                    color.a = mote.alpha as f32;
-                                    let half = (mote.size / 2.) as f32;
-                                    let at = gpui::point(
-                                        b.origin.x + px(reach + mote.x as f32 - half),
-                                        b.origin.y + px(reach + mote.y as f32 - half),
-                                    );
-                                    window.paint_quad(gpui::fill(gpui::Bounds::new(at, gpui::size(px(half * 2.), px(half * 2.))), color));
-                                }
-                            },
-                        )
-                        .absolute()
-                        .top(px(-reach))
-                        .left(px(-reach))
-                        .size(px(m.side as f32 + 2. * reach))
-                    })))
+                    .child(
+                        div()
+                            .relative()
+                            .flex_none()
+                            .size(px(m.side as f32))
+                            .child({
+                                let (dx, dy) = working.map_or((0., 0.), |t| companion_chat::busy::tremble(&motion, t));
+                                div().relative().left(px(dx as f32)).top(px(dy as f32)).child(portrait)
+                            })
+                            .children(working.map(|t| {
+                                let (plate, light) = (parse_hex(&ch.plate), parse_hex(&plate_light));
+                                // Where the motes and the steam are is decided here; the canvas only paints them. It
+                                // reaches a little past the portrait, where they drift, and well above it with steam.
+                                let puffs = companion_chat::busy::steam(&motion, t, m.side);
+                                let reach =
+                                    if puffs.is_empty() { companion_chat::thinking::REACH } else { companion_chat::busy::STEAM_REACH }
+                                        as f32;
+                                let (last, at) = self.emitter.get();
+                                // A step back or a long pause (the chat out of view) starts from here, without a leap.
+                                let since = if t >= last && t - last <= 500. { t - last } else { 0. };
+                                let at = at + since * motion.lap;
+                                self.emitter.set((t, at));
+                                let motes = companion_chat::thinking::motes(at, m.side);
+                                gpui::canvas(
+                                    |_, _, _| (),
+                                    move |b: gpui::Bounds<gpui::Pixels>, _, window, _| {
+                                        for p in &puffs {
+                                            let r = (p.size / 2.) as f32;
+                                            let at = gpui::point(
+                                                b.origin.x + px(reach + p.x as f32 - r),
+                                                b.origin.y + px(reach + p.y as f32 - r),
+                                            );
+                                            let color = gpui::hsla(0.72, 0.15, 0.95, p.alpha as f32);
+                                            window.paint_quad(
+                                                gpui::fill(gpui::Bounds::new(at, gpui::size(px(r * 2.), px(r * 2.))), color)
+                                                    .corner_radii(px(r)),
+                                            );
+                                        }
+                                        for mote in &motes {
+                                            let mut color = if mote.head { light } else { plate };
+                                            color.a = mote.alpha as f32;
+                                            let half = (mote.size / 2.) as f32;
+                                            let at = gpui::point(
+                                                b.origin.x + px(reach + mote.x as f32 - half),
+                                                b.origin.y + px(reach + mote.y as f32 - half),
+                                            );
+                                            window.paint_quad(gpui::fill(
+                                                gpui::Bounds::new(at, gpui::size(px(half * 2.), px(half * 2.))),
+                                                color,
+                                            ));
+                                        }
+                                    },
+                                )
+                                .absolute()
+                                .top(px(-reach))
+                                .left(px(-reach))
+                                .size(px(m.side as f32 + 2. * reach))
+                            })),
+                    )
                     .child(text),
             )
             .into_any_element()

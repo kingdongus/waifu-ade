@@ -16,7 +16,7 @@ fn js_round(x: f64) -> f64 {
     (x + 0.5).floor()
 }
 
-fn hsl(h: f64, s: f64, l: f64) -> String {
+pub fn hsl(h: f64, s: f64, l: f64) -> String {
     let k = |n: f64| (n + h / 30.0) % 12.0;
     let a = s * f64::min(l, 1.0 - l);
     let f = |n: f64| js_round(255.0 * (l - a * f64::min(k(n) - 3.0, 9.0 - k(n)).clamp(-1.0, 1.0))) as u8;

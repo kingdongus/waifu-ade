@@ -57,11 +57,13 @@ impl ChatView {
     /// When the turn under way began, while there is one: at the newest prompt in the chat (the user's, a
     /// waifu's, a quest's), else at the last message sent from here.
     pub(super) fn turn_began(&self, cx: &App) -> Option<u64> {
-        if self.rest_word(cx).as_deref() != Some("working") {
-            return None;
-        }
+        (self.rest_word(cx).as_deref() == Some("working")).then(|| self.turn_start())
+    }
+
+    /// When the turn under way began, for a waifu known to be working: the newest prompt, or now.
+    pub(super) fn turn_start(&self) -> u64 {
         let prompt = self.items.iter().rev().find(|i| i.kind == ItemKind::You).map(|i| i.ts);
-        prompt.max(self.last_sent.map(|(at, _)| at)).or(Some(now_ms()))
+        prompt.max(self.last_sent.map(|(at, _)| at)).unwrap_or_else(now_ms)
     }
 
     /// Puts the draft in the queue: it is sent when she is at rest again, after what is queued before it.

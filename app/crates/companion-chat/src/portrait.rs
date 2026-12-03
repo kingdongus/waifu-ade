@@ -1,4 +1,4 @@
-//! Which face a companion shows, and the "Thinking…" row while a reply is due.
+//! Which face a companion shows, and the row under the chat while a reply is due.
 
 use companion_state::Face;
 
@@ -106,6 +106,19 @@ fn ready(status: Option<&str>, alive: bool, asking: bool, busy: bool, waiting: O
 pub struct Indicator {
     pub state: Face,
     pub text: &'static str,
+    /// For a row that only says the waifu is busy: how far it has escalated ([`crate::busy::step`]).
+    pub step: Option<usize>,
+}
+
+impl Indicator {
+    fn plain(state: Face, text: &'static str) -> Self {
+        Indicator { state, text, step: None }
+    }
+
+    fn busy(turn_ms: u64) -> Self {
+        let step = crate::busy::step(turn_ms);
+        Indicator { state: Face::Working, text: crate::busy::text(step), step: Some(step) }
+    }
 }
 
 pub struct ReplyInputs<'a> {
@@ -120,6 +133,8 @@ pub struct ReplyInputs<'a> {
     pub now_ms: u64,
     /// When the newest item was written, on the same clock.
     pub last_ms: Option<u64>,
+    /// How long the session's turn has run (0 while it has not started): the busy row escalates with it.
+    pub turn_ms: u64,
 }
 
 /// How long a session must keep working after its last message before the chat says it is still at it:
@@ -140,22 +155,22 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
         // A message in the middle of a turn ("I'll keep watching CI") reads like its end: while the session
         // works on after it, the row says so.
         let quiet = i.last_ms.is_some_and(|t| i.now_ms.saturating_sub(t) >= STILL_WORKING_MS);
-        return (i.alive && i.status == Some("working") && quiet).then_some(Indicator { state: Face::Working, text: "Still working…" });
+        return (i.alive && i.status == Some("working") && quiet).then(|| Indicator::busy(i.turn_ms));
     }
     if waiting.is_none() && !matches!(i.status, Some("working" | "blocked")) {
         return None;
     }
     if !i.alive {
-        return Some(Indicator { state: Face::Error, text: "Session ended before a reply arrived." });
+        return Some(Indicator::plain(Face::Error, "Session ended before a reply arrived."));
     }
     if i.asking || i.status == Some("blocked") {
         if let Some(w) = waiting.as_mut() {
             w.active = true;
         }
-        return Some(Indicator { state: Face::Blocked, text: "Waiting for your input…" });
+        return Some(Indicator::plain(Face::Blocked, "Waiting for your input…"));
     }
     if i.status == Some("error") {
-        return Some(Indicator { state: Face::Error, text: "Something went wrong. Check the terminal." });
+        return Some(Indicator::plain(Face::Error, "Something went wrong. Check the terminal."));
     }
     if i.status == Some("working")
         && let Some(w) = waiting.as_mut()
@@ -163,18 +178,18 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
         w.active = true;
     }
     if waiting.as_ref().is_some_and(|w| w.active) && matches!(i.status, Some("idle" | "done")) {
-        return Some(Indicator { state: Face::Idle, text: "Finished without a reply. Check the terminal." });
+        return Some(Indicator::plain(Face::Idle, "Finished without a reply. Check the terminal."));
     }
     // Sent a while ago, and she has been at rest ever since: nothing says the prompt reached her.
     if waiting.as_ref().is_some_and(|w| !w.active && i.now_ms.saturating_sub(w.sent_ms) >= UNSEEN_MS)
         && matches!(i.status, Some("idle" | "done"))
     {
-        return Some(Indicator {
-            state: Face::Idle,
-            text: "No sign that your message arrived. Check the terminal, and send it again if it is not there.",
-        });
+        return Some(Indicator::plain(
+            Face::Idle,
+            "No sign that your message arrived. Check the terminal, and send it again if it is not there.",
+        ));
     }
-    Some(Indicator { state: Face::Working, text: "Thinking…" })
+    Some(Indicator::busy(i.turn_ms))
 }
 
 #[cfg(test)]
@@ -218,8 +233,10 @@ mod tests {
         new_reply: bool,
         now_ms: u64,
     ) -> Option<&'static str> {
-        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms, last_ms: Some(0) }, |_| new_reply)
-            .map(|i| i.text)
+        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms, last_ms: Some(0), turn_ms: 0 }, |_| {
+            new_reply
+        })
+        .map(|i| i.text)
     }
 
     #[test]
@@ -255,7 +272,7 @@ mod tests {
 
     #[test]
     fn a_turn_that_goes_on_after_a_message_says_so() {
-        let still = Some("Still working…");
+        let still = Some("Thinking…");
         // Right after the message the turn may be about to end: no row yet.
         assert_eq!(ri_at(&mut None, Some("working"), true, false, false, STILL_WORKING_MS - 1), None);
         assert_eq!(ri_at(&mut None, Some("working"), true, false, false, STILL_WORKING_MS), still);
@@ -264,8 +281,31 @@ mod tests {
         assert_eq!(ri_at(&mut None, Some("blocked"), true, false, false, STILL_WORKING_MS), None);
         assert_eq!(ri_at(&mut None, Some("working"), false, false, false, STILL_WORKING_MS), None);
         // An empty chat has no message to go on after.
-        let empty =
-            ReplyInputs { status: Some("working"), alive: true, asking: false, last_is_prompt: false, now_ms: 9_000, last_ms: None };
+        let empty = ReplyInputs {
+            status: Some("working"),
+            alive: true,
+            asking: false,
+            last_is_prompt: false,
+            now_ms: 9_000,
+            last_ms: None,
+            turn_ms: 9_000,
+        };
         assert_eq!(reply_indicator(&mut None, empty, |_| false), None);
+    }
+
+    #[test]
+    fn the_busy_row_escalates_with_the_turn_and_the_others_do_not() {
+        let at = |status, last_is_prompt, waiting: &mut Option<Waiting>, turn_ms| {
+            let i = ReplyInputs { status, alive: true, asking: false, last_is_prompt, now_ms: 3_600_000, last_ms: Some(0), turn_ms };
+            reply_indicator(waiting, i, |_| false)
+        };
+        // A reply due, and a turn that goes on after a message: both say how long it has been going.
+        let due = at(Some("working"), true, &mut None, 600_000).unwrap();
+        assert_eq!((due.text, due.step), ("Summoning extra brain cells…", Some(12)));
+        let on = at(Some("working"), false, &mut None, 3_600_000).unwrap();
+        assert_eq!((on.text, on.step), ("BEYOND WORK. BEYOND TIME. BEYOND…", Some(19)));
+        // A row that needs the user stays plain, however long the turn.
+        let asked = at(Some("blocked"), true, &mut None, 3_600_000).unwrap();
+        assert_eq!((asked.text, asked.step), ("Waiting for your input…", None));
     }
 }

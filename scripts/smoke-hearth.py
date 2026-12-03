@@ -495,6 +495,9 @@ CASES["chat-relayed-narrow"] = dict(CASES["chat-overhaul-minimum"],chat_relayed=
 CASES["chat-overhaul-rich"] = dict(CASES["chat-overhaul-minimum"],chat_rich=True)
 # A message with twelve images shows them in rows of four, and its bubble is as tall as the rows.
 CASES["chat-images-twelve"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,chat_images=12)
+# The row under a working waifu's chat escalates with the turn: its text every few minutes, its motion every two texts.
+for _name, _ago in [("chat-busy-early", 70), ("chat-busy-middle", 400), ("chat-busy-late", 1000), ("chat-busy-beyond", 3700)]:
+    CASES[_name] = dict(count=1, chat_history=2, turn_ago_s=_ago, args=["--terminal","tH0","--tab","chat","--window","960x700"])
 # An image taller than it is wide stays inside its row and does not cover the text below it.
 CASES["chat-image-tall"] = dict(count=1, chat_history=2, chat_rich=True, chat_image_tall=True, seconds=7, args=["--terminal","tH0","--tab","chat","--window","960x900","--chat-scroll-top"])
 # A code line longer than its block scrolls sideways under the pointer.
@@ -1209,7 +1212,9 @@ def run(name, spec, output, binary=None):
                 )
                 if kind != "you":
                     text *= spec.get("chat_reply_repeat", 1)
-                records.append(dict(v=2, id=f"perf-{i}", kind=kind, spawn="hearth-smoke", ts=1700000000000+i*1000,
+                # `turn_ago_s`: the conversation is that recent, so a working waifu's busy row shows that step.
+                base = int(time.time()*1000) - spec["turn_ago_s"]*1000 if spec.get("turn_ago_s") else 1700000000000
+                records.append(dict(v=2, id=f"perf-{i}", kind=kind, spawn="hearth-smoke", ts=base+i*1000,
                                     text=text, parts=[dict(t="say", s=text)]))
             if spec.get("chat_rich"):
                 records[-1]["blocks"]=[dict(t="p",spans=[dict(s="A long code line stays inside this message:")]),dict(t="code",language="rust",text='let path = "'+"a_very_long_component/"*12+'";\nprintln!("{}", path);'),dict(t="p",spans=[dict(s="Text after the code remains readable.")])]

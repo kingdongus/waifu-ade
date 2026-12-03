@@ -155,6 +155,8 @@ impl ChatView {
                 last_is_prompt,
                 now_ms: now_ms(),
                 last_ms: self.items.last().map(|i| i.ts),
+                // From the same status as the row itself, which falls back to the state file's.
+                turn_ms: if status.as_deref() == Some("working") { now_ms().saturating_sub(self.turn_start()) } else { 0 },
             },
             new_reply,
         );
@@ -173,6 +175,7 @@ impl ChatView {
         };
         self.moving.set(false);
         self.indicator_shown = indicator.is_some();
+        self.indicator_step = indicator.as_ref().and_then(|i| i.step);
         let (rows, m) = self.layout(cx, list_w.max(120.0), indicator.as_ref());
         if let Some((id, offset)) = anchor
             && let Some(index) = rows.iter().position(|r| r.item == id)

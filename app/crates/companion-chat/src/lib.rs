@@ -5,6 +5,7 @@
 //! `tests/goldens.rs` checks it against the recorded results in app/fixtures/chat. They are
 //! regression fixtures with no generator: an intended change updates the fixture.
 
+pub mod busy;
 pub mod extras;
 pub mod fx;
 pub mod layout;
