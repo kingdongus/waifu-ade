@@ -720,10 +720,17 @@ fragment float4 polychrome_sprite_fragment(
                                           min_filter::linear);
   constexpr sampler world_pixel_sampler(mag_filter::nearest,
                                          min_filter::nearest);
+  // Smoothed sampling stays half a texel inside the sprite's own tile: tiles are packed edge to edge, and an
+  // enlarged sprite's outer row would otherwise blend in its neighbour's texels, a 1-px line along its edge
+  // that comes and goes with how the atlas happens to be packed.
+  float2 atlas_px = float2(atlas_texture.get_width(), atlas_texture.get_height());
+  float2 tile_lo = float2(sprite.tile.bounds.origin.x, sprite.tile.bounds.origin.y);
+  float2 tile_hi = tile_lo + float2(sprite.tile.bounds.size.width, sprite.tile.bounds.size.height);
+  float2 inside = clamp(input.tile_position, (tile_lo + 0.5) / atlas_px, (tile_hi - 0.5) / atlas_px);
   float4 sample =
       (sprite.pad == 1 || sprite.pad == 2 || sprite.pad == 4 || sprite.pad == 5)
           ? atlas_texture.sample(world_pixel_sampler, input.tile_position)
-          : atlas_texture.sample(atlas_texture_sampler, input.tile_position);
+          : atlas_texture.sample(atlas_texture_sampler, inside);
   float distance =
       quad_sdf(input.position.xy, sprite.bounds, sprite.corner_radii);
 

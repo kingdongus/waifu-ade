@@ -156,6 +156,10 @@ impl HubView {
                         let edge = ((x - left).min(right - x) / 18.).clamp(0., 1.);
                         alpha += (0.035 - 0.006 * n as f64) * edge * edge * (3. - 2. * edge);
                     }
+                    // To nothing at every border: an edge left at even a few percent shows as a straight line
+                    // across the sky, a box that comes and goes with the clearing.
+                    let border = (x.min(1915. - x).min(y).min(1075. - y) / 120.).clamp(0., 1.);
+                    alpha *= border * border * (3. - 2. * border);
                     *pixel = image::Rgba([255, 255, 255, (alpha.min(1.) * 255.) as u8]);
                 }
                 state.bytes += image.as_raw().len();

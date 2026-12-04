@@ -128,7 +128,8 @@ pub fn extended_instances(
         let cell = [(center.x * parallax / 1500.).round() as i64, (center.y * parallax / 1000.).round() as i64];
         for cy in cell[1] - 1..=cell[1] + 1 {
             for cx in cell[0] - 1..=cell[0] + 1 {
-                if matches!(file, "sky/moon" | "sky/white") && (cx != 0 || cy != 0) {
+                // One moon, one light: these are not repeated across the sky like clouds.
+                if matches!(file, "sky/moon" | "sky/white" | "sky/clearing") && (cx != 0 || cy != 0) {
                     continue;
                 }
                 let c = project(
