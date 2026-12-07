@@ -108,6 +108,8 @@ pub struct Data {
     pub reviews: Rc<HashMap<String, Result<String, String>>>,
     pub settings: AppSettings,
     pub busy: std::collections::HashSet<String>,
+    /// The locked waifus, by terminal: they cannot be dismissed.
+    pub locked: std::collections::HashSet<String>,
     pub requests: HashMap<String, companion_state::types::AskRecord>,
     /// Requests already answered here, by id, and the answer: they wait for the hook to take it.
     pub answered: HashMap<String, String>,

@@ -16,6 +16,7 @@ pub(crate) enum Body {
     Panel(PanelKind),
     Quest(String),
     Worktree,
+    Cleanup,
 }
 
 impl Render for Main {

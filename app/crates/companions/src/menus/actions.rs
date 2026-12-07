@@ -34,6 +34,7 @@ impl crate::Main {
             reviews: self.inbox.reviews.clone(),
             settings: self.settings.clone(),
             busy: self.busy.clone(),
+            locked: self.locked.iter().cloned().collect(),
             // Only the Dispatch Hall shows requests; their text can be long.
             requests: if page == Page::Dispatch { self.hub.read(cx).pending_requests().clone() } else { Default::default() },
             answered: self.dispatch_answers.clone(),

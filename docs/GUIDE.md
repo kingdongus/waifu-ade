@@ -21,6 +21,7 @@ waifu release t7                         # free a character without stopping its
 waifu broadcast "text"                   # one message to every top-level waifu (--all: everyone)
 waifu run -- pnpm run type-check         # a heavy command, once the memory and processor allocations have room for it
 waifu allocation                         # the allocations, what is in use, what runs and waits
+waifu clearings ~/code/app               # a project's worktrees: pull request, CI, which may be cleaned up
 waifu roster                             # the characters
 waifu doctor                             # check the setup
 waifu help                               # everything else
@@ -140,6 +141,12 @@ Every path that picks a character for you (`waifu spawn` without `--character`, 
 Use `--no-worktree` to intentionally work in the supplied folder. Non-Git folders continue to run in place. Existing sessions stay where they are. Release and failed launches retain worktrees and branches so work is not lost; review, merge and remove them with Git, or remove one with its waifus from the app (the ☢ on a worktree). There is no automatic merge or dependency installation.
 
 Removing a worktree from the app stops every terminal in it, deletes the folder including untracked and ignored files, and deletes its branch including unmerged commits. The main checkout, non-Git folders, locked worktrees and branches checked out elsewhere are protected. It runs as a job of its own; progress and errors are saved under `~/.config/waifu/worktree-jobs`, and `waifu worktree-admin status JOB_ID` reads them.
+
+### Pull requests and cleanup
+
+Each clearing's pill shows its branch's pull request: its number, and for an open one its checks (✓ passed, ✗ failed, … running); a merged or closed one says so. A click opens it on GitHub. The app asks GitHub's CLI (`gh`, signed in) once a project every two minutes at most, without it there is no pull request information.
+
+A worktree under `.<repo>-companions/` may be cleaned up when everything in it is merged (its pull request was merged into the default branch with its last commit in it, or every commit is on the default branch as last fetched), nothing in it is changed or untracked, its history holds no commit that no branch has (work left behind by a reset), no waifu works there, Git has not locked it, and it does not have the default branch, `main` or `master` checked out. Files Git ignores there (dependencies, build output, local settings such as `.env`) go with the folder. A project with such worktrees shows "N merged · clean up" by its title; it opens a review of them, each ticked, with why it may go and its last commit, and a line on why the others stay. Removing deletes each chosen folder and its local branch; the branch on GitHub and the pull request stay. Each one is checked again just before it goes, and one whose commit changed or that is no longer safe to lose is kept, with the reason. `waifu clearings <project>` prints the same review; `waifu clearings remove <project> <worktree> <commit>` removes one, and is refused from a waifu's terminal.
 
 ## Quests
 

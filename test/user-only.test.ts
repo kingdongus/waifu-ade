@@ -29,6 +29,7 @@ test("from a waifu's terminal, the user's own controls are refused before anythi
     ["rest", "apply", "t1", "s1", "--agent", "claude", "--mode", "resume", "--token", "x"],
     ["worktree-admin", "delete", "a", "b", "c", "d"],
     ["worktree-admin", "perform", "job"],
+    ["clearings", "remove", "/p", "/p-c/w", "abc"],
   ]) {
     const r = run(args, "t5");
     assert.equal(r.status, 1, args.join(" "));

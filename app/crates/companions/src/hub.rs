@@ -103,6 +103,8 @@ pub enum HubEvent {
     Nuke(Member),
     /// ✎ on a worktree's pill: edit its displayed name inline, by one of its local companions.
     Rename(Member),
+    /// "Clean up" by a project's title: review its merged worktrees with nobody in them, for removal.
+    Cleanup(String),
     CancelRename,
     HoverWorkspace {
         project: String,
@@ -279,6 +281,8 @@ pub struct HubView {
     titles: retained::Parts<TitleKey>,
     /// Worktree folders removed outside the app while companions still run in them (checked once a second).
     gone: HashSet<String>,
+    /// Each project's clearings as last reviewed (pull requests, CI, what may be cleaned up), by project.
+    clearings: std::rc::Rc<HashMap<String, companion_state::clearings::Report>>,
     /// Sessions on a quest (Main tells from the board): the quest log's icon over their heads.
     questing: HashSet<String>,
     quest_efforts: HashMap<String, u8>,
@@ -313,6 +317,8 @@ struct TitleKey {
     r: f64,
     source: Option<Member>,
     busy: bool,
+    /// Worktrees of the project that may be cleaned up: merged, nothing uncommitted, nobody in them.
+    cleanup: usize,
     /// Its button shows: it was clicked, or the button is busy.
     open: bool,
     zoom: f64,
@@ -445,6 +451,7 @@ impl HubView {
             uber: HashSet::new(),
             uber_fx: uber::Effects::new(&repo, cx.focus_handle()),
             gone: HashSet::new(),
+            clearings: Default::default(),
             rewards: Rewards::default(),
             _timer: timer,
         }
@@ -745,6 +752,14 @@ impl HubView {
             y: (self.camera.y / s) as f32,
             w: (self.viewport.width / s) as f32,
             h: (self.viewport.height / s) as f32,
+        }
+    }
+
+    /// The projects' clearings, as the CLI last reported them: the pills show their pull requests.
+    pub fn set_clearings(&mut self, clearings: std::rc::Rc<HashMap<String, companion_state::clearings::Report>>, cx: &mut Context<Self>) {
+        if self.clearings != clearings {
+            self.clearings = clearings;
+            cx.notify();
         }
     }
 

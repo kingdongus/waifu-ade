@@ -15,7 +15,8 @@ What an agent cannot do on its own:
 - Change what every session reads. A new or edited Key Item, and a personal memory unless
   you turned on auto-verify, waits for your approval in the Dispatch Hall.
 - Launch a harness with its own options (`waifu spawn … -- <options>`), restart a waifu
-  (`waifu rest apply`) or delete a worktree. From a waifu's terminal these are refused.
+  (`waifu rest apply`) or delete a worktree (also a merged one, `waifu clearings remove`). From a
+  waifu's terminal these are refused.
 - Lock or unlock another waifu. A locked waifu cannot be dismissed, released or stopped for
   a worktree removal until you unlock that waifu.
 - Open anything by a link in a chat other than plain folders, documents, source, images

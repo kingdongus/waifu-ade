@@ -535,6 +535,7 @@ impl Main {
                 Content::Panel(k) => format!("panel:{}", k.id()),
                 Content::Quest(id) => format!("quest:{id}"),
                 Content::Worktree => "worktree".to_string(),
+                Content::Cleanup => "cleanup".to_string(),
             })
             .collect();
         format!(

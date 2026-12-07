@@ -9,6 +9,10 @@ import { Herdr } from "./herdr.ts";
 import { isLocked, lockedError } from "./lock.ts";
 import { prepareWorkspace } from "./worktrees.ts";
 const nameFile = (path: string) => join(waifuHome(), "worktree-names", createHash("sha256").update(path).digest("hex") + ".json");
+/** Forgets a worktree's display name, once its folder is gone. */
+export function forgetWorktreeName(path: string): void {
+  rmSync(nameFile(path), { force: true });
+}
 export function worktreeName(path: string): string {
   try {
     const data = JSON.parse(readFileSync(nameFile(path), "utf8"));
@@ -59,7 +63,8 @@ const inside = (path: string, root: string) => {
     return false;
   }
 };
-function affectedTerminals(path: string, h: Herdr) {
+/** The live local terminals working in `path` or below it. */
+export function affectedTerminals(path: string, h: Herdr) {
   return h
     .terminals()
     .filter(

@@ -27,6 +27,7 @@ mod bulk;
 mod card_effects;
 mod chat;
 mod chrome;
+mod clearings;
 mod controls;
 mod core;
 mod file_selection;
@@ -150,10 +151,15 @@ pub static GLIDE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new
 /// What a floating window shows: a companion's chat, one of the Hub's panels, a quest, or the worktree editor.
 #[allow(clippy::large_enum_variant)] // a handful of windows; the member is read on every frame, so it stays inline
 pub(crate) enum Content {
-    Chat { member: Member, view: Entity<ChatView> },
+    Chat {
+        member: Member,
+        view: Entity<ChatView>,
+    },
     Panel(PanelKind),
     Quest(String),
     Worktree,
+    /// Reviewing a project's merged worktrees for removal.
+    Cleanup,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -353,6 +359,14 @@ pub(crate) struct Main {
     /// The quests as last read, who is on one, and the completions the Hub has yet to be handed.
     pub(crate) quest_watch: quest_watch::QuestWatch,
     pub worktree_edit: Option<WorktreeEdit>,
+    /// Each project's clearings as last reviewed by the CLI (pull requests, CI, what may be cleaned up).
+    pub(crate) clearings: std::rc::Rc<HashMap<String, companion_state::clearings::Report>>,
+    /// The projects whose clearings are being read now.
+    pub(crate) clearings_reading: std::collections::HashSet<String>,
+    /// The self-test gave the clearings: nothing is read.
+    pub(crate) clearings_fixed: bool,
+    /// The cleanup window, while it is open.
+    pub(crate) cleanup: Option<clearings::Cleanup>,
     /// Where a rename's one-line editor stands (page pixels); the rename has no window.
     pub rename_at: Option<(f64, f64)>,
     /// Toasts (title, message; no title shows the message alone) for actions that finished in the
@@ -501,6 +515,7 @@ impl Main {
                 });
             }
             HubEvent::CancelRename => this.close_worktree_editor(cx),
+            HubEvent::Cleanup(project) => this.open_cleanup(project, cx),
             HubEvent::Rename(m) => {
                 this.edit_worktree(m, WorktreeMode::Rename, cx);
                 this.rename_at = None;
@@ -733,6 +748,10 @@ impl Main {
             saved_quests: HashMap::new(),
             quest_watch: Default::default(),
             worktree_edit: None,
+            clearings: Default::default(),
+            clearings_reading: Default::default(),
+            clearings_fixed: false,
+            cleanup: None,
             rename_at: None,
             toasts: vec![],
             hints: vec![],
@@ -762,6 +781,7 @@ impl Main {
         main.start_view_session(window, cx);
         main.refresh_board(true, cx);
         main.refresh_observe(true, cx);
+        main.watch_clearings(cx);
         main
     }
 

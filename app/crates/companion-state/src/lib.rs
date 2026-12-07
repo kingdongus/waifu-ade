@@ -8,6 +8,7 @@
 
 pub mod allocation;
 pub mod chat_drafts;
+pub mod clearings;
 pub mod inbox;
 pub mod journal;
 pub mod key_items;

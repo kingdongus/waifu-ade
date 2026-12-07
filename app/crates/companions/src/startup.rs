@@ -33,6 +33,9 @@ pub(crate) struct Args {
     pub(crate) away_minutes: Option<u64>,
     /// `--pick tH0,tH1`: at 2.5 s these waifus are picked on the Hub, as Shift+click would.
     pub(crate) pick: Vec<String>,
+    /// `--clearings FILE`: the projects' clearings come from this file (a JSON list of the CLI's reports)
+    /// at 1.5 s, and are not read from the CLI.
+    pub(crate) clearings: Option<String>,
     /// `--jump-to`: at 6 s the `--terminal` chat's "Locate" centres the Hub on its companion.
     pub(crate) jump_to: bool,
     /// `--uber-demo`: Ubermode on for the `--terminal` companion at 4 s, off again at 8 s.
@@ -236,6 +239,7 @@ pub(crate) fn args() -> Args {
             "--term-type" => a.term_type = it.next(),
             "--chat-scroll-top" => a.chat_scroll_top = true,
             "--away" => a.away_minutes = it.next().and_then(|v| v.parse().ok()),
+            "--clearings" => a.clearings = it.next(),
             "--pick" => a.pick = it.next().map(|v| v.split(',').map(str::to_owned).collect()).unwrap_or_default(),
             "--jump-to" => a.jump_to = true,
             "--uber-demo" => a.uber_demo = true,

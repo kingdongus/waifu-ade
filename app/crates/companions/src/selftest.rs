@@ -41,6 +41,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
         let mut scrolled_up = false;
         let mut came_back = false;
         let mut picked = false;
+        let mut cleared = false;
         let mut scrolled_at = false;
         let mut scroll_camera = None;
         let mut jumped = false;
@@ -122,6 +123,16 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                         main.update(cx, |m, cx| {
                             m.toasts.push(("Worktree deleted".into(), "demo worktree: Worktree, branch and companions removed.".into()));
                             m.farewell(&[("no-such-terminal".into(), "Mimi".into())], cx);
+                        });
+                    }
+                    if let Some(file) = a.clearings.as_ref().filter(|_| !cleared && elapsed > 1.5) {
+                        cleared = true;
+                        let reports: Vec<companion_state::clearings::Report> =
+                            std::fs::read_to_string(file).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
+                        main.update(cx, |m, cx| {
+                            m.clearings_fixed = true;
+                            let all = reports.into_iter().map(|r| (r.project.clone(), r)).collect();
+                            m.set_clearings(std::rc::Rc::new(all), cx);
                         });
                     }
                     if !a.pick.is_empty() && !picked && elapsed > 2.5 {

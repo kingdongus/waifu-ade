@@ -325,6 +325,20 @@ for toolbar_id, toolbar_index, toolbar_panel in [
 CASES["machine"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 click machine-group-projects; 6.2 click machine-sort-memory"], window="panel:machine",
     stdout_expect=["machine: rows=3 sampled=true measured=true sort=memory group=projects"])
 # The memory and processor allocations: in use against them, and the heavy commands the gate runs and holds back.
+# A project's clearings: a pull request with failing checks on a waifu's pill, and two merged worktrees
+# nobody works in, offered for cleanup by the project's title.
+CLEARINGS = [dict(project="/hearth-smoke/project-0", base="origin/main", clearings=[
+    dict(path="/hearth-smoke/.project-0-companions/old-fix", name="old fix", branch="companion/old-fix", head="a1", subject="Fix the cursor",
+         merged="pr", candidate=True, why="Merged in pull request #41.", pr=dict(number=41, url="", state="MERGED", ci="none")),
+    dict(path="/hearth-smoke/.project-0-companions/spike", name="spike", branch="companion/spike", head="b2", subject="Try a thing",
+         merged="base", candidate=True, why="Everything in it is on origin/main."),
+    dict(path="/hearth-smoke/.project-0-companions/wip", name="wip", branch="companion/wip", head="c3", why="Pull request #44 is still open.",
+         pr=dict(number=44, url="", state="OPEN", ci="pending")),
+    dict(path="/hearth-smoke/project-0", name="project-0", branch="main", head="d4", why="A waifu works here.",
+         waifus=[dict(terminal="tH0", character="mina")], pr=dict(number=42, url="", state="OPEN", ci="fail"))])]
+CASES["clearings-pills"] = dict(count=1, seconds=5, clearings=CLEARINGS, args=["--focus-project","project-0","--zoom","1.2"])
+CASES["clearings-cleanup"] = dict(CASES["clearings-pills"], seconds=6.5,
+    args=["--focus-project","project-0","--zoom","1.2","--steps","3.0 click battle-project-cleanup-/hearth-smoke/project-0"], window='windows=["cleanup"]')
 CASES["machine-allocation"] = dict(count=3, seconds=6, memory_percent=40, cpu_percent=50, memory_jobs=[
         ("running", "tH0", "next typegen && NODE_OPTIONS=--max-old-space-size=8192 tsc -p tsconfig.tests-lib.json --noEmit", 8_589_934_592, 6),
         ("waiting", "tH1", "pnpm exec vitest run tests/components", 3_221_225_472, 4)],
@@ -691,6 +705,8 @@ CASES["ui-dispatch-uber"] = dict(seconds=8,count=3,uber=1,notices=True,fx=True,a
 # One notice is cleared from its row: the other three stay.
 CASES["ui-dispatch-clear-one"] = dict(CASES["ui-dispatch-rows"],args=["--panel","needs-you","--steps","4.2 click signal-clear-n2"],menu_expect="section=queue",stdout_expect=["rows=1"],notices_left=3)
 # The Hall answers a request itself: the whole request shows, and a click on Allow writes that answer and no other.
+# A locked waifu's Dismiss in the Hall is greyed, says so, and does nothing when clicked.
+CASES["ui-dispatch-locked"] = dict(CASES["ui-dispatch-request"],locked=True,args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-dismiss-waifu"])
 CASES["ui-dispatch-allow"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-allow"],answer_expect="allow",stdout_expect=["answered=1"])
 CASES["ui-dispatch-deny"] = dict(CASES["ui-dispatch-request"],args=["--panel","needs-you","--press","enter","--steps","4.0 click signal-deny"],answer_expect="deny")
 # A request too long to show whole offers no Allow: the click finds nothing, and no answer is written.
@@ -1579,6 +1595,10 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 # at 2.5 s) inside the run.
                 args += ["--exit-when", ",".join(spec["until"]), "--exit-when-after", str(spec.get("until_after", 3.0))]
             args += spec.get("args", [])
+            if spec.get("clearings"):
+                # The projects' clearings as the CLI would report them: pull requests, and what may be cleaned up.
+                (root / "clearings.json").write_text(json.dumps(spec["clearings"]))
+                args += ["--clearings", str(root / "clearings.json")]
             if spec.get("profile"):
                 args = ["/usr/bin/time", "-lp", *args]
             if combat_timer: combat_timer.start()

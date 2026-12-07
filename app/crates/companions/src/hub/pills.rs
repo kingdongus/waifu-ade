@@ -28,6 +28,27 @@ pub(super) fn project_title(key: &TitleKey, wire: &retained::Wire) -> Div {
     // The name and its button, in the middle of the title's box. Only they take the pointer:
     // a click beside them is a click on the field, and folds the button away.
     let mut title = div().flex().min_w_0().items_center().gap(u(6.0)).on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
+    // Merged worktrees with nobody in them: a button to review them for cleanup, open or not.
+    let cleanup = (key.cleanup > 0).then(|| {
+        let project = key.project.clone();
+        div()
+            .id(SharedString::from(format!("battle-project-cleanup-{}", key.project)))
+            .flex_none()
+            .px(u(6.0))
+            .rounded_full()
+            .border(u(1.0))
+            .border_color(hex(EDGE))
+            .hover(|d| d.border_color(hex(GOLD)))
+            .text_size(u(11.0))
+            .text_color(hex(DIM))
+            .whitespace_nowrap()
+            .cursor_pointer()
+            .relative()
+            .children(crate::probe::mark(&format!("battle-project-cleanup-{}", key.project)))
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .on_click(wire.emits(move |_: &gpui::ClickEvent| HubEvent::Cleanup(project.clone())))
+            .child(format!("{} merged · clean up", key.cleanup))
+    });
     let pill = OpenPill::Title(key.project.clone());
     let debug = debug_islands::is_debug(&key.project);
     // Closed, the name has the room the separator and the button take when open.
@@ -35,7 +56,7 @@ pub(super) fn project_title(key: &TitleKey, wire: &retained::Wire) -> Div {
     let name = div()
         .id(format!("battle-project-title-{}", key.project))
         .min_w_0()
-        .max_w(u(f64::max(1.0, key.r - if open { 48.0 } else { 8.0 })))
+        .max_w(u(f64::max(1.0, key.r - if open { 48.0 } else { 8.0 } - if key.cleanup > 0 { 120.0 } else { 0.0 })))
         .h(u(24.0))
         .text_size(u(18.0))
         .line_height(u(24.0))
@@ -55,6 +76,7 @@ pub(super) fn project_title(key: &TitleKey, wire: &retained::Wire) -> Div {
     } else {
         title.child(name.child(basename(&key.project).to_string()).on_click(wire.toggles(pill.clone())))
     };
+    title = title.children(cleanup);
     if !open {
         return div().flex().justify_center().child(title);
     }
@@ -91,6 +113,8 @@ pub(super) struct PillKey {
     pub(super) main: bool,
     pub(super) ground: String,
     pub(super) gone: bool,
+    /// Its pull request: what the pill says of it and in which colour, and its page.
+    pub(super) pr: Option<((String, u32), String)>,
     pub(super) source: Option<Member>,
     pub(super) add_busy: bool,
     /// Its buttons show: it was clicked, its name is being edited, or a button is busy.
@@ -108,8 +132,9 @@ pub(super) fn worktree_pill(key: &PillKey, wire: &retained::Wire) -> Div {
     let hover_path = key.path.clone();
     let open = key.open;
     let this = OpenPill::Worktree { project: key.project.clone(), path: key.path.clone() };
-    // What the open pill's buttons, separator and gaps take of its width.
-    let buttons = if key.source.is_some() { 161.0 } else { 93.0 };
+    // What the open pill's buttons, separator and gaps take of its width, and its pull request's number.
+    let badge = key.pr.as_ref().map_or(0.0, |((label, _), _)| 6.0 + 6.5 * label.chars().count() as f64);
+    let buttons = if key.source.is_some() { 161.0 } else { 93.0 } + badge;
     let mut pill = div()
         .id(SharedString::from(format!("worktree-pill-{}-{}", key.project, key.path)))
         .on_hover(wire.emits(move |hovered: &bool| HubEvent::HoverWorkspace {
@@ -161,7 +186,7 @@ pub(super) fn worktree_pill(key: &PillKey, wire: &retained::Wire) -> Div {
                 .on_click(wire.toggles(this.clone()))
                 .min_w_0()
                 // Closed, the name has the room the buttons take when open.
-                .max_w(u(key.width - if open { buttons } else { 18.0 }))
+                .max_w(u(key.width - if open { buttons } else { 18.0 + badge }))
                 .text_size(u(12.0))
                 .text_color(hex(if key.gone {
                     DIM
@@ -173,6 +198,28 @@ pub(super) fn worktree_pill(key: &PillKey, wire: &retained::Wire) -> Div {
                 .whitespace_nowrap()
                 .overflow_hidden()
                 .child(if key.gone { format!("⌂ gone · {}", key.name) } else { format!("⌂ {}", key.name) })
+        })
+        // Its pull request, opened in the browser on a click.
+        .when_some(key.pr.clone().filter(|_| key.editor.is_none()), |pill, ((label, color), url)| {
+            pill.child(
+                div()
+                    .id(SharedString::from(format!("worktree-pr-{}", key.path)))
+                    .flex_none()
+                    .text_size(u(11.0))
+                    .text_color(hex(color))
+                    .whitespace_nowrap()
+                    .cursor_pointer()
+                    .hover(|d| d.underline())
+                    .relative()
+                    .children(crate::probe::mark(&format!("worktree-pr-{}", key.path)))
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(move |_, _, cx| {
+                        if !url.is_empty() {
+                            cx.open_url(&url);
+                        }
+                    })
+                    .child(label),
+            )
         });
     if !open || key.editor.is_some() {
         return div().flex().justify_center().child(pill);

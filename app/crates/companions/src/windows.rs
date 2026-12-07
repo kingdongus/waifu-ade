@@ -362,6 +362,12 @@ impl Main {
         if key == "worktree" {
             self.worktree_edit = None;
         }
+        if key == "cleanup" {
+            if self.cleanup.as_ref().is_some_and(|c| c.progress.is_some()) {
+                return; // a cleanup under way keeps its window until it is done
+            }
+            self.cleanup = None;
+        }
         if let Some(id) = key.strip_prefix("quest-") {
             if let Some((_, launcher)) = self.quest_focus.remove(id) {
                 self.quest_restore_focus = launcher;
@@ -460,6 +466,14 @@ impl Main {
                     None,
                 )
             }
+            Content::Cleanup => (
+                hex(GOLD),
+                self.cleanup_title(),
+                Some(img(self.repo.join("app/assets/icons/menu").join(PanelKind::Party.icon())).size(px(28.)).into_any_element()),
+                None,
+                Some(Body::Cleanup),
+                None,
+            ),
         };
         let window_label = title.clone();
         let (k_down, k_move, k_fold, k_close, k_resize) = (key.clone(), key.clone(), key.clone(), key.clone(), key.clone());
@@ -688,6 +702,7 @@ impl Main {
                         Body::Panel(kind) => (format!("panel-body-{}", kind.id()), self.panel_body(kind, list_w, window, cx)),
                         Body::Quest(id) => (format!("quest-body-{id}"), self.quest_detail(&id, window, cx)),
                         Body::Worktree => ("worktree-body".to_string(), self.worktree_editor(window, cx)),
+                        Body::Cleanup => ("cleanup-body".to_string(), self.cleanup_window(window, cx)),
                     };
                     div()
                         .id(SharedString::from(id))

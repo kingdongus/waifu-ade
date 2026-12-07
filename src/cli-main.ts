@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { clearings, describeClearings, removeClearing } from "./clearings.ts";
 import { waifudexDispatchCLI } from "./waifudex-dispatch.ts";
 import { harnessCatalog } from "./harness-settings.ts";
 import { memoryCLI } from "./memories.ts";
@@ -80,6 +81,7 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
   waifu pack help                  your own waifus in packs outside the repository: list, new, build
   waifu run -- <command...>        run a heavy command (type-check, tests, build) once the memory and processor allocations have room for it
   waifu allocation [--json]        the memory and processor allocations, what is in use, and the commands running or waiting
+  waifu clearings [project] [--json] the project's waifu worktrees: pull request, CI, and which may be cleaned up
   waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
   waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup
@@ -181,6 +183,19 @@ export function main(argv: string[]): number {
     const result = questCLI(rest);
     if (result !== undefined) console.log(JSON.stringify(result));
     return process.exitCode ? Number(process.exitCode) : 0;
+  }
+  if (cmd === "clearings") {
+    // `waifu clearings <project> [--json]`: the review; `waifu clearings remove <project> <path> <commit>`: one removal.
+    if (rest[0] === "remove") {
+      userOnly("Removing a worktree");
+      if (rest.length !== 4) throw new Error("usage: waifu clearings remove <project> <worktree> <commit>");
+      console.log(JSON.stringify(removeClearing(rest[1], rest[2], rest[3])));
+      return 0;
+    }
+    const project = rest.find((a) => !a.startsWith("--")) ?? process.cwd();
+    const report = clearings(project);
+    console.log(rest.includes("--json") ? JSON.stringify(report) : describeClearings(report));
+    return 0;
   }
   if (cmd === "worktree-admin") {
     const [action, ...args] = rest;

@@ -626,14 +626,19 @@ impl MenuView {
         // clears a signal. While it runs the button stays, in the same place and size, and does nothing.
         if let Some(m) = s.member.as_ref().filter(|m| !m.terminal.contains('/')) {
             let busy = self.data.busy.contains(&format!("dismiss:{}", m.key()));
+            // A locked waifu cannot be dismissed: the button stays, greyed, and says so.
+            let locked = self.data.locked.contains(&m.terminal);
             let (dismiss, name) = (m.clone(), self.name(&m.character));
             let mark = crate::probe::mark("signal-dismiss-waifu");
             self.nav.row("detail");
             let control = self.skin.control(
                 "signal-dismiss-waifu",
                 format!("Dismiss {name}"),
-                if busy { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
+                if busy || locked { Skin::DisabledButton } else { Skin::Completion(self.page.theme(), Surface::Control) },
                 cx.listener(move |v, _, w, cx| {
+                    if locked {
+                        return;
+                    }
                     v.focus.focus(w, cx);
                     cx.emit(Action::DismissMember(dismiss.clone()));
                 }),
@@ -647,9 +652,16 @@ impl MenuView {
                     .items_center()
                     .justify_center()
                     .gap(px(crate::tokens::space::S))
-                    .child(div().relative().when(busy, |d| d.opacity(0.5)).child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)))
-                    .child(div().relative().text_color(color("textSecondary")).child(if busy {
+                    .child(
+                        div()
+                            .relative()
+                            .when(busy || locked, |d| d.opacity(0.5))
+                            .child(crate::ui::action_icon(crate::ui::ActionIcon::Dismiss)),
+                    )
+                    .child(div().relative().text_color(color("textSecondary")).when(locked, |d| d.opacity(0.5)).child(if busy {
                         format!("Dismissing {name}…")
+                    } else if locked {
+                        format!("{name} is locked")
                     } else {
                         format!("Dismiss {name}")
                     }))

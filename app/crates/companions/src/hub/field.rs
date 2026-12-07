@@ -281,6 +281,11 @@ impl HubView {
                 r: t.r,
                 source: t.camps.iter().flat_map(|c| c.members.iter()).find(|m| m.can_launch()).cloned(),
                 busy: title_busy,
+                // A worktree a waifu on the field stands in is never offered, whatever the report says.
+                cleanup: self
+                    .clearings
+                    .get(&t.project)
+                    .map_or(0, |r| r.clearings.iter().filter(|c| c.candidate && !t.camps.iter().any(|camp| camp.path == c.path)).count()),
                 open: title_busy || self.open_pill.as_ref().is_some_and(|open| open.is_title(&t.project)),
                 zoom: s,
             };
@@ -379,6 +384,12 @@ impl HubView {
                     main,
                     ground: biome.ground.clone(),
                     gone: self.gone.contains(&c.path),
+                    pr: self
+                        .clearings
+                        .get(&t.project)
+                        .and_then(|r| r.clearing(&c.path))
+                        .and_then(|cl| cl.pr.as_ref())
+                        .map(|pr| (companion_state::clearings::badge(pr), pr.url.clone())),
                     source: c.members.iter().find(|m| m.can_launch()).cloned(),
                     add_busy,
                     open: add_busy
