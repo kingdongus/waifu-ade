@@ -8,7 +8,7 @@ use gpui::{AnyElement, Context, Div, SharedString, Window, div, prelude::*, px};
 use gpui_component::{
     IndexPath,
     input::{Input, InputEvent, InputState},
-    select::{Select, SelectEvent, SelectState},
+    select::{SearchableVec, Select, SelectEvent, SelectState},
     slider::{Slider, SliderEvent, SliderState},
     switch::Switch,
 };
@@ -135,8 +135,8 @@ impl MenuView {
         if !self.selectors.get(&key).is_some_and(|(sig, _)| sig == &signature) {
             let index = items.iter().position(|(id, _)| id == &selected).map(IndexPath::new);
             let choices = items.into_iter().map(|(id, title)| Choice { id, title }).collect::<Vec<_>>();
-            let state = cx.new(|cx| SelectState::new(choices, index, window, cx).searchable(true));
-            cx.subscribe(&state, move |_, _, event: &SelectEvent<Vec<Choice>>, cx| {
+            let state = cx.new(|cx| SelectState::new(SearchableVec::new(choices), index, window, cx).searchable(true));
+            cx.subscribe(&state, move |_, _, event: &SelectEvent<SearchableVec<Choice>>, cx| {
                 if let SelectEvent::Confirm(Some(value)) = event {
                     cx.emit(action(value.clone()));
                 }

@@ -17,7 +17,7 @@ use gpui::{AnyElement, Context, Div, Entity, FocusHandle, ScrollHandle, SharedSt
 use gpui_component::{
     input::{Input, InputEvent, InputState},
     scroll::ScrollableElement,
-    select::{SelectItem, SelectState},
+    select::{SearchableVec, SelectItem, SelectState},
     slider::SliderState,
 };
 use library::{Chapter, chapters};
@@ -153,7 +153,7 @@ struct HarnessChoice {
 
 pub struct MenuView {
     #[allow(clippy::type_complexity)]
-    selectors: HashMap<String, (String, Entity<SelectState<Vec<Choice>>>)>,
+    selectors: HashMap<String, (String, Entity<SelectState<SearchableVec<Choice>>>)>,
     sliders: HashMap<String, Entity<SliderState>>,
     harness_catalog: Vec<HarnessChoice>,
     custom_models: HashMap<String, Entity<InputState>>,

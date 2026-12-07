@@ -39,7 +39,7 @@ pub struct InventoryView {
     dormant_only: bool,
     narrow_detail: bool,
     picking: bool,
-    filter: Option<(String, Entity<gpui_component::select::SelectState<Vec<ui::ScopeChoice>>>)>,
+    filter: Option<(String, Entity<gpui_component::select::SelectState<gpui_component::select::SearchableVec<ui::ScopeChoice>>>)>,
     projects: Vec<String>,
     scope: Option<String>,
     data: Inventory,

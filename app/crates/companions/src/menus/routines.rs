@@ -8,7 +8,7 @@ use gpui::{Context, Div, Entity, Window, div, prelude::*, px};
 use gpui_component::{
     IndexPath,
     input::{Input, InputState, Textarea, TextareaState},
-    select::{Select, SelectEvent, SelectState},
+    select::{SearchableVec, Select, SelectEvent, SelectState},
 };
 
 fn now_ms() -> u64 {
@@ -24,7 +24,7 @@ pub(super) struct Form {
     pub days: u8,
     pub editing: Option<Routine>,
     pub error: Option<String>,
-    select: Option<(String, Entity<SelectState<Vec<Choice>>>)>,
+    select: Option<(String, Entity<SelectState<SearchableVec<Choice>>>)>,
 }
 
 impl MenuView {
@@ -231,8 +231,8 @@ impl MenuView {
         if form.select.as_ref().is_none_or(|(sig, _)| *sig != signature) {
             let index = names.iter().position(|(id, _)| *id == chosen).map(IndexPath::new);
             let choices: Vec<Choice> = names.iter().map(|(id, title)| Choice { id: id.clone(), title: title.clone() }).collect();
-            let state = cx.new(|cx| SelectState::new(choices, index, window, cx).searchable(true));
-            cx.subscribe(&state, |v: &mut MenuView, _, event: &SelectEvent<Vec<Choice>>, cx| {
+            let state = cx.new(|cx| SelectState::new(SearchableVec::new(choices), index, window, cx).searchable(true));
+            cx.subscribe(&state, |v: &mut MenuView, _, event: &SelectEvent<SearchableVec<Choice>>, cx| {
                 if let SelectEvent::Confirm(Some(value)) = event
                     && let Some(f) = v.routine_form.as_mut()
                 {

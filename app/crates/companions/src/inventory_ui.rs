@@ -5,7 +5,7 @@ use gpui::{Role, SharedString, StyledImage, img};
 use gpui_component::{
     IndexPath,
     input::Input,
-    select::{Select, SelectEvent, SelectItem, SelectState},
+    select::{SearchableVec, Select, SelectEvent, SelectItem, SelectState},
 };
 
 #[derive(Clone)]
@@ -91,8 +91,8 @@ impl InventoryView {
             ];
             choices.extend(self.projects.iter().map(|p| ScopeChoice { id: p.clone(), title: basename(p).into() }));
             let index = choices.iter().position(|c| c.id == chosen).map(IndexPath::new);
-            let state = cx.new(|cx| SelectState::new(choices, index, window, cx).searchable(true));
-            cx.subscribe(&state, |v, _, event: &SelectEvent<Vec<ScopeChoice>>, cx| {
+            let state = cx.new(|cx| SelectState::new(SearchableVec::new(choices), index, window, cx).searchable(true));
+            cx.subscribe(&state, |v, _, event: &SelectEvent<SearchableVec<ScopeChoice>>, cx| {
                 if let SelectEvent::Confirm(Some(id)) = event {
                     v.global_only = id == "global";
                     v.dormant_only = id == "dormant";
