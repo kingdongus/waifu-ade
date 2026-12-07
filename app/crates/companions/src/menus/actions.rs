@@ -291,6 +291,15 @@ impl crate::Main {
                 self.settings.memory_gb = if installed > 0 { (*gb).min(installed as u32) } else { *gb };
                 self.apply_settings(cx);
             }
+            Action::CpuPercent(percent) => {
+                let bounds = companion_state::settings::CPU_PERCENT;
+                self.settings.cpu_percent = (*percent).clamp(*bounds.start(), *bounds.end());
+                self.apply_settings(cx);
+            }
+            Action::CpuCores(cores) => {
+                self.settings.cpu_cores = (*cores).min(companion_state::allocation::installed_cores());
+                self.apply_settings(cx);
+            }
             Action::Density(density) => {
                 self.settings.particle_density = (*density).clamp(10, 400);
                 self.apply_settings(cx);

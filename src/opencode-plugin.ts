@@ -223,7 +223,7 @@ export default async function companionPlugin({ client }: { client: any }, optio
       await queue;
       await clearAsk();
     },
-    // A heavy shell command waits for room in the memory allocation (`waifu gate; <command>`).
+    // A heavy shell command waits for room in the memory and processor allocations (`waifu gate; <command>`).
     async "tool.execute.before"(input: any, output: any) {
       if (input?.tool !== "bash" || typeof output?.args?.command !== "string") return;
       if (!options.gate) return;

@@ -41,7 +41,8 @@ you do not trust.
 - **Permission answers.** Your answers to a permission prompt in a chat travel as files in
   the state folder. Another program running as you could write one.
 - **The memory gate.** A waifu's Claude Code session may run `waifu gate` without asking: it only
-  waits for room in the memory allocation. The command written after it (`waifu gate; <command>`)
+  waits for room in the memory and processor allocations, and lowers the priority of its own shell's
+  commands. The command written after it (`waifu gate; <command>`)
   is checked against your permission rules as before. An agent can leave the gate out of a
   command it writes itself in a way the hook does not recognise: the allocation then holds only as
   far as the other gated commands keep to it.

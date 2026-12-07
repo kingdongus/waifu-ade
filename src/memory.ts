@@ -1,19 +1,22 @@
-// The memory allocation: everything started through Waifu ADE (the sessions and what they run) is kept
-// within a share of the Mac's memory that the user sets in the Workshop. macOS has no limit for a tree of
-// processes, so it is kept here, by measuring and by deciding what may start:
+// The memory and processor allocations: everything started through Waifu ADE (the sessions and what they
+// run) is kept within a share of the Mac's memory and of its cores that the user sets in the Workshop.
+// macOS has no limit for a tree of processes, so it is kept here, by measuring and by deciding what may
+// start:
 //
 // - `waifu run -- <command>` runs a heavy command (a type-check, a test run, a build) once there is room
-//   for what it is expected to need at its peak, and waits until then. Session hooks route such commands
-//   through it.
-// - While it runs, each such job watches the total. Over the allocation, or under memory pressure, the
-//   newest job pauses (SIGSTOP on its process group, which keeps its memory but stops its growth) so the
-//   older ones can finish; paused jobs go on, oldest first, when there is room again. Nothing is killed.
+//   for what it is expected to need at its peak, in memory and in cores kept busy, and waits until then.
+//   Session hooks route such commands through it. It runs at a lower priority (nice 10) than the user's
+//   own apps.
+// - While it runs, each such job watches the total. Over the memory allocation, or under memory pressure,
+//   the newest job pauses (SIGSTOP on its process group, which keeps its memory but stops its growth) so
+//   the older ones can finish; paused jobs go on, oldest first, when there is room again. Nothing is
+//   killed, and nothing is paused for the processor: its lower priority already gives way.
 //
 // There is no daemon: every waiting and running job does its own part, and they agree through files in
 // `<state>/memory/` (one per job, and a lock for the moment a job is let in). The app reads the same files.
 import { spawn as spawnChild, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { totalmem } from "node:os";
+import { availableParallelism, totalmem } from "node:os";
 import { join, resolve } from "node:path";
 import { REPO, stateDir, waifuHome } from "./paths.ts";
 
@@ -27,11 +30,18 @@ export const DEFAULT_RESERVE = 3 * GB;
 /** The bounds of the share setting, as in the app (`MEMORY_PERCENT`). */
 export const PERCENT_BOUNDS = [10, 95] as const;
 export const DEFAULT_PERCENT = 60;
+/** The bounds of the processor share, as in the app (`CPU_PERCENT`). */
+export const CPU_PERCENT_BOUNDS = [10, 100] as const;
+export const DEFAULT_CPU_PERCENT = 60;
+/** The cores a heavy command is expected to keep busy when nothing better is known. */
+export const DEFAULT_CORES = 4;
+/** The scheduling priority heavy commands run at: below the user's own apps (0), above idle work (20). */
+export const HEAVY_NICE = 10;
 
 // ---------------------------------------------------------------------------------------------------
 // The allocation
 
-export type MemorySettings = { memory_percent?: unknown; memory_gb?: unknown };
+export type MemorySettings = { memory_percent?: unknown; memory_gb?: unknown; cpu_percent?: unknown; cpu_cores?: unknown };
 
 /** The allocation in bytes: an absolute size if one is set (at most the installed memory), else the share. */
 export function allocationBytes(settings: MemorySettings, installed = totalmem()): number {
@@ -42,15 +52,38 @@ export function allocationBytes(settings: MemorySettings, installed = totalmem()
   return Math.floor((installed * percent) / 100);
 }
 
-/** The allocation now: `WAIFU_MEMORY_BYTES` (for tests), else the app's settings, which may change at any time. */
+/** The processor allocation in cores: a number of cores if one is set (at most the installed ones), else the share, rounded, and at least one. */
+export function allocationCores(settings: MemorySettings, installed = availableParallelism()): number {
+  const fixed = Number(settings.cpu_cores);
+  if (Number.isFinite(fixed) && fixed > 0) return Math.min(Math.max(1, Math.round(fixed)), Math.max(1, installed));
+  const raw = Number(settings.cpu_percent);
+  const percent = Number.isFinite(raw)
+    ? Math.min(CPU_PERCENT_BOUNDS[1], Math.max(CPU_PERCENT_BOUNDS[0], Math.round(raw)))
+    : DEFAULT_CPU_PERCENT;
+  return Math.max(1, Math.round((installed * percent) / 100));
+}
+
+/** The app's settings, which may change at any time; none when they cannot be read. */
+function appSettings(): MemorySettings {
+  try {
+    return JSON.parse(readFileSync(join(waifuHome(), "app-settings.json"), "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+/** The allocation now: `WAIFU_MEMORY_BYTES` (for tests), else the app's settings. */
 export function currentAllocation(): number {
   const forced = Number(process.env.WAIFU_MEMORY_BYTES);
   if (Number.isFinite(forced) && forced > 0) return forced;
-  try {
-    return allocationBytes(JSON.parse(readFileSync(join(waifuHome(), "app-settings.json"), "utf8")));
-  } catch {
-    return allocationBytes({});
-  }
+  return allocationBytes(appSettings());
+}
+
+/** The processor allocation now: `WAIFU_CPU_CORES` (for tests), else the app's settings. */
+export function currentCores(): number {
+  const forced = Number(process.env.WAIFU_CPU_CORES);
+  if (Number.isFinite(forced) && forced > 0) return forced;
+  return allocationCores(appSettings());
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -167,7 +200,12 @@ export function footprintOf(procs: Proc[], pids: Set<number>): number {
 
 /** What a job holds now: its process group, and any descendant that left it. */
 export function jobFootprint(procs: Proc[], pgid: number): number {
-  const mine = new Set(procs.filter((p) => p.pgid === pgid).map((p) => p.pid));
+  return footprintOf(procs, jobMembers(procs, pgid));
+}
+
+/** A job's processes: its process group, and any descendant that left it. */
+export function jobMembers(procs: Proc[], pgid: number): Set<number> {
+  const mine = new Set(procs.filter((p) => pgid > 1 && p.pgid === pgid).map((p) => p.pid));
   let grew = true;
   while (grew) {
     grew = false;
@@ -177,7 +215,87 @@ export function jobFootprint(procs: Proc[], pgid: number): number {
         grew = true;
       }
   }
-  return footprintOf(procs, mine);
+  return mine;
+}
+
+/** `[[days-]hours:]minutes:seconds[.hundredths]`, as `ps` prints processor time, in milliseconds. */
+export function cpuTime(text: string): number | undefined {
+  const m = text.match(/^(?:(\d+)-)?(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)$/);
+  if (!m) return undefined;
+  const [days, hours, minutes, seconds] = [m[1], m[2], m[3], m[4]].map((x) => Number(x ?? 0));
+  return Math.round((((days * 24 + hours) * 60 + minutes) * 60 + seconds) * 1000);
+}
+
+export type CpuLine = { time: number; percent: number };
+
+/** Parses `ps -axo pid=,time=,%cpu=` (in the C locale): each process's processor time and `ps`'s own average. */
+export function parseCpu(text: string): Map<number, CpuLine> {
+  const out = new Map<number, CpuLine>();
+  for (const line of text.split("\n")) {
+    const m = line.trim().match(/^(\d+)\s+(\S+)\s+([\d.]+)$/);
+    const time = m ? cpuTime(m[2]) : undefined;
+    if (m && time !== undefined) out.set(+m[1], { time, percent: +m[3] });
+  }
+  return out;
+}
+
+/**
+ * Each process's processor use in cores from two readings: what its processor time grew by since `before`,
+ * over the time between them, as the app's Machine measures it. A process the earlier reading lacks (or
+ * whose id another process has taken since) has `ps`'s own average instead, which lags behind a burst.
+ */
+export function cpuRates(
+  before: { at: number; lines: Map<number, CpuLine> } | undefined,
+  at: number,
+  lines: Map<number, CpuLine>,
+): Map<number, number> {
+  const span = before ? at - before.at : 0;
+  const out = new Map<number, number>();
+  for (const [pid, now] of lines) {
+    const was = before?.lines.get(pid);
+    out.set(pid, span >= 500 && was && now.time >= was.time ? (now.time - was.time) / span : now.percent / 100);
+  }
+  return out;
+}
+
+let lastCpu: { at: number; lines: Map<number, CpuLine> } | undefined;
+
+/**
+ * Each process's processor use in cores, from this reading and this process's last one (a waiting or
+ * watching job reads every poll). Empty when `ps` cannot run. The C locale keeps `ps`'s decimal point a
+ * point: in German it is a comma.
+ */
+export function readCpu(): Map<number, number> {
+  const r = spawnSync("ps", ["-axo", "pid=,time=,%cpu="], { encoding: "utf8", maxBuffer: 16 * MB, env: { ...process.env, LC_ALL: "C" } });
+  const lines = parseCpu(r.stdout ?? "");
+  if (lines.size === 0) return new Map();
+  const at = Date.now();
+  const rates = cpuRates(lastCpu, at, lines);
+  lastCpu = { at, lines };
+  return rates;
+}
+
+export function coresOf(cpu: Map<number, number>, pids: Set<number>): number {
+  let sum = 0;
+  for (const pid of pids) sum += cpu.get(pid) ?? 0;
+  return sum;
+}
+
+/** The shells a session runs its commands in: a gate lowers the priority of their group, never an agent's. */
+const SHELLS = new Set(["sh", "bash", "zsh", "dash", "fish"]);
+
+/**
+ * Gives a job's process group the heavy commands' priority (nice 10), when the group is led by a shell or
+ * by the command `waifu run` started. A process can only be made nicer, never less nice, so this is not
+ * undone; a group led by anything else (an agent itself) is left alone.
+ */
+export function lowerPriority(pgid: number, procs?: Proc[]): void {
+  if (pgid <= 1 || process.env.WAIFU_CPU_NICE === "0") return;
+  if (procs) {
+    const leader = procs.find((p) => p.pid === pgid);
+    if (!leader || !SHELLS.has(leader.name.replace(/^-/, ""))) return;
+  }
+  spawnSync("renice", [String(HEAVY_NICE), "-g", String(pgid)], { stdio: "ignore" });
 }
 
 /** macOS's memory pressure: 1 normal, 2 warning, 4 critical (`kern.memorystatus_vm_pressure_level`). */
@@ -208,6 +326,10 @@ export type Job = {
   /** The most it has held so far, and what it holds now. */
   peak: number;
   current: number;
+  /** The cores it is expected to keep busy, the most it has kept busy so far, and now. */
+  cores: number;
+  cores_peak: number;
+  cores_now: number;
   state: JobState;
   queued_at: number;
   started_at: number;
@@ -221,6 +343,7 @@ export const memoryDir = () => join(stateDir(), "memory");
 const jobsDir = () => join(memoryDir(), "jobs");
 const jobFile = (pid: number) => join(jobsDir(), `${pid}.json`);
 const peaksFile = () => join(memoryDir(), "peaks.json");
+const coresFile = () => join(memoryDir(), "cores.json");
 
 function alive(pid: number): boolean {
   try {
@@ -347,6 +470,32 @@ export function recordPeak(key: string, peak: number): void {
   });
 }
 
+export function readCoreRecords(): Record<string, number> {
+  try {
+    return JSON.parse(readFileSync(coresFile(), "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+/** The cores a command is expected to keep busy: its record, else the default. */
+export function expectedCores(records: Record<string, number>, key: string): number {
+  const forced = Number(process.env.WAIFU_CPU_RESERVE);
+  if (Number.isFinite(forced) && forced > 0) return forced;
+  return records[key] ?? DEFAULT_CORES;
+}
+
+/** Keeps the most cores a run kept busy, as a peak is kept; a run that kept none busy (it ended at once) says nothing. */
+export function recordCores(key: string, cores: number): void {
+  if (cores < 0.05) return;
+  withLock(() => {
+    const records = readCoreRecords();
+    records[key] = Math.round(Math.max(cores, (records[key] ?? 0) * 0.9) * 10) / 10;
+    mkdirSync(memoryDir(), { recursive: true });
+    writeFileSync(coresFile(), JSON.stringify(records, null, 1));
+  });
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Decisions (pure)
 
@@ -356,7 +505,10 @@ export type Budget = {
   usage: number;
   /** 1 normal, 2 warning, 4 critical. */
   pressure: number;
-  jobs: Pick<Job, "pid" | "state" | "reserve" | "current" | "queued_at" | "started_at">[];
+  /** The processor allocation, and the cores all tracked processes keep busy now (the jobs' included). */
+  cores?: number;
+  coresInUse?: number;
+  jobs: (Pick<Job, "pid" | "state" | "reserve" | "current" | "queued_at" | "started_at"> & Partial<Pick<Job, "cores" | "cores_now">>)[];
 };
 
 /** What the running jobs may still grow by: each up to what it reserved. */
@@ -365,9 +517,24 @@ export function outstanding(b: Budget): number {
 }
 
 /**
+ * Whether the cores `me` is expected to keep busy fit the processor allocation, next to what the running jobs
+ * are expected to keep busy (or keep busy now, if more) and what the rest of the waifus' processes keep
+ * busy. Paused jobs keep none busy. Without a processor allocation everything fits.
+ */
+export function coresFit(b: Budget, me: Pick<Job, "pid"> & Partial<Pick<Job, "cores">>): boolean {
+  if (!b.cores) return true;
+  const running = b.jobs.filter((j) => j.state === "running" && j.pid !== me.pid);
+  const jobsNow = running.reduce((sum, j) => sum + (j.cores_now ?? 0), 0);
+  const others = Math.max(0, (b.coresInUse ?? 0) - jobsNow);
+  const committed = running.reduce((sum, j) => sum + Math.max(j.cores ?? 0, j.cores_now ?? 0), 0);
+  return others + committed + (me.cores ?? 0) <= b.cores;
+}
+
+/**
  * Whether the waiting job `pid` may start now. Only the one waiting longest is considered, so the queue
  * keeps its order. It starts when what is in use, what the running jobs may still grow by and its own
- * expected peak fit the allocation, and macOS reports no pressure. With no other job running it starts
+ * expected peak fit the allocation, macOS reports no pressure, and its cores fit (`coresFit`). With no
+ * other job running it starts
  * whatever it is expected to need: the queue would otherwise wait for ever on a command larger than the
  * allocation, or on sessions that alone fill it.
  */
@@ -378,7 +545,7 @@ export function mayStart(b: Budget, pid: number): boolean {
   const running = b.jobs.filter((j) => j.state !== "waiting");
   if (running.length === 0) return true; // the queue never waits for ever, not even on the rest of the Mac
   if (b.pressure >= 2) return false;
-  return b.usage + outstanding(b) + me.reserve <= b.allocation;
+  return b.usage + outstanding(b) + me.reserve <= b.allocation && coresFit(b, me);
 }
 
 /** The running job to pause now, if any: over the allocation or under pressure, the newest of two or more. */
@@ -390,8 +557,8 @@ export function toPause(b: Budget): number | undefined {
 }
 
 /**
- * The paused job to go on now, if any: the oldest, once what it may still grow by fits and macOS is calm,
- * or at once when nothing else runs (it holds its memory paused anyway).
+ * The paused job to go on now, if any: the oldest, once what it may still grow by fits, its cores fit and
+ * macOS is calm, or at once when nothing else runs (it holds its memory paused anyway).
  */
 export function toResume(b: Budget): number | undefined {
   const paused = b.jobs.filter((j) => j.state === "paused").sort((a, c) => a.started_at - c.started_at);
@@ -403,7 +570,7 @@ export function toResume(b: Budget): number | undefined {
   const growth = b.jobs
     .filter((j) => j.state === "running" || j.pid === first.pid)
     .reduce((sum, j) => sum + Math.max(0, j.reserve - j.current), 0);
-  return b.usage + growth <= b.allocation ? first.pid : undefined;
+  return b.usage + growth <= b.allocation && coresFit(b, first) ? first.pid : undefined;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -419,20 +586,23 @@ export type Snapshot = {
   headroom: number;
   pressure: number;
   measured: "footprint" | "resident";
+  /** The processor allocation, the cores the waifus' processes keep busy, and the Mac's cores. */
+  cores: number;
+  coresInUse: number;
+  coresInstalled: number;
   jobs: Job[];
 };
 
 /** The allocation, what is in use, and every job: `waifu allocation`, and what the app shows. */
 export function snapshot(): Snapshot {
   const procs = readProcesses();
-  const jobs = readJobs();
-  const usage = footprintOf(
+  const cpu = readCpu();
+  const jobs = readJobs().map((j) => (j.state === "waiting" ? j : { ...j, cores_now: coresOf(cpu, jobMembers(procs, j.pgid)) }));
+  const tracked = trackedPids(
     procs,
-    trackedPids(
-      procs,
-      jobs.map((j) => j.pgid),
-    ),
+    jobs.map((j) => j.pgid),
   );
+  const usage = footprintOf(procs, tracked);
   const allocation = currentAllocation();
   return {
     allocation,
@@ -440,6 +610,9 @@ export function snapshot(): Snapshot {
     headroom: Math.max(0, allocation - usage),
     pressure: pressureLevel(),
     measured: process.env.WAIFU_MEMORY_READER === "ps" || !existsSync(helperPath()) ? "resident" : "footprint",
+    cores: currentCores(),
+    coresInUse: coresOf(cpu, tracked),
+    coresInstalled: availableParallelism(),
     jobs,
   };
 }
@@ -477,22 +650,28 @@ export function admitSession(): void {
 
 /** What a session is told when the gate was put in front of its command. */
 export const GATE_NOTE =
-  "`waifu gate` was put in front of this command: it waits until the memory allocation has room for it, so the machine is not run out of memory by many heavy commands at once. Run heavy commands in the background, since the wait counts towards the tool's time limit; `waifu allocation` shows what is in use and what waits.";
+  "`waifu gate` was put in front of this command: it waits until the memory and processor allocations have room for it, so the machine is not run out of memory or cores by many heavy commands at once, and runs it at a lower priority. Run heavy commands in the background, since the wait counts towards the tool's time limit; `waifu allocation` shows what is in use and what waits.";
 
 /** Every session's instructions: the allocation, and the rule for heavy commands. */
-export const MEMORY_INSTRUCTIONS = `\n\nMemory allocation:\nEverything the waifus run shares one memory allocation, which the user sets in Waifu ADE. A type-check, test run or build can need several GB at its peak, and many at once can make the Mac unusable. In Claude Code and OpenCode, \`waifu gate\` is put in front of such commands for you: it waits for room. Anywhere else, run them as \`waifu run -- <command>\`, which waits the same way. Run them in the background where you can, since waiting counts towards a tool's time limit. Before you start several waifus or parallel checks, run \`waifu allocation\` to see the allocation, what is in use and what waits, and size the work to fit. Do not work around the gate.`;
+export const MEMORY_INSTRUCTIONS = `\n\nMemory and processor allocation:\nEverything the waifus run shares one memory allocation and one processor allocation (a number of cores), which the user sets in Waifu ADE. A type-check, test run or build can need several GB and keep many cores busy at its peak, and many at once can make the Mac unusable. In Claude Code and OpenCode, \`waifu gate\` is put in front of such commands for you: it waits for room and runs them at a lower priority. Anywhere else, run them as \`waifu run -- <command>\`, which does the same. Run them in the background where you can, since waiting counts towards a tool's time limit. Before you start several waifus or parallel checks, run \`waifu allocation\` to see both allocations, what is in use and what waits, and size the work to fit: fewer test workers or build jobs than the allocation's cores. Do not work around the gate.`;
 
 export const RULE =
-  "Heavy commands (type-checks, test runs, builds) go through `waifu run -- <command>`: it waits until the memory allocation has room for what the command needs at its peak. Run them in the background where you can, since the wait counts towards a tool's time limit. `waifu allocation` shows the allocation, what is in use and what waits.";
+  "Heavy commands (type-checks, test runs, builds) go through `waifu run -- <command>`: it waits until the memory and processor allocations have room for what the command needs at its peak, and runs it at a lower priority. Run them in the background where you can, since the wait counts towards a tool's time limit. `waifu allocation` shows the allocations, what is in use and what waits.";
 
 export function describe(s: Snapshot): string {
   const lines = [
     `Memory allocation ${gb(s.allocation)}: ${gb(s.usage)} in use, ${gb(s.headroom)} free${s.pressure >= 2 ? `; macOS reports memory pressure (${s.pressure === 2 ? "warning" : "critical"})` : ""}.`,
   ];
   if (s.measured === "resident") lines.push("(Measured as resident memory: the footprint helper is missing. Run waifu install.)");
+  lines.push(
+    `Processor allocation ${s.cores} of ${s.coresInstalled} cores: ${s.coresInUse.toFixed(1)} busy${s.coresInUse > s.cores ? ", over it: new heavy commands queue behind the running ones" : ""}.`,
+  );
   for (const j of s.jobs) {
+    const cores = (n: number | undefined) => `${(n ?? 0).toFixed(1)} cores`;
     const what =
-      j.state === "waiting" ? `waits, needs about ${gb(j.reserve)}` : `${j.state}, holds ${gb(j.current)} (expected ${gb(j.reserve)})`;
+      j.state === "waiting"
+        ? `waits, needs about ${gb(j.reserve)} and ${cores(j.cores)}`
+        : `${j.state}, holds ${gb(j.current)} and keeps ${cores(j.cores_now)} busy (expected ${gb(j.reserve)}, ${cores(j.cores)})`;
     lines.push(`  ${j.terminal || "-"}  ${what}: ${j.command}`);
   }
   lines.push(RULE);
@@ -506,23 +685,28 @@ const POLL_MS = () => Number(process.env.WAIFU_MEMORY_POLL_MS) || 2000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const teller = (who: string) => (s: string) => process.stderr.write(`waifu ${who}: ${s}\n`);
 
-function budget(procs: Proc[], jobs: Job[]): Budget {
+function budget(procs: Proc[], jobs: Job[], cpu = readCpu()): Budget {
+  const tracked = trackedPids(
+    procs,
+    jobs.map((j) => j.pgid),
+  );
   return {
     allocation: currentAllocation(),
-    usage: footprintOf(
-      procs,
-      trackedPids(
-        procs,
-        jobs.map((j) => j.pgid),
-      ),
-    ),
+    usage: footprintOf(procs, tracked),
     pressure: pressureLevel(),
-    jobs: jobs.map((j) => (j.state === "waiting" ? j : { ...j, current: jobFootprint(procs, j.pgid) })),
+    cores: currentCores(),
+    coresInUse: coresOf(cpu, tracked),
+    jobs: jobs.map((j) => {
+      if (j.state === "waiting") return j;
+      const mine = jobMembers(procs, j.pgid);
+      return { ...j, current: footprintOf(procs, mine), cores_now: coresOf(cpu, mine) };
+    }),
   };
 }
 
 function newJob(command: string, cwd: string): Job {
   const key = commandKey(repoKey(cwd), command);
+  const cores = expectedCores(readCoreRecords(), key);
   return {
     pid: process.pid,
     pgid: 0,
@@ -532,6 +716,9 @@ function newJob(command: string, cwd: string): Job {
     reserve: expectedPeak(readPeaks(), key, command),
     peak: 0,
     current: 0,
+    cores,
+    cores_peak: 0,
+    cores_now: 0,
     state: "waiting",
     queued_at: Date.now(),
     started_at: 0,
@@ -558,8 +745,11 @@ async function waitForRoom(job: Job, say: (s: string) => void): Promise<void> {
     if (Date.now() - told > 30_000) {
       told = Date.now();
       const ahead = admitted.jobs.filter((j) => j.state === "waiting" && j.queued_at < job.queued_at).length;
+      const cores = admitted.cores
+        ? `; ${(admitted.coresInUse ?? 0).toFixed(1)} of ${admitted.cores} cores busy, this keeps about ${job.cores} busy`
+        : "";
       say(
-        `waiting for memory: ${gb(admitted.usage)} of ${gb(admitted.allocation)} in use, this needs about ${gb(job.reserve)}` +
+        `waiting for room: ${gb(admitted.usage)} of ${gb(admitted.allocation)} in use, this needs about ${gb(job.reserve)}${cores}` +
           `${ahead ? `, ${ahead} waiting ahead` : ""}${admitted.pressure >= 2 ? ", macOS reports memory pressure" : ""}.`,
       );
     }
@@ -589,6 +779,7 @@ async function watchJob(job: Job, ended: (procs: Proc[]) => boolean, say: (s: st
     if (job.state === "paused") signalGroup(job, "SIGCONT");
   }
   recordPeak(job.key, job.peak);
+  recordCores(job.key, job.cores_peak);
 }
 
 async function watching(job: Job, ended: (procs: Proc[]) => boolean, say: (s: string) => void, stop?: Promise<unknown>): Promise<void> {
@@ -598,12 +789,18 @@ async function watching(job: Job, ended: (procs: Proc[]) => boolean, say: (s: st
     // No reading at all (the helper and ps could not start, as under memory pressure) says nothing.
     if (procs.length === 0) continue;
     if (ended(procs)) break;
-    job.current = jobFootprint(procs, job.pgid);
+    const cpu = readCpu();
+    const mine = jobMembers(procs, job.pgid);
+    job.current = footprintOf(procs, mine);
     job.peak = Math.max(job.peak, job.current);
+    // A paused job keeps no core busy: its reading then says nothing about what it needs.
+    job.cores_now = job.state === "running" ? coresOf(cpu, mine) : 0;
+    job.cores_peak = Math.max(job.cores_peak, job.cores_now);
     withLock(() => {
       const b = budget(
         procs,
         readJobs(procs).map((j) => (j.pid === job.pid ? job : j)),
+        cpu,
       );
       if (job.state === "running" && toPause(b) === job.pid) {
         signalGroup(job, "SIGSTOP");
@@ -652,6 +849,7 @@ export async function runCommand(argv: string[]): Promise<number> {
     });
   });
   job.pgid = child.pid ?? 0;
+  lowerPriority(job.pgid);
   writeJob(job);
   for (const s of ["SIGINT", "SIGTERM", "SIGHUP"] as const)
     process.on(s, () => {
@@ -707,6 +905,8 @@ export async function gateCommand(argv: string[]): Promise<number> {
   for (const s of ["SIGINT", "SIGTERM", "SIGHUP"] as const) process.on(s, () => process.exit(s === "SIGINT" ? 130 : 143));
   if (job.pgid <= 1) return 0; // nothing to watch: never stand in the way
   await waitForRoom(job, say);
+  // The command after the gate runs in this shell's group, and inherits its priority.
+  lowerPriority(job.pgid, readProcesses());
   // The watcher takes the job over in its own file; until then this one's counts.
   const watcher = spawnChild(process.execPath, [...process.execArgv, ...process.argv.slice(1, 2), "gate-watch", JSON.stringify(job)], {
     detached: true,
@@ -719,7 +919,8 @@ export async function gateCommand(argv: string[]): Promise<number> {
 
 /** The watcher behind a gate: the job of a shell's process group, until no process is left in it. */
 export async function gateWatch(argv: string[]): Promise<number> {
-  const handed = JSON.parse(argv[0] ?? "{}") as Job;
+  // A gate of an older checkout may hand a job without the processor's fields.
+  const handed = { cores: DEFAULT_CORES, cores_peak: 0, cores_now: 0, ...JSON.parse(argv[0] ?? "{}") } as Job;
   // The watcher's own pid and start: the gate's start would make it look like a pid used again after a wait.
   const job: Job = { ...handed, pid: process.pid, pid_start: ownStart() };
   writeJob(job);

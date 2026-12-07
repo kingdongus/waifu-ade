@@ -63,12 +63,19 @@ pub struct AppSettings {
     pub memory_percent: u32,
     /// The allocation as an absolute size in GB instead; 0: the share applies.
     pub memory_gb: u32,
+    /// The processor allocation for the same, as a share of the Mac's cores in percent: a heavy command
+    /// waits until the cores it is expected to keep busy fit. `src/memory.ts` reads it, with the same bounds.
+    pub cpu_percent: u32,
+    /// The processor allocation as a number of cores instead; 0: the share applies.
+    pub cpu_cores: u32,
     /// Coming back to the app after a long while shows what each waifu did meanwhile.
     pub away_digest: bool,
 }
 
 /// The bounds of [`AppSettings::memory_percent`].
 pub const MEMORY_PERCENT: std::ops::RangeInclusive<u32> = 10..=95;
+/// The bounds of [`AppSettings::cpu_percent`].
+pub const CPU_PERCENT: std::ops::RangeInclusive<u32> = 10..=100;
 
 /// The remote's default branch, fetched when the worktree is made (the local one without a remote).
 pub const BASE_DEFAULT: &str = "default";
@@ -124,6 +131,8 @@ impl Default for AppSettings {
             worktree_bases: BTreeMap::new(),
             memory_percent: 60,
             memory_gb: 0,
+            cpu_percent: 60,
+            cpu_cores: 0,
             away_digest: true,
         }
     }
@@ -216,6 +225,7 @@ pub fn read_settings(app_home: &Path) -> Result<AppSettings, String> {
             }
             s.worktree_bases.retain(|_, base| valid_base(base));
             s.memory_percent = s.memory_percent.clamp(*MEMORY_PERCENT.start(), *MEMORY_PERCENT.end());
+            s.cpu_percent = s.cpu_percent.clamp(*CPU_PERCENT.start(), *CPU_PERCENT.end());
             Ok(s)
         }
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(AppSettings::default()),
@@ -264,6 +274,21 @@ mod tests {
     }
 
     #[test]
+    fn the_processor_allocation_round_trips_and_stays_in_bounds() {
+        let home = std::env::temp_dir().join(format!("settings-cpu-{}", std::process::id()));
+        assert_eq!((AppSettings::default().cpu_percent, AppSettings::default().cpu_cores), (60, 0));
+        let s = AppSettings { cpu_percent: 75, cpu_cores: 8, ..AppSettings::default() };
+        write_settings(&home, &s).unwrap();
+        let back = read_settings(&home).unwrap();
+        assert_eq!((back.cpu_percent, back.cpu_cores), (75, 8));
+        fs::write(settings_path(&home), r#"{"cpu_percent":3}"#).unwrap();
+        assert_eq!(read_settings(&home).unwrap().cpu_percent, 10);
+        fs::write(settings_path(&home), r#"{"cpu_percent":400}"#).unwrap();
+        assert_eq!(read_settings(&home).unwrap().cpu_percent, 100);
+        let _ = fs::remove_dir_all(home);
+    }
+
+    #[test]
     fn round_trips_and_defaults() {
         let home = std::env::temp_dir().join(format!("settings-{}", std::process::id()));
         let _ = fs::remove_dir_all(&home);
@@ -301,6 +326,8 @@ mod tests {
             worktree_bases: BTreeMap::from([("/p".to_string(), "origin/release".to_string())]),
             memory_percent: 50,
             memory_gb: 0,
+            cpu_percent: 80,
+            cpu_cores: 0,
             away_digest: false,
         };
         write_settings(&home, &s).unwrap();

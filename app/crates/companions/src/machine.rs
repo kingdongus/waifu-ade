@@ -281,10 +281,11 @@ impl MachineView {
 
     /// The settings changed: the allocation shown follows at once.
     pub fn set_settings(&mut self, settings: &companion_state::settings::AppSettings, cx: &mut Context<Self>) {
-        if (settings.memory_percent, settings.memory_gb) != (self.settings.memory_percent, self.settings.memory_gb) {
+        let rules = |s: &companion_state::settings::AppSettings| (s.memory_percent, s.memory_gb, s.cpu_percent, s.cpu_cores);
+        if rules(settings) != rules(&self.settings) {
             self.settings = settings.clone();
             if let Some(u) = self.usage.as_mut() {
-                u.allocation = companion_state::allocation::allocation_bytes(settings, u.installed);
+                u.follow(settings);
             }
             cx.notify();
         }
@@ -331,6 +332,8 @@ impl MachineView {
                 .filter(|o| o.status.success())
                 .map(|o| companion_state::allocation::parse_helper(&String::from_utf8_lossy(&o.stdout)))
                 .filter(|procs| !procs.is_empty());
+            // Each process's processor use since the sample before, for the processor allocation.
+            let cpu = before.as_ref().map(|b| machine::cpu_by_pid(Some(b), &sample));
             let usage = footprints.as_ref().map(|procs| {
                 let by_pid: HashMap<u32, u64> = procs.iter().map(|p| (p.pid, p.footprint)).collect();
                 for p in &mut sample.procs {
@@ -339,7 +342,11 @@ impl MachineView {
                         p.rss_kb = bytes / 1024;
                     }
                 }
-                companion_state::allocation::Usage::measure(&settings, companion_state::allocation::installed_bytes(), procs, state.path())
+                let installed = companion_state::allocation::Installed {
+                    bytes: companion_state::allocation::installed_bytes(),
+                    cores: companion_state::allocation::installed_cores(),
+                };
+                companion_state::allocation::Usage::measure(&settings, installed, procs, cpu.as_ref(), state.path())
             });
             let seats: Vec<Seat> =
                 sessions.iter().map(|(_, s)| Seat { key: s.key.clone(), foreground: s.foreground, root_before: s.root_before }).collect();
@@ -421,9 +428,9 @@ impl MachineView {
             self.ram_kb = ram;
         }
         self.usage = s.usage.clone();
-        // A setting changed while the sample was taken: the allocation is the one set now.
+        // A setting changed while the sample was taken: the allocations are the ones set now.
         if let Some(u) = self.usage.as_mut() {
-            u.allocation = companion_state::allocation::allocation_bytes(&self.settings, u.installed);
+            u.follow(&self.settings);
         }
         let at = s.sample.at_ms;
         self.series.retain(|key, _| s.snapshot.sessions.contains_key(key) || s.spends.contains_key(key));
@@ -555,7 +562,7 @@ impl MachineView {
             .children(note.split('\n').map(|line| dim(line.to_string())).collect::<Vec<_>>())
     }
 
-    /// The heavy commands the memory gate runs, has paused, or holds back: whose, what it holds or needs.
+    /// The heavy commands the gate runs, has paused, or holds back: whose, what it holds or needs.
     fn jobs(&self) -> Option<gpui::Div> {
         let u = self.usage.as_ref().filter(|u| !u.jobs.is_empty())?;
         let who = |terminal: &str| {
@@ -566,11 +573,20 @@ impl MachineView {
                 .unwrap_or_else(|| if terminal.is_empty() { "A shell".into() } else { terminal.to_string() })
         };
         let gb = |b: u64| machine::memory(b / 1024);
-        Some(div().flex().flex_col().gap(px(2.)).children(u.jobs.iter().map(|(j, holds)| {
+        // Jobs written before the gate kept cores say none.
+        let expects = |c: f64| {
+            let n = c.round().max(1.0);
+            if c > 0.0 { format!(" and {n:.0} core{}", if n == 1.0 { "" } else { "s" }) } else { String::new() }
+        };
+        let busy = |c: f64| if u.cores_in_use.is_some() { format!(", {} busy", cores(c)) } else { String::new() };
+        Some(div().flex().flex_col().gap(px(2.)).children(u.jobs.iter().map(|now| {
+            let j = &now.job;
             let (mark, what) = match j.state.as_str() {
-                "running" => ("▶", format!("holds {}, expects up to {}", gb(*holds), gb(j.reserve))),
-                "paused" => ("⏸", format!("paused to make room, holds {}", gb(*holds))),
-                _ => ("…", format!("waits for room, needs about {}", gb(j.reserve))),
+                "running" => {
+                    ("▶", format!("holds {}{}, expects up to {}{}", gb(now.holds), busy(now.cores), gb(j.reserve), expects(j.cores)))
+                }
+                "paused" => ("⏸", format!("paused to make room, holds {}", gb(now.holds))),
+                _ => ("…", format!("waits for room, needs about {}{}", gb(j.reserve), expects(j.cores))),
             };
             let command: String = j.command.chars().take(90).collect();
             div()
@@ -630,8 +646,8 @@ impl MachineView {
                 } else {
                     format!("{}% of {}", self.settings.memory_percent, machine::memory(u.installed / 1024))
                 };
-                let running = u.jobs.iter().filter(|(j, _)| j.state == "running").count();
-                let paused = u.jobs.iter().filter(|(j, _)| j.state == "paused").count();
+                let running = u.jobs.iter().filter(|j| j.job.state == "running").count();
+                let paused = u.jobs.iter().filter(|j| j.job.state == "paused").count();
                 let counts = [(running, "running"), (paused, "paused"), (u.waiting(), "waiting")]
                     .iter()
                     .filter(|(n, _)| *n > 0)
@@ -652,6 +668,31 @@ impl MachineView {
                     ),
                     // Narrower than a sparkline: its value ("24.1 GB") is wider than a processor share.
                     Some(bar(u.in_use as f64, u.allocation as f64, if over { OVER } else { MEMORY }, 80.).into_any_element()),
+                )
+            }))
+            .children(self.usage.as_ref().map(|u| {
+                let allocation = f64::from(u.cores_allocation);
+                let over = u.cores_in_use.is_some_and(|c| c > allocation);
+                let rule = if self.settings.cpu_cores > 0 {
+                    "a fixed number".to_string()
+                } else {
+                    format!("{}% of {}", self.settings.cpu_percent, u.cores_installed)
+                };
+                let running = u.jobs.iter().filter(|j| j.job.state == "running").count();
+                Self::tile(
+                    "Processor allocation",
+                    u.cores_in_use.map_or_else(|| "Measuring…".into(), cores),
+                    format!(
+                        "of {} cores · {rule}{}\n{}",
+                        u.cores_allocation,
+                        if over { " · over it: new heavy commands queue behind the running ones" } else { "" },
+                        if running == 0 {
+                            "Heavy commands run at a lower priority".to_string()
+                        } else {
+                            format!("{running} heavy command{} at a lower priority", if running == 1 { "" } else { "s" })
+                        }
+                    ),
+                    Some(bar(u.cores_in_use.unwrap_or(0.0), allocation, if over { OVER } else { PROCESSOR }, 80.).into_any_element()),
                 )
             }))
             .child(Self::tile(

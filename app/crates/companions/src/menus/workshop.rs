@@ -27,6 +27,8 @@ fn slider_action(key: &str, value: u32) -> Action {
         "Weather intensity" => Action::WeatherIntensity(value),
         "Memory allocation" => Action::MemoryPercent(value),
         "Fixed memory size" => Action::MemoryGb(value),
+        "Processor allocation" => Action::CpuPercent(value),
+        "Fixed number of cores" => Action::CpuCores(value),
         _ => Action::LightingValue("brightness", value),
     }
 }
@@ -710,9 +712,13 @@ impl MenuView {
         body
     }
 
-    /// The memory allocation: the share of the Mac's memory everything the waifus run may use, or a fixed size.
+    /// The memory and processor allocations: the shares of the Mac's memory and cores everything the waifus run
+    /// may use, or fixed sizes.
     pub(super) fn workshop_allocation(&mut self, mut body: Div, s: &AppSettings, window: &mut Window, cx: &mut Context<Self>) -> Div {
-        if !self.shows("allocation", "memory allocation ram limit share size fixed gb heavy type-check tests builds waifus wait pause") {
+        if !self.shows(
+            "allocation",
+            "memory processor cpu cores allocation ram limit share size fixed gb heavy type-check tests builds waifus wait pause priority",
+        ) {
             return body;
         }
         let installed = companion_state::allocation::installed_bytes();
@@ -751,7 +757,49 @@ impl MenuView {
             card = card.child(self.stepped_slider("Fixed memory size", s.memory_gb, 1., most as f32, 1., window, cx));
         }
         body = body.child(card);
-        body
+        body.child(self.processor_allocation(s, window, cx))
+    }
+
+    /// The processor allocation: the share of the Mac's cores, or a number of them.
+    fn processor_allocation(&mut self, s: &AppSettings, window: &mut Window, cx: &mut Context<Self>) -> Div {
+        let installed = companion_state::allocation::installed_cores();
+        let cores = companion_state::allocation::allocation_cores(s, installed);
+        let fixed = s.cpu_cores > 0;
+        let headline = if fixed {
+            format!("Processor allocation · {cores} of {installed} cores")
+        } else {
+            format!("Processor allocation · {}% · {cores} of {installed} cores", s.cpu_percent)
+        };
+        let mut card =
+            self.card().flex().flex_col().gap(px(crate::tokens::space::S)).child(div().text_color(color("gold")).child(headline)).child(
+                self.label(
+                    "A type-check, a test run or a build waits until the cores it is expected to keep busy fit in this allocation, next to what the waifus already run; how many a command keeps busy is learned from its last runs. Once it runs it has a lower priority than your own apps, so the Mac stays responsive. Nothing is paused or ended for the processor. The Machine shows what is in use.",
+                ),
+            );
+        if !fixed {
+            let (min, max) = (*companion_state::settings::CPU_PERCENT.start(), *companion_state::settings::CPU_PERCENT.end());
+            card = card.child(self.slider("Processor allocation", s.cpu_percent, min as f32, max as f32, window, cx));
+        }
+        card = card.child(self.keyed_switch(
+            "cpu-fixed",
+            Switch::new("cpu-fixed-switch").label("Use a fixed number of cores instead").checked(fixed),
+            fixed,
+            // A fixed number starts where the share stood, so turning it on changes nothing until it is moved.
+            move |on| Action::CpuCores(if on { cores } else { 0 }),
+            cx,
+        ));
+        if fixed {
+            card = card.child(self.stepped_slider(
+                "Fixed number of cores",
+                s.cpu_cores,
+                1.,
+                installed.max(s.cpu_cores) as f32,
+                1.,
+                window,
+                cx,
+            ));
+        }
+        card
     }
 
     /// Particle density, island growth and the weather sliders.

@@ -78,8 +78,8 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
                                    (idle working blocked done error; optional talk blink)
   waifu art status                 where each character's portraits come from
   waifu pack help                  your own waifus in packs outside the repository: list, new, build
-  waifu run -- <command...>        run a heavy command (type-check, tests, build) once the memory allocation has room for it
-  waifu allocation [--json]        the memory allocation, what is in use, and the commands running or waiting
+  waifu run -- <command...>        run a heavy command (type-check, tests, build) once the memory and processor allocations have room for it
+  waifu allocation [--json]        the memory and processor allocations, what is in use, and the commands running or waiting
   waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
   waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup
@@ -204,7 +204,7 @@ export function main(argv: string[]): number {
   }
   if (cmd === "tap") return tapMain(rest);
   if (cmd === "run") {
-    // Waits for room in the memory allocation, then runs: the exit code comes when the command ends.
+    // Waits for room in the memory and processor allocations, then runs: the exit code comes when the command ends.
     runCommand(rest).then(
       (code) => (process.exitCode = code),
       (e) => {

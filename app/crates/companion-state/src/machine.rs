@@ -202,21 +202,34 @@ impl Snapshot {
     }
 }
 
+/// Each process's processor use in cores: what its time grew by since `before`, over the time between the two.
+/// A process not in `before`, or with less time than it had there (its id used again), has none.
+pub fn cpu_by_pid(before: Option<&Sample>, now: &Sample) -> HashMap<u32, f64> {
+    let Some(before) = before else { return HashMap::new() };
+    let span = now.at_ms.saturating_sub(before.at_ms);
+    if span == 0 {
+        return HashMap::new();
+    }
+    let earlier: HashMap<u32, u64> = before.procs.iter().map(|p| (p.pid, p.cpu_ms)).collect();
+    now.procs
+        .iter()
+        .filter_map(|p| {
+            let was = earlier.get(&p.pid)?;
+            (p.cpu_ms >= *was).then(|| (p.pid, (p.cpu_ms - was) as f64 / span as f64))
+        })
+        .collect()
+}
+
 /// Splits `now` among the sessions (`roots`: key and root process), this app (`own`) and the rest. A
 /// process's processor use is what its time grew by since `before`, so the first sample shows none, and one
 /// that started and ended between two samples is not seen at all.
 pub fn snapshot(before: Option<&Sample>, now: &Sample, roots: &[(String, u32)], own: u32) -> Snapshot {
     let by_pid: HashMap<u32, &Proc> = now.procs.iter().map(|p| (p.pid, p)).collect();
-    let earlier: HashMap<u32, u64> = before.map(|s| s.procs.iter().map(|p| (p.pid, p.cpu_ms)).collect()).unwrap_or_default();
-    let span = before.map_or(0, |s| now.at_ms.saturating_sub(s.at_ms));
+    let cpu_now = cpu_by_pid(before, now);
     let root_key: HashMap<u32, &str> = roots.iter().map(|(key, pid)| (*pid, key.as_str())).collect();
     let mut out = Snapshot::default();
     for p in &now.procs {
-        let cpu = match earlier.get(&p.pid) {
-            // A process id used again by a new process has less time than the old one had.
-            Some(was) if span > 0 && p.cpu_ms >= *was => (p.cpu_ms - was) as f64 / span as f64,
-            _ => 0.0,
-        };
+        let cpu = cpu_now.get(&p.pid).copied().unwrap_or(0.0);
         // The nearest ancestor that is a session's root, this app, or the host owns the process.
         let mut owner = None;
         let mut at = p;

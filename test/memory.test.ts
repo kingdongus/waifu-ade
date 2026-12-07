@@ -22,6 +22,65 @@ test("the allocation is a share of the memory, or an absolute size, within bound
   assert.equal(m.allocationBytes({ memory_gb: 99 }, installed), installed, "never more than there is");
 });
 
+test("the processor allocation is a share of the cores, or a number of them, within bounds", () => {
+  assert.equal(m.allocationCores({}, 18), 11, "60% of 18, rounded");
+  assert.equal(m.allocationCores({ cpu_percent: 50 }, 18), 9);
+  assert.equal(m.allocationCores({ cpu_percent: 3 }, 4), 1, "at least 10%, and at least one core");
+  assert.equal(m.allocationCores({ cpu_percent: 400 }, 18), 18, "at most all of them");
+  assert.equal(m.allocationCores({ cpu_cores: 6, cpu_percent: 90 }, 18), 6, "a number wins over the share");
+  assert.equal(m.allocationCores({ cpu_cores: 40 }, 18), 18, "never more than there are");
+  assert.equal(m.allocationCores({ cpu_cores: 0.4 }, 18), 1, "a fraction is still one core, not none");
+  // ps's lines in the C locale; a process seen twice is measured by what its processor time grew by.
+  assert.equal(m.cpuTime("1-02:03:04.50"), ((26 * 60 + 3) * 60 + 4.5) * 1000);
+  assert.equal(m.cpuTime("0:01.25"), 1250);
+  const before = m.parseCpu("  10  0:01.00  50.0\n  11  0:00.00  0.0\n");
+  const now = m.parseCpu("  10  0:06.00  90.0\n  12  0:00.10  250.0\nbad\n");
+  assert.deepEqual(
+    [...m.cpuRates({ at: 0, lines: before }, 2000, now)],
+    [
+      [10, 2.5],
+      [12, 2.5],
+    ],
+    "5 s of processor time in 2 s: 2.5 cores; a new process has ps's own figure",
+  );
+  assert.deepEqual(
+    [...m.cpuRates(undefined, 2000, now)].map(([, c]) => c),
+    [0.9, 2.5],
+    "a first reading has ps's figures",
+  );
+});
+
+test("a job starts when its cores fit too, next to what runs and what the sessions keep busy", () => {
+  const j = (pid: number, state: "waiting" | "running" | "paused", cores: number, cores_now = 0) => ({
+    ...job(pid, state, GB, 0),
+    cores,
+    cores_now,
+  });
+  const b = (coresInUse: number, jobs: any[]) => ({ allocation: 100 * GB, usage: 0, pressure: 1, cores: 11, coresInUse, jobs });
+  // A build expected to keep 6 busy runs; the sessions keep 1 busy.
+  assert.equal(
+    m.mayStart(b(4, [j(1, "running", 6, 3), j(2, "waiting", 4)]), 2),
+    true,
+    "1 + 6 + 4 <= 11: its expectation counts, not its moment",
+  );
+  assert.equal(m.mayStart(b(6, [j(1, "running", 6, 3), j(2, "waiting", 5)]), 2), false, "3 + 6 + 5 > 11: the sessions keep 3 busy");
+  assert.equal(m.mayStart(b(10, [j(1, "running", 4, 9), j(2, "waiting", 2)]), 2), false, "it keeps more busy than expected: that counts");
+  assert.equal(m.mayStart(b(1, [j(1, "paused", 8), j(2, "waiting", 8)]), 2), true, "a paused job keeps no core busy");
+  assert.equal(m.mayStart(b(11, [j(3, "waiting", 16)]), 3), true, "nothing else runs: it starts whatever it needs");
+  // A job paused for memory goes on only when its cores fit next to what runs now.
+  assert.equal(m.toResume(b(8, [j(1, "paused", 6), j(2, "running", 8, 8)])), undefined, "8 + 6 > 11");
+  assert.equal(m.toResume(b(4, [j(1, "paused", 6), j(2, "running", 4, 4)])), 1, "4 + 6 <= 11");
+  assert.equal(m.coresFit({ allocation: GB, usage: 0, pressure: 1, jobs: [] }, { pid: 1, cores: 99 }), true, "no processor allocation");
+  // What a command kept busy is its expectation the next time; one light run does not undo a heavy one.
+  assert.equal(m.expectedCores({}, "k"), m.DEFAULT_CORES);
+  m.recordCores("k", 7.26);
+  assert.equal(m.expectedCores(m.readCoreRecords(), "k"), 7.3);
+  m.recordCores("k", 1);
+  assert.equal(m.expectedCores(m.readCoreRecords(), "k"), 6.6, "90% of the record");
+  m.recordCores("k", 0);
+  assert.equal(m.expectedCores(m.readCoreRecords(), "k"), 6.6, "a run that kept nothing busy says nothing");
+});
+
 test("the helper's lines and ps's lines are read", () => {
   const procs = m.parseHelper("10\t1\t10\t5368709120\t1700000000\t/Users/a/.P-companions/w\tnode\nbad line\n");
   assert.deepEqual(procs, [
@@ -125,6 +184,7 @@ test("waifu run: eight jobs, room for three: at most three at once, all finish, 
     WAIFU_MEMORY_RESERVE: String(290 * MB),
     WAIFU_MEMORY_POLL_MS: "100",
     WAIFU_MEMORY_PRESSURE: "1",
+    WAIFU_CPU_CORES: "64", // the memory alone decides here
   };
   const runs = Array.from(
     { length: 8 },
@@ -168,6 +228,63 @@ test("waifu run: eight jobs, room for three: at most three at once, all finish, 
   assert.equal(events.filter((e) => e[0] === "start").length, 8);
   assert.ok(most <= 3, `at most three at once, saw ${most}`);
   assert.ok(most >= 2, `room for three is used, saw ${most}`);
+});
+
+test("waifu run: six jobs of two cores each, four cores: at most two at once, at a lower priority", async () => {
+  const log = join(home, "cores.log");
+  writeFileSync(log, "");
+  // Each job notes when it began and ended, and the priority it runs at.
+  const job = `const fs=require('fs'),os=require('os');fs.appendFileSync(${JSON.stringify(log)},'start '+process.argv[1]+' '+Date.now()+' '+os.getPriority()+'\\n');setTimeout(()=>fs.appendFileSync(${JSON.stringify(log)},'end '+process.argv[1]+' '+Date.now()+'\\n'),700)`;
+  const env = {
+    ...process.env,
+    WAIFU_MEMORY_SCOPE: "jobs",
+    WAIFU_MEMORY_READER: "ps",
+    WAIFU_MEMORY_BYTES: String(64 * GB),
+    WAIFU_MEMORY_POLL_MS: "100",
+    WAIFU_MEMORY_PRESSURE: "1",
+    WAIFU_CPU_CORES: "4",
+    WAIFU_CPU_RESERVE: "2",
+  };
+  const runs = Array.from(
+    { length: 6 },
+    (_, i) =>
+      new Promise<number>((done) => {
+        setTimeout(() => {
+          const c = spawn(
+            process.execPath,
+            [
+              "--disable-warning=ExperimentalWarning",
+              join(import.meta.dirname, "../src/cli.ts"),
+              "run",
+              "--",
+              process.execPath,
+              "-e",
+              job,
+              String(i),
+            ],
+            { env, stdio: "ignore" },
+          );
+          c.on("exit", (code) => done(code ?? 1));
+        }, i * 40);
+      }),
+  );
+  assert.deepEqual(await Promise.all(runs), Array(6).fill(0), "every job finished");
+  const events = readFileSync(log, "utf8")
+    .trim()
+    .split("\n")
+    .map((l) => l.split(" "));
+  let now = 0;
+  let most = 0;
+  for (const [what] of events.sort((a, b) => Number(a[2]) - Number(b[2]) || (a[0] === "end" ? -1 : 1))) {
+    now += what === "start" ? 1 : -1;
+    most = Math.max(most, now);
+  }
+  assert.equal(most, 2, "two jobs of two cores fill four");
+  assert.deepEqual(
+    events.filter((e) => e[0] === "start").map((e) => e[3]),
+    Array(6).fill(String(m.HEAVY_NICE)),
+    "each ran at the heavy commands' priority",
+  );
 });
 
 test("what is heavy, and the gate put in front of it", () => {
@@ -250,6 +367,7 @@ test("waifu gate: six shells, room for three: at most three commands at once, al
     WAIFU_MEMORY_RESERVE: String(290 * MB),
     WAIFU_MEMORY_POLL_MS: "100",
     WAIFU_MEMORY_PRESSURE: "1",
+    WAIFU_CPU_CORES: "64", // the memory alone decides here
   };
   const codes = await Promise.all(
     Array.from(

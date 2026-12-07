@@ -19,8 +19,8 @@ waifu ls                                 # who is where
 waifu dismiss t7 SPAWN                   # stop one session; keep its worktree, archive its chat
 waifu release t7                         # free a character without stopping its agent
 waifu broadcast "text"                   # one message to every top-level waifu (--all: everyone)
-waifu run -- pnpm run type-check         # a heavy command, once the memory allocation has room for it
-waifu allocation                         # the memory allocation, what is in use, what runs and waits
+waifu run -- pnpm run type-check         # a heavy command, once the memory and processor allocations have room for it
+waifu allocation                         # the allocations, what is in use, what runs and waits
 waifu roster                             # the characters
 waifu doctor                             # check the setup
 waifu help                               # everything else
@@ -69,10 +69,10 @@ Waifu ADE  <── the state directory            the chat logs and questions
   `~/.config/waifu` (`WAIFU_HOME` overrides it). Agents contact their providers according to
   their own settings. Review logs and screenshots before sharing them.
 
-## The memory allocation
+## The memory and processor allocations
 
 Everything started through Waifu ADE, the sessions and every program they run, shares one memory
-allocation: 60% of the Mac's memory unless set otherwise in Workshop → **Memory allocation** (saved as
+allocation: 60% of the Mac's memory unless set otherwise in Workshop → **Memory & processor** (saved as
 `memory_percent`, or `memory_gb` for a fixed size, in `~/.config/waifu/app-settings.json`). The Machine
 shows what is in use against it and every heavy command that runs, is paused or waits. macOS has no limit for a
 tree of processes, so it is kept by measuring and by deciding what may start. There is no daemon:
@@ -99,6 +99,25 @@ the commands that wait and run keep to it themselves, and agree through files in
   without it, resident sizes stand in and read low.
 - **Agents know.** Every session's instructions name the allocation and the rule, and
   `waifu allocation` (`--json`) shows it, so an orchestrator can size its fan-out first.
+
+### The processor allocation
+
+The same commands keep to a share of the Mac's cores: 60% unless set otherwise in Workshop →
+**Memory & processor** (saved as `cpu_percent`, or `cpu_cores` for a fixed number). macOS cannot
+hold a tree of processes to a number of cores, so this too is kept by deciding what may start:
+
+- **Heavy commands wait for cores.** A gated command starts only when the cores it is expected to keep
+  busy fit next to what the running gated commands are expected to keep busy (or keep busy now, if
+  more) and what the waifus' other processes keep busy. The expected number is what that command kept
+  busy at most in its recent runs in the same repository (a lighter run lowers it by a tenth at most),
+  else 4. A paused command that would go beyond the processor allocation stays paused. Its memory must fit as well. With nothing else
+  running, a command starts whatever it needs.
+- **They run at a lower priority.** A gated command runs at nice 10, so your own apps come first when
+  the cores are contended (behind `waifu gate`, when a shell — sh, bash, zsh, dash, fish — leads its
+  process group, so that an agent itself is never slowed). Nothing is paused or ended for the processor.
+- **What counts.** Processor use, of the same processes the memory allocation counts: how much
+  processor time each used between two readings, the way the Machine shows it against the
+  allocation.
 
 Running sessions get the hooks and instructions when they start again (a rest, a new spawn).
 

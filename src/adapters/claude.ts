@@ -64,7 +64,7 @@ export function hookSettings(ctx: LaunchContext): object {
       SubagentStart: hook(tap("child-start")),
       SubagentStop: hook(tap("child-stop")),
       PermissionRequest: hook(tap("ask"), ASK_TIMEOUT_S + 30),
-      // A heavy command waits for room in the memory allocation (`waifu gate; <command>`).
+      // A heavy command waits for room in the memory and processor allocations (`waifu gate; <command>`).
       PreToolUse: [
         {
           matcher: "Bash",

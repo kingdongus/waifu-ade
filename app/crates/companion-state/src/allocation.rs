@@ -1,9 +1,9 @@
-//! The memory allocation, as the app reads it: the size the user set, what is in use against it, and the
-//! heavy commands the CLI's gate runs, pauses or holds back. The rules are `src/memory.ts`'s: the share or
-//! size from the settings, footprints from the native helper, and what counts as started through the app.
-//! Everything here reads; the CLI writes the job files.
+//! The memory and processor allocations, as the app reads them: the sizes the user set, what is in use
+//! against them, and the heavy commands the CLI's gate runs, pauses or holds back. The rules are
+//! `src/memory.ts`'s: the shares or sizes from the settings, footprints from the native helper, and what
+//! counts as started through the app. Everything here reads; the CLI writes the job files.
 
-use crate::settings::{AppSettings, MEMORY_PERCENT};
+use crate::settings::{AppSettings, CPU_PERCENT, MEMORY_PERCENT};
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
@@ -19,6 +19,21 @@ pub fn allocation_bytes(settings: &AppSettings, installed: u64) -> u64 {
     let percent = settings.memory_percent.clamp(*MEMORY_PERCENT.start(), *MEMORY_PERCENT.end());
     // As the CLI: the share of the installed memory, rounded down.
     (u128::from(installed) * u128::from(percent) / 100) as u64
+}
+
+/// The processor allocation in cores: a number of cores if one is set (at most the installed ones), else the
+/// share, rounded, and at least one (`allocationCores` in `src/memory.ts`).
+pub fn allocation_cores(settings: &AppSettings, installed: u32) -> u32 {
+    if settings.cpu_cores > 0 {
+        return settings.cpu_cores.min(installed.max(1));
+    }
+    let percent = settings.cpu_percent.clamp(*CPU_PERCENT.start(), *CPU_PERCENT.end());
+    ((f64::from(installed) * f64::from(percent) / 100.0).round() as u32).max(1)
+}
+
+/// The cores this Mac has (`hw.ncpu`, as the CLI's `os.availableParallelism()`); at least one.
+pub fn installed_cores() -> u32 {
+    std::thread::available_parallelism().map_or(1, |n| n.get() as u32)
 }
 
 /// The memory this Mac has, in bytes (`hw.memsize`); 0 when it cannot be read. A good reading is kept, a
@@ -91,8 +106,8 @@ pub fn tracked(procs: &[Proc], job_groups: &[u32]) -> HashSet<u32> {
     out
 }
 
-/// What a job's process group holds, and any descendant that left it (`jobFootprint`).
-pub fn group_footprint(procs: &[Proc], pgid: u32) -> u64 {
+/// A job's processes: its process group, and any descendant that left it.
+pub fn group_members(procs: &[Proc], pgid: u32) -> HashSet<u32> {
     let mut mine: HashSet<u32> = procs.iter().filter(|p| pgid > 1 && p.pgid == pgid).map(|p| p.pid).collect();
     loop {
         let more: Vec<u32> = procs.iter().filter(|p| !mine.contains(&p.pid) && mine.contains(&p.ppid)).map(|p| p.pid).collect();
@@ -101,11 +116,17 @@ pub fn group_footprint(procs: &[Proc], pgid: u32) -> u64 {
         }
         mine.extend(more);
     }
+    mine
+}
+
+/// What a job's process group holds, and any descendant that left it (`jobFootprint`).
+pub fn group_footprint(procs: &[Proc], pgid: u32) -> u64 {
+    let mine = group_members(procs, pgid);
     procs.iter().filter(|p| mine.contains(&p.pid)).map(|p| p.footprint).sum()
 }
 
 /// A heavy command the gate runs, has paused, or holds back (a file in `<state>/memory/jobs/`).
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Job {
     pub pid: u32,
     #[serde(default)]
@@ -119,6 +140,9 @@ pub struct Job {
     pub reserve: u64,
     #[serde(default)]
     pub peak: u64,
+    /// The cores it is expected to keep busy.
+    #[serde(default)]
+    pub cores: f64,
     /// `waiting`, `running` or `paused`.
     #[serde(default)]
     pub state: String,
@@ -149,34 +173,77 @@ pub fn read_jobs(state: &Path, procs: &[Proc]) -> Vec<Job> {
     jobs
 }
 
-/// The allocation at a moment.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+/// A job as measured: what it holds now and the cores it keeps busy.
+#[derive(Debug, Clone, PartialEq)]
+pub struct JobNow {
+    pub job: Job,
+    pub holds: u64,
+    pub cores: f64,
+}
+
+/// The allocations at a moment.
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct Usage {
     pub allocation: u64,
     pub installed: u64,
     /// All tracked memory now.
     pub in_use: u64,
-    /// Running and paused jobs, then the waiting ones, each with what it holds now.
-    pub jobs: Vec<(Job, u64)>,
+    /// The processor allocation and the Mac's cores.
+    pub cores_allocation: u32,
+    pub cores_installed: u32,
+    /// The cores all tracked processes keep busy now; `None` until two samples of the process table say.
+    pub cores_in_use: Option<f64>,
+    /// Running and paused jobs, then the waiting ones.
+    pub jobs: Vec<JobNow>,
+}
+
+/// The installed memory and cores.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Installed {
+    pub bytes: u64,
+    pub cores: u32,
 }
 
 impl Usage {
-    pub fn measure(settings: &AppSettings, installed: u64, procs: &[Proc], state: &Path) -> Usage {
+    /// `cpu`: each process's processor use in cores, from two samples of the process table; `None` before
+    /// there are two.
+    pub fn measure(settings: &AppSettings, installed: Installed, procs: &[Proc], cpu: Option<&HashMap<u32, f64>>, state: &Path) -> Usage {
         let jobs = read_jobs(state, procs);
         let groups: Vec<u32> = jobs.iter().map(|j| j.pgid).collect();
         let ids = tracked(procs, &groups);
         let in_use = procs.iter().filter(|p| ids.contains(&p.pid)).map(|p| p.footprint).sum();
-        let mut jobs: Vec<(Job, u64)> = jobs
+        let cores_of = |pids: &HashSet<u32>| cpu.map_or(0.0, |c| pids.iter().filter_map(|p| c.get(p)).sum());
+        let mut jobs: Vec<JobNow> = jobs
             .into_iter()
-            .map(|j| (if j.state == "waiting" { 0 } else { group_footprint(procs, j.pgid) }, j))
-            .map(|(n, j)| (j, n))
+            .map(|job| {
+                if job.state == "waiting" {
+                    return JobNow { job, holds: 0, cores: 0.0 };
+                }
+                let mine = group_members(procs, job.pgid);
+                let holds = procs.iter().filter(|p| mine.contains(&p.pid)).map(|p| p.footprint).sum();
+                JobNow { cores: cores_of(&mine), job, holds }
+            })
             .collect();
-        jobs.sort_by_key(|(j, _)| (j.state == "waiting", j.queued_at));
-        Usage { allocation: allocation_bytes(settings, installed), installed, in_use, jobs }
+        jobs.sort_by_key(|j| (j.job.state == "waiting", j.job.queued_at));
+        Usage {
+            allocation: allocation_bytes(settings, installed.bytes),
+            installed: installed.bytes,
+            in_use,
+            cores_allocation: allocation_cores(settings, installed.cores),
+            cores_installed: installed.cores,
+            cores_in_use: cpu.map(|_| cores_of(&ids)),
+            jobs,
+        }
+    }
+
+    /// The settings changed: both allocations follow.
+    pub fn follow(&mut self, settings: &AppSettings) {
+        self.allocation = allocation_bytes(settings, self.installed);
+        self.cores_allocation = allocation_cores(settings, self.cores_installed);
     }
 
     pub fn waiting(&self) -> usize {
-        self.jobs.iter().filter(|(j, _)| j.state == "waiting").count()
+        self.jobs.iter().filter(|j| j.job.state == "waiting").count()
     }
 }
 
@@ -197,6 +264,16 @@ mod tests {
         assert_eq!(allocation_bytes(&s(3, 0), installed), installed * 10 / 100, "at least 10%");
         assert_eq!(allocation_bytes(&s(60, 24), installed), 24 * GB, "a size wins over the share");
         assert_eq!(allocation_bytes(&s(60, 99), installed), installed, "never more than there is");
+    }
+
+    #[test]
+    fn the_processor_allocation_is_read_as_the_cli_reads_it() {
+        let s = |percent, cores| AppSettings { cpu_percent: percent, cpu_cores: cores, ..AppSettings::default() };
+        assert_eq!(allocation_cores(&AppSettings::default(), 18), 11, "60% of 18, rounded");
+        assert_eq!(allocation_cores(&s(50, 0), 18), 9);
+        assert_eq!(allocation_cores(&s(3, 0), 4), 1, "at least 10%, and at least one core");
+        assert_eq!(allocation_cores(&s(60, 6), 18), 6, "a number of cores wins over the share");
+        assert_eq!(allocation_cores(&s(60, 40), 18), 18, "never more than there are");
     }
 
     #[test]
@@ -253,10 +330,15 @@ mod tests {
         let procs = [p(10, 1, 10, "/", "sh"), p(11, 1, 11, "/", "node"), p(13, 1, 13, "/", "node")];
         let jobs = read_jobs(&dir, &procs);
         assert_eq!(jobs.iter().map(|j| j.pid).collect::<Vec<_>>(), [11, 10], "in the order they came");
-        let u = Usage::measure(&AppSettings::default(), 10 * GB, &procs, &dir);
-        assert_eq!(u.jobs.iter().map(|(j, _)| j.pid).collect::<Vec<_>>(), [10, 11], "running first, then waiting");
-        assert_eq!((u.jobs[0].1, u.waiting()), (GB, 1));
-        assert_eq!(u.allocation, 10 * GB * 60 / 100);
+        let installed = Installed { bytes: 10 * GB, cores: 10 };
+        let u = Usage::measure(&AppSettings::default(), installed, &procs, None, &dir);
+        assert_eq!(u.jobs.iter().map(|j| j.job.pid).collect::<Vec<_>>(), [10, 11], "running first, then waiting");
+        assert_eq!((u.jobs[0].holds, u.waiting()), (GB, 1));
+        assert_eq!((u.allocation, u.cores_allocation, u.cores_in_use), (10 * GB * 60 / 100, 6, None));
+        let cpu = HashMap::from([(10, 2.5), (11, 0.5), (999, 4.0)]);
+        let u = Usage::measure(&AppSettings::default(), installed, &procs, Some(&cpu), &dir);
+        assert_eq!(u.jobs[0].cores, 2.5, "the running job's group");
+        assert_eq!(u.cores_in_use, Some(3.0), "what is tracked: the jobs' groups, not the rest of the Mac");
         let _ = std::fs::remove_dir_all(dir);
     }
 }
