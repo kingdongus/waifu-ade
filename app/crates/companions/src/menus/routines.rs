@@ -1,5 +1,5 @@
-//! The Workshop's routines: a message a waifu is given on a schedule (`companion_state::routines`). The app
-//! runs them (`crate::routines`); here they are listed, made, changed, paused and removed.
+//! The Routines panel: messages a waifu is given on a schedule (`companion_state::routines`). The app runs
+//! them (`crate::routines`); here they are listed, made, changed, paused and removed.
 use super::{Action, Choice, MenuView};
 use crate::rpg::color;
 use companion_hub::world::basename;
@@ -65,9 +65,6 @@ impl MenuView {
     }
 
     pub(super) fn workshop_routines(&mut self, mut body: Div, window: &mut Window, cx: &mut Context<Self>) -> Div {
-        if !self.shows("routines", "routines schedule daily every morning time clock recurring messages pause") {
-            return body;
-        }
         if self.routine_form.is_none() {
             let form = Form {
                 name: cx.new(|cx| InputState::new(window, cx).placeholder("CI on main")),
@@ -100,7 +97,16 @@ impl MenuView {
         if let Some(e) = broken {
             card = card.child(div().text_color(color("gold")).child(format!("⚑ The routines file cannot be read: {e}")));
         }
+        // The search finds a routine by its name, its waifu or its message.
+        let query = self.query.trim().to_lowercase();
         for (i, r) in all.iter().enumerate() {
+            if !query.is_empty()
+                && ![r.name.as_str(), r.text.as_str(), self.name(&r.character).as_str(), basename(&r.project)]
+                    .iter()
+                    .any(|field| field.to_lowercase().contains(&query))
+            {
+                continue;
+            }
             let paused = r.paused_until.is_some_and(|u| u > now);
             let next = if !r.enabled {
                 "off".to_string()

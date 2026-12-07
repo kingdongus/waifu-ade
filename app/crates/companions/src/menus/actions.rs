@@ -54,6 +54,7 @@ impl crate::Main {
             Page::Dispatch => PanelKind::NeedsYou,
             Page::Library => PanelKind::Library,
             Page::Workshop => PanelKind::Settings,
+            Page::Routines => PanelKind::Routines,
         };
         let valid = |m: &Member, this: &Self, cx: &Context<Self>| {
             this.hub.read(cx).member_by_terminal(&m.terminal).is_some_and(|live| live.spawn == m.spawn)

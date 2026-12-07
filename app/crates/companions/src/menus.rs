@@ -29,15 +29,18 @@ pub enum Page {
     Dispatch,
     Library,
     Workshop,
+    /// Messages the waifus are given on a schedule.
+    Routines,
 }
 impl Page {
-    pub const ALL: [Self; 4] = [Self::Board, Self::Dispatch, Self::Library, Self::Workshop];
+    pub const ALL: [Self; 5] = [Self::Board, Self::Dispatch, Self::Library, Self::Workshop, Self::Routines];
     pub fn theme(self) -> Theme {
         match self {
             Self::Board => Theme::Questboard,
             Self::Dispatch => Theme::Dispatch,
             Self::Library => Theme::Library,
             Self::Workshop => Theme::Workshop,
+            Self::Routines => Theme::Library,
         }
     }
 }
@@ -208,6 +211,7 @@ impl MenuView {
             Page::Dispatch => "Signals, by waifu, project or topic…",
             Page::Library => "Field guide…",
             Page::Workshop => "Settings…",
+            Page::Routines => "Routines, by name, waifu or message…",
         };
         let input = cx.new(|cx| InputState::new(window, cx).placeholder(placeholder));
         cx.subscribe(&input, |v, _, ev: &InputEvent, cx| {
@@ -283,6 +287,7 @@ impl MenuView {
                 Page::Dispatch => "queue",
                 Page::Library => "0",
                 Page::Workshop => "graphics",
+                Page::Routines => "routines",
             }
             .into(),
             project: String::new(),
@@ -505,11 +510,14 @@ impl MenuView {
                 ("accessibility".into(), "Accessibility".into()),
                 ("allocation".into(), "Memory & processor".into()),
                 ("snippets".into(), "Snippets".into()),
-                ("routines".into(), "Routines".into()),
                 ("projects".into(), "Projects & biomes".into()),
                 ("metaprogression".into(), "Metaprogression".into()),
                 ("debug".into(), "Debug islands".into()),
             ],
+            Page::Routines => vec![(
+                "routines".into(),
+                format!("All routines · {}", companion_state::routines::read(&companion_state::waifu_home()).map_or(0, |r| r.len())),
+            )],
         }
     }
     fn rail(&self, cx: &mut Context<Self>) -> AnyElement {
@@ -519,6 +527,7 @@ impl MenuView {
                 Page::Dispatch => "Signals",
                 Page::Library => "Contents",
                 Page::Workshop => "Configuration",
+                Page::Routines => "Routines",
             },
         ));
         for (key, title) in self.choices() {
@@ -727,6 +736,7 @@ impl gpui::Render for MenuView {
             Page::Dispatch => self.dispatch(cx),
             Page::Library => self.library(cx),
             Page::Workshop => self.workshop(window, cx),
+            Page::Routines => self.workshop_routines(div().flex().flex_col(), window, cx).into_any_element(),
         };
         right = right.child(if self.page == Page::Dispatch && self.width >= 1000. {
             div().flex_1().min_h_0().min_w_0().child(content).into_any_element()

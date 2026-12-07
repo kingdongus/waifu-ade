@@ -261,6 +261,7 @@ impl Main {
             PanelKind::KeyItems,
             PanelKind::Memories,
             PanelKind::Machine,
+            PanelKind::Routines,
             PanelKind::Settings,
             PanelKind::Broadcast,
             PanelKind::Leaderboard,
@@ -280,6 +281,7 @@ impl Main {
                 PanelKind::KeyItems => "memory pins inventory",
                 PanelKind::Quests => "journal board quests",
                 PanelKind::Machine => "load cpu processor ram memory tokens cost usage processes analytics",
+                PanelKind::Routines => "schedule daily every morning time clock recurring messages pause",
                 _ => "menu panel",
             };
             rows.push(row(

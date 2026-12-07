@@ -353,11 +353,11 @@ CASES["settings-allocation-keys"] = dict(count=0, seconds=6, args=["--panel","se
 # Right to the next (Tokens), Enter chooses it.
 CASES["machine-keys"] = dict(count=3, seconds=7.5, args=["--panel","machine","--steps","5.6 press up; 6.0 press right; 6.4 press enter"], window="panel:machine",
     stdout_expect=["sort=tokens group=waifus"])
-CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 click toolbar-9; 13.0 click machine-group-quests"], window="panel:machine",
+CASES["machine-background"] = dict(count=3, seconds=17, args=["--steps","12.4 click toolbar-10; 13.0 click machine-group-quests"], window="panel:machine",
     stdout_expect=["machine: rows=3 sampled=true measured=true sort=processor group=quests"])
 # The Dispatch Hall and The Machine can each fill a tab: the title bar's button moves the panel there and its
 # window closes; asked for again from the toolbar, the tab comes to the front and no second window opens.
-CASES["panel-tabs"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 click tab-0; 6.2 click toolbar-9"], window="windows=[]",
+CASES["panel-tabs"] = dict(count=3, seconds=8, args=["--panel","machine","--steps","2.6 click tab-panel-machine; 3.4 click tab-0; 4.0 click toolbar-6; 4.8 click tab-panel-needs-you; 5.6 click tab-0; 6.2 click toolbar-10"], window="windows=[]",
     stdout_expect=['tabs=["hub", "panel:machine", "panel:needs-you"] active=1'])
 # The Hall's tab keeps the window's right side for a chat. Choosing a row shows that waifu's chat there at once:
 # the tab stays in front and no window opens.
@@ -565,9 +565,10 @@ CASES["routine-runs"] = dict(count=1, idle=True, expected=0, accept_send=True, s
 CASES["routine-chat-line"] = dict(count=1, idle=True, expected=0, seconds=5,
     routines=[dict(name="CI on main", text="Check CI on main", **{"in": 120})], args=["--terminal","tH0","--tab","chat"], window="windows=[]")
 CASES["routine-hub-clock"] = dict(CASES["routine-chat-line"], seconds=15, args=["--focus-project","project-0","--zoom","1.6"])
-CASES["routine-workshop"] = dict(count=1, seconds=5, routines=[dict(name="CI on main", text="Check CI on main", **{"in": 120}),
-    dict(name="Standup notes", text="Write what you did yesterday", **{"in": 600})], args=["--panel","settings","--steps","3.1 click menu-section-routines"],
-    menu_expect="section=routines")
+CASES["routine-panel"] = dict(count=1, seconds=5, routines=[dict(name="CI on main", text="Check CI on main", **{"in": 120}),
+    dict(name="Standup notes", text="Write what you did yesterday", **{"in": 600})], args=["--panel","routines"], window="panel:routines")
+# Opened from its place on the bottom bar, after the Dispatch Hall.
+CASES["routine-toolbar"] = dict(CASES["routine-panel"], args=["--steps","3.0 click toolbar-7"])
 CASES["chat-queue-restored"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=5, saved_queue=["Saved before the app quit"], expected_sends=["Saved before the app quit"], window="windows=[]")
 CASES["chat-queue-send-now"] = dict(CASES["chat-queue"], seconds=7, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 5.2 click queue-send-0"], stdout_expect=["queued=0"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")

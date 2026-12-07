@@ -36,6 +36,8 @@ pub enum PanelKind {
     NeedsYou,
     /// Where the processor, the memory and the tokens go.
     Machine,
+    /// Messages the waifus are given on a schedule.
+    Routines,
     Settings,
 }
 
@@ -47,17 +49,19 @@ impl PanelKind {
             Self::NeedsYou => Some(Page::Dispatch),
             Self::Library => Some(Page::Library),
             Self::Settings => Some(Page::Workshop),
+            Self::Routines => Some(Page::Routines),
             _ => None,
         }
     }
 
-    pub const ALL: [PanelKind; 13] = [
+    pub const ALL: [PanelKind; 14] = [
         PanelKind::QuestBoard,
         PanelKind::Quests,
         PanelKind::Leaderboard,
         PanelKind::Party,
         PanelKind::Broadcast,
         PanelKind::NeedsYou,
+        PanelKind::Routines,
         PanelKind::KeyItems,
         PanelKind::Memories,
         PanelKind::Machine,
@@ -89,6 +93,7 @@ impl PanelKind {
             PanelKind::Broadcast => "broadcast",
             PanelKind::NeedsYou => "needs-you",
             PanelKind::Machine => "machine",
+            PanelKind::Routines => "routines",
             PanelKind::Settings => "settings",
         }
     }
@@ -114,6 +119,7 @@ impl PanelKind {
             PanelKind::Broadcast => "Broadcast",
             PanelKind::NeedsYou => "Dispatch Hall",
             PanelKind::Machine => "The Machine",
+            PanelKind::Routines => "Routines",
             PanelKind::Settings => "The Workshop",
         }
     }
@@ -136,6 +142,7 @@ impl PanelKind {
             PanelKind::Broadcast => "07_broadcast_32.png",
             PanelKind::NeedsYou => "01_quest_badge_16.png",
             PanelKind::Machine => "08_machine_32.png",
+            PanelKind::Routines => "09_routines_32.png",
             PanelKind::Settings => "05_settings_32.png",
         }
     }
@@ -143,7 +150,7 @@ impl PanelKind {
     /// The window's first size.
     pub fn size(self) -> (f64, f64) {
         match self {
-            PanelKind::QuestBoard | PanelKind::Library | PanelKind::Settings | PanelKind::NeedsYou => (1120.0, 740.0),
+            PanelKind::QuestBoard | PanelKind::Library | PanelKind::Settings | PanelKind::NeedsYou | PanelKind::Routines => (1120.0, 740.0),
             PanelKind::Quests => (1160.0, 740.0),
             PanelKind::Leaderboard => (1320.0, 790.0),
             PanelKind::Party | PanelKind::Waifudex | PanelKind::Bestiary => (1120.0, 780.0),
@@ -375,7 +382,7 @@ impl Main {
             PanelKind::Bestiary => self.bestiary_panel(list_w, window, cx),
             PanelKind::Waifudex => self.waifudex_panel(list_w, window, cx),
             PanelKind::Broadcast => self.broadcast_panel(cx),
-            PanelKind::QuestBoard | PanelKind::Library | PanelKind::NeedsYou | PanelKind::Settings => {
+            PanelKind::QuestBoard | PanelKind::Library | PanelKind::NeedsYou | PanelKind::Settings | PanelKind::Routines => {
                 self.completion_panel(kind, list_w, cx)
             }
             PanelKind::Projects => self.projects_panel(cx),

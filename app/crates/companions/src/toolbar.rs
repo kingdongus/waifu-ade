@@ -2,7 +2,7 @@
 use crate::{GOLD, Main, PanelKind, ui::hex};
 use gpui::{AnyElement, Bounds, Context, Pixels, SharedString, Window, div, prelude::*, px};
 
-const ICONS: [&str; 14] = [
+const ICONS: [&str; 15] = [
     "hearth",
     "quest_board",
     "quest_journal",
@@ -10,6 +10,7 @@ const ICONS: [&str; 14] = [
     "party",
     "broadcast",
     "dispatch_hall",
+    "routines",
     "key_items",
     "memories",
     "machine",
