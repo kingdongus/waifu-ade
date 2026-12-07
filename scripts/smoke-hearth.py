@@ -369,6 +369,11 @@ CASES["focus-hall-tab-row"] = dict(count=3, seconds=10, pending_input=True, expe
 # "Answer in terminal" opens her terminal with the keyboard in it: what is typed next does not land in the message field.
 CASES["focus-answer-terminal"] = dict(count=1, expected=0, seconds=7, pending_input=True, args=["--terminal","tH0","--tab","chat","--steps","3.6 click ask-terminal; 4.8 press h i"],
     answer_expect="terminal", stdout_expect=['state: draft="" ', "term_open=true"])
+# In the open terminal a plain Escape is the session's (its menus go back with it); Shift+Escape folds the terminal.
+CASES["terminal-escape-stays"] = dict(CASES["focus-answer-terminal"], args=["--terminal","tH0","--tab","chat","--steps","3.6 click ask-terminal; 4.8 press escape"],
+    stdout_expect=["term_open=true"])
+CASES["terminal-shift-escape-folds"] = dict(CASES["focus-answer-terminal"], args=["--terminal","tH0","--tab","chat","--steps","3.6 click ask-terminal; 4.8 press shift-escape"],
+    stdout_expect=["term_open=false"])
 # A notification that was shown is kept: the bell counts it until its inbox is opened, where it can be read.
 CASES["notifications-inbox"] = dict(count=3, seconds=5, args=["--toast-demo","--steps","3.4 click notifications-bell"], window="windows=[]",
     stdout_expect=["notifications=2 unseen=0 inbox_open=true"])

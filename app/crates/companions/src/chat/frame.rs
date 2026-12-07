@@ -314,11 +314,12 @@ impl ChatView {
                 .h(px(h))
                 .flex()
                 .flex_col()
-                // Escape folds the terminal and gives the keyboard back to the message field. It is taken before
-                // the terminal sees it; with Shift it goes to the session, which has uses for Escape of its own.
+                // Shift+Escape folds the terminal and gives the keyboard back to the message field. It is taken
+                // before the terminal sees it; a plain Escape goes to the session, which uses it to go back,
+                // dismiss and interrupt.
                 .capture_key_down(cx.listener(|v, ev: &gpui::KeyDownEvent, window, cx| {
                     let m = ev.keystroke.modifiers;
-                    if ev.keystroke.key == "escape" && !m.shift && !m.control && !m.alt && !m.platform {
+                    if ev.keystroke.key == "escape" && m.shift && !m.control && !m.alt && !m.platform {
                         cx.stop_propagation();
                         v.back_to_chat(window, cx);
                     }
@@ -343,7 +344,7 @@ impl ChatView {
                                 .id("term-fold")
                                 .cursor_pointer()
                                 .hover(|d| d.text_color(hex(colors::LIGHT)))
-                                .child("Fold ▾ esc")
+                                .child("Fold ▾ ⇧esc")
                                 .on_click(cx.listener(|v, _, window, cx| v.back_to_chat(window, cx))),
                         ),
                 )
