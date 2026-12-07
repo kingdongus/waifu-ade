@@ -581,7 +581,7 @@ mod hearth_navigation_tests {
         for kind in PanelKind::ALL {
             assert_eq!(
                 Target::ALL.iter().filter(|&&t| PanelKind::from_hearth(t) == Some(kind)).count(),
-                if matches!(kind, PanelKind::Waifudex | PanelKind::Bestiary | PanelKind::Machine) {
+                if matches!(kind, PanelKind::Waifudex | PanelKind::Bestiary | PanelKind::Machine | PanelKind::Routines) {
                     0
                 } else if kind == PanelKind::KeyItems {
                     2
