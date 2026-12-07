@@ -444,7 +444,7 @@ impl Main {
         }
     }
 
-    fn name_of(&self, character: &str) -> (String, gpui::Rgba) {
+    pub(crate) fn name_of(&self, character: &str) -> (String, gpui::Rgba) {
         match self.roster.characters.get(character) {
             Some(ch) => (ch.name.clone(), parse_hex(&ch.plate)),
             None => (character.to_string(), hex(colors::LIGHT)),

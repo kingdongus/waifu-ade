@@ -163,6 +163,15 @@ pub enum ChatEvent {
     /// also when it is closed, so that they are sent.
     Queue(bool),
     Dismiss,
+    /// "Pause until tomorrow" for this waifu's routines (true), or its undoing (false).
+    PauseRoutines(bool),
+}
+
+/// What a chat's header says of its waifu's routines: the next run, and whether they are paused.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct RoutineLine {
+    pub text: String,
+    pub paused: bool,
 }
 impl gpui::EventEmitter<ChatEvent> for ChatView {}
 
@@ -267,6 +276,8 @@ pub struct ChatView {
     queue_spawn: Option<String>,
     /// The user stopped her: what is queued waits for the user to send something or to resume it.
     queue_paused: bool,
+    /// The waifu's routines, as the header says them.
+    routine_line: Option<RoutineLine>,
     /// The prompt last sent to her, by hand or from the queue: when, and whether her turn for it was
     /// seen to start. The queue's own record: `waiting` is the row's, and a reply of the turn before
     /// can clear that one early.
@@ -434,6 +445,7 @@ impl ChatView {
             queue_held: false,
             queue_spawn: None,
             queue_paused: false,
+            routine_line: None,
             last_sent: None,
             error: None,
             focus_id: None,

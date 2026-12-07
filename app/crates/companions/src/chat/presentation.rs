@@ -252,7 +252,35 @@ impl ChatView {
                             .overflow_hidden()
                             .tooltip(move |w, cx| gpui_component::tooltip::Tooltip::new(context.clone()).build(w, cx))
                             .child(self.context.clone()),
-                    ),
+                    )
+                    // Its routines: the next run, and a pause for the rest of today.
+                    .children(self.routine_line.clone().map(|line| {
+                        let paused = line.paused;
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(crate::tokens::space::S))
+                            .text_size(px(crate::tokens::text::BODY))
+                            .text_color(hex(0xb4acc2))
+                            .min_w_0()
+                            .child(div().min_w_0().whitespace_nowrap().overflow_hidden().child(if paused {
+                                format!("◷ {} · paused until tomorrow", line.text)
+                            } else {
+                                format!("◷ {}", line.text)
+                            }))
+                            .child(
+                                div()
+                                    .id("chat-routines-pause")
+                                    .flex_none()
+                                    .cursor_pointer()
+                                    .text_color(hex(0xe8c46a))
+                                    .hover(|d| d.underline())
+                                    .relative()
+                                    .children(crate::probe::mark("chat-routines-pause"))
+                                    .child(if paused { "Resume" } else { "Pause until tomorrow" })
+                                    .on_click(cx.listener(move |_, _, _, cx| cx.emit(ChatEvent::PauseRoutines(!paused)))),
+                            )
+                    })),
             );
         // In a window, the buttons stand at the top right, where the folded bar has them: folding and unfolding
         // do not move them from under the pointer.

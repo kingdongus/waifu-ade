@@ -675,7 +675,12 @@ impl HubView {
             width: actor_width * s,
             name: one_line(&ch.name),
             name_color: parse_hex(&ch.plate).into(),
-            status: status.glyph().into(),
+            // A waifu with routines has a clock beside its state.
+            status: if self.routined.contains(&(m.character.clone(), m.project.clone())) {
+                format!("{} ◷", status.glyph()).into()
+            } else {
+                status.glyph().into()
+            },
             status_color: hex(status.color()).into(),
         };
         Some(Actor { items, hit, above, key, anchor, label })

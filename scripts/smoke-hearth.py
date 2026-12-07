@@ -558,6 +558,16 @@ CASES["settings-snippets"] = dict(count=0, seconds=5, snippets=REVIEW_SNIPPET, a
 CASES["chat-queue-closed"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=27, expected_sends=["What is in this folder?", "and then"],
     args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 4.8 click chat-close"], window="windows=[]")
 # And the app: a queue saved when it last quit is sent on the next start, with no chat open.
+# A routine that came due a minute ago is queued in its waifu's chat and sent, the waifu being at rest.
+CASES["routine-runs"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=16,
+    routines=[dict(name="CI on main", text="Check CI on main", **{"in": -1})], expected_sends=["Check CI on main"], window="windows=[]")
+# Its chat says when the next run is, with a pause for the rest of today; the Workshop lists it.
+CASES["routine-chat-line"] = dict(count=1, idle=True, expected=0, seconds=5,
+    routines=[dict(name="CI on main", text="Check CI on main", **{"in": 120})], args=["--terminal","tH0","--tab","chat"], window="windows=[]")
+CASES["routine-hub-clock"] = dict(CASES["routine-chat-line"], seconds=15, args=["--focus-project","project-0","--zoom","1.6"])
+CASES["routine-workshop"] = dict(count=1, seconds=5, routines=[dict(name="CI on main", text="Check CI on main", **{"in": 120}),
+    dict(name="Standup notes", text="Write what you did yesterday", **{"in": 600})], args=["--panel","settings","--steps","3.1 click menu-section-routines"],
+    menu_expect="section=routines")
 CASES["chat-queue-restored"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=5, saved_queue=["Saved before the app quit"], expected_sends=["Saved before the app quit"], window="windows=[]")
 CASES["chat-queue-send-now"] = dict(CASES["chat-queue"], seconds=7, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 5.2 click queue-send-0"], stdout_expect=["queued=0"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")
@@ -1355,6 +1365,15 @@ def run(name, spec, output, binary=None):
                     now=round(time.time()*1000)
                     combat_record(0,"working",now, {"id":"tool-error-a","kind":"tool_error","ts":now} if mode=="tool-error" else None, now if mode=="start" else None)
                 combat_timer=threading.Timer(3.6,activity_event)
+        if spec.get("routines"):
+            # Routines in the app's folder; `at` as minutes from now, in local time.
+            home.mkdir(parents=True, exist_ok=True)
+            def clock(minutes):
+                t = time.localtime(time.time() + minutes * 60)
+                return f"{t.tm_hour:02d}:{t.tm_min:02d}"
+            (home / "routines.json").write_text(json.dumps({"routines": [dict(id=f"r{i}", name=r["name"], character=r.get("character","mina"),
+                project="/hearth-smoke/project-0", text=r["text"], at=clock(r["in"]), days=127, enabled=True, created=1, last_run=None,
+                paused_until=None, note=None) for i, r in enumerate(spec["routines"])]}))
         if spec.get("snippets"):
             home.mkdir(parents=True, exist_ok=True)
             (home / "snippets.json").write_text(json.dumps({"snippets": spec["snippets"]}))

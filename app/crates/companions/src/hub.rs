@@ -283,6 +283,8 @@ pub struct HubView {
     gone: HashSet<String>,
     /// Each project's clearings as last reviewed (pull requests, CI, what may be cleaned up), by project.
     clearings: std::rc::Rc<HashMap<String, companion_state::clearings::Report>>,
+    /// The waifus with routines, by character and project: a clock by their names.
+    routined: HashSet<(String, String)>,
     /// Sessions on a quest (Main tells from the board): the quest log's icon over their heads.
     questing: HashSet<String>,
     quest_efforts: HashMap<String, u8>,
@@ -452,6 +454,7 @@ impl HubView {
             uber_fx: uber::Effects::new(&repo, cx.focus_handle()),
             gone: HashSet::new(),
             clearings: Default::default(),
+            routined: HashSet::new(),
             rewards: Rewards::default(),
             _timer: timer,
         }
@@ -759,6 +762,13 @@ impl HubView {
     pub fn set_clearings(&mut self, clearings: std::rc::Rc<HashMap<String, companion_state::clearings::Report>>, cx: &mut Context<Self>) {
         if self.clearings != clearings {
             self.clearings = clearings;
+            cx.notify();
+        }
+    }
+
+    pub fn set_routined(&mut self, routined: HashSet<(String, String)>, cx: &mut Context<Self>) {
+        if self.routined != routined {
+            self.routined = routined;
             cx.notify();
         }
     }

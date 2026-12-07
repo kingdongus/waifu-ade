@@ -54,6 +54,7 @@ mod poll;
 mod popups;
 mod probe;
 mod quest_watch;
+mod routines;
 mod rpg;
 mod selftest;
 mod startup;
@@ -367,6 +368,9 @@ pub(crate) struct Main {
     pub(crate) clearings_fixed: bool,
     /// The cleanup window, while it is open.
     pub(crate) cleanup: Option<clearings::Cleanup>,
+    /// Routine runs given while the app runs, by routine and local day: never twice, even if the record of one
+    /// could not be written.
+    pub(crate) routines_given: std::collections::HashSet<(String, i64)>,
     /// Where a rename's one-line editor stands (page pixels); the rename has no window.
     pub rename_at: Option<(f64, f64)>,
     /// Toasts (title, message; no title shows the message alone) for actions that finished in the
@@ -752,6 +756,7 @@ impl Main {
             clearings_reading: Default::default(),
             clearings_fixed: false,
             cleanup: None,
+            routines_given: Default::default(),
             rename_at: None,
             toasts: vec![],
             hints: vec![],
@@ -782,6 +787,7 @@ impl Main {
         main.refresh_board(true, cx);
         main.refresh_observe(true, cx);
         main.watch_clearings(cx);
+        main.watch_routines(window, cx);
         main
     }
 

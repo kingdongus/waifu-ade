@@ -301,6 +301,7 @@ impl crate::Main {
                 self.settings.cpu_cores = (*cores).min(companion_state::allocation::installed_cores());
                 self.apply_settings(cx);
             }
+            Action::RoutinesChanged => self.routines_changed(cx),
             Action::Density(density) => {
                 self.settings.particle_density = (*density).clamp(10, 400);
                 self.apply_settings(cx);

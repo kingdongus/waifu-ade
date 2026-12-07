@@ -91,6 +91,33 @@ impl ChatView {
         cx.notify();
     }
 
+    /// A routine's message, put at the end of the queue: sent when the waifu is at rest, after what waits
+    /// before it. False when the queue could not be saved (nothing is queued then).
+    pub(crate) fn queue_routine(&mut self, text: String, cx: &mut Context<Self>) -> bool {
+        if self.queue.is_empty() {
+            self.queue_spawn = self.term_info(cx).1;
+        }
+        self.queue.push(Queued { text, attachments: vec![] });
+        if !self.save_queue(cx) {
+            self.queue.pop();
+            return false;
+        }
+        cx.notify();
+        true
+    }
+
+    /// The queue waits for the user (a session changed, a send failed): nothing in it goes by itself.
+    pub(crate) fn queue_is_paused(&self) -> bool {
+        self.queue_paused
+    }
+
+    pub(crate) fn set_routine_line(&mut self, line: Option<super::RoutineLine>, cx: &mut Context<Self>) {
+        if self.routine_line != line {
+            self.routine_line = line;
+            cx.notify();
+        }
+    }
+
     /// Saves the queue with the draft as soon as it changed, and tells the app whether messages wait. A
     /// message taken out to be sent is saved gone at once: an app quit then never sends it twice.
     pub(crate) fn has_queue(&self) -> bool {

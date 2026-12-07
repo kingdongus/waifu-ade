@@ -557,6 +557,8 @@ impl Main {
             return view.clone();
         }
         let view = cx.new(|cx| ChatView::new(m.terminal.clone(), self.core.clone(), self.roster.clone(), window, cx));
+        let line = self.routine_line_for(m);
+        view.update(cx, |v, cx| v.set_routine_line(line, cx));
         let original = m.clone();
         let project = m.project.clone();
         if let Ok(data) = key_items::read(&self.app_home, &project) {
@@ -727,6 +729,11 @@ impl Main {
                 this.queued_chats.retain(|(_, v)| v != chat);
                 if *waiting {
                     this.queued_chats.push((chat.read(cx).terminal.clone(), chat.clone()));
+                }
+            }
+            ChatEvent::PauseRoutines(pause) => {
+                if let Some(m) = this.hub.read(cx).member_by_terminal(&chat.read(cx).terminal).cloned() {
+                    this.pause_routines(&m, *pause, cx);
                 }
             }
             ChatEvent::Dismiss => {

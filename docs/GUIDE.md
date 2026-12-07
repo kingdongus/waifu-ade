@@ -148,6 +148,12 @@ Each clearing's pill shows its branch's pull request: its number, and for an ope
 
 A worktree under `.<repo>-companions/` may be cleaned up when everything in it is merged (its pull request was merged into the default branch with its last commit in it, or every commit is on the default branch as last fetched), nothing in it is changed or untracked, its history holds no commit that no branch has (work left behind by a reset), no waifu works there, Git has not locked it, and it does not have the default branch, `main` or `master` checked out. Files Git ignores there (dependencies, build output, local settings such as `.env`) go with the folder. A project with such worktrees shows "N merged · clean up" by its title; it opens a review of them, each ticked, with why it may go and its last commit, and a line on why the others stay. Removing deletes each chosen folder and its local branch; the branch on GitHub and the pull request stay. Each one is checked again just before it goes, and one whose commit changed or that is no longer safe to lose is kept, with the reason. `waifu clearings <project>` prints the same review; `waifu clearings remove <project> <worktree> <commit>` removes one, and is refused from a waifu's terminal.
 
+## Routines
+
+A routine is a message a waifu is given at a time of day, on the weekdays you choose: "every weekday at 09:00, check CI on main". Make them in Workshop → **Routines**: a name, the waifu (a character on the field, in its project), the time, the days and the message. At that time the message goes into the waifu's chat queue and is sent when the waifu is at rest, after what already waits there, as a message you queued yourself would be. A waifu with routines has ◷ by its name on the Hub, and its chat says when the next one runs, with **Pause until tomorrow** (no run before the next day starts; **Resume** undoes it).
+
+The app runs them: nothing runs while it is closed, and a run missed then is given once, the latest one, when the app starts again. A waifu that is not on the field when its routine comes due misses that run, and the routine says so in the Workshop. Turning a routine off and on again, or changing it, starts it from that moment. They are kept in `~/.config/waifu/routines.json`, in the Mac's local time.
+
 ## Quests
 
 Every post must specify **effort** and **impact** as 1–5 or `unknown`. Effort is

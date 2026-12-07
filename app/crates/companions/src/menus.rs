@@ -4,6 +4,7 @@ mod actions;
 mod board;
 mod dispatch;
 mod library;
+mod routines;
 mod workshop;
 use crate::hub::debug_islands;
 use crate::rpg::{RpgUi, Skin, Surface, Theme, color};
@@ -65,6 +66,8 @@ pub enum Action {
     Select(Option<Member>, bool),
     Toggle(&'static str, bool),
     Density(u32),
+    /// The routines file was changed here: the app's clocks and chat lines follow.
+    RoutinesChanged,
     /// The memory allocation as a share of the Mac's memory, in percent.
     MemoryPercent(u32),
     /// The memory allocation as a fixed size in GB; 0: the share.
@@ -159,6 +162,8 @@ pub struct MenuView {
     snippet_error: Option<String>,
     /// A text to put in the snippet form when it is next drawn (Save as snippet in a chat).
     snippet_prefill: Option<String>,
+    /// The routine form, made with the section.
+    routine_form: Option<routines::Form>,
     page: Page,
     skin: RpgUi,
     roster: Arc<Roster>,
@@ -264,6 +269,7 @@ impl MenuView {
             snippet_was: None,
             snippet_error: None,
             snippet_prefill: None,
+            routine_form: None,
             harness_catalog: vec![],
             page,
             skin,
@@ -499,6 +505,7 @@ impl MenuView {
                 ("accessibility".into(), "Accessibility".into()),
                 ("allocation".into(), "Memory & processor".into()),
                 ("snippets".into(), "Snippets".into()),
+                ("routines".into(), "Routines".into()),
                 ("projects".into(), "Projects & biomes".into()),
                 ("metaprogression".into(), "Metaprogression".into()),
                 ("debug".into(), "Debug islands".into()),
