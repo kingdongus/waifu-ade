@@ -88,6 +88,16 @@ export function editBoard<T>(fn: (board: Board) => T): T {
     db.close();
   }
 }
+/** How many quests the board holds, dismissed ones aside. From `BOARD_NEARLY_FULL` on, `waifu quest list` asks for room. */
+export const BOARD_LIMIT = 500;
+export const BOARD_NEARLY_FULL = 450;
+/** What a waifu does about a full board. Completed quests go first: they are history, and the leaderboard keeps counting them. */
+export const BOARD_CLEANUP =
+  "Make room: delete completed quests first (`waifu quest list` gives each one's revision, then `waifu quest delete QUEST REVISION`), then open or failed ones that duplicate another or no longer apply. Never delete a quest that is starting or active.";
+/** The note `waifu quest list` carries when the board is nearly full, else nothing. */
+export function boardFullness(count: number): string {
+  return count >= BOARD_NEARLY_FULL ? `The quest board holds ${count} of ${BOARD_LIMIT} quests. ${BOARD_CLEANUP}` : "";
+}
 export const attempt = (q: Quest) => q.attempts.at(-1);
 export const unfinished = (q: Quest) => !q.dismissed && (q.state === "starting" || q.state === "active");
 function changed(q: Quest) {
@@ -125,7 +135,8 @@ export function postQuest(
     summary = field(input.summary, 400, "Summary");
   const details = input.details ? field(input.details, 16000, "Details") : "";
   return editBoard((b) => {
-    if (b.quests.filter((q) => !q.dismissed).length >= 200) throw new Error("Board full (200 quests). Dismiss old entries first.");
+    if (b.quests.filter((q) => !q.dismissed).length >= BOARD_LIMIT)
+      throw new Error(`The quest board is full (${BOARD_LIMIT} quests). ${BOARD_CLEANUP} Then post again.`);
     const q: Quest = {
       ...input,
       title,

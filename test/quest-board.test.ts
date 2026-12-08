@@ -703,3 +703,23 @@ test("quest take is refused remotely, for another project and when already runni
   process.env.HC_TERMINAL_ID = "host/t3";
   assert.throws(() => takeFromSession(mine.id, questById(mine.id).revision, h), /local companion terminal/);
 });
+
+test("the board holds 500 quests; from 450 the list asks for room, and a full board says how to make it", () => {
+  const first = post();
+  const fill = (n: number) =>
+    editBoard((b) => {
+      for (let i = 0; i < n; i++) b.quests.push({ ...first, id: `filler-${b.quests.length}`, attempts: [] });
+    });
+  fill(448);
+  assert.equal(boardSnapshot().cleanup, "", "449 quests: nothing to say");
+  fill(1);
+  assert.match(boardSnapshot().cleanup, /holds 450 of 500 quests\. Make room: delete completed quests first/);
+  fill(50);
+  assert.throws(
+    () => post(),
+    /quest board is full \(500 quests\)\. Make room: .*Never delete a quest that is starting or active\. Then post again\./,
+  );
+  // A dismissed quest is off the board: it makes room.
+  dismissQuest(first.id, first.revision);
+  assert.equal(post().title, "Fix the thing");
+});

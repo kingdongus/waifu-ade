@@ -21,6 +21,7 @@ import {
   updateAttempt,
   type Attempt,
   type Quest,
+  boardFullness,
 } from "./quest-board.ts";
 import { spawn } from "./commands.ts";
 import { Herdr, findBin, type HcTerminal } from "./herdr.ts";
@@ -43,6 +44,9 @@ Edit amends an open or failed quest's text (the revision is in \`waifu quest lis
 completed quest keeps its text. Only the fields given change; an empty --details clears them.
 From a companion terminal, edit and delete reach only that companion's project.
 Delete takes a quest off the board (the board's Dismiss); a companion already working on it keeps working.
+The board holds 500 quests. When it is full, posting fails; from 450 on, list says so in its cleanup
+field. Then make room in your project: delete completed quests first, then open or failed ones that
+duplicate another or no longer apply; never one that is starting or active.
 Take puts an open or failed quest on yourself, in this session and worktree: it turns active at once and
 prints the attempt to report with complete or fail. Accept starts another companion on it instead, in a new
 worktree at the main project HEAD (the board's Accept; Random by default). From a companion terminal,
@@ -391,6 +395,8 @@ export function boardSnapshot(h = new Herdr(), listed?: HcTerminal[] | null) {
   return {
     preferences: b.preferences,
     warning,
+    // For a waifu reading the list: room to make before the board refuses posts.
+    cleanup: boardFullness(b.quests.filter((q) => !q.dismissed).length),
     completed: Object.values(completed),
     quests: b.quests
       .filter((q) => !q.dismissed)
