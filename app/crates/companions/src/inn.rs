@@ -70,9 +70,9 @@ impl InnView {
                 match result {
                     Ok(p) => {
                         if v.preview.is_none() {
-                            v.set_brief = p["brief"].as_str().map(str::to_string);
                             v.resume = p["session"].as_str().is_some();
                         }
+                        v.set_brief = p["brief"].as_str().map(str::to_string);
                         v.preview = Some(p);
                     }
                     Err(e) => v.error = Some(e),
@@ -275,7 +275,7 @@ impl Render for InnView {
                         })),
                     )
                     .child(
-                        self.spot("inn-refresh", button("inn-refresh".into(), "Refresh".into()), cx)
+                        self.spot("inn-refresh", button("inn-refresh".into(), "Rebuild handoff (replaces edits)".into()), cx)
                             .on_click(cx.listener(|v, _, _, cx| v.refresh(cx))),
                     ),
             );
@@ -316,6 +316,16 @@ impl Main {
         member.spawn = result["spawn"].as_str().unwrap_or_default().into();
         member.agent = result["agent"].as_str().unwrap_or_default().into();
         member.state = Some("idle".into());
+        if let Err(error) = companion_state::routines::update(&self.app_home, |routines| {
+            for routine in
+                routines.iter_mut().filter(|routine| !routine.spawn_new && routine.terminal == old.terminal && routine.spawn == old.spawn)
+            {
+                routine.terminal = member.terminal.clone();
+                routine.spawn = member.spawn.clone();
+            }
+        }) {
+            self.sticky_toasts.push(("Routine target could not follow Rest".into(), error));
+        }
         if let Some(view) = self.chat(&old.terminal) {
             view.update(cx, |v, cx| v.rebind_terminal(terminal, cx));
         }

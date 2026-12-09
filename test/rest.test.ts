@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { DatabaseSync } from "node:sqlite";
 import { execFileSync } from "node:child_process";
 import { installActionHelpers } from "../src/commands.ts";
 import assert from "node:assert/strict";
@@ -82,6 +83,41 @@ function fixture(run: (ctx: any) => void) {
     rmSync(root, { recursive: true, force: true });
   }
 }
+
+test("handoff captures repository facts and unsent context, and rejects changed work", () =>
+  fixture(({ root, h, calls }: any) => {
+    const cwd = join(root, "worktree");
+    const git = (...args: string[]) => execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8" }).trim();
+    git("init", "-b", "main");
+    git("add", "unsaved.txt");
+    git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "initial");
+    const head = git("rev-parse", "HEAD");
+    writeFileSync(join(cwd, "unsaved.txt"), "first pending edit");
+    mkdirSync(join(root, "home"), { recursive: true });
+    const db = new DatabaseSync(join(root, "home", "chat-pins.sqlite3"));
+    db.exec("CREATE TABLE drafts(actor TEXT,session TEXT,payload TEXT)");
+    db.prepare("INSERT INTO drafts VALUES (?,?,?)").run(
+      "mina",
+      "original",
+      JSON.stringify({ terminal: "t1", spawn: "original", queue_paused: true, queue: [{ text: "Do not lose this follow-up" }] }),
+    );
+    db.close();
+    const preview = restPreview("t1", "original", h);
+    assert.match(preview.brief, /Branch: main/);
+    assert.ok(preview.brief.includes(head));
+    assert.match(preview.brief, /unsaved.txt/);
+    assert.match(preview.brief, /Do not lose this follow-up/);
+    assert.match(preview.brief, /NOT delivered instructions/);
+    assert.match(preview.brief, /not tied to a verified commit/);
+    assert.ok(preview.brief.length <= 20000);
+    writeFileSync(join(cwd, "unsaved.txt"), "different pending edit, same status");
+    assert.notEqual(restPreview("t1", "original", h).token, preview.token);
+    assert.throws(
+      () => restCompanion("t1", "original", { agent: "codex", mode: "handoff", token: preview.token, brief: preview.brief }, h),
+      /changed/,
+    );
+    assert.equal(calls.length, 0);
+  }));
 
 test("resume exact conversation, preserve worktree/history, rebind quest and reject stale supervisor failure", () =>
   fixture(({ root, h, calls }: any) => {

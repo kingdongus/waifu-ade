@@ -1,5 +1,7 @@
 /** The inn replaces a harness process, never its worktree. Native conversation IDs are explicit. */
 import { createHash, randomBytes } from "node:crypto";
+import { handoffSnapshot } from "./handoff.ts";
+import { rebindRoutineRuns, holdRoutineRuns } from "./routines.ts";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { adapter } from "./adapters/index.ts";
@@ -70,18 +72,9 @@ export function restPreview(terminal: string, expected: string, h = new Herdr())
   const session = sessionFor(rec);
   const project = live.labels[LABEL.project] || rec.cwd;
   const quests = readBoard().quests.filter((q) => unfinished(q) && attempt(q)?.terminal === terminal && attempt(q)?.spawn === expected);
-  const excerpts = readItems(terminal)
-    .filter((i) => i.spawn === expected)
-    .slice(-12)
-    .map((i) => `${i.kind === "you" ? "User" : rec.character}: ${(i.raw ?? i.text).slice(0, 1600)}`)
-    .join("\n\n")
-    .slice(-14000);
-  const brief =
-    `Handoff for ${rec.character} in ${rec.cwd}.\nContinue in this existing worktree; inspect the files before making changes.\n` +
-    (quests.length ? `Assigned quests: ${quests.map((q) => `${q.title} (id ${q.id}, attempt ${attempt(q)!.id})`).join("; ")}.\n` : "") +
-    `\nRecent conversation excerpts (not the full transcript):\n${excerpts || "No conversation yet. Wait for the user's task."}`;
+  const { brief, fingerprint } = handoffSnapshot(rec, project, quests);
   const token = createHash("sha256")
-    .update(JSON.stringify([terminal, expected, rec.cwd, rec.agent, session, rec.extra, readItems(terminal).at(-1)?.id]))
+    .update(JSON.stringify([terminal, expected, rec.cwd, rec.agent, session, rec.extra, readItems(terminal).at(-1)?.id, fingerprint]))
     .digest("hex");
   return {
     terminal,
@@ -201,6 +194,9 @@ export function restCompanion(
     // A final status/identity check closes the preview-to-click race.
     const latest = source(terminal, expected, h);
     if (!latest.ready) throw new Error("The companion started working. Try again when idle.");
+    if (restPreview(terminal, expected, h).token !== request.token)
+      throw new Error("The handoff context changed. Refresh and review it again.");
+    holdRoutineRuns(terminal, expected);
     if (live.state !== "finished") h.stop(terminal);
     stopped = true;
     const launched = h.start(
@@ -239,6 +235,7 @@ export function restCompanion(
         }
       }
     });
+    rebindRoutineRuns(terminal, expected, replacement, nextSpawn);
     writeFileSync(readyFile, "ready", { mode: 0o600 }); // No model work before identity, history and quests are rebound.
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
     if (h.terminal(replacement).state === "finished") throw new Error("The harness exited during startup. Check its terminal output.");

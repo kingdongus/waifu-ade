@@ -5,6 +5,8 @@
 
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
+mod cron;
+pub mod history;
 
 pub const DAY_MS: u64 = 86_400_000;
 /// Monday to Friday, as a mask with Monday in the lowest bit.
@@ -14,6 +16,14 @@ pub const DAY_NAMES: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Routine {
+    #[serde(default)]
+    pub cron: String,
+    #[serde(default)]
+    pub spawn_new: bool,
+    #[serde(default)]
+    pub terminal: String,
+    #[serde(default)]
+    pub spawn: String,
     pub id: String,
     /// What the user calls it ("CI on main").
     pub name: String,
@@ -85,12 +95,37 @@ fn moment(day: i64, minute: u32, offset_min: i32) -> i64 {
 }
 
 impl Routine {
+    pub fn next_local(&self, now: u64, offset_min: i32) -> Option<u64> {
+        if self.cron.trim().is_empty() {
+            return self.next_scheduled(now, offset_min);
+        }
+        if !self.enabled {
+            return None;
+        }
+        cron::Cron::parse(&self.cron).ok()?.occurrence_local(now.max(self.paused_until.unwrap_or(0).saturating_sub(1)), true)
+    }
+
+    pub fn due_local(&self, now: u64, offset_min: i32) -> Option<(u64, i64)> {
+        if self.cron.trim().is_empty() {
+            return self.due(now, offset_min);
+        }
+        if !self.enabled || self.paused_until.is_some_and(|until| until > now) {
+            return None;
+        }
+        let at = cron::Cron::parse(&self.cron).ok()?.occurrence_local(now, false)?;
+        (at > self.created && self.last_run.is_none_or(|last| at > last) && self.paused_until.is_none_or(|until| at >= until))
+            .then_some((at, local_day(at, offset_min).0))
+    }
     pub fn runs_on(&self, weekday: u8) -> bool {
         self.days & (1 << weekday) != 0
     }
 
     /// The last time it was scheduled for, at `now` or before (within the last week), and its local day.
     pub fn last_scheduled(&self, now: u64, offset_min: i32) -> Option<(u64, i64)> {
+        if !self.cron.trim().is_empty() {
+            let at = cron::Cron::parse(&self.cron).ok()?.occurrence(now, offset_min, false)?;
+            return Some((at, local_day(at, offset_min).0));
+        }
         let minute = minute_of_day(&self.at)?;
         let (today, _) = local_day(now, offset_min);
         (0..=7).map(|back| today - back).find_map(|day| {
@@ -104,6 +139,13 @@ impl Routine {
     pub fn next_scheduled(&self, now: u64, offset_min: i32) -> Option<u64> {
         if !self.enabled {
             return None;
+        }
+        if !self.cron.trim().is_empty() {
+            return cron::Cron::parse(&self.cron).ok()?.occurrence(
+                now.max(self.paused_until.unwrap_or(0).saturating_sub(1)),
+                offset_min,
+                true,
+            );
         }
         let minute = minute_of_day(&self.at)?;
         let from = now.max(self.paused_until.unwrap_or(0).saturating_sub(1));
@@ -123,7 +165,11 @@ impl Routine {
             return None;
         }
         let (t, day) = self.last_scheduled(now, offset_min)?;
-        let given = self.last_day.is_some_and(|last| day <= last);
+        let given = if self.cron.trim().is_empty() {
+            self.last_day.is_some_and(|last| day <= last)
+        } else {
+            self.last_run.is_some_and(|last| t <= last)
+        };
         let paused = self.paused_until.is_some_and(|until| day < local_day(until, offset_min).0);
         (!given && !paused && t > self.created).then_some((t, day))
     }
@@ -151,16 +197,21 @@ pub fn check(r: &Routine) -> Result<(), String> {
     if r.name.trim().is_empty() {
         return Err("A routine needs a name.".into());
     }
-    if r.character.is_empty() || r.project.is_empty() {
+    if (!r.spawn_new && r.character.is_empty()) || r.project.is_empty() {
         return Err("Choose the waifu it is for.".into());
+    }
+    if r.spawn_new && (!Path::new(&r.project).is_absolute() || !Path::new(&r.project).is_dir()) {
+        return Err("Choose an existing absolute project folder.".into());
     }
     if r.text.trim().is_empty() {
         return Err("A routine needs a message.".into());
     }
-    if minute_of_day(&r.at).is_none() {
+    if !r.cron.trim().is_empty() {
+        cron::Cron::parse(&r.cron)?;
+    } else if minute_of_day(&r.at).is_none() {
         return Err("The time is hours and minutes, like 09:00.".into());
     }
-    if r.days & EVERY_DAY == 0 {
+    if r.cron.trim().is_empty() && r.days & EVERY_DAY == 0 {
         return Err("Choose at least one day.".into());
     }
     Ok(())
@@ -211,6 +262,10 @@ mod tests {
 
     fn routine(at: &str, days: u8) -> Routine {
         Routine {
+            cron: String::new(),
+            spawn_new: false,
+            terminal: String::new(),
+            spawn: String::new(),
             id: "r1".into(),
             name: "CI".into(),
             character: "mina".into(),
@@ -225,6 +280,21 @@ mod tests {
             paused_until: None,
             note: None,
         }
+    }
+
+    #[test]
+    fn cron_delivers_multiple_runs_per_day_without_replaying_and_honors_pause() {
+        let mut scheduled = routine("09:00", WEEKDAYS);
+        scheduled.cron = "*/15 * * * *".into();
+        let first = MONDAY + 9 * H;
+        assert_eq!(scheduled.due(first, 0).unwrap().0, first);
+        scheduled.last_run = Some(first);
+        scheduled.last_day = Some((MONDAY / DAY_MS) as i64);
+        assert!(scheduled.due(first + 14 * M, 0).is_none());
+        assert_eq!(scheduled.due(first + 15 * M, 0).unwrap().0, first + 15 * M);
+        assert_eq!(scheduled.due(first + 3 * H + M, 0).unwrap().0, first + 3 * H);
+        scheduled.paused_until = Some(MONDAY + DAY_MS);
+        assert!(scheduled.due(first + 3 * H, 0).is_none());
     }
 
     #[test]

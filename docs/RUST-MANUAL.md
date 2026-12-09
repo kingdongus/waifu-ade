@@ -62,6 +62,16 @@ The **Quest Journal** shows open, starting, working, failed and completed quests
 
 Coins indicate impact; skulls indicate effort. A grey icon with a question mark means unknown. Completed quests contribute to the **Hall of Legends**. The Beacon instead reflects the current number of busy waifus, with no upper limit. A beam of light rises from it while anyone works: a thread for one waifu, wider, taller and brighter for every one more, and visible from anywhere in the Hub. What the islands send to the Beacon runs up the beam as pulses. The busier the party, the more of the Hearth the beam lights, and each turn of work that ends well makes it flare. Motes swirl up around the Beacon, four for every waifu at work, up to 160.
 
+## Routines and handoffs
+
+**Routines**, the pocket watch on the toolbar, can send to an **Existing waifu** or start a **New waifu each run**. An existing target is a specific session; an app-initiated Rest transfers its schedule. A new target uses the chosen project, an optional character ID (blank for random), normal harness preferences, and a fresh worktree. It skips when an earlier run is still active.
+
+Enter a time such as `09:00` and choose weekdays, or enter five-field cron such as `*/15 9-17 * * MON-FRI`. Cron supports lists, ranges, steps, month/weekday names and shortcuts such as `@daily`; the weekday buttons do not apply to cron. It follows the Mac's local timezone, skipping nonexistent daylight-saving times and allowing both occurrences of a repeated minute. The app must be open; after reopening only the latest missed occurrence is considered.
+
+**History** shows recorded runs and outcomes. Waifus can read `waifu routine history [ROUTINE_ID]` and `waifu routine get RUN_ID`, and report their own runs with `start`, `complete` or `fail`. Idle turns are not completion reports. History remains after a session or routine is removed; uncertain delivery is not automatically repeated.
+
+At the **Inn**, a fresh handoff now includes the recorded objective, quest criteria, routine assignments, repository state, cached PR/CI information, validation evidence, Key Item references and unsent context. Review the editable remaining-work section before handing it over. Recorded tool output is not proof of verification at the current commit. Queued messages remain unsent. **Rebuild handoff** captures fresh context and replaces your edits; changes to captured context invalidate the preview before the old session stops.
+
 ## Islands and navigation
 
 A worktree's pill and a project's title show only the name until clicked. Click one to show its buttons, and click it again or anywhere else to fold them away. A worktree's buttons are ☺ for its waifus' portraits (click a portrait to open chat; Escape or clicking outside dismisses the popup), rename, add, and remove; a project's is add. Workshop → **Projects & biomes** shows the effective current biome in a dropdown, including an automatically assigned biome.

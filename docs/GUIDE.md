@@ -150,9 +150,28 @@ A worktree under `.<repo>-companions/` may be cleaned up when everything in it i
 
 ## Routines
 
-A routine is a message a waifu is given at a time of day, on the weekdays you choose: "every weekday at 09:00, check CI on main". Make them in the **Routines** panel (the pocket watch on the bottom bar): a name, the waifu (a character on the field, in its project), the time, the days and the message. At that time the message goes into the waifu's chat queue and is sent when the waifu is at rest, after what already waits there, as a message you queued yourself would be. A waifu with routines has ◷ by its name on the Hub, and its chat says when the next one runs, with **Pause until tomorrow** (no run before the next day starts; **Resume** undoes it).
+A routine delivers a prompt on a schedule. In **Routines** choose **Existing waifu** to queue it for a specific local session, or **New waifu each run** to launch a fresh session in an isolated worktree. A new-waifu routine takes an absolute project folder and an optional character ID (blank selects randomly), using the normal enabled harness/model preferences. It skips an occurrence while an earlier run remains active. Existing-waifu routines skip when their selected session is gone; they never silently target a replacement. An explicit Rest in the app retargets the schedule to the replacement. Older character/project routines remain supported, but require an unambiguous live recipient.
 
-The app runs them: nothing runs while it is closed, and a run missed then is given once, the latest one, when the app starts again. A waifu that is not on the field when its routine comes due misses that run, and the routine says so in the Workshop. Turning a routine off and on again, or changing it, starts it from that moment. They are kept in `~/.config/waifu/routines.json`, in the Mac's local time.
+The schedule accepts **HH:MM** with weekday buttons, or a **five-field cron expression** (`minute hour day-of-month month weekday`). Examples: `*/15 9-17 * * MON-FRI`, `0 9,17 * * *`, `30 8 1 * *`. Lists, inclusive ranges, steps, month/weekday names and `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly` are supported. Sunday is 0 or 7. When both day-of-month and weekday are restricted, either matches. Cron ignores the weekday buttons. No seconds, command field, `@reboot`, or Quartz `L/W/#` extensions. Cron uses the Mac's local timezone, skips nonexistent spring-forward times, and treats both occurrences of a repeated fall-back minute as distinct. Next occurrences are searched up to eight years ahead.
+
+The app checks every thirty seconds while open. On reopening it considers only the latest missed occurrence, never an entire backlog. **Pause today**, **Turn off**, and schedule changes prevent replay of earlier occurrences. Routines live in `~/.config/waifu/routines.json`.
+
+Each occurrence is claimed durably before dispatch. **History** shows the newest fifty runs, including their original prompt/target snapshot in storage, assignment, delivery state and result note. Removing a routine or session does not remove its history. Waifus and users can read all history through:
+
+```sh
+waifu routine list
+waifu routine history [ROUTINE_ID]          # newest 100; omit ID for all routines
+waifu routine history ROUTINE_ID --before TIMESTAMP
+waifu routine get RUN_ID                    # full original input and result
+```
+
+The assigned waifu runs `waifu routine start RUN_ID`, then `waifu routine complete RUN_ID --note-file FILE` or `waifu routine fail RUN_ID --note-file FILE`. Completion is explicit, not inferred from an idle turn. Only the exact assigned session can report; an Inn restart transfers its active assignments. Delivery failures, missing sessions and interrupted dispatches remain recorded. An uncertain launch is not automatically repeated. Runs without an explicit result stay active while their session exists, preventing overlapping new-waifu runs. History lives in `<WAIFU_HOME>/routine-history.sqlite3` and is not garbage-collected with session state.
+
+## Handoffs at the Inn
+
+**Fresh start with handoff** builds an editable packet containing the recorded objective and quest criteria, active routine assignments, branch/HEAD and changed paths, cached PR/CI state, recorded validation commands, applicable Key Item references, pending queue context and recent conversation excerpts. Review its remaining-work/decisions section before handing it over. Tool records are labeled evidence: they do not prove a check passed at the current commit. Cached PR checks name the PR commit and whether it matches HEAD.
+
+Unsent messages and drafts remain unsent; including their context does not execute them. Git/context changes invalidate the preview before the old session is stopped. **Rebuild handoff** refreshes the snapshot and replaces edits in the handoff field. Exact conversation resume remains available for the same harness. The handoff is bounded to 20,000 characters, with truncation marked and original sources retained.
 
 ## Quests
 

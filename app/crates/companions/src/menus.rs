@@ -1045,7 +1045,7 @@ mod tests {
     #[test]
     fn manual_comes_from_versioned_chapters_with_shortcuts_and_all_harnesses() {
         let chapters = chapters();
-        assert_eq!(chapters.len(), 9);
+        assert_eq!(chapters.len(), 10);
         assert!(chapters.iter().any(|c| c.body.contains("OpenCode") && c.body.contains("Codex")));
         assert!(chapters.iter().any(|c| c.body.contains("Shift+Enter")));
     }

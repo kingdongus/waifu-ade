@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { clearings, describeClearings, removeClearing } from "./clearings.ts";
+import { routineCLI } from "./routines.ts";
 import { waifudexDispatchCLI } from "./waifudex-dispatch.ts";
 import { harnessCatalog } from "./harness-settings.ts";
 import { memoryCLI } from "./memories.ts";
@@ -82,6 +83,7 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
   waifu run -- <command...>        run a heavy command (type-check, tests, build) once the memory and processor allocations have room for it
   waifu allocation [--json]        the memory and processor allocations, what is in use, and the commands running or waiting
   waifu clearings [project] [--json] the project's waifu worktrees: pull request, CI, and which may be cleaned up
+  waifu routine help               scheduled runs: list, history, get, start, complete and fail
   waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
   waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup
@@ -131,6 +133,10 @@ function table(rows: string[][], head: string[]): string {
 
 export function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
+  if (cmd === "routine") {
+    console.log(JSON.stringify(routineCLI(rest)));
+    return 0;
+  }
   if (cmd === "harnesses") {
     console.log(JSON.stringify(harnessCatalog()));
     return 0;

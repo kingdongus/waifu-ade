@@ -120,6 +120,8 @@ pub struct SavedSession {
 /// A message in a chat's queue.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct QueuedMessage {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub routine_run: Option<String>,
     pub text: String,
     #[serde(default)]
     pub attachments: Vec<ImageAttachment>,
@@ -282,7 +284,7 @@ mod tests {
     #[test]
     fn a_queue_is_kept_with_its_session_and_older_drafts_read_without_one() {
         let mut saved = session();
-        saved.queue = vec![QueuedMessage { text: "Then run the tests".into(), attachments: vec![] }];
+        saved.queue = vec![QueuedMessage { text: "Then run the tests".into(), attachments: vec![], routine_run: None }];
         saved.queue_paused = true;
         let back: SavedSession = serde_json::from_str(&serde_json::to_string(&saved).unwrap()).unwrap();
         assert_eq!(back, saved);

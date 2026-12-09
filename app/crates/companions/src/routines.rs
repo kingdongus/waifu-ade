@@ -22,24 +22,35 @@ fn offset() -> i32 {
 
 /// When a run is, as the user reads it: "09:00" today, "Tue 09:00" later.
 pub(crate) fn when(at: u64, now: u64) -> String {
-    let local = |ms: u64| (ms as i64 + i64::from(offset()) * 60_000).div_euclid(routines::DAY_MS as i64);
-    let minutes = (at as i64 + i64::from(offset()) * 60_000).rem_euclid(routines::DAY_MS as i64) / 60_000;
-    let time = format!("{:02}:{:02}", minutes / 60, minutes % 60);
-    match local(at) - local(now) {
+    use chrono::TimeZone;
+    let Some(scheduled) = chrono::Local.timestamp_millis_opt(at as i64).single() else { return "unknown time".into() };
+    let Some(current) = chrono::Local.timestamp_millis_opt(now as i64).single() else { return "unknown time".into() };
+    let time = scheduled.format("%H:%M").to_string();
+    match scheduled.date_naive().signed_duration_since(current.date_naive()).num_days() {
         0 => time,
         1 => format!("tomorrow {time}"),
-        _ => format!("{} {time}", routines::DAY_NAMES[(local(at) + 3).rem_euclid(7) as usize]),
+        2..=6 => scheduled.format("%a %H:%M").to_string(),
+        _ => scheduled.format("%d %b %Y %H:%M %Z").to_string(),
     }
 }
 
 /// What a waifu's chat says of its routines: the next run, or how many; paused when all of them are.
 fn routine_line(all: &[Routine], m: &Member, now: u64, offset: i32) -> Option<RoutineLine> {
-    let mine: Vec<&Routine> = all.iter().filter(|r| r.enabled && r.character == m.character && r.project == m.project).collect();
+    let mine: Vec<&Routine> = all
+        .iter()
+        .filter(|r| {
+            r.enabled
+                && !r.spawn_new
+                && r.character == m.character
+                && r.project == m.project
+                && (r.terminal.is_empty() || (r.terminal == m.terminal && r.spawn == m.spawn))
+        })
+        .collect();
     if mine.is_empty() {
         return None;
     }
     let paused = mine.iter().all(|r| r.paused_until.is_some_and(|u| u > now));
-    let next = mine.iter().filter_map(|r| r.next_scheduled(now, offset).map(|t| (t, r.name.clone()))).min();
+    let next = mine.iter().filter_map(|r| r.next_local(now, offset).map(|t| (t, r.name.clone()))).min();
     let text = match next {
         Some((t, name)) if mine.len() == 1 => format!("{name} · next {}", when(t, now)),
         Some((t, name)) => format!("{} routines · next {name}, {}", mine.len(), when(t, now)),
@@ -65,7 +76,14 @@ impl Main {
 
     /// The live local waifu a routine is for: its character, in its project.
     fn routine_member(&self, r: &Routine) -> Option<Member> {
-        self.hub_members.iter().find(|m| !m.terminal.contains('/') && m.character == r.character && m.project == r.project).cloned()
+        let mut matches = self.hub_members.iter().filter(|m| {
+            !m.terminal.contains('/')
+                && m.character == r.character
+                && m.project == r.project
+                && (r.terminal.is_empty() || (r.terminal == m.terminal && r.spawn == m.spawn))
+        });
+        let member = matches.next()?.clone();
+        matches.next().is_none().then_some(member)
     }
 
     /// Gives each routine due now to its waifu, and says what became of it.
@@ -73,18 +91,66 @@ impl Main {
         let home = companion_state::waifu_home();
         let Ok(all) = routines::read(&home) else { return };
         // Before the field has its waifus (just started, herdr-core not answering), nothing is given or missed.
-        if self.hub_members.is_empty() || self.core.read(cx).client.is_none() {
+        if self.core.read(cx).client.is_none() {
             return self.show_routines(&all, cx);
         }
+        let repo = self.repo.clone();
+        let app_home = home.clone();
+        cx.background_executor()
+            .spawn(async move {
+                let _ = crate::helpers::run_cli(&repo, &app_home, "routine", &["reconcile".into()]);
+            })
+            .detach();
         let (now, offset) = (now_ms(), offset());
         let mut done: Vec<(String, u64, i64, Option<String>)> = vec![];
         for r in &all {
-            let Some((at, day)) = r.due(now, offset) else { continue };
+            let Some((at, day)) = r.due_local(now, offset) else { continue };
             // Given already in this run of the app (its record may not have been written): not again.
-            if !self.routines_given.insert((r.id.clone(), day)) {
+            if !self.routines_given.insert((r.id.clone(), at as i64)) {
                 continue;
             }
-            let note = match self.routine_member(r) {
+            let member = if r.spawn_new { None } else { self.routine_member(r) };
+            let run = match routines::history::claim(
+                &home,
+                r,
+                at,
+                now,
+                member.as_ref().map_or("", |m| m.terminal.as_str()),
+                member.as_ref().map_or("", |m| m.spawn.as_str()),
+            ) {
+                Ok(Some(run)) => run,
+                Ok(None) => continue,
+                Err(error) => {
+                    self.routines_given.remove(&(r.id.clone(), at as i64));
+                    self.sticky_toasts.push(("Routines".into(), error));
+                    continue;
+                }
+            };
+            if r.spawn_new {
+                let repo = self.repo.clone();
+                let app_home = home.clone();
+                let name = r.name.clone();
+                let run_id = run.id.clone();
+                cx.spawn(async move |this, cx| {
+                    let result = cx
+                        .background_executor()
+                        .spawn(async move { crate::helpers::run_cli(&repo, &app_home, "routine", &["launch".into(), run_id]) })
+                        .await;
+                    let _ = this.update(cx, |main, cx| {
+                        match result {
+                            Ok(_) => main
+                                .toasts
+                                .push((format!("Routine · {name}"), "Run recorded. See its history for the launch result.".into())),
+                            Err(error) => main.sticky_toasts.push((format!("Routine · {name}"), error)),
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+                done.push((r.id.clone(), at, day, None));
+                continue;
+            }
+            let note = match member {
                 None => Some(format!("{} was not on the field in {}.", self.name_of(&r.character).0, basename(&r.project))),
                 Some(member) => {
                     let view = self.chat(&member.terminal).unwrap_or_else(|| {
@@ -92,7 +158,7 @@ impl Main {
                         view.update(cx, |v, cx| v.sync_local_draft(window, cx));
                         view
                     });
-                    if view.update(cx, |v, cx| v.queue_routine(r.text.clone(), cx)) {
+                    if view.update(cx, |v, cx| v.queue_routine(routines::history::prompt(&run), run.id.clone(), cx)) {
                         let paused = view.read(cx).queue_is_paused();
                         if self.chat(&member.terminal).is_none() && !self.queued_chats.iter().any(|(t, _)| *t == member.terminal) {
                             self.queued_chats.push((member.terminal.clone(), view));
@@ -113,6 +179,11 @@ impl Main {
                     }
                 }
             };
+            if let Err(error) =
+                routines::history::dispatched(&home, &run, if note.is_some() { "skipped" } else { "queued" }, note.as_deref().unwrap_or(""))
+            {
+                self.sticky_toasts.push(("Routine history".into(), error));
+            }
             if let Some(n) = &note {
                 self.sticky_toasts.push((format!("Routine · {}", r.name), n.clone()));
             }
@@ -145,7 +216,8 @@ impl Main {
     /// The Hub's clocks and each open chat's routine line, as the routines are now.
     pub(crate) fn show_routines(&mut self, all: &[Routine], cx: &mut Context<Self>) {
         let (now, offset) = (now_ms(), offset());
-        let with: HashSet<(String, String)> = all.iter().filter(|r| r.enabled).map(|r| (r.character.clone(), r.project.clone())).collect();
+        let with: HashSet<(String, String)> =
+            all.iter().filter(|r| r.enabled && !r.spawn_new).map(|r| (r.character.clone(), r.project.clone())).collect();
         self.hub.update(cx, |h, cx| h.set_routined(with, cx));
         let chats: Vec<(Member, gpui::Entity<crate::chat::ChatView>)> = self
             .hub_members
@@ -174,7 +246,12 @@ impl Main {
         let now = now_ms();
         let until = routines::tomorrow(now, offset());
         let result = routines::update(&companion_state::waifu_home(), |list| {
-            for r in list.iter_mut().filter(|r| r.character == member.character && r.project == member.project) {
+            for r in list.iter_mut().filter(|r| {
+                !r.spawn_new
+                    && r.character == member.character
+                    && r.project == member.project
+                    && (r.terminal.is_empty() || (r.terminal == member.terminal && r.spawn == member.spawn))
+            }) {
                 r.paused_until = pause.then_some(until);
                 if !pause {
                     r.created = r.created.max(now);

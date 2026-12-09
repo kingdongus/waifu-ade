@@ -83,7 +83,7 @@ impl ChatView {
             self.error = Some("A command cannot wait in the queue. Send it when the waifu is at rest.".into());
             return cx.notify();
         }
-        self.queue.push(Queued { text: body, attachments: std::mem::take(&mut self.attachments) });
+        self.queue.push(Queued { text: body, attachments: std::mem::take(&mut self.attachments), routine_run: None });
         self.set_draft("", window, cx);
         self.flush_draft(cx);
         self.history = None;
@@ -93,11 +93,11 @@ impl ChatView {
 
     /// A routine's message, put at the end of the queue: sent when the waifu is at rest, after what waits
     /// before it. False when the queue could not be saved (nothing is queued then).
-    pub(crate) fn queue_routine(&mut self, text: String, cx: &mut Context<Self>) -> bool {
+    pub(crate) fn queue_routine(&mut self, text: String, run: String, cx: &mut Context<Self>) -> bool {
         if self.queue.is_empty() {
             self.queue_spawn = self.term_info(cx).1;
         }
-        self.queue.push(Queued { text, attachments: vec![] });
+        self.queue.push(Queued { text, attachments: vec![], routine_run: Some(run) });
         if !self.save_queue(cx) {
             self.queue.pop();
             return false;
@@ -213,6 +213,21 @@ impl ChatView {
             self.error = Some("A queued message was not sent: the queue could not be saved.".into());
             return cx.notify();
         }
+        if let Some(run) = &next.routine_run
+            && let Err(error) = companion_state::routines::history::delivery(
+                &companion_state::waifu_home(),
+                run,
+                "delivering",
+                "Sending to the terminal; delivery may be uncertain if the app stops here.",
+                now,
+            )
+        {
+            self.queue.insert(i, next);
+            self.queue_paused = true;
+            self.save_queue(cx);
+            self.error = Some(error);
+            return cx.notify();
+        }
         let shown = if next.text.is_empty() { "What does this image show?".to_string() } else { next.text.clone() };
         let payload = text::image_prompt(&next.text, &next.attachments);
         let known: HashSet<String> = self.items.iter().map(|m| m.id.clone()).collect();
@@ -233,6 +248,18 @@ impl ChatView {
             let result = task.await;
             let _ = this.update(cx, |v, cx| {
                 v.sending = false;
+                if let Some(run) = &next.routine_run {
+                    let (status, note) = if result.is_ok() {
+                        ("delivered", "Sent to the terminal; awaiting an explicit run report.")
+                    } else {
+                        ("queued", "Send failed; queue paused for the user.")
+                    };
+                    if let Err(error) =
+                        companion_state::routines::history::delivery(&companion_state::waifu_home(), run, status, note, now_ms())
+                    {
+                        v.error = Some(error);
+                    }
+                }
                 if v.terminal != sent_scope.0 || v.term_info(cx).1 != sent_scope.1 {
                     // Another session sits in this chat now: the bubble was for the one before.
                     v.pending.retain(|p| p.ts != now);
@@ -255,6 +282,7 @@ impl ChatView {
                             v.queue.insert(at, next);
                             // Not tried again by itself: the user sees why and resumes.
                             v.queue_paused = true;
+                            v.save_queue(cx);
                             v.error = Some(format!("A queued message was not sent: {e}"));
                         }
                     }
@@ -826,6 +854,15 @@ impl ChatView {
                         if i < v.queue.len() {
                             if v.draft(cx).trim().is_empty() && v.attachments.is_empty() {
                                 let taken = v.queue.remove(i);
+                                if let Some(run) = &taken.routine_run {
+                                    let _ = companion_state::routines::history::delivery(
+                                        &companion_state::waifu_home(),
+                                        run,
+                                        "queued",
+                                        "Moved to the user's draft for editing; not yet sent.",
+                                        now_ms(),
+                                    );
+                                }
                                 v.set_draft(&taken.text, window, cx);
                                 v.attachments = taken.attachments;
                                 v.queue_paused &= !v.queue.is_empty();
@@ -840,7 +877,24 @@ impl ChatView {
                         crate::controls::hint(presentation::control(format!("queue-remove-{i}"), "×"), "Remove from the queue").on_click(
                             cx.listener(move |v, _, _, cx| {
                                 if i < v.queue.len() {
-                                    v.queue.remove(i);
+                                    let removed = v.queue.remove(i);
+                                    if !v.save_queue(cx) {
+                                        v.queue.insert(i, removed);
+                                        v.error = Some("The message was not removed: the queue could not be saved.".into());
+                                        return cx.notify();
+                                    }
+                                    if let Some(run) = &removed.routine_run
+                                        && let Err(error) = companion_state::routines::history::delivery(
+                                            &companion_state::waifu_home(),
+                                            run,
+                                            "cancelled",
+                                            "Removed from the chat queue by the user.",
+                                            now_ms(),
+                                        )
+                                    {
+                                        v.error = Some(error);
+                                        return cx.notify();
+                                    }
                                     v.queue_paused &= !v.queue.is_empty();
                                 }
                                 cx.notify();

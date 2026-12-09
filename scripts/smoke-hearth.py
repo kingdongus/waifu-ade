@@ -311,6 +311,7 @@ CASES["party-cards-partial"] = dict(CASES["party-cards-gallery"],vitals="partial
 CASES["party-cards-rest"] = dict(count=1,inn=True,args=["--panel","party","--window","1440x960","--steps","3.1 click party-*-rest"],window="panel:inn")
 CASES["inn"] = dict(count=1, inn=True, args=["--panel","inn"], window="panel:inn")
 CASES["inn-handoff"] = dict(count=1, inn="handoff", args=["--panel","inn","--window","600x620"], window="panel:inn")
+CASES["inn-rich-handoff"] = dict(count=1, inn="rich", args=["--panel","inn","--window","1440x1100"], window="panel:inn")
 # The Inn opens with the keyboard on Rest once the preview is read; Right goes on to Refresh.
 CASES["inn-keys"] = dict(count=1, inn=True, seconds=6, args=["--panel","inn","--steps","4.5 press right"], window="panel:inn")
 CASES["inn-escape"] = dict(count=1, inn=True, args=["--panel","inn","--press","escape"], window="windows=[]")
@@ -560,7 +561,7 @@ CASES["chat-queue-closed"] = dict(count=1, idle=True, expected=0, accept_send=Tr
 # And the app: a queue saved when it last quit is sent on the next start, with no chat open.
 # A routine that came due a minute ago is queued in its waifu's chat and sent, the waifu being at rest.
 CASES["routine-runs"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=16,
-    routines=[dict(name="CI on main", text="Check CI on main", **{"in": -1})], expected_sends=["Check CI on main"], window="windows=[]")
+    routines=[dict(name="CI on main", text="Check CI on main", **{"in": -1})], expected_sends=[], routine_history_expect="delivered", window="windows=[]")
 # Its chat says when the next run is, with a pause for the rest of today; the Workshop lists it.
 CASES["routine-chat-line"] = dict(count=1, idle=True, expected=0, seconds=5,
     routines=[dict(name="CI on main", text="Check CI on main", **{"in": 120})], args=["--terminal","tH0","--tab","chat"], window="windows=[]")
@@ -569,6 +570,8 @@ CASES["routine-panel"] = dict(count=1, seconds=5, routines=[dict(name="CI on mai
     dict(name="Standup notes", text="Write what you did yesterday", **{"in": 600})], args=["--panel","routines"], window="panel:routines")
 # Opened from its place on the bottom bar, after the Dispatch Hall.
 CASES["routine-toolbar"] = dict(CASES["routine-panel"], args=["--steps","3.0 click toolbar-7"])
+CASES["routine-new-cron"] = dict(CASES["routine-panel"], args=["--panel","routines","--window","1500x1000","--steps","3.0 click routine-mode-true; 3.5 click routine-schedule; 3.8 press cmd-a; 4.0 press * / 1 5 space 9 - 1 7 space * space * space m o n - f r i"], seconds=6)
+CASES["routine-history"] = dict(CASES["routine-runs"], args=["--panel","routines","--window","1500x1000","--steps","14.0 click routine-history-0"], window="panel:routines", seconds=17)
 CASES["chat-queue-restored"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=5, saved_queue=["Saved before the app quit"], expected_sends=["Saved before the app quit"], window="windows=[]")
 CASES["chat-queue-send-now"] = dict(CASES["chat-queue"], seconds=7, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 5.2 click queue-send-0"], stdout_expect=["queued=0"])
 CASES["chat-overhaul-draft-close"] = dict(CASES["chat-overhaul-wide"],args=CASES["chat-overhaul-wide"]["args"]+["--type","Keep this draft","--click-at","916,90"],saved_chat_draft="Keep this draft")
@@ -1429,8 +1432,10 @@ def run(name, spec, output, binary=None):
             helper.write_text("#!/bin/sh\nprintf '%s\\n' '" + json.dumps(catalog) + "'\n"); helper.chmod(0o755)
         if spec.get("inn"):
             helpers = home / "helpers"; helpers.mkdir()
-            preview = {"ready": True, "session": None if spec["inn"] == "handoff" else "conversation-12345678", "token":"test", "agent":"codex", "quests":1,
+            preview = {"ready": True, "session": None if spec["inn"] in ("handoff", "rich") else "conversation-12345678", "token":"test", "agent":"codex", "quests":1,
                        "brief":"Continue the rendering pass. Preserve sprite anchors, keep terrain low-contrast, and run the native viewport checks before committing."}
+            if spec["inn"] == "rich":
+                preview["brief"] = "Handoff for Mina\nWorktree: /hearth-smoke/project-0\n\n## Objective and task criteria\nFinish the pagination fix; verify the second page does not repeat results.\n\n## Remaining work, decisions, and unresolved questions\nVerify keyboard navigation after the latest edit.\n\n## Captured repository facts\nBranch: companion/pagination\nHEAD: abc123\n M src/search.ts\n\n## Recorded validation evidence\nEarlier tests returned successfully, but their commit is unverified. Re-run after changes.\n\n## Unsent context\nQueue paused. These are NOT delivered instructions.\n1. Check empty states too."
             helper = helpers / "companion-rest"
             helper.write_text("#!/usr/bin/env python3\nimport json\nprint(json.dumps(" + repr(preview) + "))\n")
             helper.chmod(0o700)
@@ -2088,7 +2093,18 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             painted = int(re.search(r"sky_swirl=(\d+)", result.stdout)[1]); low, high = spec["swirl"]
             assert low <= painted <= high, (name, painted)
         if "expected_sends" in spec:
-            assert spec.get("sent_texts", []) == spec["expected_sends"], (name, spec.get("sent_texts"))
+            if spec.get("routine_history_expect"):
+                import sqlite3
+                with sqlite3.connect(home / "routine-history.sqlite3") as connection:
+                    runs = [json.loads(row[0]) for row in connection.execute("SELECT payload FROM runs")]
+                assert len(runs) == 1, (name, runs)
+                record = runs[0]
+                assert record["status"] == spec["routine_history_expect"], (name, record)
+                sent = spec.get("sent_texts", [])
+                assert len(sent) == 1 and sent[0].startswith("Check CI on main\n\nRoutine run: " + record["id"]), (name, sent)
+                assert "waifu routine complete " + record["id"] in sent[0], (name, sent)
+            else:
+                assert spec.get("sent_texts", []) == spec["expected_sends"], (name, spec.get("sent_texts"))
         for text in spec.get("stdout_expect", []):
             # On a miss, the lines that speak of the same thing as well as the output's end.
             assert text in result.stdout, (name, text, [l for l in result.stdout.splitlines() if text.split("=")[0] in l][:4], result.stdout[-3000:])
