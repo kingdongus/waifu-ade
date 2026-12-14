@@ -67,6 +67,17 @@ off, notice titles and answers can contain sensitive text. Disconnect in Worksho
 Keychain credential and local routing history. If the token leaked, revoke it with @BotFather.
 Desktop chat history and messages already delivered to Telegram remain.
 
+The optional [Signal bridge](docs/adr/signal-dispatch.md) uses a dedicated account. Linking
+lets the local signal-cli process receive messages for that entire account. Keep its device
+keys under Waifu ADE’s `signal/device` folder private. Pair only from your personal account.
+The first direct sender of the single-use command gets access. Confirm the pairing on your
+phone before you share any projects. Anyone with access to that account can start work in
+shared sessions and receive sensitive answers, even with previews off.
+
+Disconnect in Workshop to clear the local device, routing history and Keychain binding.
+Also unlink Waifu ADE under Linked Devices on the dedicated phone. Delivered messages and
+normal ADE chat history remain. Both bridges use separate account and project settings.
+
 ## Reporting a vulnerability
 
 Use GitHub's private vulnerability reporting for this repository. If it is unavailable,

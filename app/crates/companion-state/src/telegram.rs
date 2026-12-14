@@ -1,4 +1,4 @@
-//! Wire types for the app's local Telegram bridge.
+//! Shared private messenger types and Telegram's local configuration.
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -15,8 +15,9 @@ pub struct Filters {
 #[derive(Clone, Default, PartialEq)]
 pub struct Status {
     pub filters: Filters,
-    pub bot: String,  // username without @
-    pub code: String, // short-lived pairing code, never the token
+    pub bot: String,      // Telegram username or linked Signal ACI
+    pub link_uri: String, // Signal provisioning QR, memory only
+    pub code: String,     // short-lived pairing code, never the token
     pub account: Option<i64>,
     pub enabled: bool,
     pub busy: bool,
@@ -25,6 +26,7 @@ pub struct Status {
 
 #[derive(Clone)]
 pub enum Action {
+    Link,            // Signal linked device
     Connect(String), // secret token from a masked input
     Pair,            // regenerate pairing code
     Enable(bool),
@@ -56,10 +58,21 @@ pub struct Snapshot {
     pub signals: Vec<Signal>,
 }
 
+/// Old saved queues came from Telegram. Even colliding message/account IDs
+/// must never cross from one messenger to the other.
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Channel {
+    #[default]
+    Telegram,
+    Signal,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Route {
+    #[serde(default)]
+    pub channel: Channel,
     pub account: i64,
-    pub message: i64, // incoming telegram message id
+    pub message: i64, // incoming Telegram ID or Signal timestamp
     pub target: Target,
 }
 

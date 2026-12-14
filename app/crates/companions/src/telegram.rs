@@ -1,13 +1,14 @@
-//! An opt-in bridge to one private Telegram chat. Only the UI thread touches sessions. The
+//! Independent, opt-in bridges for Telegram and Signal. Only the UI thread touches sessions. The
 //! worker owns the bot, cursor and Keychain and asks for a fresh view before each delivery.
 mod api;
 #[cfg(feature = "selftest")]
 mod fixture;
+mod signal;
 mod worker;
 
 use crate::Main;
 use companion_hub::world::{Member, basename};
-use companion_state::telegram::{Action, Filters, Reply, Response, Signal, Snapshot, Status, Target};
+use companion_state::telegram::{Action, Channel, Filters, Reply, Response, Signal, Snapshot, Status, Target};
 use futures::{StreamExt, channel::mpsc as events};
 use gpui::{Context, Window};
 use std::sync::{
@@ -44,8 +45,22 @@ enum Event {
 }
 
 impl Main {
-    pub(crate) fn telegram_action(&mut self, action: Action, cx: &mut Context<Self>) {
-        let bridge = &mut self.telegram;
+    fn bridge(&self, channel: Channel) -> &Bridge {
+        match channel {
+            Channel::Telegram => &self.telegram,
+            Channel::Signal => &self.signal,
+        }
+    }
+
+    fn bridge_mut(&mut self, channel: Channel) -> &mut Bridge {
+        match channel {
+            Channel::Telegram => &mut self.telegram,
+            Channel::Signal => &mut self.signal,
+        }
+    }
+
+    pub(crate) fn mobile_action(&mut self, channel: Channel, action: Action, cx: &mut Context<Self>) {
+        let bridge = self.bridge_mut(channel);
         if bridge.status.busy && !matches!(action, Action::Filter(_) | Action::Enable(_) | Action::Disconnect) {
             return;
         }
@@ -69,23 +84,26 @@ impl Main {
         bridge.epoch.version = bridge.epoch.current.fetch_add(1, Ordering::AcqRel) + 1;
         bridge.status.busy = bridge.commands.as_ref().is_some_and(|tx| tx.send((bridge.epoch.version, action)).is_ok());
         if !bridge.status.busy {
-            bridge.status.error = "Telegram stopped. Restart Waifu ADE to reconnect.".into();
+            bridge.status.error = "The bridge stopped. Restart Waifu ADE to reconnect.".into();
         }
         cx.notify();
     }
 
-    pub(super) fn watch_telegram(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn watch_mobile(&mut self, channel: Channel, window: &mut Window, cx: &mut Context<Self>) {
         let (tx, rx) = mpsc::channel();
-        self.telegram.commands = Some(tx);
-        let epoch = self.telegram.epoch.clone();
+        self.bridge_mut(channel).commands = Some(tx);
+        let epoch = self.bridge(channel).epoch.clone();
         let home = self.app_home.clone();
         let (events, mut incoming) = events::unbounded();
-        std::thread::spawn(move || worker::run(home, epoch, rx, events));
+        std::thread::spawn(move || match channel {
+            Channel::Telegram => worker::run(home, epoch, rx, events),
+            Channel::Signal => signal::run(home, epoch, rx, events),
+        });
         cx.spawn_in(window, async move |this, cx| {
             while let Some((version, event)) = incoming.next().await {
                 if this
                     .update_in(cx, |main, window, cx| {
-                        if version != main.telegram.epoch.version {
+                        if version != main.bridge(channel).epoch.version {
                             return;
                         }
                         match event {
@@ -93,23 +111,26 @@ impl Main {
                                 // Restored prompts wait for the worker to own the lock and
                                 // check the account against Keychain.
                                 if !status.enabled || verified {
-                                    main.telegram.mailbox.apply(&status);
+                                    main.bridge(channel).mailbox.apply(&status);
                                 }
-                                if main.telegram.status != status {
-                                    main.telegram.status = status;
+                                if main.bridge(channel).status != status {
+                                    main.bridge_mut(channel).status = status;
                                     cx.notify();
                                 }
                             }
                             Event::Snapshot(tx) => {
                                 main.refresh_inbox(false, cx);
                                 main.hub.update(cx, |hub, cx| hub.refresh_for_telegram(cx));
-                                if let Some(snapshot) = main.telegram_snapshot(cx) {
-                                    let _ = tx.send((snapshot, main.telegram.mailbox.drain()));
+                                if let Some(snapshot) = main.mobile_snapshot(channel, cx) {
+                                    let _ = tx.send((snapshot, main.bridge(channel).mailbox.drain()));
                                 }
                             }
                             Event::Reply(reply, tx) => {
                                 let route = reply.route.clone();
-                                let result = if main.telegram_snapshot(cx).is_some_and(|s| accepts(&s, &reply)) {
+                                let result = if route.channel == channel
+                                    && Some(route.account) == main.bridge(channel).status.account
+                                    && main.mobile_snapshot(channel, cx).is_some_and(|s| accepts(&s, &reply))
+                                {
                                     main.telegram_reply(reply, window, cx)
                                 } else {
                                     Err("That request or session has changed. Check /pending or /waifus.".into())
@@ -128,8 +149,8 @@ impl Main {
         .detach();
     }
 
-    fn telegram_snapshot(&self, cx: &gpui::App) -> Option<Snapshot> {
-        let status = &self.telegram.status;
+    fn mobile_snapshot(&self, channel: Channel, cx: &gpui::App) -> Option<Snapshot> {
+        let status = &self.bridge(channel).status;
         let core = self.core.read(cx);
         if !status.enabled || status.account.is_none() || core.client.is_none() || !self.inbox.ready() {
             return None;

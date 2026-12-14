@@ -280,7 +280,7 @@ pub struct ChatView {
     /// The waifu's routines, as the header says them.
     routine_line: Option<RoutineLine>,
     /// Telegram prompts sent to the terminal, each until its turn ends; kept in memory only.
-    pub(crate) telegram_mailbox: telegram::Mailbox,
+    pub(crate) mobile_mail: telegram::Mailboxes,
     telegram_watches: Vec<telegram::Watch>,
     /// The prompt last sent to her, by hand or from the queue: when, and whether her turn for it was
     /// seen to start. The queue's own record: `waiting` is the row's, and a reply of the turn before
@@ -450,7 +450,7 @@ impl ChatView {
             queue_spawn: None,
             queue_paused: false,
             routine_line: None,
-            telegram_mailbox: Default::default(),
+            mobile_mail: Default::default(),
             telegram_watches: vec![],
             last_sent: None,
             error: None,
@@ -504,11 +504,11 @@ impl ChatView {
         // What was queued was meant for the session before, and so were the turns followed for Telegram.
         for q in self.queue.drain(..) {
             if let Some(t) = q.telegram {
-                self.telegram_mailbox.post(t.route, telegram::REPLACED);
+                self.mobile_mail.post(t.route, telegram::REPLACED);
             }
         }
         for w in self.telegram_watches.drain(..) {
-            self.telegram_mailbox.post(w.route, telegram::ENDED);
+            self.mobile_mail.post(w.route, telegram::ENDED);
         }
         self.queue_paused = false;
         self.last_sent = None;

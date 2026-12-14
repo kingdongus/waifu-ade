@@ -559,7 +559,8 @@ impl Main {
         let view = cx.new(|cx| ChatView::new(m.terminal.clone(), self.core.clone(), self.roster.clone(), window, cx));
         let line = self.routine_line_for(m);
         view.update(cx, |v, cx| {
-            v.telegram_mailbox = self.telegram.mailbox.clone();
+            v.mobile_mail =
+                crate::chat::telegram::Mailboxes { telegram: self.telegram.mailbox.clone(), signal: self.signal.mailbox.clone() };
             v.set_routine_line(line, cx);
         });
         let original = m.clone();

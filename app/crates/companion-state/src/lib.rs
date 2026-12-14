@@ -22,6 +22,7 @@ pub mod reviews;
 pub mod routines;
 pub mod seen;
 pub mod settings;
+pub mod signal;
 pub mod snippets;
 pub mod telegram;
 pub mod telegram_bot;

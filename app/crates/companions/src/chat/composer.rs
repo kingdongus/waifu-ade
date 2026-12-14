@@ -208,7 +208,7 @@ impl ChatView {
         }
         // A Telegram prompt goes only to the exact session it was written for, and never while something
         // waits for an answer: dropped then, and its sender told.
-        if self.queue[i].telegram.is_some() && !self.telegram_mailbox.ready() {
+        if self.queue[i].telegram.as_ref().is_some_and(|t| !self.mobile_mail.for_route(&t.route).ready()) {
             return;
         }
         if let Some(t) = &self.queue[i].telegram
@@ -217,7 +217,7 @@ impl ChatView {
             let route = t.route.clone();
             self.queue.remove(i);
             if self.save_queue(cx) {
-                self.telegram_mailbox.post(route, why);
+                self.mobile_mail.post(route, why);
             } else {
                 self.queue_paused = true;
                 self.error = Some("A queued message was not sent: the queue could not be saved.".into());
@@ -286,7 +286,7 @@ impl ChatView {
                     // Another session sits in this chat now: the bubble was for the one before.
                     v.pending.retain(|p| p.ts != now);
                     if let Some(t) = &next.telegram {
-                        v.telegram_mailbox.post(t.route.clone(), super::telegram::ENDED);
+                        v.mobile_mail.post(t.route.clone(), super::telegram::ENDED);
                     }
                 } else {
                     match result {

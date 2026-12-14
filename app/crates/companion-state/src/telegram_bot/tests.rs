@@ -148,7 +148,7 @@ fn a_reply_to_a_notice_routes_to_its_live_signal() {
     let reply = bot.update(&mut api, &s, &msg(50, "  yes, go ahead ", Some(notice))).unwrap().expect("routed");
     assert_eq!(reply.text, "yes, go ahead");
     assert_eq!(reply.signal, Some(("a".into(), 3)));
-    assert_eq!(reply.route, Route { account: ME, message: 50, target: t.clone() });
+    assert_eq!(reply.route, Route { channel: Channel::Telegram, account: ME, message: 50, target: t.clone() });
     assert_eq!(api.calls.len(), calls, "the caller confirms, not the bot");
     assert!(bot.update(&mut api, &s, &msg(50, "yes, go ahead", Some(notice))).unwrap().is_none(), "a redelivered update is ignored");
     // Survives a restart, still one delivery.
@@ -268,7 +268,7 @@ fn long_answers_are_split_and_each_part_is_replyable() {
     let mut bot = Bot::open(&h, ME, BOT).unwrap();
     let para = "word ".repeat(300); // 1500 chars
     let answer = [para.as_str(); 6].join("\n\n");
-    let route = Route { account: ME, message: 55, target: t.clone() };
+    let route = Route { channel: Channel::Telegram, account: ME, message: 55, target: t.clone() };
     let response = Response { route, text: answer };
     api.fail_at = Some(1);
     assert!(bot.respond(&mut api, &s, &response).is_err());
@@ -321,7 +321,12 @@ fn the_state_file_holds_no_message_text() {
     bot.sync(&mut api, &s).unwrap();
     let last = api.last_id();
     bot.update(&mut api, &s, &msg(5, "my private words", Some(last))).unwrap();
-    bot.respond(&mut api, &s, &Response { route: Route { account: ME, message: 5, target: t }, text: "an answer".into() }).unwrap();
+    bot.respond(
+        &mut api,
+        &s,
+        &Response { route: Route { channel: Channel::Telegram, account: ME, message: 5, target: t }, text: "an answer".into() },
+    )
+    .unwrap();
     let saved = std::fs::read_to_string(store::path(&h, ME, BOT)).unwrap();
     assert!(!saved.contains("question a") && !saved.contains("private words") && !saved.contains("an answer"));
     let _ = std::fs::remove_dir_all(&h);
@@ -353,8 +358,33 @@ fn a_response_for_another_account_is_refused() {
     let t = target(1);
     let mut api = Fake::default();
     let mut bot = Bot::open(&h, ME, BOT).unwrap();
-    let r = Response { route: Route { account: ME + 1, message: 5, target: t.clone() }, text: "hi".into() };
+    let r = Response { route: Route { channel: Channel::Telegram, account: ME + 1, message: 5, target: t.clone() }, text: "hi".into() };
     assert!(bot.respond(&mut api, &snap(vec![t], vec![]), &r).is_err());
     assert!(api.calls.is_empty());
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn restored_telegram_routes_and_signal_responses_never_cross_channels() {
+    let h = home("channels");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![signal("a", 1, &t, true)]);
+    let mut api = Fake::default();
+    let mut telegram = Bot::open(&h, ME, BOT).unwrap();
+    let mut phone = Bot::signal(&h, ME).unwrap();
+    phone.sync(&mut api, &s).unwrap();
+    let id = api.last_id();
+    let old = serde_json::from_value(json!({"account":ME, "message":100, "target":t})).unwrap();
+    let reply = phone.incoming(&mut api, &s, 100, Some("go"), Some(id)).unwrap().unwrap();
+    let a = Response { route: old, text: "Telegram only".into() };
+    let b = Response { route: reply.route, text: "Signal only".into() };
+    api.calls.clear();
+    assert!(phone.respond(&mut api, &s, &a).is_err());
+    assert!(telegram.respond(&mut api, &s, &b).is_err());
+    assert!(api.calls.is_empty());
+    phone.respond(&mut api, &s, &b).unwrap();
+    telegram.respond(&mut api, &s, &a).unwrap();
+    let mut restored = Bot::signal(&h, ME).unwrap();
+    assert!(restored.incoming(&mut api, &s, 100, Some("go"), Some(id)).unwrap().is_none());
     let _ = std::fs::remove_dir_all(&h);
 }

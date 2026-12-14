@@ -296,6 +296,7 @@ mod tests {
     fn a_queue_is_kept_with_its_session_and_older_drafts_read_without_one() {
         let mut saved = session();
         let route = crate::telegram::Route {
+            channel: crate::telegram::Channel::Telegram,
             account: 7,
             message: 99,
             target: crate::telegram::Target {

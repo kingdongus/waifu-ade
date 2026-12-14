@@ -25,6 +25,7 @@ place to look before changing that part.
 | Part | File |
 |---|---|
 | Dispatch Hall on Telegram | [Telegram bridge decision and limits](adr/telegram-dispatch.md) |
+| Dispatch Hall on Signal | [Dedicated account and linked device](adr/signal-dispatch.md) |
 | The Hearth, the Beacon, the sky beam | [RUST-HEARTH-V2.md](RUST-HEARTH-V2.md), [HEARTH_TOOLBAR.md](HEARTH_TOOLBAR.md) |
 | Islands and their terrain | [RUST-SATELLITE-TERRAIN.md](RUST-SATELLITE-TERRAIN.md), [RUST-SWAMP-TERRAIN.md](RUST-SWAMP-TERRAIN.md), [RUST-BIOME-IDENTITIES.md](RUST-BIOME-IDENTITIES.md), [ISLAND_LIFECYCLE.md](ISLAND_LIFECYCLE.md) |
 | Plants and creatures on the islands | [ECOLOGICAL_GROWTH.md](ECOLOGICAL_GROWTH.md), [ECOSYSTEM_ART_OVERHAUL.md](ECOSYSTEM_ART_OVERHAUL.md), [FLORA_READABILITY.md](FLORA_READABILITY.md), [AMBIENT_LIFE.md](AMBIENT_LIFE.md) |

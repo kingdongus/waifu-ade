@@ -60,6 +60,17 @@ Keep Waifu ADE open on an awake Mac. In Telegram, send **/newbot** to **@BotFath
 
 Telegram stores project and clearing names, notices, messages and answers in its cloud. Notice previews, pull requests and completion reports are optional. Answers can include private details even when previews are off. Pause to stop the bridge and cancel waiting Telegram messages. Work already started continues. Disconnect to forget the bot on this Mac. Telegram keeps its own chat history.
 
+### Dispatch Hall on Signal
+
+Use two Signal accounts. Your personal phone receives alerts and sends replies. A separate account on another phone sends the alerts. The Mac links to that dedicated account and can receive its conversations. Keep Waifu ADE running on an awake Mac.
+
+1. Install the unofficial [signal-cli helper](https://formulae.brew.sh/formula/signal-cli) in Terminal with `brew install signal-cli`. Keep it current with `brew upgrade signal-cli`.
+2. In **Workshop → Signal**, choose **Link Signal device**. On the **dedicated** phone, open **Signal → Settings → Linked Devices**, [link a device](https://support.signal.org/hc/en-us/articles/360007320551-Linked-Devices), scan the QR code and confirm. Skip history transfer if offered.
+3. From your **personal** account, send the displayed `/pair CODE` directly to the dedicated account within five minutes. Keep the code private and clear the clipboard if you copied it. Wait for confirmation on your personal phone. If the Mac shows a pairing you did not receive, disconnect before sharing anything.
+4. Choose projects in **Workshop → Signal**. Send **/waifus** to the dedicated account. Reply directly to a card with a short message and wait for the queue confirmation and answer. Use **/pending** to see who needs attention. Approvals, reviews and harness questions stay on the Mac.
+
+Signal and Telegram can run together. Each has its own projects, previews, pull request and completion alerts. Notice titles and full answers can contain private information. Pausing Signal cancels waiting Signal prompts and answers. Work already started can continue. To disconnect, choose **Disconnect and forget…** and confirm, then remove Waifu ADE from Linked Devices on the dedicated phone. This leaves your Signal chat history intact.
+
 ## Quests and assignments
 
 Quests are optional. Direct conversations and terminal tasks work without them. Ask any waifu to post unrelated work to the quest board, including a short summary and effort/impact estimates from 1–5 or unknown.

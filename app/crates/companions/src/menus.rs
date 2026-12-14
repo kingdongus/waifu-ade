@@ -5,6 +5,7 @@ mod board;
 mod dispatch;
 mod library;
 mod routines;
+mod signal_setup;
 mod telegram;
 mod workshop;
 use crate::hub::debug_islands;
@@ -98,6 +99,7 @@ pub enum Action {
     Debug(DebugAction),
     /// What the Workshop's Telegram section asks of the bridge.
     Telegram(companion_state::telegram::Action),
+    Signal(companion_state::telegram::Action),
 }
 /// What the Workshop's debug islands section asks of the Hub.
 #[derive(Clone)]
@@ -128,6 +130,7 @@ pub struct Data {
     pub ready: bool,
     /// The Telegram bridge as the Workshop shows it.
     pub telegram: companion_state::telegram::Status,
+    pub signal: companion_state::telegram::Status,
 }
 #[derive(Clone)]
 struct Choice {
@@ -177,6 +180,8 @@ pub struct MenuView {
     /// Why the token given was not handed on.
     telegram_hint: Option<String>,
     telegram_forget_armed: bool,
+    signal_forget_armed: bool,
+    signal_qr: Option<Arc<gpui::RenderImage>>,
     page: Page,
     skin: RpgUi,
     roster: Arc<Roster>,
@@ -287,6 +292,8 @@ impl MenuView {
             telegram_token: None,
             telegram_hint: None,
             telegram_forget_armed: false,
+            signal_forget_armed: false,
+            signal_qr: None,
             harness_catalog: vec![],
             page,
             skin,
@@ -361,6 +368,7 @@ impl MenuView {
         self.focus_on_open = true;
         self.reset_armed = false;
         self.telegram_forget_armed = false;
+        self.signal_forget_armed = false;
         // A page opens on its content, not on the rail a small window had swapped in.
         self.rail_open = false;
         cx.notify();
@@ -373,6 +381,9 @@ impl MenuView {
     pub fn set_data(&mut self, data: Data, width: f32, cx: &mut Context<Self>) {
         if self.data != data || (self.width - width).abs() > 0.5 {
             let changed = self.data.members != data.members || self.data.notices != data.notices || self.data.requests != data.requests;
+            if self.data.signal.link_uri != data.signal.link_uri {
+                self.signal_qr = signal_setup::qr(&data.signal.link_uri);
+            }
             self.data = data;
             self.width = width;
             if changed {
@@ -527,6 +538,7 @@ impl MenuView {
                 ("snippets".into(), "Snippets".into()),
                 ("projects".into(), "Projects & biomes".into()),
                 ("telegram".into(), "Telegram".into()),
+                ("signal".into(), "Signal".into()),
                 ("metaprogression".into(), "Metaprogression".into()),
                 ("debug".into(), "Debug islands".into()),
             ],

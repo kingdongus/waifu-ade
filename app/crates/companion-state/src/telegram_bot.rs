@@ -1,11 +1,11 @@
-//! The paired Telegram conversation: notices for signals, waifu cards, and routing the user's replies.
+//! A paired Telegram or Signal conversation: notices for signals, waifu cards, and routing the user's replies.
 //!
 //! The caller owns the network, pairing and update offsets. It calls `sync` every few seconds with a snapshot
 //! already filtered to what the user shares, `update` for each raw Telegram update, and `respond` for answers
 //! and queue/error notes. Only explicit replies to messages this bot sent reach a waifu; commands never do.
 //! Outgoing text is plain (no parse mode) and holds only the snapshot's labels, states and texts, plus answers which can include sensitive content.
 //!
-//! What was sent is remembered in `<home>/telegram/bot-<bot>-<account>.json` (routing data only, no message
+//! Routes live in `telegram/bot-<bot>-<account>.json` or `signal/routes.json` (routing data only, no message
 //! text), so a restart neither resends old notices nor loses which message belongs to which waifu.
 
 mod store;
@@ -13,7 +13,7 @@ mod store;
 mod tests;
 mod text;
 
-use crate::telegram::{Reply, Response, Route, Signal, Snapshot, Target};
+use crate::telegram::{Channel, Reply, Response, Route, Signal, Snapshot, Target};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 use std::path::Path;
@@ -26,6 +26,31 @@ pub trait Api {
         false
     }
     fn call(&mut self, method: &str, body: Value) -> Result<Value, String>;
+}
+
+/// Native message IDs scope replies. A transport owns its delivery and edit semantics.
+pub trait Messenger {
+    fn deliver(&mut self, account: i64, body: &str, reply_to: Option<i64>) -> Result<i64, String>;
+    fn resolve(&mut self, account: i64, message: i64, text: &str) -> Result<(), String>;
+}
+
+impl<A: Api> Messenger for A {
+    fn resolve(&mut self, account: i64, message: i64, text: &str) -> Result<(), String> {
+        if let Err(e) = self.call("editMessageText", json!({"chat_id": account, "message_id": message, "text": text}))
+            && self.retryable()
+        {
+            return Err(e);
+        }
+        Ok(())
+    }
+    fn deliver(&mut self, account: i64, body: &str, reply_to: Option<i64>) -> Result<i64, String> {
+        let mut call = json!({"chat_id": account, "text": body, "link_preview_options": {"is_disabled": true}});
+        if let Some(m) = reply_to {
+            call["reply_parameters"] = json!({"message_id": m, "allow_sending_without_reply": true});
+        }
+        let result = self.call("sendMessage", call)?;
+        result.get("message_id").and_then(Value::as_i64).ok_or_else(|| "sendMessage returned no message id".to_string())
+    }
 }
 
 /// New notices (including a backlog summary) per `sync`; the rest wait for the next one.
@@ -50,6 +75,7 @@ pub fn private_sender(update: &Value) -> Option<i64> {
 }
 
 pub struct Bot {
+    channel: Channel,
     account: i64,
     bot_id: i64,
     store: Store,
@@ -68,10 +94,21 @@ impl Bot {
 
     pub fn open(home: &Path, account: i64, bot_id: i64) -> Result<Self, String> {
         let store = Store::open(home, account, bot_id)?;
-        Ok(Bot { account, bot_id, store, absent: HashSet::new(), progress: None })
+        Ok(Bot { channel: Channel::Telegram, account, bot_id, store, absent: HashSet::new(), progress: None })
     }
 
-    /// Drop revoked routes without sending even a resolution edit to Telegram.
+    pub fn signal(home: &Path, pairing: i64) -> Result<Self, String> {
+        Ok(Self {
+            channel: Channel::Signal,
+            account: pairing,
+            bot_id: 0,
+            store: Store::at(home.join("routes.json"))?,
+            absent: HashSet::new(),
+            progress: None,
+        })
+    }
+
+    /// Drop revoked routes without sending even a resolution edit.
     pub fn restrict(&mut self, filters: &crate::telegram::Filters) -> Result<(), String> {
         self.store.sent.retain(|_, s| filters.projects.contains_key(&s.target.project));
         self.store.notices.retain(|_, n| filters.projects.contains_key(&n.project));
@@ -79,7 +116,7 @@ impl Bot {
     }
 
     /// Notify new or changed signals and mark notices whose signal is gone as resolved.
-    pub fn sync(&mut self, api: &mut dyn Api, snapshot: &Snapshot) -> Result<(), String> {
+    pub fn sync(&mut self, api: &mut dyn Messenger, snapshot: &Snapshot) -> Result<(), String> {
         let fresh: Vec<&Signal> =
             snapshot.signals.iter().filter(|s| self.store.notices.get(&s.id).is_none_or(|n| n.revision < s.revision)).collect();
         let (one_by_one, summarised) = if fresh.len() > SEND_BURST { fresh.split_at(SEND_BURST - 1) } else { (&fresh[..], &[][..]) };
@@ -118,12 +155,7 @@ impl Bot {
                 }
                 edits += 1;
                 // A notice deleted on the phone or too old to edit fails here; it is resolved either way.
-                if let Err(e) =
-                    api.call("editMessageText", json!({"chat_id": self.account, "message_id": n.message, "text": text::resolved(&n.label)}))
-                    && api.retryable()
-                {
-                    return Err(e);
-                }
+                api.resolve(self.account, n.message, &text::resolved(&n.label))?;
             }
             self.store.notices.remove(&id);
             self.store.save()?;
@@ -132,16 +164,35 @@ impl Bot {
     }
 
     /// Handle one raw update. Returns a reply to deliver when the user answered one of this bot's messages.
-    pub fn update(&mut self, api: &mut dyn Api, snapshot: &Snapshot, update: &Value) -> Result<Option<Reply>, String> {
+    pub fn update(&mut self, api: &mut dyn Messenger, snapshot: &Snapshot, update: &Value) -> Result<Option<Reply>, String> {
         // Edits, channel posts, callbacks and the rest carry no `message`.
         let Some(m) = update.get("message") else { return Ok(None) };
         let id = |v: Option<&Value>| v.and_then(Value::as_i64);
         let Some(message) = id(m.get("message_id")) else { return Ok(None) };
-        if private_sender(update) != Some(self.account) || !self.store.first_time(message) {
+        if self.channel != Channel::Telegram || private_sender(update) != Some(self.account) {
+            return Ok(None);
+        }
+        let to = m.get("reply_to_message");
+        let quoted = to.and_then(|to| {
+            id(to.get("message_id")).filter(|_| id(to.get("from").and_then(|f| f.get("id"))).is_none_or(|b| b == self.bot_id))
+        });
+        self.incoming(api, snapshot, message, m.get("text").and_then(Value::as_str), quoted)
+    }
+
+    /// The transport has already verified the sender and rejected groups and edits.
+    pub fn incoming(
+        &mut self,
+        api: &mut dyn Messenger,
+        snapshot: &Snapshot,
+        message: i64,
+        body: Option<&str>,
+        quoted: Option<i64>,
+    ) -> Result<Option<Reply>, String> {
+        if !self.store.first_time(message) {
             return Ok(None);
         }
         self.store.save()?;
-        let Some(body) = m.get("text").and_then(Value::as_str).map(str::trim) else {
+        let Some(body) = body.map(str::trim) else {
             self.send(api, text::ONLY_TEXT, Some(message))?;
             return Ok(None);
         };
@@ -149,13 +200,11 @@ impl Bot {
             self.command(api, snapshot, body, message)?;
             return Ok(None);
         }
-        let Some(to) = m.get("reply_to_message") else {
+        let Some(to) = quoted else {
             self.send(api, text::REPLY_HINT, Some(message))?;
             return Ok(None);
         };
-        let sent = id(to.get("message_id"))
-            .filter(|_| id(to.get("from").and_then(|f| f.get("id"))).is_none_or(|b| b == self.bot_id))
-            .and_then(|t| self.store.sent.get(&t).cloned());
+        let sent = self.store.sent.get(&to).cloned();
         let routed = match sent {
             None => Err(text::UNKNOWN_REPLY),
             Some(sent) => route(snapshot, &sent),
@@ -165,17 +214,19 @@ impl Bot {
                 self.send(api, why, Some(message))?;
                 Ok(None)
             }
-            Ok((target, signal)) if !body.is_empty() => {
-                Ok(Some(Reply { route: Route { account: self.account, message, target }, text: body.to_string(), signal }))
-            }
+            Ok((target, signal)) if !body.is_empty() => Ok(Some(Reply {
+                route: Route { channel: self.channel, account: self.account, message, target },
+                text: body.to_string(),
+                signal,
+            })),
             Ok(_) => Ok(None),
         }
     }
 
     /// Send an answer or a queue/error note as a reply to the user's message. Each part can be replied to.
-    pub fn respond(&mut self, api: &mut dyn Api, snapshot: &Snapshot, response: &Response) -> Result<(), String> {
-        if response.route.account != self.account {
-            return Err("response for another Telegram account".into());
+    pub fn respond(&mut self, api: &mut dyn Messenger, snapshot: &Snapshot, response: &Response) -> Result<(), String> {
+        if response.route.channel != self.channel || response.route.account != self.account {
+            return Err("response for another account".into());
         }
         let target = live(snapshot, &response.route.target).unwrap_or(&response.route.target);
         let done = self.progress.filter(|(id, _)| *id == response.route.message).map_or(0, |(_, n)| n);
@@ -191,7 +242,7 @@ impl Bot {
         Ok(())
     }
 
-    fn command(&mut self, api: &mut dyn Api, snapshot: &Snapshot, body: &str, message: i64) -> Result<(), String> {
+    fn command(&mut self, api: &mut dyn Messenger, snapshot: &Snapshot, body: &str, message: i64) -> Result<(), String> {
         let mut words = body.split_whitespace();
         let name = words.next().unwrap_or("").split('@').next().unwrap_or("");
         let page = words.next().and_then(|p| p.parse::<usize>().ok()).unwrap_or(1).max(1);
@@ -221,7 +272,7 @@ impl Bot {
 
     fn pages(
         &mut self,
-        api: &mut dyn Api,
+        api: &mut dyn Messenger,
         cards: Vec<(String, Sent)>,
         page: usize,
         command: &str,
@@ -244,13 +295,8 @@ impl Bot {
         Ok(())
     }
 
-    fn send(&mut self, api: &mut dyn Api, body: &str, reply_to: Option<i64>) -> Result<i64, String> {
-        let mut call = json!({"chat_id": self.account, "text": body, "link_preview_options": {"is_disabled": true}});
-        if let Some(m) = reply_to {
-            call["reply_parameters"] = json!({"message_id": m, "allow_sending_without_reply": true});
-        }
-        let result = api.call("sendMessage", call)?;
-        result.get("message_id").and_then(Value::as_i64).ok_or_else(|| "sendMessage returned no message id".to_string())
+    fn send(&self, api: &mut dyn Messenger, body: &str, reply_to: Option<i64>) -> Result<i64, String> {
+        api.deliver(self.account, body, reply_to)
     }
 }
 

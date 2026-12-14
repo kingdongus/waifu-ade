@@ -42,6 +42,7 @@ impl crate::Main {
             debug_islands: if page == Page::Workshop { self.hub.read(cx).debug_islands().to_vec() } else { vec![] },
             warnings,
             ready: self.core.read(cx).down.is_none() && (page != Page::Board || self.board.is_some() || self.snapshot.is_some()),
+            signal: if page == Page::Workshop { self.signal.status.clone() } else { Default::default() },
             telegram: if page == Page::Workshop { self.telegram.status.clone() } else { Default::default() },
         };
         let view = self.menus[&page].clone();
@@ -349,7 +350,8 @@ impl crate::Main {
                     self.notices.insert("worktree-base".into(), e);
                 }
             },
-            Action::Telegram(action) => self.telegram_action(action.clone(), cx),
+            Action::Telegram(action) => self.mobile_action(companion_state::telegram::Channel::Telegram, action.clone(), cx),
+            Action::Signal(action) => self.mobile_action(companion_state::telegram::Channel::Signal, action.clone(), cx),
             Action::Biome(project, biome) => {
                 if self.hub.read(cx).catalogue().biomes.iter().any(|b| &b.id == biome) {
                     self.settings.biomes.insert(project.clone(), biome.clone());

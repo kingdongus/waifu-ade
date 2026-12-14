@@ -100,7 +100,7 @@ impl MenuView {
         cx.notify();
     }
 
-    fn heading(&self, text: &'static str) -> Div {
+    pub(super) fn heading(&self, text: &'static str) -> Div {
         div().text_color(color("gold")).child(text)
     }
 
@@ -111,7 +111,7 @@ impl MenuView {
         let t = self.data.telegram.clone();
         body = body.child(self.telegram_privacy());
         body = body.child(if t.bot.is_empty() { self.telegram_setup(&t, window, cx) } else { self.telegram_connection(&t, cx) });
-        if t.account.is_some() { body.child(self.telegram_filters(&t, cx)) } else { body }
+        if t.account.is_some() { body.child(self.mobile_filters(&t, "telegram", Action::Telegram, cx)) } else { body }
     }
 
     /// What leaves the Mac, and what does not.
@@ -273,7 +273,7 @@ impl MenuView {
     }
 
     /// Which projects are shared, and which kinds of signal besides those that need the user.
-    fn telegram_filters(&mut self, t: &Status, cx: &mut Context<Self>) -> Div {
+    pub(super) fn mobile_filters(&mut self, t: &Status, prefix: &str, wrap: fn(TelegramAction) -> Action, cx: &mut Context<Self>) -> Div {
         let filters = t.filters.clone();
         let mut card = self.card().flex().flex_col().gap(px(crate::tokens::space::S)).child(self.heading("Shared projects")).child(
             self.label(format!(
@@ -295,7 +295,7 @@ impl MenuView {
         }
         for (project, open) in projects {
             let on = filters.projects.contains_key(&project);
-            let id = format!("telegram-project-{project}");
+            let id = format!("{prefix}-project-{project}");
             let (f, path) = (filters.clone(), project.clone());
             card =
                 card.child(
@@ -308,7 +308,7 @@ impl MenuView {
                             &id,
                             Switch::new(SharedString::from(id.clone())).checked(on),
                             on,
-                            move |on| Action::Telegram(TelegramAction::Filter(with_project(&f, &path, on))),
+                            move |on| wrap(TelegramAction::Filter(with_project(&f, &path, on))),
                             cx,
                         )))
                         .child(
@@ -335,20 +335,21 @@ impl MenuView {
         card = card.child(div().mt(px(crate::tokens::space::S)).child(self.heading("Also send")));
         type Toggle = (&'static str, &'static str, bool, fn(&mut Filters, bool));
         let kinds: [Toggle; 3] = [
-            ("telegram-prs", "Pull requests opened or updated", filters.prs, |f, on| f.prs = on),
-            ("telegram-done", "Finished work without a pull request", filters.done, |f, on| f.done = on),
-            ("telegram-details", "Notice previews, which may contain private details", filters.details, |f, on| f.details = on),
+            ("prs", "Pull requests opened or updated", filters.prs, |f, on| f.prs = on),
+            ("done", "Finished work without a pull request", filters.done, |f, on| f.done = on),
+            ("details", "Notice previews, which may contain private details", filters.details, |f, on| f.details = on),
         ];
-        for (id, title, on, set) in kinds {
+        for (kind, title, on, set) in kinds {
+            let id = format!("{prefix}-{kind}");
             let f = filters.clone();
-            card = card.child(div().relative().children(crate::probe::mark(id)).child(self.keyed_switch(
-                id,
-                Switch::new(id).label(title).checked(on),
+            card = card.child(div().relative().children(crate::probe::mark(&id)).child(self.keyed_switch(
+                &id,
+                Switch::new(SharedString::from(id.clone())).label(title).checked(on),
                 on,
                 move |on| {
                     let mut next = f.clone();
                     set(&mut next, on);
-                    Action::Telegram(TelegramAction::Filter(next))
+                    wrap(TelegramAction::Filter(next))
                 },
                 cx,
             )));

@@ -1,4 +1,4 @@
-//! Ordinary chat from Telegram: a plain-text reply joins its waifu's chat queue, for the exact session it
+//! Ordinary chat from a messenger: a plain-text reply joins its waifu's chat queue, for the exact session it
 //! was written to, and is sent when the waifu is at rest, as a routine's message is. What goes back is the
 //! final answer of the turn that message started, and only that (`chat::telegram`). Nothing here answers a
 //! permission or a question, runs a command, or types into a terminal directly.
@@ -30,7 +30,7 @@ fn plain(text: &str) -> Result<String, String> {
 }
 
 impl Main {
-    /// Queues a plain-text reply from Telegram for the waifu it names, or says why not. The bridge has
+    /// Queues a plain-text reply from a messenger for the waifu it names, or says why not. The bridge has
     /// checked the signal and that the project is shared; this checks that the exact session is still on
     /// the field and can take an ordinary message.
     pub(crate) fn telegram_reply(&mut self, reply: Reply, window: &mut Window, cx: &mut Context<Self>) -> Result<(), String> {

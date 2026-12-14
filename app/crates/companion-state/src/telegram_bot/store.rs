@@ -48,11 +48,14 @@ pub(super) fn path(home: &Path, account: i64, bot_id: i64) -> PathBuf {
 
 impl Store {
     pub fn open(home: &Path, account: i64, bot_id: i64) -> Result<Self, String> {
-        let path = path(home, account, bot_id);
+        Self::at(path(home, account, bot_id))
+    }
+
+    pub fn at(path: PathBuf) -> Result<Self, String> {
         let data: Data = match std::fs::read_to_string(&path) {
-            Ok(t) => serde_json::from_str(&t).map_err(|_| "Cannot read Telegram routing history. Disconnect and pair again.")?,
+            Ok(t) => serde_json::from_str(&t).map_err(|_| "Cannot read message routing history. Disconnect and pair again.")?,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Data::default(),
-            Err(e) => return Err(format!("telegram state: {e}")),
+            Err(e) => return Err(format!("message routing state: {e}")),
         };
         Ok(Store { path, sent: data.sent, notices: data.notices, handled: data.handled })
     }
@@ -60,7 +63,7 @@ impl Store {
     pub fn save(&self) -> Result<(), String> {
         let data = Data { sent: self.sent.clone(), notices: self.notices.clone(), handled: self.handled.clone() };
         let body = serde_json::to_vec(&data).map_err(|e| e.to_string())?;
-        crate::replace_atomic(&self.path, &body).map_err(|e| format!("telegram state: {e}"))
+        crate::replace_atomic(&self.path, &body).map_err(|e| format!("message routing state: {e}"))
     }
 
     pub fn remember(&mut self, message: i64, sent: Sent) {

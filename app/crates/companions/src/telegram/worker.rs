@@ -1,6 +1,6 @@
 use super::api::{Client, Connection};
 use super::{Epoch, Event, events};
-use companion_state::telegram::{Action, Config, Response, Status};
+use companion_state::telegram::{Action, Channel, Config, Response, Status};
 use companion_state::telegram_bot::{Bot, private_sender};
 use serde_json::{Value, json};
 use std::collections::VecDeque;
@@ -86,6 +86,7 @@ impl<A: Connection> Worker<A> {
             bot: c.bot.clone(),
             error,
             busy: false,
+            link_uri: String::new(),
             code: self.pairing.as_ref().map(|p| p.0.clone()).unwrap_or_default(),
         };
         let _ = self.events.unbounded_send((self.epoch.version, Event::Status(s, self.bot.is_some())));
@@ -230,8 +231,11 @@ impl<A: Connection> Worker<A> {
         let _ = self.events.unbounded_send((self.epoch.version, Event::Snapshot(tx)));
         let Ok((snapshot, responses)) = rx.recv() else { return Ok(()) };
         self.outbox.extend(responses);
-        self.outbox
-            .retain(|r| Some(r.route.account) == self.config.account && self.config.filters.projects.contains_key(&r.route.target.project));
+        self.outbox.retain(|r| {
+            r.route.channel == Channel::Telegram
+                && Some(r.route.account) == self.config.account
+                && self.config.filters.projects.contains_key(&r.route.target.project)
+        });
         let mut warned = false;
         for u in updates {
             if self.epoch.cancelled() {
