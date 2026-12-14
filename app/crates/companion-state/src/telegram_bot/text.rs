@@ -37,7 +37,8 @@ pub fn notice(s: &Signal) -> String {
     } else {
         "Answer on your Mac."
     };
-    format!("{}\n{}\n\n{how}", clip(&s.target.label, LABEL_CHARS), clip(&s.text, NOTICE_CHARS))
+    let body = s.question_text().map(str::to_owned).unwrap_or_else(|| clip(&s.text, NOTICE_CHARS));
+    format!("{}\n{body}\n\n{how}", clip(&s.target.label, LABEL_CHARS))
 }
 
 pub fn card(t: &Target, waiting: usize, local: bool) -> String {
@@ -46,8 +47,12 @@ pub fn card(t: &Target, waiting: usize, local: bool) -> String {
     format!("{}\n{}{waiting}\n\n{how}", clip(&t.label, LABEL_CHARS), clip(&t.state, 40))
 }
 
-pub fn resolved(label: &str) -> String {
-    format!("{}\nNo longer waiting.", clip(label, LABEL_CHARS))
+pub fn resolved(label: &str, question: Option<&str>) -> String {
+    let title = format!("{}\nNo longer waiting.", clip(label, LABEL_CHARS));
+    match question {
+        Some(text) => format!("{title}\n\n{text}"),
+        None => title,
+    }
 }
 
 pub fn backlog(n: usize) -> String {

@@ -23,7 +23,7 @@ pub(super) fn qr(uri: &str) -> Option<Arc<RenderImage>> {
 
 impl MenuView {
     pub(super) fn workshop_signal(&mut self, mut body: Div, cx: &mut Context<Self>) -> Div {
-        if !self.shows("signal", "signal messenger signal-cli linked device qr phone pairing notifications privacy") {
+        if !self.shows("signal", "signal messenger signal-cli linked device qr phone pairing notifications privacy questions choices") {
             return body;
         }
         let s = self.data.signal.clone();

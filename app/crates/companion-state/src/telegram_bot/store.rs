@@ -25,6 +25,9 @@ pub(super) struct Notice {
     /// 0: counted in a backlog summary, no message of its own.
     pub message: i64,
     pub label: String,
+    /// Keep a resolved question readable without writing its contents to routing history.
+    #[serde(skip)]
+    pub question: Option<String>,
 }
 
 #[derive(Default, Serialize, Deserialize)]

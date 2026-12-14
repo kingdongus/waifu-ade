@@ -78,6 +78,10 @@ Disconnect in Workshop to clear the local device, routing history and Keychain b
 Also unlink Waifu ADE under Linked Devices on the dedicated phone. Delivered messages and
 normal ADE chat history remain. Both bridges use separate account and project settings.
 
+**Question text and choices** is off by default for both services. Turning it on shares
+questions and option descriptions from selected projects, even with notice previews off.
+Those messages may include private data. Permission request details stay on the Mac.
+
 ## Reporting a vulnerability
 
 Use GitHub's private vulnerability reporting for this repository. If it is unavailable,

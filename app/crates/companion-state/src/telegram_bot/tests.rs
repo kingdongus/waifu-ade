@@ -66,7 +66,7 @@ fn signal(id: &str, revision: u64, t: &Target, chat: bool) -> Signal {
 }
 
 fn snap(targets: Vec<Target>, signals: Vec<Signal>) -> Snapshot {
-    Snapshot { targets, signals }
+    Snapshot { targets, signals, ..Default::default() }
 }
 
 fn msg(id: i64, text: &str, reply_to: Option<i64>) -> Value {
@@ -387,4 +387,77 @@ fn restored_telegram_routes_and_signal_responses_never_cross_channels() {
     let mut restored = Bot::signal(&h, ME).unwrap();
     assert!(restored.incoming(&mut api, &s, 100, Some("go"), Some(id)).unwrap().is_none());
     let _ = std::fs::remove_dir_all(&h);
+}
+
+fn question_ask() -> crate::AskRecord {
+    serde_json::from_value(json!({
+        "id":"ask-1","ts":10,"spawn":"s1","tool":"request_user_input","codex":{"callId":"abc"},
+        "summary":"private summary","detail":"private detail","request":"private tool request","rules":["private rule"],
+        "questions":[{"question":"Which Signal setup?","options":[{"label":"Dedicated account"},{"label":"Note to Self"}]}]
+    }))
+    .unwrap()
+}
+
+#[test]
+fn forwarding_is_separate_from_permissions_and_shows_only_question_fields() {
+    let t = target(1);
+    let mut ask = question_ask();
+    let hidden = Signal::request(&t, &ask, false);
+    assert!(!text::notice(&hidden).contains("Signal setup"));
+    let visible = Signal::request(&t, &ask, true);
+    let card = text::notice(&visible);
+    assert!(card.contains("Which Signal setup?") && card.contains("1. Dedicated account") && card.contains("2. Note to Self"));
+    assert!(!card.contains("private"));
+    ask.tool = "Read".into();
+    ask.codex = None;
+    assert!(!text::notice(&Signal::request(&t, &ask, true)).contains("Signal setup"));
+    ask.questions = None;
+    let card = text::notice(&Signal::request(&t, &ask, true));
+    assert!(card.contains("Permission requested") && !card.contains("private"));
+}
+
+#[test]
+fn a_newly_shared_question_is_sent_and_stays_readable_on_resolution_without_disk_history() {
+    let h = home("mobile-question");
+    let t = target(1);
+    let ask = question_ask();
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    let mut s = snap(vec![t.clone()], vec![Signal::request(&t, &ask, false)]);
+    bot.sync(&mut api, &s).unwrap();
+    let hidden = api.last_id();
+    s.questions = true;
+    s.signals = vec![Signal::request(&t, &ask, true)];
+    bot.sync(&mut api, &s).unwrap();
+    assert!(api.last_text().contains("Dedicated account"));
+    let visible = api.last_id();
+    assert!(bot.update(&mut api, &s, &msg(61, "1", Some(hidden))).unwrap().is_none());
+    assert!(!std::fs::read_to_string(store::path(&h, ME, BOT)).unwrap().contains("Dedicated account"));
+    s.signals.clear();
+    bot.sync(&mut api, &s).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    assert!(api.calls.iter().any(|(m, b)| m == "editMessageText"
+        && b["message_id"] == visible
+        && b["text"].as_str().is_some_and(|s| s.contains("No longer waiting") && s.contains("Which Signal setup?"))));
+    assert!(bot.update(&mut api, &s, &msg(62, "1", Some(visible))).unwrap().is_none());
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn multi_part_questions_keep_choices_and_bound_the_card_in_utf16() {
+    let mut ask = question_ask();
+    ask.tool = "AskUserQuestion".into();
+    ask.codex = None;
+    ask.questions = Some(
+        serde_json::from_value(json!([
+            {"question":"Which tests?","multiSelect":true,"options":[{"label":"UI","description":"Native smoke tests"},{"label":"Unit"}]},
+            {"question":"Why?","options":[]}
+        ]))
+        .unwrap(),
+    );
+    let card = text::notice(&Signal::request(&target(1), &ask, true));
+    assert!(card.contains("Choose one or more") && card.contains("UI — Native smoke tests") && card.contains("Q2 · Why?"));
+    ask.questions.as_mut().unwrap()[1].question = "🙂".repeat(3000);
+    let long = text::notice(&Signal::request(&target(1), &ask, true));
+    assert!(long.encode_utf16().count() <= 4096 && long.contains("full question on your Mac"));
 }

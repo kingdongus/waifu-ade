@@ -11,7 +11,7 @@ use gpui_component::{
 };
 
 /// Words the page's search finds the section by.
-const WORDS: &str = "telegram bot botfather token pair pairing phone mobile notifications privacy cloud signals projects";
+const WORDS: &str = "telegram bot botfather token pair pairing phone mobile notifications privacy cloud signals projects questions choices";
 
 /// Whether `text` has the shape of a bot token from @BotFather (`123456789:AA…`). It catches a wrong paste
 /// here; the bridge alone knows whether Telegram takes it.
@@ -123,7 +123,7 @@ impl MenuView {
             .child(self.heading("Dispatch Hall on Telegram"))
             .child(self.label("Get signals from selected projects. Reply to a notice or a /waifus card to message that session. Use /pending to see what needs you."))
             .child(self.label("Telegram stores names, notices, your messages and full answers in its cloud. Bot chats lack end-to-end encryption."))
-            .child(self.label("A reply can start work. Approvals and harness questions stay on your Mac. Nothing is shared until you choose a project."))
+            .child(self.label("A reply can start work. Answer questions and approve requests on your Mac. Choose projects to start sharing."))
     }
 
     /// No bot yet: how to make one, and where its token goes.
@@ -334,7 +334,8 @@ impl MenuView {
         }
         card = card.child(div().mt(px(crate::tokens::space::S)).child(self.heading("Also send")));
         type Toggle = (&'static str, &'static str, bool, fn(&mut Filters, bool));
-        let kinds: [Toggle; 3] = [
+        let kinds: [Toggle; 4] = [
+            ("questions", "Question text and choices, which may contain private details", filters.questions, |f, on| f.questions = on),
             ("prs", "Pull requests opened or updated", filters.prs, |f, on| f.prs = on),
             ("done", "Finished work without a pull request", filters.done, |f, on| f.done = on),
             ("details", "Notice previews, which may contain private details", filters.details, |f, on| f.details = on),

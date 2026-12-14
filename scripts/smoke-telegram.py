@@ -80,6 +80,16 @@ def run(output, case):
                 seconds = 10
             (home / "telegram.json").write_text(json.dumps(config))
         fixture = dict(count=2, idle=True, accept_send=True, expected_sends=[])
+        if case == "questions":
+            asks = state / "asks"
+            asks.mkdir()
+            request = dict(id="codex-sample-0", ts=round(time.time()*1000), spawn="hearth-smoke",
+                           tool="request_user_input", codex=dict(callId="sample"), summary="secret summary",
+                           request="secret request", detail="secret detail",
+                           questions=[dict(question="Which Signal setup?", options=[
+                               dict(label="Dedicated account"), dict(label="Note to Self")])])
+            (asks / "tH0.json").write_text(json.dumps(request))
+            steps += "; 3.7 press pagedown; 4.5 click telegram-questions"
         if case in ("pause", "unshare"):
             fixture.update(idle=False, change="idle-all", change_after=7)
             toggle = "telegram-enabled" if case == "pause" else f"telegram-project-{PROJECT}"
@@ -119,7 +129,14 @@ def run(output, case):
                                 updates.write_text(json.dumps([message(20, "approve", json.loads(line)["id"])]))
                                 answered = True
                                 break
-                    if calls.exists() and not asked:
+                    if case == "questions" and calls.exists() and not asked:
+                        for line in calls.read_text().splitlines():
+                            if "Which Signal setup?" in line:
+                                reply = json.loads(line)["id"]
+                                updates.write_text(json.dumps([message(20, "/pending"), message(21, "1", reply)]))
+                                asked = True
+                                break
+                    if case != "questions" and calls.exists() and not asked:
                         for line in calls.read_text().splitlines():
                             if "Build failed" in line:
                                 reply = json.loads(line)["id"]
@@ -149,6 +166,12 @@ def run(output, case):
             assert fixture.get("sent_texts") == [PROMPT], (fixture, sent, text[-500:])
             assert sent.count(ANSWER) == 1, sent
             assert not any(word in sent for word in ("private description", "private answer", "stranger", "Miso", PROJECT)), sent
+        elif case == "questions":
+            sent = calls.read_text()
+            assert json.loads((home / "telegram.json").read_text())["filters"]["questions"]
+            assert "Question waiting" in sent and "secret" not in sent, sent
+            assert sent.count("Which Signal setup?") >= 2 and "1. Dedicated account" in sent and "2. Note to Self" in sent, sent
+            assert "cannot be answered" in sent and not fixture.get("sent_texts") and not list((state / "answers").glob("*.json")), sent
         elif case in ("pause", "unshare", "background"):
             sent = calls.read_text()
             assert not fixture.get("sent_texts"), (fixture, sent)
@@ -166,7 +189,7 @@ def run(output, case):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("cases", nargs="*", default=["setup", "pair", "chat", "pause", "unshare", "background"])
+    parser.add_argument("cases", nargs="*", default=["setup", "pair", "chat", "pause", "unshare", "background", "questions"])
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     for name in args.cases:

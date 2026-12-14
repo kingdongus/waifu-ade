@@ -27,6 +27,15 @@ at delivery. Pausing, disconnecting or unsharing cancels pending delivery and an
 for affected projects. Work already started by a waifu can continue. There is no remote
 action for approving a permission, reviewing a submission or answering a harness question.
 
+## Question previews
+
+Telegram and Signal each have a separate opt-in for structured Codex and Claude questions.
+Notice previews do not grant it. Only question text, choice labels and choice descriptions
+are forwarded. Permissions remain generic. A newly shared question gets its own card so
+a waiting request can be read immediately. A resolved card can keep the question below
+its status while the bridge still holds it in memory. Routing history omits that text.
+Long questions are shortened with a pointer to the full prompt on the Mac.
+
 ## Failure modes
 
 - Acknowledge the update locally before enqueueing. A crash in this interval can lose a prompt.

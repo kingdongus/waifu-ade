@@ -10,6 +10,8 @@ pub struct Filters {
     pub done: bool,
     /// Send notice bodies as well as titles. Never includes permission details.
     pub details: bool,
+    /// Share ordinary structured questions separately from notice previews.
+    pub questions: bool,
 }
 
 #[derive(Clone, Default, PartialEq)]
@@ -54,6 +56,7 @@ pub struct Signal {
 
 #[derive(Clone, Default, PartialEq)]
 pub struct Snapshot {
+    pub questions: bool,
     pub targets: Vec<Target>,
     pub signals: Vec<Signal>,
 }

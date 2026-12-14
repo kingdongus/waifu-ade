@@ -8,6 +8,7 @@
 //! Routes live in `telegram/bot-<bot>-<account>.json` or `signal/routes.json` (routing data only, no message
 //! text), so a restart neither resends old notices nor loses which message belongs to which waifu.
 
+mod questions;
 mod store;
 #[cfg(test)]
 mod tests;
@@ -125,7 +126,13 @@ impl Bot {
             self.store.remember(message, Sent { target: s.target.clone(), signal: Some((s.id.clone(), s.revision)) });
             self.store.notices.insert(
                 s.id.clone(),
-                Notice { project: s.target.project.clone(), revision: s.revision, message, label: s.target.label.clone() },
+                Notice {
+                    project: s.target.project.clone(),
+                    revision: s.revision,
+                    message,
+                    label: s.target.label.clone(),
+                    question: s.question_text().map(str::to_owned),
+                },
             );
             self.store.save()?;
         }
@@ -134,7 +141,13 @@ impl Bot {
             for s in summarised {
                 self.store.notices.insert(
                     s.id.clone(),
-                    Notice { project: s.target.project.clone(), revision: s.revision, message: 0, label: s.target.label.clone() },
+                    Notice {
+                        project: s.target.project.clone(),
+                        revision: s.revision,
+                        message: 0,
+                        label: s.target.label.clone(),
+                        question: None,
+                    },
                 );
             }
             self.store.save()?;
@@ -155,7 +168,8 @@ impl Bot {
                 }
                 edits += 1;
                 // A notice deleted on the phone or too old to edit fails here; it is resolved either way.
-                api.resolve(self.account, n.message, &text::resolved(&n.label))?;
+                let question = n.question.as_deref().filter(|_| snapshot.questions);
+                api.resolve(self.account, n.message, &text::resolved(&n.label, question))?;
             }
             self.store.notices.remove(&id);
             self.store.save()?;

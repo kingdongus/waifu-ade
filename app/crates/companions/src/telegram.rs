@@ -156,7 +156,7 @@ impl Main {
             return None;
         }
         let asks = self.hub.read(cx).pending_requests();
-        let mut snapshot = Snapshot::default();
+        let mut snapshot = Snapshot { questions: status.filters.questions, ..Default::default() };
         for m in self.hub.read(cx).members() {
             if !shared(&status.filters, m)
                 || !core.table.get(&m.terminal).is_some_and(|t| t.state == "live" && t.labels.get("companion.spawn") == Some(&m.spawn))
@@ -173,17 +173,16 @@ impl Main {
             let target =
                 Target { terminal: m.terminal.clone(), spawn: m.spawn.clone(), project: m.project.clone(), label, state: state.into() };
             if matches!(state, "blocked" | "error") && !ask.is_some_and(|a| self.dispatch_answers.contains_key(&a.id)) {
-                let (id, revision, text) = match ask {
-                    Some(a) => (
-                        format!("request:{}:{}", m.key(), a.id),
-                        a.ts,
-                        if a.is_permission() { "Permission requested." } else { "Question waiting." },
-                    ),
-                    None => {
-                        (format!("live:{}:{state}", m.key()), 0, if state == "error" { "Session error." } else { "Waiting for input." })
-                    }
-                };
-                snapshot.signals.push(Signal { id, revision, target: target.clone(), text: text.into(), chat: false });
+                snapshot.signals.push(match ask {
+                    Some(a) => Signal::request(&target, a, status.filters.questions),
+                    None => Signal {
+                        id: format!("live:{}:{state}", m.key()),
+                        revision: 0,
+                        target: target.clone(),
+                        text: if state == "error" { "Session error." } else { "Waiting for input." }.into(),
+                        chat: false,
+                    },
+                });
             }
             snapshot.targets.push(target);
         }
