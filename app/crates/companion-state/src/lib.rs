@@ -24,6 +24,7 @@ pub mod seen;
 pub mod settings;
 pub mod snippets;
 pub mod transcripts;
+pub mod telegram;
 pub mod types;
 pub mod vitals;
 pub mod workspace_view;

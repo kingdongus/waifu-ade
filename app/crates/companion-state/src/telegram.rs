@@ -1,0 +1,77 @@
+//! Wire types for the app's local Telegram bridge.
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Filters {
+    /// Absolute project roots explicitly allowed. An empty list shares nothing.
+    pub projects: Vec<String>,
+    pub prs: bool,
+    pub done: bool,
+    /// Send notice bodies as well as titles. Never includes permission details.
+    pub details: bool,
+}
+
+#[derive(Clone, Default, PartialEq)]
+pub struct Status {
+    pub filters: Filters,
+    pub bot: String,  // username without @
+    pub code: String, // short-lived pairing code, never the token
+    pub account: Option<i64>,
+    pub enabled: bool,
+    pub busy: bool,
+    pub error: String,
+}
+
+#[derive(Clone)]
+pub enum Action {
+    Connect(String), // secret token from a masked input
+    Pair,            // regenerate pairing code
+    Enable(bool),
+    Disconnect,
+    Filter(Filters),
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Target {
+    pub terminal: String,
+    pub spawn: String,
+    pub project: String, // local path, never send this path
+    pub label: String,   // name · project · clearing (display names)
+    pub state: String,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Signal {
+    pub id: String,
+    pub revision: u64,
+    pub target: Target,
+    pub text: String,
+    pub chat: bool, // can receive an ordinary chat message
+}
+
+#[derive(Clone, Default, PartialEq)]
+pub struct Snapshot {
+    pub targets: Vec<Target>,
+    pub signals: Vec<Signal>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Route {
+    pub account: i64,
+    pub message: i64, // incoming telegram message id
+    pub target: Target,
+}
+
+#[derive(Clone, Debug)]
+pub struct Reply {
+    pub route: Route,
+    pub text: String,
+    pub signal: Option<(String, u64)>, // id + revision if directly replying to a signal
+}
+
+#[derive(Clone, Debug)]
+pub struct Response {
+    pub route: Route,
+    pub text: String,
+}
