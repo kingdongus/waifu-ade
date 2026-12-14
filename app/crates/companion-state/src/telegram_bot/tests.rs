@@ -1,0 +1,328 @@
+use super::*;
+use std::path::PathBuf;
+
+const ME: i64 = 4242;
+const BOT: i64 = 777;
+const PATH: &str = "/Users/someone/secret-project";
+
+/// Records every call and answers sendMessage with increasing message ids.
+#[derive(Default)]
+struct Fake {
+    calls: Vec<(String, Value)>,
+    next: i64,
+    fail: bool,
+}
+
+impl Api for Fake {
+    fn call(&mut self, method: &str, body: Value) -> Result<Value, String> {
+        if self.fail {
+            return Err("network down".into());
+        }
+        assert!(!body.to_string().contains(PATH), "a local path was sent: {body}");
+        self.calls.push((method.to_string(), body));
+        if method != "sendMessage" {
+            return Ok(json!(true));
+        }
+        self.next += 1;
+        Ok(json!({"message_id": 1000 + self.next}))
+    }
+}
+
+impl Fake {
+    fn sends(&self) -> Vec<&Value> {
+        self.calls.iter().filter(|(m, _)| m == "sendMessage").map(|(_, b)| b).collect()
+    }
+    fn last_id(&self) -> i64 {
+        1000 + self.next
+    }
+    fn last_text(&self) -> String {
+        self.calls.last().map(|(_, b)| b["text"].as_str().unwrap_or("").to_string()).unwrap_or_default()
+    }
+}
+
+fn home(name: &str) -> PathBuf {
+    let h = std::env::temp_dir().join(format!("telegram-bot-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&h);
+    h
+}
+
+fn target(n: u32) -> Target {
+    Target {
+        terminal: format!("t{n}"),
+        spawn: format!("s{n}"),
+        project: PATH.into(),
+        label: format!("Waifu {n} · project · main"),
+        state: "done".into(),
+    }
+}
+
+fn signal(id: &str, revision: u64, t: &Target, chat: bool) -> Signal {
+    Signal { id: id.into(), revision, target: t.clone(), text: format!("question {id}"), chat }
+}
+
+fn snap(targets: Vec<Target>, signals: Vec<Signal>) -> Snapshot {
+    Snapshot { targets, signals }
+}
+
+fn msg(id: i64, text: &str, reply_to: Option<i64>) -> Value {
+    let mut m = json!({"message_id": id, "chat": {"id": ME, "type": "private"}, "from": {"id": ME, "is_bot": false}, "text": text});
+    if let Some(r) = reply_to {
+        m["reply_to_message"] = json!({"message_id": r, "from": {"id": BOT, "is_bot": true}});
+    }
+    json!({"update_id": id, "message": m})
+}
+
+#[test]
+fn notices_are_sent_once_across_restarts_and_scoped_to_the_bot() {
+    let h = home("restart");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![signal("a", 1, &t, true)]);
+    let mut api = Fake::default();
+    Bot::open(&h, ME, BOT).unwrap().sync(&mut api, &s).unwrap();
+    assert_eq!(api.sends().len(), 1);
+    assert!(api.last_text().contains("question a") && api.last_text().contains("Waifu 1"));
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    assert_eq!(api.sends().len(), 1, "a restart does not resend");
+    Bot::open(&h, ME, BOT + 1).unwrap().sync(&mut api, &s).unwrap();
+    assert_eq!(api.sends().len(), 2, "another bot has its own memory");
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn changed_signals_notify_again_and_gone_ones_are_resolved_once() {
+    let h = home("resolve");
+    let t = target(1);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![signal("a", 1, &t, true)])).unwrap();
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![signal("a", 2, &t, true)])).unwrap();
+    assert_eq!(api.sends().len(), 2);
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![])).unwrap();
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![])).unwrap();
+    let edits: Vec<_> = api.calls.iter().filter(|(m, _)| m == "editMessageText").collect();
+    assert_eq!(edits.len(), 1);
+    assert_eq!(edits[0].1["message_id"], json!(api.last_id()), "edits the newest notice");
+    assert!(edits[0].1["text"].as_str().unwrap().contains("No longer waiting"));
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn a_backlog_is_summarised_not_flooded() {
+    let h = home("burst");
+    let t = target(1);
+    let signals: Vec<Signal> = (0..10).map(|i| signal(&format!("s{i}"), 1, &t, true)).collect();
+    let s = snap(vec![t.clone()], signals);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    assert_eq!(api.sends().len(), SEND_BURST);
+    assert!(api.last_text().contains("8 more waiting"));
+    bot.sync(&mut api, &s).unwrap();
+    assert_eq!(api.sends().len(), SEND_BURST, "summarised signals are not sent later");
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![])).unwrap();
+    assert_eq!(api.calls.iter().filter(|(m, _)| m == "editMessageText").count(), SEND_BURST - 1, "only real messages are edited");
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn a_reply_to_a_notice_routes_to_its_live_signal() {
+    let h = home("route");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![signal("a", 3, &t, true)]);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    let notice = api.last_id();
+    let calls = api.calls.len();
+    let reply = bot.update(&mut api, &s, &msg(50, "  yes, go ahead ", Some(notice))).unwrap().expect("routed");
+    assert_eq!(reply.text, "yes, go ahead");
+    assert_eq!(reply.signal, Some(("a".into(), 3)));
+    assert_eq!(reply.route, Route { account: ME, message: 50, target: t.clone() });
+    assert_eq!(api.calls.len(), calls, "the caller confirms, not the bot");
+    assert!(bot.update(&mut api, &s, &msg(50, "yes, go ahead", Some(notice))).unwrap().is_none(), "a redelivered update is ignored");
+    // Survives a restart, still one delivery.
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    assert!(bot.update(&mut api, &s, &msg(50, "yes, go ahead", Some(notice))).unwrap().is_none());
+    assert!(bot.update(&mut api, &s, &msg(51, "and again", Some(notice))).unwrap().is_some());
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn stale_changed_and_local_only_replies_are_refused() {
+    let h = home("stale");
+    let t = target(1);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![signal("a", 1, &t, true)])).unwrap();
+    let old = api.last_id();
+    let changed = snap(vec![t.clone()], vec![signal("a", 2, &t, true)]);
+    assert!(bot.update(&mut api, &changed, &msg(60, "hi", Some(old))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::CHANGED);
+    assert!(bot.update(&mut api, &snap(vec![t.clone()], vec![]), &msg(61, "hi", Some(old))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::NOT_PENDING);
+    let mut respawned = t.clone();
+    respawned.spawn = "s9".into();
+    assert!(bot.update(&mut api, &snap(vec![respawned], vec![]), &msg(62, "hi", Some(old))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::GONE);
+    // A permission prompt: notified, never answerable from the phone.
+    let local = snap(vec![t.clone()], vec![signal("p", 1, &t, false)]);
+    bot.sync(&mut api, &local).unwrap();
+    assert!(api.sends().last().unwrap()["text"].as_str().unwrap().contains("Answer on your Mac"));
+    let last = api.last_id();
+    assert!(bot.update(&mut api, &local, &msg(63, "allow", Some(last))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::LOCAL_ONLY);
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn waifu_cards_page_and_route_but_not_to_blocked_waifus() {
+    let h = home("cards");
+    let targets: Vec<Target> = (1..=7).map(target).collect();
+    let s = snap(targets.clone(), vec![]);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    assert!(bot.update(&mut api, &s, &msg(70, "/waifus@my_bot", None)).unwrap().is_none());
+    assert_eq!(api.sends().len(), PAGE + 1);
+    assert_eq!(api.last_text(), "Page 1 of 2. Next: /waifus 2");
+    let first_card = 1001;
+    bot.update(&mut api, &s, &msg(71, "/waifus 2", None)).unwrap();
+    assert_eq!(api.sends().len(), PAGE + 1 + 3);
+    assert!(api.sends()[PAGE + 1]["text"].as_str().unwrap().starts_with("Waifu 6"));
+    let reply = bot.update(&mut api, &s, &msg(72, "how is it going?", Some(first_card))).unwrap().expect("routed");
+    assert_eq!((reply.route.target.terminal.as_str(), reply.signal), ("t1", None));
+    // A command is never chat, even as a reply.
+    assert!(bot.update(&mut api, &s, &msg(73, "/help", Some(first_card))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::HELP);
+    let mut blocked = targets.clone();
+    blocked[0].state = "blocked".into();
+    assert!(bot.update(&mut api, &snap(blocked, vec![]), &msg(74, "hi", Some(first_card))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::LOCAL_ONLY);
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn pending_lists_signals_as_replyable_cards() {
+    let h = home("pending");
+    let t = target(1);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.update(&mut api, &snap(vec![t.clone()], vec![]), &msg(80, "/pending", None)).unwrap();
+    assert_eq!(api.last_text(), text::NOTHING_PENDING);
+    let s = snap(vec![t.clone()], vec![signal("a", 1, &t, true)]);
+    bot.update(&mut api, &s, &msg(81, "/pending", None)).unwrap();
+    let last = api.last_id();
+    let reply = bot.update(&mut api, &s, &msg(82, "sure", Some(last))).unwrap().expect("routed");
+    assert_eq!(reply.signal, Some(("a".into(), 1)));
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn only_the_paired_user_in_a_private_chat_is_heard() {
+    let h = home("strangers");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![]);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    let mut other = msg(90, "/waifus", None);
+    other["message"]["from"]["id"] = json!(ME + 1);
+    let mut group = msg(91, "/waifus", None);
+    group["message"]["chat"]["type"] = json!("group");
+    let mut robot = msg(92, "/waifus", None);
+    robot["message"]["from"]["is_bot"] = json!(true);
+    let mut forwarded = msg(93, "/waifus", None);
+    forwarded["message"]["forward_origin"] = json!({"type": "user"});
+    let edited = json!({"update_id": 94, "edited_message": msg(94, "/waifus", None)["message"]});
+    for u in [other, group, robot, forwarded, edited] {
+        assert!(bot.update(&mut api, &s, &u).unwrap().is_none());
+    }
+    assert!(api.calls.is_empty(), "nothing is answered: {:?}", api.calls);
+    // The paired user: no attachments, and plain text needs a reply target.
+    let mut photo = msg(95, "", None);
+    photo["message"].as_object_mut().unwrap().remove("text");
+    bot.update(&mut api, &s, &photo).unwrap();
+    assert_eq!(api.last_text(), text::ONLY_TEXT);
+    assert!(bot.update(&mut api, &s, &msg(96, "hello?", None)).unwrap().is_none());
+    assert_eq!(api.last_text(), text::REPLY_HINT);
+    assert!(bot.update(&mut api, &s, &msg(97, "hello?", Some(12345))).unwrap().is_none());
+    assert_eq!(api.last_text(), text::UNKNOWN_REPLY);
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn long_answers_are_split_and_each_part_is_replyable() {
+    let h = home("respond");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![]);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    let para = "word ".repeat(300); // 1500 chars
+    let answer = [para.as_str(); 6].join("\n\n");
+    let route = Route { account: ME, message: 55, target: t.clone() };
+    bot.respond(&mut api, &s, &Response { route: route.clone(), text: answer }).unwrap();
+    let parts = api.sends();
+    assert!(parts.len() >= 3, "{} parts", parts.len());
+    for p in &parts {
+        let body = p["text"].as_str().unwrap();
+        assert!(body.encode_utf16().count() <= 4096 && !body.starts_with(' ') && !body.ends_with(' '));
+        assert_eq!(p["reply_parameters"]["message_id"], json!(55));
+    }
+    assert!(parts[0]["text"].as_str().unwrap().starts_with("Waifu 1"));
+    let words: usize = parts.iter().map(|p| p["text"].as_str().unwrap().matches("word").count()).sum();
+    assert_eq!(words, 1800, "nothing is lost between parts");
+    let second = 1002;
+    let reply = bot.update(&mut api, &s, &msg(56, "thanks", Some(second))).unwrap().expect("a part routes back");
+    assert_eq!(reply.route.target, t);
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn a_very_long_answer_is_capped() {
+    let parts = text::split(&"x".repeat(100_000));
+    assert_eq!(parts.len(), 8);
+    assert!(parts.last().unwrap().ends_with("The rest is in the app."));
+    assert!(parts.iter().all(|p| p.encode_utf16().count() <= 4000));
+}
+
+#[test]
+fn a_failed_send_is_retried_on_the_next_sync() {
+    let h = home("retry");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![signal("a", 1, &t, true)]);
+    let mut api = Fake { fail: true, ..Fake::default() };
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    assert!(bot.sync(&mut api, &s).is_err());
+    api.fail = false;
+    bot.sync(&mut api, &s).unwrap();
+    assert_eq!(api.sends().len(), 1);
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn the_state_file_holds_no_message_text() {
+    let h = home("private");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![signal("a", 1, &t, true)]);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    let last = api.last_id();
+    bot.update(&mut api, &s, &msg(5, "my private words", Some(last))).unwrap();
+    bot.respond(&mut api, &s, &Response { route: Route { account: ME, message: 5, target: t }, text: "an answer".into() }).unwrap();
+    let saved = std::fs::read_to_string(store::path(&h, ME, BOT)).unwrap();
+    assert!(!saved.contains("question a") && !saved.contains("private words") && !saved.contains("an answer"));
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn a_response_for_another_account_is_refused() {
+    let h = home("account");
+    let t = target(1);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    let r = Response { route: Route { account: ME + 1, message: 5, target: t.clone() }, text: "hi".into() };
+    assert!(bot.respond(&mut api, &snap(vec![t], vec![]), &r).is_err());
+    assert!(api.calls.is_empty());
+    let _ = std::fs::remove_dir_all(&h);
+}
