@@ -125,6 +125,17 @@ pub struct QueuedMessage {
     pub text: String,
     #[serde(default)]
     pub attachments: Vec<ImageAttachment>,
+    /// A prompt that came from Telegram: its answer goes back on this route.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub telegram: Option<TelegramPrompt>,
+}
+/// Where a queued Telegram prompt came from, and for which session it was written.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TelegramPrompt {
+    pub route: crate::telegram::Route,
+    /// The session it was written for: it is never sent to another one.
+    pub spawn: String,
+    pub queued_ms: u64,
 }
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SavedSelection {
@@ -284,7 +295,22 @@ mod tests {
     #[test]
     fn a_queue_is_kept_with_its_session_and_older_drafts_read_without_one() {
         let mut saved = session();
-        saved.queue = vec![QueuedMessage { text: "Then run the tests".into(), attachments: vec![], routine_run: None }];
+        let route = crate::telegram::Route {
+            account: 7,
+            message: 99,
+            target: crate::telegram::Target {
+                terminal: "t1".into(),
+                spawn: "session-1".into(),
+                project: "/p".into(),
+                label: "Paul · p".into(),
+                state: "idle".into(),
+            },
+        };
+        let telegram = Some(TelegramPrompt { route, spawn: "session-1".into(), queued_ms: 5 });
+        saved.queue = vec![
+            QueuedMessage { text: "Then run the tests".into(), attachments: vec![], routine_run: None, telegram: None },
+            QueuedMessage { text: "From the phone".into(), attachments: vec![], routine_run: None, telegram },
+        ];
         saved.queue_paused = true;
         let back: SavedSession = serde_json::from_str(&serde_json::to_string(&saved).unwrap()).unwrap();
         assert_eq!(back, saved);

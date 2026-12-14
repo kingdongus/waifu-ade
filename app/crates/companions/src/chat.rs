@@ -35,6 +35,7 @@ mod rows;
 mod scroll;
 mod selection;
 mod session;
+pub(crate) mod telegram;
 
 pub fn now_ms() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
@@ -278,6 +279,8 @@ pub struct ChatView {
     queue_paused: bool,
     /// The waifu's routines, as the header says them.
     routine_line: Option<RoutineLine>,
+    /// Telegram prompts sent to the terminal, each until its turn ends; kept in memory only.
+    telegram_watches: Vec<telegram::Watch>,
     /// The prompt last sent to her, by hand or from the queue: when, and whether her turn for it was
     /// seen to start. The queue's own record: `waiting` is the row's, and a reply of the turn before
     /// can clear that one early.
@@ -446,6 +449,7 @@ impl ChatView {
             queue_spawn: None,
             queue_paused: false,
             routine_line: None,
+            telegram_watches: vec![],
             last_sent: None,
             error: None,
             focus_id: None,
@@ -495,8 +499,15 @@ impl ChatView {
         self.loaded = false;
         self.vitals = None;
         self.ask = None;
-        // What was queued was meant for the session before.
-        self.queue.clear();
+        // What was queued was meant for the session before, and so were the turns followed for Telegram.
+        for q in self.queue.drain(..) {
+            if let Some(t) = q.telegram {
+                telegram::post(t.route, telegram::REPLACED);
+            }
+        }
+        for w in self.telegram_watches.drain(..) {
+            telegram::post(w.route, telegram::ENDED);
+        }
         self.queue_paused = false;
         self.last_sent = None;
         self.stop_typing();
@@ -588,6 +599,7 @@ impl ChatView {
         // Queued messages go one at a time, also while the chat is out of view. That her turn began is
         // noted on every tick, with or without a queue: a later message is then not held for a turn long over.
         self.follow_queue_session(cx);
+        self.follow_telegram(cx);
         self.advance_queue(cx);
         self.save_queue(cx);
         if self.tick_n % 50 == 1 && self.term_info(cx).3 && crate::HEARTBEAT.load(std::sync::atomic::Ordering::Relaxed) {

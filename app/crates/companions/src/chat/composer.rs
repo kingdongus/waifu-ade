@@ -83,7 +83,7 @@ impl ChatView {
             self.error = Some("A command cannot wait in the queue. Send it when the waifu is at rest.".into());
             return cx.notify();
         }
-        self.queue.push(Queued { text: body, attachments: std::mem::take(&mut self.attachments), routine_run: None });
+        self.queue.push(Queued { text: body, attachments: std::mem::take(&mut self.attachments), routine_run: None, telegram: None });
         self.set_draft("", window, cx);
         self.flush_draft(cx);
         self.history = None;
@@ -97,7 +97,7 @@ impl ChatView {
         if self.queue.is_empty() {
             self.queue_spawn = self.term_info(cx).1;
         }
-        self.queue.push(Queued { text, attachments: vec![], routine_run: Some(run) });
+        self.queue.push(Queued { text, attachments: vec![], routine_run: Some(run), telegram: None });
         if !self.save_queue(cx) {
             self.queue.pop();
             return false;
@@ -121,7 +121,7 @@ impl ChatView {
     /// Saves the queue with the draft as soon as it changed, and tells the app whether messages wait. A
     /// message taken out to be sent is saved gone at once: an app quit then never sends it twice.
     pub(crate) fn has_queue(&self) -> bool {
-        !self.queue.is_empty()
+        !self.queue.is_empty() || self.watches_telegram()
     }
 
     /// Returns false when the save failed.
@@ -131,8 +131,9 @@ impl ChatView {
         if saved {
             self.queue_saved = now;
         }
-        // Held while messages wait, and while one is on its way: a send that fails puts it back.
-        let hold = !self.queue.is_empty() || self.sending;
+        // Held while messages wait, while one is on its way (a send that fails puts it back), and while a
+        // Telegram prompt's turn is followed, also with the chat closed.
+        let hold = !self.queue.is_empty() || self.sending || self.watches_telegram();
         if hold != self.queue_held {
             self.queue_held = hold;
             cx.emit(super::ChatEvent::Queue(hold));
@@ -205,6 +206,21 @@ impl ChatView {
         if i >= self.queue.len() {
             return;
         }
+        // A Telegram prompt goes only to the exact session it was written for, and never while something
+        // waits for an answer: dropped then, and its sender told.
+        if let Some(t) = &self.queue[i].telegram
+            && let Some(why) = super::telegram::refusal(self, &t.spawn, cx)
+        {
+            let route = t.route.clone();
+            self.queue.remove(i);
+            if self.save_queue(cx) {
+                super::telegram::post(route, why);
+            } else {
+                self.queue_paused = true;
+                self.error = Some("A queued message was not sent: the queue could not be saved.".into());
+            }
+            return cx.notify();
+        }
         let next = self.queue.remove(i);
         // Saved gone before it is sent: a quit then never sends it twice. Not saved, not sent.
         if !self.save_queue(cx) {
@@ -234,6 +250,7 @@ impl ChatView {
         self.sending = true;
         self.last_sent = Some((now, false));
         self.waiting = Some(Waiting { sent_ms: now, known_ids: known.iter().cloned().collect(), active: false });
+        let known_at_send = next.telegram.as_ref().map(|_| known.clone());
         self.pending.push(Pending { text: shown.clone(), attachments: next.attachments.clone(), ts: now, known });
         self.stick = true;
         self.rows = None;
@@ -263,9 +280,15 @@ impl ChatView {
                 if v.terminal != sent_scope.0 || v.term_info(cx).1 != sent_scope.1 {
                     // Another session sits in this chat now: the bubble was for the one before.
                     v.pending.retain(|p| p.ts != now);
+                    if let Some(t) = &next.telegram {
+                        super::telegram::post(t.route.clone(), super::telegram::ENDED);
+                    }
                 } else {
                     match result {
                         Ok(_) => {
+                            if let (Some(t), Some(known)) = (&next.telegram, known_at_send) {
+                                v.watch_telegram(t, &next.text, now, known);
+                            }
                             v.sent_history.push((shown, now));
                             // The user answered: what she said she needed from them is handled, as with a send by hand.
                             if let Some(spawn) = spawn.clone() {
@@ -854,6 +877,7 @@ impl ChatView {
                         if i < v.queue.len() {
                             if v.draft(cx).trim().is_empty() && v.attachments.is_empty() {
                                 let taken = v.queue.remove(i);
+                                Self::telegram_taken(&taken);
                                 if let Some(run) = &taken.routine_run {
                                     let _ = companion_state::routines::history::delivery(
                                         &companion_state::waifu_home(),
@@ -883,6 +907,7 @@ impl ChatView {
                                         v.error = Some("The message was not removed: the queue could not be saved.".into());
                                         return cx.notify();
                                     }
+                                    Self::telegram_taken(&removed);
                                     if let Some(run) = &removed.routine_run
                                         && let Err(error) = companion_state::routines::history::delivery(
                                             &companion_state::waifu_home(),
