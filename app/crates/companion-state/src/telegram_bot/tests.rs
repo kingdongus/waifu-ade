@@ -11,10 +11,15 @@ struct Fake {
     calls: Vec<(String, Value)>,
     next: i64,
     fail: bool,
+    fail_at: Option<i64>,
 }
 
 impl Api for Fake {
     fn call(&mut self, method: &str, body: Value) -> Result<Value, String> {
+        if self.fail_at == Some(self.next) {
+            self.fail_at = None;
+            return Err("rate limited".into());
+        }
         if self.fail {
             return Err("network down".into());
         }
@@ -97,6 +102,9 @@ fn changed_signals_notify_again_and_gone_ones_are_resolved_once() {
     let mut api = Fake::default();
     let mut bot = Bot::open(&h, ME, BOT).unwrap();
     bot.sync(&mut api, &snap(vec![t.clone()], vec![signal("a", 1, &t, true)])).unwrap();
+    bot.sync(&mut api, &Snapshot::default()).unwrap();
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![signal("a", 1, &t, true)])).unwrap();
+    assert!(api.calls.iter().all(|(m, _)| m != "editMessageText"));
     bot.sync(&mut api, &snap(vec![t.clone()], vec![signal("a", 2, &t, true)])).unwrap();
     assert_eq!(api.sends().len(), 2);
     bot.sync(&mut api, &snap(vec![t.clone()], vec![])).unwrap();
@@ -121,6 +129,7 @@ fn a_backlog_is_summarised_not_flooded() {
     assert!(api.last_text().contains("8 more waiting"));
     bot.sync(&mut api, &s).unwrap();
     assert_eq!(api.sends().len(), SEND_BURST, "summarised signals are not sent later");
+    bot.sync(&mut api, &snap(vec![t.clone()], vec![])).unwrap();
     bot.sync(&mut api, &snap(vec![t.clone()], vec![])).unwrap();
     assert_eq!(api.calls.iter().filter(|(m, _)| m == "editMessageText").count(), SEND_BURST - 1, "only real messages are edited");
     let _ = std::fs::remove_dir_all(&h);
@@ -260,7 +269,10 @@ fn long_answers_are_split_and_each_part_is_replyable() {
     let para = "word ".repeat(300); // 1500 chars
     let answer = [para.as_str(); 6].join("\n\n");
     let route = Route { account: ME, message: 55, target: t.clone() };
-    bot.respond(&mut api, &s, &Response { route: route.clone(), text: answer }).unwrap();
+    let response = Response { route, text: answer };
+    api.fail_at = Some(1);
+    assert!(bot.respond(&mut api, &s, &response).is_err());
+    bot.respond(&mut api, &s, &response).unwrap();
     let parts = api.sends();
     assert!(parts.len() >= 3, "{} parts", parts.len());
     for p in &parts {
@@ -312,6 +324,26 @@ fn the_state_file_holds_no_message_text() {
     bot.respond(&mut api, &s, &Response { route: Route { account: ME, message: 5, target: t }, text: "an answer".into() }).unwrap();
     let saved = std::fs::read_to_string(store::path(&h, ME, BOT)).unwrap();
     assert!(!saved.contains("question a") && !saved.contains("private words") && !saved.contains("an answer"));
+    let _ = std::fs::remove_dir_all(&h);
+}
+
+#[test]
+fn revoking_a_project_invalidates_its_cards_and_pending_edits_across_restarts() {
+    let h = home("unshare");
+    let t = target(1);
+    let s = snap(vec![t.clone()], vec![signal("a", 1, &t, true)]);
+    let mut api = Fake::default();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &s).unwrap();
+    let old = api.last_id();
+    bot.restrict(&Default::default()).unwrap();
+    let mut bot = Bot::open(&h, ME, BOT).unwrap();
+    bot.sync(&mut api, &Snapshot::default()).unwrap();
+    bot.sync(&mut api, &Snapshot::default()).unwrap();
+    assert!(api.calls.iter().all(|(m, _)| m != "editMessageText"));
+    assert!(bot.update(&mut api, &s, &msg(33, "go", Some(old))).unwrap().is_none());
+    Bot::forget(&h, ME, BOT).unwrap();
+    assert!(!store::path(&h, ME, BOT).exists());
     let _ = std::fs::remove_dir_all(&h);
 }
 

@@ -52,6 +52,14 @@ The Dispatch Hall works from the keyboard alone. It opens with its first signal 
 
 What a waifu submits for your decision appears in the Review queue too, and stays until you decide: a change to the Key Items library, or a personal memory awaiting verification. The entry shows what is to be decided, read from the submission itself. **Approve** applies exactly that; **Reject** discards it. Until you approve, no session receives it. Answering the waifu in its chat does not decide a submission.
 
+### Dispatch Hall on Telegram
+
+Keep Waifu ADE open on an awake Mac. In Telegram, send **/newbot** to **@BotFather** and make a bot just for this Mac. Paste the token in **Workshop → Telegram** and connect. Clear your clipboard. Send the displayed **/start** command to your new bot in a private chat within five minutes. Check the paired account in Workshop and turn on the projects you want to share.
+
+**/pending** lists waiting signals. **/waifus** lists shared live sessions. Reply directly to a notice, a waifu card or an answer to send an ordinary message to that session. A busy waifu gets it in her queue. Only the final answer to that turn comes back. Permissions, harness questions and submission reviews stay on your Mac.
+
+Telegram stores project and clearing names, notices, messages and answers in its cloud. Notice previews, pull requests and completion reports are optional. Answers can include private details even when previews are off. Pause to stop the bridge and cancel waiting Telegram messages. Work already started continues. Disconnect to forget the bot on this Mac. Telegram keeps its own chat history.
+
 ## Quests and assignments
 
 Quests are optional. Direct conversations and terminal tasks work without them. Ask any waifu to post unrelated work to the quest board, including a short summary and effort/impact estimates from 1–5 or unknown.

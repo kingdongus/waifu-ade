@@ -36,10 +36,10 @@ pub(super) fn offered(open: &[String], chosen: &[String]) -> Vec<(String, bool)>
 /// The filters with `project` shared or not.
 pub(super) fn with_project(filters: &Filters, project: &str, on: bool) -> Filters {
     let mut next = filters.clone();
-    next.projects.retain(|p| p != project);
     if on {
-        next.projects.push(project.into());
-        next.projects.sort();
+        next.projects.entry(project.into()).or_insert_with(crate::chat::now_ms);
+    } else {
+        next.projects.remove(project);
     }
     next
 }
@@ -92,7 +92,7 @@ impl MenuView {
         if token.is_empty() {
             self.telegram_hint = Some("Paste the token @BotFather gave you first.".into());
         } else if !token_shape(&token) {
-            self.telegram_hint = Some("That does not look like a bot token: it is a number, a colon and a long code.".into());
+            self.telegram_hint = Some("Paste the complete token from @BotFather.".into());
         } else {
             self.telegram_hint = None;
             cx.emit(Action::Telegram(TelegramAction::Connect(token)));
@@ -111,7 +111,7 @@ impl MenuView {
         let t = self.data.telegram.clone();
         body = body.child(self.telegram_privacy());
         body = body.child(if t.bot.is_empty() { self.telegram_setup(&t, window, cx) } else { self.telegram_connection(&t, cx) });
-        body.child(self.telegram_filters(&t, cx))
+        if t.account.is_some() { body.child(self.telegram_filters(&t, cx)) } else { body }
     }
 
     /// What leaves the Mac, and what does not.
@@ -120,19 +120,10 @@ impl MenuView {
             .flex()
             .flex_col()
             .gap(px(crate::tokens::space::S))
-            .child(self.heading("Telegram on your phone"))
-            .child(self.label(
-                "Signals of the projects you choose below reach you in a private chat with a bot of your own. Reply to one, \
-                 and your words go to that waifu's live session as an ordinary message, and the answer comes back to the chat.",
-            ))
-            .child(self.label(
-                "Telegram keeps these messages in its cloud, and bot chats are not end-to-end encrypted: share only projects \
-                 whose names and progress you are content to have there. Nothing is shared until you choose a project.",
-            ))
-            .child(self.label(
-                "Permission requests and approvals stay here in the app. Telegram cannot answer them, type into a terminal \
-                 or send files.",
-            ))
+            .child(self.heading("Dispatch Hall on Telegram"))
+            .child(self.label("Get signals from selected projects. Reply to a notice or a /waifus card to message that session. Use /pending to see what needs you."))
+            .child(self.label("Telegram stores names, notices, your messages and full answers in its cloud. Bot chats lack end-to-end encryption."))
+            .child(self.label("A reply can start work. Approvals and harness questions stay on your Mac. Nothing is shared until you choose a project."))
     }
 
     /// No bot yet: how to make one, and where its token goes.
@@ -145,9 +136,9 @@ impl MenuView {
             .flex_col()
             .gap(px(crate::tokens::space::S))
             .child(self.heading("Connect a bot"))
-            .child(self.label("1. In Telegram, open @BotFather and send /newbot. Make a new bot just for this, and keep it private."))
-            .child(self.label("2. @BotFather replies with a token. Copy it; it is the bot's password."))
-            .child(self.label("3. Paste it here. It is kept in your Keychain and never shown again."))
+            .child(self.label("1. Send /newbot to @BotFather in Telegram. Create a bot just for Waifu ADE."))
+            .child(self.label("2. Copy the token from @BotFather. Keep it private."))
+            .child(self.label("3. Paste it here to save it in Keychain. Clear your clipboard afterwards."))
             .child(
                 div()
                     .relative()
@@ -155,13 +146,7 @@ impl MenuView {
                     .flex_wrap()
                     .items_center()
                     .gap(px(crate::tokens::space::S))
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w(px(200.))
-                            .children(crate::probe::mark("telegram-token"))
-                            .child(Input::new(&input).mask_toggle()),
-                    )
+                    .child(div().flex_1().min_w(px(200.)).children(crate::probe::mark("telegram-token")).child(Input::new(&input)))
                     .child(
                         crate::panels::button("telegram-connect".into(), if busy { "Connecting…" } else { "Connect" }.into())
                             .flex_none()
@@ -200,17 +185,17 @@ impl MenuView {
             Some(account) => {
                 card = card
                     .child(self.label(format!("{bot} is paired with Telegram account {account}. Only that account can use it.")))
-                    .child(div().relative().children(crate::probe::mark("telegram-enabled")).child(self.keyed_switch(
+                    .child(div().flex().child(div().relative().children(crate::probe::mark("telegram-enabled")).child(self.keyed_switch(
                         "telegram-enabled",
-                        Switch::new("telegram-enabled").label("Send signals to Telegram").checked(t.enabled),
+                        Switch::new("telegram-enabled").label("Enable Telegram").checked(t.enabled),
                         t.enabled,
                         |on| Action::Telegram(TelegramAction::Enable(on)),
                         cx,
-                    )))
+                    ))))
                     .child(self.label(if t.enabled {
-                        "On: signals of the chosen projects go to Telegram, and replies come back."
+                        "Pausing cancels queued Telegram messages and stops forwarding answers."
                     } else {
-                        "Paused: nothing is sent, and messages to the bot are not passed on. The pairing is kept."
+                        "Paused. Messages sent while paused will be skipped when you resume."
                     }));
             }
             None if t.code.is_empty() => {
@@ -220,8 +205,9 @@ impl MenuView {
                 );
             }
             None => {
+                let command = format!("/start {}", t.code);
                 card = card
-                    .child(self.label(format!("Pair your Telegram account: send this message to {bot}. The code expires in 5 minutes.")))
+                    .child(self.label(format!("Send this command in a private chat with {bot} within 5 minutes.")))
                     .child(
                         div()
                             .relative()
@@ -237,6 +223,9 @@ impl MenuView {
                                     .children(crate::probe::mark("telegram-code"))
                                     .child(format!("/start {}", t.code)),
                             )
+                            .child(crate::panels::button("telegram-copy".into(), "Copy command".into()).on_click(
+                                cx.listener(move |_, _, _, cx| cx.write_to_clipboard(gpui::ClipboardItem::new_string(command.clone()))),
+                            ))
                             .child(
                                 self.button("telegram-pair", "New code", Action::Telegram(TelegramAction::Pair), cx)
                                     .children(crate::probe::mark("telegram-pair")),
@@ -288,15 +277,15 @@ impl MenuView {
         let filters = t.filters.clone();
         let mut card = self.card().flex().flex_col().gap(px(crate::tokens::space::S)).child(self.heading("Shared projects")).child(
             self.label(format!(
-                "{} · For each, waifus that need you or are blocked are always sent.",
+                "{} · Get alerts for requests, blocked sessions and errors.",
                 match filters.projects.len() {
-                    0 => "None shared: nothing is sent".to_string(),
+                    0 => "No projects shared".to_string(),
                     1 => "1 project shared".to_string(),
                     n => format!("{n} projects shared"),
                 }
             )),
         );
-        let mut projects = offered(&self.projects(), &filters.projects);
+        let mut projects = offered(&self.projects(), &filters.projects.keys().cloned().collect::<Vec<_>>());
         // A search that names projects narrows the list to them.
         if searching(&self.query) && projects.iter().any(|(p, _)| self.matches(p)) {
             projects.retain(|(p, _)| self.matches(p));
@@ -305,7 +294,7 @@ impl MenuView {
             card = card.child(self.label("No projects have a waifu right now. Projects appear here while one works in them."));
         }
         for (project, open) in projects {
-            let on = filters.projects.contains(&project);
+            let on = filters.projects.contains_key(&project);
             let id = format!("telegram-project-{project}");
             let (f, path) = (filters.clone(), project.clone());
             card =
@@ -344,10 +333,11 @@ impl MenuView {
                 );
         }
         card = card.child(div().mt(px(crate::tokens::space::S)).child(self.heading("Also send")));
-        let kinds: [(&str, &str, bool, fn(&mut Filters, bool)); 3] = [
+        type Toggle = (&'static str, &'static str, bool, fn(&mut Filters, bool));
+        let kinds: [Toggle; 3] = [
             ("telegram-prs", "Pull requests opened or updated", filters.prs, |f, on| f.prs = on),
             ("telegram-done", "Finished work without a pull request", filters.done, |f, on| f.done = on),
-            ("telegram-details", "Notice text, not only titles (never permission details)", filters.details, |f, on| f.details = on),
+            ("telegram-details", "Notice previews, which may contain private details", filters.details, |f, on| f.details = on),
         ];
         for (id, title, on, set) in kinds {
             let f = filters.clone();
@@ -389,11 +379,11 @@ mod tests {
 
     #[test]
     fn sharing_a_project_touches_only_that_project() {
-        let f = Filters { projects: vec!["/b".into()], prs: true, ..Default::default() };
+        let f = Filters { projects: [("/b".into(), 5)].into(), prs: true, ..Default::default() };
         let on = with_project(&f, "/a", true);
-        assert_eq!(on.projects, vec!["/a".to_string(), "/b".to_string()]);
+        assert!(on.projects.contains_key("/a") && on.projects["/b"] == 5);
         assert!(on.prs);
         assert_eq!(with_project(&on, "/a", true).projects, on.projects);
-        assert_eq!(with_project(&on, "/b", false).projects, vec!["/a".to_string()]);
+        assert_eq!(with_project(&on, "/b", false).projects, [("/a".into(), on.projects["/a"])].into());
     }
 }

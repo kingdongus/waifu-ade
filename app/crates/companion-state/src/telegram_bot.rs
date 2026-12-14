@@ -3,7 +3,7 @@
 //! The caller owns the network, pairing and update offsets. It calls `sync` every few seconds with a snapshot
 //! already filtered to what the user shares, `update` for each raw Telegram update, and `respond` for answers
 //! and queue/error notes. Only explicit replies to messages this bot sent reach a waifu; commands never do.
-//! Outgoing text is plain (no parse mode) and holds only the snapshot's labels, states and texts, never paths.
+//! Outgoing text is plain (no parse mode) and holds only the snapshot's labels, states and texts, plus answers which can include sensitive content.
 //!
 //! What was sent is remembered in `<home>/telegram/bot-<bot>-<account>.json` (routing data only, no message
 //! text), so a restart neither resends old notices nor loses which message belongs to which waifu.
@@ -15,11 +15,16 @@ mod text;
 
 use crate::telegram::{Reply, Response, Route, Signal, Snapshot, Target};
 use serde_json::{Value, json};
+use std::collections::HashSet;
 use std::path::Path;
 use store::{Notice, Sent, Store};
 
 /// A Telegram Bot API call. Returns the `result` of a successful call, not the envelope.
 pub trait Api {
+    /// A transport interruption or server throttle can be retried on the next poll.
+    fn retryable(&self) -> bool {
+        false
+    }
     fn call(&mut self, method: &str, body: Value) -> Result<Value, String>;
 }
 
@@ -30,16 +35,47 @@ const EDIT_BURST: usize = 5;
 /// Cards per `/waifus` or `/pending` page.
 const PAGE: usize = 5;
 
+/// Only direct private messages sent by a human account can pair or issue instructions.
+pub fn private_sender(update: &Value) -> Option<i64> {
+    let m = &update["message"];
+    let id = m["from"]["id"].as_i64()?;
+    (id > 0
+        && m["chat"]["type"] == "private"
+        && m["chat"]["id"] == id
+        && m["from"]["is_bot"] == false
+        && ["forward_origin", "forward_date", "forward_from", "forward_from_chat", "via_bot", "is_automatic_forward"]
+            .iter()
+            .all(|k| m.get(*k).is_none()))
+    .then_some(id)
+}
+
 pub struct Bot {
     account: i64,
     bot_id: i64,
     store: Store,
+    absent: HashSet<String>,
+    progress: Option<(i64, usize)>,
 }
 
 impl Bot {
+    pub fn forget(home: &Path, account: i64, bot_id: i64) -> Result<(), String> {
+        match std::fs::remove_file(store::path(home, account, bot_id)) {
+            Ok(()) => Ok(()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(format!("Cannot delete Telegram routing data. {e}")),
+        }
+    }
+
     pub fn open(home: &Path, account: i64, bot_id: i64) -> Result<Self, String> {
         let store = Store::open(home, account, bot_id)?;
-        Ok(Bot { account, bot_id, store })
+        Ok(Bot { account, bot_id, store, absent: HashSet::new(), progress: None })
+    }
+
+    /// Drop revoked routes without sending even a resolution edit to Telegram.
+    pub fn restrict(&mut self, filters: &crate::telegram::Filters) -> Result<(), String> {
+        self.store.sent.retain(|_, s| filters.projects.contains_key(&s.target.project));
+        self.store.notices.retain(|_, n| filters.projects.contains_key(&n.project));
+        self.store.save()
     }
 
     /// Notify new or changed signals and mark notices whose signal is gone as resolved.
@@ -50,19 +86,31 @@ impl Bot {
         for s in one_by_one {
             let message = self.send(api, &text::notice(s), None)?;
             self.store.remember(message, Sent { target: s.target.clone(), signal: Some((s.id.clone(), s.revision)) });
-            self.store.notices.insert(s.id.clone(), Notice { revision: s.revision, message, label: s.target.label.clone() });
+            self.store.notices.insert(
+                s.id.clone(),
+                Notice { project: s.target.project.clone(), revision: s.revision, message, label: s.target.label.clone() },
+            );
             self.store.save()?;
         }
         if !summarised.is_empty() {
             self.send(api, &text::backlog(summarised.len()), None)?;
             for s in summarised {
-                self.store.notices.insert(s.id.clone(), Notice { revision: s.revision, message: 0, label: s.target.label.clone() });
+                self.store.notices.insert(
+                    s.id.clone(),
+                    Notice { project: s.target.project.clone(), revision: s.revision, message: 0, label: s.target.label.clone() },
+                );
             }
             self.store.save()?;
         }
         let gone: Vec<String> = self.store.notices.keys().filter(|id| !snapshot.signals.iter().any(|s| &s.id == *id)).cloned().collect();
+        // One incomplete snapshot while the core reconnects must not resolve and
+        // then re-announce the entire queue.
+        let previous = std::mem::replace(&mut self.absent, gone.iter().cloned().collect());
         let mut edits = 0;
         for id in gone {
+            if !previous.contains(&id) {
+                continue;
+            }
             let Some(n) = self.store.notices.get(&id) else { continue };
             if n.message != 0 {
                 if edits == EDIT_BURST {
@@ -70,8 +118,12 @@ impl Bot {
                 }
                 edits += 1;
                 // A notice deleted on the phone or too old to edit fails here; it is resolved either way.
-                let _ = api
-                    .call("editMessageText", json!({"chat_id": self.account, "message_id": n.message, "text": text::resolved(&n.label)}));
+                if let Err(e) =
+                    api.call("editMessageText", json!({"chat_id": self.account, "message_id": n.message, "text": text::resolved(&n.label)}))
+                    && api.retryable()
+                {
+                    return Err(e);
+                }
             }
             self.store.notices.remove(&id);
             self.store.save()?;
@@ -84,17 +136,8 @@ impl Bot {
         // Edits, channel posts, callbacks and the rest carry no `message`.
         let Some(m) = update.get("message") else { return Ok(None) };
         let id = |v: Option<&Value>| v.and_then(Value::as_i64);
-        let chat = m.get("chat");
-        let from = m.get("from");
-        let mine = chat.and_then(|c| c.get("type")).and_then(Value::as_str) == Some("private")
-            && id(chat.and_then(|c| c.get("id"))) == Some(self.account)
-            && id(from.and_then(|f| f.get("id"))) == Some(self.account)
-            && from.and_then(|f| f.get("is_bot")).and_then(Value::as_bool) != Some(true);
-        let forwarded = ["forward_origin", "forward_from", "forward_from_chat", "forward_date", "is_automatic_forward", "via_bot"]
-            .iter()
-            .any(|k| m.get(*k).is_some());
         let Some(message) = id(m.get("message_id")) else { return Ok(None) };
-        if !mine || forwarded || !self.store.first_time(message) {
+        if private_sender(update) != Some(self.account) || !self.store.first_time(message) {
             return Ok(None);
         }
         self.store.save()?;
@@ -135,11 +178,16 @@ impl Bot {
             return Err("response for another Telegram account".into());
         }
         let target = live(snapshot, &response.route.target).unwrap_or(&response.route.target);
-        for part in text::split(&format!("{}\n\n{}", text::clip(&target.label, 120), response.text.trim())) {
+        let done = self.progress.filter(|(id, _)| *id == response.route.message).map_or(0, |(_, n)| n);
+        for (i, part) in
+            text::split(&format!("{}\n\n{}", text::clip(&target.label, 120), response.text.trim())).into_iter().enumerate().skip(done)
+        {
             let message = self.send(api, &part, Some(response.route.message))?;
+            self.progress = Some((response.route.message, i + 1));
             self.store.remember(message, Sent { target: response.route.target.clone(), signal: None });
             self.store.save()?;
         }
+        self.progress = None;
         Ok(())
     }
 
@@ -154,7 +202,7 @@ impl Bot {
                     .iter()
                     .map(|t| {
                         let waiting = snapshot.signals.iter().filter(|s| same(&s.target, t)).count();
-                        (text::card(t, waiting), Sent { target: t.clone(), signal: None })
+                        (text::card(t, waiting, local_only(snapshot, t)), Sent { target: t.clone(), signal: None })
                     })
                     .collect();
                 self.pages(api, cards, page, "/waifus", text::NO_WAIFUS, message)
@@ -219,6 +267,10 @@ fn live<'a>(snapshot: &'a Snapshot, target: &Target) -> Option<&'a Target> {
 /// A signal id and revision, as `Reply::signal` carries it.
 type SignalRef = (String, u64);
 
+fn local_only(snapshot: &Snapshot, target: &Target) -> bool {
+    matches!(target.state.as_str(), "blocked" | "error") || snapshot.signals.iter().any(|s| same(&s.target, target) && !s.chat)
+}
+
 fn route(snapshot: &Snapshot, sent: &Sent) -> Result<(Target, Option<SignalRef>), &'static str> {
     let target = live(snapshot, &sent.target).ok_or(text::GONE)?;
     if let Some((id, revision)) = &sent.signal {
@@ -231,7 +283,7 @@ fn route(snapshot: &Snapshot, sent: &Sent) -> Result<(Target, Option<SignalRef>)
         }
         return Ok((target.clone(), Some((id.clone(), *revision))));
     }
-    if target.state == "blocked" || snapshot.signals.iter().any(|s| same(&s.target, target) && !s.chat) {
+    if local_only(snapshot, target) {
         return Err(text::LOCAL_ONLY);
     }
     Ok((target.clone(), None))

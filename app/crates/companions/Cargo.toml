@@ -43,6 +43,8 @@ image = { version = "0.25", default-features = false, features = ["png", "tiff",
 serde.workspace = true
 serde_json.workspace = true
 futures = "0.3"
+getrandom = "0.4"
+ureq = { version = "3.5", default-features = false, features = ["rustls"] }
 chrono = "0.4"
 # Terminal emulation (builds libghostty-vt with Zig 0.17: set ZIG or put zig on PATH).
 ghostty-vt = "=0.8.0"
@@ -50,6 +52,9 @@ hc-client = { path = "../hc-client" }
 companion-state = { path = "../companion-state" }
 companion-chat = { path = "../companion-chat" }
 companion-hub = { path = "../companion-hub" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3.7"
 
 [lints]
 workspace = true

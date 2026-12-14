@@ -579,6 +579,16 @@ impl HubView {
         cx.notify();
     }
 
+    /// The Hub's own clock stops while the app is hidden. Refresh only what
+    /// Telegram needs, without marking any finished turns as seen.
+    pub(crate) fn refresh_for_telegram(&mut self, cx: &App) {
+        if !self.watched {
+            self.refresh_asks();
+            self.reports.read_statuses(&self.state, &self.app_home, &self.members, &HashSet::new());
+            self.refresh_members(cx);
+        }
+    }
+
     /// Re-reads permission asks (blocked companions) about once a second.
     fn refresh_asks(&mut self) {
         self.reports.read_asks(&self.state, &self.members);

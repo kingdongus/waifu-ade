@@ -10,7 +10,7 @@ const NOTICE_CHARS: usize = 600;
 const LABEL_CHARS: usize = 120;
 
 pub const HELP: &str = "Waifu ADE\n\nReply to a waifu's card or notice to send it a message. Only replies reach a waifu. \
-Decisions and permissions stay on your Mac.\n\n/waifus: your waifus\n/pending: what is waiting for you\n/help: this message";
+Approvals and harness questions stay on your Mac.\n\n/waifus · shared sessions\n/pending · waiting signals\n/help · instructions";
 pub const ONLY_TEXT: &str = "Only plain text messages can be passed on.";
 pub const REPLY_HINT: &str = "Reply to a waifu's card or notice to write to it. /waifus lists them.";
 pub const UNKNOWN_REPLY: &str = "That message is not one I can route. Reply to a card from /waifus or /pending.";
@@ -30,13 +30,20 @@ pub fn clip(s: &str, max: usize) -> String {
 }
 
 pub fn notice(s: &Signal) -> String {
-    let how = if s.chat { "Reply to this message to answer." } else { "Answer on your Mac." };
+    let how = if s.chat {
+        "Reply here to message this waifu."
+    } else if matches!(s.target.state.as_str(), "ended" | "error") {
+        "Check the Dispatch Hall on your Mac."
+    } else {
+        "Answer on your Mac."
+    };
     format!("{}\n{}\n\n{how}", clip(&s.target.label, LABEL_CHARS), clip(&s.text, NOTICE_CHARS))
 }
 
-pub fn card(t: &Target, waiting: usize) -> String {
+pub fn card(t: &Target, waiting: usize, local: bool) -> String {
     let waiting = if waiting > 0 { format!(" · {waiting} waiting") } else { String::new() };
-    format!("{}\n{}{waiting}\n\nReply to this message to write to it.", clip(&t.label, LABEL_CHARS), clip(&t.state, 40))
+    let how = if local { "Check the Dispatch Hall on your Mac." } else { "Reply here to message this waifu." };
+    format!("{}\n{}{waiting}\n\n{how}", clip(&t.label, LABEL_CHARS), clip(&t.state, 40))
 }
 
 pub fn resolved(label: &str) -> String {

@@ -39,6 +39,10 @@ pub(crate) struct Inbox {
 }
 
 impl Inbox {
+    pub(crate) fn ready(&self) -> bool {
+        self.toasted.is_some() && self.error.is_none()
+    }
+
     pub fn unread(&self) -> usize {
         self.notices.iter().filter(|n| n.unread()).count()
     }

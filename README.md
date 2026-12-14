@@ -65,6 +65,11 @@ errors, and reports. Key Items are shared notes that every session reads, and ea
 waifu keeps personal memories. When a waifu writes or changes a Key Item, or proposes a
 memory, it waits in the Dispatch Hall until you approve it.
 
+Away from your Mac? Pair a private bot in **Workshop → Telegram** and choose which
+projects to share. Use `/pending` to see who needs you, or `/waifus` to find a live
+session. Reply to a card to send a message and get the answer on your phone. Keep
+Waifu ADE running. Approvals stay on the Mac. See [setup and privacy](docs/RUST-MANUAL.md#dispatch-hall-on-telegram).
+
 ![The Dispatch Hall with an approval request from Soleil](docs/media/readme/dispatch.jpg)
 
 ## Work is a fight ⚔️

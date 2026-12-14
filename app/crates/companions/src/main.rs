@@ -60,6 +60,8 @@ mod selftest;
 mod startup;
 mod tab_lineage;
 mod tabs;
+mod telegram;
+mod telegram_chat;
 mod terminal;
 mod text_select;
 mod tokens;
@@ -232,6 +234,7 @@ pub(crate) const TEXT: u32 = 0xeee9dd;
 pub(crate) const DIM: u32 = 0xc2bccf;
 
 pub(crate) struct Main {
+    telegram: telegram::Bridge,
     pub(crate) view_session: view_session::ViewSession,
     rpg: rpg::RpgUi,
     /// The bottom bar's own handle on the skin's images: its retained view replays them unpainted.
@@ -664,6 +667,7 @@ impl Main {
             menus.insert(page, view);
         }
         let mut main = Main {
+            telegram: telegram::Bridge::default(),
             view_session: view_session::ViewSession::new(app_home.clone()),
             bar_rpg: skin.for_view(),
             bar_hidden: false,
@@ -788,6 +792,7 @@ impl Main {
         main.refresh_observe(true, cx);
         main.watch_clearings(cx);
         main.watch_routines(window, cx);
+        main.watch_telegram(window, cx);
         main
     }
 

@@ -59,6 +59,14 @@ information. Read diagnostics before sharing them. Uninstalling keeps transcript
 attachments, instructions, worktrees and running agents ([the guide](docs/GUIDE.md) says
 where they are).
 
+The optional [Telegram bridge](docs/adr/telegram-dispatch.md) gives one paired private account
+the ability to send ordinary prompts to live waifus in explicitly shared projects. Those prompts
+can start real work within the session's existing permissions. Protect the account and the bot
+token. Telegram bot chats use cloud storage and lack end-to-end encryption. Even with previews
+off, notice titles and answers can contain sensitive text. Disconnect in Workshop to remove the
+Keychain credential and local routing history. If the token leaked, revoke it with @BotFather.
+Desktop chat history and messages already delivered to Telegram remain.
+
 ## Reporting a vulnerability
 
 Use GitHub's private vulnerability reporting for this repository. If it is unavailable,

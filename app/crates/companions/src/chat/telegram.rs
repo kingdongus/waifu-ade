@@ -7,7 +7,6 @@ use companion_state::workspace_view::TelegramPrompt;
 use companion_state::{Item, ItemKind};
 use gpui::{App, Context};
 use std::collections::HashSet;
-use std::sync::Mutex;
 
 /// A Telegram prompt not sent within this long is dropped: the moment it was written for has passed.
 pub(crate) const QUEUED_FOR_MS: u64 = 30 * 60_000;
@@ -16,15 +15,15 @@ pub(crate) const ANSWER_WITHIN_MS: u64 = 6 * 3_600_000;
 /// The transcript dates a prompt by the hook's clock, which can be a moment before the send returns.
 const SENT_SLACK_MS: u64 = 2_000;
 
-pub(crate) const REPLACED: &str = "Not sent: that waifu's session was replaced before your message's turn came.";
-pub(crate) const STALE: &str = "Not sent: your message waited in the queue too long. Send it again if it still applies.";
+pub(crate) const REPLACED: &str = "That session was replaced before delivery.";
+pub(crate) const STALE: &str = "Your message expired in the queue. Send it again if it still applies.";
 pub(crate) const TAKEN: &str = "Your message was taken out of the queue in the app.";
-pub(crate) const UNSAFE: &str = "Not sent: the waifu is waiting for an answer in the app, which plain text never gives.";
+pub(crate) const UNSAFE: &str = "Delivery stopped. Check the waifu's session on your Mac.";
 pub(crate) const NO_ANSWER: &str = "The turn ended without a written answer.";
-pub(crate) const AMBIGUOUS: &str = "Another message joined that turn, so its answer is not only to yours: read it in the app.";
-pub(crate) const UNMATCHED: &str = "Another message reached that waifu first, so the answer may not be to yours: read it in the app.";
+pub(crate) const AMBIGUOUS: &str = "Another message joined that turn. Read the answer in the app.";
+pub(crate) const UNMATCHED: &str = "Another message reached that waifu first. Read the answer in the app.";
 pub(crate) const ENDED: &str = "The session ended before it answered.";
-pub(crate) const TIMED_OUT: &str = "No answer yet after six hours: read the chat in the app.";
+pub(crate) const TIMED_OUT: &str = "No answer yet after six hours. Check the chat in the app.";
 
 /// A Telegram prompt sent to the terminal, until the turn it started ends.
 pub(crate) struct Watch {
@@ -102,29 +101,67 @@ pub(crate) fn follow(w: &mut Watch, items: &[Item], now: u64) -> Outcome {
     }
 }
 
-/// What goes back to Telegram, until the bridge takes it. Outside any chat, so that an answer outlives a
-/// chat that is closed or dropped before the bridge's next poll.
-static OUTBOX: Mutex<Vec<Response>> = Mutex::new(vec![]);
+/// Each app window shares one mailbox with its chats. Re-sharing a project never
+/// revives prompts or watches from an earlier period of access.
+#[derive(Clone, Default)]
+pub(crate) struct Mailbox(std::rc::Rc<std::cell::RefCell<Delivery>>);
 
-pub(crate) fn post(route: Route, text: impl Into<String>) {
-    if let Ok(mut out) = OUTBOX.lock() {
-        out.push(Response { route, text: text.into() });
-    }
+#[derive(Default)]
+struct Delivery {
+    loaded: bool,
+    account: Option<i64>,
+    filters: companion_state::telegram::Filters,
+    responses: Vec<Response>,
 }
 
-pub(crate) fn drain() -> Vec<Response> {
-    OUTBOX.lock().map(|mut out| std::mem::take(&mut *out)).unwrap_or_default()
+impl Mailbox {
+    pub(crate) fn apply(&self, status: &companion_state::telegram::Status) {
+        let mut d = self.0.borrow_mut();
+        d.loaded = true;
+        d.account = status.account.filter(|_| status.enabled);
+        d.filters = status.filters.clone();
+        let account = d.account;
+        d.responses.retain(|r| account == Some(r.route.account) && status.filters.projects.contains_key(&r.route.target.project));
+    }
+
+    pub(crate) fn ready(&self) -> bool {
+        self.0.borrow().loaded
+    }
+
+    fn allows(&self, route: &Route, at: u64) -> bool {
+        let d = self.0.borrow();
+        d.account == Some(route.account) && d.filters.projects.get(&route.target.project).is_some_and(|since| at >= *since)
+    }
+
+    pub(super) fn post(&self, route: Route, text: impl Into<String>) {
+        if self.allows(&route, now_ms()) {
+            self.0.borrow_mut().responses.push(Response { route, text: text.into() });
+        }
+    }
+
+    pub(crate) fn drain(&self) -> Vec<Response> {
+        std::mem::take(&mut self.0.borrow_mut().responses)
+    }
 }
 
 /// Why a Telegram prompt may not go to this chat's terminal now, if it may not: the exact session it was
 /// written for, live, at rest in the sense that nothing waits for an answer (plain text must never answer
 /// a permission or a question).
-pub(super) fn refusal(v: &ChatView, spawn: &str, cx: &App) -> Option<&'static str> {
+pub(super) fn refusal(v: &ChatView, prompt: &TelegramPrompt, cx: &App) -> Option<&'static str> {
+    if !v.telegram_mailbox.allows(&prompt.route, prompt.queued_ms) {
+        return Some("Sharing ended before delivery.");
+    }
+    if now_ms().saturating_sub(prompt.queued_ms) > QUEUED_FOR_MS {
+        return Some(STALE);
+    }
     let (_, current, _, live) = v.term_info(cx);
-    if !live || current.as_deref() != Some(spawn) {
+    if !live || current.as_deref() != Some(&prompt.spawn) {
         return Some(REPLACED);
     }
-    if v.asking() || matches!(v.status_word(cx).as_deref(), Some("blocked" | "error")) {
+    if v.state.read_ask(&v.terminal).is_some_and(|a| a.spawn == prompt.spawn)
+        || v.asking()
+        || matches!(v.status_word(cx).as_deref(), Some("blocked" | "error"))
+    {
         return Some(UNSAFE);
     }
     None
@@ -134,11 +171,11 @@ impl ChatView {
     /// Puts a Telegram prompt at the end of the queue, for the session it names: sent when the waifu is at
     /// rest, after what waits before it, as a routine's message is.
     pub(crate) fn queue_telegram(&mut self, text: String, prompt: TelegramPrompt, cx: &mut Context<Self>) -> Result<(), String> {
-        if let Some(why) = refusal(self, &prompt.spawn, cx) {
+        if let Some(why) = refusal(self, &prompt, cx) {
             return Err(why.into());
         }
         if self.queue_paused {
-            return Err("That waifu's queue is paused in the app: nothing is sent until it is resumed there.".into());
+            return Err("Resume that waifu's queue on your Mac and try again.".into());
         }
         if self.queue.is_empty() {
             self.queue_spawn = Some(prompt.spawn.clone());
@@ -146,16 +183,16 @@ impl ChatView {
         self.queue.push(Queued { text, attachments: vec![], routine_run: None, telegram: Some(prompt) });
         if !self.save_queue(cx) {
             self.queue.pop();
-            return Err("The message could not be queued: the chat's queue could not be saved.".into());
+            return Err("The app could not save your message to the queue.".into());
         }
         cx.notify();
         Ok(())
     }
 
     /// A queued message leaves the queue other than by being sent: its sender hears so.
-    pub(super) fn telegram_taken(q: &Queued) {
+    pub(super) fn telegram_taken(&self, q: &Queued) {
         if let Some(t) = &q.telegram {
-            post(t.route.clone(), TAKEN);
+            self.telegram_mailbox.post(t.route.clone(), TAKEN);
         }
     }
 
@@ -174,7 +211,10 @@ impl ChatView {
     /// About once a second: Telegram prompts that can no longer be sent leave the queue, and the turns of
     /// those sent are followed to their end. Looks only at the items the chat has loaded already.
     pub(super) fn follow_telegram(&mut self, cx: &mut Context<Self>) {
-        if !self.tick_n.is_multiple_of(25) || (self.telegram_watches.is_empty() && !self.queue.iter().any(|q| q.telegram.is_some())) {
+        if !self.tick_n.is_multiple_of(25)
+            || !self.telegram_mailbox.ready()
+            || (self.telegram_watches.is_empty() && !self.queue.iter().any(|q| q.telegram.is_some()))
+        {
             return;
         }
         let now = now_ms();
@@ -182,6 +222,9 @@ impl ChatView {
         let before = self.queue.len();
         self.queue.retain(|q| {
             let Some(t) = &q.telegram else { return true };
+            if !self.telegram_mailbox.allows(&t.route, t.queued_ms) {
+                return false;
+            }
             let why = if now.saturating_sub(t.queued_ms) > QUEUED_FOR_MS {
                 STALE
             } else if spawn.as_ref().is_some_and(|s| *s != t.spawn) {
@@ -189,7 +232,7 @@ impl ChatView {
             } else {
                 return true;
             };
-            post(t.route.clone(), why);
+            self.telegram_mailbox.post(t.route.clone(), why);
             false
         });
         if self.queue.len() != before {
@@ -199,12 +242,15 @@ impl ChatView {
         }
         let items = &self.items;
         self.telegram_watches.retain_mut(|w| {
+            if !self.telegram_mailbox.allows(&w.route, w.sent_ms) {
+                return false;
+            }
             // A session that took the terminal since is not the one asked: its items are not this turn's.
             let outcome = if spawn.as_ref().is_some_and(|s| *s != w.spawn) { Outcome::Done(ENDED.into()) } else { follow(w, items, now) };
             match outcome {
                 Outcome::Wait => true,
                 Outcome::Done(text) => {
-                    post(w.route.clone(), text);
+                    self.telegram_mailbox.post(w.route.clone(), text);
                     false
                 }
             }
@@ -252,6 +298,32 @@ mod tests {
             known: known.iter().map(|s| s.to_string()).collect(),
             prompt: None,
         }
+    }
+
+    #[test]
+    fn revoking_access_cancels_waiting_prompts_watches_and_outbound_answers() {
+        let mailbox = Mailbox::default();
+        let route = watch("go", 200, &[]).route;
+        let mut s = companion_state::telegram::Status { account: Some(1), enabled: true, ..Default::default() };
+        s.filters.projects.insert("/p".into(), 100);
+        mailbox.apply(&s);
+        assert!(mailbox.allows(&route, 200));
+        mailbox.post(route.clone(), "private");
+        s.enabled = false;
+        mailbox.apply(&s);
+        assert!(!mailbox.allows(&route, 200));
+        mailbox.post(route.clone(), "also private");
+        s.enabled = true;
+        s.filters.projects.insert("/p".into(), 300);
+        mailbox.apply(&s);
+        assert!(mailbox.drain().is_empty());
+        assert!(!mailbox.allows(&route, 200));
+        assert!(mailbox.allows(&route, 400));
+        mailbox.post(route.clone(), "before unsharing");
+        s.filters.projects.clear();
+        mailbox.apply(&s);
+        assert!(mailbox.drain().is_empty());
+        assert!(!mailbox.allows(&route, 400));
     }
 
     #[test]

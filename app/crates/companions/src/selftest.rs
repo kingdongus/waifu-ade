@@ -8,6 +8,12 @@ use gpui::prelude::*;
 use gpui::{App, MouseButton, Window, px};
 use std::time::{Duration, Instant};
 
+/// Simulate the paused Hub clock while the test window still renders for screen captures.
+#[cfg(feature = "selftest")]
+pub(crate) static PAUSE_HUB: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
+    crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed) && std::env::var_os("WAIFU_TEST_PAUSE_HUB").is_some()
+});
+
 /// Drives the window like a person would, then exits: for checks without a human.
 pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx: &mut App) {
     let t0 = Instant::now();

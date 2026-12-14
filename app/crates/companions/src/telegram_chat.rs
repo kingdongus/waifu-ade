@@ -3,7 +3,7 @@
 //! final answer of the turn that message started, and only that (`chat::telegram`). Nothing here answers a
 //! permission or a question, runs a command, or types into a terminal directly.
 use crate::Main;
-use companion_state::telegram::{Reply, Response};
+use companion_state::telegram::Reply;
 use companion_state::workspace_view::TelegramPrompt;
 use gpui::{Context, Window};
 
@@ -17,10 +17,10 @@ fn plain(text: &str) -> Result<String, String> {
         return Err("An empty message is not sent.".into());
     }
     if text.chars().count() > MAX_CHARS {
-        return Err(format!("Too long to send from Telegram: at most {MAX_CHARS} characters."));
+        return Err(format!("Please shorten your message to {MAX_CHARS} characters."));
     }
     if companion_chat::extras::local_command(text) {
-        return Err("Commands are not sent from Telegram: only ordinary messages.".into());
+        return Err("Send plain text without a command prefix.".into());
     }
     // Escape, Ctrl keys, carriage returns and tabs would act on the terminal rather than be read.
     if text.chars().any(|c| c.is_control() && c != '\n') {
@@ -40,7 +40,9 @@ impl Main {
             return Err(companion_hub::copy::NOT_CONNECTED.into());
         }
         let member = self
-            .hub_members
+            .hub
+            .read(cx)
+            .members()
             .iter()
             .find(|m| !m.terminal.contains('/') && m.terminal == target.terminal && m.spawn == target.spawn && m.project == target.project)
             .cloned()
@@ -59,11 +61,6 @@ impl Main {
         }
         cx.notify();
         Ok(())
-    }
-
-    /// The answers and outcomes for Telegram prompts since the last call, each once.
-    pub(crate) fn telegram_responses(&mut self, _cx: &mut Context<Self>) -> Vec<Response> {
-        crate::chat::telegram::drain()
     }
 }
 

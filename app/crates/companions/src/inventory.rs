@@ -558,7 +558,10 @@ impl Main {
         }
         let view = cx.new(|cx| ChatView::new(m.terminal.clone(), self.core.clone(), self.roster.clone(), window, cx));
         let line = self.routine_line_for(m);
-        view.update(cx, |v, cx| v.set_routine_line(line, cx));
+        view.update(cx, |v, cx| {
+            v.telegram_mailbox = self.telegram.mailbox.clone();
+            v.set_routine_line(line, cx);
+        });
         let original = m.clone();
         let project = m.project.clone();
         if let Ok(data) = key_items::read(&self.app_home, &project) {

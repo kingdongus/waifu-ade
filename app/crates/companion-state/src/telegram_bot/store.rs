@@ -20,6 +20,7 @@ pub(super) struct Sent {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub(super) struct Notice {
+    pub project: String,
     pub revision: u64,
     /// 0: counted in a backlog summary, no message of its own.
     pub message: i64,
@@ -49,7 +50,7 @@ impl Store {
     pub fn open(home: &Path, account: i64, bot_id: i64) -> Result<Self, String> {
         let path = path(home, account, bot_id);
         let data: Data = match std::fs::read_to_string(&path) {
-            Ok(t) => serde_json::from_str(&t).unwrap_or_default(),
+            Ok(t) => serde_json::from_str(&t).map_err(|_| "Cannot read Telegram routing history. Disconnect and pair again.")?,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Data::default(),
             Err(e) => return Err(format!("telegram state: {e}")),
         };

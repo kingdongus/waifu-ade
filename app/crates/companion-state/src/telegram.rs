@@ -4,8 +4,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Filters {
-    /// Absolute project roots explicitly allowed. An empty list shares nothing.
-    pub projects: Vec<String>,
+    /// Absolute project roots and when each was shared, in Unix milliseconds. An empty list shares nothing.
+    pub projects: std::collections::BTreeMap<String, u64>,
     pub prs: bool,
     pub done: bool,
     /// Send notice bodies as well as titles. Never includes permission details.
@@ -74,4 +74,32 @@ pub struct Reply {
 pub struct Response {
     pub route: Route,
     pub text: String,
+}
+
+/// Only the bot identity and preferences live here. The bot credential lives in the Keychain.
+#[derive(Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Config {
+    pub id: i64,
+    pub bot: String,
+    pub account: Option<i64>,
+    pub enabled: bool,
+    pub filters: Filters,
+    pub offset: i64,
+    pub since: i64,
+}
+
+impl Config {
+    pub fn load(home: &std::path::Path) -> Result<Self, String> {
+        match std::fs::read(home.join("telegram.json")) {
+            Ok(raw) => serde_json::from_slice(&raw).map_err(|_| "Cannot read Telegram settings.".into()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Self::default()),
+            Err(e) => Err(format!("Cannot open Telegram settings. {e}")),
+        }
+    }
+
+    pub fn save(&self, home: &std::path::Path) -> Result<(), String> {
+        let bytes = serde_json::to_vec(self).map_err(|e| e.to_string())?;
+        crate::replace_atomic(&home.join("telegram.json"), &bytes).map_err(|e| format!("Cannot save Telegram settings. {e}"))
+    }
 }

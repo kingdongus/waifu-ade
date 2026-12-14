@@ -962,14 +962,17 @@ dependencies = [
  "companion-hub",
  "companion-state",
  "futures",
+ "getrandom 0.4.3",
  "ghostty-vt",
  "gpui-component",
  "gpui-pre",
  "gpui-pre-platform",
  "hc-client",
  "image",
+ "security-framework",
  "serde",
  "serde_json",
+ "ureq",
 ]
 
 [[package]]

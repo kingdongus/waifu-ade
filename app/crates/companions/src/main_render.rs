@@ -179,6 +179,8 @@ impl Render for Main {
         }
         // The Hub animates in the background too, unless the setting pauses it; read marks still need the focus.
         let watched = active || !self.settings.pause_unfocused;
+        #[cfg(feature = "selftest")]
+        let watched = watched && !*crate::selftest::PAUSE_HUB;
         for w in &self.wins {
             if let Content::Chat { view, member } = &w.content {
                 let live = self.hub.read(cx).member_by_terminal(&member.terminal).unwrap_or(member);
