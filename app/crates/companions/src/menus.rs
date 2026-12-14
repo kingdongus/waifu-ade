@@ -5,6 +5,7 @@ mod board;
 mod dispatch;
 mod library;
 mod routines;
+mod telegram;
 mod workshop;
 use crate::hub::debug_islands;
 use crate::rpg::{RpgUi, Skin, Surface, Theme, color};
@@ -95,6 +96,8 @@ pub enum Action {
     CharacterHarness(String, String, String),
     RosterEnabled(String, bool),
     Debug(DebugAction),
+    /// What the Workshop's Telegram section asks of the bridge.
+    Telegram(companion_state::telegram::Action),
 }
 /// What the Workshop's debug islands section asks of the Hub.
 #[derive(Clone)]
@@ -123,6 +126,8 @@ pub struct Data {
     pub debug_islands: Vec<debug_islands::Island>,
     pub warnings: Vec<String>,
     pub ready: bool,
+    /// The Telegram bridge as the Workshop shows it.
+    pub telegram: companion_state::telegram::Status,
 }
 #[derive(Clone)]
 struct Choice {
@@ -167,6 +172,11 @@ pub struct MenuView {
     snippet_prefill: Option<String>,
     /// The routine form, made with the section.
     routine_form: Option<routines::Form>,
+    /// The Telegram token field, masked; emptied as soon as its token is handed on.
+    telegram_token: Option<Entity<InputState>>,
+    /// Why the token given was not handed on.
+    telegram_hint: Option<String>,
+    telegram_forget_armed: bool,
     page: Page,
     skin: RpgUi,
     roster: Arc<Roster>,
@@ -274,6 +284,9 @@ impl MenuView {
             snippet_error: None,
             snippet_prefill: None,
             routine_form: None,
+            telegram_token: None,
+            telegram_hint: None,
+            telegram_forget_armed: false,
             harness_catalog: vec![],
             page,
             skin,
@@ -313,7 +326,7 @@ impl MenuView {
     }
     pub fn debug(&self) -> String {
         format!(
-            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={} rows={} keyboard={:?}",
+            "menu: page={:?} section={} query={:?} selected={:?} signals={} quests={} width={} renders={} scroll={:?} answered={} allow_offered={} rows={} keyboard={:?} telegram=[{}]",
             self.page,
             self.section,
             self.query,
@@ -330,7 +343,8 @@ impl MenuView {
                 .and_then(|s| self.request_of(s))
                 .is_some_and(|ask| ask.offers().allow),
             if self.page == Page::Dispatch { self.signal_rows().len() } else { 0 },
-            self.nav.held()
+            self.nav.held(),
+            telegram::summary(&self.data.telegram)
         )
     }
     /// Opens the Snippets section with a new snippet's text filled in, for the user to name it.
@@ -346,6 +360,7 @@ impl MenuView {
     pub fn open(&mut self, cx: &mut Context<Self>) {
         self.focus_on_open = true;
         self.reset_armed = false;
+        self.telegram_forget_armed = false;
         // A page opens on its content, not on the rail a small window had swapped in.
         self.rail_open = false;
         cx.notify();
@@ -511,6 +526,7 @@ impl MenuView {
                 ("allocation".into(), "Memory & processor".into()),
                 ("snippets".into(), "Snippets".into()),
                 ("projects".into(), "Projects & biomes".into()),
+                ("telegram".into(), "Telegram".into()),
                 ("metaprogression".into(), "Metaprogression".into()),
                 ("debug".into(), "Debug islands".into()),
             ],

@@ -293,6 +293,7 @@ impl MenuView {
         let body = self.workshop_allocation(body, &s, window, cx);
         let body = self.workshop_snippets(body, window, cx);
         let body = self.workshop_projects(body, &s, window, cx);
+        let body = self.workshop_telegram(body, window, cx);
         let body = self.workshop_harnesses(body, &s, window, cx);
         let body = self.workshop_roster(body, &s, window, cx);
         let body = self.workshop_debug(body, window, cx);
