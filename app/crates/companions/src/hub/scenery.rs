@@ -38,6 +38,8 @@ pub(super) struct Layer {
 struct Kept {
     quads: Rc<Vec<pixels::Quad>>,
     camera: companion_hub::world::Camera,
+    /// A zoom may borrow a softer raster. Replace it when the camera rests.
+    zooming: bool,
     /// What the art itself was made from: only the camera may differ for it to be reused.
     art: Art,
 }
@@ -84,8 +86,10 @@ impl Render for Layer {
                 let Some(art) = hub.scenery.get(&self.project).map(|scenery| scenery.key.art()) else {
                     return div().into_any_element();
                 };
-                if pixels::camera_moving()
-                    && let Some(kept) = self.kept.as_ref().filter(|kept| kept.art == art)
+                // Opacity changes invalidate GPUI's replay during island fades. The same
+                // rasters still apply at the same camera, painted with the new opacity.
+                if let Some(kept) = self.kept.as_ref().filter(|kept| kept.art == art)
+                    && (pixels::camera_moving() || (!kept.zooming && kept.camera == hub.camera))
                 {
                     let scale = hub.camera.zoom / kept.camera.zoom;
                     // The window as the kept drawing saw it, in its own screen coordinates: all
@@ -276,7 +280,7 @@ fn keep(
     art: Art,
 ) -> gpui::AnyElement {
     let quads = Rc::new(quads);
-    *kept = Some(Kept { quads: quads.clone(), camera, art });
+    *kept = Some(Kept { quads: quads.clone(), camera, zooming: pixels::zooming(), art });
     layer.child(pixels::batch_scaled(quads, 1.)).into_any_element()
 }
 

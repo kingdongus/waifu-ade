@@ -307,7 +307,11 @@ impl Walker {
 
     /// The nearest place towards the arena centre where the whole sprite stands inside it.
     pub fn fit(&self, b: &WalkBounds, width: f64, height: f64, x: f64, y: f64) -> Pt {
-        let [bx, by, bw, bh] = self.bounds(b);
+        Self::fit_bounds(self.bounds(b), width, height, x, y)
+    }
+
+    /// Fit a known pose, also used to check a whole movement against the same box.
+    pub(crate) fn fit_bounds([bx, by, bw, bh]: [f64; 4], width: f64, height: f64, x: f64, y: f64) -> Pt {
         let (ox, oy) = (20.0 + bx + bw / 2.0, by + bh / 2.0);
         let (cx, cy) = (width / 2.0 - ox, height / 2.0 - oy);
         let fits = |px: f64, py: f64| {

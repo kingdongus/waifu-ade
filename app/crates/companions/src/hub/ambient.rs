@@ -49,8 +49,8 @@ impl Life {
         ground: Option<(f64, companion_hub::satellite::Projection)>,
         window: &Window,
     ) -> AnyElement {
-        let mut layer = div().absolute().size_0();
-        let Some((_, colony)) = self.colonies.get(id) else { return layer.into_any_element() };
+        let Some((_, colony)) = self.colonies.get(id) else { return div().into_any_element() };
+        let mut quads = vec![];
         for c in &colony.critters {
             let s = &self.catalogue.creatures[c.species];
             if !s.visible(zoom) {
@@ -68,14 +68,14 @@ impl Life {
             }
             self.drawn += 1;
             if !s.airborne() {
-                layer = layer.child(images.shadow(
+                quads.push(images.shadow_quad(
                     Pt { x: (foot.x - s.size as f64 * 0.3) * zoom, y: (foot.y - 1.) * zoom },
                     s.size as f64 * 0.6 * zoom,
                     origin,
                     window,
                 ));
             }
-            layer = layer.child(images.atlas(
+            quads.extend(images.atlas_quad(
                 &root.join(&s.sheet),
                 c.frame(s, reduced || zoom < 0.55),
                 [4, 3],
@@ -86,7 +86,7 @@ impl Life {
                 window,
             ));
         }
-        layer.into_any_element()
+        pixels::batch(quads)
     }
 }
 

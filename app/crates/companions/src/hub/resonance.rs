@@ -242,11 +242,9 @@ impl Spires {
                 window,
             ));
         }
-        let out = div().absolute().size_0().child(pixels::batch_scaled(Rc::new(quads), 1.));
-        let mut front = vec![];
-        draw_particles(&mut front, images, true);
+        draw_particles(&mut quads, images, true);
         // All actors, labels and combat feedback are painted after this island-local layer.
-        out.child(pixels::batch_scaled(Rc::new(front), 1.)).into_any_element()
+        pixels::batch(quads)
     }
 }
 

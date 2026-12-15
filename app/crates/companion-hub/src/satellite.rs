@@ -486,15 +486,26 @@ impl Description {
 pub fn signed_area(p: &[[f64; 2]]) -> f64 {
     p.iter().zip(p.iter().cycle().skip(1)).take(p.len()).map(|(a, b)| a[0] * b[1] - a[1] * b[0]).sum::<f64>() * 0.5
 }
-pub fn contains_polygon(poly: &[[f64; 2]], p: [f64; 2]) -> bool {
-    let mut hit = false;
-    for (a, b) in poly.iter().zip(poly.iter().cycle().skip(1)).take(poly.len()) {
-        if (a[1] > p[1]) != (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0] {
-            hit = !hit;
-        }
-    }
-    hit
+/// The x coordinates where a horizontal ray crosses the outline. Count a
+/// vertex only on its upward side so adjacent edges agree about the boundary.
+fn crossings(poly: &[[f64; 2]], y: f64) -> impl Iterator<Item = f64> {
+    poly.iter()
+        .zip(poly.iter().cycle().skip(1))
+        .take(poly.len())
+        .filter(move |(a, b)| (a[1] > y) != (b[1] > y))
+        .map(move |(a, b)| (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0])
 }
+
+pub fn contains_polygon(poly: &[[f64; 2]], p: [f64; 2]) -> bool {
+    crossings(poly, p[1]).filter(|&x| p[0] < x).count() % 2 == 1
+}
+
+/// For a row of mask pixels, walk the island outline only once.
+pub fn polygon_row(poly: &[[f64; 2]], y: f64) -> impl Fn(f64) -> bool {
+    let xs: Vec<_> = crossings(poly, y).collect();
+    move |x| xs.iter().filter(|&&edge| x < edge).count() % 2 == 1
+}
+
 pub(crate) fn front_at(poly: &[[f64; 2]], x: f64) -> Option<f64> {
     poly.iter()
         .zip(poly.iter().cycle().skip(1))
@@ -506,6 +517,21 @@ pub(crate) fn front_at(poly: &[[f64; 2]], x: f64) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn mask_rows_leave_inlets_open_and_agree_at_vertices() {
+        let coast = [[0., 0.], [8., 0.], [8., 6.], [6., 6.], [4., 2.], [2., 6.], [0., 6.]];
+        let row = polygon_row(&coast, 4.);
+        assert!(row(1.) && row(7.) && !row(4.));
+        assert!(row(0.) && !row(8.));
+        for y in [0., 1., 2., 2.5, 4., 6.] {
+            let row = polygon_row(&coast, y);
+            for x in -2..20 {
+                let x = f64::from(x) / 2.;
+                assert_eq!(row(x), contains_polygon(&coast, [x, y]));
+            }
+        }
+    }
+
     fn terrain(r: f64) -> Terrain {
         Terrain { project: "satellite-review".into(), x: 0., y: 0., r, camps: vec![] }
     }

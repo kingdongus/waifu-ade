@@ -16,7 +16,7 @@ impl HubView {
         let s = self.camera.zoom;
         let origin = Pt { x: -RADIUS * s - self.camera.x, y: -RADIUS * s - self.camera.y };
         let root = self.repo.join("app/assets/hearth");
-        let mut layer = div().relative().size_full();
+        let mut quads = vec![];
         for d in &self.hearth.composition.ground_decals {
             let sprite = &self.hearth.art.0[&d.asset];
             let at = Pt { x: (RADIUS + d.at[0]) * s, y: (RADIUS + d.at[1]) * s };
@@ -25,7 +25,7 @@ impl HubView {
             } else {
                 Default::default()
             };
-            layer = layer.child(self.hearth.ground_images.idle(
+            quads.extend(self.hearth.ground_images.idle_quad(
                 &root.join(&sprite.path),
                 material,
                 Pt { x: at.x - sprite.anchor[0] * d.scale * s, y: at.y - sprite.anchor[1] * d.scale * s },
@@ -37,14 +37,19 @@ impl HubView {
         for b in self.hearth.composition.buildings.iter().filter(|b| b.target != Target::Rootmind) {
             let sprite = self.hearth.art.building(&self.hearth.composition, b, 0).0;
             let width = ((sprite.opaque_bounds[2] - sprite.opaque_bounds[0]) as f64 * b.scale * 0.6).clamp(14., 100.) * s;
-            layer = layer.child(div().absolute().size_0().opacity(0.3).child(self.hearth.ground_images.shadow(
-                Pt { x: (RADIUS + b.at[0]) * s - width / 2., y: (RADIUS + b.at[1]) * s - width / 8. },
-                width,
-                origin,
-                window,
-            )));
+            quads.push(
+                self.hearth
+                    .ground_images
+                    .shadow_quad(
+                        Pt { x: (RADIUS + b.at[0]) * s - width / 2., y: (RADIUS + b.at[1]) * s - width / 8. },
+                        width,
+                        origin,
+                        window,
+                    )
+                    .faded(0.3),
+            );
         }
-        layer.into_any_element()
+        crate::hub::pixels::batch(quads)
     }
 
     /// How far Ubermode has taken hold, 0 to 1: what the beam's colour and the colour of its light go by.

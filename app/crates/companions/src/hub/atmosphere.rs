@@ -16,14 +16,19 @@ pub(super) struct Atmosphere {
     seconds: f64,
     static_center: Option<(Pt, f64)>,
     visible: HashMap<String, f32>,
-    samples: Vec<serde_json::Value>,
+    samples: Vec<model::Instance>,
     pub count: usize,
     pub bytes: usize,
     pub update_us: u64,
 }
 impl Atmosphere {
     pub fn diagnostic(&self) -> serde_json::Value {
-        serde_json::json!({"seed":self.identity.seed,"seconds":self.seconds,"instances":self.samples,"masks":[],"bytes":self.bytes,"update_us":self.update_us})
+        let instances: Vec<_> = self
+            .samples
+            .iter()
+            .map(|i| serde_json::json!({"id":i.id,"file":i.file,"bounds":i.bounds,"layer":i.layer,"opacity":i.opacity,"sky":i.sky}))
+            .collect();
+        serde_json::json!({"seed":self.identity.seed,"seconds":self.seconds,"instances":instances,"masks":[],"bytes":self.bytes,"update_us":self.update_us})
     }
     pub fn new(home: &std::path::Path) -> Self {
         let path = home.join("background-depth-v1.json");
@@ -185,9 +190,7 @@ impl HubView {
                 state.images.insert(i.file.into(), Arc::new(gpui::RenderImage::new(vec![Frame::new(rgba)])));
             }
             if let Some(image) = state.images.get(i.file) {
-                state
-                    .samples
-                    .push(serde_json::json!({"id":i.id,"file":i.file,"bounds":i.bounds,"layer":i.layer,"opacity":i.opacity * *opacity,"sky":i.sky}));
+                i.opacity *= *opacity;
                 let tint = if i.layer == 2 && !i.id.starts_with("sky-") {
                     // Match the existing void gradient at the fog's center.
                     let t = ((i.bounds[1] + i.bounds[3] / 2.) / view.height).clamp(0., 1.) as f32;
@@ -195,7 +198,8 @@ impl HubView {
                 } else {
                     i.tint
                 };
-                draws.push((i.bounds, image.clone(), [tint[0], tint[1], tint[2], i.opacity * *opacity], i.nearest, i.sky));
+                draws.push((i.bounds, image.clone(), [tint[0], tint[1], tint[2], i.opacity], i.nearest, i.sky));
+                state.samples.push(i);
             }
         }
         state.count = draws.len();

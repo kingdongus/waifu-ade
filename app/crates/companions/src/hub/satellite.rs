@@ -55,6 +55,7 @@ struct Plant {
     from: f32,
     target: f32,
     at: Instant,
+    family: Option<&'static ecology::Family>,
     growth: Option<Growth>,
     support_gain: f32,
     key: [u8; 4],
@@ -74,6 +75,7 @@ impl Satellites {
         let now = epoch_ms() as u64;
         let e = ecology::input(*self.requested.get(id).unwrap_or(&plan.radius));
         for d in &plan.decorations {
+            let family = ecology::family(&d.asset);
             let p = pool.entry(d.zone.clone()).or_insert_with(|| Plant {
                 art: d.clone(),
                 radius: plan.radius,
@@ -81,8 +83,8 @@ impl Satellites {
                 target: 1.,
                 at: Instant::now(),
                 support_gain: 1.,
+                family,
                 growth: {
-                    let family = ecology::family(&d.asset);
                     let thresholds = family
                         .map(|f| {
                             let t = ecology::catalogue().biomes[&plan.habitat].thresholds;
@@ -135,7 +137,7 @@ impl Satellites {
                 p.at = Instant::now();
             }
             if let Some(g) = &mut p.growth {
-                let ordinary_ceiling = if ecology::family(&d.asset).is_some() && d.role != "feature" {
+                let ordinary_ceiling = if family.is_some() && d.role != "feature" {
                     1 + (companion_hub::js::hash_seed(&d.zone) % 2) as usize
                 } else {
                     g.thresholds.len()
@@ -167,11 +169,7 @@ impl Satellites {
                     p.radius,
                     p.alpha()
                         * p.support_gain
-                        * if ecology::family(&p.art.asset).is_none() {
-                            p.growth.as_ref().map_or(1., |g| 1. - g.weights(epoch_ms() as u64)[0])
-                        } else {
-                            1.
-                        },
+                        * if p.family.is_none() { p.growth.as_ref().map_or(1., |g| 1. - g.weights(epoch_ms() as u64)[0]) } else { 1. },
                 )
             })
             .collect();
@@ -187,7 +185,7 @@ impl Satellites {
     }
     pub fn mixture(&self, project: &str, candidate: &str) -> Option<(&'static ecology::Family, [u8; 4])> {
         let plant = self.flora.get(project)?.get(candidate)?;
-        Some((ecology::family(&plant.art.asset)?, plant.growth.as_ref()?.key(epoch_ms() as u64)))
+        Some((plant.family?, plant.growth.as_ref()?.key(epoch_ms() as u64)))
     }
     pub fn ecology_debug(&self) -> String {
         let now = epoch_ms() as u64;
@@ -515,7 +513,7 @@ impl HubView {
         };
         let mut changed = false;
         let mut moving = false;
-        for t in &mut layout.projects {
+        for t in &mut std::rc::Rc::make_mut(layout).projects {
             if !self.lifecycle.present(&t.project) {
                 continue;
             }

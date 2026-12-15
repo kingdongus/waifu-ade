@@ -9,10 +9,7 @@ use companion_hub::{
 };
 use gpui::prelude::*;
 use gpui::{AnyElement, RenderImage, StyledImage, Window, div, img, px};
-use image::{
-    Frame, Rgba, RgbaImage,
-    imageops::{FilterType, resize},
-};
+use image::{Frame, Rgba, RgbaImage};
 use std::{
     collections::HashMap,
     path::{Path, PathBuf},
@@ -306,7 +303,7 @@ impl PixelImages {
             } else {
                 source
             };
-            let mut raster = resize(source, key.1, key.2, FilterType::Nearest);
+            let mut raster = nearest(source, key.1, key.2);
             if let Source::Outline(_, _, radius) = &key.0 {
                 raster = outline(&raster, *radius);
             }
@@ -370,7 +367,7 @@ impl PixelImages {
                         }
                     }
                 }
-                let light = resize(&light, key.1, key.2, FilterType::Nearest);
+                let light = nearest(&light, key.1, key.2);
                 let mut packed = RgbaImage::new(key.1, key.2 * 2);
                 image::imageops::replace(&mut packed, &raster, 0, 0);
                 image::imageops::replace(&mut packed, &light, 0, i64::from(key.2));
@@ -727,7 +724,7 @@ impl PixelImages {
         Some(self.sprite_quad(Source::File(path.to_owned()), &source, at, width, origin, window))
     }
 
-    /// `shadow` as a quad.
+    /// A contact shadow beneath a sprite.
     pub fn shadow_quad(&mut self, at: Pt, width: f64, origin: Pt, window: &Window) -> Quad {
         let source = self.shadow.clone();
         self.sprite_quad(Source::Shadow, &source, at, width, origin, window)
@@ -785,11 +782,6 @@ impl PixelImages {
             self.natives.insert(path.to_owned(), Arc::new(RenderImage::new(vec![Frame::new(pixels)])));
         }
         Some(Quad { image: self.natives[path].clone(), at, size, opacity: 1. })
-    }
-
-    pub fn shadow(&mut self, at: Pt, width: f64, origin: Pt, window: &Window) -> AnyElement {
-        let source = self.shadow.clone();
-        self.sprite(Source::Shadow, &source, at, width, origin, window)
     }
 
     pub fn element(&mut self, root: &Path, sprite: &Sprite, at: Pt, scale: f64, origin: Pt, window: &Window) -> AnyElement {
@@ -896,6 +888,18 @@ impl PixelImages {
     }
 }
 
+/// Sample the centre of each destination pixel, as image's nearest filter does.
+/// Direct RGBA copies avoid two filter passes and an intermediate float image.
+fn nearest(source: &RgbaImage, width: u32, height: u32) -> RgbaImage {
+    if source.dimensions() == (width, height) {
+        return source.clone();
+    }
+    let columns = source.width() as f32 / width as f32;
+    let rows = source.height() as f32 / height as f32;
+    let xs: Vec<_> = (0..width).map(|x| ((x as f32 + 0.5) * columns) as u32).collect();
+    RgbaImage::from_fn(width, height, |x, y| *source.get_pixel(xs[x as usize], ((y as f32 + 0.5) * rows) as u32))
+}
+
 /// Two discrete gold bands around visible pixels, with padding for art that
 /// touches its canvas edge. The original art is drawn separately, above all
 /// halos in an assembly, so overlapping pieces have no interior glow seams.
@@ -968,6 +972,17 @@ fn element(image: Arc<RenderImage>, at: Pt, size: [f64; 2]) -> AnyElement {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pixel_art_sampling_matches_the_nearest_filter() {
+        use image::imageops::{FilterType, resize};
+        for (w, h) in [(1, 7), (7, 5), (32, 48), (128, 83)] {
+            let source = RgbaImage::from_fn(w, h, |x, y| Rgba([x as u8, y as u8, (x ^ y) as u8, (x * y) as u8]));
+            for (width, height) in [(1, 1), (w, h), (w * 2, h * 2), (16, 24), (53, 71), (3, 10)] {
+                assert_eq!(nearest(&source, width, height), resize(&source, width, height, FilterType::Nearest));
+            }
+        }
+    }
 
     #[test]
     fn glow_follows_alpha_without_moving_or_recolouring_art() {

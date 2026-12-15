@@ -13,6 +13,42 @@ impl Profile {
     }
 }
 
+/// The inputs to a fighter's movement check. A stationary fighter can reuse it
+/// until the pose, clearing or terrain underfoot changes.
+#[derive(Clone, Copy, PartialEq)]
+pub struct MotionSpace {
+    pub position: Pt,
+    pub bounds: [f64; 4],
+    pub arena: f64,
+    /// The obstacle field, feet in its coordinates and the actor's support radius.
+    pub terrain: Option<(crate::obstacles::Field, Pt, f64)>,
+}
+
+impl MotionSpace {
+    fn fits(&self, offset: Pt) -> bool {
+        let x = self.position.x + offset.x;
+        let y = self.position.y + offset.y;
+        let fitted = crate::scene::Walker::fit_bounds(self.bounds, self.arena, self.arena, x, y);
+        if (fitted.x - x).abs() > 0.1 || (fitted.y - y).abs() > 0.1 {
+            return false;
+        }
+        self.terrain
+            .is_none_or(|(field, start, clearance)| field.route(start, Pt { x: start.x + offset.x, y: start.y + offset.y }, clearance))
+    }
+
+    /// Admit the entire swept rectangle, including diagonal dodge and recoil.
+    pub fn travel(&self, facing: f64) -> f64 {
+        [1., 0.75, 0.5, 0.25]
+            .into_iter()
+            .find(|&scale| {
+                (0..=14).all(|x| {
+                    (0..=4).all(|y| self.fits(Pt { x: (-25. + x as f64 * 5.) * facing * scale, y: (-7. + y as f64 * 4.) * scale }))
+                })
+            })
+            .unwrap_or(0.)
+    }
+}
+
 /// A visible-time clock. Returning from hiding or interruption starts at rest,
 /// rather than landing halfway through a strike or replaying missed effects.
 #[derive(Default)]
@@ -128,6 +164,17 @@ pub fn exchange(profile: Profile, time: u64, facing: f64, travel: f64, counter: 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn movement_fits_the_whole_pose_in_the_direction_of_the_exchange() {
+        let mut space = MotionSpace { position: Pt { x: 90., y: 90. }, bounds: [0., 0., 20., 20.], arena: 200., terrain: None };
+        assert_eq!(space.travel(1.), 1.);
+        space.position.x += 40.;
+        assert!(space.travel(1.) < space.travel(-1.));
+        let small = space.travel(1.);
+        space.bounds[2] += 15.;
+        assert!(space.travel(1.) < small);
+    }
+
     #[test]
     fn every_roster_entry_uses_its_tier_profile() {
         let roster: crate::combat::Enemies = serde_json::from_str(include_str!("../../../../assets/combat/enemies.json")).unwrap();

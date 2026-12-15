@@ -1,6 +1,7 @@
 //! Asset-driven, inert combat art. Polls tiny episode snapshots once per second;
 //! cached sheets share the world's nearest-neighbour renderer and eviction budget.
 use crate::hub::{HubView, epoch_ms, pixels};
+use companion_hub::combat::choreography::MotionSpace;
 use companion_hub::combat::{self as model, Anchor as FxAnchor, Episode, Feed, Placement, State};
 use companion_hub::world::{Member, Pt};
 use companion_state::StateDir;
@@ -32,7 +33,7 @@ struct Slot {
     placed: Option<Placement>,
     clock: model::choreography::Clock,
     travel: f64,
-    checked: u64,
+    checked: Option<MotionSpace>,
 }
 use companion_state::metaprogression::Defeat;
 
@@ -236,8 +237,7 @@ impl Combat {
         biome: &str,
         foot: Pt,
         head: Pt,
-        arena: f64,
-        safe_motion: impl Fn(Pt) -> bool,
+        space: MotionSpace,
         budget: &mut model::Budget,
         root: &Path,
         images: &mut pixels::PixelImages,
@@ -249,6 +249,7 @@ impl Combat {
         window: &Window,
     ) -> Option<Drawing> {
         let encounter = self.model.get(key, now)?;
+        let arena = space.arena;
         let id = format!("{}:{biome}", encounter.episode.id);
         // The foe is chosen once, when the encounter appears; after that it is only looked up.
         // Tier and creature selection stay out of the per-frame rendering path.
@@ -262,7 +263,7 @@ impl Combat {
             placed: None,
             clock: model::choreography::Clock::default(),
             travel: 0.,
-            checked: 0,
+            checked: None,
         });
         if slot.id != id {
             slot.clock = model::choreography::Clock::default();
@@ -282,7 +283,7 @@ impl Combat {
             slot.placed = known(&slot.enemy_id).map(|e| model::place(e, foot, arena));
         }
         if slot.id != id || slot.foot != foot || slot.arena != arena {
-            slot.checked = 0;
+            slot.checked = None;
             slot.clock = model::choreography::Clock::default();
             slot.id = id;
             slot.foot = foot;
@@ -291,23 +292,15 @@ impl Combat {
         let enemy = known(&slot.enemy_id)?;
         let placed = slot.placed;
         let facing = placed.map_or(1., |p| p.facing);
-        // Admit the entire swept rectangle, including diagonal dodge and recoil.
-        // Sampling also checks biome terrain routes, not just clearing edges.
-        if slot.checked == 0 || now.saturating_sub(slot.checked) >= 500 {
+        // A change of foe or placement above also invalidates the facing.
+        if slot.checked != Some(space) {
             let previous_travel = slot.travel;
-            slot.travel = [1., 0.75, 0.5, 0.25, 0.]
-                .into_iter()
-                .find(|&scale| {
-                    (0..=14).all(|x| {
-                        (0..=4).all(|y| safe_motion(Pt { x: (-25. + x as f64 * 5.) * facing * scale, y: (-7. + y as f64 * 4.) * scale }))
-                    })
-                })
-                .unwrap_or(0.);
+            slot.travel = space.travel(facing);
             if slot.travel != previous_travel {
                 slot.clock = model::choreography::Clock::default();
                 self.defenses.remove(key);
             }
-            slot.checked = now;
+            slot.checked = Some(space);
         }
         let travel = if slot.travel >= 0.5 { slot.travel } else { 0. };
         if travel < 0.5 {
