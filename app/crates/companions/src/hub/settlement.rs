@@ -19,6 +19,7 @@ pub(super) struct Hearth {
     pub view: Entity<HearthView>,
     pub ground_view: Entity<HearthGroundView>,
     pub(super) rootmind_view: Entity<rootmind::RootmindView>,
+    rootmind_regions: Rc<Vec<[u32; 4]>>,
     pub(super) beacon_view: Entity<BeaconView>,
     growth: hearth::growth::Controller,
     growth_art: hearth::growth::Art,
@@ -200,6 +201,7 @@ impl Hearth {
             view: cx.new(|_| HearthView { hub: hub.clone() }),
             ground_view: cx.new(|_| HearthGroundView { hub: hub.clone() }),
             rootmind_view: cx.new(|cx| rootmind::RootmindView::new(hub.clone(), cx)),
+            rootmind_regions: Rc::new(hearth::rootmind::hit_regions()),
             beacon_view: cx.new(|_| BeaconView { hub }),
             growth: Default::default(),
             growth_art: hearth::growth::Art::bundled(),
@@ -499,7 +501,7 @@ impl HubView {
             title.clone()
         };
         let regions = if target == Target::Rootmind {
-            Rc::new(hearth::rootmind::hit_regions())
+            self.hearth.rootmind_regions.clone()
         } else {
             self.hearth.images.hit_regions(&root.join(&sprite.path))
         };

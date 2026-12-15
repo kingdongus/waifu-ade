@@ -255,18 +255,23 @@ impl HubView {
             // Cached phase masks translate the finite source inside fixed receiver coverage.
             // Cross-fading adjacent phases avoids moving terrain boundaries or per-frame uploads.
             let mut banks = vec![mist.clone(); 16];
+            let shifts: [_; 16] = std::array::from_fn(|n| {
+                let angle = n as f64 / 16. * std::f64::consts::TAU;
+                (angle.sin() * profile.mist_main_amplitude_art_px, (angle + 0.8).sin() * 10.)
+            });
             for y in 0..height {
+                let py = ((y as f64 + 0.5) / height as f64 * r * 2. - r) * projection;
+                // The centre and its four neighbours use just three scanlines.
+                let [row, above, below] = [py, py - 10., py + 10.].map(|y| companion_hub::satellite::polygon_row(&support, anchor[1] + y));
                 for x in 0..width {
-                    let p = Pt {
-                        x: (x as f64 + 0.5) / width as f64 * r * 2. - r,
-                        y: ((y as f64 + 0.5) / height as f64 * r * 2. - r) * projection,
-                    };
-                    if !inside(p) || !clear(p) {
+                    let p = Pt { x: (x as f64 + 0.5) / width as f64 * r * 2. - r, y: py };
+                    let ax = anchor[0] + p.x;
+                    if !row(ax) || !clear(p) {
                         continue;
                     }
-                    let edge = [[-10., 0.], [10., 0.], [0., -10.], [0., 10.]]
-                        .iter()
-                        .filter(|q| inside(Pt { x: p.x + q[0], y: p.y + q[1] }))
+                    let edge = [row(anchor[0] + (p.x - 10.)), row(anchor[0] + (p.x + 10.)), above(ax), below(ax)]
+                        .into_iter()
+                        .filter(|&inside| inside)
                         .count() as f64
                         / 4.;
                     let coverage = mist_source.as_ref().map_or(0., |i| {
@@ -276,10 +281,7 @@ impl HubView {
                     });
                     mist.put_pixel(x, y, image::Rgba([255, 255, 255, (coverage * edge * 255.) as u8]));
                     if let Some(i) = &mist_source {
-                        for (n, bank) in banks.iter_mut().enumerate() {
-                            let angle = n as f64 / 16. * std::f64::consts::TAU;
-                            let dx = angle.sin() * profile.mist_main_amplitude_art_px;
-                            let dy = (angle + 0.8).sin() * 10.;
+                        for (bank, (dx, dy)) in banks.iter_mut().zip(shifts) {
                             let sx = (x as f64 / width as f64 * i.width() as f64 - dx).floor() as i32;
                             let sy = (y as f64 / height as f64 * i.height() as f64 - dy).floor() as i32;
                             let a = if sx >= 0 && sy >= 0 && sx < i.width() as i32 && sy < i.height() as i32 {

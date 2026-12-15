@@ -85,8 +85,13 @@ impl Material {
     }
 }
 fn linear(v: u8) -> f32 {
-    let v = f32::from(v) / 255.;
-    if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+    static LINEAR: LazyLock<[f32; 256]> = LazyLock::new(|| {
+        std::array::from_fn(|i| {
+            let v = i as f32 / 255.;
+            if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+        })
+    });
+    LINEAR[v as usize]
 }
 /// RGB is linear radiance / 2 (not sRGB). Alpha is deliberately not the R8 mask.
 pub fn radiance(base: &image::RgbaImage, mask: Option<&image::RgbaImage>, material: &Material) -> image::RgbaImage {

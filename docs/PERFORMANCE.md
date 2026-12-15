@@ -588,3 +588,57 @@ alternated 8-second runs, 100 working waifus):
 `hub-hundred` is from three rounds; the screen locked during the third round of the other
 three, so theirs are from two (the locked round read 5 to 17 ms for both builds and is not
 counted). The differences are inside the noise of these cases.
+
+## Island loading, camera movement and fades (2026-12-15)
+
+A trace of the 100-waifu field put six of the longest draws in the first
+second. Terrain arrives two islands at a time. Each arrival built local mist
+and dampness masks on the main thread, walking the entire coastline up to
+five times per pixel. Each row now shares three sets of shoreline crossings,
+and all pixels share the 16 mist phase offsets. The coverage rule is the same
+at edges and inlets.
+
+The Hearth uncovered a different cost. GPUI redraws a cached view when its
+parent's opacity changes. During island fades we can reuse the same scenery
+quads and apply the current opacity. A change to the art still invalidates
+them, and the end of a zoom still gets an exact raster.
+
+During animation, the field shares the layout, batches sprites and skips
+empty mail and reward work. Combat checks the full movement again when its
+inputs change, including the pose and terrain. Camera movement reuses the
+Rootmind's hit regions. Sprite scaling copies the nearest RGBA pixels directly.
+
+Compared with `ef4734ee` using alternating release builds with `hub-profile`
+and `scripts/bench-rust-ui.py --seconds 10` at 1600 × 1000. Each column
+reports the median across runs. Draw percentiles measure CPU time in GPUI,
+including island loading. CPU seconds cover the whole process. Field draws
+include self-test redraws.
+
+| Case | Pairs | Draw p50 (ms) | Draw p95 (ms) | Draw p99 (ms) | CPU (s) | Field draws |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `hub-hundred` | 4 | 5.15 → 4.92 | 9.86 → 6.99 | 62.0 → 19.1 | 5.39 → 4.82 | 658 → 678 |
+| `hub-hundred-pan` | 4 | 6.12 → 5.43 | 12.00 → 6.64 | 66.5 → 18.6 | 6.06 → 5.15 | 640 → 680 |
+| `hub-hundred-zoom` | 3 | 5.91 → 5.52 | 10.79 → 7.34 | 66.8 → 19.3 | 6.06 → 5.17 | 638 → 676 |
+| `hearth-sanctuary` | 4 | 3.13 → 3.08 | 8.79 → 7.84 | 16.9 → 14.0 | 3.67 → 3.42 | 670 → 685 |
+| `swamp-busy` | 2 | 3.51 → 3.56 | 10.85 → 8.84 | 33.2 → 18.6 | 4.49 → 3.93 | 659 → 685 |
+
+The still and pan cases each include one extra pair because one new still
+run drew only 428 frames and one baseline pan drew 369. Both low counts
+remain in the medians. Typical presentation intervals stayed near 16.7 ms.
+The p99 interval dropped from 79 to 30 ms while panning and from 82 to
+28 ms while zooming. Some draws still miss a 60 Hz frame budget.
+
+The Hearth and swamp median draws varied more between runs than between
+builds. At the Hearth, median scenery builds per run fell from about 1,847
+to 36. All four baseline runs failed the scenery reuse assertion after
+logging their timings. All four new runs passed.
+
+Two native checks now follow the renderer's budgets. The population total
+includes the Hearth and every island colony. The sky can reuse textures
+across up to 48 cells, while the depth layer still allows ten unique images.
+Both builds produced 13 critters in the three-island swamp and 24–32
+background instances during the zoom check.
+
+Single pairs for `hub-hundred-idle` and `hub-hundred-close` put p99 draw
+at 60.6 → 14.5 ms and 67.6 → 18.0 ms respectively. The highest peak RSS
+of these cases was in the close-up, 699 → 691 MiB.

@@ -1776,8 +1776,13 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 if name.startswith("background-"):
                     backgrounds=[sample["background"] for sample in samples]
                     for bg in backgrounds:
-                        assert len(bg["instances"]) <= 10 and bg["masks"] == [], (name, "background must not be cut out by foreground bounds")
-                        assert len({i["file"] for i in bg["instances"]}) == len(bg["instances"])
+                        assert bg["masks"] == [], (name, "background must not be cut out by foreground bounds")
+                        # Sky cells share textures. The depth layer alone uses each file once.
+                        instances = bg["instances"]
+                        depth = [i for i in instances if not i["id"].startswith("sky-")]
+                        assert len(depth) <= 10 and len(instances) - len(depth) <= 48, (name, "background budget exceeded")
+                        assert len({i["file"] for i in depth}) == len(depth)
+                        assert len({i["id"] for i in instances}) == len(instances)
                     if name in ("background-frozen", "background-static"):
                         assert all(bg["seconds"] == 0 for bg in backgrounds)
                         assert all(bg["instances"] == backgrounds[0]["instances"] for bg in backgrounds)
@@ -1901,7 +1906,11 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             ambient=re.search(r"ambient_population=(\d+) ambient_drawn=(\d+) ambient_moves=(\d+)", result.stdout)
             assert ambient, (name, result.stdout)
             population,drawn,moves=map(int,ambient.groups())
-            assert 1 <= population <= 12, (name, "unbounded or absent population", result.stdout)
+            # Life.debug totals the three Hearth residents and every project colony.
+            # Colony.new allows up to four critters on each large island.
+            islands = int(re.search(r"hub: members=\d+ islands=(\d+)", result.stdout)[1])
+            assert 1 <= population <= 3 + 4 * islands, (name, "unbounded or absent population", result.stdout)
+            assert drawn <= population, (name, "ambient creature drawn more than once", result.stdout)
             if name == "ambient-distant":
                 assert drawn == 0, (name, "tiny creatures must disappear at distant zoom", result.stdout)
             else:

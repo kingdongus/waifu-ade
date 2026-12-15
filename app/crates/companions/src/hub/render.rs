@@ -5,7 +5,7 @@ use crate::ui::hex;
 use companion_hub::islands::blend;
 use companion_hub::particles::Sprite;
 use companion_hub::scene::{abyss_stars, drifting_frame, quiet_opacity, shapes};
-use companion_hub::world::{Camera, Layout, Pt, Viewport};
+use companion_hub::world::{Camera, Pt, Viewport};
 use gpui::prelude::*;
 use gpui::{
     Bounds, BoxShadow, Context, Corners, DispatchPhase, Hsla, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, PinchEvent,
@@ -127,7 +127,6 @@ impl Render for HubView {
         self.animate_next_frame(window, cx);
         let cam = self.camera;
         let s = cam.zoom;
-        let layout = self.layout.clone().unwrap_or(Layout { width: 0.0, height: 0.0, projects: vec![] });
         let viewport = self.viewport;
         let seconds = self.started.elapsed().as_secs_f64().floor();
         // The backdrop's slow travel: continuous, not by the second like its bobbing.
@@ -135,8 +134,7 @@ impl Render for HubView {
         let reduced = self.settings.reduced_motion || cx.reduce_motion();
 
         // The abyss and the Interstice: one canvas, behind everything.
-        let projects = layout.projects.clone();
-        let depth = self.settings.background_depth;
+        let silhouettes = self.layout.clone().filter(|_| !self.settings.background_depth);
         let backdrop = canvas(
             |_, _, _| (),
             // One paint layer: within it GPUI draws the quads (bands, stars) before the paths (the Interstice).
@@ -156,9 +154,10 @@ impl Render for HubView {
                             color(c, *o as f32),
                         ));
                     }
-                    for layer in drifting_frame(&cam, viewport, seconds, reduced, travel).into_iter().filter(|_| !depth) {
+                    let Some(layout) = silhouettes else { return };
+                    for layer in drifting_frame(&cam, viewport, seconds, reduced, travel) {
                         for f in &layer.features {
-                            let alpha = (if layer.id == "far" { 0.55 } else { 0.65 }) * quiet_opacity(f, &projects, &cam);
+                            let alpha = (if layer.id == "far" { 0.55 } else { 0.65 }) * quiet_opacity(f, &layout.projects, &cam);
                             let (dx, dy) = (b.origin.x + px(f.x as f32), b.origin.y + px(f.y as f32));
                             for outline in silhouette(f).iter() {
                                 let mut p = outline.clone();

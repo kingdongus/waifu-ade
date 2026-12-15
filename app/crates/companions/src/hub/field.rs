@@ -6,11 +6,16 @@ use crate::ui::{hex, parse_hex};
 use companion_hub::hearth;
 use companion_hub::mail::{self};
 use companion_hub::scene::lineage_dots;
-use companion_hub::world::{self, Layout, Member, Pt, island_depth};
+use companion_hub::world::{self, Member, Pt, island_depth};
 use gpui::prelude::*;
 use gpui::{AnyElement, Bounds, Context, Div, Hsla, Pixels, StyleRefinement, Window, canvas, div, fill, img, point, px};
 use pills::{PillKey, project_title, worktree_pill};
 use std::collections::HashMap;
+
+/// A fully visible island needs no extra layout box for its fade.
+fn faded(layer: impl IntoElement, opacity: f32) -> AnyElement {
+    if opacity == 1. { layer.into_any_element() } else { div().absolute().size_full().opacity(opacity).child(layer).into_any_element() }
+}
 
 /// The clearing a companion is drawn in, and what its drawing shares with the rest of the field.
 #[derive(Clone, Copy)]
@@ -82,7 +87,7 @@ impl HubView {
         let cam = self.camera;
         let s = cam.zoom;
         let u = |n: f64| px((n * s) as f32);
-        let layout = self.layout.clone().unwrap_or(Layout { width: 0.0, height: 0.0, projects: vec![] });
+        let Some(layout) = self.layout.clone() else { return div().into_any_element() };
         let viewport = self.viewport;
         let reduced = self.settings.reduced_motion || cx.reduce_motion();
         let projection = self.satellites.projection;
@@ -182,6 +187,8 @@ impl HubView {
             let mut field = div().absolute().left(u(t.x - t.r)).top(u(t.y - t.r)).w(u(t.r * 2.0)).h(u(t.r * 2.0 + depth));
             let origin = Pt { x: (t.x - t.r) * s - cam.x, y: (t.y - t.r) * s - cam.y };
             let scene_r = self.plans[&t.project].1.radius;
+            let ground_alpha = self.lifecycle.ground(&t.project);
+            let props_alpha = self.lifecycle.props(&t.project);
             // Keep retained scenery at a stable screen origin between geometry
             // samples, even while the logical terrain box eases every frame.
             let layer_style = || {
@@ -193,25 +200,11 @@ impl HubView {
                     .h(u(scene_r * 2. + island_depth(scene_r)))
             };
             if let Some(scenery) = self.scenery.get(&t.project).filter(|_| !crate::skip("scenery")) {
-                field = field.child(
-                    div()
-                        .absolute()
-                        .size_full()
-                        .opacity(self.lifecycle.ground(&t.project))
-                        .child(scenery.ground.clone().cached(layer_style())),
-                );
-                field = field.child(
-                    div()
-                        .absolute()
-                        .size_full()
-                        .opacity(self.lifecycle.props(&t.project))
-                        .child(scenery.background.clone().cached(layer_style())),
-                );
+                field = field.child(faded(scenery.ground.clone().cached(layer_style()), ground_alpha));
+                field = field.child(faded(scenery.background.clone().cached(layer_style()), props_alpha));
             }
             if !crate::skip("weather") {
-                field = field.child(
-                    div().absolute().size_full().opacity(self.lifecycle.ground(&t.project)).child(self.weather_layer(t, reduced, window)),
-                );
+                field = field.child(faded(self.weather_layer(t, reduced, window), ground_alpha));
             }
             if !crate::skip("spires") {
                 let blockers: Vec<_> = self
@@ -229,34 +222,40 @@ impl HubView {
                     })
                     .collect();
                 let emission = lighting::emission_enabled(&self.settings.lighting, &format!("spire:{}", t.project));
-                field = field.child(div().absolute().size_full().opacity(self.lifecycle.props(&t.project)).child(self.spires.draw(
-                    &t.project,
-                    &biome.id,
-                    &self.pillars_root,
-                    &mut self.images,
-                    Pt { x: t.r, y: t.r },
-                    s,
-                    origin,
-                    projection.0,
-                    emission,
-                    reduced,
-                    &blockers,
-                    &self.scenery_root,
-                    window,
-                )));
+                field = field.child(faded(
+                    self.spires.draw(
+                        &t.project,
+                        &biome.id,
+                        &self.pillars_root,
+                        &mut self.images,
+                        Pt { x: t.r, y: t.r },
+                        s,
+                        origin,
+                        projection.0,
+                        emission,
+                        reduced,
+                        &blockers,
+                        &self.scenery_root,
+                        window,
+                    ),
+                    props_alpha,
+                ));
             }
             if self.settings.ambient_life && !crate::skip("ambient") {
-                field = field.child(div().absolute().size_full().opacity(self.lifecycle.props(&t.project)).child(self.ambient.draw(
-                    &t.project,
-                    &self.repo.join("app/assets/ambient"),
-                    &mut self.images,
-                    s,
-                    origin,
-                    viewport,
-                    reduced,
-                    Some((t.r, projection)),
-                    window,
-                )));
+                field = field.child(faded(
+                    self.ambient.draw(
+                        &t.project,
+                        &self.repo.join("app/assets/ambient"),
+                        &mut self.images,
+                        s,
+                        origin,
+                        viewport,
+                        reduced,
+                        Some((t.r, projection)),
+                        window,
+                    ),
+                    props_alpha,
+                ));
             }
             if crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed)
                 && crate::SATELLITE_GUIDES.load(std::sync::atomic::Ordering::Relaxed)
@@ -291,13 +290,7 @@ impl HubView {
             };
             if !self.lifecycle.present(&t.project) {
                 if let Some(scenery) = self.scenery.get(&t.project).filter(|_| !crate::skip("scenery")) {
-                    field = field.child(
-                        div()
-                            .absolute()
-                            .size_full()
-                            .opacity(self.lifecycle.props(&t.project))
-                            .child(scenery.foreground.clone().cached(layer_style())),
-                    );
+                    field = field.child(faded(scenery.foreground.clone().cached(layer_style()), props_alpha));
                 }
                 field = field.child(self.lifecycle_effects(t, reduced));
                 map = map.child(field);
@@ -318,15 +311,15 @@ impl HubView {
                 let arena = c.r * 2.0;
                 let camp_y = t.r + (c.y - t.r - c.r) * projection.0;
                 let mut camp = div().absolute().left(u(c.x - c.r)).top(u(camp_y)).w(u(arena)).h(u(arena * projection.0));
-                let members = c.members.clone();
                 let mut combat_fx: Vec<pixels::Quad> = vec![];
                 let mut items: Vec<sprites::Item> = vec![];
                 let mut hits: Vec<sprites::Hit> = vec![];
                 let dragging = self.gestures.pressed().map(str::to_owned);
                 // Back to front by the feet, the dragged one last. The order is worked out once per
                 // member, not in every comparison.
-                let mut depth: Vec<(bool, f64, Member)> = members
-                    .into_iter()
+                let mut depth: Vec<(bool, f64, &Member)> = c
+                    .members
+                    .iter()
                     .map(|m| {
                         let key = m.key();
                         let feet = self.walkers.get(&key).map_or(0., |w| {
@@ -337,7 +330,6 @@ impl HubView {
                     })
                     .collect();
                 depth.sort_by(|a, b| placement::back_to_front((a.0, a.1), (b.0, b.1)));
-                let members: Vec<Member> = depth.into_iter().map(|(_, _, m)| m).collect();
                 let clearing = Clearing {
                     t,
                     c,
@@ -350,7 +342,7 @@ impl HubView {
                     combat_now,
                     dragging: dragging.as_deref(),
                 };
-                for m in &members {
+                for (_, _, m) in depth {
                     if crate::skip("actors") {
                         break;
                     }
@@ -367,7 +359,9 @@ impl HubView {
                 clearings_drawn += 1;
                 camp = camp.children(sprites::layers(items)).child(sprites::hit_layer(hits, hovered, clearings_drawn, cx.weak_entity()));
                 // The worktree's pill over its clearing, with `+` (a companion) and ☢ (delete; the main checkout is protected).
-                camp = camp.child(pixels::batch(combat_fx));
+                if !combat_fx.is_empty() {
+                    camp = camp.child(pixels::batch(combat_fx));
+                }
                 // Controls are scene UI: keep them above upright heads and out
                 // of the fixed spire's silhouette, independently of the arena.
                 let placement::Pill { width: pill_width, x: pill_x } = placement::pill(c.x, camp_y, arena, t.r);
@@ -412,13 +406,7 @@ impl HubView {
                 field = field.child(camp);
             }
             if let Some(scenery) = self.scenery.get(&t.project).filter(|_| !crate::skip("scenery")) {
-                field = field.child(
-                    div()
-                        .absolute()
-                        .size_full()
-                        .opacity(self.lifecycle.props(&t.project))
-                        .child(scenery.foreground.clone().cached(layer_style())),
-                );
+                field = field.child(faded(scenery.foreground.clone().cached(layer_style()), props_alpha));
             }
             field = field.child(self.lifecycle_effects(t, reduced));
             map = map.child(field);
@@ -427,8 +415,10 @@ impl HubView {
         // nothing has to be drawn again for it.
         self.gestures.drawn(clearings_drawn, hover_drawn);
         let links = self.lineage_links(&anchors);
-        let mail_layer = self.mail_layer(&mut combat_budgets, combat_now, reduced, window);
-        map = map.child(part("links", links)).child(part("mail", mail_layer));
+        map = map.child(part("links", links));
+        if !self.mail.active.is_empty() {
+            map = map.child(part("mail", self.mail_layer(&mut combat_budgets, combat_now, reduced, window)));
+        }
         if !crate::skip("labels") {
             map = map.child(sprites::label_layer(labels, s));
         }
@@ -468,22 +458,14 @@ impl HubView {
                 biome,
                 Pt { x: w.x + placement::INSET + bx + bw / 2., y: w.y + by + bh },
                 Pt { x: w.x + placement::INSET + bx + bw / 2., y: w.y + by },
-                arena,
-                |offset| {
-                    let x = w.x + offset.x;
-                    let y = w.y + offset.y;
-                    let fitted = w.fit(&self.bounds, arena, arena, x, y);
-                    if (fitted.x - x).abs() > 0.1 || (fitted.y - y).abs() > 0.1 {
-                        return false;
-                    }
-                    self.obstacle_spaces.get(&key).is_none_or(|(field, origin)| {
+                companion_hub::combat::choreography::MotionSpace {
+                    position: Pt { x: w.x, y: w.y },
+                    bounds: own,
+                    arena,
+                    terrain: self.obstacle_spaces.get(&key).map(|(field, origin)| {
                         let start = Pt { x: origin.x + w.x + placement::INSET + bx + bw / 2., y: origin.y + w.y + by + bh };
-                        field.route(
-                            start,
-                            Pt { x: start.x + offset.x, y: start.y + offset.y },
-                            companion_hub::obstacles::actor_clearance(&w.character, &self.bounds),
-                        )
-                    })
+                        (*field, start, companion_hub::obstacles::actor_clearance(&w.character, &self.bounds))
+                    }),
                 },
                 combat_budget,
                 &self.repo.join("app/assets/combat"),

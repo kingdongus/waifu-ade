@@ -203,7 +203,8 @@ pub struct HubView {
     world_preparations: u64,
     member_arenas: HashMap<String, f64>,
     obstacle_spaces: HashMap<String, (companion_hub::obstacles::Field, Pt)>,
-    layout: Option<Layout>,
+    /// Shared by the field and the backdrop for the duration of a draw.
+    layout: Option<Rc<Layout>>,
     /// Stable project centres around the fixed Hearth, unaffected by viewport resizing.
     island_centres: HashMap<String, Pt>,
     hearth: settlement::Hearth,
@@ -740,6 +741,10 @@ impl HubView {
 
     /// The flying coins and skulls in this view's pixels.
     pub fn reward_frame(&self) -> rewards::Frame {
+        let now = epoch_ms();
+        if !self.rewards.is_live(now) {
+            return rewards::Frame::default();
+        }
         let Some(target) = self.reward_target() else { return rewards::Frame::default() };
         let anchors = self.mail_anchors();
         let cam = self.camera;
@@ -747,7 +752,7 @@ impl HubView {
             &|key| anchors.0.get(key).map(|(_, a)| Pt { x: a.x, y: a.y }),
             &|p| Pt { x: p.x * cam.zoom - cam.x, y: p.y * cam.zoom - cam.y },
             target,
-            epoch_ms(),
+            now,
             self.settings.reduced_motion,
         )
     }
@@ -1046,7 +1051,7 @@ impl HubView {
                         companion_hub::obstacles::Field::of(&biome, 0).map(|_| (t.project.clone(), biome))
                     })
                     .collect();
-                let layout = self.satellites.reconcile(layout, self.layout.as_ref(), &self.app_home, &self.bounds);
+                let layout = self.satellites.reconcile(layout, self.layout.as_deref(), &self.app_home, &self.bounds);
                 // A newly joined giant needs a minimum valid arena immediately.
                 // Compensate local coordinates so existing walkers stay put.
                 if let Some(old) = &self.layout {
@@ -1068,7 +1073,7 @@ impl HubView {
                         }
                     }
                 }
-                self.layout = Some(self.lifecycle.merge(self.satellites.arrange(layout, &mut self.island_centres)));
+                self.layout = Some(Rc::new(self.lifecycle.merge(self.satellites.arrange(layout, &mut self.island_centres))));
                 self.stale.packed(shape::Shape::of(&groups));
                 self.motes_synced = false;
                 // A new shape (or a resized view) is shown whole, unless the user has taken the camera.
@@ -1080,7 +1085,7 @@ impl HubView {
             } else if let Some(l) = &mut self.layout {
                 // Same shape: refresh the members' states and names in place, and the clearings' names (a
                 // renamed worktree keeps its shape).
-                for t in &mut l.projects {
+                for t in &mut Rc::make_mut(l).projects {
                     for c in &mut t.camps {
                         if let Some(group) =
                             groups.iter().filter(|g| g.project == t.project).flat_map(|g| &g.camps).find(|g| g.path == c.path)
