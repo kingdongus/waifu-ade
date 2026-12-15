@@ -1,5 +1,6 @@
 //! The chat as drawn: header, the list of rows, what is asked, and the input.
 use super::{ChatEvent, ChatView, Reader, UI_FONT, now_ms, presentation};
+use crate::rpg::{RpgUi, Skin};
 use crate::ui::{Frame, hex, parse_hex};
 use companion_chat::colors;
 use companion_chat::portrait::{FaceInputs, ReplyInputs, Waiting, face_word, portrait_state, reply_indicator};
@@ -80,6 +81,14 @@ impl ChatView {
         )
         .absolute()
         .inset_0();
+        // GPUI can replay this chat while Main repaints another window. Keep the frame's atlas
+        // tile until this chat repaints or leaves the scene, even if its tab stays open.
+        let skin = window.use_state(cx, |_, cx| {
+            cx.on_release(|skin: &mut RpgUi, _| skin.begin()).detach();
+            RpgUi::shared().for_view()
+        });
+        let skin = skin.read(cx);
+        skin.begin();
         let root = div()
             .id("chat-root")
             .relative()
@@ -125,11 +134,7 @@ impl ChatView {
             // at its top right, are where the bar has them.
             .when(self.placement == super::ChatPlacement::Floating, |d| d.pt(px(7.)))
             .gap(px(crate::tokens::space::S))
-            .child(crate::rpg::RpgUi::shared().chrome(if self.uber {
-                crate::rpg::Skin::ChatUberFrame
-            } else {
-                crate::rpg::Skin::ChatFrame
-            }))
+            .child(skin.chrome(if self.uber { Skin::ChatUberFrame } else { Skin::ChatFrame }))
             .font_family(UI_FONT);
         let Some(cid) = character else {
             return root
