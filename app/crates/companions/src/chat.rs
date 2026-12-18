@@ -235,6 +235,8 @@ pub struct ChatView {
     pressed_text: bool,
     log_sig: Option<(u64, SystemTime)>,
     file_status: Option<Face>,
+    /// What went wrong, with a status file that says `error`.
+    file_failure: Option<companion_state::Failure>,
     vitals: Option<Vitals>,
     ask: Option<AskRecord>,
     answered: HashMap<String, String>,
@@ -417,6 +419,7 @@ impl ChatView {
             pressed_text: false,
             log_sig: None,
             file_status: None,
+            file_failure: None,
             vitals: None,
             ask: None,
             answered: HashMap::new(),
@@ -734,9 +737,11 @@ impl ChatView {
     fn reload(&mut self, cx: &mut Context<Self>) -> bool {
         let (_, spawn, _, _) = self.term_info(cx);
         let mut changed = false;
-        let status = self.state.read_status(&self.terminal).filter(|s| Some(&s.spawn) == spawn.as_ref()).map(|s| s.status);
-        if status != self.file_status {
+        let record = self.state.read_status(&self.terminal).filter(|s| Some(&s.spawn) == spawn.as_ref());
+        let (status, failure) = (record.as_ref().map(|s| s.status), record.and_then(|s| s.failure));
+        if status != self.file_status || failure != self.file_failure {
             self.file_status = status;
+            self.file_failure = failure;
             changed = true;
         }
         let ask = self.state.read_ask(&self.terminal).filter(|a| Some(&a.spawn) == spawn.as_ref());
@@ -830,7 +835,7 @@ impl ChatView {
             self.items.last().map_or("", |i| i.id.as_str()),
             self.pending.len(),
             self.latest_id.as_deref().unwrap_or(""),
-            indicator.map_or("", |i| i.text),
+            indicator.map_or("", |i| &*i.text),
             self.refs.len()
         );
         if let Some((k, rows, m)) = &self.rows

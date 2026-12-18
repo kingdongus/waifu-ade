@@ -200,7 +200,7 @@ export function applyTap(r: TapResult, ctx: { terminal: string; character: strin
         /* the message itself is already saved */
       }
   }
-  if (r.status) writeStatus(ctx.terminal, { status: r.status, ts: ctx.now, spawn: ctx.spawn });
+  if (r.status) writeStatus(ctx.terminal, { status: r.status, ts: ctx.now, spawn: ctx.spawn, ...(r.failure && { failure: r.failure }) });
   // Cosmetic state must never break a chat hook. No generic `end`/`done` inference:
   // adapters explicitly attest an outcome; prompts alone can start an episode.
   try {

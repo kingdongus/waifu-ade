@@ -162,6 +162,19 @@ pub struct StatusRecord {
     pub status: Face,
     pub ts: u64,
     pub spawn: String,
+    /// With status `error`: what the harness said went wrong.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure: Option<Failure>,
+}
+
+/// A turn's failure as the harness reported it (src/adapters/types.ts `Failure`): its kind (`rate_limit`,
+/// `server_error`…) and the text it showed in its terminal.
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct Failure {
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub text: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

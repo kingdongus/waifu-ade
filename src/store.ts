@@ -58,6 +58,8 @@ export interface StatusRecord {
   status: AgentStatus;
   ts: number;
   spawn: string;
+  /** With status `error`: what the harness said went wrong. */
+  failure?: import("./adapters/types.ts").Failure;
 }
 
 /** Independent of the presentation status: only explicit outcomes feed combat. */

@@ -50,6 +50,14 @@ export interface TapResult {
    * has no message yet (an agent without per-message hooks), `text` becomes one.
    */
   end?: { text?: string; id?: string };
+  /** Why the turn ended on an error, in the harness's words (Claude Code's StopFailure: `error` and its text). */
+  failure?: Failure;
+}
+
+/** A turn's failure as the harness reported it: its kind (`rate_limit`, `server_error`…) and the text it showed. */
+export interface Failure {
+  kind: string;
+  text: string;
 }
 
 export interface TapInput {

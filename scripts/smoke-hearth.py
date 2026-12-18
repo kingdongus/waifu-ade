@@ -516,6 +516,8 @@ CASES["enemy-v2-landmark-cyberpunk_city"] = dict(CASES["enemy-roster-cyberpunk_c
 CASES["combat-choreography-recoil"] = dict(CASES["enemy-roster-desert"], seconds=16, record_world=True, counter="rush")
 CASES["combat-choreography-absorb"] = dict(CASES["enemy-v2-landmark-dreamscape"], seconds=16, record_world=True, counter="block")
 CASES["combat-choreography-crowded"] = dict(CASES["combat-worm-crowded"], seconds=16)
+CASES["chat-failure-reason"] = dict(count=1, expected=0, chat_history=3, args=["--terminal","tH0","--tab","chat","--window","960x700"],
+    chat_failure={"kind": "rate_limit", "text": "You've hit your Fable limit · resets 4am (Europe/Berlin)"})
 CASES["chat-overhaul-wide"] = dict(count=1, chat_history=6, args=["--terminal","tH0","--tab","chat","--window","960x900"])
 CASES["chat-paste-large"] = dict(count=1, idle=True, expected=0, paste_text="Pasted row 🦍\r\n"*100000, paste_file=True,
     args=["--terminal","tH0","--tab","chat","--window","960x900","--type","Please review:"],
@@ -1106,6 +1108,8 @@ def stranded(i, spec=None):
 
 def lineage(t, i, spec):
     """With `children=N`, the N terminals after tH0 were spawned by it. With `locked=True`, tH0 is locked."""
+    if spec.get("chat_failure") and t["address"] == "tH0":
+        t["status"]["state"] = "error"
     if spec.get("routine_form_project"):
         t["cwd"] = spec["routine_form_project"]
         t["labels"]["companion.project"] = spec["routine_form_project"]
@@ -1397,6 +1401,11 @@ def run(name, spec, output, binary=None):
                 you = [r for r in records if r["kind"] == "you"][-1]
                 you["sender"] = dict(terminal="tH1", character=spec["chat_relayed"], spawn="hearth-smoke")
             (messages / "tH0.jsonl").write_text("\n".join(map(json.dumps, records)) + "\n")
+            if spec.get("chat_failure"):
+                # The newest prompt's turn failed (Claude Code's StopFailure), as the hook records it.
+                (root / "state/status").mkdir(exist_ok=True)
+                (root / "state/status/tH0.json").write_text(json.dumps({"status": "error", "ts": records[-1]["ts"] + 500,
+                    "spawn": "hearth-smoke", "failure": spec["chat_failure"]}))
             if spec.get("chat_append"):
                 def append_reply():
                     text = "New reply arrived. Your reading position should stay where you left it."

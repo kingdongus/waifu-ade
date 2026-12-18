@@ -367,7 +367,21 @@ export const claude: Adapter = {
     } catch {
       return {};
     }
-    if (event === "failure" && !input.agent_id) return { status: "error", episode: { state: "failed" }, end: {} };
+    if (event === "failure" && !input.agent_id) {
+      // The text Claude Code shows in its terminal ("You've hit your … limit · resets 4am"), else its details.
+      const said = [input.last_assistant_message, input.error_details].find((t) => typeof t === "string" && t.trim());
+      return {
+        status: "error",
+        episode: { state: "failed" },
+        end: {},
+        failure: {
+          kind: typeof input.error === "string" ? input.error : "unknown",
+          text: String(said ?? "")
+            .trim()
+            .slice(0, 1000),
+        },
+      };
+    }
     if (event === "tool-failure" && !input.agent_id && input.tool_use_id)
       return {
         episode: { state: "working", cue: { id: String(input.tool_use_id), kind: "tool_error" } },

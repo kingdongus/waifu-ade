@@ -110,7 +110,7 @@ mod tests {
     }
 
     fn status(face: Face, ts: u64, spawn: &str) -> StatusRecord {
-        StatusRecord { status: face, ts, spawn: spawn.into() }
+        StatusRecord { status: face, ts, spawn: spawn.into(), failure: None }
     }
 
     fn shown(members: &[Member]) -> HashSet<String> {

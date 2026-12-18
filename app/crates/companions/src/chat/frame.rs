@@ -162,6 +162,7 @@ impl ChatView {
                 last_ms: self.items.last().map(|i| i.ts),
                 // From the same status as the row itself, which falls back to the state file's.
                 turn_ms: if status.as_deref() == Some("working") { now_ms().saturating_sub(self.turn_start()) } else { 0 },
+                failure: self.file_failure.as_ref(),
             },
             new_reply,
         );

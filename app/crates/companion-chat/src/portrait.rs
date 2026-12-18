@@ -1,6 +1,8 @@
 //! Which face a companion shows, and the row under the chat while a reply is due.
 
-use companion_state::Face;
+use std::borrow::Cow;
+
+use companion_state::{Face, Failure};
 
 /// Inputs to the face.
 #[derive(Debug, Clone, Copy, Default)]
@@ -105,22 +107,23 @@ fn ready(status: Option<&str>, alive: bool, asking: bool, busy: bool, waiting: O
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Indicator {
     pub state: Face,
-    pub text: &'static str,
+    pub text: Cow<'static, str>,
     /// For a row that only says the waifu is busy: how far it has escalated ([`crate::busy::step`]).
     pub step: Option<usize>,
 }
 
 impl Indicator {
     fn plain(state: Face, text: &'static str) -> Self {
-        Indicator { state, text, step: None }
+        Indicator { state, text: text.into(), step: None }
     }
 
     fn busy(turn_ms: u64) -> Self {
         let step = crate::busy::step(turn_ms);
-        Indicator { state: Face::Working, text: crate::busy::text(step), step: Some(step) }
+        Indicator { state: Face::Working, text: crate::busy::text(step).into(), step: Some(step) }
     }
 }
 
+#[derive(Clone, Copy)]
 pub struct ReplyInputs<'a> {
     /// Live status word (core status, else the status file's).
     pub status: Option<&'a str>,
@@ -135,6 +138,8 @@ pub struct ReplyInputs<'a> {
     pub last_ms: Option<u64>,
     /// How long the session's turn has run (0 while it has not started): the busy row escalates with it.
     pub turn_ms: u64,
+    /// With status `error`: what the harness said went wrong, when it said.
+    pub failure: Option<&'a Failure>,
 }
 
 /// How long a session must keep working after its last message before the chat says it is still at it:
@@ -147,6 +152,32 @@ pub const UNSEEN_MS: u64 = 30_000;
 
 /// The temporary row under your prompt while a reply is due; `None` when none is.
 /// Updates `waiting`: cleared by a new reply, marked active.
+/// The row a failed turn leaves: what kind of failure it was, then the harness's own words for it
+/// ("Usage limit reached: You've hit your … limit · resets 4am").
+pub fn failure_text(failure: Option<&Failure>) -> Cow<'static, str> {
+    const GENERIC: &str = "Something went wrong. Check the terminal.";
+    let Some(f) = failure else { return GENERIC.into() };
+    // Claude Code's StopFailure kinds.
+    let kind = match f.kind.as_str() {
+        "rate_limit" => "Usage limit reached",
+        "authentication_failed" => "Not signed in",
+        "oauth_org_not_allowed" => "This organization may not use it",
+        "account_on_hold" => "Account on hold",
+        "billing_error" => "Billing problem",
+        "invalid_request" => "The request was refused",
+        "model_not_found" => "Model not found",
+        "server_error" => "The API failed or is overloaded",
+        "max_output_tokens" => "The reply ran out of room",
+        "cloud_credential_error" => "Cloud credentials did not load",
+        _ => "Something went wrong",
+    };
+    let said: String = f.text.split_whitespace().collect::<Vec<_>>().join(" ");
+    if said.is_empty() || said.eq_ignore_ascii_case(kind) {
+        return format!("{kind}. Check the terminal.").into();
+    }
+    format!("{kind}: {}", said.chars().take(400).collect::<String>()).into()
+}
+
 pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_since: impl Fn(&Waiting) -> bool) -> Option<Indicator> {
     if waiting.as_ref().is_some_and(&new_reply_since) {
         *waiting = None;
@@ -157,7 +188,9 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
         let quiet = i.last_ms.is_some_and(|t| i.now_ms.saturating_sub(t) >= STILL_WORKING_MS);
         return (i.alive && i.status == Some("working") && quiet).then(|| Indicator::busy(i.turn_ms));
     }
-    if waiting.is_none() && !matches!(i.status, Some("working" | "blocked")) {
+    // A failed turn left the newest prompt unanswered: why stays said, also in a chat opened after it.
+    let unanswered_failure = i.status == Some("error") && i.alive;
+    if waiting.is_none() && !matches!(i.status, Some("working" | "blocked")) && !unanswered_failure {
         return None;
     }
     if !i.alive {
@@ -170,7 +203,7 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
         return Some(Indicator::plain(Face::Blocked, "Waiting for your input…"));
     }
     if i.status == Some("error") {
-        return Some(Indicator::plain(Face::Error, "Something went wrong. Check the terminal."));
+        return Some(Indicator { state: Face::Error, text: failure_text(i.failure), step: None });
     }
     if i.status == Some("working")
         && let Some(w) = waiting.as_mut()
@@ -233,10 +266,15 @@ mod tests {
         new_reply: bool,
         now_ms: u64,
     ) -> Option<&'static str> {
-        reply_indicator(waiting, ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms, last_ms: Some(0), turn_ms: 0 }, |_| {
-            new_reply
+        reply_indicator(
+            waiting,
+            ReplyInputs { status, alive, asking: false, last_is_prompt, now_ms, last_ms: Some(0), turn_ms: 0, failure: None },
+            |_| new_reply,
+        )
+        .map(|i| match i.text {
+            Cow::Borrowed(text) => text,
+            Cow::Owned(text) => panic!("a fixed text was expected, not {text}"),
         })
-        .map(|i| i.text)
     }
 
     #[test]
@@ -289,6 +327,7 @@ mod tests {
             now_ms: 9_000,
             last_ms: None,
             turn_ms: 9_000,
+            failure: None,
         };
         assert_eq!(reply_indicator(&mut None, empty, |_| false), None);
     }
@@ -296,16 +335,52 @@ mod tests {
     #[test]
     fn the_busy_row_escalates_with_the_turn_and_the_others_do_not() {
         let at = |status, last_is_prompt, waiting: &mut Option<Waiting>, turn_ms| {
-            let i = ReplyInputs { status, alive: true, asking: false, last_is_prompt, now_ms: 3_600_000, last_ms: Some(0), turn_ms };
+            let i = ReplyInputs {
+                status,
+                alive: true,
+                asking: false,
+                last_is_prompt,
+                now_ms: 3_600_000,
+                last_ms: Some(0),
+                turn_ms,
+                failure: None,
+            };
             reply_indicator(waiting, i, |_| false)
         };
         // A reply due, and a turn that goes on after a message: both say how long it has been going.
         let due = at(Some("working"), true, &mut None, 600_000).unwrap();
-        assert_eq!((due.text, due.step), ("Summoning extra brain cells…", Some(12)));
+        assert_eq!((&*due.text, due.step), ("Summoning extra brain cells…", Some(12)));
         let on = at(Some("working"), false, &mut None, 3_600_000).unwrap();
-        assert_eq!((on.text, on.step), ("BEYOND WORK. BEYOND TIME. BEYOND…", Some(19)));
+        assert_eq!((&*on.text, on.step), ("BEYOND WORK. BEYOND TIME. BEYOND…", Some(19)));
         // A row that needs the user stays plain, however long the turn.
         let asked = at(Some("blocked"), true, &mut None, 3_600_000).unwrap();
-        assert_eq!((asked.text, asked.step), ("Waiting for your input…", None));
+        assert_eq!((&*asked.text, asked.step), ("Waiting for your input…", None));
+    }
+
+    #[test]
+    fn a_failed_turn_says_what_the_harness_said() {
+        let limit = Failure { kind: "rate_limit".into(), text: "You've hit your Fable limit · resets 4am (Europe/Berlin)".into() };
+        let mut w = Some(Waiting { sent_ms: 0, known_ids: vec![], active: true });
+        let i = ReplyInputs {
+            status: Some("error"),
+            alive: true,
+            asking: false,
+            last_is_prompt: true,
+            now_ms: 1000,
+            last_ms: Some(0),
+            turn_ms: 0,
+            failure: Some(&limit),
+        };
+        let row = reply_indicator(&mut w, i, |_| false).unwrap();
+        // Also in a chat opened after the failure, with nothing sent from it.
+        let reopened = reply_indicator(&mut None, ReplyInputs { failure: Some(&limit), ..i }, |_| false).unwrap();
+        assert_eq!(reopened.text, row.text);
+        assert_eq!((row.state, &*row.text), (Face::Error, "Usage limit reached: You've hit your Fable limit · resets 4am (Europe/Berlin)"));
+        // Without words, the kind alone; without a report, the old line; an unknown kind keeps its words.
+        let bare = Failure { kind: "server_error".into(), text: " \n ".into() };
+        assert_eq!(failure_text(Some(&bare)), "The API failed or is overloaded. Check the terminal.");
+        assert_eq!(failure_text(None), "Something went wrong. Check the terminal.");
+        let odd = Failure { kind: "new_kind".into(), text: "API Error: teapot\n  short".into() };
+        assert_eq!(failure_text(Some(&odd)), "Something went wrong: API Error: teapot short");
     }
 }

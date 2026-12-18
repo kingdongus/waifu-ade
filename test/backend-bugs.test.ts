@@ -7,11 +7,37 @@ import { join } from "node:path";
 import { paths } from "../src/paths.ts";
 import { appendMessage, gc, readItems, readStatus, writeSpawn } from "../src/store.ts";
 import { applyTap, runTap } from "../src/tap.ts";
+import { claude } from "../src/adapters/claude.ts";
 
 beforeEach(() => {
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-backend-bugs-"));
 });
 const ctx = { terminal: "t7", character: "vera", agent: "claude", spawn: "new", now: 1 };
+
+test("a failed turn keeps the harness's reason with the status, and the next prompt clears it", () => {
+  const limit = "You've hit your Fable limit · resets 4am (Europe/Berlin)";
+  const failure = claude.tap({
+    event: "failure",
+    stdin: JSON.stringify({ error: "rate_limit", error_details: "429", last_assistant_message: limit }),
+    terminal: ctx.terminal,
+    args: [],
+  });
+  assert.deepEqual(failure.failure, { kind: "rate_limit", text: limit });
+  applyTap(failure, ctx);
+  assert.deepEqual(readStatus(ctx.terminal), {
+    status: "error",
+    ts: ctx.now,
+    spawn: ctx.spawn,
+    failure: { kind: "rate_limit", text: limit },
+  });
+  // Only the details, or nothing at all: the kind still comes through.
+  assert.deepEqual(claude.tap({ event: "failure", stdin: JSON.stringify({ error_details: "529" }), terminal: "t", args: [] }).failure, {
+    kind: "unknown",
+    text: "529",
+  });
+  applyTap({ status: "working" }, ctx);
+  assert.equal(readStatus(ctx.terminal)?.failure, undefined);
+});
 
 test("the prompt hook reads a large pasted message completely from its stdin pipe", () => {
   const prompt = "Pasted results:\n" + "row 1234567890\n".repeat(100_000);
