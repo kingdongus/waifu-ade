@@ -213,12 +213,15 @@ export function settleTakenOver(terminal: string, expected: string, h = new Herd
     if ((holderRec.worktree ?? holderRec.cwd) !== (rec.worktree ?? rec.cwd))
       throw new Error(`Its conversation is open in ${holder.terminal}, in another folder: hand its work over there by hand.`);
     const warnings: string[] = [];
-    rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
+    // Routines first: a busy lock stops the settle before anything moved, so it can be tried again. Only a routines
+    // file the CLI cannot read is left behind, with a warning: no retry would read it either.
     try {
       retargetRoutines(terminal, expected, holder.terminal, holder.spawn);
     } catch (e) {
+      if (!(e instanceof SyntaxError) && !/^Invalid routine/.test((e as Error).message)) throw e;
       warnings.push(`Her routines stayed on the old session: ${(e as Error).message}`);
     }
+    rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
     editBoard((b) => {
       for (const q of b.quests) {
         const a = attempt(q);

@@ -367,8 +367,6 @@ impl MenuView {
             .iter()
             .filter(|member| !member.terminal.contains('/') && !crate::hub::debug_islands::is_debug(&member.project))
             .map(|member| member.project.clone())
-            // Every imported island, also one whose waifus have all gone.
-            .chain(self.data.settings.biomes.keys().filter(|project| !crate::hub::debug_islands::is_debug(project)).cloned())
             .chain(all.iter().map(|routine| routine.project.clone()))
             .chain(std::iter::once(project_path.clone()))
             .filter(|project| !project.is_empty())
