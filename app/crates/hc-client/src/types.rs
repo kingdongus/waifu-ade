@@ -116,6 +116,8 @@ pub mod label {
     pub const PARENT: &str = "companion.parent";
     /// Non-empty while the companion is locked.
     pub const LOCKED: &str = "companion.locked";
+    /// On a terminal a Rest replaced: `<terminal>:<spawn>` of the session that took over.
+    pub const RESTED: &str = "companion.rested";
 }
 
 impl CompanionLabels {

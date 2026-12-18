@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { restPreview, restCompanion, resumeArgs, freshArgs } from "../src/rest.ts";
+import { restPreview, restCompanion, resumeArgs, freshArgs, settleTakenOver } from "../src/rest.ts";
 import { ensureStateDirs, writeSpawn, updateItems, readItems, recordSession, readSpawn } from "../src/store.ts";
 import { postQuest, takeQuest, attempt, questById, failQuest } from "../src/quest-board.ts";
 import { Herdr } from "../src/herdr.ts";
@@ -46,8 +46,10 @@ function fixture(run: (ctx: any) => void) {
       terminals.t2 = { address: "t2", state: "live", labels: {}, status: { state: "idle" } };
       return { terminal: "t2" };
     },
+    // As hc does: labels merge, and an empty value removes one.
     label: (t: string, l: any) => {
-      terminals[t].labels = l;
+      const merged = { ...terminals[t].labels, ...l };
+      terminals[t].labels = Object.fromEntries(Object.entries(merged).filter(([, v]) => v !== ""));
     },
   } as unknown as Herdr;
   ensureStateDirs();
@@ -149,6 +151,60 @@ test("resume exact conversation, preserve worktree/history, rebind quest and rej
     assert.equal(questById(q.id).state, "active");
   }));
 
+test("a rest after a restart takes its routines, children and posted quests along, and unmarks the old terminal", () =>
+  fixture(({ root, h, terminals, calls }: any) => {
+    terminals.t1.state = "finished"; // stopped_by_restart: nothing to stop
+    terminals.t3 = { address: "t3", state: "live", labels: { "companion.spawn": "kid", "companion.parent": "t1:original" } };
+    writeSpawn({
+      terminal: "t3",
+      spawn: "kid",
+      agent: "claude",
+      character: ROSTER[1].id,
+      cwd: join(root, "worktree"),
+      ts: Date.now(),
+      parent: { terminal: "t1", spawn: "original" },
+    });
+    const routine = (id: string, terminal: string, spawn: string, spawn_new = false) => ({ id, name: id, terminal, spawn, spawn_new });
+    mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
+    const file = join(process.env.WAIFU_HOME!, "routines.json");
+    writeFileSync(
+      file,
+      JSON.stringify({
+        routines: [
+          routine("mine", "t1", "original"),
+          routine("older-self", "t1", "before"),
+          routine("new-each-run", "t1", "original", true),
+        ],
+      }),
+    );
+    const q = postQuest({
+      title: "Posted by her",
+      summary: "s",
+      details: "d",
+      project: root,
+      agent: "claude",
+      author: "companion",
+      effort: 1,
+      impact: 1,
+      parent: { terminal: "t1", spawn: "original" },
+    });
+    const p = restPreview("t1", "original", h);
+    assert.equal(p.ready, true);
+    const r = restCompanion("t1", "original", { agent: "claude", mode: "resume", token: p.token }, h);
+    assert.ok(!calls.some((c: any[]) => c[0] === "stop"));
+    const to = { terminal: r.terminal, spawn: r.spawn };
+    const routines = JSON.parse(readFileSync(file, "utf8")).routines;
+    assert.deepEqual([routines[0].terminal, routines[0].spawn], [to.terminal, to.spawn]);
+    assert.deepEqual([routines[1].terminal, routines[1].spawn], ["t1", "before"], "another session of that terminal stays");
+    assert.deepEqual([routines[2].terminal, routines[2].spawn], ["t1", "original"], "new-waifu routines name no session");
+    assert.deepEqual(readSpawn("t3")!.parent, to);
+    assert.equal(terminals.t3.labels["companion.parent"], `${to.terminal}:${to.spawn}`);
+    assert.deepEqual(questById(q.id).parent, to);
+    assert.equal(terminals.t1.labels["companion.rested"], `${to.terminal}:${to.spawn}`, "the old terminal names who took over");
+    assert.equal(terminals.t1.labels["companion.character"], ROSTER[0].id, "and keeps her labels, so her chats move instead of closing");
+    assert.equal(terminals[r.terminal].labels["companion.character"], ROSTER[0].id);
+  }));
+
 test("busy, changed identity, stale preview and unreviewed switch never stop a companion", () =>
   fixture(({ h, terminals, calls }: any) => {
     const p = restPreview("t1", "original", h);
@@ -221,6 +277,92 @@ test("failed start retains original transcript and files for retry", () =>
     assert.equal(readSpawn("t1")!.spawn, "original");
     assert.equal(readFileSync(join(root, "worktree", "unsaved.txt"), "utf8"), "uncommitted work");
     assert.equal(restPreview("t1", "original", h).ready, true);
+  }));
+
+test("a harness that exits at startup leaves routines and labels on the old session for a retry", () =>
+  fixture(({ h, terminals }: any) => {
+    mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
+    const file = join(process.env.WAIFU_HOME!, "routines.json");
+    writeFileSync(file, JSON.stringify({ routines: [{ id: "mine", terminal: "t1", spawn: "original", spawn_new: false }] }));
+    const p = restPreview("t1", "original", h);
+    h.start = () => {
+      terminals.t2 = { address: "t2", state: "finished", labels: {}, status: null };
+      return { terminal: "t2" };
+    };
+    assert.throws(() => restCompanion("t1", "original", { agent: "claude", mode: "resume", token: p.token }, h), /exited during startup/);
+    assert.equal(JSON.parse(readFileSync(file, "utf8")).routines[0].terminal, "t1");
+    assert.equal(terminals.t1.labels["companion.spawn"], "original");
+    assert.equal(terminals.t1.labels["companion.rested"], undefined);
+  }));
+
+test("a conversation a live waifu already holds is not resumed a second time", () =>
+  fixture(({ root, h, terminals }: any) => {
+    terminals.t1.state = "finished";
+    terminals.t5 = { address: "t5", state: "live", labels: { "companion.spawn": "took-over" } };
+    writeSpawn({
+      terminal: "t5",
+      spawn: "took-over",
+      agent: "claude",
+      character: ROSTER[0].id,
+      cwd: join(root, "worktree"),
+      ts: Date.now(),
+      sessionId: "12345678-abcd-1234-abcd-123456789012",
+    });
+    const p = restPreview("t1", "original", h);
+    assert.equal(p.ready, false);
+    assert.match(p.reason, /already open in t5/);
+    assert.equal(terminals.t1.labels["companion.rested"], undefined, "a preview changes nothing");
+    assert.throws(() => restCompanion("t1", "original", { agent: "claude", mode: "resume", token: p.token }, h), /already open in t5/);
+    // Settling hands what names the old session to the one holding its conversation, and marks it replaced.
+    terminals.t6 = { address: "t6", state: "live", labels: { "companion.spawn": "kid", "companion.parent": "t1:original" } };
+    writeSpawn({
+      terminal: "t6",
+      spawn: "kid",
+      agent: "claude",
+      character: ROSTER[1].id,
+      cwd: root,
+      ts: 1,
+      parent: { terminal: "t1", spawn: "original" },
+    });
+    mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
+    const file = join(process.env.WAIFU_HOME!, "routines.json");
+    writeFileSync(file, JSON.stringify({ routines: [{ id: "mine", terminal: "t1", spawn: "original", spawn_new: false }] }));
+    let q = postQuest({ title: "Hers", summary: "s", details: "d", project: root, agent: "claude", author: "user", effort: 1, impact: 1 });
+    q = takeQuest(q.id, q.revision, { terminal: "t1", spawn: "original", character: ROSTER[0].id, worktree: join(root, "worktree") });
+    writeSpawn({ ...readSpawn("t1")!, parent: { terminal: "t0", spawn: "root" } });
+    const r = settleTakenOver("t1", "original", h);
+    assert.deepEqual(readSpawn("t5")!.parent, { terminal: "t0", spawn: "root" });
+    assert.equal(terminals.t5.labels["companion.parent"], "t0:root");
+    const a = attempt(questById(q.id))!;
+    assert.deepEqual(
+      [a.terminal, a.spawn, a.gatePid, a.pid, a.worktree],
+      ["t5", "took-over", undefined, undefined, join(root, "worktree")],
+    );
+    assert.deepEqual([r.terminal, r.spawn], ["t5", "took-over"]);
+    assert.deepEqual(JSON.parse(readFileSync(file, "utf8")).routines[0].terminal, "t5");
+    assert.deepEqual(readSpawn("t6")!.parent, { terminal: "t5", spawn: "took-over" });
+    assert.equal(terminals.t6.labels["companion.parent"], "t5:took-over");
+    assert.equal(terminals.t1.labels["companion.rested"], "t5:took-over");
+  }));
+
+test("only a stopped session someone else took over can be settled", () =>
+  fixture(({ h, terminals }: any) => {
+    assert.throws(() => settleTakenOver("t1", "original", h), /Only a stopped session/);
+    terminals.t1.state = "finished";
+    assert.throws(() => settleTakenOver("t1", "original", h), /No live waifu holds/);
+    // Held in another folder: its quests belong to this worktree, so nothing moves.
+    terminals.t5 = { address: "t5", state: "live", labels: { "companion.spawn": "elsewhere" } };
+    writeSpawn({
+      terminal: "t5",
+      spawn: "elsewhere",
+      agent: "claude",
+      character: ROSTER[0].id,
+      cwd: "/somewhere/else",
+      ts: 1,
+      sessionId: readSpawn("t1")!.sessionId,
+    });
+    assert.throws(() => settleTakenOver("t1", "original", h), /in another folder/);
+    assert.equal(terminals.t1.labels["companion.rested"], undefined);
   }));
 
 test("resume selectors are exact and repeated rests retain model/config without nested resume", () => {

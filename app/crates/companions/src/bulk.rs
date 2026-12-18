@@ -11,6 +11,12 @@ use gpui::{
 use gpui_component::input::{Input, InputEvent, InputState};
 use serde_json::{Value, json};
 
+/// Why a Rest cannot resume: the waifu never started a conversation of her own.
+pub(crate) const NO_CONVERSATION: &str = "no conversation to resume";
+
+/// Why a Rest refuses: a live waifu already holds the conversation (src/rest.ts `restPreview`).
+pub(crate) const HELD_ELSEWHERE: &str = "is already open in";
+
 /// An action on the picked waifus waiting for the user's yes.
 pub(crate) enum Confirm {
     Dismiss(Vec<Member>),
@@ -45,17 +51,32 @@ impl Main {
         input
     }
 
-    fn picked_name(&self, m: &Member) -> String {
+    pub(crate) fn picked_name(&self, m: &Member) -> String {
         self.roster.characters.get(&m.character).map_or_else(|| m.character.clone(), |c| c.name.clone())
     }
 
-    fn names(&self, members: &[Member]) -> String {
+    pub(crate) fn names(&self, members: &[Member]) -> String {
         let names: Vec<String> = members.iter().map(|m| self.picked_name(m)).collect();
         match names.len() {
             0 => String::new(),
             1..=5 => names.join(", "),
             n => format!("{}, and {} more", names[..4].join(", "), n - 4),
         }
+    }
+
+    /// A stopped session settled with the waifu holding its conversation (`rest settle`): that waifu's own chat
+    /// is the one to use, so the stopped session's chats close, and its Ubermode goes to the holder.
+    pub(crate) fn settled(&mut self, old: &Member, result: &Value, cx: &mut Context<Self>) {
+        self.close_chats_of(&old.terminal);
+        if self.settings.uber.remove(&old.key()) {
+            self.settings.uber.insert(format!(
+                "{}:{}",
+                result["terminal"].as_str().unwrap_or_default(),
+                result["spawn"].as_str().unwrap_or_default()
+            ));
+            self.apply_settings(cx);
+        }
+        cx.notify();
     }
 
     /// The message in the bar's field, to every picked waifu.
@@ -110,8 +131,9 @@ impl Main {
     }
 
     /// Rests the picked waifus one after another, each where it is, its conversation resumed: what the Inn does
-    /// with "Resume". A waifu with no conversation to resume (it needs a written handoff) is said, not rested.
-    fn bulk_rest(&mut self, members: Vec<Member>, window: &mut Window, cx: &mut Context<Self>) {
+    /// with "Resume". A waifu with no conversation to resume (it needs a written handoff) is said, not rested. A
+    /// stopped one whose conversation another waifu already holds is settled with that one (`rest settle`).
+    pub(crate) fn bulk_rest(&mut self, members: Vec<Member>, window: &mut Window, cx: &mut Context<Self>) {
         let (repo, home) = (self.repo.clone(), self.app_home.clone());
         let members: Vec<Member> = members.into_iter().filter(|m| !m.terminal.contains('/')).collect();
         // The picked waifus go at once: nothing else is done to them while they rest, and what is picked
@@ -126,10 +148,17 @@ impl Main {
                     let preview = helpers::run_cli(&repo, &home, "rest", &["preview".into(), m.terminal.clone(), m.spawn.clone()]);
                     let result = preview.and_then(|p| {
                         if p["ready"] != true {
-                            return Err(p["reason"].as_str().unwrap_or("not ready to rest").to_string());
+                            let reason = p["reason"].as_str().unwrap_or("not ready to rest").to_string();
+                            // Taken over already (a live waifu holds the conversation): hand what names this
+                            // session to that one, which is where she now is.
+                            if reason.contains(HELD_ELSEWHERE) {
+                                return helpers::run_cli(&repo, &home, "rest", &["settle".into(), m.terminal.clone(), m.spawn.clone()])
+                                    .map_err(|e| format!("{reason} ({e})"));
+                            }
+                            return Err(reason);
                         }
                         if p["session"].as_str().is_none() {
-                            return Err("no conversation to resume: rest it at the Inn with a handoff".into());
+                            return Err(format!("{NO_CONVERSATION}: rest it at the Inn with a handoff"));
                         }
                         let token = p["token"].as_str().unwrap_or_default().to_string();
                         let args = vec![
@@ -157,11 +186,22 @@ impl Main {
                 let mut rested = 0;
                 for (member, result) in results {
                     match result {
+                        // Settled with the waifu already holding her conversation: that waifu's own chat is the
+                        // one to use, so the stopped session's chats close.
+                        Ok(r) if r["settled"] == true => {
+                            m.settled(&member, &r, cx);
+                            rested += 1;
+                        }
                         Ok(r) => match m.rested(&member, &r, window, cx) {
                             Some(_) => rested += 1,
                             None => failed.push(format!("{}: the rest did not say where it went on", m.picked_name(&member))),
                         },
-                        Err(e) => failed.push(format!("{}: {e}", m.picked_name(&member))),
+                        Err(e) => {
+                            if e.starts_with(NO_CONVERSATION) {
+                                m.stranded_no_conversation.insert(member.key());
+                            }
+                            failed.push(format!("{}: {e}", m.picked_name(&member)))
+                        }
                     }
                 }
                 if rested > 0 {

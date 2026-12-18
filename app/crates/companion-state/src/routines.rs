@@ -226,18 +226,35 @@ pub fn read(home: &Path) -> Result<Vec<Routine>, String> {
     }
 }
 
-pub fn write(home: &Path, routines: &[Routine]) -> Result<(), String> {
+fn write(home: &Path, routines: &[Routine]) -> Result<(), String> {
     std::fs::create_dir_all(home).map_err(|e| e.to_string())?;
     let text = serde_json::to_string_pretty(&File { routines: routines.to_vec() }).map_err(|e| e.to_string())?;
     let tmp = path(home).with_extension("json.tmp");
-    std::fs::write(&tmp, text).and_then(|_| std::fs::rename(&tmp, path(home))).map_err(|e| e.to_string())
+    std::fs::write(&tmp, text).map_err(|error| error.to_string())?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600)).map_err(|error| error.to_string())?;
+    }
+    std::fs::rename(&tmp, path(home)).map_err(|error| error.to_string())
 }
 
 /// Changes the routines in the file: read, changed by `f`, written back.
 pub fn update(home: &Path, f: impl FnOnce(&mut Vec<Routine>)) -> Result<Vec<Routine>, String> {
+    std::fs::create_dir_all(home).map_err(|error| error.to_string())?;
+    let lock_path = home.join("routine-settings.sqlite3");
+    let mut db = rusqlite::Connection::open(&lock_path).map_err(|error| error.to_string())?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(lock_path, std::fs::Permissions::from_mode(0o600)).map_err(|error| error.to_string())?;
+    }
+    db.busy_timeout(std::time::Duration::from_millis(250)).map_err(|error| error.to_string())?;
+    let transaction = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).map_err(|error| error.to_string())?;
     let mut all = read(home)?;
     f(&mut all);
     write(home, &all)?;
+    transaction.commit().map_err(|error| error.to_string())?;
     Ok(all)
 }
 
@@ -259,6 +276,25 @@ mod tests {
     const M: u64 = 60_000;
     /// Monday 1 December 2025, 00:00 UTC.
     const MONDAY: u64 = 1_764_547_200_000;
+
+    #[test]
+    fn app_updates_respect_the_cli_settings_lock_and_preserve_new_routines() {
+        let home = std::env::temp_dir().join(format!("routine-lock-{}", std::process::id()));
+        std::fs::create_dir_all(&home).unwrap();
+        let db = rusqlite::Connection::open(home.join("routine-settings.sqlite3")).unwrap();
+        db.execute_batch("BEGIN IMMEDIATE").unwrap();
+        assert!(update(&home, |_| panic!("must not edit while another writer holds the lock")).is_err());
+        assert!(!path(&home).exists());
+        write(&home, &[routine("09:00", WEEKDAYS)]).unwrap();
+        db.execute_batch("COMMIT").unwrap();
+        update(&home, |all| all.push(Routine { id: "second".into(), ..routine("10:00", WEEKDAYS) })).unwrap();
+        let all = read(&home).unwrap();
+        assert_eq!(all.len(), 2);
+        assert_eq!(all[0].id, "r1");
+        assert_eq!(all[1].id, "second");
+        drop(db);
+        std::fs::remove_dir_all(home).unwrap();
+    }
 
     fn routine(at: &str, days: u8) -> Routine {
         Routine {

@@ -5,7 +5,8 @@ import { waifudexDispatchCLI } from "./waifudex-dispatch.ts";
 import { harnessCatalog } from "./harness-settings.ts";
 import { memoryCLI } from "./memories.ts";
 import { inventoryCLI, type Submitter } from "./key-items.ts";
-import { restPreview, restCompanion } from "./rest.ts";
+import { restPreview, restCompanion, settleTakenOver } from "./rest.ts";
+import { Herdr } from "./herdr.ts";
 import { peerDirectory } from "./peers.ts";
 import { questCLI } from "./quest-runner.ts";
 import { NOTIFY_HELP, dismissNoticeKey, listNotices, notifyFromSession, postNotice, sessionSender, setNoticeState } from "./inbox.ts";
@@ -65,6 +66,7 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
   waifu project-add <terminal> <spawn>  new worktree with a random companion in this project
   waifu add <terminal>             add a random companion to this companion’s worktree
   waifu rest preview|apply <terminal> <spawn>  restart in place with resume or reviewed handoff
+  waifu rest settle <terminal> <spawn>         hand a stopped session taken over elsewhere to its holder
   waifu dismiss <terminal> <spawn>  stop one companion; preserve worktree and archive chat
   waifu release <terminal>         free a character without stopping its agent
   waifu lock|unlock [<terminal> [<spawn>]]  a locked waifu cannot be dismissed or released
@@ -341,11 +343,20 @@ export function main(argv: string[]): number {
       return 0;
     }
     case "rest": {
-      if (pos.length !== 3 || !["preview", "apply"].includes(pos[0]))
+      if (pos.length !== 3 || !["preview", "apply", "settle"].includes(pos[0]))
         throw new Error(
-          "Usage: waifu rest preview|apply <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]",
+          "Usage: waifu rest preview|apply|settle <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]",
         );
-      if (pos[0] === "apply") userOnly("Restarting a waifu (rest apply)");
+      if (pos[0] === "settle") {
+        userOnly("Settling a waifu's stopped session (rest settle)");
+        console.log(JSON.stringify(settleTakenOver(pos[1], pos[2])));
+        return 0;
+      }
+      if (pos[0] === "apply") {
+        userOnly("Restarting a waifu (rest apply)");
+        // Resting a finished session (after a restart) starts a harness and stops none: it waits for room.
+        if (new Herdr().terminal(pos[1]).state === "finished") admitSession();
+      }
       const result =
         pos[0] === "preview"
           ? restPreview(pos[1], pos[2])

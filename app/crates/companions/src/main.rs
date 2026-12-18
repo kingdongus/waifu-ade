@@ -58,6 +58,7 @@ mod routines;
 mod rpg;
 mod selftest;
 mod startup;
+mod stranded;
 mod tab_lineage;
 mod tabs;
 mod telegram;
@@ -331,6 +332,16 @@ pub(crate) struct Main {
     pub(crate) bulk_text: Entity<gpui_component::input::InputState>,
     pub(crate) bulk_confirm: Option<bulk::Confirm>,
     pub(crate) bulk_busy: bool,
+    /// Waifus a restart stopped, offered for resuming (`stranded.rs`).
+    pub(crate) stranded: Vec<Member>,
+    /// The stopped terminals last looked at, so records are read only when they change.
+    pub(crate) stranded_seen: Vec<String>,
+    /// Sessions the user said "Not now" to, until the app quits.
+    pub(crate) stranded_declined: HashSet<String>,
+    /// The offer asks whether to dismiss them instead.
+    pub(crate) stranded_dismissing: bool,
+    /// Sessions a Rest found with no conversation to resume: the offer hands them off at the Inn instead.
+    pub(crate) stranded_no_conversation: HashSet<String>,
     pub(crate) bulk_clear: bool,
     /// The field's members as of this frame (the Hub's), for the panels.
     pub hub_members: Vec<Member>,
@@ -455,6 +466,7 @@ impl Main {
         cx.observe(&core, |this, _, cx| {
             this.farewell_departed(cx);
             this.sync_locks(cx);
+            this.find_stranded(cx);
         })
         .detach();
         // A hidden field still reads the files once a second; when its members change, the tab chips must
@@ -732,6 +744,11 @@ impl Main {
             bulk_text,
             bulk_confirm: None,
             bulk_busy: false,
+            stranded: vec![],
+            stranded_seen: Default::default(),
+            stranded_declined: HashSet::new(),
+            stranded_dismissing: false,
+            stranded_no_conversation: HashSet::new(),
             bulk_clear: false,
             broadcast_everyone: false,
             broadcast_show: false,

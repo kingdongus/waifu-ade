@@ -316,15 +316,10 @@ impl Main {
         member.spawn = result["spawn"].as_str().unwrap_or_default().into();
         member.agent = result["agent"].as_str().unwrap_or_default().into();
         member.state = Some("idle".into());
-        if let Err(error) = companion_state::routines::update(&self.app_home, |routines| {
-            for routine in
-                routines.iter_mut().filter(|routine| !routine.spawn_new && routine.terminal == old.terminal && routine.spawn == old.spawn)
-            {
-                routine.terminal = member.terminal.clone();
-                routine.spawn = member.spawn.clone();
-            }
-        }) {
-            self.sticky_toasts.push(("Routine target could not follow Rest".into(), error));
+        // Routines, children and posted quests were moved to the new session by the Rest itself (src/rest.ts).
+        let warnings = helpers::warnings(result);
+        if !warnings.is_empty() {
+            self.sticky_toasts.push(("Rested, with a warning".into(), warnings));
         }
         if let Some(view) = self.chat(&old.terminal) {
             view.update(cx, |v, cx| v.rebind_terminal(terminal, cx));

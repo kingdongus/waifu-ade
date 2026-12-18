@@ -1,7 +1,7 @@
 /** The inn replaces a harness process, never its worktree. Native conversation IDs are explicit. */
 import { createHash, randomBytes } from "node:crypto";
 import { handoffSnapshot } from "./handoff.ts";
-import { rebindRoutineRuns, holdRoutineRuns } from "./routines.ts";
+import { rebindRoutineRuns, holdRoutineRuns, retargetRoutines } from "./routines.ts";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { adapter } from "./adapters/index.ts";
@@ -10,8 +10,18 @@ import { companionPrompt } from "./instructions.ts";
 import { Herdr } from "./herdr.ts";
 import { LABEL, REPO, paths, stateDir, tapCommand } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
-import { companionStatus, ensureStateDirs, readItems, readSpawn, writeSpawn, writeStatus, updateItems, type SpawnRecord } from "./store.ts";
-import { attempt, editBoard, readBoard, unfinished } from "./quest-board.ts";
+import {
+  companionStatus,
+  ensureStateDirs,
+  listSpawns,
+  readItems,
+  readSpawn,
+  writeSpawn,
+  writeStatus,
+  updateItems,
+  type SpawnRecord,
+} from "./store.ts";
+import { attempt, editBoard, readBoard, unfinished, type SessionRef } from "./quest-board.ts";
 import { claudeChildren, subagentSnapshot, codexSession, type ChildState } from "./subagents.ts";
 
 const validSession = (s: unknown): s is string => typeof s === "string" && /^[a-zA-Z0-9][a-zA-Z0-9_-]{7,159}$/.test(s);
@@ -68,8 +78,10 @@ function source(terminal: string, expected: string, h: Herdr) {
 }
 
 export function restPreview(terminal: string, expected: string, h = new Herdr()) {
-  const { rec, live, ready, status, childWorking } = source(terminal, expected, h);
+  const { rec, live, ready: idle, status, childWorking } = source(terminal, expected, h);
   const session = sessionFor(rec);
+  const holder = heldElsewhere(terminal, session, h);
+  const ready = idle && !holder;
   const project = live.labels[LABEL.project] || rec.cwd;
   const quests = readBoard().quests.filter((q) => unfinished(q) && attempt(q)?.terminal === terminal && attempt(q)?.spawn === expected);
   const { brief, fingerprint } = handoffSnapshot(rec, project, quests);
@@ -87,11 +99,13 @@ export function restPreview(terminal: string, expected: string, h = new Herdr())
     ready,
     reason: ready
       ? ""
-      : childWorking
-        ? "A subagent is still working. Let it finish before resting."
-        : status === "blocked"
-          ? "Answer the pending question or interrupt the companion before resting."
-          : "Let the current turn finish, or interrupt it from chat before resting.",
+      : holder
+        ? `This conversation is already open in ${holder.terminal}: that session took over from this one.`
+        : childWorking
+          ? "A subagent is still working. Let it finish before resting."
+          : status === "blocked"
+            ? "Answer the pending question or interrupt the companion before resting."
+            : "Let the current turn finish, or interrupt it from chat before resting.",
     brief,
     token,
     quests: quests.length,
@@ -126,14 +140,43 @@ export function freshArgs(extra: string[], agent = "codex"): string[] {
   return out;
 }
 
-export function restCompanion(
-  terminal: string,
-  expected: string,
-  request: { agent: string; mode: string; token: string; brief?: string },
-  h = new Herdr(),
-) {
+/** A live waifu other than `terminal` already holding conversation `session`: resuming it again would run two harnesses on it. */
+function heldElsewhere(terminal: string, session: string | undefined, h: Herdr): SessionRef | undefined {
+  if (!session) return undefined;
+  for (const other of listSpawns()) {
+    if (other.terminal === terminal || other.sessionId !== session) continue;
+    try {
+      const t = h.terminal(other.terminal);
+      if (t.state === "live" && t.labels[LABEL.spawn] === other.spawn) return { terminal: other.terminal, spawn: other.spawn };
+    } catch {}
+  }
+  return undefined;
+}
+
+/** The waifus `from` spawned, and the quests it posted, name `to` as their parent from now on. */
+export function relinkChildren(from: SessionRef, to: SessionRef, h: Herdr): void {
+  const same = (p?: SessionRef) => p?.terminal === from.terminal && p.spawn === from.spawn;
+  for (const child of listSpawns()) {
+    if (!same(child.parent) || (child.terminal === to.terminal && child.spawn === to.spawn)) continue;
+    writeSpawn({ ...child, parent: to });
+    try {
+      const live = h.terminal(child.terminal);
+      if (live.labels[LABEL.spawn] === child.spawn) h.label(child.terminal, { [LABEL.parent]: `${to.terminal}:${to.spawn}` });
+    } catch {}
+  }
+  editBoard((b) => {
+    for (const q of b.quests)
+      if (same(q.parent)) {
+        q.parent = to;
+        q.revision++;
+      }
+  });
+}
+
+/** Taken while a session is rested or settled: one change at a time. The caller removes it. */
+function restLock(spawn: string): string {
   ensureStateDirs();
-  const lock = join(stateDir(), "spawns", `rest-${expected}.lock`);
+  const lock = join(stateDir(), "spawns", `rest-${spawn}.lock`);
   // A process dying during rest must not strand the action indefinitely.
   if (existsSync(lock) && Date.now() - statSync(lock).mtimeMs > 180000) rmSync(lock, { recursive: true, force: true });
   try {
@@ -141,6 +184,83 @@ export function restCompanion(
   } catch {
     throw new Error("This companion is already resting.");
   }
+  return lock;
+}
+
+/**
+ * A stopped session whose conversation a live waifu already holds was taken over without a Rest (by hand, or by
+ * a Rest of an older build): settle it as a Rest would have. What names it moves to the holder (schedules and
+ * active runs, quests it was doing, the waifus it spawned, the quests it posted) and its terminal is marked as
+ * replaced, so a restart offer never lists it again. Returns the holder, as `rest apply` returns the replacement.
+ */
+export function settleTakenOver(terminal: string, expected: string, h = new Herdr()) {
+  if (terminal.includes("/")) throw new Error("Rest is available for local companions.");
+  const locks = [restLock(expected)];
+  try {
+    const live = h.terminal(terminal),
+      rec = readSpawn(terminal);
+    if (!rec || rec.spawn !== expected || live.labels[LABEL.spawn] !== expected)
+      throw new Error("This companion changed. Reopen Rest at the inn.");
+    if (live.state !== "finished") throw new Error("Only a stopped session can be settled.");
+    const holder = heldElsewhere(terminal, sessionFor(rec), h);
+    // The app dismisses a stopped session only on this answer (`stranded_dismiss`), so its words stay as they are.
+    if (!holder) throw new Error("No live waifu holds this conversation.");
+    // The holder is not rested or settled meanwhile, and is still the one holding it once locked.
+    locks.push(restLock(holder.spawn));
+    const still = heldElsewhere(terminal, sessionFor(rec), h);
+    if (still?.terminal !== holder.terminal || still.spawn !== holder.spawn) throw new Error("The conversation moved. Try again.");
+    const holderRec = readSpawn(holder.terminal)!;
+    if ((holderRec.worktree ?? holderRec.cwd) !== (rec.worktree ?? rec.cwd))
+      throw new Error(`Its conversation is open in ${holder.terminal}, in another folder: hand its work over there by hand.`);
+    rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
+    retargetRoutines(terminal, expected, holder.terminal, holder.spawn);
+    editBoard((b) => {
+      for (const q of b.quests) {
+        const a = attempt(q);
+        if (unfinished(q) && a?.terminal === terminal && a.spawn === expected) {
+          // As a Rest hands an attempt over: the old session's supervisor and gate are gone.
+          a.terminal = holder.terminal;
+          a.spawn = holder.spawn;
+          delete a.restUntil;
+          delete a.gatePid;
+          delete a.pid;
+          a.ready = true;
+          a.claimed = true;
+          q.agent = holderRec.agent;
+          q.revision++;
+          q.updated = Date.now();
+        }
+      }
+    });
+    relinkChildren({ terminal, spawn: expected }, holder, h);
+    // She keeps her own place in the family: whoever spawned the stopped session is the holder's parent too.
+    const fresh = readSpawn(holder.terminal);
+    const own = rec.parent?.terminal === holder.terminal && rec.parent.spawn === holder.spawn;
+    if (rec.parent && !own && fresh?.spawn === holder.spawn && !fresh.parent) {
+      writeSpawn({ ...fresh, parent: rec.parent });
+      h.label(holder.terminal, { [LABEL.parent]: `${rec.parent.terminal}:${rec.parent.spawn}` });
+    }
+    h.label(terminal, { [LABEL.rested]: `${holder.terminal}:${holder.spawn}` });
+    return {
+      terminal: holder.terminal,
+      spawn: holder.spawn,
+      agent: holderRec.agent,
+      character: holderRec.character,
+      settled: true,
+      warnings: [] as string[],
+    };
+  } finally {
+    for (const lock of locks) rmSync(lock, { recursive: true, force: true });
+  }
+}
+
+export function restCompanion(
+  terminal: string,
+  expected: string,
+  request: { agent: string; mode: string; token: string; brief?: string },
+  h = new Herdr(),
+) {
+  const lock = restLock(expected);
   let replacement: string | undefined,
     stopped = false,
     marked = false;
@@ -239,6 +359,25 @@ export function restCompanion(
     writeFileSync(readyFile, "ready", { mode: 0o600 }); // No model work before identity, history and quests are rebound.
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
     if (h.terminal(replacement).state === "finished") throw new Error("The harness exited during startup. Check its terminal output.");
+    // Started: what names the old session moves with it (schedules, children, quests it posted). A failed
+    // start above leaves them on the old session, which a retry rests again.
+    try {
+      retargetRoutines(terminal, expected, replacement, nextSpawn);
+    } catch (e) {
+      warnings.push(`Routines still name the old session: ${(e as Error).message}`);
+    }
+    try {
+      relinkChildren({ terminal, spawn: expected }, { terminal: replacement, spawn: nextSpawn }, h);
+    } catch (e) {
+      warnings.push(`Waifus it spawned still name the old session: ${(e as Error).message}`);
+    }
+    // The old terminal says who took over, so it is never offered for resuming after a restart. It keeps
+    // her other labels: the app moves her open chats to the new session instead of saying goodbye.
+    try {
+      h.label(terminal, { [LABEL.rested]: `${replacement}:${nextSpawn}` });
+    } catch (e) {
+      warnings.push(`The old terminal could not be marked as replaced: ${(e as Error).message}`);
+    }
     return {
       terminal: replacement,
       spawn: nextSpawn,

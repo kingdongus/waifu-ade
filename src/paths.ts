@@ -17,6 +17,8 @@ export const LABEL = {
   parent: "companion.parent",
   /** Non-empty while the companion is locked: nothing dismisses it until it is unlocked (`setLocked`). */
   locked: "companion.locked",
+  /** On a terminal a Rest replaced: `<terminal>:<spawn>` of the session that took over. */
+  rested: "companion.rested",
 } as const;
 
 export function home(): string {

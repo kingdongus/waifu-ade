@@ -1070,6 +1070,10 @@ CASES["character-select-search"] = dict(count=3,harness_catalog=True,seconds=7,a
 
 CASES["roster-toggle"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","r o s t e r","--click-later","330,266"],saved_settings={"disabled_characters":["amor"]})
 CASES["roster-settings"] = dict(count=3,args=["--panel","settings","--click-at","350,140","--press-later","r o s t e r"],menu_expect='query="roster"')
+# Waifus a restart stopped are offered for resuming; nothing restarts until the user says so.
+CASES["stranded-offer"] = dict(count=2, stranded=2, seconds=5)
+CASES["stranded-dismiss-ask"] = dict(count=2, stranded=2, seconds=5, args=["--steps", "3.1 click stranded-dismiss"])
+CASES["stranded-dismiss-locked"] = dict(count=2, stranded=2, stranded_locked=True, seconds=5, args=["--steps", "3.1 click stranded-dismiss"])
 CASES["plain-terminal"] = dict(count=0,plain_terminal=True,seconds=6,args=["--click-at","98,20","--press-later","p w d enter"])
 
 def terminal(i, idle=False, same_project=False, characters=None, project_count=3):
@@ -1081,6 +1085,17 @@ def terminal(i, idle=False, same_project=False, characters=None, project_count=3
             "labels": {"companion.character": character, "companion.spawn": "hearth-smoke",
                        "companion.agent": "codex", "companion.project": project,
                        "companion.worktree": project}}
+
+
+def stranded(i, spec=None):
+    """A waifu the Mac's restart stopped, still labelled as her, with her spawn record (written in run_case).
+    With `stranded_locked=True` the first one is locked."""
+    t = terminal(100 + i, idle=True)
+    t.update(address=f"tS{i}", state="finished", reason="stopped_by_restart", status=None)
+    t["labels"].update({"companion.character": ["amor", "boggi", "mina"][i % 3], "companion.spawn": f"stranded-{i}"})
+    if i == 0 and spec and spec.get("stranded_locked"):
+        t["labels"]["companion.locked"] = "1"
+    return t
 
 
 def lineage(t, i, spec):
@@ -1148,7 +1163,8 @@ def serve(listener, spec, errors):
                             time.sleep(spec["snapshot_delay"])
                         frame(0, {"jsonrpc": "2.0", "id": msg["id"], "result": {
                             "seq": seq, "channel": 1,
-                            "terminals": [lineage(terminal(i, spec.get("idle", False), spec.get("same_project",False), spec.get("characters"), spec.get("project_count",3)), i, spec) for i in range(spec["count"])]}})
+                            "terminals": [lineage(terminal(i, spec.get("idle", False), spec.get("same_project",False), spec.get("characters"), spec.get("project_count",3)), i, spec) for i in range(spec["count"])]
+                                         + [stranded(i, spec) for i in range(spec.get("stranded", 0))]}})
                         subscribed = time.monotonic()
                     elif spec.get("inventory_broadcast") and msg["method"] == "terminal.send":
                         params = msg["params"]
@@ -1276,6 +1292,13 @@ def run(name, spec, output, binary=None):
             if spec.get("paste_save_error"):
                 (home / "attachments").write_text("not a directory")
         (root / "state").mkdir()
+        if spec.get("stranded"):
+            (root / "state" / "spawns").mkdir()
+            for i in range(spec["stranded"]):
+                t = stranded(i)
+                (root / "state" / "spawns" / f"{t['address']}.json").write_text(json.dumps(dict(
+                    terminal=t["address"], character=t["labels"]["companion.character"], agent="codex",
+                    spawn=t["labels"]["companion.spawn"], cwd=t["cwd"], ts=1)))
         if spec.get("fake_add"):
             # `companion-add`: says which terminal the new waifu has (the fake core shows her a little later).
             helper = home / "helpers/companion-add"

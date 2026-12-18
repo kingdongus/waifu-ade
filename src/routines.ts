@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
 import { waifuHome, LABEL, REPO, stateDir } from "./paths.ts";
@@ -84,6 +84,43 @@ export function rebindRoutineRuns(terminal: string, spawn: string, replacement: 
       put(db, run);
     }
     db.exec("COMMIT");
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Existing-waifu schedules follow a Rest to the replacement session, whoever rests it (the Inn, the Hub's
+ * picked waifus, the CLI, resuming after a restart). Written under the lock the app takes for routines.
+ * Returns how many schedules moved.
+ */
+export function retargetRoutines(terminal: string, spawn: string, replacement: string, nextSpawn: string): number {
+  const file = join(waifuHome(), "routines.json");
+  if (!existsSync(file)) return 0;
+  const lock = join(waifuHome(), "routine-settings.sqlite3");
+  const db = new DatabaseSync(lock);
+  try {
+    chmodSync(lock, 0o600);
+    db.exec("PRAGMA busy_timeout=5000; BEGIN IMMEDIATE");
+    try {
+      const settings = JSON.parse(readFileSync(file, "utf8"));
+      let moved = 0;
+      for (const r of settings.routines ?? []) {
+        if (r.spawn_new || r.terminal !== terminal || r.spawn !== spawn) continue;
+        r.terminal = replacement;
+        r.spawn = nextSpawn;
+        moved++;
+      }
+      if (moved) {
+        writeFileSync(`${file}.tmp`, JSON.stringify(settings, null, 2), { mode: 0o600 });
+        renameSync(`${file}.tmp`, file);
+      }
+      db.exec("COMMIT");
+      return moved;
+    } catch (e) {
+      db.exec("ROLLBACK");
+      throw e;
+    }
   } finally {
     db.close();
   }

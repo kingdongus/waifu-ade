@@ -603,7 +603,7 @@ impl Main {
         cx.notify();
     }
 
-    fn close_chats_of(&mut self, terminal: &str) {
+    pub(crate) fn close_chats_of(&mut self, terminal: &str) {
         self.wins.retain(|w| !matches!(&w.content, Content::Chat { member, .. } if member.terminal == terminal));
         while let Some(i) = self.tab_of(terminal) {
             if self.remove_tab(i).is_none() {
