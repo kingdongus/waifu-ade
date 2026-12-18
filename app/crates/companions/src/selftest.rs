@@ -623,9 +623,15 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                             typed = true;
                             if let Some(text) = &a.type_text {
                                 chat.update(cx, |v, cx| v.set_draft_for_test(text, window, cx));
-                                if a.send {
-                                    chat.update(cx, |v, cx| v.send_for_test(window, cx));
+                            }
+                            if let Some(path) = &a.paste_file {
+                                match std::fs::read_to_string(path) {
+                                    Ok(text) => chat.update(cx, |chat, cx| chat.paste_for_test(&text, window, cx)),
+                                    Err(error) => panic!("Could not read paste fixture: {error}"),
                                 }
+                            }
+                            if a.send && (a.type_text.is_some() || a.paste_file.is_some()) {
+                                chat.update(cx, |v, cx| v.send_for_test(window, cx));
                             }
                         }
                         if !opened && a.open_terminal && elapsed > 1.5 {

@@ -12,6 +12,7 @@ pub(crate) struct Args {
     pub(crate) terminal: Option<String>,
     pub(crate) selftest: bool,
     pub(crate) type_text: Option<String>,
+    pub(crate) paste_file: Option<String>,
     pub(crate) send: bool,
     pub(crate) answer: Option<String>,
     pub(crate) shot: Option<String>,
@@ -233,6 +234,7 @@ pub(crate) fn args() -> Args {
                 })
             }
             "--type" => a.type_text = it.next(),
+            "--paste-file" => a.paste_file = it.next(),
             "--send" => a.send = true,
             "--answer" => a.answer = it.next(),
             "--open-terminal" => a.open_terminal = true,

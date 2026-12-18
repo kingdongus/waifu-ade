@@ -18,6 +18,7 @@ pub mod metaprogression;
 pub mod notification_log;
 pub mod observe;
 pub mod packs;
+pub mod pasted_text;
 pub mod reviews;
 pub mod routines;
 pub mod seen;

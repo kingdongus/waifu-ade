@@ -517,6 +517,17 @@ CASES["combat-choreography-recoil"] = dict(CASES["enemy-roster-desert"], seconds
 CASES["combat-choreography-absorb"] = dict(CASES["enemy-v2-landmark-dreamscape"], seconds=16, record_world=True, counter="block")
 CASES["combat-choreography-crowded"] = dict(CASES["combat-worm-crowded"], seconds=16)
 CASES["chat-overhaul-wide"] = dict(count=1, chat_history=6, args=["--terminal","tH0","--tab","chat","--window","960x900"])
+CASES["chat-paste-large"] = dict(count=1, idle=True, expected=0, paste_text="Pasted row 🦍\r\n"*100000, paste_file=True,
+    args=["--terminal","tH0","--tab","chat","--window","960x900","--type","Please review:"],
+    stdout_expect=['draft="Read pasted text (100000 lines)'])
+CASES["chat-paste-send"] = dict(CASES["chat-paste-large"], accept_send=True, paste_send=True,
+    args=CASES["chat-paste-large"]["args"]+["--send"], stdout_expect=['state: draft=""'])
+CASES["chat-paste-queued"] = dict(CASES["chat-paste-large"], idle=False, expected=1, paste_queue=True,
+    args=CASES["chat-paste-large"]["args"]+["--send"], stdout_expect=['queued=1'])
+CASES["chat-paste-small"] = dict(count=1, idle=True, expected=0, paste_text=" short snippet", paste_file=False,
+    args=["--terminal","tH0","--tab","chat","--type","Review"], saved_chat_draft=" short snippetReview")
+CASES["chat-paste-save-error"] = dict(CASES["chat-paste-large"], paste_file=False, paste_save_error=True,
+    stdout_expect=['Could not save pasted text:', 'draft="Please review:"'], saved_chat_draft="Please review:")
 CASES["chat-file-drop"] = dict(count=1, args=["--terminal","tH0","--type","Review","--steps",f"3.2 drop 460,370 {REPO}/README.md|{REPO}/app/assets/portraits/mina/idle.png|{REPO}/AGENTS.md"], stdout_expect=[f'draft="Review\\n{REPO}/README.md\\n[Image #1]\\n{REPO}/AGENTS.md"'])
 CASES["chat-overhaul-narrow"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","460x900"])
 CASES["chat-overhaul-minimum"] = dict(CASES["chat-overhaul-wide"],args=["--terminal","tH0","--tab","chat","--window","320x800"])
@@ -1156,7 +1167,7 @@ def serve(listener, spec, errors):
                         shell = dict(address="tShell",cwd=str(expected),created_ms=42,state="live",cols=80,rows=24,labels={})
                         frame(0,{"jsonrpc":"2.0","id":msg["id"],"result":shell})
                     elif spec.get("accept_send") and msg["method"] == "terminal.send":
-                        if "expected_sends" in spec:
+                        if "expected_sends" in spec or "paste_text" in spec:
                             spec.setdefault("sent_texts", []).append(msg["params"]["text"])
                         # The prompt is taken and nothing answers: the chat waits for a reply.
                         frame(0,{"jsonrpc":"2.0","id":msg["id"],"result":{}})
@@ -1258,6 +1269,12 @@ def run(name, spec, output, binary=None):
         root = Path(temporary)
         home = root / "home"
         home.mkdir()
+        if "paste_text" in spec:
+            paste = root / "paste.txt"
+            paste.write_bytes(spec["paste_text"].encode())
+            spec = dict(spec, args=spec.get("args", [])+["--paste-file", str(paste)])
+            if spec.get("paste_save_error"):
+                (home / "attachments").write_text("not a directory")
         (root / "state").mkdir()
         if spec.get("fake_add"):
             # `companion-add`: says which terminal the new waifu has (the fake core shows her a little later).
@@ -2072,6 +2089,26 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             if spec.get("chat_copy"):
                 assert "copied:" in result.stdout, (name, "visible text selection no longer copies", result.stdout)
                 assert "history-selection-complete=true" in result.stdout, (name, "copy lost unmounted history", result.stdout)
+        if "paste_text" in spec:
+            files = list((home / "attachments/companion").glob("paste-*.txt"))
+            assert len(files) == int(spec["paste_file"]), (name, files)
+            if files:
+                attachment = files[0]
+                assert attachment.read_bytes() == spec["paste_text"].encode(), (name, "pasted content changed")
+                assert attachment.stat().st_mode & 0o777 == 0o600, (name, "paste is not private")
+                import sqlite3
+                with sqlite3.connect(home / "chat-pins.sqlite3") as connection:
+                    saved = [json.loads(row[0]) for row in connection.execute("SELECT payload FROM drafts")]
+                if spec.get("paste_send"):
+                    texts = spec.get("sent_texts", [])
+                    assert len(texts) == 1, (name, texts)
+                elif spec.get("paste_queue"):
+                    texts = [entry["text"] for draft in saved for entry in draft["queue"]]
+                    assert len(texts) == 1 and not spec.get("sent_texts"), (name, texts)
+                else:
+                    texts = [draft["draft"] for draft in saved]
+                assert any(str(attachment) in text and "Please review:" in text for text in texts), (name, texts)
+                assert all(len(text) < 500 and "Pasted row" not in text for text in texts), (name, "paste was sent inline")
         if "saved_chat_draft" in spec:
             import sqlite3
             with sqlite3.connect(home / "chat-pins.sqlite3") as db:

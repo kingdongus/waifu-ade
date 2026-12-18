@@ -8,6 +8,7 @@ import { recordEpisode } from "./store.ts";
 import { spawnSync } from "node:child_process";
 import { claudeVitals, usageOf } from "./vitals.ts";
 import { appendFileSync, readFileSync } from "node:fs";
+import { isatty } from "node:tty";
 import { adapter } from "./adapters/index.ts";
 import type { TapResult } from "./adapters/types.ts";
 import { blocksToParts, plainText } from "./normalize.ts";
@@ -51,7 +52,7 @@ export function parseTapArgs(argv: string[]): TapArgs {
 }
 
 function readStdin(): string {
-  if (process.stdin.isTTY) return "";
+  if (isatty(0)) return "";
   try {
     return readFileSync(0, "utf8");
   } catch {

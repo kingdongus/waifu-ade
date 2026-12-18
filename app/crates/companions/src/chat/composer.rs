@@ -813,11 +813,36 @@ impl ChatView {
     }
 
     pub(super) fn on_paste(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.paste_image(window, cx) {
-            cx.propagate(); // plain text: the field pastes it
-            return;
+        if self.paste_image(window, cx) {
+            cx.notify();
+        } else if !cx.read_from_clipboard().and_then(|item| item.text()).is_some_and(|text| self.paste_text(&text, window, cx)) {
+            cx.propagate();
+        }
+    }
+
+    pub(super) fn paste_text(&mut self, pasted: &str, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if !text::paste_as_file(pasted) || self.terminal.contains('/') {
+            return false;
+        }
+        match companion_state::pasted_text::save(&companion_state::waifu_home(), &uuid_v4(), pasted) {
+            Ok(path) => {
+                let reference = text::paste_reference(&path.to_string_lossy(), pasted);
+                self.input.update(cx, |input, cx| {
+                    let value = input.value().to_string();
+                    let range = input.selected_range();
+                    let lead = if range.start > 0 && !value[..range.start].ends_with('\n') { "\n" } else { "" };
+                    let tail = if value[range.end..].starts_with('\n') { "" } else { "\n" };
+                    input.replace(format!("{lead}{reference}{tail}"), window, cx);
+                });
+                self.error = None;
+                self.flush_draft(cx);
+            }
+            Err(error) => {
+                self.error = Some(format!("Could not save pasted text: {error}. Your clipboard and draft are unchanged."));
+            }
         }
         cx.notify();
+        true
     }
 
     /// What waits to be sent, above the field: each message on a line with a way to take it back.

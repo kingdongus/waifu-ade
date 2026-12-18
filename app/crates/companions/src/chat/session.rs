@@ -55,6 +55,12 @@ impl ChatView {
         self.set_draft(text, window, cx);
     }
 
+    pub fn paste_for_test(&mut self, text: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.paste_text(text, window, cx) {
+            self.input.update(cx, |input, cx| input.replace(text, window, cx));
+        }
+    }
+
     /// Puts the keyboard focus in the message field, as a click there would (the field's handle is the one
     /// its "Input" key context hangs on; `focus` is not tracked by any element).
     pub fn focus_input(&mut self, window: &mut Window, cx: &mut Context<Self>) {

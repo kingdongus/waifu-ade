@@ -1,5 +1,6 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,6 +12,25 @@ beforeEach(() => {
   process.env.COMPANION_STATE_DIR = mkdtempSync(join(tmpdir(), "companion-backend-bugs-"));
 });
 const ctx = { terminal: "t7", character: "vera", agent: "claude", spawn: "new", now: 1 };
+
+test("the prompt hook reads a large pasted message completely from its stdin pipe", () => {
+  const prompt = "Pasted results:\n" + "row 1234567890\n".repeat(100_000);
+  const result = spawnSync(
+    process.execPath,
+    [join(import.meta.dirname, "../src/cli.ts"), "tap", "claude", "prompt", "--character", ctx.character, "--spawn", ctx.spawn],
+    {
+      input: JSON.stringify({ prompt, prompt_id: "large-paste" }),
+      encoding: "utf8",
+      timeout: 10_000,
+      env: { ...process.env, WAIFU_HOME: join(process.env.COMPANION_STATE_DIR!, "home"), HC_TERMINAL_ID: ctx.terminal },
+    },
+  );
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(readItems(ctx.terminal).length, 1);
+  assert.equal(readItems(ctx.terminal)[0].text, prompt);
+  assert.equal(readStatus(ctx.terminal)?.status, "working");
+});
 
 test("Stop preserves a missed final message after commentary and transfers activity to its late flush", () => {
   applyTap({ you: { id: "prompt", text: "Fix it" } }, ctx);

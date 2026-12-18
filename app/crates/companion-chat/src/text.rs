@@ -114,6 +114,14 @@ pub fn relay_message(text: &str) -> Relay {
 
 pub const IMAGE_NOTE: &str = "Attached images — open these files to inspect their visual contents:";
 
+pub fn paste_as_file(text: &str) -> bool {
+    text.chars().take(8001).count() > 8000 || text.lines().take(101).count() > 100
+}
+
+pub fn paste_reference(path: &str, text: &str) -> String {
+    format!("Read pasted text ({} lines) from this file:\n{path}", text.lines().count())
+}
+
 /// How many images one message may carry. `src/rich.ts` reads sent messages back with the same number.
 pub const MAX_IMAGES: usize = 12;
 /// A sent message shows its images in rows of this many, each row `IMAGE_ROW_H` tall.
@@ -232,6 +240,20 @@ pub fn display_item(mut it: Item) -> Item {
     it.parts = vec![Part::Say { s: split.text.clone() }];
     it.text = split.text;
     it
+}
+
+#[cfg(test)]
+mod paste_tests {
+    #[test]
+    fn large_pastes_use_files_without_penalizing_multibyte_text() {
+        assert!(!super::paste_as_file("Short message\nwith two lines."));
+        assert!(!super::paste_as_file(&"🦍".repeat(8000)));
+        assert!(super::paste_as_file(&"🦍".repeat(8001)));
+        assert!(!super::paste_as_file(&"line\r\n".repeat(100)));
+        assert!(super::paste_as_file(&"line\r\n".repeat(101)));
+        let reference = super::paste_reference("/tmp/a folder/paste.txt", &"line\n".repeat(101));
+        assert_eq!(reference, "Read pasted text (101 lines) from this file:\n/tmp/a folder/paste.txt");
+    }
 }
 
 #[cfg(test)]
