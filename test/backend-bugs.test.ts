@@ -35,6 +35,14 @@ test("a failed turn keeps the harness's reason with the status, and the next pro
     kind: "unknown",
     text: "529",
   });
+  // A long text is cut between characters, never inside one: the app's JSON reader refuses half an emoji.
+  const long = claude.tap({
+    event: "failure",
+    stdin: JSON.stringify({ last_assistant_message: "a".repeat(999) + "🦍🦍" }),
+    terminal: "t",
+    args: [],
+  });
+  assert.equal(long.failure?.text, "a".repeat(999) + "🦍");
   applyTap({ status: "working" }, ctx);
   assert.equal(readStatus(ctx.terminal)?.failure, undefined);
 });

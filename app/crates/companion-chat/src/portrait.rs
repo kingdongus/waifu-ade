@@ -188,8 +188,9 @@ pub fn reply_indicator(waiting: &mut Option<Waiting>, i: ReplyInputs, new_reply_
         let quiet = i.last_ms.is_some_and(|t| i.now_ms.saturating_sub(t) >= STILL_WORKING_MS);
         return (i.alive && i.status == Some("working") && quiet).then(|| Indicator::busy(i.turn_ms));
     }
-    // A failed turn left the newest prompt unanswered: why stays said, also in a chat opened after it.
-    let unanswered_failure = i.status == Some("error") && i.alive;
+    // A failed turn the harness explained left the newest prompt unanswered: why stays said, also in a chat
+    // opened after it. A bare error word, without the harness's report, says nothing about this prompt.
+    let unanswered_failure = i.status == Some("error") && i.alive && i.failure.is_some();
     if waiting.is_none() && !matches!(i.status, Some("working" | "blocked")) && !unanswered_failure {
         return None;
     }
@@ -375,6 +376,8 @@ mod tests {
         // Also in a chat opened after the failure, with nothing sent from it.
         let reopened = reply_indicator(&mut None, ReplyInputs { failure: Some(&limit), ..i }, |_| false).unwrap();
         assert_eq!(reopened.text, row.text);
+        // A bare error word, with no report from the harness, says nothing about an older prompt.
+        assert_eq!(reply_indicator(&mut None, ReplyInputs { failure: None, ..i }, |_| false), None);
         assert_eq!((row.state, &*row.text), (Face::Error, "Usage limit reached: You've hit your Fable limit · resets 4am (Europe/Berlin)"));
         // Without words, the kind alone; without a report, the old line; an unknown kind keeps its words.
         let bare = Failure { kind: "server_error".into(), text: " \n ".into() };

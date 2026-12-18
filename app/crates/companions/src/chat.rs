@@ -854,6 +854,10 @@ impl ChatView {
         for p in &self.pending {
             needed.extend(p.text.chars());
         }
+        // The failure row carries the harness's own words, in any script.
+        if let Some(ind) = indicator {
+            needed.extend(ind.text.chars());
+        }
         let small = size;
         // Your bubbles are drawn in the UI font at the small size, not the companion's box font: they are
         // measured in it too (scaling the box font's widths wrapped their lines too late for some fonts).

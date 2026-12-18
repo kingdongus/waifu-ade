@@ -376,9 +376,10 @@ export const claude: Adapter = {
         end: {},
         failure: {
           kind: typeof input.error === "string" ? input.error : "unknown",
-          text: String(said ?? "")
-            .trim()
-            .slice(0, 1000),
+          // By characters: half an emoji would make the status file unreadable to the app.
+          text: Array.from(String(said ?? "").trim())
+            .slice(0, 1000)
+            .join(""),
         },
       };
     }
