@@ -386,7 +386,7 @@ test("only a stopped session someone else took over can be settled", () =>
     mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
     writeFileSync(join(process.env.WAIFU_HOME!, "routines.json"), JSON.stringify({ routines: [{ id: "broken" }] }));
     const r = settleTakenOver("t1", "original", h);
-    assert.match(r.warnings.join(), /routines stayed on the old session/);
+    assert.match(r.warnings.join(), /routines still name the stopped session/);
     assert.equal(terminals.t1.labels["companion.rested"], "t5:elsewhere");
   }));
 

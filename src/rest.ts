@@ -213,14 +213,16 @@ export function settleTakenOver(terminal: string, expected: string, h = new Herd
     if ((holderRec.worktree ?? holderRec.cwd) !== (rec.worktree ?? rec.cwd))
       throw new Error(`Its conversation is open in ${holder.terminal}, in another folder: hand its work over there by hand.`);
     const warnings: string[] = [];
-    // Every move below is a no-op when repeated, and she is marked only at the end: a settle stopped by a busy lock
-    // leaves her on the restart offer, and resuming her again finishes it. A routines file no retry can read is left
-    // behind with a warning instead, so it cannot hold her there.
+    // Every move below is a no-op when repeated, and she is marked only at the end: a settle stopped by any error
+    // (a busy lock, a full disk) leaves her on the restart offer, and resuming her again finishes it. Only a routines
+    // file that fails to parse or validate, which no retry gets past, is left behind, so it cannot hold her there.
     try {
       retargetRoutines(terminal, expected, holder.terminal, holder.spawn);
     } catch (e) {
-      if (/database is locked|SQLITE_BUSY/i.test(String((e as Error).message))) throw e;
-      warnings.push(`Her routines stayed on the old session: ${(e as Error).message}`);
+      if (!(e instanceof SyntaxError) && !/^Invalid routine/.test((e as Error).message)) throw e;
+      warnings.push(
+        `Her routines still name the stopped session (${(e as Error).message}). Repair routines.json, then point them at ${holder.terminal} with Edit in Routines.`,
+      );
     }
     rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
     editBoard((b) => {
