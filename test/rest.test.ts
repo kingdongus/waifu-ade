@@ -380,6 +380,14 @@ test("only a stopped session someone else took over can be settled", () =>
     });
     assert.throws(() => settleTakenOver("t1", "original", h), /in another folder/);
     assert.equal(terminals.t1.labels["companion.rested"], undefined);
+    // Held in her folder, with a routines file the CLI cannot read: the rest still moves, and says so.
+    const own = readSpawn("t1")!;
+    writeSpawn({ ...readSpawn("t5")!, cwd: own.cwd, worktree: own.worktree });
+    mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
+    writeFileSync(join(process.env.WAIFU_HOME!, "routines.json"), JSON.stringify({ routines: [{ id: "broken" }] }));
+    const r = settleTakenOver("t1", "original", h);
+    assert.match(r.warnings.join(), /routines stayed on the old session/);
+    assert.equal(terminals.t1.labels["companion.rested"], "t5:elsewhere");
   }));
 
 test("resume selectors are exact and repeated rests retain model/config without nested resume", () => {

@@ -67,6 +67,10 @@ impl Main {
     /// A stopped session settled with the waifu holding its conversation (`rest settle`): that waifu's own chat
     /// is the one to use, so the stopped session's chats close, and its Ubermode goes to the holder.
     pub(crate) fn settled(&mut self, old: &Member, result: &Value, cx: &mut Context<Self>) {
+        let warnings = helpers::warnings(result);
+        if !warnings.is_empty() {
+            self.sticky_toasts.push(("Settled, with a warning".into(), warnings));
+        }
         self.close_chats_of(&old.terminal);
         if self.settings.uber.remove(&old.key()) {
             self.settings.uber.insert(format!(

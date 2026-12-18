@@ -212,8 +212,13 @@ export function settleTakenOver(terminal: string, expected: string, h = new Herd
     const holderRec = readSpawn(holder.terminal)!;
     if ((holderRec.worktree ?? holderRec.cwd) !== (rec.worktree ?? rec.cwd))
       throw new Error(`Its conversation is open in ${holder.terminal}, in another folder: hand its work over there by hand.`);
+    const warnings: string[] = [];
     rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
-    retargetRoutines(terminal, expected, holder.terminal, holder.spawn);
+    try {
+      retargetRoutines(terminal, expected, holder.terminal, holder.spawn);
+    } catch (e) {
+      warnings.push(`Her routines stayed on the old session: ${(e as Error).message}`);
+    }
     editBoard((b) => {
       for (const q of b.quests) {
         const a = attempt(q);
@@ -247,7 +252,7 @@ export function settleTakenOver(terminal: string, expected: string, h = new Herd
       agent: holderRec.agent,
       character: holderRec.character,
       settled: true,
-      warnings: [] as string[],
+      warnings,
     };
   } finally {
     for (const lock of locks) rmSync(lock, { recursive: true, force: true });
