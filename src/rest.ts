@@ -213,15 +213,16 @@ export function settleTakenOver(terminal: string, expected: string, h = new Herd
     if ((holderRec.worktree ?? holderRec.cwd) !== (rec.worktree ?? rec.cwd))
       throw new Error(`Its conversation is open in ${holder.terminal}, in another folder: hand its work over there by hand.`);
     const warnings: string[] = [];
-    // Each move below is a no-op when repeated, so a settle that leaves routines behind is simply run again.
-    rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
-    let routinesMoved = true;
+    // Every move below is a no-op when repeated, and she is marked only at the end: a settle stopped by a busy lock
+    // leaves her on the restart offer, and resuming her again finishes it. A routines file no retry can read is left
+    // behind with a warning instead, so it cannot hold her there.
     try {
       retargetRoutines(terminal, expected, holder.terminal, holder.spawn);
     } catch (e) {
-      routinesMoved = false;
-      warnings.push(`Her routines stayed on the old session (${(e as Error).message}): resume her again to move them.`);
+      if (/database is locked|SQLITE_BUSY/i.test(String((e as Error).message))) throw e;
+      warnings.push(`Her routines stayed on the old session: ${(e as Error).message}`);
     }
+    rebindRoutineRuns(terminal, expected, holder.terminal, holder.spawn);
     editBoard((b) => {
       for (const q of b.quests) {
         const a = attempt(q);
@@ -248,8 +249,7 @@ export function settleTakenOver(terminal: string, expected: string, h = new Herd
       writeSpawn({ ...fresh, parent: rec.parent });
       h.label(holder.terminal, { [LABEL.parent]: `${rec.parent.terminal}:${rec.parent.spawn}` });
     }
-    // Unmarked, she stays on the restart offer until her routines have moved too.
-    if (routinesMoved) h.label(terminal, { [LABEL.rested]: `${holder.terminal}:${holder.spawn}` });
+    h.label(terminal, { [LABEL.rested]: `${holder.terminal}:${holder.spawn}` });
     return {
       terminal: holder.terminal,
       spawn: holder.spawn,
