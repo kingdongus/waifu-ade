@@ -35,6 +35,11 @@ you do not trust.
   that way.
 - **Quests.** A waifu can post a quest, and that waifu or another can accept it. Quests
   organise work between waifus; no approval step sits between posting and accepting.
+- **Routines.** A waifu can create an enabled schedule through `waifu routine create`, including
+  schedules that launch a fresh waifu each run. Its instructions require a user request, but
+  there is no separate approval gate in the CLI. Review, pause or delete schedules in Routines.
+  Creation does not grant integrations or answer harness permission prompts; scheduled work
+  retains the target harness's permissions. Direct run launching remains user/app-only.
 - **Who is asking.** The CLI tells a waifu from you by `HC_TERMINAL_ID`, the variable
   herdr-core sets in the waifu's terminal, and the lock is a label on that terminal. An agent that
   unsets the variable or rewrites the label gets past those checks: they stop mistakes,

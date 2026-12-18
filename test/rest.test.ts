@@ -12,6 +12,23 @@ import { postQuest, takeQuest, attempt, questById, failQuest } from "../src/ques
 import { Herdr } from "../src/herdr.ts";
 import { ROSTER } from "../src/roster/characters.ts";
 
+/** A routine as the app saves it, so the CLI's validation of routines.json accepts it. */
+const savedRoutine = (id: string, terminal: string, spawn: string, spawn_new = false) => ({
+  id,
+  name: id,
+  text: "Do it",
+  project: "/p",
+  character: "",
+  at: "09:00",
+  cron: "",
+  days: 31,
+  enabled: true,
+  created: 1,
+  terminal,
+  spawn,
+  spawn_new,
+});
+
 function fixture(run: (ctx: any) => void) {
   const root = mkdtempSync(join(tmpdir(), "waifu-rest-")),
     env = { ...process.env };
@@ -164,7 +181,7 @@ test("a rest after a restart takes its routines, children and posted quests alon
       ts: Date.now(),
       parent: { terminal: "t1", spawn: "original" },
     });
-    const routine = (id: string, terminal: string, spawn: string, spawn_new = false) => ({ id, name: id, terminal, spawn, spawn_new });
+    const routine = (id: string, terminal: string, spawn: string, spawn_new = false) => savedRoutine(id, terminal, spawn, spawn_new);
     mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
     const file = join(process.env.WAIFU_HOME!, "routines.json");
     writeFileSync(
@@ -283,7 +300,7 @@ test("a harness that exits at startup leaves routines and labels on the old sess
   fixture(({ h, terminals }: any) => {
     mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
     const file = join(process.env.WAIFU_HOME!, "routines.json");
-    writeFileSync(file, JSON.stringify({ routines: [{ id: "mine", terminal: "t1", spawn: "original", spawn_new: false }] }));
+    writeFileSync(file, JSON.stringify({ routines: [savedRoutine("mine", "t1", "original")] }));
     const p = restPreview("t1", "original", h);
     h.start = () => {
       terminals.t2 = { address: "t2", state: "finished", labels: {}, status: null };
@@ -326,7 +343,7 @@ test("a conversation a live waifu already holds is not resumed a second time", (
     });
     mkdirSync(process.env.WAIFU_HOME!, { recursive: true });
     const file = join(process.env.WAIFU_HOME!, "routines.json");
-    writeFileSync(file, JSON.stringify({ routines: [{ id: "mine", terminal: "t1", spawn: "original", spawn_new: false }] }));
+    writeFileSync(file, JSON.stringify({ routines: [savedRoutine("mine", "t1", "original")] }));
     let q = postQuest({ title: "Hers", summary: "s", details: "d", project: root, agent: "claude", author: "user", effort: 1, impact: 1 });
     q = takeQuest(q.id, q.revision, { terminal: "t1", spawn: "original", character: ROSTER[0].id, worktree: join(root, "worktree") });
     writeSpawn({ ...readSpawn("t1")!, parent: { terminal: "t0", spawn: "root" } });

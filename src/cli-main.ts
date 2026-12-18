@@ -85,7 +85,7 @@ const HELP = `waifu — the command line of Waifu ADE: start, list and stop the 
   waifu run -- <command...>        run a heavy command (type-check, tests, build) once the memory and processor allocations have room for it
   waifu allocation [--json]        the memory and processor allocations, what is in use, and the commands running or waiting
   waifu clearings [project] [--json] the project's waifu worktrees: pull request, CI, and which may be cleaned up
-  waifu routine help               scheduled runs: list, history, get, start, complete and fail
+  waifu routine help               create routines; list schedules, history and report outcomes
   waifu install                    write the helpers the app calls and link waifu into ~/.local/bin
   waifu uninstall                  remove the link (state is kept)
   waifu doctor                     check the setup

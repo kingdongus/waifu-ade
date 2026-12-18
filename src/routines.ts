@@ -6,6 +6,7 @@ import { waifuHome, LABEL, REPO, stateDir } from "./paths.ts";
 import { Herdr } from "./herdr.ts";
 import { spawn as spawnCompanion } from "./commands.ts";
 import { readSpawn } from "./store.ts";
+import { createRoutine, readRoutines } from "./routine-config.ts";
 
 export interface RoutineRun {
   id: string;
@@ -103,9 +104,9 @@ export function retargetRoutines(terminal: string, spawn: string, replacement: s
     chmodSync(lock, 0o600);
     db.exec("PRAGMA busy_timeout=5000; BEGIN IMMEDIATE");
     try {
-      const settings = JSON.parse(readFileSync(file, "utf8"));
+      const settings = readRoutines();
       let moved = 0;
-      for (const r of settings.routines ?? []) {
+      for (const r of settings.routines) {
         if (r.spawn_new || r.terminal !== terminal || r.spawn !== spawn) continue;
         r.terminal = replacement;
         r.spawn = nextSpawn;
@@ -296,13 +297,26 @@ export function routineCLI(args: string[]): unknown {
   if (!action || action === "help")
     return {
       usage:
-        "waifu routine list | history [ROUTINE] [--before TIMESTAMP] | get RUN | start RUN | complete RUN --note-file FILE | fail RUN --note-file FILE",
-      note: "History is durable, newest first (100 rows). Use --before with the oldest scheduled timestamp for older runs. Only the assigned session can report an outcome. Schedules are edited by the user in the app.",
+        "waifu routine create JSON | create --file FILE | list | history [ROUTINE] [--before TIMESTAMP] | get RUN | start RUN | complete RUN --note-file FILE | fail RUN --note-file FILE",
+      create: {
+        example: {
+          name: "Check Slack",
+          text: "Check the Slack channels requested by the user using your available Slack integration; summarize new actionable messages. If access is unavailable, report failure; do not claim to have checked.",
+          cron: "*/15 * * * *",
+          target: "self",
+          key: "slack-check",
+        },
+        fields:
+          "Required: name, text, and either cron or at (HH:MM). Optional days: [Mon,Tue,Wed,Thu,Fri] (default weekdays; only with at). target: self (default), exact local terminal ID, or new. For new, project defaults to the caller's project; character is an ID/alias or random. Optional key makes retries idempotent within the project; changed input with the same key is rejected.",
+      },
+      note: "Create only when the user requests recurring work. Check list first to avoid duplicates. Creation schedules work, not an immediate launch. ADE must remain open. Schedules use the Mac's local timezone. Slack or other integrations must already be available to the target harness; creation does not grant access. History is durable, newest first (100 rows); use --before for older runs. Only the assigned session can report an outcome. Edit, pause, or remove schedules in the app.",
     };
-  if (action === "list") {
-    const file = join(waifuHome(), "routines.json");
-    return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { routines: [] };
+  if (action === "create") {
+    const raw = id === "--file" && options.length === 1 ? readFileSync(options[0], "utf8") : options.length === 0 ? id : undefined;
+    if (!raw) throw Error("Use waifu routine create JSON or waifu routine create --file FILE.");
+    return createRoutine(JSON.parse(raw));
   }
+  if (action === "list") return readRoutines();
   if (action === "reconcile") return { changed: reconcileRoutines() };
   if (action === "history") {
     const index = args.indexOf("--before");

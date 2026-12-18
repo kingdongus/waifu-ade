@@ -581,7 +581,13 @@ CASES["routine-panel"] = dict(count=1, seconds=5, routines=[dict(name="CI on mai
     dict(name="Standup notes", text="Write what you did yesterday", **{"in": 600})], args=["--panel","routines"], window="panel:routines")
 # Opened from its place on the bottom bar, after the Dispatch Hall.
 CASES["routine-toolbar"] = dict(CASES["routine-panel"], args=["--steps","3.0 click toolbar-7"])
-CASES["routine-new-cron"] = dict(CASES["routine-panel"], args=["--panel","routines","--window","1500x1000","--steps","3.0 click routine-mode-true; 3.5 click routine-schedule; 3.8 press cmd-a; 4.0 press * / 1 5 space 9 - 1 7 space * space * space m o n - f r i"], seconds=6)
+CASES["routine-new-cron"] = dict(CASES["routine-panel"], args=["--panel","routines","--window","1500x1000","--steps","3.0 click routine-mode-true; 3.2 click routine-cron-true; 3.5 click routine-schedule; 3.8 press cmd-a; 4.0 press * / 1 5 space 9 - 1 7 space * space * space m o n - f r i"], seconds=6)
+CASES["routine-project-picker"] = dict(CASES["routine-panel"], args=["--panel","routines","--window","1500x1000","--steps","3.0 click routine-mode-true; 3.5 click routine-project"], seconds=5)
+CASES["routine-character-picker"] = dict(CASES["routine-panel"], args=["--panel","routines","--window","1500x1000","--steps","3.0 click routine-mode-true; 3.5 click routine-character"], seconds=5)
+CASES["routine-simple-schedule"] = dict(CASES["routine-panel"], args=["--panel","routines","--window","1500x1000","--steps","3.0 click routine-cron-true; 3.5 click routine-cron-false; 4.0 click routine-hour"], seconds=6)
+_routine_form_steps = "2.5 click routine-mode-true; 2.8 click routine-project; 3.1 press down enter; 3.4 click routine-character; 3.7 press m i n a; 4.0 press down enter; 4.3 click routine-name; 4.6 press T e s t; 4.9 click routine-text; 5.2 press H e l l o; 5.5 click routine-hour; 5.8 press 1 4; 6.1 press down enter; 6.4 click routine-minute; 6.7 press 3 0; 7.0 press down enter"
+CASES["routine-save-simple"] = dict(count=1, seconds=10, args=["--panel","routines","--window","1500x1000","--steps",_routine_form_steps + "; 7.3 click routine-cron-true; 7.6 click routine-cron-false; 8.0 click routine-save"], window="panel:routines", routine_form_expect=dict(name="Test", text="Hello", character="mina", project="/hearth-smoke/project-0", spawn_new=True, at="14:30", days=31, cron=""))
+CASES["routine-save-cron"] = dict(CASES["routine-save-simple"], args=["--panel","routines","--window","1500x1000","--steps",_routine_form_steps + "; 7.3 click routine-cron-true; 7.6 click routine-schedule; 7.9 press cmd-a; 8.2 press @ h o u r l y; 8.6 click routine-save"], seconds=11, routine_form_expect=dict(name="Test", text="Hello", character="mina", project="/hearth-smoke/project-0", spawn_new=True, at="14:30", days=31, cron="@hourly"))
 CASES["routine-history"] = dict(CASES["routine-runs"], args=["--panel","routines","--window","1500x1000","--steps","14.0 click routine-history-0"], window="panel:routines", seconds=17)
 CASES["chat-queue-restored"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=5, saved_queue=["Saved before the app quit"], expected_sends=["Saved before the app quit"], window="windows=[]")
 CASES["chat-queue-send-now"] = dict(CASES["chat-queue"], seconds=7, args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 5.2 click queue-send-0"], stdout_expect=["queued=0"])
@@ -1100,6 +1106,10 @@ def stranded(i, spec=None):
 
 def lineage(t, i, spec):
     """With `children=N`, the N terminals after tH0 were spawned by it. With `locked=True`, tH0 is locked."""
+    if spec.get("routine_form_project"):
+        t["cwd"] = spec["routine_form_project"]
+        t["labels"]["companion.project"] = spec["routine_form_project"]
+        t["labels"]["companion.worktree"] = spec["routine_form_project"]
     if 0 < i <= spec.get("children", 0):
         t["labels"]["companion.parent"] = "tH0:hearth-smoke"
     if i == 0 and spec.get("locked"):
@@ -1291,6 +1301,10 @@ def run(name, spec, output, binary=None):
             spec = dict(spec, args=spec.get("args", [])+["--paste-file", str(paste)])
             if spec.get("paste_save_error"):
                 (home / "attachments").write_text("not a directory")
+        if spec.get("routine_form_expect"):
+            project = root / "project-0"
+            project.mkdir()
+            spec = dict(spec, routine_form_project=str(project))
         (root / "state").mkdir()
         if spec.get("stranded"):
             (root / "state" / "spawns").mkdir()
@@ -2161,6 +2175,13 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
             # Motes painted: all but those just starting or ending their climb.
             painted = int(re.search(r"sky_swirl=(\d+)", result.stdout)[1]); low, high = spec["swirl"]
             assert low <= painted <= high, (name, painted)
+        if spec.get("routine_form_expect"):
+            saved_routines = json.loads((home / "routines.json").read_text())["routines"]
+            assert len(saved_routines) == 1, (name, saved_routines)
+            for field, expected_value in spec["routine_form_expect"].items():
+                if field == "project":
+                    expected_value = spec["routine_form_project"]
+                assert saved_routines[0][field] == expected_value, (name, field, saved_routines[0])
         if "expected_sends" in spec:
             if spec.get("routine_history_expect"):
                 import sqlite3

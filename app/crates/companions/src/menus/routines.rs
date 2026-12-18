@@ -19,11 +19,14 @@ fn now_ms() -> u64 {
 pub(super) struct Form {
     name: Entity<InputState>,
     text: Entity<TextareaState>,
-    at: Entity<InputState>,
+    cron: Entity<InputState>,
+    use_cron: bool,
+    hour: String,
+    minute: String,
     pub who: Option<(String, String, String, String)>,
     spawn_new: bool,
-    project_path: Entity<InputState>,
-    character: Entity<InputState>,
+    project_path: String,
+    character: String,
     history: Option<String>,
     pub days: u8,
     pub editing: Option<Routine>,
@@ -32,6 +35,44 @@ pub(super) struct Form {
 }
 
 impl MenuView {
+    fn routine_selector(
+        &mut self,
+        key: &'static str,
+        items: Vec<(String, String)>,
+        selected: String,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let signature = format!("{items:?}:{selected}");
+        if self.selectors.get(key).is_none_or(|(sig, _)| *sig != signature) {
+            let index = items.iter().position(|(id, _)| *id == selected).map(IndexPath::new);
+            let choices = items.into_iter().map(|(id, title)| Choice { id, title }).collect::<Vec<_>>();
+            let state = cx.new(|cx| SelectState::new(SearchableVec::new(choices), index, window, cx).searchable(true));
+            cx.subscribe(&state, move |view: &mut MenuView, _, event: &SelectEvent<SearchableVec<Choice>>, cx| {
+                if let SelectEvent::Confirm(Some(value)) = event
+                    && let Some(form) = view.routine_form.as_mut()
+                {
+                    match key {
+                        "routine-project" => form.project_path = value.clone(),
+                        "routine-character" => form.character = value.clone(),
+                        "routine-hour" => form.hour = value.clone(),
+                        "routine-minute" => form.minute = value.clone(),
+                        _ => return,
+                    }
+                    cx.notify();
+                }
+            })
+            .detach();
+            self.selectors.insert(key.into(), (signature, state));
+        }
+        div()
+            .relative()
+            .flex_1()
+            .min_w_0()
+            .children(crate::probe::mark(key))
+            .child(Select::new(&self.selectors[key].1).placeholder("Choose project").accessibility_label(key).w_full())
+    }
+
     /// The waifus a routine can be for: the local ones on the field, once each by character and project.
     fn routine_waifus(&self) -> Vec<(String, String, String, String)> {
         let mut all: Vec<(String, String, String, String)> = self
@@ -50,14 +91,17 @@ impl MenuView {
         if let Some(f) = self.routine_form.as_mut() {
             f.name.update(cx, |s, cx| s.set_value("", window, cx));
             f.text.update(cx, |s, cx| s.set_value("", window, cx));
-            f.at.update(cx, |s, cx| s.set_value("09:00", window, cx));
+            f.cron.update(cx, |s, cx| s.set_value("0 9 * * MON-FRI", window, cx));
+            f.use_cron = false;
+            f.hour = "09".into();
+            f.minute = "00".into();
             f.editing = None;
             f.error = None;
             f.days = WEEKDAYS;
             f.spawn_new = false;
             f.who = None;
-            f.project_path.update(cx, |state, cx| state.set_value("", window, cx));
-            f.character.update(cx, |state, cx| state.set_value("", window, cx));
+            f.project_path.clear();
+            f.character.clear();
         }
     }
 
@@ -79,11 +123,14 @@ impl MenuView {
                 text: cx.new(|cx| {
                     TextareaState::new(window, cx).auto_grow(2, 8).placeholder("Check CI on main and tell me what is red, and why.")
                 }),
-                at: cx.new(|cx| InputState::new(window, cx).placeholder("09:00").default_value("09:00")),
+                cron: cx.new(|cx| InputState::new(window, cx).placeholder("*/15 9-17 * * MON-FRI").default_value("0 9 * * MON-FRI")),
+                use_cron: false,
+                hour: "09".into(),
+                minute: "00".into(),
                 who: None,
                 spawn_new: false,
-                project_path: cx.new(|cx| InputState::new(window, cx).placeholder("Absolute project folder")),
-                character: cx.new(|cx| InputState::new(window, cx).placeholder("Character ID · blank for random")),
+                project_path: String::new(),
+                character: String::new(),
                 history: None,
                 days: WEEKDAYS,
                 editing: None,
@@ -164,14 +211,22 @@ impl MenuView {
                                     if let Some(f) = v.routine_form.as_mut() {
                                         f.name.update(cx, |s, cx| s.set_value(edit.name.clone(), window, cx));
                                         f.text.update(cx, |s, cx| s.set_value(edit.text.clone(), window, cx));
-                                        f.at.update(cx, |s, cx| {
-                                            s.set_value(if edit.cron.is_empty() { edit.at.clone() } else { edit.cron.clone() }, window, cx)
+                                        f.use_cron = !edit.cron.is_empty();
+                                        f.cron.update(cx, |s, cx| {
+                                            s.set_value(
+                                                if edit.cron.is_empty() { "0 9 * * MON-FRI".into() } else { edit.cron.clone() },
+                                                window,
+                                                cx,
+                                            )
                                         });
+                                        let minutes = routines::minute_of_day(&edit.at).unwrap_or(540);
+                                        f.hour = format!("{:02}", minutes / 60);
+                                        f.minute = format!("{:02}", minutes % 60);
                                         f.who =
                                             Some((edit.character.clone(), edit.project.clone(), edit.terminal.clone(), edit.spawn.clone()));
                                         f.spawn_new = edit.spawn_new;
-                                        f.project_path.update(cx, |state, cx| state.set_value(edit.project.clone(), window, cx));
-                                        f.character.update(cx, |state, cx| state.set_value(edit.character.clone(), window, cx));
+                                        f.project_path = edit.project.clone();
+                                        f.character = edit.character.clone();
                                         f.days = edit.days;
                                         f.editing = Some(edit.clone());
                                         f.error = None;
@@ -297,12 +352,51 @@ impl MenuView {
         }
         let editing = form.editing.clone();
         let days = form.days;
-        let (name, text, at) = (form.name.clone(), form.text.clone(), form.at.clone());
+        let (name, text, cron) = (form.name.clone(), form.text.clone(), form.cron.clone());
+        let use_cron = form.use_cron;
+        let hour = form.hour.clone();
+        let minute = form.minute.clone();
         let select = form.select.as_ref().map(|(_, s)| s.clone());
         let error = form.error.clone();
         let spawn_new = form.spawn_new;
         let project_path = form.project_path.clone();
         let character = form.character.clone();
+        let mut projects: Vec<String> = self
+            .data
+            .members
+            .iter()
+            .filter(|member| !member.terminal.contains('/') && !crate::hub::debug_islands::is_debug(&member.project))
+            .map(|member| member.project.clone())
+            .chain(all.iter().map(|routine| routine.project.clone()))
+            .chain(std::iter::once(project_path.clone()))
+            .filter(|project| !project.is_empty())
+            .collect();
+        projects.sort();
+        projects.dedup();
+        let project_choices =
+            projects.into_iter().map(|project| (project.clone(), format!("{} · {project}", basename(&project)))).collect();
+        let mut characters: Vec<_> = self.roster.characters.iter().map(|(id, character)| (id.clone(), character.name.clone())).collect();
+        characters.sort_by(|left, right| left.1.cmp(&right.1).then(left.0.cmp(&right.0)));
+        characters.insert(0, (String::new(), "Random waifu".into()));
+        if !character.is_empty() && !self.roster.characters.contains_key(&character) {
+            characters.push((character.clone(), format!("Unavailable waifu · {character}")));
+        }
+        let project_selector = self.routine_selector("routine-project", project_choices, project_path, window, cx);
+        let character_selector = self.routine_selector("routine-character", characters, character, window, cx);
+        let hours = (0..24)
+            .map(|hour| {
+                let value = format!("{hour:02}");
+                (value.clone(), value)
+            })
+            .collect();
+        let minutes = (0..60)
+            .map(|minute| {
+                let value = format!("{minute:02}");
+                (value.clone(), value)
+            })
+            .collect();
+        let hour_selector = self.routine_selector("routine-hour", hours, hour, window, cx);
+        let minute_selector = self.routine_selector("routine-minute", minutes, minute, window, cx);
         let mut day_row = div().flex().gap(px(crate::tokens::space::XS));
         for (d, label) in DAY_NAMES.iter().enumerate() {
             let on = days & (1 << d) != 0;
@@ -323,24 +417,58 @@ impl MenuView {
                 Some(r) => format!("Change {}", r.name),
                 None => "New routine".into(),
             }))
-            .child(div().flex().gap(px(crate::tokens::space::S)).children([(false, "Existing waifu"), (true, "New waifu each run")].into_iter().map(|(mode, label)| {
-                crate::panels::button(format!("routine-mode-{mode}"), format!("{} {label}", if spawn_new == mode { "●" } else { "○" }))
-                    .children(crate::probe::mark(&format!("routine-mode-{mode}")))
-                    .on_click(cx.listener(move |view, _, _, cx| { if let Some(form) = view.routine_form.as_mut() { form.spawn_new = mode; } cx.notify(); }))
-            })))
-            .when(spawn_new, |card| card.child(div().flex().gap(px(8.)).child(Input::new(&project_path)).child(Input::new(&character))))
+            .child(div().flex().gap(px(crate::tokens::space::S)).children(
+                [(false, "Existing waifu"), (true, "New waifu each run")].into_iter().map(|(mode, label)| {
+                    crate::panels::button(format!("routine-mode-{mode}"), format!("{} {label}", if spawn_new == mode { "●" } else { "○" }))
+                        .children(crate::probe::mark(&format!("routine-mode-{mode}")))
+                        .on_click(cx.listener(move |view, _, _, cx| {
+                            if let Some(form) = view.routine_form.as_mut() {
+                                form.spawn_new = mode;
+                            }
+                            cx.notify();
+                        }))
+                }),
+            ))
+            .when(spawn_new, |card| {
+                card.child(self.label("Project · choose an imported island    /    Waifu · choose a character or random"))
+                    .child(div().flex().gap(px(8.)).child(project_selector).child(character_selector))
+            })
             .child(
                 div()
                     .flex()
                     .gap(px(crate::tokens::space::S))
                     .child(div().w(px(220.)).flex_none().relative().children(crate::probe::mark("routine-name")).child(Input::new(&name)))
-                    .child(div().w(px(220.)).flex_none().relative().children(crate::probe::mark("routine-schedule")).child(Input::new(&at)))
-                    .when(!spawn_new, |row| row.child(div().flex_1().min_w_0().relative().children(crate::probe::mark("routine-who")).children(select.map(|s| {
-                        Select::new(&s).placeholder(if names.is_empty() { "No waifu on the field" } else { "For which waifu" }).w_full()
-                    })))),
+                    .when(!spawn_new, |row| {
+                        row.child(div().flex_1().min_w_0().relative().children(crate::probe::mark("routine-who")).children(select.map(
+                            |s| {
+                                Select::new(&s)
+                                    .placeholder(if names.is_empty() { "No waifu on the field" } else { "For which waifu" })
+                                    .w_full()
+                            },
+                        )))
+                    }),
             )
-            .child(self.label("Schedule: HH:MM with weekdays below, or minute hour day month weekday (e.g. */15 9-17 * * MON-FRI). Cron ignores the weekday buttons. Local time; supports lists, ranges, steps and @daily/@weekly/@monthly/@yearly/@hourly."))
-            .child(day_row)
+            .child(div().flex().gap(px(8.)).children([(false, "Simple"), (true, "Cron")].into_iter().map(|(mode, label)| {
+                crate::panels::button(format!("routine-cron-{mode}"), format!("{} {label}", if use_cron == mode { "●" } else { "○" }))
+                    .children(crate::probe::mark(&format!("routine-cron-{mode}")))
+                    .on_click(cx.listener(move |view, _, _, cx| {
+                        if let Some(form) = view.routine_form.as_mut() {
+                            form.use_cron = mode;
+                        }
+                        cx.notify();
+                    }))
+            })))
+            .when(use_cron, |card| {
+                card.child(self.label("Cron · minute hour day-of-month month weekday · local time"))
+                    .child(div().relative().children(crate::probe::mark("routine-schedule")).child(Input::new(&cron)))
+                    .child(self.label("Example: */15 9-17 * * MON-FRI · lists, ranges, steps and @hourly/@daily/@weekly/@monthly/@yearly"))
+            })
+            .when(!use_cron, |card| {
+                card.child(self.label("Time · hour / minute (24-hour clock, local time)"))
+                    .child(div().flex().w(px(240.)).gap(px(8.)).child(hour_selector).child(minute_selector))
+                    .child(self.label("Run on"))
+                    .child(day_row)
+            })
             .child(div().id("routine-text").relative().children(crate::probe::mark("routine-text")).child(Textarea::new(&text)))
             .children(error.map(|e| div().text_color(color("gold")).child(format!("⚑ {e}"))));
         let mut buttons = div().flex().gap(px(crate::tokens::space::S)).child(
@@ -351,15 +479,21 @@ impl MenuView {
                     let now = now_ms();
                     let (mut character, mut project, mut terminal, mut spawn) = f.who.clone().unwrap_or_default();
                     if f.spawn_new {
-                        project = f.project_path.read(cx).value().trim().to_string();
-                        character = f.character.read(cx).value().trim().to_string();
+                        project = f.project_path.clone();
+                        character = f.character.clone();
                         terminal.clear();
                         spawn.clear();
                     }
-                    let schedule = f.at.read(cx).value().trim().to_string();
+                    let at = format!("{}:{}", f.hour, f.minute);
+                    if f.use_cron && f.cron.read(cx).value().trim().is_empty() {
+                        if let Some(form) = v.routine_form.as_mut() {
+                            form.error = Some("Enter a cron expression, or choose Simple scheduling.".into());
+                        }
+                        return cx.notify();
+                    }
                     if f.spawn_new && !character.is_empty() && !v.roster.characters.contains_key(&character) {
                         if let Some(form) = v.routine_form.as_mut() {
-                            form.error = Some("Unknown character ID. Choose one from the Waifudex, or leave it blank for random.".into());
+                            form.error = Some("Choose an available waifu or Random waifu.".into());
                         }
                         return cx.notify();
                     }
@@ -369,7 +503,7 @@ impl MenuView {
                         .as_ref()
                         .and_then(|e| routines::read(&companion_state::waifu_home()).ok()?.into_iter().find(|r| r.id == e.id));
                     let mut routine = Routine {
-                        cron: if schedule.contains(':') { String::new() } else { schedule.clone() },
+                        cron: if f.use_cron { f.cron.read(cx).value().trim().to_string() } else { String::new() },
                         spawn_new: f.spawn_new,
                         terminal,
                         spawn,
@@ -378,7 +512,7 @@ impl MenuView {
                         character,
                         project,
                         text: f.text.read(cx).value().trim_end().to_string(),
-                        at: if schedule.contains(':') { schedule } else { "09:00".into() },
+                        at,
                         days: f.days,
                         enabled: was.as_ref().is_none_or(|r| r.enabled),
                         // A new routine, a new time, new days or another waifu start from now: a run it would have
