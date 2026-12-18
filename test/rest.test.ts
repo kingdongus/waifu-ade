@@ -387,6 +387,11 @@ test("only a stopped session someone else took over can be settled", () =>
     writeFileSync(join(process.env.WAIFU_HOME!, "routines.json"), JSON.stringify({ routines: [{ id: "broken" }] }));
     const r = settleTakenOver("t1", "original", h);
     assert.match(r.warnings.join(), /routines stayed on the old session/);
+    assert.equal(terminals.t1.labels["companion.rested"], undefined);
+    // Once the file reads again, settling again finishes the job.
+    writeFileSync(join(process.env.WAIFU_HOME!, "routines.json"), JSON.stringify({ routines: [savedRoutine("mine", "t1", "original")] }));
+    assert.deepEqual(settleTakenOver("t1", "original", h).warnings, []);
+    assert.equal(JSON.parse(readFileSync(join(process.env.WAIFU_HOME!, "routines.json"), "utf8")).routines[0].terminal, "t5");
     assert.equal(terminals.t1.labels["companion.rested"], "t5:elsewhere");
   }));
 
