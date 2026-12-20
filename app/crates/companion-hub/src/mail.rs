@@ -169,6 +169,9 @@ pub fn advance(state: &mut MailState, anchor: &dyn Fn(&Party) -> Option<Anchor>,
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Letter {
+    /// Facing of the courier, derived from the live destination for drawing only.
+    #[serde(skip)]
+    pub left: bool,
     pub id: String,
     pub x: f64,
     pub y: f64,
@@ -233,6 +236,7 @@ pub fn frame(state: &MailState, anchor: &dyn Fn(&Party) -> Option<Anchor>, now: 
             let end = if p < 0.5 { &from } else { &to };
             Letter {
                 id: f.event.id.clone(),
+                left: false,
                 x: end.x,
                 y: end.y,
                 p,
@@ -244,6 +248,7 @@ pub fn frame(state: &MailState, anchor: &dyn Fn(&Party) -> Option<Anchor>, now: 
         } else {
             Letter {
                 id: f.event.id.clone(),
+                left: to.x < f.from.x,
                 x: f.from.x + (to.x - f.from.x) * t,
                 y: f.from.y + (to.y - f.from.y) * t - 4.0 * f.arc * t * (1.0 - t),
                 p,
@@ -305,6 +310,8 @@ mod tests {
         let to_a = mid.letters.iter().find(|l| l.id.ends_with("a:s")).unwrap();
         assert!(to_a.x > 100.0 && to_a.x < 200.0, "{to_a:?}");
         assert_eq!(mid.letters.len(), 2);
+        assert!(!to_a.left);
+        assert!(mid.letters.iter().any(|l| l.id.ends_with("b:s") && l.left));
         // A second broadcast to the same receiver is its own letter, and a crowd keeps to the queue's size.
         broadcast(&mut state, "2", vec![party("a")], 1001.0);
         assert_ne!(state.pending[0].id, state.active[0].event.id);

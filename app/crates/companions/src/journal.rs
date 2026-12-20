@@ -66,6 +66,16 @@ pub struct JournalView {
 }
 impl gpui::EventEmitter<JournalEvent> for JournalView {}
 
+fn status_icon(key: &str) -> &'static str {
+    match key {
+        "open" => "quest-scroll.png",
+        "completed" => "xp-star.png",
+        "starting" => "status_starting_16.png",
+        "working" => "status_working_16.png",
+        _ => "status_failed_16.png",
+    }
+}
+
 impl JournalView {
     pub fn new(repo: PathBuf, roster: Arc<Roster>, skin: RpgUi, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let input = cx.new(|cx| InputState::new(window, cx).placeholder("Search quests…"));
@@ -291,7 +301,7 @@ impl JournalView {
             .gap(px(crate::tokens::space::S))
             .text_size(px(crate::tokens::text::BODY))
             .text_color(color(if known { key } else { "textSecondary" }))
-            .when(known, |d| d.child(self.skin.icon(&format!("status_{key}_16.png"))))
+            .when(known, |d| d.child(self.skin.icon(if needs_you { "attention-marker.png" } else { status_icon(key) })))
             .child(quest_state_label(state, needs_you))
             .into_any_element()
     }
@@ -334,6 +344,10 @@ impl JournalView {
                 div()
                     .text_size(px(crate::tokens::text::BODY))
                     .text_color(color("textSecondary"))
+                    .flex()
+                    .items_center()
+                    .gap(px(crate::tokens::space::XS))
+                    .child(self.skin.icon("coin-stack.png"))
                     .child(format!("Spent {}", parts.join(" · "))),
             );
         }
@@ -466,7 +480,7 @@ impl Render for JournalView {
                     .gap(px(crate::tokens::space::S))
                     .text_size(px(crate::tokens::text::BODY))
                     .text_color(color("textSecondary"))
-                    .child(self.skin.icon(&format!("status_{key}_16.png")))
+                    .child(self.skin.icon(status_icon(key)))
                     .child(div().text_color(color(key)).child(count.to_string()))
                     .when(!compact, |d| d.child(label)),
             );
@@ -700,7 +714,15 @@ impl Render for JournalView {
                     .h_full()
                     .min_h_0()
                     .gap(px(crate::tokens::space::S))
-                    .child(div().text_color(color("gold")).child("Projects & worktrees"))
+                    .child(
+                        div()
+                            .flex()
+                            .gap(px(6.))
+                            .items_center()
+                            .text_color(color("gold"))
+                            .child(self.skin.icon("treasure-chart.png"))
+                            .child("Projects & worktrees"),
+                    )
                     .child({
                         let mut choices = div()
                             .id("journal-projects")

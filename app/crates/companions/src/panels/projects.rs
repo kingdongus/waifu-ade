@@ -34,7 +34,7 @@ impl Main {
             .flex_col()
             .gap(px(crate::tokens::space::S))
             .pt(px(8.))
-            .child(div().text_size(px(crate::tokens::text::READING)).text_color(hex(GOLD)).child("Projects"))
+            .child(div().text_size(px(crate::tokens::text::READING)).flex().items_center().gap(px(crate::tokens::space::S)).child(self.rpg.icon("treasure-chart.png")).text_color(hex(GOLD)).child("Projects"))
             .child(small("An island stands while a waifu runs in its folder. Add one by starting a waifu there; remove one by dismissing every waifu in it.".into(), DIM))
             .child(
                 // Reading order: where, how, then the action; wrap on compact panels.

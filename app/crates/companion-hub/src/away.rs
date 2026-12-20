@@ -13,6 +13,7 @@ pub struct Waifu {
     pub state: Option<String>,
     /// It asks for the user (a permission, a question): since when, and what about.
     pub ask: Option<(u64, String)>,
+    pub question: bool,
     /// A finished turn not yet read: when it ended, and the start of the reply if known.
     pub unread: Option<(u64, String)>,
     /// Notices it sent: when, kind (`pr`, `needs-you`, `done`, `info`), title.
@@ -22,7 +23,17 @@ pub struct Waifu {
 }
 
 #[derive(Debug, Clone, PartialEq)]
+pub enum Marker {
+    Question,
+    Attention,
+    Reply,
+    Spending,
+    Notice,
+}
+
+#[derive(Debug, Clone, PartialEq)]
 pub struct Line {
+    pub marker: Marker,
     pub terminal: String,
     pub name: String,
     pub text: String,
@@ -83,7 +94,9 @@ pub fn digest(since: u64, waifus: &[Waifu]) -> Vec<Line> {
             } else if needs_you {
                 parts.push("waits for your answer".into());
             }
+            let mut marker = Marker::Spending;
             for (at, kind, title) in w.notices.iter().filter(|(at, ..)| *at >= since) {
+                marker = Marker::Notice;
                 let title = gist(title, 90);
                 parts.push(match kind.as_str() {
                     "pr" => format!("pull request: {title}"),
@@ -93,6 +106,7 @@ pub fn digest(since: u64, waifus: &[Waifu]) -> Vec<Line> {
             }
             match (&w.unread, w.state.as_deref()) {
                 (Some((at, reply)), _) if *at >= since => {
+                    marker = Marker::Reply;
                     parts.push(if reply.trim().is_empty() {
                         "finished; the reply is unread".into()
                     } else {
@@ -110,7 +124,16 @@ pub fn digest(since: u64, waifus: &[Waifu]) -> Vec<Line> {
             if let Some(d) = w.spent.filter(|d| *d >= 0.01) {
                 parts.push(format!("${d:.2} spent"));
             }
-            Some((needs_you, latest, Line { terminal: w.terminal.clone(), name: w.name.clone(), text: parts.join(" · "), needs_you }))
+            if w.ask.is_some() && w.question {
+                marker = Marker::Question;
+            } else if needs_you || w.state.as_deref() == Some("error") {
+                marker = Marker::Attention;
+            }
+            Some((
+                needs_you,
+                latest,
+                Line { marker, terminal: w.terminal.clone(), name: w.name.clone(), text: parts.join(" · "), needs_you },
+            ))
         })
         .collect();
     lines.sort_by(|a, b| b.0.cmp(&a.0).then(b.1.cmp(&a.1)).then(a.2.name.cmp(&b.2.name)));
@@ -148,6 +171,9 @@ mod tests {
         assert_eq!(names, ["Mina", "Pepe", "Carl"], "one who only went on working, or finished before, is left out");
         assert_eq!(lines[0].text, "asks for you: Run pnpm install?");
         assert!(lines[0].needs_you);
+        assert_eq!(lines[0].marker, Marker::Attention);
+        assert_eq!(lines[1].marker, Marker::Notice);
+        assert_eq!(lines[2].marker, Marker::Reply);
         assert_eq!(lines[1].text, "pull request: SKA-3107 coverage grid");
         assert_eq!(lines[2].text, "finished: Both PRs are merged.", "the first sentence of the reply");
     }
@@ -155,6 +181,7 @@ mod tests {
     #[test]
     fn what_was_spent_and_how_it_stands() {
         let busy = Waifu { state: Some("working".into()), spent: Some(4.2), ..w("Diego") };
+        assert_eq!(digest(0, std::slice::from_ref(&busy))[0].marker, Marker::Spending);
         assert_eq!(digest(0, &[busy])[0].text, "still working · $4.20 spent");
         let failed = Waifu { state: Some("error".into()), ..w("Roxie") };
         assert_eq!(digest(0, &[failed])[0].text, "stopped with an error");

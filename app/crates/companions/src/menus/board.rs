@@ -123,7 +123,7 @@ impl MenuView {
                             div()
                                 .flex()
                                 .gap(px(crate::tokens::space::S))
-                                .child(self.skin.art("completion/icons/quest_gold_16.png", 16.))
+                                .child(self.skin.icon(if q.state == "open" { "quest-scroll.png" } else { "status_failed_16.png" }))
                                 .child(
                                     div()
                                         .min_w_0()

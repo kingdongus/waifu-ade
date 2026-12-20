@@ -234,6 +234,7 @@ impl Combat {
         key: &str,
         project: &str,
         quest_effort: Option<u8>,
+        has_badge: bool,
         biome: &str,
         foot: Pt,
         head: Pt,
@@ -424,7 +425,12 @@ impl Combat {
                     None => continue,
                 },
                 FxAnchor::Feet => foot,
-                FxAnchor::Head => Pt { x: head.x, y: head.y - 5. },
+                // The field already marks pending decisions. Keep other effects clear of its badges.
+                FxAnchor::Head if has_badge && matches!(fx.name, "needs_user_input" | "blocked_lock") => continue,
+                FxAnchor::Head => {
+                    let clearance = if has_badge { 18_f64.max(12. / zoom) } else { 0. };
+                    Pt { x: head.x, y: head.y - 5. - clearance }
+                }
                 FxAnchor::Enemy => match enemy_mid {
                     Some(p) => p,
                     None => continue,

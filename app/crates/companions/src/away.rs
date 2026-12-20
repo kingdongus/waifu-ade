@@ -2,7 +2,7 @@
 //! waifu did meanwhile (`companion_hub::away`); a line opens that waifu's chat.
 use crate::Main;
 use crate::rpg::color;
-use companion_hub::away::{self, Line};
+use companion_hub::away::{self, Line, Marker};
 use gpui::{Context, InteractiveElement, IntoElement, ParentElement, SharedString, StatefulInteractiveElement, Styled, Window, div, px};
 use std::collections::HashMap;
 
@@ -94,6 +94,7 @@ impl Main {
                     name: self.roster.characters.get(&m.character).map_or_else(|| m.character.clone(), |c| c.name.clone()),
                     state: m.state.clone(),
                     ask: asks.get(&m.terminal).map(|a| (a.ts, a.summary.clone())),
+                    question: asks.get(&m.terminal).is_some_and(|a| a.questions.is_some()),
                     unread,
                     notices: notices.get(m.terminal.as_str()).cloned().unwrap_or_default(),
                     // A total that went down began again (a new transcript): all of it is new.
@@ -123,7 +124,13 @@ impl Main {
                 .rounded(px(4.))
                 .cursor_pointer()
                 .hover(|d| d.bg(color("panelRaised")))
-                .child(div().w(px(10.)).flex_none().text_color(color("gold")).child(if line.needs_you { "!" } else { "" }))
+                .child(self.rpg.icon(match line.marker {
+                    Marker::Question => "quest-question.png",
+                    Marker::Attention => "attention-marker.png",
+                    Marker::Reply => "speech-bubble.png",
+                    Marker::Spending => "money-bag.png",
+                    Marker::Notice => "quest-scroll.png",
+                }))
                 .child(
                     div()
                         .flex_none()

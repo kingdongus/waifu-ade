@@ -274,11 +274,9 @@ impl MenuView {
                                     div()
                                         .id(SharedString::from(format!("signal-unread-{}", s.id)))
                                         .flex_none()
-                                        .text_color(crate::ui::hex(0x69cf9a))
-                                        .text_size(px(crate::tokens::text::BODY))
                                         .aria_label("New reply")
                                         .tooltip(|w, cx| gpui_component::tooltip::Tooltip::new("New reply").build(w, cx))
-                                        .child("●")
+                                        .child(self.skin.icon("speech-bubble.png"))
                                 }))
                                 .children(uber.then(|| {
                                     div()

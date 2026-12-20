@@ -26,7 +26,7 @@ fn snapshot(c: &Colony) -> Vec<(usize, Pt, State, u64, bool)> {
 #[test]
 fn all_native_atlases_strips_frames_match_manifest_and_transparency() {
     let cat = Catalogue::bundled();
-    assert_eq!(cat.creatures.len(), 30);
+    assert_eq!(cat.creatures.len(), 37);
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/ambient");
     for s in &cat.creatures {
         assert!(s.size == 16 || s.size == 32);
@@ -136,7 +136,8 @@ fn real_scenery_provides_homes_without_covering_targets() {
     assert_eq!(biomes.biomes.len(), 14);
     for b in &biomes.biomes {
         let biome = b.id.as_str();
-        assert_eq!(cat.creatures.iter().filter(|s| s.biome == biome).count(), 2);
+        let species = cat.creatures.iter().filter(|s| s.biome == biome).count();
+        assert!((2..=3).contains(&species), "{biome} has {species} species");
         for count in [1, 6, 18] {
             let members: Vec<world::Member> = (0..count)
                 .map(|i| {

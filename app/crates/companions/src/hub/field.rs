@@ -451,6 +451,21 @@ impl HubView {
         let own = w.bounds(&self.bounds);
         let [bx, by, bw, bh] = own;
         let blocked = m.state.as_deref() == Some("blocked");
+        // Keep one signal beside the quest badge. A pending decision takes priority over unread mail.
+        let signal = if let Some(ask) = self.reports.pending().get(&m.terminal) {
+            Some(if ask.questions.is_some() {
+                "app/assets/ui/sprites/icons/quest-question.png"
+            } else {
+                "app/assets/ui/sprites/icons/attention-marker.png"
+            })
+        } else if matches!(m.state.as_deref(), Some("blocked" | "error")) {
+            Some("app/assets/ui/sprites/icons/attention-marker.png")
+        } else if m.news {
+            Some("app/assets/ui/sprites/icons/speech-bubble.png")
+        } else {
+            self.notified.contains(&key).then_some("app/assets/icons/mail.png")
+        };
+        let questing = self.questing.contains(&key);
         let encounter = if !self.settings.combat_visuals || dragging == Some(key.as_str()) || crate::skip("encounters") {
             None
         } else {
@@ -458,6 +473,7 @@ impl HubView {
                 &key,
                 &m.project,
                 self.quest_efforts.get(&key).copied(),
+                signal.is_some() || questing,
                 biome,
                 Pt { x: w.x + placement::INSET + bx + bw / 2., y: w.y + by + bh },
                 Pt { x: w.x + placement::INSET + bx + bw / 2., y: w.y + by },
@@ -618,27 +634,24 @@ impl HubView {
                 images.native_quad(&self.repo.join(path), at, [side * s, side * s]).map(|q| sprites::Item::Paint(sprites::Paint::Quad(q))),
             );
         };
-        if self.questing.contains(&key) {
-            let side = f64::max(12.0, 7.0 / s);
+        let center = placement::INSET + bx + bw / 2.;
+        let top = by - lift - 3.;
+        let quest_side = f64::max(12., 7. / s);
+        let signal_side = f64::max(16., 10. / s);
+        let gap = 2. / s;
+        if questing {
+            let shift = if signal.is_some() { (signal_side + gap) / 2. } else { 0. };
             icon(
                 "app/assets/icons/menu/02_quest_journal_32.png",
-                placement::INSET + bx + bw / 2.0 - side / 2.0,
-                by - lift - 3.0 - side,
-                side,
+                center - quest_side / 2. - shift,
+                top - quest_side,
+                quest_side,
                 &mut self.images,
             );
         }
-        // A notice for the user, unread: a letter over the head (beside the quest icon when both).
-        if self.notified.contains(&key) {
-            let side = f64::max(14.0, 8.0 / s);
-            let shift = if self.questing.contains(&key) { side * 0.75 } else { 0.0 };
-            icon(
-                "app/assets/icons/mail.png",
-                placement::INSET + bx + bw / 2.0 - side / 2.0 + shift,
-                by - lift - 3.0 - side - if shift > 0.0 { side * 0.35 } else { 0.0 },
-                side,
-                &mut self.images,
-            );
+        if let Some(path) = signal {
+            let shift = if questing { (quest_side + gap) / 2. } else { 0. };
+            icon(path, center - signal_side / 2. + shift, top - signal_side, signal_side, &mut self.images);
         }
         let hit = (!crate::skip("hitboxes")).then(|| {
             let at = in_camp(placement::INSET + bx, by - held);
@@ -764,8 +777,23 @@ impl HubView {
             }
             mail_layer = mail_layer.child(art);
         }
-        let letter_px = mail::letter_size(s);
+        let scale = mail::letter_size(s) / 16.;
+        let letter_px = if reduced { 16. } else { 10. } * scale;
         for l in &mail_frame.letters {
+            if !reduced {
+                // The four flight frames occupy the last row. Keep the letter under the talons.
+                let wing = (combat_now / 125 % 4) as u32;
+                mail_layer = mail_layer.child(self.images.atlas(
+                    &self.repo.join("app/assets/icons/mail-owl.png"),
+                    8 + wing,
+                    [4, 3],
+                    l.left,
+                    Pt { x: l.x * s - 9. * scale, y: l.y * s - 16. * scale },
+                    18. * scale,
+                    Pt { x: -cam.x, y: -cam.y },
+                    window,
+                ));
+            }
             mail_layer = mail_layer.child(
                 img(self.repo.join("app/assets/icons/mail.png"))
                     .absolute()

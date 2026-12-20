@@ -44,14 +44,16 @@ impl Main {
         let rail_w = 220.;
         let with_rail = list_w >= 640.;
         let rail = with_rail.then(|| {
-            let mut rail = div()
-                .id("party-rail")
-                .w(px(rail_w as f32))
-                .flex_none()
-                .flex()
-                .flex_col()
-                .gap(px(crate::tokens::space::S))
-                .child(div().text_color(hex(crate::GOLD)).child("Projects"));
+            let mut rail =
+                div().id("party-rail").w(px(rail_w as f32)).flex_none().flex().flex_col().gap(px(crate::tokens::space::S)).child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(crate::tokens::space::S))
+                        .child(self.rpg.icon("treasure-chart.png"))
+                        .text_color(hex(crate::GOLD))
+                        .child("Projects"),
+                );
             for project in std::iter::once(String::new()).chain(projects.iter().cloned()) {
                 let n = members.iter().filter(|m| project.is_empty() || m.project == project).count();
                 let name = if project.is_empty() { "All projects".to_string() } else { basename(&project).to_string() };
