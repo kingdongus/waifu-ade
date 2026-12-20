@@ -3,7 +3,7 @@ use companion_hub::{
     identity::{Field, Kind},
     islands::Catalogue,
     satellite::{Description, Family, Projection, contains_polygon},
-    terrain::{Recipe, Renderer},
+    terrain::{Liquid, Recipe, Renderer},
     world::{Pt, Terrain},
 };
 use image::{
@@ -62,6 +62,18 @@ fn main() {
                 (origin[0] + raster.origin[0] * scale).round() as i64,
                 (origin[1] + raster.origin[1] * scale).round() as i64,
             );
+            for stream in &raster.streams {
+                let s = stream.scale * scale;
+                let w = (Liquid::WIDTH as f64 * s).round() as u32;
+                let h = (Liquid::HEIGHT as f64 * s).round() as u32;
+                let texture = stream.liquid.texture(stream.frame(0, true));
+                overlay(
+                    &mut scene,
+                    &resize(&texture, w, h, FilterType::Nearest),
+                    (300. + stream.at[0] * scale - w as f64 / 2.).round() as i64,
+                    (180. + stream.at[1] * scale).round() as i64,
+                );
+            }
             if row < 2 {
                 for bank in field.edges(&plan.outline, r) {
                     let art = image::open(app.join("assets/terrain/identities").join(kind.id()).join(&bank.asset.path)).unwrap();

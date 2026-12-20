@@ -8,8 +8,10 @@ use serde::Deserialize;
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
 
+mod flow;
 pub(crate) mod raster;
 mod underside;
+pub use flow::{Liquid, Stream};
 pub use raster::{Raster, render};
 
 pub const TILE: u32 = 16;
@@ -183,6 +185,9 @@ impl Renderer {
         for b in &catalogue.biomes {
             let path = root.join("undersides").join(format!("{}.png", b.id));
             let art = image::open(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+            if (art.width(), art.height()) != underside::SIZE {
+                return Err(format!("{}: expected three stacked underside sprites", path.display()));
+            }
             undersides.insert(b.id.clone(), art.into_rgba8());
         }
         let identities = crate::identity::ALL

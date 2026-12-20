@@ -104,6 +104,48 @@ fn undersides_extend_the_cliff_without_repainting_walkable_ground() {
 }
 
 #[test]
+fn wide_cliffs_carry_art_on_both_sides_and_streams_start_at_the_outlets() {
+    let (cat, renderer) = fixtures();
+    for biome in &cat.biomes {
+        let recipe = Recipe {
+            seed: 77,
+            anchor: [1200., 0.],
+            material: biome.id.clone(),
+            depth_scale: 1.,
+            cliff_depth: Some(64.),
+            outline: vec![[0., 0.], [2400., 0.], [2400., 80.], [0., 80.]],
+            rock: vec![],
+            clearings: vec![],
+            contacts: vec![],
+        };
+        let raster = renderer.render(&recipe);
+        let image = raster.image();
+        let mut outer = [false; 2];
+        for (x, y, p) in image.enumerate_pixels() {
+            let x = raster.origin[0] + x as f64 * raster.pixel_size;
+            if p[3] > 0 && raster.origin[1] + y as f64 * raster.pixel_size > 80. + 64. * 1.55 {
+                outer[0] |= x < 700.;
+                outer[1] |= x > 1700.;
+            }
+        }
+        assert!(outer[0] && outer[1], "{} leaves a bare wing", biome.id);
+        let expected = match biome.id.as_str() {
+            "forest" => Some(Liquid::Water),
+            "cyberpunk_city" => Some(Liquid::Ooze),
+            _ => None,
+        };
+        assert_eq!(raster.streams.first().map(|s| s.liquid), expected);
+        for stream in raster.streams {
+            let [x, y] = std::array::from_fn(|i| ((stream.at[i] + recipe.anchor[i] - raster.origin[i]) / raster.pixel_size).round() as u32);
+            assert!(image[(x, y)][3] > 0, "detached {:?} at {x},{y}", stream.liquid);
+            let frame = |ms, still| stream.liquid.texture(stream.frame(ms, still));
+            assert_ne!(frame(0, false), frame(241, false));
+            assert_eq!(frame(0, true), frame(241, true));
+        }
+    }
+}
+
+#[test]
 fn recessed_ledges_have_cliffs_without_filling_the_entire_notch() {
     let (_, renderer) = fixtures();
     let recipe = Recipe {

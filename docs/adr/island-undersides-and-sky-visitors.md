@@ -2,23 +2,34 @@
 
 ## Decision
 
-Attach one silhouette per biome to the exposed front cliffs of a project
-island. Keep the highest contrast and most frequent motion on the surfaces
+Attach a seeded sequence of silhouettes to the exposed front cliffs of a
+project island. Keep the highest contrast and most frequent motion on the surfaces
 where people work. A visit belongs to the whole sky, so adding more projects
 never increases encounter frequency.
 
 ## Terrain
 
-The terrain worker composites `app/assets/terrain/undersides/<biome>.png`
-while rasterizing a satellite. The top fifth of the art blends into the
-local cliff colour and follows the front edge. The lower part hangs from
-that join. Keep attachments in the upper band and leave room for a
-recognizable silhouette below it. Use subdued colours and check the join
-on recessed and projecting ledges. The Forest waterfall uses a dithered
-fade. Flesh Garden uses teeth and sinew without a pulsing focal point.
+Each `app/assets/terrain/undersides/<biome>.png` holds three 320 × 148
+compositions stacked vertically. The terrain worker picks the centre from
+the island seed. Once it reaches 600 world units, the two sides grow
+independently. They use the other two designs first. Further pieces vary
+in width, order and orientation. Existing pieces keep their identity when
+an island grows, shrinks or comes back into view.
 
-This shares lighting, caching and island fades with the terrain. Undersides
-are static and have no navigation, collision or hit targets. Empty chunk
+The top fifth blends with the exposed cliff. Leave open space between
+recognizable shapes below that join. Check that each shape can hang from
+above. Ancient Ruins uses carved masonry and a suspended mask. Flesh
+Garden uses teeth and sinew without a pulsing focal point.
+
+Forest has one waterfall. Each open city drain releases a slower strand
+of ooze. `terrain/underside.rs` maps the source pixels in `outlets` through
+the same scale, reflection and seam as the art. Update these coordinates
+when moving an outlet. The cached raster owns the resulting positions so
+water never moves ahead of a cliff during a terrain rebuild.
+
+The Hub reuses one animated texture per liquid, drawn over the retained
+ground with the same island fade. Reduced motion holds a still frame.
+Undersides have no navigation, collision or hit targets. Empty chunk
 margins are trimmed before caching to limit the cost of long, thin details.
 
 ## Encounters
@@ -37,4 +48,6 @@ the camera pans. The animation uses the existing background clock.
 For review, build with `selftest` and run the `sky-visitors-shoal` and
 `sky-visitors-off` cases in `scripts/smoke-hearth.py`. In a selftest build
 `WAIFU_TEST_VISITOR` accepts a sheet stem to start partway through a pass.
-Use the ecology cases to check scale, occlusion and cliff attachment.
+Use the ecology cases for small islands and `underside-<biome>` for six
+clearings. The Forest and Cyberpunk City cases record frames for checking
+flow direction and alignment.

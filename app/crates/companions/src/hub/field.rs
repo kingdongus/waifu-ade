@@ -201,6 +201,9 @@ impl HubView {
             };
             if let Some(scenery) = self.scenery.get(&t.project).filter(|_| !crate::skip("scenery")) {
                 field = field.child(faded(scenery.ground.clone().cached(layer_style()), ground_alpha));
+                if let Some(streams) = self.landscape.streams(&t.project, t.r, s, combat_now, reduced) {
+                    field = field.child(faded(streams, ground_alpha));
+                }
                 field = field.child(faded(scenery.background.clone().cached(layer_style()), props_alpha));
             }
             if !crate::skip("weather") {

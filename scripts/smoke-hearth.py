@@ -949,6 +949,11 @@ CASES["reseed-settings"] = dict(count=3,args=["--panel","settings","--steps","3.
 CASES["frequency-change"] = dict(CASES["frequency-settings"],args=CASES["frequency-settings"]["args"]+["--click-later","1110,244"],saved_settings={"weather_frequency":100})
 CASES["sky-visitors-off"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","s k y space v i s i t o r s","--click-later","332,250"],saved_settings={"sky_visits_per_hour":0})
 CASES["sky-visitors-shoal"] = dict(count=0,weather=False,env={"WAIFU_TEST_VISITOR":"shoal"},args=["--window","1400x940","--zoom","0.67"])
+for biome in ["poison_swamp", *IDENTITIES]:
+    # Spread the party over clearings like a large debug island. Check both wings of the cliff.
+    CASES["underside-"+biome] = dict(CASES[f"ecology-{biome}-large"], count=32, worktrees_per_project=6, weather=False,
+        reduced=False, record_world=biome in ("forest","cyberpunk_city"), seconds=6,
+        args=["--established","--window","1480x960","--focus-project","project-0","--zoom","0.45"])
 CASES["sky-duration-change"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","s k y space c y c l e space d u r a t i o n","--click-later","1110,244"],saved_settings={"sky_cycle_minutes":58})
 CASES["weather-duration-change"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","w e a t h e r space c y c l e space d u r a t i o n","--click-later","1110,244"],saved_settings={"weather_cycle_minutes":58})
 CASES["reseed-click"] = dict(CASES["reseed-settings"],seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-projects; 4.0 click reseed-*project-0"])
@@ -1110,6 +1115,8 @@ def stranded(i, spec=None):
 
 def lineage(t, i, spec):
     """With `children=N`, the N terminals after tH0 were spawned by it. With `locked=True`, tH0 is locked."""
+    if tree := i % spec.get("worktrees_per_project", 1):
+        t["cwd"] = t["labels"]["companion.worktree"] = t["labels"]["companion.project"] + f"/worktree-{tree}"
     if spec.get("chat_failure") and t["address"] == "tH0":
         t["status"]["state"] = "error"
     if spec.get("routine_form_project"):

@@ -10,9 +10,10 @@ pub struct Raster {
     pub pixel_size: f64,
     pub size: [u32; 2],
     pub chunks: Vec<Chunk>,
+    pub streams: Vec<Stream>,
 }
 impl Raster {
-    pub(super) fn from_image(out: RgbaImage, origin: [f64; 2], pixel_size: f64) -> Self {
+    pub(super) fn from_image(out: RgbaImage, origin: [f64; 2], pixel_size: f64, streams: Vec<Stream>) -> Self {
         let (w, h) = out.dimensions();
         let mut chunks = Vec::new();
         for y in (0..h).step_by(CHUNK as usize) {
@@ -36,7 +37,7 @@ impl Raster {
                 }
             }
         }
-        Self { origin, pixel_size, size: [w, h], chunks }
+        Self { origin, pixel_size, size: [w, h], chunks, streams }
     }
     pub fn image(&self) -> RgbaImage {
         let mut out = RgbaImage::new(self.size[0], self.size[1]);
@@ -108,7 +109,7 @@ pub fn render(renderer: &Renderer, recipe: &Recipe) -> Raster {
         .cliff_depth
         .map_or(bottom, |depth| bottom.max(recipe.outline.iter().map(|p| p[1]).fold(f64::NEG_INFINITY, f64::max) + depth * 1.55));
     let underside = recipe.cliff_depth.and_then(|_| renderer.undersides.get(&recipe.material));
-    let extra = underside.map_or(0., |art| underside::MAX_WIDTH * art.height() as f64 / art.width() as f64);
+    let extra = if underside.is_some() { underside::MAX_HEIGHT } else { 0. };
     let mut pixel = renderer.pixel_size;
     // Exceptionally large projects use a multiple of the same grid, with a hard
     // CPU buffer budget. Camera zoom never triggers regeneration.
@@ -344,10 +345,12 @@ pub fn render(renderer: &Renderer, recipe: &Recipe) -> Raster {
     for contact in &recipe.contacts {
         painting.contact(contact, material);
     }
-    if let Some(art) = underside {
-        out = underside::paint(out, art, &front, &bottom, pixel);
-    }
-    Raster::from_image(out, origin, pixel)
+    let (out, streams) = if let Some(art) = underside {
+        underside::Cliff { front: &front, bottom: &bottom, origin, pixel }.paint(out, art, recipe)
+    } else {
+        (out, vec![])
+    };
+    Raster::from_image(out, origin, pixel, streams)
 }
 
 pub(super) struct Painting<'a> {

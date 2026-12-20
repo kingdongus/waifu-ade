@@ -1,8 +1,8 @@
 //! Terrain generation is asynchronous and keyed by geometry/material, never camera or animation.
 use crate::hub::HubView;
 use companion_hub::islands::Catalogue;
-use companion_hub::terrain::{Raster, Recipe, Renderer};
-use gpui::prelude::*;
+use companion_hub::terrain::{Liquid, Raster, Recipe, Renderer};
+use gpui::{Bounds, Pixels, RenderImage, canvas, point, prelude::*, px};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -15,18 +15,71 @@ pub(super) struct Cached {
 }
 pub(super) struct Landscape {
     renderer: Arc<Renderer>,
+    water: Arc<RenderImage>,
+    ooze: Arc<RenderImage>,
     pub ready: HashMap<String, Cached>,
     pub(super) pending: HashMap<String, String>,
     pub generated: u64,
 }
 impl Landscape {
     pub fn new(repo: &std::path::Path, cat: &Catalogue) -> Self {
+        let animation = |liquid: Liquid| {
+            let frames: Vec<_> = (0..Liquid::FRAMES)
+                .map(|i| {
+                    let mut pixels = liquid.texture(i);
+                    for p in pixels.pixels_mut() {
+                        p.0.swap(0, 2);
+                    }
+                    image::Frame::new(pixels)
+                })
+                .collect();
+            Arc::new(RenderImage::new(frames))
+        };
         Self {
+            water: animation(Liquid::Water),
+            ooze: animation(Liquid::Ooze),
             renderer: Arc::new(Renderer::load(&repo.join("app/assets/terrain"), cat).expect("bundled terrain materials")),
             ready: HashMap::new(),
             pending: HashMap::new(),
             generated: 0,
         }
+    }
+
+    // Keep motion outside the retained ground layer. Use the cached terrain's
+    // outlets until the replacement raster arrives, including during growth.
+    pub fn streams(&self, project: &str, radius: f64, zoom: f64, ms: u64, still: bool) -> Option<impl IntoElement + use<>> {
+        let raster = self.ready.get(project)?.raster.clone();
+        if raster.streams.is_empty() {
+            return None;
+        }
+        let water = self.water.clone();
+        let ooze = self.ooze.clone();
+        Some(
+            canvas(
+                |_, _, _| (),
+                move |b: Bounds<Pixels>, _, window, _| {
+                    for stream in &raster.streams {
+                        let scale = stream.scale * zoom;
+                        let w = Liquid::WIDTH as f64 * scale;
+                        let h = Liquid::HEIGHT as f64 * scale;
+                        let origin = point(
+                            b.origin.x + px(((radius + stream.at[0]) * zoom - w / 2.) as f32),
+                            b.origin.y + px(((radius + stream.at[1]) * zoom) as f32),
+                        );
+                        let bounds = Bounds::new(origin, super::size_px(w, h));
+                        if bounds.intersects(&window.content_mask().bounds) {
+                            let image = match stream.liquid {
+                                Liquid::Water => water.clone(),
+                                Liquid::Ooze => ooze.clone(),
+                            };
+                            let _ = window.paint_image(bounds, bounds, gpui::Corners::default(), image, stream.frame(ms, still), false);
+                        }
+                    }
+                },
+            )
+            .absolute()
+            .size_full(),
+        )
     }
 }
 impl HubView {
