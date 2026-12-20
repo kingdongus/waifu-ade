@@ -928,6 +928,8 @@ for label, saved in [("sky cycles", {"sky_cycles":False}), ("background motion",
     CASES["settings-toggle-"+label.replace(" ","-")]=dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later",keys,"--click-later","330,200"],saved_settings={k:v for k,v in saved.items() if k!="lighting"},saved_lighting=saved.get("lighting",{}))
 CASES["reseed-settings"] = dict(count=3,args=["--panel","settings","--steps","3.1 click menu-section-projects"],menu_expect='section=projects')
 CASES["frequency-change"] = dict(CASES["frequency-settings"],args=CASES["frequency-settings"]["args"]+["--click-later","1110,244"],saved_settings={"weather_frequency":100})
+CASES["sky-visitors-off"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","s k y space v i s i t o r s","--click-later","332,250"],saved_settings={"sky_visits_per_hour":0})
+CASES["sky-visitors-shoal"] = dict(count=0,weather=False,env={"WAIFU_TEST_VISITOR":"shoal"},args=["--window","1400x940","--zoom","0.67"])
 CASES["sky-duration-change"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","s k y space c y c l e space d u r a t i o n","--click-later","1110,244"],saved_settings={"sky_cycle_minutes":58})
 CASES["weather-duration-change"] = dict(count=0,args=["--panel","settings","--click-at","350,140","--press-later","w e a t h e r space c y c l e space d u r a t i o n","--click-later","1110,244"],saved_settings={"weather_cycle_minutes":58})
 CASES["reseed-click"] = dict(CASES["reseed-settings"],seconds=7,args=["--panel","settings","--steps","3.1 click menu-section-projects; 4.0 click reseed-*project-0"])

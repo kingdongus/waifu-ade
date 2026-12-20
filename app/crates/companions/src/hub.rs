@@ -32,6 +32,7 @@ mod shape;
 mod sky;
 mod sprites;
 mod uber;
+mod visitors;
 mod weather;
 
 pub(crate) use lighting::lighting_lab;
@@ -175,6 +176,7 @@ pub struct HubView {
     weather: weather::Weather,
     lifecycle: lifecycle::Lifecycle,
     atmosphere: atmosphere::Atmosphere,
+    visitors: visitors::Visitors,
     sky: sky::Sky,
     idle_choices: RefCell<HashMap<(String, String), String>>,
     roster: Arc<Roster>,
@@ -377,6 +379,7 @@ impl HubView {
             weather: weather::Weather::new(&waifu_home()),
             lifecycle: lifecycle::Lifecycle::new(&waifu_home()),
             atmosphere: atmosphere::Atmosphere::new(&waifu_home()),
+            visitors: visitors::Visitors::new(),
             sky: sky::Sky::new(&waifu_home()),
             idle_choices: RefCell::new(HashMap::new()),
             roster,

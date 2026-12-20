@@ -75,6 +75,35 @@ fn all_biomes_have_distinct_textured_cliffs_and_stable_results() {
 }
 
 #[test]
+fn undersides_extend_the_cliff_without_repainting_walkable_ground() {
+    use crate::satellite::{Description, Family, Projection, contains_polygon};
+    let (cat, mut renderer) = fixtures();
+    let shape = Description::with_family(3918688606, Family::Ridge);
+    for r in [200., 430., 700.] {
+        let t = Terrain { project: "hanging".into(), x: 0., y: 0., r, camps: vec![] };
+        for biome in &cat.biomes {
+            let plan = shape.plan_projected(&t, biome, &cat, Projection::default());
+            let recipe = Recipe::satellite(&t, &plan, biome, Projection::default());
+            let with = renderer.render(&recipe);
+            let art = renderer.undersides.remove(&biome.id).unwrap();
+            let plain = renderer.render(&recipe).image();
+            renderer.undersides.insert(biome.id.clone(), art);
+            let mut hanging = false;
+            for (x, y, p) in with.image().enumerate_pixels() {
+                let old = plain.get_pixel_checked(x, y).copied().unwrap_or(Rgba([0; 4]));
+                if *p == old {
+                    continue;
+                }
+                let at = [with.origin[0] + (x as f64 + 0.5) * with.pixel_size, with.origin[1] + (y as f64 + 0.5) * with.pixel_size];
+                assert!(!contains_polygon(&recipe.outline, at), "{} covered ground at {at:?}", biome.id);
+                hanging |= old[3] == 0 && p[3] > 0;
+            }
+            assert!(hanging, "{} buried in the cliff at radius {r}", biome.id);
+        }
+    }
+}
+
+#[test]
 fn recessed_ledges_have_cliffs_without_filling_the_entire_notch() {
     let (_, renderer) = fixtures();
     let recipe = Recipe {

@@ -6,6 +6,9 @@ human direction. The project owner has identified these as AI-generated work.
 This statement describes the creation process; it is not an independent audit
 of training data or a claim of affiliation with depicted characters.
 
+The biome undersides and sky visitors combine PixelLab artwork with existing
+Waifu ADE scenery and custom animation.
+
 The project is offered under the [MIT license](LICENSE), including its generated
 artwork to the extent the contributors can license it. Existing third-party
 notices remain applicable:

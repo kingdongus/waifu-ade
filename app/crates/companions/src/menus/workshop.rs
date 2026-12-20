@@ -24,6 +24,7 @@ fn slider_action(key: &str, value: u32) -> Action {
         "Weather cycle duration" => Action::WeatherDuration(value),
         "Sky cycle duration" => Action::SkyDuration(value),
         "Weather frequency" => Action::WeatherFrequency(value),
+        "Sky visitors" => Action::SkyVisits(value),
         "Weather intensity" => Action::WeatherIntensity(value),
         "Memory allocation" => Action::MemoryPercent(value),
         "Fixed memory size" => Action::MemoryGb(value),
@@ -77,6 +78,7 @@ pub(super) fn accessibility_effect(key: &str, settings: &AppSettings, system_red
             "static weather; cycle paused"
         }
         "ambient-life" => "wildlife held still",
+        "Sky visitors" => "visitors hidden",
         "combat-visuals" => "simplified combat motion",
         "lifecycle-effects" => "edge effects hidden",
         "Island growth" => "plant transitions simplified",
@@ -92,6 +94,7 @@ pub(super) fn accessibility_effect(key: &str, settings: &AppSettings, system_red
                 | "weather"
                 | "Weather intensity"
                 | "Weather frequency"
+                | "Sky visitors"
                 | "combat-visuals"
                 | "lifecycle-effects"
         );
@@ -268,7 +271,7 @@ impl MenuView {
             ("graphics", "Weather", &["weather", "weather intensity", "weather cycle duration", "weather frequency"]),
             ("graphics", "Clouds and shadows", &["sky-cycles", "sky cycle duration"]),
             ("graphics", "Island appearance", &["lifecycle-effects", "island growth", "particles", "particle density"]),
-            ("graphics", "Distant scenery", &["background-depth", "atmospheric-veils", "background-motion"]),
+            ("graphics", "Distant scenery", &["background-depth", "atmospheric-veils", "background-motion", "sky visitors"]),
             ("graphics", "Life and activity", &["ambient-life", "combat-visuals", "resonance-flow"]),
             ("lighting", "World lighting", &["lighting", "local-lights", "idle-illumination", "animated-lighting"]),
             ("memories", "Personal memories", &["auto-verify-memories"]),
@@ -856,6 +859,30 @@ impl MenuView {
                         .child(div().text_color(color("gold")).child(format!("Weather intensity · {}%", s.weather_intensity.min(100))))
                         .child(self.accessibility_notice("Weather intensity", s, cx.reduce_motion()))
                         .child(self.slider("Weather intensity", s.weather_intensity.min(100), 0., 100., window, cx)),
+                ),
+            );
+        }
+        if selected == "sky visitors" && self.shows("graphics", "sky visitors encounter frequency visits per hour") {
+            let rate = s.sky_visits_per_hour;
+            let frequency = match rate {
+                0 => "Off".to_string(),
+                n => format!("About {n} per hour"),
+            };
+            let hint = if !s.background_depth || s.static_background {
+                "Turn on Distant scenery and Background motion to see visitors."
+            } else {
+                "An occasional crossing while you watch the Hub. Move the slider to zero to turn visits off."
+            };
+            body = body.child(
+                self.accessibility_card("Sky visitors", s, cx.reduce_motion()).child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(crate::tokens::space::S))
+                        .child(div().text_color(color("gold")).child(format!("Sky visitors · {frequency}")))
+                        .child(self.accessibility_notice("Sky visitors", s, cx.reduce_motion()))
+                        .child(self.stepped_slider("Sky visitors", rate, 0., 6., 1., window, cx))
+                        .child(div().text_sm().text_color(color("muted")).child(hint)),
                 ),
             );
         }

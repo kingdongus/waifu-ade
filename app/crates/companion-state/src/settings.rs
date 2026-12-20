@@ -29,6 +29,7 @@ pub struct AppSettings {
     /// Floor-area allocation per workspace and companion, relative to the original sizing.
     pub island_growth: u32,
     pub background_depth: bool,
+    pub sky_visits_per_hour: u32,
     pub atmospheric_veils: bool,
     pub static_background: bool,
     pub combat_visuals: bool,
@@ -115,6 +116,7 @@ impl Default for AppSettings {
             weather_frequency: 40,
             island_growth: 150,
             background_depth: true,
+            sky_visits_per_hour: 2,
             atmospheric_veils: true,
             static_background: false,
             combat_visuals: true,
@@ -219,6 +221,7 @@ pub fn read_settings(app_home: &Path) -> Result<AppSettings, String> {
             // A hand-edited density stays within the slider's range.
             s.particle_density = s.particle_density.clamp(10, 400);
             s.lighting.normalize();
+            s.sky_visits_per_hour = s.sky_visits_per_hour.min(6);
             // The general base is one of the two rules; a branch belongs to a project.
             if s.worktree_base != BASE_HEAD {
                 s.worktree_base = BASE_DEFAULT.into();
@@ -310,6 +313,7 @@ mod tests {
             weather_frequency: 75,
             island_growth: 225,
             background_depth: false,
+            sky_visits_per_hour: 5,
             atmospheric_veils: false,
             static_background: true,
             combat_visuals: false,

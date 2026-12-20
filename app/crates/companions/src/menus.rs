@@ -83,6 +83,7 @@ pub enum Action {
     CpuCores(u32),
     WeatherIntensity(u32),
     WeatherFrequency(u32),
+    SkyVisits(u32),
     SkyDuration(u32),
     WeatherDuration(u32),
     IslandGrowth(u32),

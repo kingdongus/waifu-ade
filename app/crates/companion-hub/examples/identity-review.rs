@@ -22,7 +22,9 @@ fn main() {
     let cat = Catalogue::parse(&std::fs::read_to_string(app.join("assets/biomes.json")).unwrap()).unwrap();
     let biome = cat.biomes.iter().find(|b| b.id == name).unwrap();
     let renderer = Renderer::load(&app.join("assets/terrain"), &cat).unwrap();
-    let mut proof = RgbaImage::new(1800, 1200);
+    // Leave room below the cliff for the full hanging silhouette.
+    const HEIGHT: u32 = 540;
+    let mut proof = RgbaImage::new(1800, 3 * HEIGHT);
     for (row, seeds, radii) in [(0, [491; 3], [180., 340., 500.]), (1, [7, 491, 11903], [340.; 3]), (2, [7, 491, 11903], [340.; 3])] {
         for col in 0..3 {
             let seed = seeds[col];
@@ -47,7 +49,7 @@ fn main() {
             }
             let scale = 0.55;
             let origin = [300. - r * scale, 180. - r * scale];
-            let mut scene = RgbaImage::from_pixel(600, 400, Rgba([15, 19, 29, 255]));
+            let mut scene = RgbaImage::from_pixel(600, HEIGHT, Rgba([15, 19, 29, 255]));
             let ground = resize(
                 &pixels,
                 (pixels.width() as f64 * raster.pixel_size * scale).round() as u32,
@@ -74,7 +76,7 @@ fn main() {
                 }
             }
             scene.save(output.join(format!("{row}-{col}.png"))).unwrap();
-            overlay(&mut proof, &scene, (col * 600) as i64, (row * 400) as i64);
+            overlay(&mut proof, &scene, (col * 600) as i64, row as i64 * i64::from(HEIGHT));
         }
     }
     proof.save(output.join("terrain-and-features.png")).unwrap();

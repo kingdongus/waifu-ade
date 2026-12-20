@@ -17,9 +17,22 @@ impl Raster {
         let mut chunks = Vec::new();
         for y in (0..h).step_by(CHUNK as usize) {
             for x in (0..w).step_by(CHUNK as usize) {
-                let pixels = image::imageops::crop_imm(&out, x, y, CHUNK.min(w - x), CHUNK.min(h - y)).to_image();
-                if pixels.pixels().any(|c| c[3] != 0) {
-                    chunks.push(Chunk { at: [x, y], pixels });
+                // Narrow roots and chains can be the only marks in a chunk.
+                // Keep empty margins out of the CPU and zoomed texture caches.
+                let (mut left, mut top, mut right, mut bottom) = (w, h, x, y);
+                for row in y..(y + CHUNK).min(h) {
+                    for col in x..(x + CHUNK).min(w) {
+                        if out[(col, row)][3] != 0 {
+                            left = left.min(col);
+                            top = top.min(row);
+                            right = right.max(col + 1);
+                            bottom = row + 1;
+                        }
+                    }
+                }
+                if left < right {
+                    let pixels = image::imageops::crop_imm(&out, left, top, right - left, bottom - top).to_image();
+                    chunks.push(Chunk { at: [left, top], pixels });
                 }
             }
         }
@@ -94,10 +107,12 @@ pub fn render(renderer: &Renderer, recipe: &Recipe) -> Raster {
     let bottom = recipe
         .cliff_depth
         .map_or(bottom, |depth| bottom.max(recipe.outline.iter().map(|p| p[1]).fold(f64::NEG_INFINITY, f64::max) + depth * 1.55));
+    let underside = recipe.cliff_depth.and_then(|_| renderer.undersides.get(&recipe.material));
+    let extra = underside.map_or(0., |art| underside::MAX_WIDTH * art.height() as f64 / art.width() as f64);
     let mut pixel = renderer.pixel_size;
     // Exceptionally large projects use a multiple of the same grid, with a hard
     // CPU buffer budget. Camera zoom never triggers regeneration.
-    while ((right - left) / pixel + 32.) * ((bottom - top) / pixel + 32.) > 4_194_304. {
+    while ((right - left) / pixel + 32.) * ((bottom + extra - top) / pixel + 32.) > 4_194_304. {
         pixel *= 2.;
     }
     let unit = TILE as f64 * pixel;
@@ -328,6 +343,9 @@ pub fn render(renderer: &Renderer, recipe: &Recipe) -> Raster {
     }
     for contact in &recipe.contacts {
         painting.contact(contact, material);
+    }
+    if let Some(art) = underside {
+        out = underside::paint(out, art, &front, &bottom, pixel);
     }
     Raster::from_image(out, origin, pixel)
 }
