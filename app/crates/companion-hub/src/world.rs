@@ -569,7 +569,10 @@ impl Camera {
     pub fn island_visible(&self, t: &Terrain, v: Viewport) -> bool {
         let p = self.world_point(Pt { x: t.x, y: t.y });
         let r = (t.r + 140.0) * self.zoom;
-        p.x + r > 0.0 && p.y + r > 0.0 && p.x - r < v.width && p.y - r < v.height
+        // A chain or waterfall can still be on screen after the ground has
+        // scrolled off the top. Only extend the lower edge of the culling box.
+        let below = (t.r + 320.) * self.zoom;
+        p.x + r > 0.0 && p.y + below > 0.0 && p.x - r < v.width && p.y - r < v.height
     }
 }
 

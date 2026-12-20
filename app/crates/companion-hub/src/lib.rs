@@ -36,6 +36,7 @@ pub mod terrain;
 pub mod world;
 
 pub mod atmosphere;
+pub mod visitors;
 
 pub mod idle_illumination;
 

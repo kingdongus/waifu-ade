@@ -9,6 +9,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
 
 pub(crate) mod raster;
+mod underside;
 pub use raster::{Raster, render};
 
 pub const TILE: u32 = 16;
@@ -145,6 +146,7 @@ impl Material {
 pub struct Renderer {
     pub pixel_size: f64,
     materials: HashMap<String, Material>,
+    undersides: HashMap<String, RgbaImage>,
     swamp: crate::swamp::Art,
     identities: BTreeMap<crate::identity::Kind, crate::identity::Art>,
 }
@@ -177,6 +179,12 @@ impl Renderer {
                 materials.insert(biome.id.clone(), materials["hearth"].tinted(biome));
             }
         }
+        let mut undersides = HashMap::new();
+        for b in &catalogue.biomes {
+            let path = root.join("undersides").join(format!("{}.png", b.id));
+            let art = image::open(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+            undersides.insert(b.id.clone(), art.into_rgba8());
+        }
         let identities = crate::identity::ALL
             .iter()
             .map(|&kind| Ok((kind, crate::identity::Art::load(&root.join("identities").join(kind.id()), kind)?)))
@@ -184,6 +192,7 @@ impl Renderer {
         Ok(Self {
             pixel_size: config.pixel_world_size,
             materials,
+            undersides,
             swamp: crate::swamp::Art::load(&root.join("swamp_identity"))?,
             identities,
         })

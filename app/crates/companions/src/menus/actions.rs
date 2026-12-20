@@ -260,6 +260,10 @@ impl crate::Main {
                 self.settings.sky_cycle_minutes = (*value).clamp(3, 60);
                 self.apply_settings(cx);
             }
+            Action::SkyVisits(value) => {
+                self.settings.sky_visits_per_hour = (*value).min(6);
+                self.apply_settings(cx);
+            }
             Action::WeatherFrequency(value) => {
                 self.settings.weather_frequency = (*value).min(100);
                 self.apply_settings(cx);

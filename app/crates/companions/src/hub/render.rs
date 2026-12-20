@@ -124,6 +124,7 @@ impl Render for HubView {
         self.prepare_hearth(window, cx);
         let lighting = self.world_lighting(window);
         let atmosphere = self.atmosphere(window);
+        let visitor = self.sky_visitor(window, cx);
         self.animate_next_frame(window, cx);
         let cam = self.camera;
         let s = cam.zoom;
@@ -345,6 +346,7 @@ impl Render for HubView {
             .child(ruler)
             .child(part("backdrop", backdrop))
             .child(part("atmosphere", atmosphere))
+            .children(visitor)
             .child(part("uber", self.uber_fx.distant(viewport, reduced)))
             .child(part("field", field))
             .child(part("effects", self.sanctuary_effects()))

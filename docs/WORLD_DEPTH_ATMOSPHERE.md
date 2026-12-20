@@ -1,14 +1,20 @@
 # World depth and atmospheric veils
 
-Both November 2026 handoffs are integrated into the native Hub. Workshop →
-Graphics exposes **Distant scenery**, **Atmospheric veils**, and **Still
-background**. The first two default on. Reduced motion also freezes background
-translation and parallax. Turning off veils retains the depth scenery/rear mist;
-turning off distant scenery restores the previous procedural Interstice.
+Workshop → World rendering → Distant scenery controls the background, veils,
+motion and **Sky visitors**. Turning off veils retains the depth scenery and
+rear mist. Turning off distant scenery restores the procedural Interstice.
+Reduced motion freezes background translation and parallax.
+
+Sky visitors cross behind the islands about twice an hour by default. The
+slider sets an average from one to six encounters per hour of watching the Hub.
+Slide it to zero to switch visits off. Reduced motion, a still background or
+disabled distant scenery hide visitors and pause the wait. See
+[Island undersides and sky visitors](adr/island-undersides-and-sky-visitors.md)
+for the timing and art rules.
 
 ## Assets and composition
 
-`app/assets/atmosphere` contains six original depth PNGs and four original veil
+`app/assets/atmosphere` contains the visitor sheets alongside six original depth PNGs and four original veil
 coverage PNGs, with the source manifests/profiles and a SHA-256 inventory. No
 source pixels were edited. Coverage alpha supplies the density directly; the
 redundant grayscale density images are not loaded. Textures are decoded once and
