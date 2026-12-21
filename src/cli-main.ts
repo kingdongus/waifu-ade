@@ -2,6 +2,7 @@
 import { clearings, describeClearings, removeClearing } from "./clearings.ts";
 import { routineCLI } from "./routines.ts";
 import { waifudexDispatchCLI } from "./waifudex-dispatch.ts";
+import { setupAntigravity } from "./antigravity-plugin.ts";
 import { harnessCatalog } from "./harness-settings.ts";
 import { memoryCLI } from "./memories.ts";
 import { inventoryCLI, type Submitter } from "./key-items.ts";
@@ -55,8 +56,9 @@ import {
 
 const HELP = `waifu — the command line of Waifu ADE: start, list and stop the waifus the app shows
 
-  waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID] [--no-worktree | --worktree-name NAME] [--base default|head|BRANCH] [-- AGENT ARGS...]
+  waifu spawn <claude|codex|opencode|antigravity|random> [--cwd DIR] [--character ID] [--no-worktree | --worktree-name NAME] [--base default|head|BRANCH] [-- AGENT ARGS...]
       start a waifu in herdr-core; the app shows it
+  waifu antigravity setup          install or refresh the local agy plugin for Waifu ADE
   waifu memory help                retrieve character memories and propose learnings
   waifu inventory help             manage the Key Items library (list, create, edit, move, delete)
   waifu quest help                 shared quest board: post, list, edit, delete, complete, fail
@@ -279,7 +281,7 @@ export function main(argv: string[]): number {
     case "spawn": {
       const agent = pos[0];
       if (!agent) {
-        console.error("usage: waifu spawn <claude|codex|opencode|random> [--cwd DIR] [--character ID]");
+        console.error("usage: waifu spawn <claude|codex|opencode|antigravity|random> [--cwd DIR] [--character ID]");
         return 2;
       }
       if (extra.length) userOnly("Passing launch options to the harness (after --)");
@@ -345,7 +347,7 @@ export function main(argv: string[]): number {
     case "rest": {
       if (pos.length !== 3 || !["preview", "apply", "settle"].includes(pos[0]))
         throw new Error(
-          "Usage: waifu rest preview|apply|settle <terminal> <spawn> [--agent claude|codex|opencode --mode resume|handoff --token TOKEN --brief-file FILE]",
+          "Usage: waifu rest preview|apply|settle <terminal> <spawn> [--agent claude|codex|opencode|antigravity --mode resume|handoff --token TOKEN --brief-file FILE]",
         );
       if (pos[0] === "settle") {
         userOnly("Settling a waifu's stopped session (rest settle)");
@@ -526,6 +528,11 @@ export function main(argv: string[]): number {
     }
     case "pack":
       return packCLI(pos);
+    case "antigravity":
+      if (rest.length !== 1 || rest[0] !== "setup") throw Error("Usage: waifu antigravity setup");
+      userOnly("Installing the Antigravity plugin");
+      console.log(setupAntigravity());
+      return 0;
     case "install":
       for (const n of install({ bin: opt["no-bin"] !== true })) console.log(n);
       return 0;

@@ -22,6 +22,7 @@ pub enum Agent {
     Claude,
     Codex,
     OpenCode,
+    Antigravity,
 }
 
 impl Agent {
@@ -30,6 +31,7 @@ impl Agent {
             Agent::Claude => "Claude",
             Agent::Codex => "Codex",
             Agent::OpenCode => "OpenCode",
+            Agent::Antigravity => "Antigravity",
         }
     }
 }
@@ -65,7 +67,7 @@ pub struct Roots {
     pub claude: PathBuf,
     pub codex: PathBuf,
     /// Public companion events, retained independently of chat truncation/GC.
-    pub opencode: PathBuf,
+    pub transcripts: PathBuf,
 }
 
 impl Roots {
@@ -73,7 +75,7 @@ impl Roots {
         let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
         let claude = std::env::var_os("CLAUDE_CONFIG_DIR").map(PathBuf::from).unwrap_or_else(|| home.join(".claude"));
         let codex = std::env::var_os("CODEX_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".codex"));
-        Roots { claude: claude.join("projects"), codex, opencode: StateDir::discover().path().join("transcripts/opencode") }
+        Roots { claude: claude.join("projects"), codex, transcripts: StateDir::discover().path().join("transcripts") }
     }
 }
 
@@ -84,7 +86,7 @@ struct File {
     updated: u64,
 }
 
-/// Claude's top-level transcripts (not its subagents') and every Codex rollout.
+/// Native Claude and Codex files plus public transcripts from companion plugins.
 fn session_files(roots: &Roots) -> Vec<File> {
     let mut out = Vec::new();
     let stat = |p: &Path| {
@@ -115,12 +117,14 @@ fn session_files(roots: &Roots) -> Vec<File> {
             }
         }
     }
-    for f in fs::read_dir(&roots.opencode).into_iter().flatten().flatten() {
-        let path = f.path();
-        if path.extension().is_some_and(|e| e == "jsonl")
-            && let Some((bytes, updated)) = stat(&path)
-        {
-            out.push(File { agent: Agent::OpenCode, path, bytes, updated });
+    for (dir, agent) in [("opencode", Agent::OpenCode), ("antigravity", Agent::Antigravity)] {
+        for f in fs::read_dir(roots.transcripts.join(dir)).into_iter().flatten().flatten() {
+            let path = f.path();
+            if path.extension().is_some_and(|e| e == "jsonl")
+                && let Some((bytes, updated)) = stat(&path)
+            {
+                out.push(File { agent, path, bytes, updated });
+            }
         }
     }
     out
@@ -202,7 +206,7 @@ fn describe(file: &File, titles: &HashMap<String, String>) -> Option<Session> {
                     first_prompt = Some(codex_text(p)).filter(|t| !t.trim().is_empty() && !is_context(t));
                 }
             }
-            Agent::OpenCode => {
+            Agent::OpenCode | Agent::Antigravity => {
                 if e["type"] == "session" && id.is_empty() {
                     id = e["id"].as_str().unwrap_or_default().to_owned();
                     cwd = e["cwd"].as_str().unwrap_or_default().to_owned();
@@ -356,6 +360,7 @@ fn chat_log(text: &str, archived: bool) -> Option<ChatLog> {
         "claude" => Agent::Claude,
         "codex" => Agent::Codex,
         "opencode" => Agent::OpenCode,
+        "antigravity" => Agent::Antigravity,
         _ => return None,
     };
     let companion = Companion {
@@ -556,11 +561,11 @@ pub fn read_session(path: &Path, agent: Agent) -> io::Result<Vec<Entry>> {
     Ok(match agent {
         Agent::Claude => claude_entries(&text),
         Agent::Codex => codex_entries(&text),
-        Agent::OpenCode => opencode_entries(&text),
+        Agent::OpenCode | Agent::Antigravity => plugin_entries(&text),
     })
 }
 
-fn opencode_entries(text: &str) -> Vec<Entry> {
+fn plugin_entries(text: &str) -> Vec<Entry> {
     let mut out = Builder::new();
     let mut seen = HashSet::new();
     for line in text.lines() {
@@ -870,6 +875,25 @@ pub fn files_containing(paths: &[PathBuf], query: &str) -> HashSet<PathBuf> {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn antigravity_archive_finds_the_companion_and_its_replies() {
+        let root = std::env::temp_dir().join(format!("antigravity-archive-{}", std::process::id()));
+        let roots = Roots { claude: root.join("claude"), codex: root.join("codex"), transcripts: root.join("transcripts") };
+        let dir = roots.transcripts.join("antigravity");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("conversation.jsonl"), concat!(
+            r#"{"type":"session","id":"conversation","cwd":"/project","ts":100,"companion":{"character":"mina","spawn":"sp1","terminal":"t1"}}"#, "\n",
+            r#"{"type":"prompt","id":"u","text":"Which folder?"}"#, "\n",
+            r#"{"type":"reply","id":"a","text":"The project root."}"#, "\n",
+        )).unwrap();
+        let files = session_files(&roots);
+        let session = describe(&files[0], &Default::default()).unwrap();
+        assert_eq!(session.agent, Agent::Antigravity);
+        assert_eq!(session.companion.unwrap().terminal, "t1");
+        assert!(matches!(read_session(&session.path,session.agent).unwrap().as_slice(),
+            [Entry::Prompt{context:false,..},Entry::Reply{text,..}] if text=="The project root."));
+        fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
     fn opencode_archive_keeps_identity_and_public_conversation() {
         let root = std::env::temp_dir().join(format!("opencode-archive-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
@@ -969,7 +993,7 @@ mod tests {
     fn sessions_are_listed_titled_and_matched_to_their_companions() {
         let root = std::env::temp_dir().join(format!("transcripts-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
-        let roots = Roots { claude: root.join("claude/projects"), codex: root.join("codex"), opencode: root.join("opencode") };
+        let roots = Roots { claude: root.join("claude/projects"), codex: root.join("codex"), transcripts: root.join("transcripts") };
         let state = StateDir::new(root.join("state"));
         // A companion in the main checkout: only its chat log can tell.
         let said = "Round 2 on Vera's \"#32\" is done, with verdict SHIP-WITH-FIXES and two nits.";

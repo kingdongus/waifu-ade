@@ -279,6 +279,22 @@ Replies, tools, approvals, questions, subagents, and task lists appear in the ap
 
 The Archive retains public OpenCode companion conversations under the companion state directory's `transcripts/opencode/`, including after dismissal. It does not import unrelated OpenCode sessions from its database. Nothing here changes your global OpenCode config or auto-approves tools. Tested with OpenCode 1.19.5; [plugin API](https://opencode.ai/v1/docs/plugins/).
 
+## Antigravity CLI
+
+This experimental integration uses Google's [Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli) (`agy` 1.6.1). Install it and Waifu ADE, then run these commands from your own terminal.
+
+```sh
+agy login
+waifu antigravity setup
+waifu spawn antigravity --cwd ~/code/your-project
+```
+
+Setup installs a local `waifu-ade` [plugin](https://antigravity.google/docs/build-plugins/). Run setup again if you move the checkout. To remove the plugin, run `agy plugin uninstall waifu-ade`. The plugin connects only to a matching Waifu ADE terminal and spawn. Its hooks inject the character and applicable instructions into the Google conversation. Public prompts and replies are kept in the Archive under `transcripts/antigravity/` in the companion state folder.
+
+Choose Antigravity in Workshop → Projects or pin it to a character in Workshop → Waifus. Once signed in with the plugin enabled, it's eligible for random selection. Turn off its switch to exclude it. Choose a model variant from `agy models` or keep the CLI default. Rest at the Inn resumes by conversation ID after the first turn.
+
+Use the embedded terminal for permissions and questions. If a turn stays busy, check there first. Escape interrupts the current stream. The Hub tracks turns, while provider quota, context usage and individual subagents are unavailable. Use `/credits` inside Antigravity to check credit usage.
+
 ## Custom portraits
 
 Your own portraits: a folder with one subfolder per character holding `idle.png`,

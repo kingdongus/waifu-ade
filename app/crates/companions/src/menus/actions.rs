@@ -213,7 +213,7 @@ impl crate::Main {
                 if key == "harness" {
                     if value.is_empty() {
                         self.settings.character_harnesses.remove(id);
-                    } else if ["claude", "codex", "opencode"].contains(&value.as_str()) {
+                    } else if crate::AgentChoice::ALL.iter().any(|a| a.id == value) {
                         let pref = self.settings.character_harnesses.entry(id.clone()).or_default();
                         if pref.harness != *value {
                             pref.harness = value.clone();
@@ -234,7 +234,7 @@ impl crate::Main {
                 self.apply_settings(cx);
             }
             Action::Harness(id, key, value) => {
-                if !["claude", "codex", "opencode"].contains(&id.as_str()) {
+                if !crate::AgentChoice::ALL.iter().any(|a| a.id == id) {
                     return;
                 }
                 let pref = self.settings.harnesses.entry(id.clone()).or_default();

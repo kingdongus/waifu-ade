@@ -13,7 +13,7 @@ test("random UI selection only draws enabled installed harnesses and reports an 
   try {
     assert.deepEqual(harnessPreferences(), {});
     const write = (harnesses: unknown) => writeFileSync(join(home, "app-settings.json"), JSON.stringify({ harnesses }));
-    write({ claude: { enabled: false }, opencode: { enabled: false } });
+    write({ claude: { enabled: false }, opencode: { enabled: false }, antigravity: { enabled: false } });
     assert.equal(
       randomAdapter(
         (n) => {
@@ -32,7 +32,7 @@ test("random UI selection only draws enabled installed harnesses and reports an 
         ),
       /No enabled harness/,
     );
-    write({ claude: { enabled: false }, codex: { enabled: false }, opencode: { enabled: false } });
+    write({ claude: { enabled: false }, codex: { enabled: false }, opencode: { enabled: false }, antigravity: { enabled: false } });
     assert.throws(
       () =>
         randomAdapter(

@@ -550,7 +550,7 @@ impl ChatView {
     }
 
     fn status_word(&self, cx: &App) -> Option<String> {
-        if self.term_info(cx).2.as_deref() == Some("opencode") {
+        if matches!(self.term_info(cx).2.as_deref(), Some("opencode" | "antigravity")) {
             return self.file_status.map(|f| f.as_str().to_owned());
         }
         self.core.read(cx).terminal(&self.terminal).and_then(|t| t.status.as_ref()).map(|s| s.state.clone())

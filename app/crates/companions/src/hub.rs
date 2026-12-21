@@ -493,7 +493,7 @@ impl HubView {
             let spawn = c.spawn.clone().unwrap_or_default();
             let state = if asking {
                 Some("blocked".to_string())
-            } else if c.agent.as_deref() == Some("opencode") {
+            } else if matches!(c.agent.as_deref(), Some("opencode" | "antigravity")) {
                 self.reports.face(&t.address, &spawn).map(|face| face.as_str().to_owned())
             } else {
                 t.status.as_ref().map(|s| s.state.clone())

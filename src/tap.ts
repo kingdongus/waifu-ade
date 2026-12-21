@@ -246,6 +246,10 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
   const currentSpawn = readSpawn(terminal);
   if (currentSpawn && currentSpawn.spawn !== a.spawn) return;
   if (a.agent === "opencode" && (currentSpawn?.spawn !== a.spawn || currentSpawn.agent !== "opencode")) return;
+  if (a.agent === "antigravity") {
+    if (currentSpawn?.agent !== "antigravity" || currentSpawn.spawn !== a.spawn || env.WAIFU_AGY_SPAWN !== a.spawn) return;
+    a.character = currentSpawn.character;
+  }
   const input = stdin();
   if (a.agent === "claude") {
     try {
@@ -317,6 +321,9 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
     } catch {}
   }
   const result = adapter(a.agent).tap({ event: a.event, stdin: input, args: a.rest, terminal });
+  if (a.agent === "antigravity" && result.context) {
+    process.stdout.write(JSON.stringify({ injectSteps: [{ systemMessage: { systemMessage: result.context } }] }));
+  }
   if (!result.status && !result.you && !result.steered?.length && !result.says?.length && !result.end && !result.episode) return;
   ensureStateDirs();
   applyTap(result, { terminal, character: a.character, agent: a.agent, spawn: a.spawn, now: now() });

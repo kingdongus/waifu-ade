@@ -196,7 +196,7 @@ impl Render for InnView {
         }
         if let Some(p) = &self.preview {
             el = el.child("Harness").child(div().flex().flex_wrap().gap(px(crate::tokens::space::S)).children(
-                [("claude", "Claude"), ("codex", "Codex"), ("opencode", "OpenCode")].into_iter().map(|(id, name)| {
+                crate::AgentChoice::ALL.into_iter().map(|crate::AgentChoice { id, title: name }| {
                     self.spot(
                         &format!("inn-agent-{id}"),
                         button(format!("inn-agent-{id}"), format!("{} {name}", if self.agent == id { "●" } else { "○" })),

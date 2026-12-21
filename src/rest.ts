@@ -116,6 +116,7 @@ export function resumeArgs(agent: string, session: string): string[] {
   if (!validSession(session)) throw new Error("Invalid conversation ID.");
   if (agent === "claude") return ["--resume", session];
   if (agent === "codex") return ["resume", session];
+  if (agent === "antigravity") return ["--conversation", session];
   if (agent === "opencode") return ["--session", session];
   throw new Error("Unknown harness.");
 }
@@ -125,6 +126,13 @@ export function freshArgs(extra: string[], agent = "codex"): string[] {
   const out: string[] = [];
   for (let i = 0; i < extra.length; i++) {
     const a = extra[i];
+    if (agent === "antigravity") {
+      if (["--conversation", "--prompt-interactive", "-i"].includes(a)) {
+        i++;
+        continue;
+      }
+      if (/^(?:--conversation|--prompt-interactive|-i|-r)=/.test(a)) continue;
+    }
     if (["--resume", "-r", "--session", "-s", "--session-id", "--prompt"].includes(a)) {
       i++;
       continue;
@@ -291,6 +299,7 @@ export function restCompanion(
       character = findCharacter(rec.character);
     if (!character)
       throw new Error(`${rec.character} is not in the cast any more: build the pack that has this character (waifu pack list).`);
+    agent.check?.();
     const command = agentCommand(agent.program); // Fail before stopping anything if not installed.
     companionPrompt(character, preview.project); // Likewise corrupt/oversized memory.
     const extra = [

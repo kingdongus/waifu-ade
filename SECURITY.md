@@ -1,6 +1,6 @@
 # Security
 
-Waifu ADE starts real coding agents (Claude Code, Codex, OpenCode) with access to your
+Waifu ADE starts real coding agents (Claude Code, Codex, OpenCode, Antigravity CLI) with access to your
 local projects. Use the agents' own permission controls and review their changes before
 merging them. A waifu's personality is a prompt, not a security boundary.
 
@@ -21,6 +21,16 @@ What an agent cannot do on its own:
   a worktree removal until you unlock that waifu.
 - Open anything by a link in a chat other than plain folders, documents, source, images
   and media. A link to an app, script, installer or similar opens its folder instead.
+
+## Antigravity CLI
+
+Only the user can run `waifu antigravity setup`. It installs or replaces the
+`waifu-ade` plugin in Google's local plugin directory. Its command runs the
+`bin/waifu` in the checkout used for setup. Choose a trusted checkout. Companion
+instructions, including applicable Key Items and memories, become part of the
+Google conversation. As with other harnesses, check these before using a new
+provider. The plugin registers no permission decisions. Use the terminal to
+approve or decline requests. Remove it with `agy plugin uninstall waifu-ade`.
 
 ## Known limits
 

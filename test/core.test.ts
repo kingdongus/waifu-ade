@@ -15,7 +15,7 @@ import { section } from "../src/jsonl.ts";
 import { lastTurnEntries, startsTurn } from "../src/activity.ts";
 import { createHash } from "node:crypto";
 import { asyncQuestion, codex, findRollout, questionReply, trustedEntries, trustFolder, turnContent } from "../src/adapters/codex.ts";
-import { randomAdapter } from "../src/adapters/index.ts";
+import { ADAPTERS, randomAdapter } from "../src/adapters/index.ts";
 import { broadcast, dismiss, addProjectWorktree, addToWorktree, pickCharacter, spawn, release } from "../src/commands.ts";
 import { castOf, chooseCharacter } from "../src/cast.ts";
 import { Herdr, HerdrError, normalizeLabels, type RunResult } from "../src/herdr.ts";
@@ -1151,16 +1151,17 @@ test("worktree random selection prefers absent characters and permits repeats on
 });
 
 test("random harness choice gives each installed backend one slot and never draws an unavailable one", () => {
-  for (const [index, expected] of ["claude", "codex", "opencode"].entries()) {
+  const choices = Object.values(ADAPTERS);
+  for (const [index, expected] of choices.entries()) {
     assert.equal(
       randomAdapter(
         (n) => {
-          assert.equal(n, 3);
+          assert.equal(n, choices.length);
           return index;
         },
         () => true,
       ).id,
-      expected,
+      expected.id,
     );
     assert.equal(
       randomAdapter(
@@ -1168,9 +1169,9 @@ test("random harness choice gives each installed backend one slot and never draw
           assert.equal(n, 1);
           return 0;
         },
-        (program) => program === expected,
+        (program) => program === expected.program,
       ).id,
-      expected,
+      expected.id,
     );
   }
   assert.throws(

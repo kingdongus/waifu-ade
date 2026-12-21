@@ -37,9 +37,9 @@ impl Member {
         format!("{}:{}", self.terminal, self.spawn)
     }
 
-    /// A local companion on Claude or Codex can launch another here.
+    /// A local companion on a supported harness can launch another here.
     pub fn can_launch(&self) -> bool {
-        !self.terminal.contains('/') && matches!(self.agent.as_str(), "claude" | "codex" | "opencode")
+        !self.terminal.contains('/') && matches!(self.agent.as_str(), "claude" | "codex" | "opencode" | "antigravity")
     }
 }
 

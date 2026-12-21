@@ -1,9 +1,15 @@
 import { spawnSync } from "node:child_process";
-import { home } from "./paths.ts";
+import { home, waifuHome } from "./paths.ts";
 import { findBin } from "./herdr.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { waifuHome } from "./paths.ts";
+import { ADAPTERS } from "./adapters/registry.ts";
+
+import { antigravityIssue } from "./antigravity-plugin.ts";
+
+export function harnessAvailable(program: string) {
+  return program === "agy" ? !antigravityIssue() : !!findBin(program);
+}
 
 export type HarnessPreference = { enabled?: boolean; model?: string; efforts?: Record<string, string> };
 export type CharacterHarnessPreference = { harness?: string; model?: string; efforts?: Record<string, string> };
@@ -33,15 +39,15 @@ export function characterLaunch(
   fallback: (overrideBlocked?: boolean) => string,
   extra: string[],
   settings = launchPreferences(),
-  available: (id: string) => boolean = (id) => findBin(id) !== null,
+  available: (program: string) => boolean = harnessAvailable,
 ): { agent: string; extra: string[] } {
   const pref = settings.character_harnesses?.[character];
   const harness = pref?.harness;
   if (
     harness &&
-    ["claude", "codex", "opencode"].includes(harness) &&
+    Object.hasOwn(ADAPTERS, harness) &&
     settings.harnesses?.[harness]?.enabled !== false &&
-    available(harness)
+    available(ADAPTERS[harness].program)
   ) {
     return { agent: harness, extra: harnessArgs(harness, extra, { [harness]: pref }) };
   }
@@ -61,7 +67,7 @@ export function harnessArgs(agent: string, extra: string[], prefs = harnessPrefe
     effort = p.efforts?.[model] || "";
   const args: string[] = [];
   if (model) args.push("--model", agent === "opencode" && effort ? `${model}#${effort}` : model);
-  if (effort && !hasEffort && agent === "claude") args.push("--effort", effort);
+  if (effort && !hasEffort && (agent === "claude" || agent === "antigravity")) args.push("--effort", effort);
   if (effort && !hasEffort && agent === "codex") args.push("-c", `model_reasoning_effort=${JSON.stringify(effort)}`);
   return [...args, ...extra];
 }
@@ -70,8 +76,8 @@ export type ModelChoice = { id: string; efforts: string[] };
 export type HarnessChoice = { id: string; installed: boolean; models: ModelChoice[]; error?: string };
 
 export function harnessCatalog(): HarnessChoice[] {
-  return ["claude", "codex", "opencode"].map((id) => {
-    const bin = findBin(id);
+  return Object.values(ADAPTERS).map(({ id, program }) => {
+    const bin = findBin(program);
     const row: HarnessChoice = { id, installed: !!bin, models: [] };
     if (id === "claude")
       row.models = ["sonnet", "opus", "fable", "haiku"].map((id) => ({ id, efforts: ["low", "medium", "high", "xhigh", "max"] }));
@@ -88,6 +94,17 @@ export function harnessCatalog(): HarnessChoice[] {
         row.error = "Open Codex once to refresh its model catalog, or enter a model ID.";
       }
     }
+    if (id === "antigravity") {
+      const issue = antigravityIssue(bin);
+      if (issue) {
+        row.installed = false;
+        row.error = issue;
+      } else {
+        const models = spawnSync(bin!, ["models"], { encoding: "utf8", timeout: 5000 });
+        if (models.status === 0) row.models = antigravityModels(models.stdout);
+        if (!row.models.length) row.error = "Enter a model from agy models or use the Antigravity default.";
+      }
+    }
     if (id === "opencode" && bin) {
       const result = spawnSync(bin, ["models", "--verbose"], { encoding: "utf8", timeout: 8000, maxBuffer: 16 * 1024 * 1024 });
       if (result.status === 0) {
@@ -102,4 +119,18 @@ export function harnessCatalog(): HarnessChoice[] {
     }
     return row;
   });
+}
+
+// agy models lists a selectable ID followed by its display name. Different
+// effort variants have distinct IDs, so keep the full ID as advertised.
+export function antigravityModels(output: string): ModelChoice[] {
+  const ids = new Set<string>();
+  for (const line of output.split("\n")) {
+    const id = line
+      .trim()
+      .replace(/^[-*•]\s+/, "")
+      .split(/\s+/)[0];
+    if (/^[a-z0-9][a-z0-9._/]*-[a-z0-9._/-]+$/.test(id)) ids.add(id);
+  }
+  return [...ids].map((id) => ({ id, efforts: [] }));
 }

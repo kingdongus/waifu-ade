@@ -9,7 +9,8 @@ the development history is not part of it.
 - herdr-core 0.1.19 validated locally.
 - Claude Code 2.1.319 and Codex CLI 0.167.0 used during development.
 - Rust app: OpenCode 1.19.5, using its per-process plugin API. OpenCode 2 is not yet validated.
-- An authenticated Claude Code or Codex installation. Provider access and usage
+- Antigravity CLI 1.6.1 (experimental). Plugin installation and terminal startup checked locally. A signed-in agent turn remains unverified.
+- An authenticated installation of your chosen harness. Provider access and usage
   costs are separate; no account or API credentials ship with this project.
 - Linux, Windows, and Intel Macs have not been validated.
 

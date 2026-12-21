@@ -1168,9 +1168,10 @@ impl MenuView {
 
     /// Which harnesses, models and efforts new companions get.
     pub(super) fn workshop_harnesses(&mut self, mut body: Div, s: &AppSettings, window: &mut Window, cx: &mut Context<Self>) -> Div {
-        if self.shows("companions", "harness model effort companions waifus") {
+        if self.shows("companions", "harness model effort companions waifus antigravity agy") {
             body = body.child(self.label("Choose harnesses for random waifus. Model and effort choices apply to new sessions."));
-            for (id, title) in [("claude", "Claude Code"), ("codex", "Codex"), ("opencode", "OpenCode")] {
+            for crate::AgentChoice { id, title } in crate::AgentChoice::ALL {
+                let title = if id == "claude" { "Claude Code" } else { title };
                 let pref = s.harnesses.get(id).cloned().unwrap_or_default();
                 let info = self.harness_catalog.iter().find(|h| h.id == id).cloned();
                 let mut models = vec![(String::new(), "Harness default".into())];
@@ -1247,7 +1248,7 @@ impl MenuView {
                         ))
                         .child(div().w(px(140.)).flex_none().child(effort));
                 let mut row = div().flex().flex_col().gap(px(crate::tokens::space::S)).child(line);
-                if info.as_ref().is_some_and(|i| !i.installed) {
+                if info.as_ref().is_some_and(|i| !i.installed && i.error.is_none()) {
                     row = row.child(self.label("Not installed"));
                 }
                 if let Some(error) = info.and_then(|i| i.error) {
@@ -1293,6 +1294,7 @@ impl MenuView {
                         ("claude".into(), "Claude Code".into()),
                         ("codex".into(), "Codex".into()),
                         ("opencode".into(), "OpenCode".into()),
+                        ("antigravity".into(), "Antigravity".into()),
                     ],
                     pref.harness.clone(),
                     move |value| Action::CharacterHarness(edit_id.clone(), "harness".into(), value),

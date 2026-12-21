@@ -49,6 +49,23 @@ const CODEX: &[(&str, &str)] = &[
     ("goal", "Manage a task goal"),
     ("fast", "Fast mode"),
 ];
+const ANTIGRAVITY: &[(&str, &str)] = &[
+    ("compact", "Summarize context"),
+    ("config", "Settings"),
+    ("credits", "Remaining AI credits"),
+    ("diff", "Review changes"),
+    ("effort", "Choose reasoning effort"),
+    ("exit", "Exit Antigravity"),
+    ("help", "Available commands"),
+    ("hooks", "Inspect active hooks"),
+    ("mcp", "MCP connections"),
+    ("model", "Choose a model"),
+    ("permissions", "Permission settings"),
+    ("plan", "Plan mode"),
+    ("plugin", "Manage plugins"),
+    ("rename", "Rename this session"),
+    ("resume", "Resume a conversation"),
+];
 const OPENCODE: &[(&str, &str)] = &[
     ("connect", "Connect a provider"),
     ("compact", "Summarize context"),
@@ -78,7 +95,7 @@ pub struct SlashCommand {
 
 /// Whether `/name` is a built-in command of any harness: a snippet may not take such a name.
 pub fn is_harness_command(name: &str) -> bool {
-    [COMMON, CLAUDE, CODEX, OPENCODE].iter().any(|list| list.iter().any(|(n, _)| *n == name))
+    [COMMON, CLAUDE, CODEX, OPENCODE, ANTIGRAVITY].iter().any(|list| list.iter().any(|(n, _)| *n == name))
 }
 
 /// Commands matching a draft like `/co` (nothing once the draft has a space).
@@ -88,12 +105,14 @@ pub fn slash_matches(agent: &str, draft: &str) -> Vec<SlashCommand> {
         "claude" => CLAUDE,
         "codex" => CODEX,
         "opencode" => OPENCODE,
+        "antigravity" => ANTIGRAVITY,
         _ => return vec![],
     };
     if !valid {
         return vec![];
     }
-    let mut all: BTreeMap<&str, &str> = if agent == "opencode" { BTreeMap::new() } else { COMMON.iter().copied().collect() };
+    let mut all: BTreeMap<&str, &str> =
+        if matches!(agent, "opencode" | "antigravity") { BTreeMap::new() } else { COMMON.iter().copied().collect() };
     all.extend(extra.iter().copied());
     let lower = draft.to_lowercase();
     // JS sorts with localeCompare; for these lowercase ASCII names that is byte order.

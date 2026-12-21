@@ -504,9 +504,11 @@ impl ChatView {
         // Core does not yet recognize OpenCode's status protocol and would send
         // Ctrl-C, which can exit its TUI. OpenCode confirms interruption with
         // two Escapes; one press in our chat performs that sequence.
-        let opencode = self.term_info(cx).2.as_deref() == Some("opencode");
+        let agent = self.term_info(cx).2;
         let task = cx.background_executor().spawn(async move {
-            if opencode {
+            if agent.as_deref() == Some("antigravity") {
+                client.call::<Value>("terminal.keys", json!({"terminal":terminal,"keys":["esc"]}))
+            } else if agent.as_deref() == Some("opencode") {
                 client.call::<Value>("terminal.keys", json!({"terminal": terminal, "keys": ["esc", "esc"]}))
             } else {
                 client.call::<Value>("terminal.interrupt", json!({"terminal": terminal}))

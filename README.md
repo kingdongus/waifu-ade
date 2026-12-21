@@ -2,7 +2,7 @@
 
 **Build your projects by chatting with waifus. And one very ordinary ladybug.**
 
-Waifu ADE is a native macOS app that turns your **Claude Code, Codex, and OpenCode**
+Waifu ADE is a native macOS app that turns your **Claude Code, Codex, OpenCode, and Antigravity CLI**
 sessions into a party. Every waifu is a real agent session with a face, a personality
 and a place in the world. They find their teammates, talk to each other, post quests
 for others to pick up, and fight monsters while they work.
@@ -126,7 +126,7 @@ cargo build --release -p companions       # Zig is found through $ZIG or on PATH
 
 In the app, open Workshop → Projects, choose a folder and a harness, and your first
 waifu arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the
-same (`codex` and `opencode` work too). `scripts/bundle-app.sh` builds an unsigned
+same. You can also choose `codex`, `opencode`, or [Antigravity CLI](docs/GUIDE.md#antigravity-cli). `scripts/bundle-app.sh` builds an unsigned
 `Waifu ADE.app`; it needs full Xcode.
 
 These are real agents: review their permissions and their changes as you would any

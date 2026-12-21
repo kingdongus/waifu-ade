@@ -1,15 +1,12 @@
-import { harnessPreferences } from "../harness-settings.ts";
-import { claude } from "./claude.ts";
-import { codex } from "./codex.ts";
-import { opencode } from "./opencode.ts";
+import { harnessAvailable, harnessPreferences } from "../harness-settings.ts";
 import type { Adapter } from "./types.ts";
 import { randomInt } from "node:crypto";
-import { findBin } from "../herdr.ts";
 
-export const ADAPTERS: Record<string, Adapter> = { claude, codex, opencode };
+import { ADAPTERS } from "./registry.ts";
+export { ADAPTERS };
 
 export function adapter(id: string): Adapter {
-  const a = ADAPTERS[id];
+  const a = Object.hasOwn(ADAPTERS, id) && ADAPTERS[id];
   if (!a) throw new Error(`unknown agent ${JSON.stringify(id)}: use ${Object.keys(ADAPTERS).join(" or ")}`);
   return a;
 }
@@ -17,13 +14,13 @@ export function adapter(id: string): Adapter {
 /** A fresh, equal-probability draw from the supported harnesses installed here. */
 export function randomAdapter(
   random: (n: number) => number = randomInt,
-  available: (program: string) => boolean = (program) => findBin(program) !== null,
+  available: (program: string) => boolean = harnessAvailable,
 ): Adapter {
   const preferences = harnessPreferences();
   const choices = Object.values(ADAPTERS).filter((a) => preferences[a.id]?.enabled !== false && available(a.program));
   if (!choices.length)
     throw new Error(
-      "No enabled harness is installed. Enable an installed harness in Settings → Companions, or install Claude Code, Codex, or OpenCode.",
+      "No enabled harness is installed. Enable an installed harness in Workshop → Waifus, or install Claude Code, Codex, OpenCode, or Antigravity CLI.",
     );
   return choices[random(choices.length)];
 }

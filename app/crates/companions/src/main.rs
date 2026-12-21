@@ -945,10 +945,11 @@ pub(crate) struct AgentChoice {
 }
 
 impl AgentChoice {
-    pub const ALL: [AgentChoice; 3] = [
+    pub const ALL: [AgentChoice; 4] = [
         AgentChoice { id: "claude", title: "Claude" },
         AgentChoice { id: "codex", title: "Codex" },
         AgentChoice { id: "opencode", title: "OpenCode" },
+        AgentChoice { id: "antigravity", title: "Antigravity" },
     ];
 }
 

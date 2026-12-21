@@ -34,6 +34,8 @@ export interface Said {
 
 /** What a hook invocation told us. Every field is optional. */
 export interface TapResult {
+  /** One-time private instruction returned to the local Antigravity hook. */
+  context?: string;
   /** Authoritative turn lifecycle, separate from the UI's inferred status. */
   episode?: import("../episodes.ts").EpisodeSignal;
   sessionId?: string;
@@ -71,9 +73,11 @@ export interface TapInput {
 }
 
 export interface Adapter {
-  id: "claude" | "codex" | "opencode";
+  id: "claude" | "codex" | "opencode" | "antigravity";
   /** The executable started in the terminal. */
   program: string;
+  /** Check prerequisites before creating a worktree or replacing a session. */
+  check?(): void;
   /** Runs before the terminal starts; returns warnings for the user. Failures must not block the launch. */
   prepare?(ctx: LaunchContext): string[];
   launch(ctx: LaunchContext): Launch;

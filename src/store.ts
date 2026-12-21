@@ -276,9 +276,9 @@ export function readStatus(terminal: string): StatusRecord | null {
   return readJson<StatusRecord>(paths.status(terminal));
 }
 
-/** Core does not report OpenCode status yet; its plugin owns that session's state. */
+/** Plugin harnesses report state directly, outside the core's status protocol. */
 export function companionStatus(terminal: HcTerminal): string | undefined {
-  if (terminal.labels[LABEL.agent] === "opencode" && !terminal.address.includes("/")) {
+  if (["opencode", "antigravity"].includes(terminal.labels[LABEL.agent]) && !terminal.address.includes("/")) {
     const local = readStatus(terminal.address);
     if (local && local.spawn === terminal.labels[LABEL.spawn]) return local.status;
   }

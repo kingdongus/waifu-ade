@@ -13,6 +13,7 @@ curl -fsSL https://releases.herdr.dev/core/install.sh | sh
 Install [Claude Code](https://claude.com/claude-code) or
 [Codex CLI](https://github.com/openai/codex), then authenticate it in a terminal.
 The app also supports [OpenCode 1.x](https://opencode.ai/v1/docs/). Install it with `npm install -g opencode-ai@1` and use `/connect` to configure a provider, then `waifu spawn opencode --cwd ~/code/your-project`.
+For [Antigravity CLI](GUIDE.md#antigravity-cli), install `agy` and sign in. After installing Waifu ADE, run `waifu antigravity setup` from your own terminal.
 See [tested versions and limitations](RELEASE.md). Provider usage costs are separate.
 
 To build the app you also need a Rust toolchain (1.95 or newer, from

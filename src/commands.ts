@@ -26,7 +26,8 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { hookSettings, installStatusDispatcher, preserveStatusLine, shellQuote } from "./adapters/claude.ts";
-import { adapter, randomAdapter } from "./adapters/index.ts";
+import { antigravityIssue } from "./antigravity-plugin.ts";
+import { ADAPTERS, adapter, randomAdapter } from "./adapters/index.ts";
 import { Herdr, HerdrError, findBin, type HcTerminal } from "./herdr.ts";
 import { castOf, chooseCharacter, companions, type CastMember, type Stage } from "./cast.ts";
 import { plainText } from "./normalize.ts";
@@ -66,7 +67,7 @@ export function addToWorktree(terminal: string, h = new Herdr(), random: (n: num
   const source = live.find((t) => t.address === terminal && t.state === "live");
   if (!source || terminal.includes("/")) throw new Error("Choose a live local companion to add to this worktree.");
   const sourceAgent = source.labels[LABEL.agent];
-  if (!["claude", "codex", "opencode"].includes(sourceAgent)) throw new Error("Cannot determine this companion’s agent backend.");
+  if (!Object.hasOwn(ADAPTERS, sourceAgent)) throw new Error("Cannot determine this companion’s agent backend.");
   const folder = source.labels[LABEL.worktree] || source.cwd;
   if (!folder) throw new Error("Cannot determine this companion’s worktree.");
   const workspace = prepareWorkspace(folder, "", "", false);
@@ -86,7 +87,7 @@ export function addProjectWorktree(
     throw new Error("This companion's folder is not a Git repository, so no worktree can branch from it.");
   const source = h.terminals().find((t) => t.address === terminal && t.state === "live" && t.labels[LABEL.spawn] === expectedSpawn);
   const sourceAgent = source?.labels[LABEL.agent];
-  if (!sourceAgent || !["claude", "codex", "opencode"].includes(sourceAgent)) throw new Error("Choose a local companion in this project.");
+  if (!sourceAgent || !Object.hasOwn(ADAPTERS, sourceAgent)) throw new Error("Choose a local companion in this project.");
   return spawn({ agent: "random", random, cwd: workspace.project, worktree: true, stage: { project: workspace.project } }, h); // a new worktree: a character free in this project
 }
 
@@ -192,6 +193,7 @@ export function spawn(opts: SpawnOptions, h = new Herdr()): SpawnResult {
   );
   const agent = adapter(selection.agent);
   opts = { ...opts, extra: selection.extra };
+  agent.check?.();
   const command = agentCommand(agent.program);
   const spawnId = opts.plannedSpawn ?? randomBytes(4).toString("hex");
   const parent = opts.parent === undefined ? spawnedBy(process.env.HC_TERMINAL_ID, terminals) : (opts.parent ?? undefined);
@@ -625,6 +627,8 @@ export function doctor(h = new Herdr()): Check[] {
   });
   const codexV = version("codex");
   checks.push({ ok: codexV === null ? "warn" : true, what: "Codex CLI", detail: codexV ?? "not found" });
+  const issue = antigravityIssue();
+  checks.push({ ok: issue ? "warn" : true, what: "Antigravity CLI", detail: issue ?? version("agy") ?? "ready" });
   const opencodeV = version("opencode");
   checks.push({ ok: opencodeV === null ? "warn" : true, what: "OpenCode", detail: opencodeV ?? "not found" });
   const dir = stateDir();

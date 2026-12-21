@@ -47,7 +47,7 @@ impl Main {
                     .items_center()
                     .child(text_box(&self.project_text, false).flex_1().min_w(px(160.)).py(px(4.)))
                     .child(self.reach("project-browse", button("project-browse".into(), "Browse…".into()), cx).on_click(cx.listener(|this, _, _, cx| this.browse_project(cx))))
-                    .child(div().w(px(112.)).flex_none().child(Select::new(&self.project_agent).id("project-agent").placeholder("Harness")))
+                    .child(div().w(px(134.)).flex_none().child(Select::new(&self.project_agent).id("project-agent").placeholder("Harness")))
                     .child(
                         div().flex_none().child(Checkbox::new("project-main").label("Main checkout").checked(self.project_main).on_click(move |checked, _, cx| {
                             let _ = weak.update(cx, |m, cx| {

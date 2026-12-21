@@ -35,6 +35,6 @@ notices remain applicable:
   original licensing is preserved; this code is not covered by the AI-generation
   statement above. Other Rust dependencies retain their respective licenses.
 
-Herdr, Claude Code, Codex, OpenCode, and character/franchise names remain associated with
+Herdr, Claude Code, Codex, OpenCode, Google Antigravity, and character/franchise names remain associated with
 their respective owners. This is an independent community project. The project
 license does not grant third-party trademark or character rights.

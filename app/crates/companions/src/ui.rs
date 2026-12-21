@@ -26,6 +26,7 @@ pub fn harness_badge(agent: &str) -> Option<Div> {
         "claude" => "Claude",
         "codex" => "Codex",
         "opencode" => "OpenCode",
+        "antigravity" => "Antigravity",
         other => other,
     };
     Some(

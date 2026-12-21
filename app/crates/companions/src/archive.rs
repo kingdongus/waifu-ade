@@ -1243,6 +1243,7 @@ fn avatar(repo: &Path, s: &Session) -> AnyElement {
                 Agent::Claude => "C",
                 Agent::Codex => "X",
                 Agent::OpenCode => "O",
+                Agent::Antigravity => "A",
             })
             .into_any_element(),
     }
