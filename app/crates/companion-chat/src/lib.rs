@@ -10,6 +10,7 @@ pub mod extras;
 pub mod fx;
 pub mod layout;
 pub mod links;
+pub mod persistent;
 pub mod portrait;
 pub mod snippets;
 pub mod text;

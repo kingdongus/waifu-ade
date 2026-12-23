@@ -43,6 +43,12 @@ Click a waifu to chat. The chat is a view of the agent's real terminal session, 
 terminal is one button away. Waifus can find each other in shared worktrees and send
 messages, with a face attached.
 
+In an idle Codex chat, click **∞** beside the terminal button to use GPT-6.3 Astra
+with Persistent reasoning for this session. The button turns gold once Codex confirms
+the change. Click again to restore the previous model and effort. If the chat opened
+with Persistent already on, switching it off selects Medium. Persistent can use more
+tokens on long tasks.
+
 ![Mina's chat, with a message Vera sent her](docs/media/readme/chat.jpg)
 
 The Party panel shows who is working where. HP drains as a session's usage allowance

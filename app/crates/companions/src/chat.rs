@@ -30,6 +30,7 @@ mod ask;
 mod composer;
 mod effects;
 mod frame;
+mod persistent;
 mod presentation;
 mod rows;
 mod scroll;
@@ -267,6 +268,7 @@ pub struct ChatView {
     snippet_open: bool,
     snippet_warned: bool,
     sending: bool,
+    persistent: persistent::Persistent,
     interrupting: bool,
     /// Messages written while she works, oldest first: each is sent when she is at rest again.
     queue: Vec<Queued>,
@@ -446,6 +448,7 @@ impl ChatView {
             snippet_warned: false,
             slash_index: 0,
             sending: false,
+            persistent: Default::default(),
             interrupting: false,
             queue: vec![],
             queue_saved: (0, false),
@@ -495,6 +498,7 @@ impl ChatView {
 
     pub fn rebind_terminal(&mut self, terminal: &str, cx: &mut Context<Self>) {
         self.terminal = terminal.into();
+        self.persistent = Default::default();
         self.term = None;
         self.term_open = false;
         self.auto_opened = false;
@@ -598,6 +602,7 @@ impl ChatView {
         self.follow_terminal(cx);
         let mut dirty = dripping;
         if self.tick_n % if self.watched { 6 } else { 25 } == 1 {
+            self.refresh_persistent(cx);
             dirty |= self.reload(cx); // every ~240 ms
             self.flush_draft(cx);
         }

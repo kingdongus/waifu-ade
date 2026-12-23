@@ -46,7 +46,7 @@ impl ChatView {
 
     /// Whether a message can go to her now: her session is at rest and nothing of ours is under way
     /// (`portrait::queue_ready`, for a message sent by hand and for the queue alike).
-    fn at_rest(&self, cx: &App) -> bool {
+    pub(super) fn at_rest(&self, cx: &App) -> bool {
         let now = now_ms();
         companion_chat::portrait::queue_ready(
             self.rest_word(cx).as_deref(),
@@ -1116,6 +1116,9 @@ impl ChatView {
                     )
                     // Opened to type in: the keyboard goes to the terminal, and back to the message field when it folds.
                     .on_click(cx.listener(|v, _, window, cx| {
+                        if v.persistent.changing {
+                            return;
+                        }
                         if v.term_open {
                             v.back_to_chat(window, cx);
                         } else {
@@ -1124,6 +1127,7 @@ impl ChatView {
                         }
                     })),
                 )
+                .when(self.term_info(cx).2.as_deref() == Some("codex"), |row| row.child(self.persistent_button(cx)))
                 .child(div().flex_1())
                 .child(
                     if self.status_word(cx).as_deref() == Some("working") || (self.waiting.is_some() && !self.sending) || self.interrupting
@@ -1138,7 +1142,7 @@ impl ChatView {
                         div()
                             .text_size(px(crate::tokens::text::BODY))
                             .text_color(hex(colors::DIM))
-                            .children(self.sending.then_some("Sending…"))
+                            .children(self.sending.then_some(if self.persistent.changing { "Switching…" } else { "Sending…" }))
                             .into_any_element()
                     },
                 ),
