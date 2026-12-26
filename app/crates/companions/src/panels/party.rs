@@ -548,6 +548,9 @@ impl Main {
                 }
                 if follow {
                     this.follow_arrival(&result);
+                } else if let Err(e) = &result {
+                    // From the Hub's +, nothing else on screen would say it failed.
+                    this.toasts.push(("New waifu".into(), format!("No waifu could be started: {e}")));
                 }
                 cx.notify();
             },
@@ -588,6 +591,9 @@ impl Main {
                 }
                 if follow {
                     this.follow_arrival(&result);
+                } else if let Err(e) = &result {
+                    // From the Hub's +, nothing else on screen would say it failed.
+                    this.toasts.push(("New waifu".into(), format!("No waifu could be started: {e}")));
                 }
                 cx.notify();
             },
