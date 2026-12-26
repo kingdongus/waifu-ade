@@ -42,9 +42,9 @@ BUNDLE_NO_BUILD=1 scripts/bundle-app.sh
 open "app/target/bundle/Waifu ADE.app"
 ```
 
-In the app, open Workshop → Projects, choose a folder and a harness, and the first waifu
-arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the same
-(`codex` and `opencode` too).
+In the app, open Workshop → Projects & biomes → Manage projects…, choose a folder and a harness,
+and the first waifu arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the
+same (`codex`, `opencode`, `antigravity` after `waifu antigravity setup`, or `random`).
 
 Click a waifu in the Hub to chat. Closing a chat leaves its agent running;
 dismiss the waifu to stop it. These are real agents: review permissions and

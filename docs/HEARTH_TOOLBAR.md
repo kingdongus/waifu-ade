@@ -2,7 +2,7 @@
 
 The native toolbar uses the exported `assets/v2/ui/hearth_toolbar` artwork, imported unchanged into `app/assets/ui/sprites/toolbar`, alongside its asset manifest and layout profile. Existing routes, counts, global Key Items scopes, and saved collapse preference are preserved.
 
-- Ten 48px targets: Hearth left; seven centered actions; Library and Settings right. Centering uses equal 112px utility columns. At widths <=680px, a single scrollable row uses the matching 28px exports; larger windows use 32px exports.
+- Fifteen 48px targets: Hearth left; nine centered actions (Quest Board through Memories); Machine, Waifudex, Bestiary, Library and Workshop right. Centering uses equal 112px utility columns. At widths <=680px, a single scrollable row uses the matching 28px exports; larger windows use 32px exports.
 - The six-pixel lip uses three horizontal slices with fixed four-pixel caps. The centered tab has a 56×44 target and a 56×22 body; only its chevron changes on collapse. Collapse is immediate, leaves a six-pixel edge, and removes the icon row from input/focus traversal.
 - Arrow keys and Tab navigate controls; Enter/Space activate; Escape inside the toolbar collapses it. Focused narrow-row controls scroll fully into view. Existing world/modal Escape handling is unchanged.
 - Zero-count badges are hidden, and Broadcast never shows a badge. Other counts remain application-owned, with a visual 99+ cap and the full count in the accessible label/tooltip. Open panels retain an ivory accent. Hover uses that accent and a cached brighter glyph; pressing dims the glyph. Focus has an independent ivory outline.

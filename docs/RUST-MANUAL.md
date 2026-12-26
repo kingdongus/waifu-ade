@@ -2,7 +2,7 @@
 
 ## Getting started
 
-Each waifu is a real Claude Code, Codex, OpenCode, or Antigravity CLI terminal session. Its portrait, speech and island are a view of that session. Choose a project in Workshop → Projects to start a waifu, or use `waifu spawn claude --cwd DIR` from a shell.
+Each waifu is a real Claude Code, Codex, OpenCode, or Antigravity CLI terminal session. Its portrait, speech and island are a view of that session. Choose a project in Workshop → Projects & biomes → Manage projects… to start a waifu, or use `waifu spawn claude --cwd DIR` from a shell.
 
 A project becomes an island. Its Git worktrees are separate clearings. The **+** beside a project starts a new worktree; **+** beside a worktree adds a waifu there. These quick-add buttons choose an enabled, available harness at random unless the selected waifu has an active launch override. The project form lets you choose one explicitly.
 
@@ -170,7 +170,7 @@ Pixel artwork uses nearest-neighbor rendering; application text and controls rem
 **The Machine** (the gauge in the toolbar, or "machine" in the command palette) shows where the processor, the memory and the tokens go while you watch.
 
 - **Totals** at the top: the processor and memory the waifus take together, against what this Mac has; the tokens and the dollars they spend a minute over the last five minutes (a reply's tokens are written when it ends), with what they have spent since their sessions began. Under each rate stands its **record**, the highest one-minute rate ever measured, with when. The rows' rates are over five minutes too.
-- **Memory allocation**: what everything the waifus run uses against the allocation set in Workshop → **Memory allocation** (a share of this Mac's memory, 60% unless changed, or a fixed size), the bar red when it is exceeded. Under the tiles stand the heavy commands the allocation's gate runs (▶, with what each holds and expects at its peak), has paused to make room (⏸), and holds back until there is room (…), with the waifu each belongs to. A type-check, a test run or a build waits until it has room for what it needs at its peak; when the allocation is exceeded the newest of them pauses until the others are done; a new waifu waits for room too. Nothing is ended. It applies at once and holds while the app is closed. Memory is measured as footprints, as Activity Monitor shows them, compressed memory included; without the helper `waifu install` builds, resident sizes stand in, which read low, and the tile is not shown.
+- **Memory allocation**: what everything the waifus run uses against the allocation set in Workshop → **Memory & processor** (a share of this Mac's memory, 60% unless changed, or a fixed size), the bar red when it is exceeded. Under the tiles stand the heavy commands the allocation's gate runs (▶, with what each holds and expects at its peak), has paused to make room (⏸), and holds back until there is room (…), with the waifu each belongs to. A type-check, a test run or a build waits until it has room for what it needs at its peak; when the allocation is exceeded the newest of them pauses until the others are done; a new waifu waits for room too. Nothing is ended. It applies at once and holds while the app is closed. Memory is measured as footprints, as Activity Monitor shows them, compressed memory included; without the helper `waifu install` builds, resident sizes stand in, which read low, and the tile is not shown.
 - **A row for each waifu**, heaviest first by the measure you choose (processor, memory, tokens a minute, tokens). **Projects** adds the rows up by project. **Quests** shows each quest's tokens and cost over every session that worked on it, with the load of whoever works on it now; the Quest Journal's cards show the same spending. Under them stand the app itself, herdr-core, and everything else on the Mac, so that the waifus' share can be read against the rest.
 - **Click a row** for its recent past (up to half an hour), the programs behind its load (a build, a test run, a language server), and where its tokens went: read from the cache, written to it, sent fresh, or output. The chat button opens her chat.
 - **Notes** above the table name what stands out: a program that keeps more than a core and a half busy, a waifu who is not working and holds more than a gigabyte, a long session that reads less than half its input from the cache.
@@ -180,9 +180,9 @@ How it measures, and what that leaves out:
 - It samples every two seconds while the view is open and every ten while it is closed, as long as the app runs, and keeps the last half hour: the lines are there when you open it.
 - What each session spent is kept on record in `<WAIFU_HOME>/machine-ledger.json` (for ninety days after its last change), so a quest's spending stays known after its waifu is dismissed. A session that begins and ends while the app is closed is never seen, and a quest's sum misses it.
 - A waifu's load is that of every process under her session in the terminal. A process she detached from her terminal is counted under "Everything else", and one that starts and ends between two samples is not seen.
-- Memory is resident memory, which counts a shared page once for each process holding it: the sum reads high.
+- Memory is the footprint Activity Monitor shows; without the helper, resident sizes stand in and read low.
 - Tokens come from each harness's own record: Claude Code's transcript, Codex's session file, and for OpenCode what its plugin reports (from the session's next reply after this version is installed). Claude Code's subagents write their own transcripts and are not in her sum.
-- Cost is what Claude Code and OpenCode report. Codex reports none.
+- Cost is what Claude Code and OpenCode report. Codex reports none, and Antigravity CLI reports neither tokens nor cost.
 - A waifu on another machine shows her tokens only when her session files are on this one, and never her processes.
 
 ## Key Items library

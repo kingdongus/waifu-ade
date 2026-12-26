@@ -96,7 +96,7 @@ pub(crate) fn run(window: gpui::WindowHandle<gpui_component::Root>, a: Args, cx:
                                 .ok()
                                 .and_then(|s| s.parse::<f32>().ok())
                                 .unwrap_or(0.2)
-                                .clamp(0.2, 10.)
+                                .clamp(0.1, 10.)
                         && world_frames < 300
                     {
                         let _ = std::fs::create_dir_all(dir);

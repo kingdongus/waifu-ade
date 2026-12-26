@@ -22,7 +22,7 @@ clearing on its island, and the waifus working there walk around on it.
 - **Isolated work**: each new waifu gets its own worktree and branch, started from the
   remote's default branch or whatever you choose for the project.
 
-![A forest island in the rain, with six waifus at work](docs/media/readme/island.jpg)
+![A forest island in the rain, with six waifus at its clearing](docs/media/readme/island.jpg)
 
 ## The Hearth shows how busy you are 🔦
 
@@ -31,7 +31,7 @@ Beacon in its middle; every waifu more makes the beam wider, taller and brighter
 motes swirling up around it. Islands send packets of energy along to the Beacon, a finished
 turn makes the beam flare, and it can be seen from anywhere in the Hub.
 
-![The Hearth with 24 waifus at work: a wide beam over the Beacon](docs/media/readme/beacon.jpg)
+![The Hearth with 48 waifus at work: a wide beam over the Beacon, with motes rising around it](docs/media/readme/beacon.gif)
 
 In Ubermode, which keeps your Mac awake while chosen waifus work, the beam turns red.
 
@@ -130,8 +130,8 @@ cargo build --release -p companions       # Zig is found through $ZIG or on PATH
 ./target/release/waifu-ade
 ```
 
-In the app, open Workshop → Projects, choose a folder and a harness, and your first
-waifu arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the
+In the app, open Workshop → Projects & biomes → Manage projects…, choose a folder and a
+harness, and your first waifu arrives. From a shell, `waifu spawn claude --cwd ~/code/your-project` does the
 same. You can also choose `codex`, `opencode`, or [Antigravity CLI](docs/GUIDE.md#antigravity-cli). `scripts/bundle-app.sh` builds an unsigned
 `Waifu ADE.app`; it needs full Xcode.
 

@@ -15,6 +15,7 @@ waifu spawn codex --cwd DIR --no-worktree # explicitly share this checkout
 waifu spawn claude --base release        # new worktree from a branch other than the project's base
 waifu spawn codex --character mina       # pick one (see waifu roster)
 waifu spawn claude -- --model opus       # args after -- go to the agent
+waifu spawn random --cwd DIR             # a harness picked from the enabled ones
 waifu ls                                 # who is where
 waifu dismiss t7 SPAWN                   # stop one session; keep its worktree, archive its chat
 waifu release t7                         # free a character without stopping its agent
@@ -55,7 +56,8 @@ Waifu ADE  <── the state directory            the chat logs and questions
 
 - **Agent configuration.** Claude Code gets `--append-system-prompt` and a generated
   `--settings` file with its hooks; Codex gets `-c developer_instructions=...`,
-  `-c notify=[...]` and `--no-daemon`; OpenCode gets a plugin for its process. The Claude
+  `-c notify=[...]` and `--no-daemon`; OpenCode gets a plugin for its process; Antigravity CLI runs with the `waifu-ade` plugin that
+  `waifu antigravity setup` installs. The Claude
   usage collector also installs a global status-line dispatcher, preserving the existing
   command for other sessions.
 - **The character lives on the terminal** as a herdr-core label, so it survives app and core
@@ -130,8 +132,6 @@ The base is, by default, the remote's default branch as it is when the worktree 
 
 Workshop → **Projects & biomes** changes this in general (**Remote default branch** or **Current checkout**, which is the selected checkout's HEAD) and for each project, where a branch can also be named: `release` means the remote's `release` when there is one and the local one otherwise, `upstream/release` names a remote, `refs/heads/release` the local branch only. A named base that exists nowhere fails the launch. `--base default|head|BRANCH` on `waifu spawn` overrides the settings for one launch. Uncommitted and ignored files (including dependencies and local configuration) are not copied. An empty repository needs an initial commit, or `--no-worktree`. A checkout whose repository is flagged bare (`core.bare`) counts as its project too; a bare repository without a checkout is treated as a plain folder.
 
-Use `--no-worktree` to intentionally work in the supplied folder. Non-Git folders continue to run in place. Existing sessions stay where they are. Release and failed launches retain worktrees and branches so work is not lost; review/merge and remove them with Git when ready. There is no automatic merge or dependency installation.
-
 Give a new worktree a task name with `waifu spawn claude --character soleil --worktree-name chat-polish` (also works with Codex). This creates the folder `chat-polish` and branch `companion/chat-polish`; the app shows both. Names accept 1–63 lowercase letters, digits and hyphens, beginning with a letter or digit. An occupied name is rejected rather than reusing another waifu’s worktree. Omit the option for the automatic character/session name. This option names new worktrees; it does not rename existing sessions.
 
 To add a waifu to an existing worktree, run `waifu spawn claude --character mina --cwd /path/to/worktree --no-worktree` (or use `codex`). From inside that worktree, omit `--cwd`. This shares the existing branch and files, and the app shows the waifus together in that clearing. `waifu add <terminal>` adds a random one to the worktree of the waifu in that terminal, and `waifu project-add <terminal> <spawn>` starts one in a new worktree of that waifu's project.
@@ -165,7 +165,7 @@ waifu routine create --file routine.json
 
 Required fields are `name`, `text`, and either `cron` or `at` (`HH:MM`). With `at`, optional `days` is an array such as `["Mon","Wed","Fri"]`, defaulting to weekdays. `target` is `self` (default), an exact local terminal ID from `waifu peers`, or `new`. For `new`, `project` defaults to the caller's project (required outside a waifu session); optional `character` selects a roster character, otherwise a random waifu. A stable `key` makes repeated identical requests within a project return the existing routine without resetting it; different input with the same key is rejected. Check `waifu routine list` before creating duplicates. Creation schedules future work, not an immediate run. Edit, pause and delete in the app. Like quests, routine creation has no separate approval gate; waifus are instructed to create schedules only at your request.
 
-The app and CLI serialize schedule changes through `routine-settings.sqlite3`. Restart older ADE builds before combining CLI creation with in-app edits; the updated app participates in this lock. Existing schedules need no migration.
+The app and CLI serialize schedule changes through `routine-settings.sqlite3`.
 
 Each occurrence is claimed durably before dispatch. **History** shows the newest fifty runs, including their original prompt/target snapshot in storage, assignment, delivery state and result note. Removing a routine or session does not remove its history. Waifus and users can read all history through:
 
@@ -236,7 +236,7 @@ selects a session for read-only inspection outside its terminal. Legacy
 checkouts and symlink/subfolder paths are resolved to their Git worktree root.
 Remote terminals are not included in this local directory.
 
-New Claude and Codex companions receive discovery instructions. Existing
+New companions of every harness receive discovery instructions. Existing
 Claude companions using our prompt hook also get a fresh, hidden directory
 on each user prompt. This uses Claude's documented UserPromptSubmit
 `hookSpecificOutput.additionalContext` response. It does not add metadata to
@@ -258,10 +258,10 @@ Grey hearts and `?` mean unknown, never full or empty by assumption. Health repo
 
 ## Shared instructions
 
-`~/.config/waifu/instructions.md` holds rules for every newly launched waifu, across projects
-and worktrees. Edit it in the app or directly. Existing sessions keep the instructions they
-were launched with. The limit is 32,000 characters. Character voice and a project's own
-instruction files continue to apply.
+Rules for every new waifu are global Key Items (see the Key Items library in the
+[field guide](RUST-MANUAL.md#key-items-library)). Existing sessions keep what they were launched
+with. An old `~/.config/waifu/instructions.md` is imported once as global Key Items and is no
+longer read. Character voice and a project's own instruction files continue to apply.
 
 ## OpenCode
 
@@ -307,7 +307,7 @@ waifu art import ~/Desktop/portraits
 ```
 
 Pixel art at any native size (or saved upscaled) is scaled with hard edges; smooth
-illustrations (512 px or more) are resampled. All of a character's files need the same canvas.
+illustrations are resampled to 384×384, so give them at least that. All of a character's files need the same canvas.
 Details: [art/portraits/README.md](../art/portraits/README.md). A new character: add them to
 the roster in `src/roster/`, then either portraits as above or a procedural look in
 `art/looks.ts`; then `npm run sprites`, which rebuilds the portraits and

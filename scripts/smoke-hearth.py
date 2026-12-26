@@ -925,12 +925,24 @@ for biome in ["poison_swamp", *IDENTITIES]:
     CASES["weather-"+biome] = dict(count=6,same_project=True,idle=True,expected=0,hearth=False,seconds=6,
         biomes={"/hearth-smoke/project-0":biome},lighting={"preset":"dusk","frozen":True},
         env={"WAIFU_TEST_WEATHER":"event"},args=["--focus-project","project-0","--zoom","1"])
-# The README's pictures (docs/media/readme): base waifus only.
-CASES["readme-island"] = dict(CASES["weather-forest"],characters=["miso","phrongo","soleil","mina","vera","maurice"],args=["--window","1400x977","--focus-project","project-0","--zoom","1"])
-CASES["readme-party"] = dict(CASES["party-cards-gallery"],count=3,characters=["soleil","phrongo","miso"],uber=0,args=["--panel","party","--window","1400x977"])
-CASES["readme-hub"] = dict(count=12,characters=["mina","miso","soleil","vera","phrongo","maurice","the-archivist","roxie","marina","mimi","rosalie","goose-medusa"],
-    args=["--window","1400x977","--zoom","0.39"])
-CASES["readme-chat"] = dict(CASES["chat-relayed"],args=["--terminal","tH0","--tab","chat","--window","1400x977"])
+# The README's pictures (docs/media/readme): base waifus only, real project names, 1400x977.
+# `python3 scripts/smoke-hearth.py readme --output DIR` takes them all; readme-beacon-gif leaves frames for a GIF.
+README = dict(real_projects=["moonwell", "lantern-api", "starmap", "tidepool"])
+README_CAST = ["mina","miso","soleil","vera","phrongo","maurice","the-archivist","roxie","marina","mimi","rosalie","goose-medusa"]
+CASES["readme-island"] = dict(CASES["weather-forest"],**README,characters=["miso","phrongo","soleil","mina","vera","maurice"],args=["--window","1400x977","--focus-project","project-0","--zoom","1"])
+CASES["readme-party"] = dict(CASES["party-cards-gallery"],**README,count=3,characters=["soleil","phrongo","miso"],uber=0,args=["--panel","party","--window","1400x977"])
+CASES["readme-hub"] = dict(count=12,**README,characters=README_CAST,project_count=3,
+    biomes={"/hearth-smoke/project-0":"forest","/hearth-smoke/project-1":"crystal_cavern","/hearth-smoke/project-2":"volcano"},
+    seconds=8,args=["--established","--window","1400x977","--zoom","0.34"])
+CASES["readme-chat"] = dict(CASES["chat-relayed"],**README,readme_chat=True,args=["--terminal","tH0","--tab","chat","--window","1400x977"])
+CASES["readme-beacon"] = dict(count=24,**README,characters=README_CAST,project_count=4,seconds=8,
+    biomes={"/hearth-smoke/project-0":"forest","/hearth-smoke/project-1":"crystal_cavern","/hearth-smoke/project-2":"volcano","/hearth-smoke/project-3":"abyssal_seafloor"},
+    args=["--established","--window","1400x977","--zoom","1"])
+CASES["readme-uber"] = dict(CASES["readme-beacon"],uber=3)
+CASES["readme-beacon-gif"] = dict(CASES["readme-beacon"],count=48,record_world=True,seconds=14,env={"WAIFU_WORLD_RECORD_INTERVAL":"0.1"})
+CASES["readme-quests"] = dict(count=3,**README,journal="readme",args=["--panel","quests","--window","1400x977"],window="panel:quests")
+CASES["readme-dispatch"] = dict(count=3,**README,seconds=8,pending_input=True,expected=2,characters=["soleil","mina","miso"],args=["--panel","needs-you","--press","enter","--window","1400x977"])
+CASES["readme-bestiary"] = dict(CASES["bestiary-all-discovered"],**README,count=3,args=["--panel","bestiary","--window","1400x977"])
 CASES["weather-small-event"] = dict(CASES["weather-forest"],count=1,weather_frequency=100,args=["--focus-project","project-0","--zoom","0.25"])
 for percent in [100,150]:
     CASES[f"growth-world-{percent}"] = dict(count=6,same_project=True,idle=True,expected=0,hearth=False,record_world=True,seconds=8,island_growth=percent,args=["--focus-project","project-0","--zoom","0.8"])
@@ -1094,10 +1106,37 @@ CASES["stranded-dismiss-ask"] = dict(count=2, stranded=2, seconds=5, args=["--st
 CASES["stranded-dismiss-locked"] = dict(count=2, stranded=2, stranded_locked=True, seconds=5, args=["--steps", "3.1 click stranded-dismiss"])
 CASES["plain-terminal"] = dict(count=0,plain_terminal=True,seconds=6,args=["--click-at","98,20","--press-later","p w d enter"])
 
+# With `real_projects=[names]`, project-N is a real Git repository named names[N] (run() fills this),
+# so islands, pills and panels show real names and branches instead of "gone · project-0".
+PROJECT_MAP = {}
+README_CHAT = {
+    "you": "Can you look at the pagination on the search page? The second page repeats results for me.",
+    "say": "Fixed. The next page now starts after the last result shown instead of at a page number, so page two picks up where page one ends.\n"
+           "I added a test with 45 results over three pages and ran the search suite: all green.\n"
+           "Next I'll check that keyboard focus lands on the first new result.",
+}
+README_QUESTS = [
+    ("Cache tile lookups during pans", "Profiling shows the map recomputing tile bounds every frame while panning. Cache them per zoom level and drop the cache on resize."),
+    ("Retry webhook deliveries with backoff", "Failed deliveries are dropped after one attempt. Queue them with exponential backoff and surface permanent failures in the admin view."),
+    ("Write a migration for the new user flags", "The settings screen reads two flags the schema does not have yet. Add the columns with safe defaults and a rollback."),
+    ("Keyboard navigation for the search results", "Arrow keys should move through results and Enter should open one. Keep focus visible and return it after closing a result."),
+    ("Flaky upload test on CI", "The large-file upload test times out about once in ten runs. Find the race or give the fixture a deterministic clock."),
+    ("Document the release checklist", "Releases depend on steps only one person remembers. Write them down next to the scripts they run."),
+    ("Dark mode contrast in the settings page", "Secondary labels fall below 4.5:1 in dark mode. Adjust the tokens rather than the individual labels."),
+]
+
+
+def P(path):
+    for fake, real in PROJECT_MAP.items():
+        if path == fake or path.startswith(fake + "/"):
+            return real + path[len(fake):]
+    return path
+
+
 def terminal(i, idle=False, same_project=False, characters=None, project_count=3):
     cast = characters or ["mina", "miso", "soleil", "boggi", "phrongo"]
     character = cast[i % len(cast)]
-    project = f"/hearth-smoke/project-{0 if same_project else i % project_count}"
+    project = P(f"/hearth-smoke/project-{0 if same_project else i % project_count}")
     return {"address": f"tH{i}", "state": "live", "created_ms": i, "cwd": project,
             "status": {"state": "idle" if idle else "working", "app": "codex"},
             "labels": {"companion.character": character, "companion.spawn": "hearth-smoke",
@@ -1311,6 +1350,19 @@ def run(name, spec, output, binary=None):
         root = Path(temporary)
         home = root / "home"
         home.mkdir()
+        PROJECT_MAP.clear()
+        for i, project_name in enumerate(spec.get("real_projects", [])):
+            project = root / "projects" / project_name
+            project.mkdir(parents=True)
+            git_env = dict(os.environ, GIT_AUTHOR_NAME="smoke", GIT_AUTHOR_EMAIL="smoke@example.invalid",
+                           GIT_COMMITTER_NAME="smoke", GIT_COMMITTER_EMAIL="smoke@example.invalid")
+            subprocess.run(["git", "init", "-q", "-b", "main"], cwd=project, check=True)
+            subprocess.run(["git", "commit", "-q", "--allow-empty", "-m", "start"], cwd=project, check=True, env=git_env)
+            PROJECT_MAP[f"/hearth-smoke/project-{i}"] = str(project)
+        if PROJECT_MAP:
+            names = {f"project-{i}": n for i, n in enumerate(spec["real_projects"])}
+            spec = dict(spec, args=[names.get(a, a) for a in spec.get("args", [])],
+                        biomes={P(k): v for k, v in spec.get("biomes", {"/hearth-smoke/project-0": "desert", "/hearth-smoke/project-1": "crystal_cavern"}).items()})
         if "paste_text" in spec:
             paste = root / "paste.txt"
             paste.write_bytes(spec["paste_text"].encode())
@@ -1388,6 +1440,8 @@ def run(name, spec, output, binary=None):
                     "I checked horizontal panning, vertical panning, and zooming. The camera preserves the original world positions.\n"
                     "Next we can verify the other biomes and run the interaction checks."
                 )
+                if spec.get("readme_chat"):
+                    text = README_CHAT[kind]
                 if kind != "you":
                     text *= spec.get("chat_reply_repeat", 1)
                 # `turn_ago_s`: the conversation is that recent, so a working waifu's busy row shows that step.
@@ -1572,9 +1626,12 @@ def run(name, spec, output, binary=None):
             quests = []
             for i in range(28 if spec["journal"] != "empty" else 0):
                 state = "completed" if spec["journal"] == "completed" else ["open", "starting", "active", "completed", "failed"][i % 5]
-                project = "/hearth-smoke/project-" + str(i % 2)
-                q = dict(id="journal-" + str(i), revision=1, title=titles[i % len(titles)] if i < 6 else "A follow-up worth exploring " + str(i),
-                         summary="A subtle shader artifact appears when the camera pans." if i == 0 else "Keep the interface clear while companions work. Verify the narrow layout and preserve the draft when switching between projects. This description is deliberately long enough to exercise truncation.",
+                project = P("/hearth-smoke/project-" + str(i % 2))
+                title = titles[i % len(titles)] if i < 6 else "A follow-up worth exploring " + str(i)
+                summary = "A subtle shader artifact appears when the camera pans." if i == 0 else "Keep the interface clear while companions work. Verify the narrow layout and preserve the draft when switching between projects. This description is deliberately long enough to exercise truncation."
+                if spec["journal"] == "readme":
+                    title, summary = README_QUESTS[i % len(README_QUESTS)]
+                q = dict(id="journal-" + str(i), revision=1, title=title, summary=summary,
                          details="Check the render pipeline.\n\n```rust\nlet viewport = camera.world_to_screen(point);\n```\n\nPreserve native text and keyboard controls.",
                          state=state, project=project, author=["sir-wilt", "mina", "miso"][i % 3], ts=1794000000000 + i * 1000,
                          updated=1794000100000 + i * 1000, agent="codex")

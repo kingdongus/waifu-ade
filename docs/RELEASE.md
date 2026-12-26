@@ -34,14 +34,14 @@ These require an interactive, authenticated agent and are not claimed by the
 isolated installer test. Have someone unfamiliar with the project perform them:
 
 - Follow the README from a fresh checkout without access to the author's assets.
-- Authenticate Claude Code or Codex, then launch a companion into a disposable
+- Authenticate Claude Code, Codex, OpenCode or Antigravity CLI, then launch a companion into a disposable
   Git project. Test each supported agent separately.
 - Send a message and an image; verify the agent sees the image; interrupt a turn.
 - Exercise a permission prompt and terminal fallback without changing permissions.
-- Add a workspace, rename it, add/dismiss a companion, and verify project isolation.
+- Add a project, rename it, add/dismiss a companion, and verify project isolation.
 - Post and accept a quest, inspect its session, finish it, and verify completion.
 - Delete an unfinished quest worktree, verify failed status, and restart the quest.
-- Save shared instructions, restart the app, and verify persistence and agent status.
+- Create a global Key Item, restart the app, and verify it persists and a new waifu receives it.
 - Open/close/resize chats and utility panels; check narrow panes and scrolling.
 - Uninstall and confirm the documented retained data is retained.
 
@@ -50,7 +50,6 @@ isolated installer test. Have someone unfamiliar with the project perform them:
 - This is a preview with evolving agent and herdr-core integrations, not a stable API.
 - The checkout must remain on disk: the installed CLI and helpers refer to it.
 - Updated agent hooks may require new sessions.
-- Chat window positions/open windows are not persisted across reloads/restarts.
 - Context/session indicators depend on provider data and can be unknown.
 - Some agent commands require the terminal view; provider interfaces can change.
 - Existing character/franchise references are not claims of affiliation. AI

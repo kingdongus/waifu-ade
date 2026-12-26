@@ -9,11 +9,12 @@ of training data or a claim of affiliation with depicted characters.
 The biome undersides and sky visitors combine PixelLab artwork with existing
 Waifu ADE scenery and custom animation.
 
-The Asset Vault supplied eight Fantasy Essentials icons (attention marker, question,
-speech bubble, quest scroll, treasure chart, experience star, coin stack and money bag).
-The messenger owl and the ambient dove, hare, pika, jerboa, tortoise, marsh wisp and
-sky lantern come from the Helos Survivors critter sheets at revision `126fc7dbdcab`.
-The ambient frames are arranged for Waifu ADE's three-row animation layout.
+Eight Fantasy Essentials icons (attention marker, question, speech bubble, quest scroll,
+treasure chart, experience star, coin stack and money bag) and the messenger owl and
+ambient dove, hare, pika, jerboa, tortoise, marsh wisp and sky lantern (from the Helos
+Survivors critter sheets at revision `126fc7dbdcab`) are the project owner's own artwork
+from their other projects, offered here under the same license. The ambient frames are
+arranged for Waifu ADE's three-row animation layout.
 
 The project is offered under the [MIT license](LICENSE), including its generated
 artwork to the extent the contributors can license it. Existing third-party

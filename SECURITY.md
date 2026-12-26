@@ -56,7 +56,7 @@ you do not trust.
   not an agent set on getting around them.
 - **Permission answers.** Your answers to a permission prompt in a chat travel as files in
   the state folder. Another program running as you could write one.
-- **The memory gate.** A waifu's Claude Code session may run `waifu gate` without asking: it only
+- **The memory gate.** A waifu's Claude Code or OpenCode session may run `waifu gate` without asking: it only
   waits for room in the memory and processor allocations, and lowers the priority of its own shell's
   commands. The command written after it (`waifu gate; <command>`)
   is checked against your permission rules as before. An agent can leave the gate out of a
