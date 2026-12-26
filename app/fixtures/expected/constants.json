@@ -11,6 +11,7 @@
     "project": "companion.project",
     "branch": "companion.branch",
     "parent": "companion.parent",
-    "locked": "companion.locked"
+    "locked": "companion.locked",
+    "rested": "companion.rested"
   }
 }
