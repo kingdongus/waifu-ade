@@ -15,6 +15,14 @@ Run `./install.sh` to install a checkout. Keep the checkout in place: the CLI
 and installed helper scripts refer to it. See the README for prerequisites.
 Do not commit personal state, transcripts, credentials, or generated previews.
 
+## Continuous integration
+
+Open a pull request to run CI on a branch. Each update cancels the previous run
+for that PR. The `rust-app` job checks runtime shaders with Clippy, runs tests
+with precompiled Metal shaders, then builds the unsigned bundle and runs its
+`--help` command. To download the bundle before merging, run the `ci` workflow
+manually on your branch. Pushes to `main` and tags also upload the bundle.
+
 ## Changes and artwork
 
 Include relevant validation and a screenshot for visual changes. Preserve stable
