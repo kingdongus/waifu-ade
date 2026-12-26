@@ -115,6 +115,9 @@ and stops with a `SyntaxError` that does not mention the version; Homebrew's is 
   timings are wrong then).
 - A case passes on what the app prints (`*_expect`), then on its screenshot existing. **Look at
   the screenshot**: a passing case says the state is right, not that it looks right.
+- After a change to a panel's layout, run `scroll-audit` (`--list scroll-audit`): every panel opens in a small
+  window, once as it opens and once after a wheel turn. Put each pair side by side; a pair that looks the same
+  over content that does not fit means that panel no longer scrolls.
 - Click things by name (`probe::mark` in the view, `click NAME` in `--steps`), not by pixel:
   coordinates break with the next layout change.
 - `scripts/bench-rust-ui.py` measures frame times with the `hub-profile` feature

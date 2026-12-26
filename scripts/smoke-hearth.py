@@ -1336,6 +1336,25 @@ for axis in ("x", "y", "zoom"):
     CASES["background-pan-"+axis] = dict(CASES["background-day-combined"], reduced=False, record_world=True, seconds=6, args=["--pan-demo",axis])
 CASES["background-drift"] = dict(CASES["background-day-combined"], reduced=False, record_world=True, seconds=265, env={"WAIFU_WORLD_RECORD_INTERVAL":"1"})
 
+# Every panel scrolls when its content outgrows a small window: each pair is shot as it opens and after one
+# wheel turn over its middle. `scroll-audit` compares the two shots; identical ones mean nothing moved.
+SCROLL_AUDIT = dict(count=12, journal="mixed", hall=101, inventory_count=60, memories=True, progress_all=True,
+    routines=[dict(name=f"Routine {i}", text="Check CI on main", **{"in": 60 + i}) for i in range(14)])
+for _panel in ["bestiary","waifudex","party","quests","leaderboard","key-items","memories","quest-board","needs-you",
+               "library","settings","routines","machine","projects","broadcast","beacon"]:
+    _args = ["--panel", _panel, "--panel-tall", "--window", "900x620"]
+    CASES[f"scroll-audit-{_panel}-still"] = dict(SCROLL_AUDIT, args=_args, window=f"panel:{_panel}")
+    CASES[f"scroll-audit-{_panel}-moved"] = dict(SCROLL_AUDIT, args=_args + ["--scroll-at", "450,380,-500"], window=f"panel:{_panel}")
+# Where the middle of the window has nothing to scroll: the list or table itself, and the wide Bestiary.
+for _name, _panel, _extra, _at, _window in [
+        ("machine-rows", "machine", {}, "450,470", "900x620"),
+        ("memories-list", "memories", {}, "130,450", "900x620"),
+        ("key-items-list", "key-items", {}, "160,330", "900x620"),
+        ("bestiary-wide", "bestiary", {}, "700,600", "1440x977")]:
+    _args = ["--panel", _panel, "--panel-tall", "--window", _window]
+    CASES[f"scroll-audit-{_name}-still"] = dict(SCROLL_AUDIT, **_extra, args=_args, window=f"panel:{_panel}")
+    CASES[f"scroll-audit-{_name}-moved"] = dict(SCROLL_AUDIT, **_extra, args=_args + ["--scroll-at", f"{_at},-500"], window=f"panel:{_panel}")
+
 for biome in ("forest","desert","crystal_cavern","cave","ancient_ruins","poison_swamp","volcano","crypt","cyberpunk_city","ashen_cathedral","dreamscape","abyssal_seafloor","clockwork_garden","flesh_garden"):
     for preset in ("day","dusk","night"):
         for enabled in (False,True):
