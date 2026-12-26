@@ -88,7 +88,7 @@ impl Following {
         if let Some(saved) = &self.restore {
             return Some(saved.clone());
         }
-        self.fitted.then(|| SavedCamera {
+        self.fitted.then_some(SavedCamera {
             center_x: (camera.x + viewport.width / 2.) / camera.zoom,
             center_y: (camera.y + viewport.height / 2.) / camera.zoom,
             zoom: camera.zoom,
