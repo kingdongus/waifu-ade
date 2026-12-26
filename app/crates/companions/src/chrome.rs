@@ -94,6 +94,8 @@ pub(crate) struct TabsKey {
     pub launching: bool,
     /// `waifu install` has put the helpers in place.
     pub installed: bool,
+    /// The connected herdr-core's version when it is too old to save terminals reliably.
+    pub old_core: Option<String>,
     /// The active chat's session and whether it is in Ubermode, where it has a live companion.
     pub uber: Option<(String, bool)>,
 }
@@ -181,6 +183,7 @@ impl Main {
             bell_open: self.bell_open,
             launching: self.terminal_launch_pending,
             installed: crate::helpers::helper_path(&self.app_home, "companion-observe").exists(),
+            old_core: self.core.read(cx).outdated(),
             uber: match self.tabs.get(self.active_tab) {
                 Some(Tab::Chat { member, .. }) => live(member).map(|m| (m.key(), self.settings.uber.contains(&m.key()))),
                 _ => None,

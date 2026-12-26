@@ -941,6 +941,7 @@ CASES["readme-beacon"] = dict(count=24,**README,characters=README_CAST,project_c
 CASES["readme-uber"] = dict(CASES["readme-beacon"],uber=3)
 CASES["readme-beacon-gif"] = dict(CASES["readme-beacon"],count=48,record_world=True,seconds=14,env={"WAIFU_WORLD_RECORD_INTERVAL":"0.1"})
 CASES["readme-quests"] = dict(count=3,**README,journal="readme",args=["--panel","quests","--window","1400x977"],window="panel:quests")
+CASES["core-outdated"] = dict(count=1,core_version="0.1.19",args=["--window","1400x977"])
 CASES["readme-dispatch"] = dict(count=3,**README,seconds=8,pending_input=True,expected=2,characters=["soleil","mina","miso"],args=["--panel","needs-you","--press","enter","--window","1400x977"])
 CASES["readme-bestiary"] = dict(CASES["bestiary-all-discovered"],**README,count=3,args=["--panel","bestiary","--window","1400x977"])
 CASES["weather-small-event"] = dict(CASES["weather-forest"],count=1,weather_frequency=100,args=["--focus-project","project-0","--zoom","0.25"])
@@ -1184,7 +1185,7 @@ def serve(listener, spec, errors):
                 line.extend(chunk)
             hello = json.loads(line)
             conn.sendall((json.dumps({"jsonrpc": "2.0", "id": hello["id"], "result": {
-                "generation": 1, "version": "hearth-smoke", "framed": True,
+                "generation": 1, "version": spec.get("core_version", "0.1.23-hearth-smoke"), "framed": True,
                 "methods": [], "features": ["framed", "events"], "core": {}}})+"\n").encode())
 
             def frame(channel, value):

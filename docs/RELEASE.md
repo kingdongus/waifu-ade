@@ -6,7 +6,7 @@ the development history is not part of it.
 ## Supported setup
 
 - macOS on Apple Silicon; Node 24+; Git; Xcode Command Line Tools/Swift compiler.
-- herdr-core 0.1.19 validated locally.
+- herdr-core 0.1.23 validated locally; 0.1.22 or newer is required.
 - Claude Code 2.1.319 and Codex CLI 0.167.0 used during development.
 - Rust app: OpenCode 1.19.5, using its per-process plugin API. OpenCode 2 is not yet validated.
 - Antigravity CLI 1.6.1 (experimental). Plugin installation and terminal startup checked locally. A signed-in agent turn remains unverified.

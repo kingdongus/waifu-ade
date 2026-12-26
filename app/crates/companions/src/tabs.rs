@@ -624,6 +624,15 @@ impl Main {
                     .child("Run `waifu install` once: it sets up ~/.config/waifu"),
             );
         }
+        if let Some(version) = &key.old_core {
+            // An older core stops saving terminals after one failed write; every change then fails.
+            bar = bar.child(
+                div().flex_none().pb(px(6.)).px(px(8.)).text_size(px(crate::tokens::text::BODY)).text_color(hex(0xf0bc75)).child(format!(
+                    "herdr-core {version} is too old: run `hc update` (needs {}+; terminals keep running)",
+                    crate::core::MIN_CORE_VERSION
+                )),
+            );
+        }
         if let Some(Chip::Chat { terminal: terminal @ true, .. }) = key.chips.get(active) {
             let term = *terminal;
             let uber = key.uber.clone();

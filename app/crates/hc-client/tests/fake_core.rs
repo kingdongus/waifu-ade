@@ -37,7 +37,7 @@ fn serve(stream: UnixStream, seen: Sender<Seen>) {
     r.read_line(&mut line).unwrap();
     let hello: Value = serde_json::from_str(&line).unwrap();
     assert_eq!(hello["params"]["framed"], true);
-    let reply = json!({"jsonrpc":"2.0","id":hello["id"],"result":{"generation":1,"version":"0.1.19-fake","framed":true,
+    let reply = json!({"jsonrpc":"2.0","id":hello["id"],"result":{"generation":1,"version":"0.1.23-fake","framed":true,
         "methods":[],"features":["framed","attach","events","automatic_input"],"core":{}}});
     writeln!(w, "{reply}").unwrap();
     while let Ok(Some(f)) = frame::read(&mut r) {
@@ -143,7 +143,7 @@ fn hello_subscribe_events_and_errors() {
     let path = sock_path("events");
     let _core = start_core(&path);
     let c = Client::connect(&path).unwrap();
-    assert_eq!(c.hello().version, "0.1.19-fake");
+    assert_eq!(c.hello().version, "0.1.23-fake");
     assert!(c.hello().has_feature("automatic_input"));
 
     let (snap, mut events) = c.subscribe(json!({})).unwrap();

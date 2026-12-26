@@ -1,5 +1,5 @@
 //! Checks what this crate sends and reads against herdr-core's released API
-//! schema (vendored from herdr-core `schema/released.openrpc.json` at 0.1.19).
+//! schema (vendored from herdr-core `schema/released.openrpc.json` at 0.1.23).
 //! When bumping the core: copy the new released schema next to it, point
 //! `SCHEMA` at it, and run these tests.
 
@@ -7,7 +7,7 @@ use hc_client::{AttachParams, METHODS_USED};
 use serde_json::Value;
 use std::collections::BTreeSet;
 
-const SCHEMA: &str = include_str!("../schema/hc-0.1.19.openrpc.json");
+const SCHEMA: &str = include_str!("../schema/hc-0.1.23.openrpc.json");
 
 fn schema() -> Value {
     serde_json::from_str(SCHEMA).unwrap()

@@ -1,4 +1,4 @@
-//! Records from herdr-core's API (schema: `schema/hc-0.1.19.openrpc.json`).
+//! Records from herdr-core's API (schema: `schema/hc-0.1.23.openrpc.json`).
 //! Unknown fields are kept in `extra`: the API only grows, so newer cores
 //! never break these types.
 

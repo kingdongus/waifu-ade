@@ -25,8 +25,8 @@ notices remain applicable:
   original notices are preserved in [the fonts directory](app/assets/fonts/README.md).
 - PxPlus IBM VGA 8x16 is named as the chat's default font; its font file is not
   bundled here, and a Mac without it shows the system font.
-- `app/crates/hc-client/schema/hc-0.1.19.openrpc.json` is herdr-core's protocol
-  description (`schema/released.openrpc.json` at 0.1.19), unchanged, under Apache-2.0;
+- `app/crates/hc-client/schema/hc-0.1.23.openrpc.json` is herdr-core's protocol
+  description (`schema/released.openrpc.json` at 0.1.23), unchanged, under Apache-2.0;
   its license is beside it. herdr-core itself is not included: it is installed separately
   from [its repository](https://github.com/herdrdev/herdr-core).
 - Node.js development dependencies retain their own licenses. `node_modules`
