@@ -287,7 +287,7 @@ impl Tokens {
     /// The share of the input that came from the cache, when there was any input.
     pub fn cache_share(&self) -> Option<f64> {
         let input = self.input + self.cached + self.cache_write;
-        (input > 0).then(|| self.cached as f64 / input as f64)
+        (input > 0).then_some(self.cached as f64 / input as f64)
     }
     /// What is left of this count after `o` is taken from it, never below nothing.
     pub fn minus(self, o: Tokens) -> Tokens {
