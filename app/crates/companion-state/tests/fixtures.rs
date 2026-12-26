@@ -129,7 +129,7 @@ fn constants_and_written_formats() {
     assert_eq!(c["KEEP_ITEMS"].as_u64(), Some(KEEP_ITEMS as u64));
     let labels = c["LABEL"].as_object().unwrap();
     // hc-client's companion labels must be exactly the TS ones (see hc_client::types::label).
-    let want = ["character", "spawn", "agent", "worktree", "project", "branch", "parent", "locked"];
+    let want = ["character", "spawn", "agent", "worktree", "project", "branch", "parent", "locked", "rested"];
     assert_eq!(labels.len(), want.len(), "TS added or removed a companion label: {labels:?}");
     for k in want {
         assert_eq!(labels[k], format!("companion.{k}"));

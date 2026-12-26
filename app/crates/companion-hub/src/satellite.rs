@@ -228,15 +228,13 @@ impl Description {
     }
     pub fn plan_projected(&self, t: &Terrain, biome: &Biome, cat: &Catalogue, proj: Projection) -> Plan {
         let outline = self.outline(t, &biome.id);
-        let depth = crate::identity::Kind::of(&biome.id).map_or_else(
-            || match biome.id.as_str() {
-                "poison_swamp" => 55.,
-                "crystal_cavern" => 110.,
-                "desert" => 82.,
-                _ => 92.,
-            },
-            |kind| kind.depth(),
-        );
+        let fallback = match biome.id.as_str() {
+            "poison_swamp" => 55.,
+            "crystal_cavern" => 110.,
+            "desert" => 82.,
+            _ => 92.,
+        };
+        let depth = crate::identity::Kind::of(&biome.id).map_or(fallback, |kind| kind.depth());
         let front: Vec<_> = (0..=80)
             .map(|i| {
                 let x = -t.r + i as f64 * t.r / 40.;

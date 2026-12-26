@@ -300,6 +300,8 @@ impl Main {
         div()
             .w_full()
             .min_w_0()
+            // The Bestiary scrolls inside its own height: without one its lists grow past the window, which clips them.
+            .when(kind == PanelKind::Bestiary, |d| d.flex_1().h_full().min_h_0())
             .on_key_down(cx.listener(move |this, ev: &gpui::KeyDownEvent, window, cx| {
                 let handles: Vec<&gpui::ScrollHandle> = scrolls.iter().collect();
                 if ev.keystroke.modifiers.modified() {

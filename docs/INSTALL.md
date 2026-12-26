@@ -10,6 +10,10 @@ Install [herdr-core](https://github.com/herdrdev/herdr-core) (`hc`, Apache-2.0),
 curl -fsSL https://releases.herdr.dev/core/install.sh | sh
 ```
 
+Waifu ADE needs herdr-core 0.1.22 or newer: older releases stop saving terminals after one failed
+write, and every change then fails with "cannot save terminals: registry writer stopped". `hc update`
+updates it; running terminals keep running. `waifu doctor` and the app's tab bar say when it is too old.
+
 Install [Claude Code](https://claude.com/claude-code) or
 [Codex CLI](https://github.com/openai/codex), then authenticate it in a terminal.
 The app also supports [OpenCode 1.x](https://opencode.ai/v1/docs/). Install it with `npm install -g opencode-ai@1` and use `/connect` to configure a provider, then `waifu spawn opencode --cwd ~/code/your-project`.

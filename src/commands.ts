@@ -601,15 +601,26 @@ export function atLeast(v: string, min: string): boolean {
   return true;
 }
 
+/** The oldest herdr-core that keeps saving terminals after a failed write. */
+export const MIN_HC = "0.1.22";
+
 export function doctor(h = new Herdr()): Check[] {
   const checks: Check[] = [];
   const node = process.versions.node;
   checks.push({ ok: atLeast(node, "24.0.0"), what: "node", detail: `v${node} (needs 24+)` });
   const hcV = version("hc");
+  // Before 0.1.22 one failed save stopped the core's registry writer: every later change failed
+  // with "cannot save terminals: registry writer stopped" until the core restarted.
+  const hcNew = hcV !== null && atLeast(hcV, MIN_HC);
   checks.push({
-    ok: hcV !== null,
+    ok: hcNew,
     what: "herdr-core (hc)",
-    detail: hcV ?? "not found: curl -fsSL https://releases.herdr.dev/core/install.sh | sh",
+    detail:
+      hcV === null
+        ? "not found: curl -fsSL https://releases.herdr.dev/core/install.sh | sh"
+        : hcNew
+          ? hcV
+          : `${hcV} (needs ${MIN_HC}+: run \`hc update\`; terminals keep running)`,
   });
   if (hcV) {
     try {

@@ -5,8 +5,8 @@
 //! - [`TerminalTable`]: a snapshot kept current by subscription events.
 //! - [`Session`]: a connection that reconnects and resubscribes by itself.
 //!
-//! Written against protocol generation 1, herdr-core 0.1.19
-//! (`schema/hc-0.1.19.openrpc.json`, checked by `tests/schema.rs`).
+//! Written against protocol generation 1, herdr-core 0.1.23
+//! (`schema/hc-0.1.23.openrpc.json`, checked by `tests/schema.rs`).
 
 pub mod client;
 pub mod endpoint;

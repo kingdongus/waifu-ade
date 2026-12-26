@@ -12,6 +12,7 @@ import { companionStatus, readItems, readStatus, readSpawn, writeSpawn } from ".
 import { freshArgs, resumeArgs } from "../src/rest.ts";
 import { runTap } from "../src/tap.ts";
 import { main } from "../src/cli-main.ts";
+import { restoreEnv } from "./env.ts";
 
 let root: string;
 const original = { ...process.env };
@@ -26,7 +27,7 @@ beforeEach(() => {
   process.env.WAIFU_AGY_SPAWN = "abcd1234";
 });
 afterEach(() => {
-  process.env = { ...original };
+  restoreEnv(original);
   rmSync(root, { recursive: true, force: true });
 });
 
