@@ -1,5 +1,15 @@
 name: ci
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 jobs:
@@ -19,6 +29,8 @@ jobs:
   # store against app/fixtures: a state-format change on the TS side must be
   # regenerated (node scripts/build-state-fixtures.ts) and the Rust types follow.
   rust:
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +41,9 @@ jobs:
       - run: node --disable-warning=ExperimentalWarning scripts/build-state-fixtures.ts --check
       - run: node --disable-warning=ExperimentalWarning scripts/build-reward-icons.ts --check
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app
       - run: cargo fmt --manifest-path app/Cargo.toml --all -- --check
       # The GUI crate needs GPUI's platform libraries: it is built on macOS below.
       - run: cargo clippy --manifest-path app/Cargo.toml --workspace --exclude companions --all-targets --locked -- -D warnings
@@ -59,13 +74,18 @@ jobs:
       # Install, update and uninstall of the CLI in an isolated home, with the Swift clipboard helper built.
       - run: node --disable-warning=ExperimentalWarning scripts/check-clean-install.ts
       - run: rustup toolchain install stable --profile minimal --component clippy
-      - run: cargo test --manifest-path app/Cargo.toml -p companions --locked
-      - run: cargo clippy --manifest-path app/Cargo.toml -p companions --all-targets --locked -- -D warnings
-      - run: cargo build --manifest-path app/Cargo.toml -p companions --locked
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app
+          key: zig-0.17.1
+      # Check the developer runtime-shader path, then test with the bundle's precompiled shaders.
+      - run: cargo clippy --manifest-path app/Cargo.toml -p companions --release --all-targets --locked -- -D warnings
+      - run: cargo test --manifest-path app/Cargo.toml -p companions --release --no-default-features --locked
       # The release bundle: precompiled shaders (the runner has Xcode), assets under Resources, unsigned.
       - run: scripts/bundle-app.sh
       - run: '"./app/target/bundle/Waifu ADE.app/Contents/MacOS/waifu-ade" --help'
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: Waifu ADE.app
           path: app/target/bundle/Waifu ADE.app
