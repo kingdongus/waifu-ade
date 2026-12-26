@@ -340,6 +340,9 @@ CLEARINGS = [dict(project="/hearth-smoke/project-0", base="origin/main", clearin
 CASES["clearings-pills"] = dict(count=1, seconds=5, clearings=CLEARINGS, args=["--focus-project","project-0","--zoom","1.2"])
 CASES["clearings-cleanup"] = dict(CASES["clearings-pills"], seconds=6.5,
     args=["--focus-project","project-0","--zoom","1.2","--steps","3.0 click battle-project-cleanup-/hearth-smoke/project-0"], window='windows=["cleanup"]')
+# A failed + on a project's pill says why in a toast: the Hub shows nothing else.
+CASES["project-add-error"] = dict(count=1, seconds=6.5, project_add_error=True,
+    args=["--focus-project","project-0","--zoom","1.2","--steps","3.0 click battle-project-title-/hearth-smoke/project-0; 3.6 click battle-project-add-/hearth-smoke/project-0"])
 CASES["machine-allocation"] = dict(count=3, seconds=6, memory_percent=40, cpu_percent=50, memory_jobs=[
         ("running", "tH0", "next typegen && NODE_OPTIONS=--max-old-space-size=8192 tsc -p tsconfig.tests-lib.json --noEmit", 8_589_934_592, 6),
         ("waiting", "tH1", "pnpm exec vitest run tests/components", 3_221_225_472, 4)],
@@ -1574,6 +1577,11 @@ def run(name, spec, output, binary=None):
             "lighting": spec.get("lighting", {}),
             "menu_collapsed": spec.get("initial_menu_collapsed", False),
             "biomes": spec.get("biomes", {"/hearth-smoke/project-0": "desert", "/hearth-smoke/project-1": "crystal_cavern"})}))
+        if spec.get("project_add_error"):
+            # The project's + fails as it did without git-lfs on the app's PATH.
+            helpers = home / "helpers"; helpers.mkdir(exist_ok=True)
+            helper = helpers / "companion-project-add"
+            helper.write_text("#!/bin/sh\necho 'waifu: git-lfs filter-process: git-lfs: command not found' >&2\nexit 1\n"); helper.chmod(0o755)
         if spec.get("harness_catalog"):
             helpers = home / "helpers"; helpers.mkdir(exist_ok=True)
             catalog = [{"id": "claude", "installed": True, "models": [{"id":"sonnet","efforts":["low","medium","high"]}]}, {"id":"codex","installed":True,"models":[{"id":"test-model","efforts":["low","medium","high"]}]}, {"id":"opencode","installed":False,"models":[]}, {"id":"antigravity","installed":True,"models":[{"id":"gemini-test-low","efforts":[]}]}]

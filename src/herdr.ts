@@ -12,13 +12,23 @@ export interface RunResult {
 }
 export type Runner = (cmd: string, args: string[]) => RunResult;
 
+/** Where tools live beyond a bare PATH: an app started from Finder or `open` gets only /usr/bin:/bin:/usr/sbin:/sbin. */
+const toolDirs = () => [join(home(), ".local/bin"), "/opt/homebrew/bin", "/usr/local/bin"];
+
+/**
+ * Adds the tool folders to PATH for what the CLI starts: git finds git-lfs there (a worktree of an LFS
+ * project fails without it), and so does every other tool a hook or helper runs.
+ */
+export function extendPath(): void {
+  const have = (process.env.PATH ?? "").split(delimiter).filter(Boolean);
+  process.env.PATH = [...have, ...toolDirs().filter((d) => !have.includes(d))].join(delimiter);
+}
+
 export function findBin(name: string): string | null {
   const dirs = [
     ...(process.env.PATH ?? "").split(delimiter),
-    join(home(), ".local/bin"),
+    ...toolDirs(),
     ...(name === "opencode" ? [join(home(), ".opencode/bin")] : []),
-    "/opt/homebrew/bin",
-    "/usr/local/bin",
   ];
   for (const d of dirs) {
     const p = join(d, name);
