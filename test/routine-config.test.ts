@@ -9,6 +9,7 @@ import { createRoutine, readRoutines, validateCron } from "../src/routine-config
 import { routineCLI } from "../src/routines.ts";
 import { Herdr } from "../src/herdr.ts";
 import { REPO } from "../src/paths.ts";
+import { restoreEnv } from "./env.ts";
 
 const request = {
   name: "Slack check",
@@ -36,7 +37,7 @@ async function fixture(run: (home: string, herdr: Herdr) => void | Promise<void>
   try {
     await run(home, herdr);
   } finally {
-    process.env = environment;
+    restoreEnv(environment);
     rmSync(home, { recursive: true, force: true });
   }
 }

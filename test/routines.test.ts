@@ -8,6 +8,7 @@ import { routineHistory, reportRoutine, launchRoutine, reconcileRoutines, rebind
 import { writeSpawn, ensureStateDirs } from "../src/store.ts";
 import { Herdr } from "../src/herdr.ts";
 import { type spawn } from "../src/commands.ts";
+import { restoreEnv } from "./env.ts";
 
 function fixture(
   runTest: (context: { home: string; insert: (run: RoutineRun) => void; run: RoutineRun; herdr: Herdr; live: any[] }) => void,
@@ -42,7 +43,7 @@ function fixture(
   try {
     runTest({ home: process.env.WAIFU_HOME, insert, run, herdr, live });
   } finally {
-    process.env = environment;
+    restoreEnv(environment);
     rmSync(root, { recursive: true, force: true });
   }
 }

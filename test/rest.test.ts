@@ -11,6 +11,7 @@ import { ensureStateDirs, writeSpawn, updateItems, readItems, recordSession, rea
 import { postQuest, takeQuest, attempt, questById, failQuest } from "../src/quest-board.ts";
 import { Herdr } from "../src/herdr.ts";
 import { ROSTER } from "../src/roster/characters.ts";
+import { restoreEnv } from "./env.ts";
 
 /** A routine as the app saves it, so the CLI's validation of routines.json accepts it. */
 const savedRoutine = (id: string, terminal: string, spawn: string, spawn_new = false) => ({
@@ -98,7 +99,7 @@ function fixture(run: (ctx: any) => void) {
   try {
     run({ root, h, terminals, calls });
   } finally {
-    process.env = env;
+    restoreEnv(env);
     rmSync(root, { recursive: true, force: true });
   }
 }
