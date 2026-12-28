@@ -354,8 +354,13 @@ function alive(pid: number): boolean {
   }
 }
 
-/** When this process started, in seconds, as the process table has it (to within a second). */
-const ownStart = () => Math.floor(Date.now() / 1000 - process.uptime());
+/**
+ * When this process started, in seconds, as the process table has it: the reuse check compares with that.
+ * Not Node's uptime: a shell execs the last command of a chain (`zsh -c 'a && waifu run -- b'`) in its own
+ * process, which keeps the shell's start, from before `a` ran. Node's uptime only stands in without a table.
+ */
+const ownStart = (procs = readProcesses()) =>
+  procs.find((p) => p.pid === process.pid)?.start || Math.floor(Date.now() / 1000 - process.uptime());
 
 /**
  * The jobs whose process still lives; the files of ended ones are removed, and a job that ended while it
@@ -727,14 +732,22 @@ function newJob(command: string, cwd: string): Job {
   };
 }
 
-/** Waits until the job may start, saying every half minute why it waits; then it is running. */
+/**
+ * Waits until the job may start, saying every half minute why it waits; then it is running. A record that
+ * went missing while it waits (removed by another look) is written again, or the job would wait for ever.
+ */
 async function waitForRoom(job: Job, say: (s: string) => void): Promise<void> {
   writeJob(job);
   let told = 0;
   for (;;) {
     const procs = readProcesses();
     const admitted = withLock(() => {
-      const b = budget(procs, readJobs(procs));
+      let jobs = readJobs(procs);
+      if (!jobs.some((j) => j.pid === job.pid)) {
+        writeJob(job);
+        jobs = readJobs(procs);
+      }
+      const b = budget(procs, jobs);
       if (!mayStart(b, job.pid)) return b;
       job.state = "running";
       job.started_at = Date.now();
