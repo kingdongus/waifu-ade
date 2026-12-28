@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { appendFileSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, appendFileSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { subagentSnapshot } from "../src/subagents.ts";
 import { liveTurn, syncCodexProgress } from "../src/codex-progress.ts";
-import { writeSpawn, readItems } from "../src/store.ts";
+import { paths } from "../src/paths.ts";
+import { writeSpawn, readSpawn, readItems } from "../src/store.ts";
 import { applyTap } from "../src/tap.ts";
 import { codex, turnContent } from "../src/adapters/codex.ts";
 import { findCharacter } from "../src/roster/characters.ts";
@@ -56,10 +57,10 @@ function setup(terminal: string, cwd: string) {
 
 test("Codex: a running turn reaches the chat before it ends, and the turn-end tap only closes it", () => {
   const dir = setup("t2v", "/repo");
-  const file = join(dir, "rollout-2026-11-10T09-00-01-thread1.jsonl");
+  const file = join(dir, "rollout-2026-11-10T09-00-01-thread01.jsonl");
   writeFileSync(
     file,
-    meta("thread1", "/repo") +
+    meta("thread01", "/repo") +
       persona("marina") +
       started("T1", 2) +
       user("Read your brief at .companion/brief.md.", 2) +
@@ -68,6 +69,8 @@ test("Codex: a running turn reaches the chat before it ends, and the turn-end ta
   assert.equal(liveTurn(readFileSync(file, "utf8")), "T1");
   assert.equal(subagentSnapshot()[0].session, file, "before any turn ends, the one session started in its folder is the companion's");
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 20_000), { t2v: "logged 2" });
+  assert.deepEqual(JSON.parse(readFileSync(paths.vitalsRaw("t2v"), "utf8")), { spawn: "s", codexSessionId: "thread01", children: [] });
+  assert.equal(readSpawn("t2v")?.sessionId, undefined, "usage discovery must not set the resume target");
   assert.deepEqual(
     readItems("t2v").map((m) => [m.kind, m.id, m.face]),
     [
@@ -96,7 +99,7 @@ test("Codex: a running turn reaches the chat before it ends, and the turn-end ta
     args: [
       JSON.stringify({
         type: "agent-turn-complete",
-        "thread-id": "thread1",
+        "thread-id": "thread01",
         "turn-id": "T1",
         "last-assistant-message": "Three quests posted.",
         "input-messages": ["Read your brief at .companion/brief.md."],
@@ -116,6 +119,26 @@ test("Codex: a running turn reaches the chat before it ends, and the turn-end ta
   );
   assert.equal(end[0].ended, true);
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 70_000), { t2v: "idle" }, "between turns the observer has nothing to log");
+  delete process.env.CODEX_HOME;
+});
+
+test("Codex usage follows nested helpers even when the parent file is unchanged", () => {
+  const dir = setup("t2v", "/repo");
+  writeFileSync(join(dir, "rollout-x-thread01.jsonl"), meta("thread01", "/repo") + persona("marina"));
+  syncCodexProgress(subagentSnapshot());
+  for (const [id, parent, thread_source] of [
+    ["helper01", "thread01", "subagent"],
+    ["helper02", "helper01", "subagent"],
+    ["review01", "thread01", "guardian_review"],
+    ["unrelated", "other", "subagent"],
+  ]) {
+    writeFileSync(
+      join(dir, `rollout-x-${id}.jsonl`),
+      line({ type: "session_meta", payload: { id, cwd: "/repo", timestamp: at(2), thread_source, parent_thread_id: parent } }),
+    );
+  }
+  syncCodexProgress(subagentSnapshot());
+  assert.deepEqual(JSON.parse(readFileSync(paths.vitalsRaw("t2v"), "utf8")).children.sort(), ["helper01", "helper02"]);
   delete process.env.CODEX_HOME;
 });
 
@@ -142,10 +165,11 @@ test("Codex: everything new at once still lands in the order it happened (relay 
 test("Codex: a session in the folder that was not launched as the companion never fills its chat", () => {
   const dir = setup("t2v", "/repo");
   writeFileSync(
-    join(dir, "rollout-x-mine.jsonl"),
-    meta("mine", "/repo") + started("T1", 2) + user("my own codex, in the same repo", 2) + said("A", "Sure.", 10),
+    join(dir, "rollout-x-mine1234.jsonl"),
+    meta("mine1234", "/repo") + started("T1", 2) + user("my own codex, in the same repo", 2) + said("A", "Sure.", 10),
   );
   assert.deepEqual(syncCodexProgress(subagentSnapshot(), start + 20_000), { t2v: "not its session" });
+  assert.equal(existsSync(paths.vitalsRaw("t2v")), false);
   assert.deepEqual(readItems("t2v"), []);
   delete process.env.CODEX_HOME;
 });

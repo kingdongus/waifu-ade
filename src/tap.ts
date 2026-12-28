@@ -251,6 +251,26 @@ export function runTap(argv: string[], env = process.env, stdin = readStdin, now
     a.character = currentSpawn.character;
   }
   const input = stdin();
+  if (a.agent === "antigravity" && a.event === "statusline") {
+    try {
+      const p = JSON.parse(input);
+      if (!currentSpawn?.sessionId || currentSpawn.sessionId !== (p.conversation_id ?? p.session_id)) return;
+      const window = p.context_window;
+      // Only cumulative counters belong here. The cache split in current_usage
+      // describes one request and cannot be subtracted from lifetime input.
+      const usage = usageOf({
+        input: window?.total_input_tokens,
+        output: window?.total_output_tokens,
+        cached: 0,
+        cacheWrite: 0,
+        cost: p.cost?.total_usd,
+      });
+      if (usage) writeVitals(terminal, a.spawn, { ts: now(), health: null, mana: null, usage });
+    } catch {
+      // A partial status line must leave the previous report intact.
+    }
+    return;
+  }
   if (a.agent === "claude") {
     try {
       const p = JSON.parse(input);

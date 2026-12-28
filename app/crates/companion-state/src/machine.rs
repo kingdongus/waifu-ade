@@ -341,27 +341,50 @@ fn codex_usage(total: &Value) -> Option<Tokens> {
     Some(Tokens { input: input - cached - write, cached, cache_write: write, output })
 }
 
-/// USD per million tokens at Standard short-context API rates, with default cache retention.
-/// https://developers.openai.com/api/docs/pricing (2026-11-22). Unknown models stay unpriced.
-fn codex_cost(model: &str, tokens: Tokens) -> Option<f64> {
+/// Standard USD per million tokens, with 30-minute cache writes. Rates in order:
+/// fresh input, cache read, cache write, output. Where a cache class is unavailable
+/// the ordinary input rate applies. https://developers.openai.com/api/docs/pricing (2026-12-27).
+fn codex_cost(model: &str, tokens: Tokens, long: bool) -> Option<f64> {
     let (input, cached, write, output) = match model {
-        "gpt-6.2-astra" => (8., 0.40, 10., 40.),
-        "gpt-6.2-sol" | "gpt-6.1-sol" => (2., 0.10, 2.50, 10.),
+        "gpt-6.3-astra"
+        | "gpt-6.2-astra"
+        | "gpt-6.3-astra-law"
+        | "gpt-6.2-astra-law"
+        | "gpt-6.3-astra-healthcare"
+        | "gpt-6.2-astra-healthcare" => (8., 0.40, 10., 40.),
+        "gpt-6.2-sol" | "gpt-6.1-sol" | "gpt-6.2-sol-healthcare" => (2., 0.10, 2.50, 10.),
+        "gpt-6.1-sol-healthcare" => (2., 0.10, 2., 10.),
         "gpt-6-sol" => (2., 0.20, 2.50, 10.),
-        "gpt-6-astra" => (10., 1., 12.50, 50.),
-        "gpt-6.1-terra" => (1., 0.05, 1.25, 5.),
-        "gpt-6-luna" => (0.10, 0.01, 0.125, 0.50),
-        "gpt-5.6" | "gpt-5.6-sol" => (4., 0.40, 5., 20.),
+        "gpt-6-astra" | "gpt-6-rosalind" => (10., 1., 12.50, 50.),
+        "gpt-6-astra-healthcare" | "gpt-6-astra-law" => (10., 1., 10., 50.),
+        "gpt-6.1-terra" | "gpt-6.1-terra-healthcare" => (1., 0.05, 1.25, 5.),
+        "gpt-6-luna" | "gpt-6-luna-healthcare" => (0.10, 0.01, 0.125, 0.50),
+        "gpt-6.2-cyber" => (40., 2., 50., 200.),
+        "gpt-6-cyber" => (20., 2., 25., 100.),
+        "gpt-5.6" | "gpt-5.6-sol" => (5., 0.50, 6.25, 30.),
         "gpt-5.6-terra" => (2., 0.20, 2.50, 12.),
+        "gpt-5.6-luna" => (0.20, 0.02, 0.25, 1.20),
+        "gpt-5.6-cyber" => (12.50, 1.25, 15.625, 75.),
+        "gpt-5.5-cyber-preview" => (12.50, 1.25, 12.50, 75.),
         "gpt-5.5" => (5., 0.50, 5., 30.),
+        "gpt-5.5-pro" | "gpt-5.4-pro" => (30., 30., 30., 180.),
         "gpt-5.4" => (2.50, 0.25, 2.50, 15.),
-        "gpt-5.3-codex" => (1.75, 0.175, 1.75, 14.),
+        "gpt-5.4-mini" => (0.75, 0.075, 0.75, 4.50),
+        "gpt-5.4-nano" => (0.20, 0.02, 0.20, 1.25),
+        "gpt-5.3-codex" | "gpt-5.2" => (1.75, 0.175, 1.75, 14.),
+        "gpt-5.2-pro" => (21., 21., 21., 168.),
+        "gpt-5.1" => (1.25, 0.125, 1.25, 10.),
+        "gpt-rosalind-research" | "gpt-rosalind-discovery" => (5., 0.50, 5., 25.),
         _ => return None,
     };
-    Some(
-        (tokens.input as f64 * input + tokens.cached as f64 * cached + tokens.cache_write as f64 * write + tokens.output as f64 * output)
-            / 1e6,
-    )
+    let tiered = model.starts_with("gpt-6")
+        || matches!(
+            model,
+            "gpt-5.6" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-5.6-luna" | "gpt-5.5" | "gpt-5.5-pro" | "gpt-5.4" | "gpt-5.4-pro"
+        );
+    let prompt = tokens.input as f64 * input + tokens.cached as f64 * cached + tokens.cache_write as f64 * write;
+    let reply = tokens.output as f64 * output;
+    Some(if long && tiered { prompt * 2. + reply * 1.5 } else { prompt + reply } / 1e6)
 }
 
 #[derive(Default)]
@@ -415,8 +438,12 @@ impl CodexScan {
         {
             let delta = total.minus(self.tokens.unwrap_or_default());
             self.tokens = Some(total);
+            // The threshold is per request, including cache hits. A cumulative catch-up
+            // after missed events can contain several short requests.
+            let long = codex_usage(&p["info"]["last_token_usage"])
+                .is_some_and(|last| last.input + last.cached + last.cache_write > 272_000 && last == delta);
             if delta.total() > 0
-                && let Some(cost) = self.model.as_deref().and_then(|m| codex_cost(m, delta))
+                && let Some(cost) = self.model.as_deref().and_then(|m| codex_cost(m, delta, long))
             {
                 *self.cost.get_or_insert(0.) += cost;
             }
@@ -426,6 +453,8 @@ impl CodexScan {
 
 #[derive(Deserialize)]
 struct ClaudeLine {
+    #[serde(rename = "type")]
+    kind: String,
     message: Option<ClaudeMessage>,
 }
 #[derive(Deserialize)]
@@ -481,10 +510,15 @@ impl ClaudeScan {
 
     fn line(&mut self, line: &[u8]) {
         // Most lines are prompts and tool results, some of them megabytes long: only a reply is parsed.
-        if memmem::find(line, b"\"type\":\"assistant\"").is_none() || memmem::find(line, b"\"usage\"").is_none() {
+        if memmem::find(line, b"\"usage\"").is_none() || memmem::find(line, b"\"assistant\"").is_none() {
             return;
         }
-        let Ok(ClaudeLine { message: Some(ClaudeMessage { id: Some(id), usage: Some(u) }) }) = serde_json::from_slice(line) else { return };
+        let Ok(ClaudeLine { kind, message: Some(ClaudeMessage { id: Some(id), usage: Some(u) }) }) = serde_json::from_slice(line) else {
+            return;
+        };
+        if kind != "assistant" {
+            return;
+        }
         let tokens = Tokens {
             input: u.input_tokens,
             cached: u.cache_read_input_tokens,
@@ -506,6 +540,9 @@ impl ClaudeScan {
         let len = file.metadata()?.len();
         if len < self.offset {
             *self = ClaudeScan::default();
+        }
+        if len == self.offset {
+            return Ok(());
         }
         file.seek(SeekFrom::Start(self.offset))?;
         let mut buf = vec![0u8; 1 << 20];
@@ -551,16 +588,52 @@ pub fn codex_rollout(codex: &Path, session: &str) -> Option<PathBuf> {
     None
 }
 
+#[derive(Default)]
+struct ClaudeSession {
+    main: ClaudeScan,
+    children: HashMap<PathBuf, ClaudeScan>,
+}
+
+impl ClaudeSession {
+    fn read(&mut self, path: &Path) -> io::Result<Tokens> {
+        self.main.read(path)?;
+        // Child transcripts may repeat a parent's message or share a prefix.
+        // Count each message id once, preferring the parent's own copy.
+        let mut total = self.main.total();
+        let mut seen = std::collections::HashSet::new();
+        let folder = path.with_extension("").join("subagents");
+        if let Ok(files) = fs::read_dir(folder) {
+            for file in files.flatten() {
+                let name = file.file_name();
+                let Some(name) = name.to_str() else { continue };
+                if name.starts_with("agent-") && name.ends_with(".jsonl") && file.file_type().is_ok_and(|t| t.is_file()) {
+                    self.children.entry(file.path()).or_default();
+                }
+            }
+        }
+        for (file, scan) in &mut self.children {
+            let _ = scan.read(file);
+            for (id, tokens) in &scan.replies {
+                if !self.main.replies.contains_key(id) && seen.insert(id) {
+                    total = total.plus(*tokens);
+                }
+            }
+        }
+        Ok(total)
+    }
+}
+
 /// Reads what the sessions have spent, keeping between calls what need not be read twice.
 #[derive(Default)]
 pub struct Spending {
-    claude: HashMap<String, (PathBuf, ClaudeScan)>,
+    claude: HashMap<String, (PathBuf, ClaudeSession)>,
     codex: HashMap<String, Rollout>,
 }
 
 /// Where a Codex session's rollout was found, or when it was last looked for in vain.
 struct Rollout {
     scan: CodexScan,
+    children: HashMap<String, (PathBuf, CodexScan)>,
     session: String,
     path: Option<PathBuf>,
     looked: std::time::Instant,
@@ -579,28 +652,43 @@ impl Spending {
         };
         match agent {
             "claude" => {
-                let Some(raw) = json("vitals-raw") else { return Spend::default() };
+                let raw = json("vitals-raw").unwrap_or_default();
                 let report = &raw["report"];
                 let mut spend = Spend {
-                    epoch: report["transcript_path"].as_str().map(str::to_string),
+                    // A first hook can identify the transcript before a status-line report arrives.
+                    epoch: report["transcript_path"].as_str().map(str::to_string).or_else(|| {
+                        let record = json("spawns")?;
+                        let id = record["sessionId"].as_str()?;
+                        let source = json("quests")?;
+                        let file = source["file"].as_str()?;
+                        (Path::new(file).file_name()?.to_str()? == format!("{id}.jsonl")).then(|| file.to_owned())
+                    }),
                     tokens: None,
                     cost: report["cost"]["total_cost_usd"].as_f64().filter(|c| c.is_finite() && *c >= 0.0),
                     model: report["model"]["display_name"].as_str().map(str::to_string),
                 };
-                if let Some(path) = report["transcript_path"].as_str().map(PathBuf::from) {
-                    let entry = self.claude.entry(key).or_insert_with(|| (path.clone(), ClaudeScan::default()));
+                if let Some(path) = spend.epoch.as_deref().map(PathBuf::from) {
+                    let entry = self.claude.entry(key).or_insert_with(|| (path.clone(), ClaudeSession::default()));
                     // A session that continues in a new transcript starts its sum again there.
                     if entry.0 != path {
-                        *entry = (path.clone(), ClaudeScan::default());
+                        *entry = (path.clone(), ClaudeSession::default());
                     }
-                    if entry.1.read(&path).is_ok() {
-                        spend.tokens = Some(entry.1.total());
+                    if let Ok(total) = entry.1.read(&path) {
+                        spend.tokens = Some(total);
                     }
                 }
                 spend
             }
             "codex" => {
-                let session = json("spawns").and_then(|v| v["sessionId"].as_str().map(str::to_string)).unwrap_or_default();
+                // Notify confirms the id only after the first turn. Until then the chat observer
+                // can already identify a unique rollout with this companion's persona.
+                let Some(record) = json("spawns") else { return Spend::default() };
+                let observed = json("vitals-raw").unwrap_or_default();
+                let Some(session) =
+                    record["sessionId"].as_str().map(str::to_owned).or_else(|| observed["codexSessionId"].as_str().map(str::to_owned))
+                else {
+                    return Spend::default();
+                };
                 // Found once, a session's rollout stays where it is; a session that continues under a new id
                 // has a new one.
                 let rollout = self.codex.entry(key).or_insert_with(|| Rollout {
@@ -608,23 +696,42 @@ impl Spending {
                     path: codex_rollout(codex, &session),
                     looked: std::time::Instant::now(),
                     scan: CodexScan::default(),
+                    children: HashMap::new(),
                 });
                 if rollout.session != session || (rollout.path.is_none() && rollout.looked.elapsed() >= LOOK_AGAIN) {
                     rollout.path = codex_rollout(codex, &session);
                     rollout.session = session;
                     rollout.looked = std::time::Instant::now();
                     rollout.scan = CodexScan::default();
+                    rollout.children.clear();
                 }
                 let Some(path) = &rollout.path else { return Spend::default() };
                 if rollout.scan.read(path).is_err() {
                     return Spend::default();
                 }
-                Spend {
-                    epoch: Some(path.to_string_lossy().into_owned()),
-                    tokens: rollout.scan.tokens,
-                    cost: rollout.scan.cost,
-                    model: rollout.scan.model.clone(),
+                // Keep completed children even when they fall off the observer's next snapshot.
+                if observed["codexSessionId"] == rollout.session {
+                    for id in observed["children"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+                        if id != rollout.session
+                            && !rollout.children.contains_key(id)
+                            && let Some(file) = codex_rollout(codex, id)
+                        {
+                            rollout.children.insert(id.to_owned(), (file, CodexScan::default()));
+                        }
+                    }
                 }
+                let mut tokens = rollout.scan.tokens;
+                let mut cost = rollout.scan.cost;
+                for (file, child) in rollout.children.values_mut() {
+                    let _ = child.read(file);
+                    if let Some(t) = child.tokens {
+                        tokens = Some(tokens.unwrap_or_default().plus(t));
+                    }
+                    if let Some(c) = child.cost {
+                        *cost.get_or_insert(0.) += c;
+                    }
+                }
+                Spend { epoch: Some(path.to_string_lossy().into_owned()), tokens, cost, model: rollout.scan.model.clone() }
             }
             _ => {
                 let Some(v) = json("vitals") else { return Spend::default() };
@@ -1284,12 +1391,48 @@ mod tests {
         scan.record(&model("gpt-6.2-sol"));
         scan.record(&usage(2));
         scan.record(&usage(2));
-        scan.record(&model("gpt-6.2-astra"));
+        scan.record(&model("gpt-6.3-astra"));
         scan.record(&usage(3));
         let sol = 300. * 2. + 600. * 0.1 + 100. * 2.5 + 100. * 10.;
         let astra = 300. * 8. + 600. * 0.4 + 100. * 10. + 100. * 40.;
         assert!((scan.cost.unwrap() - (sol + astra) / 1e6).abs() < 1e-12);
         assert_eq!(scan.tokens.unwrap().total(), 3300);
+    }
+
+    #[test]
+    fn codex_standard_prices_and_long_context_are_per_request() {
+        let million = Tokens { input: 1_000_000, cached: 1_000_000, cache_write: 1_000_000, output: 1_000_000 };
+        for (model, expected) in [
+            ("gpt-5.6", 41.75),
+            ("gpt-5.6-sol", 41.75),
+            ("gpt-5.6-terra", 16.7),
+            ("gpt-5.6-luna", 1.67),
+            ("gpt-6-astra", 73.5),
+            ("gpt-6-sol", 14.7),
+            ("gpt-6-luna", 0.735),
+            ("gpt-6.1-sol", 14.6),
+            ("gpt-6.1-terra", 7.30),
+            ("gpt-6.2-sol", 14.6),
+            ("gpt-6.2-astra", 58.4),
+            ("gpt-6.3-astra", 58.4),
+            ("gpt-6.2-cyber", 292.),
+        ] {
+            assert!((codex_cost(model, million, false).unwrap() - expected).abs() < 1e-10, "{model}");
+        }
+        assert_eq!(codex_cost("gpt-6.3-astra-unknown", million, false), None);
+        let mut scan = CodexScan { model: Some("gpt-6.3-astra".into()), ..Default::default() };
+        let mut total = 0;
+        for (n, input) in [272_000, 272_001, 12].into_iter().enumerate() {
+            total += input;
+            let event = serde_json::json!({"type":"event_msg","payload":{"type":"token_count","info":{
+                "total_token_usage":{"input_tokens":total,"cached_input_tokens":10*(n+1),"output_tokens":n+1},
+                "last_token_usage":{"input_tokens":input,"cached_input_tokens":10,"output_tokens":1}
+            }}});
+            scan.record(&event);
+            scan.record(&event);
+        }
+        let expected = (271_990. * 8. + 4. + 40. + 271_991. * 16. + 8. + 60. + 2. * 8. + 4. + 40.) / 1e6;
+        assert!((scan.cost.unwrap() - expected).abs() < 1e-10);
     }
 
     #[test]
@@ -1385,15 +1528,55 @@ mod tests {
         .unwrap();
 
         let mut spending = Spending::default();
+        fs::write(state.path().join("spawns/t5.json"), r#"{"spawn":"s5"}"#).unwrap();
+        let source = state.path().join("vitals-raw/t5.json");
+        fs::write(&source, r#"{"spawn":"old","codexSessionId":"abc"}"#).unwrap();
+        assert_eq!(spending.read(&state, &codex, "t5", "s5", "codex"), Spend::default());
+        fs::write(&source, r#"{"spawn":"s5","codexSessionId":"abc"}"#).unwrap();
+        let first_turn = spending.read(&state, &codex, "t5", "s5", "codex");
+        fs::write(state.path().join("vitals-raw/t1.json"), r#"{"spawn":"s1","codexSessionId":"wrong"}"#).unwrap();
         let codex_spend = spending.read(&state, &codex, "t1", "s1", "codex");
+        assert_eq!(first_turn, codex_spend);
         assert_eq!(codex_spend.tokens, Some(Tokens { input: 10, cached: 40, cache_write: 0, output: 7 }));
         assert_eq!(spending.read(&state, &codex, "t1", "other", "codex"), Spend::default(), "another session's record is not this one's");
+        let child = day.join("rollout-x-child.jsonl");
+        fs::write(&child, concat!(
+            r#"{"type":"turn_context","payload":{"model":"gpt-5.6-luna"}}"#, "\n",
+            r#"{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":20,"output_tokens":5}}}}"#, "\n"
+        )).unwrap();
+        fs::write(&source, r#"{"spawn":"s5","codexSessionId":"abc","children":["child","child","abc"]}"#).unwrap();
+        for _ in 0..2 {
+            let family = spending.read(&state, &codex, "t5", "s5", "codex");
+            assert_eq!(family.tokens.unwrap().total(), 82);
+            assert_eq!(family.cost, Some(10. / 1e6));
+        }
         let claude = spending.read(&state, &codex, "t2", "s2", "claude");
         assert_eq!((claude.tokens.map(|t| t.total()), claude.cost, claude.model.as_deref()), (Some(3), Some(1.5), Some("Opus")));
         // The transcript grew: only what is new is read, and the sum follows.
         let mut more = fs::OpenOptions::new().append(true).open(&transcript).unwrap();
         io::Write::write_all(&mut more, b"{\"type\":\"assistant\",\"message\":{\"id\":\"n\",\"usage\":{\"output_tokens\":10}}}\n").unwrap();
         assert_eq!(spending.read(&state, &codex, "t2", "s2", "claude").tokens.map(|t| t.total()), Some(13));
+        let children = transcript.with_extension("").join("subagents");
+        fs::create_dir_all(&children).unwrap();
+        fs::write(
+            children.join("agent-x.jsonl"),
+            concat!(
+                r#"{"type": "assistant","message":{"id":"m","usage":{"input_tokens":1}}}"#,
+                "\n",
+                r#"{"type": "assistant","message":{"id":"child","usage":{"output_tokens":42}}}"#,
+                "\n"
+            ),
+        )
+        .unwrap();
+        let family = spending.read(&state, &codex, "t2", "s2", "claude");
+        assert_eq!(family.tokens.unwrap().total(), 55);
+        assert_eq!(family.cost, Some(1.5));
+        fs::create_dir_all(state.path().join("quests")).unwrap();
+        fs::write(state.path().join("spawns/t6.json"), r#"{"spawn":"s6","sessionId":"claude"}"#).unwrap();
+        fs::write(state.path().join("quests/t6.json"), serde_json::json!({"spawn":"s6","file":transcript}).to_string()).unwrap();
+        let early = spending.read(&state, &codex, "t6", "s6", "claude");
+        assert_eq!(early.tokens, family.tokens);
+        assert_eq!(early.cost, None);
         let open = spending.read(&state, &codex, "t3", "s3", "opencode");
         assert_eq!((open.tokens.map(|t| t.total()), open.cost), (Some(10), Some(0.25)));
         assert_eq!(spending.read(&state, &codex, "t9", "s9", "opencode"), Spend::default());

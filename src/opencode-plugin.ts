@@ -86,9 +86,10 @@ export default async function companionPlugin({ client }: { client: any }, optio
   const children = new Map<string, string>();
   const activity = new Map<string, any>();
   // What each of the session's replies cost, by message: a reply is reported again as it grows.
-  const spent = new Map<string, { input: number; cached: number; cacheWrite: number; output: number; cost: number }>();
+  const spent = new Map<string, { input: number; cached: number; cacheWrite: number; output: number; cost?: number }>();
   // Whether the replies made before this plugin started (a resumed session) have been added.
-  let spentSeeded = false;
+  const seeded = new Set<string>();
+  let lastMana: { capacity: number; used: number; remaining: number } | null = null;
   const count = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
   const spend = (info: any) => {
     if (info?.role !== "assistant" || !info.tokens || typeof info.id !== "string") return;
@@ -97,7 +98,7 @@ export default async function companionPlugin({ client }: { client: any }, optio
       cached: count(info.tokens.cache?.read),
       cacheWrite: count(info.tokens.cache?.write),
       output: count(info.tokens.output) + count(info.tokens.reasoning),
-      cost: count(info.cost),
+      cost: Number.isFinite(info.cost) && info.cost >= 0 ? info.cost : undefined,
     });
   };
   const emitted = new Set<string>();
@@ -237,7 +238,9 @@ export default async function companionPlugin({ client }: { client: any }, optio
         // Another session's replies are not this one's spending.
         if (root !== input.sessionID) {
           spent.clear();
-          spentSeeded = false;
+          seeded.clear();
+          children.clear();
+          lastMana = null;
         }
         root = input.sessionID;
         turn = output.message.id;
@@ -315,7 +318,7 @@ export default async function companionPlugin({ client }: { client: any }, optio
       if (!p) return;
       // Filter before queueing: a token stream must not enqueue thousands of jobs.
       if (event.type === "message.part.updated" && p.part?.type !== "tool") return;
-      if (event.type === "message.updated" && (p.info?.role !== "assistant" || !p.info?.time?.completed || p.info.summary)) return;
+      if (event.type === "message.updated" && (p.info?.role !== "assistant" || !p.info?.time?.completed)) return;
       if (
         ![
           "session.created",
@@ -358,6 +361,35 @@ export default async function companionPlugin({ client }: { client: any }, optio
           await present();
           return;
         }
+        if (event.type === "message.updated") {
+          const msg = p.info;
+          // Count completed summaries and task sessions without displaying their text
+          // or replacing the main conversation's context meter.
+          if (!seeded.has(sid)) {
+            try {
+              for (const m of (await client.session.messages?.({ path: { id: sid } }))?.data ?? []) spend(m?.info);
+              seeded.add(sid);
+            } catch {}
+          }
+          spend(msg);
+          if (sid === root && !msg.summary && msg.tokens && capacity > 0) {
+            const t = msg.tokens;
+            const used = count(t.input) + count(t.output) + count(t.cache?.read) + count(t.cache?.write);
+            lastMana = { capacity, used, remaining: Math.max(0, Math.min(100, 100 * (1 - used / capacity))) };
+          }
+          if (msg.tokens) {
+            const usage = { input: 0, cached: 0, cacheWrite: 0, output: 0, cost: undefined as number | undefined };
+            for (const m of spent.values()) {
+              usage.input += m.input;
+              usage.cached += m.cached;
+              usage.cacheWrite += m.cacheWrite;
+              usage.output += m.output;
+              if (m.cost !== undefined) usage.cost = (usage.cost ?? 0) + m.cost;
+            }
+            await tap("vitals", { ts: Date.now(), health: null, mana: lastMana, usage });
+          }
+          if (msg.summary) return;
+        }
         if (sid !== root) {
           if (event.type === "session.status") await tap("child", { id: sid, name: children.get(sid), running: p.status?.type !== "idle" });
           return; // Child text belongs to its own session, not the parent chat.
@@ -384,34 +416,6 @@ export default async function companionPlugin({ client }: { client: any }, optio
           const full = (await client.session.message({ path: { id: root, messageID: msg.id } }))?.data;
           for (const part of full?.parts ?? [])
             if (part.type === "text" && !part.synthetic && !part.ignored) await say(part.id, part.text, msg.time.created);
-          const tokens = msg.tokens;
-          const used =
-            tokens &&
-            [tokens.input, tokens.output, tokens.cache?.read, tokens.cache?.write].reduce((n, v) => n + (Number.isFinite(v) ? v : 0), 0);
-          if (!spentSeeded) {
-            spentSeeded = true;
-            try {
-              for (const m of (await client.session.messages?.({ path: { id: root } }))?.data ?? []) spend(m?.info);
-            } catch {}
-          }
-          spend(msg);
-          const usage = [...spent.values()].reduce(
-            (sum, m) => ({
-              input: sum.input + m.input,
-              cached: sum.cached + m.cached,
-              cacheWrite: sum.cacheWrite + m.cacheWrite,
-              output: sum.output + m.output,
-              cost: sum.cost + m.cost,
-            }),
-            { input: 0, cached: 0, cacheWrite: 0, output: 0, cost: 0 },
-          );
-          const mana =
-            capacity > 0 && Number.isFinite(used)
-              ? { capacity, used, remaining: Math.max(0, Math.min(100, 100 * (1 - used / capacity))) }
-              : null;
-          // Only a reply changes what was spent: a prompt's own update must not replace her context with nothing.
-          if (mana || (msg.role === "assistant" && tokens))
-            await tap("vitals", { ts: Date.now(), health: null, mana, ...(spent.size ? { usage } : {}) });
           if (msg.error) {
             stopped = msg.error.name === "MessageAbortedError";
             failed = !stopped;

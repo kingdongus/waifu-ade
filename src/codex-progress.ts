@@ -10,7 +10,7 @@ import { section } from "./jsonl.ts";
 import { fileStamp, ObserverCache } from "./observer-cache.ts";
 import { paths } from "./paths.ts";
 import { findCharacter } from "./roster/characters.ts";
-import { readItems, readSpawn, recordEpisode } from "./store.ts";
+import { readItems, readSpawn, recordCodexUsageSource, recordEpisode } from "./store.ts";
 import { applyTap } from "./tap.ts";
 import { codexActivity } from "./activity.ts";
 
@@ -110,18 +110,18 @@ function personaStamp(file: string): string {
 
 /** One observer pass over the Codex companions whose session file is known. Returns what it did, per terminal. */
 export function syncCodexProgress(
-  rows: { terminal: string; spawn: string; agent?: string; session?: string }[],
+  rows: { terminal: string; spawn: string; agent?: string; session?: string; sessionId?: string; usageChildren?: string[] }[],
   now = Date.now(),
 ): Record<string, string> {
   const out: Record<string, string> = {};
   const codex = rows.filter((r) => r.agent === "codex" && r.session);
   if (!codex.length) return out;
-  const cache = new ObserverCache("codex-progress", 3);
+  const cache = new ObserverCache("codex-progress", 5);
   for (const row of codex) {
     try {
       const file = row.session!;
       const stamp = () =>
-        `${fileStamp(file)}|${(() => {
+        `${fileStamp(file)}|${row.usageChildren?.join(",") ?? ""}|${(() => {
           try {
             return fileStamp(paths.messages(row.terminal));
           } catch {
@@ -136,7 +136,7 @@ export function syncCodexProgress(
       }
       const rec = readSpawn(row.terminal);
       const name = rec ? findCharacter(rec.character)?.name : undefined;
-      if (!rec || !name) {
+      if (!rec || rec.spawn !== row.spawn || !name) {
         out[row.terminal] = "unknown";
         continue;
       }
@@ -144,6 +144,8 @@ export function syncCodexProgress(
         out[row.terminal] = "not its session";
         continue;
       }
+      if (!rec.sessionId || rec.sessionId === row.sessionId)
+        recordCodexUsageSource(row.terminal, row.spawn, row.sessionId, row.usageChildren ?? []);
       const { so, outcome } = runningTurn(file);
       if (outcome) recordEpisode(row.terminal, row.spawn, outcome, now);
       let note = "idle";

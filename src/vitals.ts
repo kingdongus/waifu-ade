@@ -3,7 +3,7 @@ export interface Vitals {
   ts: number;
   health: { remaining: number; windowMinutes: number; resetsAt?: number } | null;
   mana: { remaining: number; capacity?: number; used?: number } | null;
-  /** What the session has spent so far, where the harness says so (OpenCode). */
+  /** What the session has spent so far, where the harness says so (OpenCode or Antigravity). */
   usage?: Usage;
 }
 /** Tokens since the session began: `input` is what was sent fresh, `cached` what was read from the cache. */

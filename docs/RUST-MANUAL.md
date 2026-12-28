@@ -181,8 +181,8 @@ How it measures, and what that leaves out:
 - What each session spent is kept on record in `<WAIFU_HOME>/machine-ledger.json` (for ninety days after its last change), so a quest's spending stays known after its waifu is dismissed. A session that begins and ends while the app is closed is never seen, and a quest's sum misses it.
 - A waifu's load is that of every process under her session in the terminal. A process she detached from her terminal is counted under "Everything else", and one that starts and ends between two samples is not seen.
 - Memory is the footprint Activity Monitor shows; without the helper, resident sizes stand in and read low.
-- Tokens come from each harness's own record: Claude Code's transcript, Codex's session file, and for OpenCode what its plugin reports (from the session's next reply after this version is installed). Claude Code's subagents write their own transcripts and are not in her sum.
-- Cost is what Claude Code and OpenCode report. Codex reports none, and Antigravity CLI reports neither tokens nor cost.
+- Tokens come from each harness's own record: Claude Code's transcript, Codex's session file, and for OpenCode what its plugin reports (from the session's next reply after this version is installed). The Machine also counts Claude Code subagent transcripts, linked Codex subagents, and completed OpenCode task and summary messages. Internal Codex approval reviews are excluded.
+- Claude Code and OpenCode report cost directly. The Machine estimates Codex cost at standard API rates for known models and excludes unpriced usage. Long-context rates apply when Codex identifies a request above 272,000 input tokens. Antigravity can optionally forward total input, output and estimated cost through its status line (see docs/adr/antigravity-cli.md). Its input includes any cache reads.
 - A waifu on another machine shows her tokens only when her session files are on this one, and never her processes.
 
 ## Key Items library

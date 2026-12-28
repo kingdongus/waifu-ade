@@ -483,6 +483,14 @@ export function writeQuestSource(terminal: string, spawn: string, input: any) {
   writeAtomic(paths.quests(terminal), JSON.stringify({ spawn, file: input.transcript_path }));
 }
 
+/** A persona-matched rollout can supply usage before notify confirms the session for resume. */
+export function recordCodexUsageSource(terminal: string, spawn: string, id: unknown, children: string[]) {
+  if (typeof id !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{7,159}$/.test(id)) return;
+  const path = paths.vitalsRaw(terminal);
+  const source = JSON.stringify({ spawn, codexSessionId: id, children });
+  if (JSON.stringify(readJson(path)) !== source) writeAtomic(path, source);
+}
+
 export function recordSession(terminal: string, spawn: string, id: unknown) {
   if (typeof id !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{7,159}$/.test(id)) return;
   const rec = readSpawn(terminal);
