@@ -24,6 +24,11 @@ serde_json = { version = "1", features = ["float_roundtrip"] }
 [profile.dev.package."*"]
 opt-level = 2
 
+# Line tables only: backtraces keep file:line, and debug builds (a plain `cargo test` or `cargo clippy`)
+# take a fraction of the disk that full debug info does.
+[profile.dev]
+debug = "line-tables-only"
+
 [workspace.lints.clippy]
 dbg_macro = "warn"
 todo = "warn"

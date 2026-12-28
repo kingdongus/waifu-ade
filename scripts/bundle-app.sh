@@ -15,7 +15,9 @@ APP="$OUT/Waifu ADE.app"
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$REPO/app/crates/companions/Cargo.toml" | head -1)
 
 # BUNDLE_NO_BUILD=1 lays out whatever app/target/release/waifu-ade already is (a local check without Xcode).
+# Before building, app/target is emptied if it outgrew its limit (scripts/prune-target.sh).
 if [ -z "${BUNDLE_NO_BUILD:-}" ]; then
+  "$REPO/scripts/prune-target.sh"
   cargo build --manifest-path "$REPO/app/Cargo.toml" -p companions --release --locked --no-default-features
 fi
 

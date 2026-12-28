@@ -21,6 +21,15 @@ cargo fmt --all
 
 Build and test in release: debug builds of the drawing code are too slow to judge anything by.
 
+**`target/` is kept bounded, not shared.** Cargo never removes old output, so a long-lived
+checkout grows by a release build (~2.5 GB) with every toolchain, feature or dependency change;
+the main checkout once reached 50 GB. `scripts/prune-target.sh [limit-gb]` runs `cargo clean`
+when `app/target` is over 15 GB, and `scripts/bundle-app.sh` calls it before building. It skips
+(and says to quit first) while Waifu ADE runs from `app/target`: the app loads assets lazily from
+`target/bundle`, and removing them under it draws blank art. Debug builds use
+`debug = "line-tables-only"` to stay small. Worktrees keep their own `target/` (it goes with the
+worktree): one shared target dir would make parallel waifus queue on Cargo's lock.
+
 ## Crates
 
 | Crate | What it holds | Depends on GPUI |
