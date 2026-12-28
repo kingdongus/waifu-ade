@@ -460,6 +460,24 @@ test("a job file outlives nothing: an ended job, or a pid now used by another pr
   assert.equal(existsSync(join(dir, "999999.json")), false);
 });
 
+test(
+  "waifu run as the last command of a zsh chain, which zsh execs in its own process, starts",
+  { skip: !existsSync("/bin/zsh") || !existsSync("/usr/bin/swiftc") },
+  async () => {
+    // The exec'd command keeps the shell's pid and its start time, from before the first command ran: a job
+    // that took its start from Node's uptime looked like a pid used again, and its record was removed.
+    const cli = `${JSON.stringify(process.execPath)} --disable-warning=ExperimentalWarning ${JSON.stringify(join(import.meta.dirname, "../src/cli.ts"))}`;
+    const env: NodeJS.ProcessEnv = { ...process.env, WAIFU_MEMORY_SCOPE: "jobs", WAIFU_MEMORY_POLL_MS: "100", WAIFU_MEMORY_PRESSURE: "1" };
+    delete env.WAIFU_MEMORY_READER; // the helper's process table has the start times
+    const c = spawn("/bin/zsh", ["-c", `sleep 4 && ${cli} run -- true`], { env, stdio: "ignore" });
+    const code = await new Promise<number | string>((done) => {
+      const t = setTimeout(() => (c.kill("SIGTERM"), done("stalled")), 30_000);
+      c.on("exit", (n) => (clearTimeout(t), done(n ?? 1)));
+    });
+    assert.equal(code, 0);
+  },
+);
+
 test("the lock does not wait on a disk it cannot write", () => {
   const prev = process.env.COMPANION_STATE_DIR;
   process.env.COMPANION_STATE_DIR = "/dev/null/state";
