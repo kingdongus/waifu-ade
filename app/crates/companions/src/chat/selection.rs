@@ -1,5 +1,5 @@
 //! Text in a chat as something to select, copy, follow as a link or examine.
-use super::{ChatView, DrawnLine, Piece, Spot};
+use super::{ChatLink, ChatView, DrawnLine, Piece, Spot};
 use gpui::prelude::*;
 use gpui::{AnyElement, ClipboardItem, Context, Hsla, MouseButton, SharedString, div, px};
 use serde_json::Value;
@@ -9,6 +9,13 @@ use std::rc::Rc;
 use std::time::Instant;
 
 impl ChatView {
+    pub(super) fn follow_link(&mut self, link: &ChatLink, cx: &mut Context<Self>) {
+        match link {
+            ChatLink::Url(url) => crate::open_link(url, cx),
+            ChatLink::SessionFile(label) => self.examine(label, "open", cx),
+        }
+    }
+
     /// A file reference clicked: `companion-examine` opens it as text, or
     /// reveals it in Finder, after checking it belongs to this session; its answer shows as a notice.
     pub(super) fn examine(&mut self, label: &str, mode: &str, cx: &mut Context<Self>) {
@@ -81,7 +88,7 @@ impl ChatView {
             if text.is_empty() { gpui::StyledText::new(shown.clone()) } else { gpui::StyledText::new(shown.clone()).with_runs(runs) };
         let bounds = Rc::new(Cell::new(None));
         let layout = styled.layout().clone();
-        let link_starts: Vec<(usize, String)> = links.iter().map(|(r, url)| (r.start, url.clone())).collect();
+        let link_starts: Vec<(usize, String)> = links.iter().map(|(r, url)| (r.start, url.destination().to_owned())).collect();
         self.drawn.borrow_mut().push(DrawnLine { key, text: text.into(), layout: layout.clone(), bounds: bounds.clone(), links });
         div()
             .relative()
@@ -95,7 +102,7 @@ impl ChatView {
                     v.focus_input(window, cx);
                     if let Some(url) = v.link_at(&at) {
                         cx.stop_propagation();
-                        crate::open_link(&url, cx);
+                        v.follow_link(&url, cx);
                         return;
                     }
                     v.pressed_text = true;
@@ -109,7 +116,7 @@ impl ChatView {
                 cx.listener(|v, ev: &gpui::MouseDownEvent, _, cx| {
                     if let Some(url) = v.spot_at(ev.position, false).and_then(|at| v.link_at(&at)) {
                         cx.stop_propagation();
-                        v.copy_link(url, cx);
+                        v.copy_link(url.destination().to_owned(), cx);
                     }
                 }),
             )
@@ -231,7 +238,7 @@ impl ChatView {
     }
 
     /// The link at a place in the text, if any.
-    pub(super) fn link_at(&self, at: &Spot) -> Option<String> {
+    pub(super) fn link_at(&self, at: &Spot) -> Option<ChatLink> {
         let lines = self.drawn.borrow();
         let line = lines.iter().find(|l| l.key == at.0)?;
         line.links.iter().find(|(r, _)| r.contains(&at.1)).map(|(_, url)| url.clone())

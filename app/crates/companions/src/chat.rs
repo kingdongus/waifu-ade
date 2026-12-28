@@ -7,6 +7,7 @@ use crate::terminal::TerminalView;
 use crate::ui::hex;
 use companion_chat::extras::{Character, FileRef, Roster, file_references};
 use companion_chat::layout::{self, ChatItem, Grid, Row};
+use companion_chat::links::ChatLink;
 use companion_chat::portrait::{Indicator, Waiting};
 use companion_chat::{defaults, text};
 use companion_state::{AskRecord, Face, ImageAttachment, Item, ItemKind, Part, StateDir, Vitals};
@@ -132,7 +133,7 @@ struct DrawnLine {
     text: SharedString,
     layout: gpui::TextLayout,
     bounds: Rc<Cell<Option<gpui::Bounds<gpui::Pixels>>>>,
-    links: Vec<(Range<usize>, String)>,
+    links: Vec<(Range<usize>, ChatLink)>,
 }
 
 /// A place in the chat's text: a drawn line's key and a byte offset in it.
@@ -143,7 +144,7 @@ struct Piece {
     s: String,
     color: Hsla,
     underline: bool,
-    link: Option<String>,
+    link: Option<ChatLink>,
 }
 
 #[derive(Clone)]

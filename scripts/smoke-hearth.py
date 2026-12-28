@@ -616,6 +616,9 @@ CASES["chat-image-tall"] = dict(count=1, chat_history=2, chat_rich=True, chat_im
 # A right-click on a link copies where it goes, and opens nothing.
 CASES["chat-link-copy"] = dict(CASES["chat-overhaul-wide"],chat_link=True,seconds=8,args=CASES["chat-overhaul-wide"]["args"]+["--right-click-link"],
     stdout_expect=['copied: "https://github.com/example/repo/pull/3323"'])
+# A relative, percent-encoded app link uses the session helper, which reveals bundles in Finder.
+CASES["chat-link-app"] = dict(CASES["chat-overhaul-wide"], chat_app=True, seconds=8,
+    args=CASES["chat-overhaul-wide"]["args"]+["--click-link"], stdout_expect=["examine: dist/Example Studio.app open"])
 # Copy on a code block says Copied in its place: the chat does not move for it.
 CASES["chat-code-copy"] = dict(CASES["chat-overhaul-wide"],chat_rich=True,seconds=5.5,args=CASES["chat-overhaul-wide"]["args"]+["--steps","4.0 click code-copy"],
     stdout_expect=['copied: "let path'])
@@ -1165,6 +1168,8 @@ def lineage(t, i, spec):
         t["cwd"] = t["labels"]["companion.worktree"] = t["labels"]["companion.project"] + f"/worktree-{tree}"
     if spec.get("chat_failure") and t["address"] == "tH0":
         t["status"]["state"] = "error"
+    if spec.get("chat_app_root"):
+        t["cwd"] = spec["chat_app_root"]
     if spec.get("routine_form_project"):
         t["cwd"] = spec["routine_form_project"]
         t["labels"]["companion.project"] = spec["routine_form_project"]
@@ -1396,6 +1401,9 @@ def run(name, spec, output, binary=None):
             project = root / "project-0"
             project.mkdir()
             spec = dict(spec, routine_form_project=str(project))
+        if spec.get("chat_app"):
+            (root / "dist" / "Example Studio.app").mkdir(parents=True)
+            spec = dict(spec, chat_app_root=str(root))
         (root / "state").mkdir()
         if spec.get("stranded"):
             (root / "state" / "spawns").mkdir()
@@ -1478,6 +1486,10 @@ def run(name, spec, output, binary=None):
                                             for n in range(spec.get("chat_images", 1))]
                 if spec.get("chat_image_tall"):
                     records[-2]["attachments"]=[dict(path=str(REPO/"app/assets/ecosystem/ancient_ruins/landmark_colossus_fragment.png"),preview="fixture-image",width=142,height=280)]
+            if spec.get("chat_app"):
+                text = "The updated Example Studio app is built and signed."
+                records[-1].update(text=text, raw="The [updated Example Studio app](dist/Example%20Studio.app) is built and signed.",
+                    parts=[dict(t="say", s=text)], blocks=[dict(t="p",spans=[dict(s="The "),dict(s="updated Example Studio app",k="link"),dict(s=" is built and signed.")])])
             if spec.get("chat_link"):
                 text = "See [#3323](https://github.com/example/repo/pull/3323) for the change."
                 records[-1]["text"] = text

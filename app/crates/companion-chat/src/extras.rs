@@ -221,13 +221,30 @@ pub fn file_ref(value: &str) -> Option<FileRef> {
     Some(FileRef { path, line, column, label })
 }
 
+/// Decode Markdown destinations once. Literal paths in code and prose keep their percent signs.
+pub fn markdown_file(value: &str) -> Option<FileRef> {
+    let value = value.trim().trim_start_matches('<').trim_end_matches('>');
+    if value.get(..7).is_some_and(|p| p.eq_ignore_ascii_case("file://")) {
+        return file_ref(value);
+    }
+    if value.starts_with("//") || value.contains("://") {
+        return None;
+    }
+    let decoded = percent_decode(value)?;
+    if decoded.starts_with("//") || decoded.contains("://") || decoded.chars().any(char::is_control) {
+        return None;
+    }
+    file_ref(&decoded)
+}
+
 /// File paths a reply mentions, in order, at most 30.
 pub fn file_references(raw: &str) -> Vec<FileRef> {
     let mut refs: Vec<FileRef> = vec![];
-    let mut add = |value: &str| {
-        let Some(r) = file_ref(value) else { return };
+    let mut add = |reference: Option<FileRef>, explicit: bool| {
+        let Some(r) = reference else { return };
         let base = r.path.rsplit('/').next().unwrap_or("");
-        let plausible = EXTENSIONS.is_match(base).unwrap_or(false)
+        let plausible = explicit
+            || EXTENSIONS.is_match(base).unwrap_or(false)
             || DOTFILE_OR_BUILD.is_match(base).unwrap_or(false)
             || r.path.starts_with('/')
             || r.path.starts_with("~/")
@@ -240,26 +257,22 @@ pub fn file_references(raw: &str) -> Vec<FileRef> {
     };
     let head: String = raw.chars().take(200_000).collect();
     let text = FENCED.replace_all(&head, "").into_owned();
-    let mut found = vec![];
     let text = MD_LINK
         .replace_all(&text, |c: &fancy_regex::Captures| {
-            found.push(c[1].to_string());
+            add(markdown_file(&c[1]), true);
             " ".to_string()
         })
         .into_owned();
     let text = INLINE_CODE
         .replace_all(&text, |c: &fancy_regex::Captures| {
-            found.push(c[1].to_string());
+            add(file_ref(&c[1]), false);
             " ".to_string()
         })
         .into_owned();
-    for v in &found {
-        add(v);
-    }
     let text = URL.replace_all(&text, " ").into_owned();
     for c in BARE_PATH.captures_iter(&text).filter_map(Result::ok) {
         let v = &c[1];
-        add(v.strip_suffix('.').unwrap_or(v));
+        add(file_ref(v.strip_suffix('.').unwrap_or(v)), false);
     }
     refs
 }

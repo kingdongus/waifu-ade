@@ -135,6 +135,10 @@ pub fn bare_urls(text: &str) -> Vec<(usize, usize)> {
 /// code splits a link's words into pieces); then the bare URL containing them (a long URL is split
 /// across lines, each piece its own segment); then the words themselves when they are a URL.
 pub fn link_target(shown: &str, raw: &str) -> Option<String> {
+    find_target(shown, raw, |target| resolve(target).is_some())
+}
+
+fn find_target(shown: &str, raw: &str, usable: impl Fn(&str) -> bool) -> Option<String> {
     let shown = shown.trim();
     if shown.is_empty() {
         return None;
@@ -146,7 +150,7 @@ pub fn link_target(shown: &str, raw: &str) -> Option<String> {
         .filter_map(|c| Some((c.get(2)?.as_str().trim().to_string(), c.get(3)?.as_str().to_string())))
         .collect();
     // Only links that can open count, so one that cannot does not hide another with the same words.
-    let links: Vec<(String, String)> = links.into_iter().filter(|(_, t)| resolve(t).is_some()).collect();
+    let links: Vec<(String, String)> = links.into_iter().filter(|(_, t)| usable(t)).collect();
     let words = |w: &str| w.replace('`', "");
     if let Some((_, target)) = links.iter().find(|(w, _)| words(w) == shown) {
         return Some(target.clone());
@@ -163,6 +167,32 @@ pub fn link_target(shown: &str, raw: &str) -> Option<String> {
         return Some(target.clone());
     }
     openable(shown).then(|| shown.to_string())
+}
+
+/// A relative file needs the session's working directory and spawn check in companion-examine.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ChatLink {
+    Url(String),
+    SessionFile(String),
+}
+
+impl ChatLink {
+    pub fn destination(&self) -> &str {
+        match self {
+            Self::Url(s) | Self::SessionFile(s) => s,
+        }
+    }
+}
+
+pub fn chat_link(shown: &str, raw: &str) -> Option<ChatLink> {
+    let relative = |target: &str| {
+        if target.starts_with('/') || target.starts_with("file://") {
+            return None;
+        }
+        crate::extras::markdown_file(target).filter(|r| !r.path.starts_with('/'))
+    };
+    let target = find_target(shown, raw, |t| resolve(t).is_some() || relative(t).is_some())?;
+    resolve(&target).map(ChatLink::Url).or_else(|| relative(&target).map(|file| ChatLink::SessionFile(file.label)))
 }
 
 /// The URL covering cell `at` of a logical terminal line (`cells`: one string per cell, wide characters'
@@ -199,6 +229,23 @@ mod tests {
         let split = "GitHub [retired `macos-14`](https://github.blog/changelog/x) runners";
         assert_eq!(link_target("retired ", split).as_deref(), Some("https://github.blog/changelog/x"));
         assert_eq!(link_target("macos-14", split).as_deref(), Some("https://github.blog/changelog/x"));
+    }
+
+    #[test]
+    fn relative_markdown_uses_the_same_session_file_as_the_footer() {
+        let raw = "The [updated Example Studio app](dist/Example%20Studio.app) is built and signed.";
+        let refs = crate::extras::file_references(raw);
+        assert_eq!(refs.len(), 1);
+        assert_eq!(refs[0].label, "dist/Example Studio.app");
+        for shown in ["updated Example Studio app", "Example", "app"] {
+            assert_eq!(chat_link(shown, raw), Some(ChatLink::SessionFile(refs[0].label.clone())));
+        }
+        assert_eq!(chat_link("source", "[source](src/My%20File.rs#L7)"), Some(ChatLink::SessionFile("src/My File.rs:7".into())));
+        assert_eq!(chat_link("note", "[note](README.md:4)").unwrap().destination(), "README.md:4");
+        assert_eq!(chat_link("app", "[app](dist/My%2520App.app)").unwrap().destination(), "dist/My%20App.app");
+        for raw in ["[app](javascript:alert)", "[app](//host/path.app)", "[app](dist/a%00.app)", "![app](dist/test.app)"] {
+            assert_eq!(chat_link("app", raw), None);
+        }
     }
 
     #[test]
