@@ -14,6 +14,7 @@ import {
   questById,
   readBoard,
   reserveQuest,
+  launchParent,
   settleAttempt,
   supervisorsOf,
   takeQuest,
@@ -50,13 +51,14 @@ duplicate another or no longer apply; never one that is starting or active.
 Take puts an open or failed quest on yourself, in this session and worktree: it turns active at once and
 prints the attempt to report with complete or fail. Accept starts another companion on it instead, in a new
 worktree at the main project HEAD (the board's Accept; Random by default). From a companion terminal,
-take and accept reach only that companion's project.
+take and accept reach only that companion's project. Accept makes the new companion your child.
+A launch from the board is independent. Posting a quest alone gives no supervision rights.
 Use unknown explicitly when you cannot estimate.
 Post from a local companion terminal. Findings should be actionable, relevant to the project,
 and outside the current task. Check the board for duplicates. Subagents report to their parent.
 Accept/Restart in the board launches the selected companion (Random by default) in a new worktree at the project's base branch (the remote's default branch unless Settings say otherwise).
 Complete and fail run from the assigned session, or from a supervisor above it in its lineage (the
-companion that posted the quest, or one above that). A supervisor can also complete an attempt that
+companion that spawned it, or one above that). A supervisor can also complete an attempt that
 failed because its companion was dismissed after the work landed (say, its pull request merged).
 Completion is explicit: finishing a reply does not complete a quest. The completion note is what the user
 reads to decide whether to look closer, and it is sent to them as a notice: say what changed, how you
@@ -125,8 +127,18 @@ export function questCharacter(id: string, requested = "random", h = new Herdr()
   }
   return chooseCharacter(cast, { project: questById(id).project }).id;
 }
+/** Capture the caller before detaching the launcher. App helpers clear HC_TERMINAL_ID. */
+export function reserveFromSession(id: string, revision: number, character: string, h: Herdr) {
+  const caller = guardProject(id);
+  if (caller) {
+    const live = h.terminal(caller.terminal);
+    if (live.state !== "live" || live.labels[LABEL.spawn] !== caller.spawn) throw new Error("No matching live companion session.");
+  }
+  return reserveQuest(id, revision, questCharacter(id, character, h), caller);
+}
+
 export function acceptQuest(id: string, revision: number, character = "random", h = new Herdr()) {
-  const q = reserveQuest(id, revision, questCharacter(id, character, h)),
+  const q = reserveFromSession(id, revision, character, h),
     a = attempt(q)!;
   try {
     const child = spawnProcess(prefix()[0], [...prefix().slice(1), "perform", id, a.id], { detached: true, stdio: "ignore" });
@@ -166,7 +178,7 @@ export function performQuest(id: string, token: string, h = new Herdr()) {
         character: a.character,
         plannedSpawn: a.spawn,
         worktreeName: a.name,
-        parent: q.parent ?? null, // a quest nobody posted has no parent, whoever accepted it
+        parent: launchParent(q, a) ?? null,
         initialTask: questTask(q),
         gate: {
           argv: [...prefix(), "gate", id, token, "--"],
@@ -319,7 +331,7 @@ function settle(id: string, token: string, result: string, completed: boolean, h
   return questById(id);
 }
 /**
- * A report from a session above the performer in its lineage (the quest's poster, or one above it): it
+ * A report from a session above the performer in its lineage (the delegator, or one above it): it
  * may complete the attempt, also once it failed because its performer was dismissed, or fail it. The
  * leaderboard still credits the performer. Like the project guard, this trusts the terminal id.
  */
@@ -458,6 +470,7 @@ function guardProject(id: string) {
   // As prepareWorkspace derives a quest's project: the resolved common directory's parent.
   const project = common.status === 0 ? dirname(real(common.stdout.trim())) : "";
   if (!project || real(questById(id).project) !== project) throw new Error("A companion can change only its own project's quests.");
+  return { terminal, spawn: rec.spawn };
 }
 
 export function questCLI(args: string[]): unknown {
@@ -467,7 +480,6 @@ export function questCLI(args: string[]): unknown {
   if (cmd === "accept" || cmd === "take") {
     if (!id || !/^\d+$/.test(arg ?? "")) throw new Error(QUEST_HELP);
     if (cmd === "take") return takeFromSession(id, Number(arg));
-    guardProject(id);
     return acceptQuest(id, Number(arg), rest[0] || "random");
   }
   if (cmd === "dismiss" || cmd === "delete") {

@@ -18,12 +18,14 @@ import {
   questById,
   readBoard,
   reserveQuest,
+  parentOf,
   updateAttempt,
 } from "../src/quest-board.ts";
 import {
   boardSnapshot,
   questCLI,
   performQuest,
+  reserveFromSession,
   postFromSession,
   questCharacter,
   questGate,
@@ -167,7 +169,7 @@ test("only assigned session can complete; completed survives teardown and duplic
     "still counted",
   );
 });
-/** Monke (t3) spawned Stonksworth (t2), who posted a quest Mina (t1) performs; Phrongo (t4) is unrelated. */
+/** Monke (t3) spawned Stonksworth (t2), who delegated Phrongo’s (t4) quest to Mina (t1). */
 function lineageSetup() {
   writeSpawn({ terminal: "t3", spawn: "s3", character: "monke", agent: "claude", cwd: process.env.HOME!, ts: Date.now() });
   writeSpawn({
@@ -188,10 +190,10 @@ function lineageSetup() {
     details: "",
     project: process.env.HOME!,
     agent: "claude",
-    author: "stonksworth",
-    parent: { terminal: "t2", spawn: "s2" },
+    author: "phrongo",
+    parent: { terminal: "t4", spawn: "s4" },
   });
-  const reserved = reserveQuest(posted.id, posted.revision, "mina"),
+  const reserved = reserveQuest(posted.id, posted.revision, "mina", { terminal: "t2", spawn: "s2" }),
     a = attempt(reserved)!;
   mkdirSync(a.worktree, { recursive: true });
   updateAttempt(posted.id, a.id, (q, a) => {
@@ -279,10 +281,10 @@ test("a supervisor up the lineage can complete its performer's quest, also after
       { terminal: "t2", spawn: "s2" },
       { terminal: "t3", spawn: "s3" },
     ],
-    "poster first, then above it",
+    "delegator first, then above it",
   );
   process.env.HC_TERMINAL_ID = "t4";
-  assert.throws(() => reportQuest(q.id, a.id, "done", true, h), /supervisor above it/, "an unrelated companion cannot");
+  assert.throws(() => reportQuest(q.id, a.id, "done", true, h), /supervisor above it/, "the poster alone cannot");
   // Dismissing the performer fails the quest, though its pull request merged.
   failSessionQuests("t1", a.spawn, "Companion was dismissed before completion.");
   rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t1.json"));
@@ -304,7 +306,9 @@ test("a supervisor can fail a running attempt; an older attempt finds its lineag
   const { q, a, h } = lineageSetup();
   // An attempt from before supervisors were recorded, whose poster's companion is gone too.
   editBoard((b) => {
-    delete attempt(b.quests.find((x) => x.id === q.id)!)!.supervisors;
+    const old = b.quests.find((x) => x.id === q.id)!;
+    old.parent = { terminal: "t2", spawn: "s2" };
+    delete attempt(old)!.supervisors;
   });
   rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t1.json"));
   const stonks = postQuest({
@@ -392,14 +396,22 @@ function repo() {
   git(dir, "commit", "-m", "init");
   return realpathSync(dir);
 }
-function launchFixture(lostResponse = false) {
+function launchFixture(lostResponse = false, delegated = false) {
   const project = repo();
   const bin = join(process.env.HOME!, ".local/bin");
   mkdirSync(bin, { recursive: true });
   writeFileSync(join(bin, "claude"), "");
-  const q = post(project),
-    reserved = reserveQuest(q.id, q.revision, "mina"),
+  const q = post(project);
+  editBoard((b) => {
+    b.quests.find((x) => x.id === q.id)!.parent = { terminal: "t9", spawn: "poster" };
+  });
+  writeSpawn({ terminal: "t2", spawn: "caller", character: "boggi", agent: "codex", cwd: project, ts: Date.now() });
+  if (delegated) process.env.HC_TERMINAL_ID = "t2";
+  else delete process.env.HC_TERMINAL_ID;
+  const core = new Herdr(() => ({ code: 0, stderr: "", stdout: JSON.stringify({ state: "live", labels: { [LABEL.spawn]: "caller" } }) }));
+  const reserved = reserveFromSession(q.id, q.revision, "mina", core),
     a = attempt(reserved)!;
+  process.env.HC_TERMINAL_ID = "t1";
   let launches = 0;
   let argv: string[] = [];
   const labels: Record<string, string> = {};
@@ -430,6 +442,7 @@ function launchFixture(lostResponse = false) {
     q,
     a,
     h,
+    labels,
     get launches() {
       return launches;
     },
@@ -438,6 +451,25 @@ function launchFixture(lostResponse = false) {
     },
   };
 }
+test("quest launch publishes the delegator across detachment, and a manual retry has no parent", () => {
+  const f = launchFixture(false, true);
+  performQuest(f.q.id, f.a.id, f.h);
+  const caller = { terminal: "t2", spawn: "caller" };
+  assert.deepEqual(readSpawn("t1")?.parent, caller);
+  assert.equal(f.labels[LABEL.parent], "t2:caller");
+  assert.deepEqual(f.a.supervisors, [caller]);
+  assert.equal(questById(f.q.id).parent?.spawn, "poster");
+  failQuest(f.q.id, f.a.id, "retry");
+  rmSync(join(process.env.COMPANION_STATE_DIR!, "spawns", "t1.json"));
+  process.env.HC_TERMINAL_ID = "t2";
+  const revision = questById(f.q.id).revision;
+  const stale = new Herdr(() => ({ code: 0, stderr: "", stdout: JSON.stringify({ state: "live", labels: { [LABEL.spawn]: "reused" } }) }));
+  assert.throws(() => reserveFromSession(f.q.id, revision, "mina", stale), /matching live/);
+  delete process.env.HC_TERMINAL_ID;
+  const retry = reserveFromSession(f.q.id, revision, "mina", f.h);
+  assert.deepEqual(attempt(retry)?.supervisors, []);
+  assert.deepEqual(parentOf({ terminal: "t1", spawn: f.a.spawn }), caller);
+});
 test("gated launch initializes identity and logs before ready, including lost launch response", () => {
   for (const lost of [false, true]) {
     if (lost) {
@@ -455,6 +487,8 @@ test("gated launch initializes identity and logs before ready, including lost la
     assert.equal(a.ready, true);
     assert.equal(readSpawn("t1")?.spawn, a.spawn);
     assert.equal(readSpawn("t1")?.character, "mina");
+    assert.equal(readSpawn("t1")?.parent, undefined);
+    assert.equal(f.labels[LABEL.parent], "");
     assert.equal(f.launches, 1);
     assert.deepEqual(f.argv.slice(3, 7), ["quest", "gate", q.id, a.id]);
     assert.equal(readFileSync(join(a.worktree, "file"), "utf8"), "main");
@@ -476,7 +510,7 @@ test("post from sibling worktree resolves canonical main project", () => {
   const h = new Herdr(() => ({ code: 0, stderr: "", stdout: JSON.stringify({ state: "live", labels: { [LABEL.spawn]: "source" } }) }));
   const posted = postFromSession("title", "summary", "", 2, 4, h);
   assert.equal(posted.project, root);
-  assert.deepEqual(posted.parent, { terminal: process.env.HC_TERMINAL_ID, spawn: "source" }, "the poster is the performer's parent");
+  assert.deepEqual(posted.parent, { terminal: process.env.HC_TERMINAL_ID, spawn: "source" }, "posting session is retained for attribution");
 });
 test("gate never starts a dismissed attempt and reports child exit despite live terminal", () => {
   const f = launchFixture();

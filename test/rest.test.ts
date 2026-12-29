@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { restPreview, restCompanion, resumeArgs, freshArgs, settleTakenOver } from "../src/rest.ts";
 import { ensureStateDirs, writeSpawn, updateItems, readItems, recordSession, readSpawn } from "../src/store.ts";
-import { postQuest, takeQuest, attempt, questById, failQuest } from "../src/quest-board.ts";
+import { reserveQuest, postQuest, takeQuest, attempt, questById, failQuest } from "../src/quest-board.ts";
 import { Herdr } from "../src/herdr.ts";
 import { ROSTER } from "../src/roster/characters.ts";
 import { restoreEnv } from "./env.ts";
@@ -169,7 +169,7 @@ test("resume exact conversation, preserve worktree/history, rebind quest and rej
     assert.equal(questById(q.id).state, "active");
   }));
 
-test("a rest after a restart takes its routines, children and posted quests along, and unmarks the old terminal", () =>
+test("a rest after a restart takes its routines, children and delegated quests along, and unmarks the old terminal", () =>
   fixture(({ root, h, terminals, calls }: any) => {
     terminals.t1.state = "finished"; // stopped_by_restart: nothing to stop
     terminals.t3 = { address: "t3", state: "live", labels: { "companion.spawn": "kid", "companion.parent": "t1:original" } };
@@ -206,6 +206,7 @@ test("a rest after a restart takes its routines, children and posted quests alon
       impact: 1,
       parent: { terminal: "t1", spawn: "original" },
     });
+    reserveQuest(q.id, q.revision, "mina", q.parent);
     const p = restPreview("t1", "original", h);
     assert.equal(p.ready, true);
     const r = restCompanion("t1", "original", { agent: "claude", mode: "resume", token: p.token }, h);
@@ -217,7 +218,8 @@ test("a rest after a restart takes its routines, children and posted quests alon
     assert.deepEqual([routines[2].terminal, routines[2].spawn], ["t1", "original"], "new-waifu routines name no session");
     assert.deepEqual(readSpawn("t3")!.parent, to);
     assert.equal(terminals.t3.labels["companion.parent"], `${to.terminal}:${to.spawn}`);
-    assert.deepEqual(questById(q.id).parent, to);
+    assert.deepEqual(questById(q.id).parent, q.parent);
+    assert.deepEqual(attempt(questById(q.id))?.supervisors, [to]);
     assert.equal(terminals.t1.labels["companion.rested"], `${to.terminal}:${to.spawn}`, "the old terminal names who took over");
     assert.equal(terminals.t1.labels["companion.character"], ROSTER[0].id, "and keeps her labels, so her chats move instead of closing");
     assert.equal(terminals[r.terminal].labels["companion.character"], ROSTER[0].id);

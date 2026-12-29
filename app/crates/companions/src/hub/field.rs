@@ -714,7 +714,12 @@ impl HubView {
         canvas(
             |_, _, _| (),
             move |b: Bounds<Pixels>, _, window, _| {
-                window.paint_layer(b, |window| {
+                // Islands extend left and above the Hearth at (0, 0). The map's positive
+                // layout box misses those dots, so order the layer over the whole visible field.
+                if dots.is_empty() {
+                    return;
+                }
+                window.paint_layer(window.content_mask().bounds, |window| {
                     for (x, y, sz, alpha, plate) in &dots {
                         let r =
                             Bounds::new(point(b.origin.x + px((x * s) as f32), b.origin.y + px((y * s) as f32)), size_px(sz * s, sz * s));

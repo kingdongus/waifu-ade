@@ -161,7 +161,7 @@ function heldElsewhere(terminal: string, session: string | undefined, h: Herdr):
   return undefined;
 }
 
-/** The waifus `from` spawned, and the quests it posted, name `to` as their parent from now on. */
+/** Transfer children and supervision to the replacement. Authorship stays historical. */
 export function relinkChildren(from: SessionRef, to: SessionRef, h: Herdr): void {
   const same = (p?: SessionRef) => p?.terminal === from.terminal && p.spawn === from.spawn;
   for (const child of listSpawns()) {
@@ -173,11 +173,13 @@ export function relinkChildren(from: SessionRef, to: SessionRef, h: Herdr): void
     } catch {}
   }
   editBoard((b) => {
-    for (const q of b.quests)
-      if (same(q.parent)) {
-        q.parent = to;
+    for (const q of b.quests) {
+      const a = attempt(q);
+      if (!q.dismissed && q.state !== "completed" && a?.supervisors?.some(same)) {
+        a.supervisors = a.supervisors.map((s) => (same(s) ? to : s));
         q.revision++;
       }
+    }
   });
 }
 
@@ -198,7 +200,7 @@ function restLock(spawn: string): string {
 /**
  * A stopped session whose conversation a live waifu already holds was taken over without a Rest (by hand, or by
  * a Rest of an older build): settle it as a Rest would have. What names it moves to the holder (schedules and
- * active runs, quests it was doing, the waifus it spawned, the quests it posted) and its terminal is marked as
+ * active runs, quests it was doing, the waifus it spawned, its supervision duties) and its terminal is marked as
  * replaced, so a restart offer never lists it again. Returns the holder, as `rest apply` returns the replacement.
  */
 export function settleTakenOver(terminal: string, expected: string, h = new Herdr()) {
@@ -379,7 +381,7 @@ export function restCompanion(
     writeFileSync(readyFile, "ready", { mode: 0o600 }); // No model work before identity, history and quests are rebound.
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
     if (h.terminal(replacement).state === "finished") throw new Error("The harness exited during startup. Check its terminal output.");
-    // Started: what names the old session moves with it (schedules, children, quests it posted). A failed
+    // Started: what names the old session moves with it (schedules, children, supervision). A failed
     // start above leaves them on the old session, which a retry rests again.
     try {
       retargetRoutines(terminal, expected, replacement, nextSpawn);

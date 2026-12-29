@@ -99,7 +99,7 @@ export interface SpawnRecord {
   /** Exact native conversation, captured by the harness bridge (never guessed by folder). */
   sessionId?: string;
   extra?: string[];
-  /** The companion session that spawned this one, or posted the quest it performs. */
+  /** The companion session that spawned this one, including through quest delegation. */
   parent?: { terminal: string; spawn: string };
 }
 
