@@ -81,7 +81,7 @@ export const paths = {
   statusForward: (spawn: string) => join(stateDir(), "settings", `${fileKey(spawn)}.statusline.json`),
   /** The previous status line's command as plain text, for the shell fast path (empty: none). */
   statusCommand: (spawn: string) => join(stateDir(), "settings", `${fileKey(spawn)}.statusline.cmd`),
-  /** Claude's latest status-line report for a companion terminal, kept by bin/companion-statusline. */
+  /** Claude's status-line report or the Codex observer's rollout IDs, scoped to a spawn. */
   vitalsRaw: (t: string) => join(stateDir(), "vitals-raw", `${fileKey(t)}.json`),
   subagents: (t: string) => join(stateDir(), "subagents", `${fileKey(t)}.json`),
   status: (t: string) => join(stateDir(), "status", `${fileKey(t)}.json`),

@@ -275,7 +275,7 @@ impl ChatView {
         }
         let mut letter = 0usize;
         let size = m.size;
-        // Links open in the browser: their targets are found again in the message as written.
+        // Link targets are found again in the message as written.
         let raw = it.raw.clone().unwrap_or_else(|| it.text.clone());
         let color_of = |sg: &Seg| -> Hsla {
             match sg.k.as_deref() {
@@ -324,10 +324,10 @@ impl ChatView {
                 return el.into_any_element();
             }
             let el = el.underline();
-            match companion_chat::links::link_target(&sg.s, &raw).and_then(|t| companion_chat::links::resolve(&t)) {
+            match companion_chat::links::chat_link(&sg.s, &raw) {
                 Some(url) => {
                     let spot = crate::SELFTEST.load(std::sync::atomic::Ordering::Relaxed).then(|| {
-                        let url = url.clone();
+                        let url = url.destination().to_owned();
                         gpui::canvas(
                             |_, _, _| (),
                             // While painting, when scrolling boxes clip: only a link in view is recorded.
@@ -344,12 +344,12 @@ impl ChatView {
                         .left_0()
                         .size_full()
                     });
-                    let (this, copied) = (this.clone(), url.clone());
+                    let (this, opener, copied) = (this.clone(), this.clone(), url.destination().to_owned());
                     el.relative()
                         .cursor_pointer()
                         .on_mouse_down(MouseButton::Left, move |_, _, cx| {
                             cx.stop_propagation();
-                            crate::open_link(&url, cx);
+                            let _ = opener.update(cx, |v, cx| v.follow_link(&url, cx));
                         })
                         // A right-click copies where it goes.
                         .on_mouse_down(MouseButton::Right, move |_, _, cx| {
@@ -740,9 +740,7 @@ impl ChatView {
             .segs
             .iter()
             .map(|g| {
-                let link = (g.k.as_deref() == Some("link"))
-                    .then(|| companion_chat::links::link_target(&g.s, &raw).and_then(|t| companion_chat::links::resolve(&t)))
-                    .flatten();
+                let link = (g.k.as_deref() == Some("link")).then(|| companion_chat::links::chat_link(&g.s, &raw)).flatten();
                 Piece { s: g.s.clone(), color: color_of(g), underline: g.k.as_deref() == Some("link"), link }
             })
             .collect();

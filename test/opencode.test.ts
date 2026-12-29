@@ -186,6 +186,22 @@ test("OpenCode plugin isolates children, ignores deltas, completes once, and bri
     assert.equal(rows().filter((r) => r.event === "vitals").length, taps, "a prompt's update reports nothing: her context stays as it was");
     assert.equal(rows().at(-1).data.status, "done");
     assert.equal(rows().at(-1).data.episode.state, "succeeded", "only a normal final response reports victory");
+    for (const sessionID of ["child", "child", "root"]) {
+      await emit("message.updated", {
+        info: {
+          id: "extra-" + sessionID,
+          sessionID,
+          summary: sessionID === "root",
+          role: "assistant",
+          time: { completed: 250 },
+          tokens: { input: 5, output: 2, reasoning: 1, cache: { read: 3, write: 4 } },
+          cost: 0.125,
+        },
+      });
+    }
+    const latest = rows().findLast((r) => r.event === "vitals").data;
+    assert.deepEqual(latest.usage, { input: 210, cached: 56, cacheWrite: 8, output: 56, cost: 0.5 });
+    assert.equal(latest.mana.remaining, 70);
     await emit("session.status", { sessionID: "root", status: { type: "idle" } });
     assert.equal(rows().at(-1).data.episode, undefined, "idle must not manufacture or duplicate a completion");
     await emit("permission.asked", { id: "perm1", sessionID: "child", permission: "bash", patterns: ["pwd"], always: ["pwd"] });

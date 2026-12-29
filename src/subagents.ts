@@ -170,6 +170,8 @@ export function subagentSnapshot() {
     let quests: Quest[] | null = null;
     let vitals: Vitals | null = null;
     let questions: QuestionState | null | undefined; // Codex only: what its session file says about questions to the user
+    let usageChildren: string[] = [];
+    let sessionId: string | undefined;
     let session: string | undefined; // Codex only: the companion's own session file, once it is known
     if (spawn.agent === "codex") {
       let turns: string[] = [];
@@ -182,14 +184,21 @@ export function subagentSnapshot() {
             .map((i) => i.turn!),
         );
       } catch {}
-      const candidates = sessions.filter((s) => !s.meta.child && s.meta.cwd === spawn.cwd && s.meta.since >= spawn.ts - 2000);
-      let roots = candidates.filter((s) => turns.some((t) => s.meta.turns.includes(t) || tail(s).turns.includes(t)));
+      const candidates = sessions.filter(
+        (s) => !s.meta.child && !s.meta.review && s.meta.cwd === spawn.cwd && s.meta.since >= spawn.ts - 2000,
+      );
+      const confirmed = spawn.sessionId ? byId.get(spawn.sessionId) : undefined;
+      let roots =
+        confirmed && !confirmed.meta.child && !confirmed.meta.review
+          ? [confirmed]
+          : candidates.filter((s) => turns.some((t) => s.meta.turns.includes(t) || tail(s).turns.includes(t)));
       // Before the first turn ends no turn id links a session to the companion: the only session started in its folder since the spawn is it.
       if (!roots.length && !turns.length && candidates.length === 1) roots = candidates;
       questions = roots.length === 1 ? tail(roots[0]).questions : null;
       if (roots.length === 1) {
         available = true;
         session = roots[0].file;
+        sessionId = roots[0].meta.id;
         quests = questsFor(roots[0].file, "codex");
         vitals = codexVitalsFromReport(tail(roots[0]).vitals);
         const root = roots[0].meta.id;
@@ -203,10 +212,10 @@ export function subagentSnapshot() {
           }
           return false;
         };
-        children = sessions
-          .filter((s) => s.meta.child && !s.meta.review && belongs(s.meta))
-          .slice(-20)
-          .map((s) => ({ id: s.meta.id, name: s.meta.name, state: tail(s).state }));
+        const descendants = sessions.filter((s) => s.meta.child && !s.meta.review && belongs(s.meta));
+        // The display cap must not discard spending by earlier helpers.
+        usageChildren = descendants.map((s) => s.meta.id);
+        children = descendants.slice(-20).map((s) => ({ id: s.meta.id, name: s.meta.name, state: tail(s).state }));
       }
     } else if (spawn.agent === "opencode") {
       available = true;
@@ -263,7 +272,7 @@ export function subagentSnapshot() {
       vitals,
       quests,
       ...(questions !== undefined ? { questions } : {}),
-      ...(session ? { session } : {}),
+      ...(session ? { session, sessionId, usageChildren } : {}),
     };
   });
   cache.flush();

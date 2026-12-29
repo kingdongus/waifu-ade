@@ -38,11 +38,12 @@ export function fileReferences(raw: string): FileRef[] {
     seen = new Set<string>();
   const extensions =
     /\.(?:[cm]?[jt]sx?|json|ya?ml|toml|md|markdown|txt|py|rs|go|css|scss|html?|xml|c|cc|cpp|h|hpp|java|kt|swift|sh|bash|zsh|sql|vue|svelte|lock|png|jpe?g|gif|svg|webp|pdf|csv|log|ipynb|rb|exs?|php|r|cs|fs|clj|dart|proto|ini|cfg|conf)$/i;
-  const add = (value: string) => {
+  const add = (value: string, explicit = false) => {
     const ref = fileRef(value);
     const path = ref?.path ?? "",
       basename = path.split("/").at(-1) ?? "";
     const plausible =
+      explicit ||
       extensions.test(basename) ||
       /^(?:Dockerfile|Makefile|\.[\w.-]+)$/.test(basename) ||
       /^(?:\/|~\/|\.\.?\/)/.test(path) ||
@@ -55,7 +56,17 @@ export function fileReferences(raw: string): FileRef[] {
   // Fenced examples are literal code, not navigation targets.
   let text = raw.slice(0, 200000).replace(/^\s*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\s*\1[^\n]*$/gm, "");
   text = text.replace(/(?<!!)\[[^\]]+\]\((<[^>]+>|[^\s)]+)(?:\s+"[^"]*")?\)/g, (_all, target) => {
-    add(target);
+    // Only Markdown destinations are URL-encoded. fileRef handles file:// itself.
+    const path = target.replace(/^<|>$/g, "");
+    try {
+      if (/^file:\/\//i.test(path)) add(path, true);
+      else {
+        const decoded = decodeURIComponent(path);
+        if (!decoded.startsWith("//") && !decoded.includes("://") && !/[\x00-\x1f\x7f]/.test(decoded)) add(decoded, true);
+      }
+    } catch {
+      // Ignore malformed percent escapes.
+    }
     return " ";
   });
   text = text.replace(/`([^`\n]+)`/g, (_all, value) => {

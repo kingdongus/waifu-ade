@@ -156,3 +156,21 @@ test("resume keeps user options, drops the old conversation and never replays th
   tap("Stop");
   assert.equal(readStatus(rec.terminal)?.status, "idle");
 });
+
+test("Antigravity status line accepts only the active conversation's cumulative totals and optional cost", () => {
+  writeSpawn({ ...rec, sessionId: id });
+  const report = (conversation_id: string, cost?: number) =>
+    runTap(["antigravity", "statusline", "--spawn", rec.spawn], process.env, () =>
+      JSON.stringify({
+        conversation_id,
+        context_window: { total_input_tokens: 300, total_output_tokens: 75, current_usage: { cache_read_input_tokens: 100 } },
+        cost: { total_usd: cost },
+      }),
+    );
+  const usage = () => JSON.parse(readFileSync(join(root, "vitals", "t4.json"), "utf8")).usage;
+  report(id);
+  assert.deepEqual(usage(), { input: 300, output: 75, cached: 0, cacheWrite: 0 });
+  report(id, 1.25);
+  report("another", 3);
+  assert.equal(usage().cost, 1.25);
+});

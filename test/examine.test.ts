@@ -30,6 +30,12 @@ test("Examine resolves relative paths in the correct worktree and rejects stale 
   mkdirSync(cwd);
   writeFileSync(join(cwd, "a.ts"), "hello");
   writeSpawn({ terminal: "t7", spawn: "s", character: "soleil", agent: "codex", cwd, ts: 1 });
+  const [app] = fileReferences("[updated Example Studio app](dist/Example%20Studio.app)");
+  assert.equal(app.label, "dist/Example Studio.app");
+  mkdirSync(join(cwd, app.path), { recursive: true });
+  const bundle = examineTarget("t7", "s", app.label);
+  assert.deepEqual(examineCommand(bundle, "open").args, ["-R", join(cwd, app.path)]);
+  assert.deepEqual(fileReferences("[web](https://example.com/a.app) [bad](dist/a%00.app) [remote](//host/path.app)"), []);
   const target = examineTarget("t7", "s", "a.ts:3");
   assert.equal(target.path, join(cwd, "a.ts"));
   assert.equal(target.line, 3);

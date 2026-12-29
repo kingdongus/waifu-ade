@@ -723,9 +723,9 @@ impl MachineView {
                     let best = (records.cost_at > 0).then(|| record(format!("{} / min", dollars(records.cost_per_min)), records.cost_at));
                     match best {
                         Some(best) => {
-                            format!("{spent}\n{best}\nCodex uses standard short-context API rates. Unpriced usage is excluded.")
+                            format!("{spent}\n{best}\nCodex uses standard API rates. Unpriced usage is excluded.")
                         }
-                        None => format!("{spent}\nCodex uses standard short-context API rates. Unpriced usage is excluded."),
+                        None => format!("{spent}\nCodex uses standard API rates. Unpriced usage is excluded."),
                     }
                 },
                 Some(spark(self.all.cost_rates(), self.all.cost_rates().iter().map(|p| p.1).fold(0.01, f32::max), COST, 120., 30.)),
