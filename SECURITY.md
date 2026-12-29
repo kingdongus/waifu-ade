@@ -44,7 +44,9 @@ you do not trust.
   `.claude/settings.json` sets: a cloned repository can run a command of its choosing
   that way.
 - **Quests.** A waifu can post a quest, and that waifu or another can accept it. Quests
-  organise work between waifus; no approval step sits between posting and accepting.
+  require no approval between posting and accepting. The waifu who delegates an attempt
+  and her own supervisors can report completion or failure alongside the worker. Posting
+  alone grants no such authority. A worker launched from the board has no parent.
 - **Routines.** A waifu can create an enabled schedule through `waifu routine create`, including
   schedules that launch a fresh waifu each run. Its instructions require a user request, but
   there is no separate approval gate in the CLI. Review, pause or delete schedules in Routines.

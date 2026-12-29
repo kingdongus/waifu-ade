@@ -47,7 +47,7 @@ export interface Quest {
   attempts: Attempt[];
   reason?: string;
   dismissed?: boolean;
-  /** The companion session that posted it: its performer is drawn as that companion's child. */
+  /** Posting session for attribution. Each launch has its own delegator. */
   parent?: SessionRef;
 }
 interface Board {
@@ -156,7 +156,7 @@ export function postQuest(
   });
 }
 /** `character` is a roster id; "random" is resolved by the caller (quest-runner's questCharacter), so the policy lives in cast.ts alone. */
-export function reserveQuest(id: string, revision: number, character: string): Quest {
+export function reserveQuest(id: string, revision: number, character: string, delegator?: SessionRef): Quest {
   return editBoard((b) => {
     const q = b.quests.find((q) => q.id === id && !q.dismissed);
     if (!q || q.revision !== revision || !["open", "failed"].includes(q.state))
@@ -173,7 +173,7 @@ export function reserveQuest(id: string, revision: number, character: string): Q
         .slice(0, 48)
         .replace(/^-+|-+$/g, "") || "task";
     const name = `quest-${slug}-${spawn}`;
-    // The performer is launched as the poster's child: its supervisors are the poster and those above it.
+    // The first supervisor is the launching parent. An empty list means a manual launch.
     q.attempts.push({
       id: randomUUID(),
       spawn,
@@ -181,7 +181,7 @@ export function reserveQuest(id: string, revision: number, character: string): Q
       name,
       ts: Date.now(),
       worktree: join(dirname(q.project), `.${basename(q.project)}-companions`, name),
-      supervisors: lineage(q.parent, b),
+      supervisors: lineage(delegator, b),
     });
     q.state = "starting";
     q.reason = undefined;
@@ -239,16 +239,19 @@ export function failQuest(id: string, token: string, reason: string, expected?: 
   });
 }
 const same = (a: SessionRef, b: SessionRef) => a.terminal === b.terminal && a.spawn === b.spawn;
-/**
- * A session's parent: from its spawn record while the terminal still holds that session, else (the record
- * gone with a dismissed companion) from the quest it was launched for, whose poster is its parent. Only
- * launched attempts count (they have a launcher pid): a companion that took a quest itself is not its
- * poster's child.
- */
+/** Only launched attempts establish parentage. Older records lacked a supervisor list. */
+export function launchParent(q: Quest, a: Attempt): SessionRef | undefined {
+  return a.supervisors === undefined ? q.parent : a.supervisors[0];
+}
+
+/** Recover a dismissed worker's parent from its own launch, even after a retry. */
 export function parentOf(s: SessionRef, board: Board = readBoard()): SessionRef | undefined {
   const rec = readSpawn(s.terminal);
   if (rec?.spawn === s.spawn && rec.parent) return rec.parent;
-  return board.quests.find((q) => q.attempts.some((a) => a.pid !== undefined && a.terminal === s.terminal && a.spawn === s.spawn))?.parent;
+  for (const q of board.quests) {
+    const launched = q.attempts.find((a) => a.pid !== undefined && a.terminal === s.terminal && a.spawn === s.spawn);
+    if (launched) return launchParent(q, launched);
+  }
 }
 /** `from` and the sessions above it, nearest first. */
 export function lineage(from: SessionRef | undefined, board: Board = readBoard()): SessionRef[] {

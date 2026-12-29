@@ -1761,7 +1761,7 @@ test("spawn from a companion's terminal records who spawned it, in the record an
         .filter(([c, a]) => c === "hc" && a[0] === "label")
         .at(-1)![1]
         .includes("companion.parent=t5:q9"),
-      "a quest passes its poster",
+      "a quest passes its delegator",
     );
     process.env.HC_TERMINAL_ID = "t1";
     spawn({ agent: "claude", cwd: process.cwd(), worktree: false, parent: null }, h);

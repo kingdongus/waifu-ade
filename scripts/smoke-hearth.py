@@ -291,6 +291,10 @@ CASES["card-fx-keyboard"] = dict(CASES["party-cards-gallery"],fx=True,fx_hover=T
 CASES["card-fx-reduced"] = dict(CASES["card-fx-combined"],reduced=True)
 CASES["card-fx-many"] = dict(CASES["party-cards-gallery"],count=20,uber=20,fx=True)
 CASES["card-fx-scroll"] = dict(CASES["party-cards-gallery"],count=12,uber=12,fx=True,args=["--panel","party","--window","600x800","--scroll-at","200,450,-420"])
+# Locate the delegator across worktrees. Three chains should be visible, with two unrelated bystanders.
+CASES["lineage-hub"] = dict(count=6, same_project=True, worktrees_per_project=6, children=3, idle=True, expected=0,
+    characters=["boggi","honse","virgin","deadliest-cat","mina","soleil"], hearth=False, seconds=8,
+    args=["--window","1600x1000","--terminal","tH0","--tab","chat","--jump-to"], stdout_expect=["jump-to: tH0 ", "links=3"])
 # Her tab shows the waifus she spawned beside her chat, joined by the lineage lines; a row opens that waifu's chat there.
 CASES["lineage-tab-rows"] = dict(count=4, children=3, chat_history=2, window="windows=[]", args=["--window","1800x1000","--terminal","tH0","--tab","chat"], stdout_expect=['beside_child=None'])
 CASES["lineage-tab-child"] = dict(CASES["lineage-tab-rows"], args=["--window","1800x1000","--terminal","tH0","--tab","chat","--steps","3.2 click lineage-row-tH2"], stdout_expect=['beside_child=Some("tH0>tH2")'])
