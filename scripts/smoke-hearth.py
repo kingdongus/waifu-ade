@@ -579,6 +579,11 @@ CASES["settings-snippets"] = dict(count=0, seconds=5, snippets=REVIEW_SNIPPET, a
 CASES["chat-queue-closed"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=27, expected_sends=["What is in this folder?", "and then"],
     args=["--terminal","tH0","--type","What is in this folder?","--send","--steps","4.0 press a n d space t h e n enter; 4.8 click chat-close"], window="windows=[]")
 # And the app: a queue saved when it last quit is sent on the next start, with no chat open.
+# Inspect the same failed launch while its notification is visible and after it expires.
+CASES["routine-launch-error"] = dict(count=1, idle=True, expected=0, seconds=15, routine_launch_error=True,
+    routines=[dict(name="Check build", text="Check the build", spawn_new=True, **{"in": -1})],
+    stdout_expect=["notifications=1 unseen=1 inbox_open=false"])
+CASES["routine-launch-expired"] = dict(CASES["routine-launch-error"], seconds=20)
 # A routine that came due a minute ago is queued in its waifu's chat and sent, the waifu being at rest.
 CASES["routine-runs"] = dict(count=1, idle=True, expected=0, accept_send=True, seconds=16,
     routines=[dict(name="CI on main", text="Check CI on main", **{"in": -1})], expected_sends=[], routine_history_expect="delivered", window="windows=[]")
@@ -1546,8 +1551,13 @@ def run(name, spec, output, binary=None):
                 t = time.localtime(time.time() + minutes * 60)
                 return f"{t.tm_hour:02d}:{t.tm_min:02d}"
             (home / "routines.json").write_text(json.dumps({"routines": [dict(id=f"r{i}", name=r["name"], character=r.get("character","mina"),
-                project="/hearth-smoke/project-0", text=r["text"], at=clock(r["in"]), days=127, enabled=True, created=1, last_run=None,
+                project="/hearth-smoke/project-0", spawn_new=r.get("spawn_new", False), text=r["text"], at=clock(r["in"]), days=127, enabled=True, created=1, last_run=None,
                 paused_until=None, note=None) for i, r in enumerate(spec["routines"])]}))
+        if spec.get("routine_launch_error"):
+            helper = home / "helpers/companion-routine"
+            helper.parent.mkdir(parents=True, exist_ok=True)
+            helper.write_text('#!/bin/sh\nif [ "$1" = launch ]; then echo "waifu: test launch failed" >&2; exit 1; fi\n')
+            helper.chmod(0o700)
         if spec.get("snippets"):
             home.mkdir(parents=True, exist_ok=True)
             (home / "snippets.json").write_text(json.dumps({"snippets": spec["snippets"]}))
@@ -2317,6 +2327,11 @@ print(json.dumps({{"children": [{{"terminal": "tH0", "spawn": "old-spawn" if mod
                 assert "waifu routine complete " + record["id"] in sent[0], (name, sent)
             else:
                 assert spec.get("sent_texts", []) == spec["expected_sends"], (name, spec.get("sent_texts"))
+        if spec.get("routine_launch_error"):
+            import sqlite3
+            with sqlite3.connect(home / "routine-history.sqlite3") as connection:
+                rows = [json.loads(row[0]) for row in connection.execute("SELECT payload FROM runs")]
+            assert [(r["status"], r["note"]) for r in rows] == [("failed", "waifu: test launch failed")], rows
         for text in spec.get("stdout_expect", []):
             # On a miss, the lines that speak of the same thing as well as the output's end.
             assert text in result.stdout, (name, text, [l for l in result.stdout.splitlines() if text.split("=")[0] in l][:4], result.stdout[-3000:])
