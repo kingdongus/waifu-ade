@@ -130,19 +130,24 @@ impl Main {
                 let repo = self.repo.clone();
                 let app_home = home.clone();
                 let name = r.name.clone();
-                let run_id = run.id.clone();
                 cx.spawn(async move |this, cx| {
-                    let result = cx
+                    let message = cx
                         .background_executor()
-                        .spawn(async move { crate::helpers::run_cli(&repo, &app_home, "routine", &["launch".into(), run_id]) })
+                        .spawn(async move {
+                            match crate::helpers::run_cli(&repo, &app_home, "routine", &["launch".into(), run.id.clone()]) {
+                                Ok(_) => "Run recorded. See its history for the launch result.".to_string(),
+                                Err(error) => {
+                                    // Only a still-dispatching claim may be failed here. The CLI may already have launched a worker.
+                                    match routines::history::dispatched(&app_home, &run, "failed", &error) {
+                                        Ok(()) => error,
+                                        Err(reason) => format!("{error} Could not save the launch error: {reason}"),
+                                    }
+                                }
+                            }
+                        })
                         .await;
                     let _ = this.update(cx, |main, cx| {
-                        match result {
-                            Ok(_) => main
-                                .toasts
-                                .push((format!("Routine · {name}"), "Run recorded. See its history for the launch result.".into())),
-                            Err(error) => main.sticky_toasts.push((format!("Routine · {name}"), error)),
-                        }
+                        main.toasts.push((format!("Routine · {name}"), message));
                         cx.notify();
                     });
                 })
@@ -185,7 +190,7 @@ impl Main {
                 self.sticky_toasts.push(("Routine history".into(), error));
             }
             if let Some(n) = &note {
-                self.sticky_toasts.push((format!("Routine · {}", r.name), n.clone()));
+                self.toasts.push((format!("Routine · {}", r.name), n.clone()));
             }
             done.push((r.id.clone(), at, day, note));
         }

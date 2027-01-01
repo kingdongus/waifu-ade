@@ -31,6 +31,10 @@ pub fn run_cli(repo: &Path, app_home: &Path, action: &str, args: &[String]) -> R
     if helper_path(app_home, &helper).exists() {
         return run_helper(app_home, &helper, args);
     }
+    // A Finder bundle has only assets under Resources. Use the installed CLI in that case.
+    if !repo.join("src/cli.ts").is_file() {
+        return installed_action(app_home, action, args);
+    }
     let runtime = std::fs::read_to_string(helper_path(app_home, "companion-runtime"))
         .map_err(|_| "Run waifu install to set up the helper runtime.".to_string())?;
     let mut cmd = Command::new(runtime.trim());
@@ -63,15 +67,22 @@ pub fn spawn_in(app_home: &Path, agent: &str, cwd: &Path, no_worktree: bool) -> 
     if helper_path(app_home, "companion-spawn").exists() {
         return run_helper(app_home, "companion-spawn", &args);
     }
-    let helper = helper_path(app_home, "companion-add");
-    let script = std::fs::read_to_string(&helper).map_err(|_| format!("{} is not installed: run `waifu install`.", helper.display()))?;
-    let line = script.lines().find(|l| l.trim_start().starts_with("exec ")).ok_or("companion-add: no exec line")?;
-    let Some(head) = line.trim_end().strip_suffix(r#" add "$@""#) else {
-        return Err("companion-spawn is missing and companion-add is unexpected: run `waifu install`.".into());
-    };
-    let mut cmd = Command::new("/bin/sh");
-    cmd.arg("-c").arg(format!(r#"{head} spawn "$@""#)).arg("waifu").args(&args);
-    run_command(cmd, "waifu spawn", ACTION_TIMEOUT)
+    installed_action(app_home, "spawn", &args)
+}
+
+/// Reuse the installed Node and CLI paths with their original shell quoting.
+/// Both the action and its arguments travel as positional parameters.
+fn installed_action(app_home: &Path, action: &str, args: &[String]) -> Result<Value, String> {
+    for donor in ["add", "quest"] {
+        let Ok(script) = std::fs::read_to_string(helper_path(app_home, &format!("companion-{donor}"))) else { continue };
+        let suffix = format!(r#" {donor} "$@""#);
+        if let Some(head) = script.lines().find_map(|line| line.trim().strip_prefix("exec ")?.strip_suffix(&suffix)) {
+            let mut cmd = Command::new("/bin/sh");
+            cmd.arg("-c").arg(format!(r#"exec {head} "$@""#)).arg("waifu").arg(action).args(args);
+            return run_command(cmd, action, ACTION_TIMEOUT);
+        }
+    }
+    Err("Run waifu install to set up the CLI helpers.".into())
 }
 
 fn run_command(mut cmd: Command, name: &str, timeout: Duration) -> Result<Value, String> {
@@ -137,4 +148,28 @@ pub fn warnings(v: &Value) -> String {
         .and_then(Value::as_array)
         .map(|w| w.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(" "))
         .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bundled_routines_use_installed_cli_and_pass_literal_arguments() {
+        let home = std::env::temp_dir().join(format!("waifu routine helpers {}", std::process::id()));
+        std::fs::create_dir_all(home.join("helpers")).unwrap();
+        for donor in ["add", "quest"] {
+            let path = helper_path(&home, &format!("companion-{donor}"));
+            let script = format!(
+                r#"#!/bin/sh
+exec /usr/bin/printf '["%s","%s","%s"]' {donor} "$@"
+"#
+            );
+            std::fs::write(&path, script).unwrap();
+            let out = run_cli(&home.join("Contents/Resources"), &home, "routine", &["launch".into(), "a $HOME; b".into()]).unwrap();
+            assert_eq!(out, serde_json::json!(["routine", "launch", "a $HOME; b"]));
+            std::fs::remove_file(path).unwrap();
+        }
+        std::fs::remove_dir_all(home).unwrap();
+    }
 }
